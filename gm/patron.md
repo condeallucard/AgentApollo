@@ -39,7 +39,7 @@ Registro (`campaign.json#config.patron`, conferido pelo engine):
   **bênção pequena passageira** (dura a cena ou o dia; não vira item, carga
   nem bônus guardado); o mínimo, a válvula e o registro estão em
   `rules/origins.json#patron.unasked_offer` (`PATRON_STINGY`). No **marco de arco** (`rules/progression.json#arc_milestone`) e em
-  **sonho** oferece poder (técnica, atributo raro e coerente, artefato)
+  **sonho** oferece poder (técnica, atributo coerente, artefato)
   no rank do feito (`asked_blessings.large_paths`).
 - **O que ele sabe** (`#patron.knows`): vê **tudo o que tem mana** dentro da
   atenção dele, na hora, como os Seis Olhos; nunca mente; só lê uma mente se

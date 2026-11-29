@@ -89,6 +89,10 @@
     "dc": 20,
     "dc_source": "rpg_adaptation — provisório: o Naruto RPG não tinha o número (não tinha PV, T-092); vale o do engine até o autor decidir; o relógio do engine com CD 10 foi medido na escala do modificador; na escala crua do Naruto (d20 + atributo 1–20 + domínio) a mesma folga pede 10 a mais",
     "provisional": true,
+    "unit_days": 1,
+    "hours_per_unit": 6,
+    "hours_per_unit_note": "provisório: 6 h de treino focado em cena = 1 dia do relógio (o MT conta 20 h por semana)",
+    "daily": {"source": "decisão do autor, 2026-11-29 (Demiurgus P-08, pop-up): cada dia de treino focado rola o teste da arte pela ficha (d20 + atributo + domínio contra a CD); substitui o relógio de semanas copiado do MT; teto pelas faixas (attributes.json#scale_bands; NSM §34: acima do treino comum, o salto pede fonte)", "rule": "sucesso = 1 marco menor (+1 no atributo treinado até minor_attribute_max, ou jutsu de rank baixo, reason 'treino:<arte>'); sucesso por margin_medium ou o natural_medium = 1 médio na hora, e o sucesso ainda conta; successes_per_medium sucessos somados = 1 médio (progress conta, medios guarda); o médio ('treino_medio:<arte>') sobe o domínio um degrau até medium_domain_max, ou +1 atributo de minor_attribute_max+1 a medium_attribute_max com a fonte ('treino_medio:<arte>:<tutor|lugar|gatilho|preco>:<qual>'); acima, só marco maior (TRAINING_CEILING); falha = dia sem ganho. Kage Bunshin multiplica técnica, não corpo: os clones dão dias para o jutsu, nunca para o atributo (NSM §34)", "medida": "29/11: genin 8/D sucesso 50%, 0,2 médio por dia (Proficiente em ~5 dias); jōnin 15/B 100%, 0,67 médio por dia (15→20 em ~1 semana com fonte); sem teto FOR 8→18 em 10 dias, com teto 8→15 em ~7 dias", "margin_medium": 10, "natural_medium": 20, "successes_per_medium": 3, "minor_attribute_max": 15, "medium_attribute_max": 20, "medium_domain_max": "C", "medium_sources": ["tutor", "lugar", "gatilho", "preco"]},
     "attributes": {
       "espada": [
         "FOR",

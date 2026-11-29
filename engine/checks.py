@@ -783,19 +783,19 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
     # as semanas começam hoje, depois das já roladas nesta arte neste turno; o dia vai no registro e o apply refaz o fator
     done = sum(len(r.get("dice") or []) for r in c.load(turn_rel(c, turn), {}).get("rolls", []) or []
                if r.get("actor") == actor and (r.get("training") or {}).get("art") == art)
-    factors, ynotes = R.training_yield(u, ch, c.today() + 7 * done, int(weeks), tutor=bool(tutor))
+    unit, per = R.training_unit(u)
+    factors, ynotes = R.training_yield(u, ch, c.today() + unit * done, int(weeks), tutor=bool(tutor))
     records, dice = [], []
     for left in range(int(weeks), 0, -100):  # dice.roll aceita até 100 dados por expressão
         rec = _engine_roll(c, f"{min(left, 100)}d20", f"treino:{art}", turn, actor, rng)
         rec.pop("_natural")
-        rec["training"] = {"art": art, "dc": dc, "weekly_mod": mod, "from_day": c.today() + 7 * (done + len(dice))}
+        rec["training"] = {"art": art, "dc": dc, "weekly_mod": mod, "from_day": c.today() + unit * (done + len(dice))}
         if tutor:
             rec["training"]["tutor"] = tutor
         records.append(rec)
         dice += rec["dice"]
     new = R.training_advance(u, clock, dice, mod, factors)
     hours = int(((doc.get("training") or {}).get(art) or {}).get("hours") or 0)
-    per = int(u.rules("progression")["training_clock"]["hours_per_week"])
     new["hours_at"] = min(hours, int(clock.get("hours_at", 0)) + per * int(weeks))  # semanas consomem as horas de cena
     prov = " · ".join([prov] + ynotes)
     for rec in records:
@@ -807,12 +807,21 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
     c.write_now(rel, data)
     gained = new["marcos"] - int(clock.get("marcos", 0))
     # a linha 🎲 leva o total do registro, como a auditoria pede; o 🏋️ é prosa e vai com o nome
-    rolled = "\n".join(f"🎲 treino {art}: {r['formula']} = {r['total']} {r['dice']}, cada semana {mod:+d} vs CD {dc} → "
+    span = "dia" if unit == 1 else "semana"
+    rolled = "\n".join(f"🎲 treino {art}: {r['formula']} = {r['total']} {r['dice']}, cada {span} {mod:+d} vs CD {dc} → "
                        + ", ".join(str(d + mod) for d in r["dice"]) for r in records)
-    line = (f"{rolled}\n🏋️ {(ch.get('profile') or {}).get('name') or actor} treina {art} por {weeks} semana(s) → progresso {new['progress']}, "
-            f"marcos {new['marcos']} ({gained:+d}), pendentes {new['pendentes']}\n⚙️ {prov} (ficha {actor}; rules/progression.json#training_clock)")
+    medios = f", médios {new['medios']}" if "medios" in new else ""
+    line = (f"{rolled}\n🏋️ {(ch.get('profile') or {}).get('name') or actor} treina {art} por {weeks} {span}(s) → progresso {new['progress']}, "
+            f"marcos {new['marcos']} ({gained:+d}), pendentes {new['pendentes']}{medios}\n⚙️ {prov} (ficha {actor}; rules/progression.json#training_clock)")
+    daily = u.rules("progression")["training_clock"].get("daily")
+    if daily and new.get("medios"):
+        line += (f"\n🎯 médio pendente: o domínio em {art} sobe um degrau até {daily['medium_domain_max']} (reason "
+                 f"'treino_medio:{art}'), ou +1 atributo de {daily['minor_attribute_max'] + 1} a {daily['medium_attribute_max']} com "
+                 f"a fonte (reason 'treino_medio:{art}:<{'|'.join(daily['medium_sources'])}>:<qual>'), e inc {path}.medios −1 "
+                 f"no mesmo turno")
     if new["pendentes"]:
-        line += (f"\n🎯 marco pendente: +1 atributo (reason 'treino:{art}') ou técnica nova com source 'treino:{art}', "
+        cap = f" até {daily['minor_attribute_max']}" if daily else ""
+        line += (f"\n🎯 marco pendente: +1 atributo{cap} (reason 'treino:{art}') ou técnica nova com source 'treino:{art}', "
                  f"e inc {path}.pendentes −1 no mesmo turno")
     return {"line": line, "clock": new, "gained": gained, "rolls": records}
 

@@ -304,9 +304,9 @@ class RewardTest(SandboxCase):
         promise["event"]["type"] = "social"
         self.play(state_changes=[op("world", "append", "agent_state/world.json", "scheduled", promise)])
 
-    def test_attribute_reward_is_rare_and_coherent(self):
-        """Pedido do jogador: recompensa pode dar atributo, mas não toda hora e com coerência com o que o gera (sem
-        virar apelão nem mecânico): só corpo ou bênção, com o porquê, +1 (+2 em S), e espaçado entre recompensas."""
+    def test_attribute_reward_is_common_and_coherent(self):
+        """Decisão do autor, 2026-11-29 (Demiurgus P-08): o atributo é recompensa comum (categoria 'atributo', ou junto do corpo
+        e da bênção), +1 (+2 em S), com o porquê; saíram a trava 'raro' e o espaçamento de 3 recompensas."""
         fid = self.play(**LATER, events=[FEAT])["assigned"]["events"][0]
         why = "+1 CAR: o banho no veio de mana deixou na voz dela um eco que a sala escuta"
 
@@ -314,12 +314,10 @@ class RewardTest(SandboxCase):
             return [op("gm", "inc", PCF, "stats.attributes.CAR", n)]
 
         self.assert_refused("REWARD_ATTRIBUTE", events=[self.reward(fid, attribute=why)], state_changes=plus(1))  # artefato
-        self.assert_refused("REWARD_ATTRIBUTE", events=[self.reward(fid, category="corpo")], state_changes=plus(1))  # sem porquê
-        self.assert_refused("REWARD_ATTRIBUTE", events=[self.reward(fid, category="corpo", attribute=why)], state_changes=plus(2))
-        self.play(events=[self.reward(fid, category="corpo", attribute=why)], state_changes=plus(1))
-        self.assert_refused("REWARD_ATTRIBUTE", events=[self.reward(fid, category="corpo", attribute=why)], state_changes=plus(1))
-        for _ in range(3):  # depois de três recompensas de outro tipo, pode de novo
-            self.play(events=[self.reward(fid)], state_changes=self.ring())
+        self.assert_refused("REWARD_ATTRIBUTE", events=[self.reward(fid, category="atributo")], state_changes=plus(1))  # sem porquê
+        self.assert_refused("REWARD_ATTRIBUTE", events=[self.reward(fid, category="atributo", attribute=why)], state_changes=plus(2))
+        self.play(events=[self.reward(fid, category="atributo", attribute=why)], state_changes=plus(1))
+        self.play(events=[self.reward(fid, category="atributo", attribute=why)], state_changes=plus(1))  # seguida, pode
         self.play(events=[self.reward(fid, category="corpo", attribute=why)], state_changes=plus(1))
 
     def test_blessing_is_for_a_patron_pc_and_a_high_rank(self):

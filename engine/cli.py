@@ -1039,7 +1039,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("campaign")
     sp.add_argument("--actor", required=True)
     sp.add_argument("--art", required=True, help="espada ou disciplina de rules/magic.json#disciplines")
-    sp.add_argument("--weeks", type=int, required=True)
+    sp.add_argument("--weeks", "--days", dest="weeks", type=int, required=True,
+                    help="semanas, ou dias no universo de treino por dia (rules/progression.json#training_clock.unit_days)")
     sp.add_argument("--turn", required=True, help="turno proposto: anexa as rolagens e o set de training.<arte>.clock")
     sp.add_argument("--tutor", help="quem ensina nessas semanas (rank maior na arte): folga ×2 (rules/progression.json#multipliers.tutor)")
 

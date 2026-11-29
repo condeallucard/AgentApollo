@@ -445,6 +445,12 @@ def training_mod(u: Universe, ch: dict, art: str) -> tuple[int, str]:
     return modifier(u, value) + rb, f"{attr} {value} → {modifier(u, value):+d} · {art}={rank or '—'} → {rb:+d}"
 
 
+def training_unit(u: Universe) -> tuple[int, int]:
+    """(dias, horas de cena) de uma rolagem do relógio: a semana de 20 h, ou a unidade do universo (#training_clock.unit_days)."""
+    tc = u.rules("progression")["training_clock"]
+    return int(tc.get("unit_days", 7)), int(tc.get("hours_per_unit", tc["hours_per_week"]))
+
+
 def training_yield(u: Universe, ch: dict, from_day: int, weeks: int, tutor: bool = False) -> tuple[list[float], list[str]]:
     """Fator da folga positiva em cada semana a partir de ``from_day`` (rules/progression.json#multipliers, clock_factor):
     vale quando a origem, o traço, a fase da vida naquela semana e o tutor (ou a ficha autodidata) batem; fatores que valem
@@ -466,7 +472,7 @@ def training_yield(u: Universe, ch: dict, from_day: int, weeks: int, tutor: bool
             if not prof.get("birth"):
                 raise EngineError("TRAINING_AGE", f"{ch.get('id')}: {key} depende da idade, e a ficha não tem profile.birth")
             spans = [prog["life_phases"][p]["ages"] for p in (m["phase"] if isinstance(m["phase"], list) else [m["phase"]])]
-            ages = [age_years(u.calendar(), prof["birth"], from_day + 7 * w) for w in range(weeks)]
+            ages = [age_years(u.calendar(), prof["birth"], from_day + training_unit(u)[0] * w) for w in range(weeks)]
             hits = [any(lo <= a < (hi if hi is not None else math.inf) for lo, hi in spans) for a in ages]
         if any(hits):
             why = f"{key}{'' if not m.get('tutor') or tutor else ', autodidata'}"
@@ -478,7 +484,7 @@ def training_yield(u: Universe, ch: dict, from_day: int, weeks: int, tutor: bool
 
 def training_weeks_due(u: Universe, ch: dict) -> list[tuple[str, int, int]]:
     """(arte, semanas devidas, horas de cena ainda não viradas semana) — rules/progression.json#training_clock.hours_rule."""
-    per = int(u.rules("progression")["training_clock"]["hours_per_week"])
+    per = training_unit(u)[1]
     out = []
     for art, t in (ch.get("training") or {}).items():
         if isinstance(t, dict):
@@ -493,6 +499,16 @@ def training_advance(u: Universe, clock: dict | None, dice: list[int], mod: int,
     piso 0) e o marco fecha no limiar."""
     tc = u.rules("progression")["training_clock"]
     prog, marcos, pend = (int((clock or {}).get(k, 0)) for k in ("progress", "marcos", "pendentes"))
+    if tc.get("daily"):  # o dia de treino do universo (Naruto, P-08): sucesso = menor; margem ou natural = médio; N sucessos = médio
+        dd, medios = tc["daily"], int((clock or {}).get("medios", 0))
+        for d in dice:
+            if d + mod < int(tc["dc"]) and d != int(dd["natural_medium"]):
+                continue
+            marcos, pend, prog = marcos + 1, pend + 1, prog + 1
+            medios += int(d == int(dd["natural_medium"]) or d + mod >= int(tc["dc"]) + int(dd["margin_medium"]))
+            if prog >= int(dd["successes_per_medium"]):
+                prog, medios = 0, medios + 1
+        return {"progress": prog, "marcos": marcos, "pendentes": pend, "medios": medios}
     for i, d in enumerate(dice):
         gain = d + mod - int(tc["dc"])
         prog = max(0, prog + (int(gain * factors[i]) if factors and gain > 0 else gain))  # fator ×1,5: a fração cai

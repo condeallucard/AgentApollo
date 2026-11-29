@@ -95,6 +95,39 @@ def _check_sealed(c: Campaign, turn: dict, rep: Report, originals: dict) -> None
                                      f"de evento com o portador (rules/combat.json#conditions.selado)")
 
 
+def _spend_daily_medium(u, rep: Report, rel: str, ops_here: list[dict], after: dict, daily: dict) -> dict[str, int]:
+    """Treino por dia (rules/progression.json#training_clock.daily; decisão do autor, 2026-11-29, P-08): o menor sobe o
+    atributo até minor_attribute_max; o médio ('treino_medio:<arte>') sobe o domínio até medium_domain_max ou o atributo até
+    medium_attribute_max, com a fonte acima do menor; além disso, só marco maior. Devolve os médios gastos por arte."""
+    attrs = (after.get("stats") or {}).get("attributes") or {}
+    lo, hi, top = int(daily["minor_attribute_max"]), int(daily["medium_attribute_max"]), daily["medium_domain_max"]
+    where = "(rules/progression.json#training_clock.daily)"
+    medio: dict[str, int] = {}
+    for o in ops_here:
+        reason, path = str(o.get("reason") or ""), str(o.get("path") or "")
+        attr = path.removeprefix("stats.attributes.") if path.startswith("stats.attributes.") else None
+        value = int(attrs.get(attr, 0) or 0) if attr else 0
+        if reason.startswith("treino:") and attr and value > lo:
+            rep.error("TRAINING_CEILING", f"{rel}: {attr} {value} passa do treino comum ({lo}); acima, o médio com a fonte "
+                                          f"('treino_medio:<arte>:<{'|'.join(daily['medium_sources'])}>:<qual>') {where}")
+        if not reason.startswith("treino_medio:"):
+            continue
+        art, *src = reason.removeprefix("treino_medio:").split(":", 2)
+        medio[art] = medio.get(art, 0) + 1
+        if attr and value > hi:
+            rep.error("TRAINING_CEILING", f"{rel}: {attr} {value} passa de {hi}: acima, só marco maior {where}")
+        elif attr and value > lo and not (len(src) == 2 and src[0] in daily["medium_sources"] and src[1].strip()):
+            rep.error("TRAINING_CEILING", f"{rel}: {attr} de {lo + 1} a {hi} pede a fonte no médio: reason "
+                                          f"'treino_medio:{art}:<{'|'.join(daily['medium_sources'])}>:<qual>' {where}")
+        elif not attr and path == f"abilities.disciplines.{art}" \
+                and u.rank_index(((after.get("abilities") or {}).get("disciplines") or {}).get(art)) > u.rank_index(top):
+            rep.error("TRAINING_CEILING", f"{rel}: o médio sobe o domínio em {art} até {top}; acima, marco maior {where}")
+        elif not attr and path != f"abilities.disciplines.{art}":
+            rep.error("TRAINING_SPEND", f"{rel}: o médio de treino ('treino_medio:{art}') sobe um atributo ou o domínio em {art} "
+                                        f"(abilities.disciplines.{art}) {where}")
+    return medio
+
+
 def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict, after: dict) -> None:
     """Relógio = o de antes + as semanas roladas neste turno (engine train) − os marcos gastos com 'treino:<arte>'."""
     u = c.universe
@@ -113,9 +146,11 @@ def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict
             art = t["source"].removeprefix("treino:") if t["source"].startswith("treino:") else learned_art(after, t)
             if art:
                 spent[art] = spent.get(art, 0) + 1
+    daily = u.rules("progression")["training_clock"].get("daily") or {}
+    medio = _spend_daily_medium(u, rep, rel, ops_here, after, daily) if daily else {}
     b_clocks, a_clocks = ({a: v.get("clock") for a, v in (doc.get("training") or {}).items() if isinstance(v, dict)} for doc in (before, after))
     rolls = [r for r in turn.get("rolls", []) or [] if r.get("actor") == cid and isinstance(r.get("training"), dict)]
-    arts = set(spent) | {a for a in set(b_clocks) | set(a_clocks) if b_clocks.get(a) != a_clocks.get(a)} | {r["training"].get("art") for r in rolls}
+    arts = set(spent) | set(medio) | {a for a in set(b_clocks) | set(a_clocks) if b_clocks.get(a) != a_clocks.get(a)} | {r["training"].get("art") for r in rolls}
     for art in sorted(a for a in arts if a):
         clock = b_clocks.get(art) or {}
         mod = R.training_mod(u, before, art)[0]
@@ -128,10 +163,13 @@ def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict
             clock = R.training_advance(u, clock, dice, mod, factors)
         expected = {"progress": int(clock.get("progress", 0)), "marcos": int(clock.get("marcos", 0)),
                     "pendentes": int(clock.get("pendentes", 0)) - spent.get(art, 0)}
+        if daily:
+            expected["medios"] = int(clock.get("medios", 0)) - medio.get(art, 0)
         got = {k: int((a_clocks.get(art) or {}).get(k, 0)) for k in expected}
-        if expected["pendentes"] < 0:
-            rep.error("TRAINING_SPEND", f"{rel}: {spent[art]} marco(s) de treino em {art} gastos sem marco pendente "
-                                        f"(o relógio fecha marco pelo engine train; rules/progression.json#training_clock)")
+        if expected["pendentes"] < 0 or expected.get("medios", 0) < 0:
+            rep.error("TRAINING_SPEND", f"{rel}: marco de treino em {art} gasto sem marco pendente (menor {spent.get(art, 0)}, "
+                                        f"médio {medio.get(art, 0)}; o relógio fecha marco pelo engine train; "
+                                        f"rules/progression.json#training_clock)")
         elif got != expected:
             rep.error("TRAINING_CLOCK", f"{rel}: training.{art}.clock = {got}, mas o dado e os gastos dão {expected} — o relógio anda só "
                                         f"pelo engine train, e cada marco gasto ('treino:{art}') baixa 1 pendente no mesmo turno "

@@ -145,7 +145,7 @@ Detalhe e códigos em `gm/governance.md` e `gm/domain.md`.
   pago com algo do catálogo que muda a ficha, no rank do feito: feito D
   paga D, feito S beira o divino; fechar um arco é feito pela escala, sem
   nada acima de S. Dinheiro, fama, convite, chave, lanterna e segredo não pagam.
-  Atributo pode vir, mas raro e coerente com o que o gera. No turno do feito,
+  Atributo é recompensa comum (+1, +2 no S), coerente com o que o gera. No turno do feito,
   a recompensa vem ou ganha data (`FEAT_REWARD_MISSING`); entrega
   garantida vale mais que elegante, e nunca vem com gancho.
 

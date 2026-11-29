@@ -233,3 +233,43 @@ class WorldsDoNotCrossTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NarutoDailyTrainingTest(NarutoSheetCase):
+    """P-08 (decisão do autor de 2026-11-29): cada dia de treino rola o teste da arte; sucesso = menor; margem 10+ ou 20
+    natural = médio na hora; 3 sucessos = médio; o menor sobe atributo até 15, o médio até 20 com a fonte, ou o domínio até C."""
+
+    PCF = "entities/characters/pc_shin.json"
+
+    def train(self, *dice):
+        import itertools
+        from engine.apply import apply_turn
+        it = itertools.cycle(dice)
+        tid = self.propose(self.c, intent={"type": "training.art"})
+        res = checks.run_train(Campaign.open("sonda"), "pc_shin", "katon", len(dice), turn=tid, rng=lambda s: next(it))
+        apply_turn(Campaign.open("sonda"), tid)
+        return res
+
+    def spend(self, path, value, reason, counter, op_name="inc"):
+        from support import op
+        return {"state_changes": [op("rules", op_name, self.PCF, path, value, reason=reason),
+                                  op("rules", "inc", self.PCF, f"training.katon.clock.{counter}", -1)]}
+
+    def test_a_day_of_training_and_its_ceilings(self):
+        sheet = self.c.load_copy(self.PCF)
+        sheet["abilities"]["disciplines"]["katon"] = "D"  # INT 12 + D 1 = 13 contra CD 20
+        self.c.write_now(self.PCF, sheet)
+        res = self.train(6, 7, 17)  # 19 falha; 20 sucesso; 30 sucesso e médio na hora
+        self.assertIn("cada dia +13 vs CD 20", res["line"])
+        self.assertEqual({k: res["clock"][k] for k in ("progress", "marcos", "pendentes", "medios")},
+                         {"progress": 2, "marcos": 2, "pendentes": 2, "medios": 1})
+        self.c = Campaign.open("sonda")
+        self.play(self.c, **self.spend("stats.attributes.CHAKRA", 1, "treino:katon", "pendentes"))  # 14 → 15
+        self.assert_refused("TRAINING_CEILING", self.c, **self.spend("stats.attributes.CHAKRA", 1, "treino:katon", "pendentes"))
+        self.assert_refused("TRAINING_CEILING", self.c, **self.spend("stats.attributes.CHAKRA", 1, "treino_medio:katon", "medios"))
+        self.play(self.c, **self.spend("abilities.disciplines.katon", "C", "treino_medio:katon", "medios", "set"))
+        self.train(20, 20)  # dois médios na hora e o 3º sucesso somado fecha outro
+        self.c = Campaign.open("sonda")
+        self.assert_refused("TRAINING_CEILING", self.c, **self.spend("abilities.disciplines.katon", "B", "treino_medio:katon", "medios", "set"))
+        self.play(self.c, **self.spend("stats.attributes.CHAKRA", 1, "treino_medio:katon:tutor:o jōnin do clã", "medios"))
+        self.assertEqual(Campaign.open("sonda").character("pc_shin")["stats"]["attributes"]["CHAKRA"], 16)

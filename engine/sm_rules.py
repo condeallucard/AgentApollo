@@ -1026,9 +1026,15 @@ def fame_due_label(d: dict) -> str:
     return f"{d['rumor']}{who} → {d['loc']}, {d['turns']} turno(s): world/fame.json#{line}{other}"
 
 
+def reward_catalog(rule: dict) -> dict:
+    """O catálogo do universo mais a categoria de atributo da base (rules/rewards.json#attribute.category; P-08)."""
+    own = (rule.get("attribute") or {}).get("category") or {}
+    return {**({own["id"]: own} if own.get("id") else {}), **(rule.get("categories") or {})}
+
+
 def _rewards(c: Campaign, rep: Report) -> None:
     rule = c.universe.rules("rewards")
-    cats = rule.get("categories", {})
+    cats = reward_catalog(rule)
     step = int(rule.get("weight", {}).get("step", 0))
     by_id = {e.get("id"): e for rel in c.listdir("events") for e in c.load(rel).get("events", [])}
     patron = (c.meta.get("config") or {}).get("patron")
@@ -1079,27 +1085,22 @@ def _rewards(c: Campaign, rep: Report) -> None:
 
 
 def _check_reward_attribute(c: Campaign, att: dict, r: dict, raised: list[dict], where: str, rep: Report) -> None:
-    """Atributo por recompensa (rules/rewards.json#attribute): pode, mas raro e coerente — só do que mexe no corpo ou na
-    bênção, com o porquê declarado, no tamanho do rank e espaçado entre recompensas (pedido do jogador: sem virar apelão)."""
+    """Atributo por recompensa (rules/rewards.json#attribute): categoria comum, no tamanho do rank e com o porquê declarado
+    (decisão do autor, 2026-11-29, Demiurgus P-08: saíram a trava 'raro' e o espaçamento entre recompensas)."""
     pc = c.character(c.meta.get("player_character") or "") or {}
     current = (pc.get("stats") or {}).get("attributes") or {}
     points = sum(int(op.get("value") or 0) if op.get("op") == "inc" else int(op.get("value") or 0) - int(current.get(op["path"].split(".")[-1], 0))
                  for op in raised)
     cap = int((att.get("max_points") or {}).get(r.get("rank"), (att.get("max_points") or {}).get("default", 1)))
-    every = int(att.get("min_rewards_between", 3))
-    past = sorted((e for rel in c.listdir("events") for e in c.load(rel).get("events", []) if isinstance(e.get("reward"), dict)),
-                  key=lambda e: e.get("id", ""))[-every:]
     problems = []
     if r.get("category") not in (att.get("categories") or []):
-        problems.append(f"'{r.get('category')}' não mexe no corpo nem na bênção ({', '.join(att.get('categories') or [])})")
+        problems.append(f"'{r.get('category')}' não dá atributo ({', '.join(att.get('categories') or [])})")
     if not str(r.get("attribute") or "").strip():
         problems.append("declare em reward.attribute qual atributo e o que o gera (coerência)")
     if points > cap:
         problems.append(f"+{points} passa do teto +{cap} de uma recompensa {r.get('rank')}")
-    if any(e["reward"].get("attribute") for e in past):
-        problems.append(f"uma das últimas {every} recompensas já deu atributo: esta dá outra coisa")
     if problems:
-        rep.error("REWARD_ATTRIBUTE", f"{where}: atributo por recompensa é raro e coerente (rules/rewards.json#attribute): " + "; ".join(problems))
+        rep.error("REWARD_ATTRIBUTE", f"{where}: atributo por recompensa (rules/rewards.json#attribute): " + "; ".join(problems))
 
 
 def check_rewards(c: Campaign, turn: dict, rep: Report) -> None:
@@ -1127,7 +1128,7 @@ def check_rewards(c: Campaign, turn: dict, rep: Report) -> None:
             continue
         if raised:
             _check_reward_attribute(c, rule.get("attribute") or {}, r, raised, f"events[{i}]", rep)
-        sheet = (rule.get("categories", {}).get(r.get("category")) or {}).get("sheet") or ["entities/characters/{pc}.json"]
+        sheet = (reward_catalog(rule).get(r.get("category")) or {}).get("sheet") or ["entities/characters/{pc}.json"]
         if not any(fnmatch(f or "", p.replace("{pc}", pc)) for f in files for p in sheet):
             rep.error("REWARD_SHEET_UNCHANGED", f"events[{i}]: a recompensa '{r.get('item')}' não muda a ficha neste turno ({', '.join(sheet)}): "
                                                 f"grave a técnica, o item, o tutor ou a bênção em state_changes (teste 2 de rules/rewards.json)")

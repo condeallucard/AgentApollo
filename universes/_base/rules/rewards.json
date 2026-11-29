@@ -12,10 +12,11 @@
     "titulo_sem_poder": "posto ou honraria que não mexe no tabuleiro do PC"
   },
   "attribute": {
-    "rule": "recompensa pode dar ponto de atributo, mas raro e coerente: só do que mexe no corpo ou na bênção (um tratamento, uma linhagem desperta, o patrono), com o porquê em reward.attribute, no tamanho do rank e espaçado; o comum é a recompensa ampliar o que o PC pode fazer, não inflar número (pedido do jogador: equilíbrio, sem virar apelão nem mecânico). O apply confere (REWARD_ATTRIBUTE)",
-    "categories": ["corpo", "bencao_melhoria", "bencao_nova"],
-    "max_points": {"default": 1, "S": 2},
-    "min_rewards_between": 3
+    "rule": "recompensa dá ponto de atributo como categoria comum ('atributo'), ou junto do que mexe no corpo ou na bênção (um tratamento, uma linhagem desperta, o patrono): no tamanho do rank do feito (max_points) e com o porquê em reward.attribute (qual atributo e o que o gera; coerência). O apply confere (REWARD_ATTRIBUTE)",
+    "source": "decisão do autor, 2026-11-29 (Demiurgus P-08, pop-up): saíram a trava 'raro' e o espaçamento de 3 recompensas; a tabela +1, +2 no S, ficou (medido: 11 recompensas em 569 turnos, quase todas A e S; se todas fossem atributo, dante +9 em 24 dias, don +8). Inverte o pedido antigo de jogador 'equilíbrio, sem virar apelão'",
+    "category": {"id": "atributo", "name": "Atributo", "what": "+1 no atributo que o feito exercitou (+2 num feito S; #attribute.max_points), com o porquê em reward.attribute"},
+    "categories": ["atributo", "corpo", "bencao_melhoria", "bencao_nova"],
+    "max_points": {"default": 1, "S": 2}
   },
   "accompaniment": "aliado com nome, proteção, segredo, convite, hospitalidade, desconto, presente sentimental ou de história (chave, lanterna, caderno sem técnica): bons de cena, nunca quitam recompensa. Se o segredo é o conteúdo de uma técnica, ele já era 'tecnica'.",
   "feat_rank": "rank do feito (F..S): o da ameaça ou da quest que ele resolveu; feito sem ameaça (social, político, obra) pela escala de quem ele afeta: local D, cidade C, região B, reino A, mundo S (rules/social.json#victory_echo.by_scale). Feito novo declara 'feat_rank' (FEAT_RANK).",
