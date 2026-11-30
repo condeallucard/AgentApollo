@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** 30/11: leva 233 FECHADA nos dois repositórios (RPG aed48330, DEV c06903a; suítes 1216/1225 OK; validate da giraud igual). As decisões do SL tomadas pelo autor no pop-up (triagem.json#pendencias_do_goal, estado decidido). PRÓXIMO (Dev, uma leva pequena por peça, nos dois repositórios, MT inerte, teste que reprova e passa): P-SL-14 chave em origins.json#patron para patrono em nativo; P-SL-08 guild.json#promotion.by_measure; P-SL-10 o saque 2d10+39 com veio no 10 natural em economy.json#raid_haul (sem engine, provisional); P-SL-12 chefe de calamidade 31–35; P-SL-13 o Go Gunhee na fila com aviso ao jogador; P-SL-05 a forma da sessão zero em dois blocos no preset; P-SL-11 tirar o 'Shining Star' do registro (erro de tradução, nomes em inglês). P-SL-07 segue esperando o T-003 do Naruto; o resto dos números da P-SL-10 se mede na primeira mesa de verdade.
-- **Escrito em:** 2026-11-30 20:15 UTC
+- **Próximo passo:** 30/11 FECHADO nos dois repositórios (RPG até 3336e475, DEV até dac85d5; suítes 1222/1231 OK; validate de don, dante e giraud sem erro): leva 233 (travel do Naruto); levas 234–240, todas as decisões do SL (triagem.json#pendencias_do_goal em feito); levas 241–243, as preferências adultas (a humana a 50% no SL e no Naruto; NPC com 1d3 temperamentos e 1d3 fetiches que evoluem por reason cena:<turno> depois da cena íntima; profile.desire.likes do PC na sessão zero e o dado do gosto dele na chance do 💗). PRÓXIMO: o autor joga a primeira mesa de verdade do SL (/novo com o preset sessao_zero_sl*): mede a sessão zero em dois blocos, o Sistema como patrono do nativo, o likes e o 🌹 de 1d3, o saque com veio e os números provisional da P-SL-10 (o instantâneo ×2 primeiro); depois o Dev mede e traz peça a peça. Nas mesas vivas (don, dante, giraud), o PC ganha profile.desire.likes só se o autor quiser (OOC); as NPCs velhas ficam com um temperamento em texto. P-SL-07 segue esperando o T-003 do Naruto.
+- **Escrito em:** 2026-11-30 21:04 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
