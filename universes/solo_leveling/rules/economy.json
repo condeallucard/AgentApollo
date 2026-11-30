@@ -62,7 +62,17 @@
     },
     "provisional": true,
     "provisional_note": "C é a obra (300 mi brutos; os 49 cristais pela tabela dão 245 mi, o resto é material e drop); E e D descem e B, A e S sobem pela curva ×10 do cristal, sem número na obra. A raide A a 30 bi fica perto do prédio de 30 bi do Jinho (S20)",
-    "rule": "o saque esperado de uma raide inteira do portal daquele rank, bruto, em won. É a régua do leilão do direito (lance mínimo 1/3) e do bônus de ruptura (1×) em portals.json; o saque que sai de fato vem do que se mata e se colhe, rolado"
+    "rule": "o saque esperado de uma raide inteira do portal daquele rank, bruto, em won. É a régua do leilão do direito (lance mínimo 1/3) e do bônus de ruptura (1×) em portals.json; o saque que sai de fato vem do que se mata e se colhe, rolado",
+    "roll": {
+      "source": "P-SL-10 (autor 30/11, pop-up): o cristal se minera do veio do portal (SL-RASCUNHO S20, daddyjim.com); a base 2d10+39 dá a média ~49 do C da novel (cap. 24–25: 49 cristais C); o autor: portal com mais cristais é cânone e a fórmula não pode matar a emoção dele",
+      "provisional": true,
+      "provisional_note": "medir na primeira mesa de verdade do SL",
+      "dice": "2d10+39",
+      "unit": "cristais do rank do portal; o valor sai do #crystals.by_rank (a curva ×10 fica no preço, não na contagem)",
+      "vein": "cada 10 natural num d10 abre outro veio: rola mais 2d10+39 e soma; o 10 dessa rolagem abre outro, sem teto",
+      "odds": "19% dos portais rendem o dobro ou mais, ~4% o triplo ou mais; média ~61",
+      "how": "uma rolagem pelo engine (roll 2d10+39 --purpose saque), que mostra cada d10; o saque é do grupo que limpou e minerou, antes do #sale_tax e da #raid_split"
+    }
   },
   "sale_tax": {
     "source": "NOVEL cap. 25 (40% para quem vende sozinho, 10% para guilda, porque a guilda se mobiliza quando a Associação chama; o Jinwoo vende ~300 mi e fica com ~180 mi); SL-RASCUNHO S20 (autor 29/11); triagem T-019",
