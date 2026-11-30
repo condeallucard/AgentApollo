@@ -1,0 +1,27 @@
+{
+  "source": "NARUTO RPG dm/RECOMPENSA.md §55-2 (o catálogo: oito formas, todas mudam a ficha; não existe nona) e §55-5 (o peso), transposto pelo Demiurgus (DEM-20261129-02, decisão do autor de 2026-11-29); os testes, a entrega, o que não é recompensa e o atributo vêm da base",
+  "categories": {
+    "tecnica": {"name": "Técnica", "what": "jutsu ensinado, pergaminho, rolo de clã ou forma nova de algo que o PC já tinha, acima do domínio atual dele; inclui kinjutsu (o pergaminho do Taju Kage Bunshin é isto)"},
+    "artefato": {"name": "Artefato", "what": "arma, ferramenta ou item selado com nome, história e propriedade única; não 'uma kunai boa'"},
+    "contrato": {"name": "Contrato", "what": "invocação oferecida pelo clã, pela porta 'ser escolhido'; vem com território, elenco e chefe"},
+    "corpo": {"name": "O corpo", "what": "implante, transplante, tratamento, natureza destravada, selo aplicado, enxerto de linhagem (a categoria do Sharingan do Kakashi)"},
+    "tutor": {"name": "Tutor", "what": "alguém acima do PC decide ensinar de forma continuada (training.<arte>.tutor); paga por vários arcos, não uma vez"},
+    "acesso": {"name": "Acesso que vira poder", "what": "cofre, arquivo proibido, biblioteca de clã, sala selada, dispensa de restrição; só conta se o que sai de lá é técnica ou artefato, entregue no mesmo turno (crachá e direito de entrada que não destravam nada são acompanhamento)"},
+    "bencao_melhoria": {"name": "Bênção que cresce", "what": "o patrono expande um item do pacote por decisão dele", "requires_patron": true},
+    "poder_politico": {"name": "Poder político", "what": "voto que vem com o PC em ata, jurisdição própria sobre um assunto, direito de veto, autoridade que ninguém abaixo do Kage revoga (B: uma casa com cadeira vota com ele numa pauta; A: jurisdição sobre um assunto da vila; S: mandato que nem o Conselho revoga); só com o PC já no jogo político, e só dá poder (cargo com obrigação não é recompensa)"}
+  },
+  "weight": {
+    "step": 0,
+    "step_source": "decisão do autor (recompensa-com-impacto, 2026-10-07; reafirmada em 2026-11-29): feito D paga item D, como no MT; o NARUTO RPG §55-5 punha o item um degrau acima do feito",
+    "rule": "a recompensa tem o rank do feito, ou maior; feito acima do posto conta pelo rank do feito, nunca pelo do posto. Entre três itens médios e um grande, o grande",
+    "by_rank": {
+      "D": "jutsu de rank D numa arte nova; ferramenta selada simples com uma propriedade; tutor de controle básico",
+      "C": "jutsu de rank C fora da afinidade; arma de aço-chakra com propriedade; tutor intermediário",
+      "B": "jutsu de rank B fora da afinidade do PC; lâmina nomeada de aço-chakra; tutor de controle avançado; contrato com clã menor; natureza secundária destravada",
+      "A": "kinjutsu de vila (Taju Kage Bunshin é A); uma das lâminas dos Sete Espadachins; olho ou enxerto implantado; contrato com clã de chefe; acesso ao arquivo proibido da vila",
+      "S": "técnica de patamar Kage (Rasengan completo, base do Hiraishin, kinjutsu de estado); arma lendária única; dōjutsu de linhagem; Sannin ou Kage como tutor; território de invocação com direito de residência; feito S paga item S único"
+    },
+    "by_rank_source": "B, A e S do NARUTO RPG §55-5; D e C provisórios (a fonte começa no item B)",
+    "provisional": ["D", "C"]
+  }
+}

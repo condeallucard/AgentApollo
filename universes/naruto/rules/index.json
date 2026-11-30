@@ -162,6 +162,20 @@
       ]
     },
     {
+      "when": "recompensa devida pelo feito, o que o PC ganha pelo que fez, o que muda a ficha, pergaminho, jutsu ensinado, invocação, prêmio, ryō como prêmio, o que não conta como recompensa, eco não é prêmio, acompanhamento",
+      "see": [
+        "rules/rewards.json#categories",
+        "rules/rewards.json#weight",
+        "rules/rewards.json#delivery",
+        "rules/rewards.json#defer",
+        "rules/rewards.json#tests",
+        "rules/rewards.json#not_reward",
+        "rules/rewards.json#locks",
+        "rules/rewards.json#echo_is_not_reward",
+        "rules/rewards.json#accompaniment"
+      ]
+    },
+    {
       "when": "CD, dificuldade, oponente, escada de oponente",
       "see": [
         "rules/checks.json#difficulty",

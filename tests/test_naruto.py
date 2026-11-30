@@ -52,6 +52,16 @@ class PhysicsTest(unittest.TestCase):
             data = json.loads(f.read_text(encoding="utf-8"))
             self.assertTrue(data.get("source"), f.name)
 
+    def test_the_reward_catalog_is_the_eight_of_the_source(self):
+        """DEM-20261129-02 (autor, 29/11): o Naruto paga com as 8 categorias do NARUTO RPG §55-2, mais o atributo da base;
+        sem elas, toda recompensa que não é atributo recusava com REWARD_CATEGORY. O peso é o do MT (step 0)."""
+        from engine.sm_rules import reward_catalog
+        rule = self.u.rules("rewards")
+        eight = {"tecnica", "artefato", "contrato", "corpo", "tutor", "acesso", "bencao_melhoria", "poder_politico"}
+        self.assertEqual(set(reward_catalog(rule)), eight | {"atributo"})
+        self.assertEqual(rule["weight"]["step"], 0)
+        self.assertEqual(set(rule["weight"]["by_rank"]), set(self.u.guild_ranks))
+
     def test_naruto_writes_no_line_in_the_mt(self):
         """Trava 1 do goal: a física do Naruto nunca entra no MT nem na base."""
         words = ("chakra", "jutsu", "shinobi", "hokage", "tenketsu")
