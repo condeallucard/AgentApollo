@@ -525,7 +525,7 @@ def recap(c: Campaign) -> dict:
         "genealogy": tree_line(c),
         "scheduled_due": [s for s in ws.get("scheduled", []) if s.get("status") == "due"],
         "pc": {"id": pc_id, "name": pc.get("profile", {}).get("name"), "hp": pc.get("stats", {}).get("hp"),
-               "mana": pc.get("stats", {}).get("mana"), "money_copper": pc.get("money", {}).get("copper"),
+               "mana": pc.get("stats", {}).get("mana"), "money_copper": pc.get("money", {}).get("copper"), "money_label": u.money_label,
                "location": pc.get("location"), "conditions": pc.get("conditions", []), "injuries": pc.get("injuries", []),
                "speed": R.speed(u, pc) if pc.get("stats") else None},
         "scene": scene,
@@ -567,7 +567,7 @@ def recap_text(data: dict) -> str:
         f"{' (aberta)' if cp['session'].get('open') else ' (fechada)'}",
         f"📆 {data['date']}",
         f"🧍 {pc['name']} ({pc['id']}) · PV {pc['hp']['current']}/{pc['hp']['max']} · mana {pc['mana']['current']}/{pc['mana']['max']}"
-        f" · {pc['money_copper']} cobres · em {pc['location']}" if pc.get("hp") and pc.get("mana") else f"🧍 {pc['id']}",
+        f" · {pc['money_copper']} {pc.get('money_label', 'cobres')} · em {pc['location']}" if pc.get("hp") and pc.get("mana") else f"🧍 {pc['id']}",
         f"📍 Cena: {sc.get('location')} · {sc.get('time_label') or ''} · presentes: {', '.join(sc.get('present', []))}",
         f"   {sc.get('situation') or ''}",
     ]

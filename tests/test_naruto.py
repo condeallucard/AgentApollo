@@ -147,6 +147,16 @@ class NarutoSheetCase(SandboxCase):
         self.c = Campaign.open("sonda")
 
 
+class NarutoMoneyLabelTest(NarutoSheetCase):
+    def test_money_speaks_ryo_and_the_mt_keeps_cobres(self):
+        """DEM-20261129-04 (autor, 29/11): o engine dizia 'cobres' em 16 mensagens e no fato da ordem delegada; no Naruto, que
+        conta em ryō, o rótulo vem de rules/economy.json#unit_label. O MT segue dizendo cobres."""
+        from engine.memory import recap, recap_text
+        self.assertIn("50000 ryō", recap_text(recap(self.c)))
+        self.assertNotIn("cobres", recap_text(recap(self.c)))
+        self.assertEqual(Universe("mushoku_tensei", REPO / "universes").money_label, "cobres")
+
+
 class NarutoTableTest(NarutoSheetCase):
     """Uma mesa do Naruto: atributo cru + domínio, cast com controle, validate sem erro."""
 

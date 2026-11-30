@@ -771,7 +771,7 @@ def _quest_rewards(c: Campaign, rep: Report) -> None:
             floor = (lo + hi) // 2 if good and renome >= int(by_name.get("floor_from", 20)) else lo
             asked = str(q.get("reward_reason") or "").startswith(by_name.get("pc_discount_prefix") or "pedido do PC:")
             if paid > top or (paid < floor and not asked):
-                rep.error("QUEST_REWARD_NAME", f"contrato pelo nome de {named}: {paid} cobres fora de {floor}–{top} (faixa {lo}–{hi} "
+                rep.error("QUEST_REWARD_NAME", f"contrato pelo nome de {named}: {paid} {c.universe.money_label} fora de {floor}–{top} (faixa {lo}–{hi} "
                                                f"do rank {q['rank']}; renome {renome} e reputação {rp} na região do contratante: "
                                                f"prêmio {prem:.0%}{', piso no meio da faixa' if floor > lo else ''}). O reward_reason "
                                                f"não abre esse limite; abaixo do piso só quando o PC pede: reward_reason "
@@ -779,7 +779,7 @@ def _quest_rewards(c: Campaign, rep: Report) -> None:
                           f"quests/{qid}.json")
             continue
         if not lo <= paid <= hi and not q.get("reward_reason"):
-            rep.error("QUEST_REWARD", f"recompensa {paid} cobres fora da faixa {lo}–{hi} de uma quest {q['rank']} "
+            rep.error("QUEST_REWARD", f"recompensa {paid} {c.universe.money_label} fora da faixa {lo}–{hi} de uma quest {q['rank']} "
                                       f"(SM §24; justificar em 'reward_reason', ou 'reward.pending': true se o valor será acertado em cena)",
                       f"quests/{qid}.json")
 
@@ -1225,11 +1225,11 @@ def _prices(c: Campaign, rep: Report) -> None:
             rep.error("SCHEMA", f"{tag}: variation exige kind ∈ {kinds} e note", where)
         bounds = price_bounds(u, p["item"])
         if bounds and not bounds[0] <= p["price_copper"] <= bounds[1] and not justified:
-            rep.error("PRICE_RANGE", f"{tag}: {p['item']} a {p['price_copper']} cobres fora da faixa {bounds[0]:g}–{bounds[1]:g} "
+            rep.error("PRICE_RANGE", f"{tag}: {p['item']} a {p['price_copper']} {c.universe.money_label} fora da faixa {bounds[0]:g}–{bounds[1]:g} "
                                      f"(rules/economy.json; SM §24 — justificar em 'variation')", where)
         key = (p["item"], p["region"])
         if key in last and last[key] != p["price_copper"] and not justified:
-            rep.error("PRICE_DRIFT", f"{tag}: {p['item']} em {p['region']} mudou de {last[key]} para {p['price_copper']} cobres "
+            rep.error("PRICE_DRIFT", f"{tag}: {p['item']} em {p['region']} mudou de {last[key]} para {p['price_copper']} {c.universe.money_label} "
                                      f"sem causa (SM §24: preço registrado se mantém; região, evento ou raridade vão em 'variation')", where)
         last[key] = p["price_copper"]
 

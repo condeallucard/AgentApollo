@@ -94,6 +94,11 @@ class Universe:
         return order.index(rank) + 1
 
     @property
+    def money_label(self) -> str:
+        """O nome do dinheiro do estado nas mensagens (rules/economy.json#unit_label; sem ele, cobres, o do MT)."""
+        return self.rules("economy").get("unit_label") or "cobres"
+
+    @property
     def guild_ranks(self) -> list[str]:
         return list(self.rules("guild")["ranks"])
 

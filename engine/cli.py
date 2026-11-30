@@ -606,9 +606,9 @@ def cmd_domain(args) -> int:
         if args.turn:
             domain.attach_season(c, args.turn, plan)
         line = domain.treasury_line(c.load(f"world/domains/{args.domain}.json"), plan["record"]["tesouro_depois"])
-        return _out(args, True, plan, domain.season_text(plan) + f"\n   na prosa: {line}")
+        return _out(args, True, plan, domain.season_text(plan, c.universe.money_label) + f"\n   na prosa: {line}")
     r = domain.domain_report(c, args.domain)
-    return _out(args, True, r, domain.domain_text(r))
+    return _out(args, True, r, domain.domain_text(r, c.universe.money_label))
 
 
 def cmd_fame(args) -> int:
@@ -784,10 +784,10 @@ def _home_lines(u, item: str, table: int) -> list[str]:
         return [f"🏠 por mês ({entry['rate']:.0%} ao ano do imóvel; faixa {lo}–{hi}), {entry['advance_months']} mês adiantado; "
                 f"o que o dono pede vai em world/prices.json como {item} (economy.json#rent)"]
     rate = R.rent_rate(u, item)
-    out = [f"   faixa {lo}–{hi} cobres ({entry['table']})"]
+    out = [f"   faixa {lo}–{hi} {u.money_label} ({entry['table']})"]
     if rate is not None:
         rent = R.price_entry(u, f"aluguel_{item}")
-        out.append(f"🏠 aluguel: {round(table * rate / 12)} cobres/mês ({rate:.0%} ao ano; faixa {rent['range'][0]}–{rent['range'][1]}), "
+        out.append(f"🏠 aluguel: {round(table * rate / 12)} {u.money_label}/mês ({rate:.0%} ao ano; faixa {rent['range'][0]}–{rent['range'][1]}), "
                    f"{rent['advance_months']} mês adiantado; registre como aluguel_{item} (economy.json#rent)")
     return out
 
@@ -809,20 +809,20 @@ def cmd_price(args) -> int:
     practiced = sm_rules.practiced_prices(c, args.item, args.region) if c else []
     if table is None and not practiced:
         coins = u.rules("economy").get("coins", {})
-        anchor = " · ".join(f"{v['copper']:g} cobres ≈ {v['feel']}" for v in coins.values() if v.get("copper", 0) >= 1)
+        anchor = " · ".join(f"{v['copper']:g} {u.money_label} ≈ {v['feel']}" for v in coins.values() if v.get("copper", 0) >= 1)
         raise EngineError("UNKNOWN_ITEM", f"{args.item} sem preço de tabela nem praticado{' nesta campanha' if c else ''}: "
                                           f"ancore pela régua ({anchor}) e registre em world/prices.json (SM §24)")
     lines = []
     if table is not None:
         why = ([f"região {k}" for k in kinds] + [f"condição {x.get('id')}" for x in conds])
-        lines.append(f"💰 {args.item}: {table} cobres (rules/economy.json" + (f"; {', '.join(why)}" if why else "") + ")")
+        lines.append(f"💰 {args.item}: {table} {u.money_label} (rules/economy.json" + (f"; {', '.join(why)}" if why else "") + ")")
         lines += _home_lines(u, args.item, table)
     for p in practiced:
-        lines.append(f"📒 praticado em {p['region']}: {p['price_copper']} cobres ({p.get('turn')}; {p.get('basis')})"
+        lines.append(f"📒 praticado em {p['region']}: {p['price_copper']} {u.money_label} ({p.get('turn')}; {p.get('basis')})"
                      + (f" · variação {p['variation'].get('kind')}" if isinstance(p.get("variation"), dict) else ""))
     current = practiced[-1]["price_copper"] if practiced and (args.region or table is None) else table
     if practiced and args.region:
-        lines.append(f"➡️ preço vigente em {args.region}: {current} cobres (o registrado se mantém; mudar exige 'variation')")
+        lines.append(f"➡️ preço vigente em {args.region}: {current} {u.money_label} (o registrado se mantém; mudar exige 'variation')")
     data = {"item": args.item, "price_copper": current, "table_copper": table, "practiced": practiced,
             "region_kinds": kinds, "conditions": [x.get("id") for x in conds]}
     return _out(args, True, data, "\n".join(lines))

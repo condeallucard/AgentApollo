@@ -129,7 +129,7 @@ def _check_roll_refs(c: Campaign, turn: dict, rep: Report) -> None:
         reason = str(op.get("reason") or "")
         if (op.get("file") == pc_file and op.get("path") == "money.copper" and op.get("op") in ("inc", "set")
                 and isinstance(op.get("value"), (int, float)) and op["value"] > 0 and not reason):
-            rep.warn("MONEY_UNSOURCED", f"{where}: dinheiro do PC {'vira' if op.get('op') == 'set' else 'ganha'} {op['value']} cobres sem 'reason' (quest:<id>, venda:<item>, "
+            rep.warn("MONEY_UNSOURCED", f"{where}: dinheiro do PC {'vira' if op.get('op') == 'set' else 'ganha'} {op['value']} {c.universe.money_label} sem 'reason' (quest:<id>, venda:<item>, "
                                         f"negocio:<id>, roll:<id>…) — anti-inflação e anti-miséria pedem a conta (SM §24)")
         if not reason.startswith("roll:"):
             if (itype.startswith("combat.") and op.get("op") == "inc" and str(op.get("path", "")).endswith("stats.hp.current")

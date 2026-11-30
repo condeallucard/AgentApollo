@@ -25,42 +25,6 @@
 > TNS-08, 10, 11, 12 e SIM-03; a leva 163 corrigiu os LE-01 a 04 e fechou o 07; a 164, os LE-05 e 06. Segue o AM-07 (espera uma liquidação real); MED-01, TNS-20261114-01 e 02
 > fecharam na leva 171.
 
-### AM-20261111-07 · [DEV] Proposta aberta: suporte à custódia e prestação de contas na delegação
-
-Auditoria iniciada em 2026-11-11 · `piloto_mestre`, T000007 em diante · **observação e recomendação do
-Codex, não decisão de implementação do autor.**
-
-**Observado:** Bruno aceita contratar executor em nome de Ana, com doze cobres confiados, teto de
-dez para execução e dois de organização, pagamento só após limpeza/prova/contas, consulta antes de
-exceder e devolução do saldo. O Mestre grava objetivo, plano, intenção, evento e prazo; debita
-doze do PC. A custódia e as condições ficam nesses textos, sem saldo vinculado numérico separado.
-Isso é distinto de pagar uma compra ou remuneração já ganha.
-
-**Não confundir com erro do Mestre ao não creditar NPC:** `economy.json#npc_money.outside` manda
-debitar só o PC em pagamentos a NPC fora da bolsa. Reintroduzir saldo para todo NPC contrariaria
-essa decisão do autor. A questão é a verba que continua pertencendo/comprometida ao acordo, antes
-do gasto, e que precisa ser devolvida ou liquidada depois.
-
-**Esperado para avaliar:** consultar quanto resta, o que foi comprometido/pago e a quem pertence;
-ao prestar contas, conferir despesa efetiva + comissão + devolução contra o depósito e o teto. O
-Mestre precisa continuar capaz de delegar ações comuns sem um motor de ministério obrigatório.
-
-**Evidência:** operações e termos de T000007 no transcript/registro do piloto (tag `arquivo/playtest`, pasta
-`dev/playtest/auditoria_mestre_2026_11_11/`). A passagem de tempo
-final parou às 09:25 diante da consequência do furto, antes da busca agendada para a tarde. O laudo
-independente considera corretos o aceite e a persistência; não classificou ausência de candidato
-antes da hora como `SEM_SISTEMA` nem `SISTEMA_RASO`. A proposta é facilitar consultas e a prestação
-futura de contas. Não houve liquidação observada para provar insuficiência do procedimento atual.
-
-**Recomendação aberta:** avaliar uma representação pequena e consultável para custódia/compromisso,
-aproveitando estruturas existentes se bastarem, com origem, detentor, saldo, limites e liquidação.
-Não precisa começar por comando novo nem simular a carteira de todo comerciante. Medir se o
-suporte atual por fatos/objetivos já atende, ou quanto cálculo e memória fica exclusivamente com
-o GM; só então decidir se é padronização de condução ou lacuna do engine. Antes de criar recusa,
-testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
-Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
-objetivos e planos), operações de transferência e rotinas de execução de NPC.
-
 ### DEM-20261129-01 · [Design] O recado de NPC que engole a cena (dante T000218)
 
 2026-11-29 · dante_silbern T000218 · O PC responde por bilhete e manda a Frida ao palácio («vá logo e volte»); a ação do PC dura minutos, e a narração seguiu a ida e a volta dela até o fim da tarde (240 min), a falha que o autor viu ("responder alguém e passar 2h"). Esperado: a cena para depois da ação do PC; o resultado do recado chega como agendado (ou pela ordem delegada da leva 214, quando é compra), e o menu volta ao jogador. Medido (P-09, triagem.json): é 1 dos 31 turnos sociais de 2h+ nas 3 mesas; por palavra não se separa do turno legítimo, então a trava do engine (TIME_SWALLOWED) saiu por decisão do autor e o caso vai à condução. Suspeito: `.agents/skills/rpg-turn`, `policies/narration.md` (o recado e o pulo).
@@ -68,8 +32,3 @@ objetivos e planos), operações de transferência e rotinas de execução de NP
 ### DEM-20261129-03 · [Design] O floreio do jogador volta achatado (T-127, absorve o T-021)
 
 2026-11-29 · Demiurgus, pesquisa de storytelling (T-127) · O autor disse em 26/11 que falta o sentido épico e nostálgico. Das 11 peças de narração do NARUTO RPG (dm/NARRACAO.md), 6 já estão aqui e 4 não têm erro visto; a que sobra é "o estilo do jogador se amplifica": ação com floreio (heroico, frio, cômico) recebe o floreio de volta, em vez de uma batida neutra (tabletop-dm e Claude-Code-Game-Master, via NARUTO RPG REFERENCIAS.md ③). Aqui o registro épico (`policies/narration.md` §3) cobre o marco, mas não o floreio que o jogador escreve. Brecha: amplificar sempre infla a rotina em épico; vale só para o floreio escrito pelo jogador. Não medido por palavra: o Designer mede em turnos da don e da dante (entrada com floreio × narração neutra) antes de virar texto. A lista inteira está em `dev/demiurgus/naruto/triagem.json` (T-127, `lista`).
-
-### DEM-20261129-04 · [DEV] O engine diz "cobres" no Naruto, que conta em ryō
-
-2026-11-29 · Demiurgus, leva 224 (a ordem delegada em ryō) · O dinheiro do estado é `money.copper` em todo universo (o Naruto declara `economy.json#unit` = "ryo"), mas 21 linhas do engine escrevem a palavra "cobres" fixa. Algumas ficam no estado da mesa como texto: o fato e o `reason` da ordem delegada (`engine/turns.py` 974 e 988: "Ordem: … N cobres pagos"); outras o Mestre lê e repete: o `engine price` (`engine/cli.py` 787–825), o `QUEST_REWARD` e o `PRICE_RANGE` (`engine/sm_rules.py`), o dinheiro do recap (`engine/memory.py` 570). Sem mesa do Naruto, o erro ainda não apareceu em jogo. Esperado: o rótulo sai da unidade do universo (`economy.json#unit`, com o nome da moeda em `coins`), e o MT segue dizendo cobres. Suspeito: as 21 linhas (`grep -n cobres engine/*.py`); `engine/domain.py` usa o Ouro do SM §24 (`COPPER_PER_GOLD`), que é do MT.
-

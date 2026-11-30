@@ -971,7 +971,7 @@ def _order(c: Campaign, turn: dict, a) -> tuple:
     order = {"item": a.item, "name": a.description, "qty": a.qty, "to": to, "unit_copper": unit, "paid_copper": total, "pressa": a.pressa}
     turn.setdefault("state_changes", []).append(
         {"by": "gm", "op": "inc", "file": c.character_path(payer), "path": "money.copper", "value": -total,
-         "reason": f"ordem: {a.qty}× {a.description} ({a.item}, {unit} cobres, {basis}; pressa {a.pressa})"})
+         "reason": f"ordem: {a.qty}× {a.description} ({a.item}, {unit} {c.universe.money_label}, {basis}; pressa {a.pressa})"})
     if haste.get("instant"):  # só o universo que liga o nível (inerte no MT): chega no próprio turno
         turn["state_changes"].append(order_item_op(c, order))
         when = "no ato"
@@ -985,7 +985,7 @@ def _order(c: Campaign, turn: dict, a) -> tuple:
             s["at"] = at
         _world_op(turn, "agent_state/world.json", "scheduled", s)
         when = f"{_when(c.universe.calendar(), c.today(), s)} ({s['id']})"
-    turn.setdefault("facts", []).append({"statement": f"Ordem: {a.qty}× {a.description} para {to}, {total} cobres pagos por {payer}; "
+    turn.setdefault("facts", []).append({"statement": f"Ordem: {a.qty}× {a.description} para {to}, {total} {c.universe.money_label} pagos por {payer}; "
                                                       f"entrega {when}", "about": sorted({payer, to}), "tags": ["ordem"], "secret": False})
     return "facts", len(turn["facts"]) - 1, None
 

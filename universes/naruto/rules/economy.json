@@ -2,6 +2,7 @@
   "source": "NSM §36 (source/rules/ECONOMIA-E-MAPA.md)",
   "unit": "ryo",
   "unit_note": "o dinheiro do estado é inteiro em ryō (o campo de estado é money.copper em todo universo)",
+  "unit_label": "ryō",
   "coins": {
     "ryo": {
       "copper": 1,

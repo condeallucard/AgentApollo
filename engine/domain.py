@@ -192,9 +192,9 @@ def legitimacy(c: Campaign, trono, tratados=None) -> dict | None:
     return {"pontos": sum(insumos.values()), "de": t["max"], "insumos": insumos}
 
 
-def domain_text(r: dict) -> str:
+def domain_text(r: dict, label: str = "cobres") -> str:
     e = r["estacao"]
-    season = f"   estação: renda {e['renda_copper']} − despesa {e['despesa_copper']} = {e['saldo_copper']} cobres → tesouro {e['tesouro_apos_copper']}"
+    season = f"   estação: renda {e['renda_copper']} − despesa {e['despesa_copper']} = {e['saldo_copper']} {label} → tesouro {e['tesouro_apos_copper']}"
     label = {"instituicoes": "instituições"}
     charges = [f"{label.get(k, k)} {e[f'{k}_copper']}" for k in ("juros", "tributo", "projetos", "mesadas", "instituicoes", "garantia")
                if e[f"{k}_copper"]]
@@ -429,12 +429,12 @@ def treasury_line(d: dict, treasury: int | None = None) -> str:
             f"saldo {'+' if renda >= despesa else '−'}{_br(abs(renda - despesa))}/estação")
 
 
-def season_text(plan: dict) -> str:
+def season_text(plan: dict, label: str = "cobres") -> str:
     r = plan["record"]
     lines = [f"🏛️ Fechamento — {r['domain']} · {r['label']}",
              f"   renda {r['renda']} − despesa {r['despesa']} (declarada {r['despesa_declarada']} + juros {r['juros']} + tributo {r['tributo']}"
              f" + projetos {r['projetos_custo']} + mesadas {r['mesadas']} + instituições {r['instituicoes_custo']} + garantia {r['garantia']})"
-             f" = saldo {r['saldo']:+d} · tesouro {r['tesouro_antes']} → {r['tesouro_depois']} cobres"]
+             f" = saldo {r['saldo']:+d} · tesouro {r['tesouro_antes']} → {r['tesouro_depois']} {label}"]
     lines += [f"   ▶ {p}" for p in plan["pending"]]
     return "\n".join(lines)
 

@@ -312,7 +312,7 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                                  f"(rules/laws.json#transfer)", where)
         money = (ch.get("money") or {}).get("copper") if "money" in ch or ch.get("kind") == "pc" else 0
         if not isinstance(money, int):
-            rep.error("SCHEMA", "money.copper deve ser inteiro (cobres)", where)
+            rep.error("SCHEMA", f"money.copper deve ser inteiro ({c.universe.money_label})", where)
         elif money < 0:
             rep.error("MONEY_NEGATIVE", "dinheiro negativo", where)
         ab = ch.get("abilities", {})
