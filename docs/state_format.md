@@ -221,6 +221,22 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
 
 ---
 
+### O que só o universo liga (`engine/opt_in.py`; o Solo Leveling)
+
+Sem a chave nas regras do universo, estes campos são recusados no `validate`:
+
+- `world/locations/<id>.json#time_ratio` (o tempo dentro corre N vezes; o mundo anda minutos ÷ N, `local_clock.minutes`
+  guarda o de dentro; `rules/world.json#local_time.kinds`) e `#clock` (o relógio do lugar que o tick enche, com os campos
+  de `rules/world.json#clocked_places.required`; `closed: true` para de encher).
+- `world/board.json#<tabela>`: `[{id, day, category}]`, o fundo do dia por tabela e semente (`rules/world.json#daily_tables`,
+  comando `board`); escrito pelo engine.
+- `agent_state/world.json#scheduled[].recurring`: o agendado que volta (`rules/world.json#recurring`); escrito pelo tick.
+- `knowledge/_public.json`: o portador público; cada item leva `reach: {band, poster, origin, rank, renome, roll}` da rolagem
+  do `reach` (`rules/social.json#public_reach`).
+- ficha: `money.<carteira>` (`rules/economy.json#extra_currencies`); `stats.level`, `stats.xp`, `stats.attributes_base`,
+  `stats.points.{unspent, extra}` (`rules/progression.json#levels`); `stats.ceiling.{max, why}` (`rules/attributes.json#ceiling`).
+- turno: `local_time` (campo do engine) e `rolls[].{crit_from, reroll_of, bet, reach}`.
+
 ## `entities/characters/<id>.json` (WORLD STATE)
 
 ```json

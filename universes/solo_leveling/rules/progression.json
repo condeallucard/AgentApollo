@@ -1,0 +1,52 @@
+{
+  "source": "SL-RASCUNHO S10, S19 (decisão do autor, 29/11); dev/demiurgus/solo_leveling/triagem.json T-024. Funde por chave sobre a camada base: aqui só o que o SL muda ou acrescenta",
+  "xp": true,
+  "xp_note": "o Jogador do Sistema tem xp e nível (#levels); o caçador comum e a pessoa regular não: o rank deles é fixo no despertar (SL-RASCUNHO S19, fatos da obra) e só o redespertar o muda (rules/system.json#reawakening)",
+  "levels": {
+    "source": "NOVEL cap. 14 (5 pontos de status por nível; a missão dá 3) e SL-RASCUNHO S10, S19; a tabela de xp é rpg_adaptation (a obra não dá número)",
+    "who": "só o Jogador do Sistema: stats.level na ficha marca o Jogador, e só ele passa de 30 (rules/attributes.json#ceiling.leveled_max)",
+    "points_per_level": 5,
+    "xp": [0, 200, 420, 650, 900, 1170, 1460, 1780, 2120, 2490, 2890, 3320, 3790, 4290, 4830, 5420, 6050, 6740, 7480, 8280, 9140, 10070, 11080, 12170, 13340, 14610, 15980, 17460, 19060, 20790, 22650, 24660, 26830, 29180, 31720, 34460, 37420, 40610, 44060, 47790, 51810, 56150, 60840, 65910, 71380, 77290, 83670, 90560, 98010, 106050, 114740, 124120, 134250, 145190, 157010, 169770, 183550, 198440, 214520, 231880, 250630, 270880, 292750, 316370, 341880, 369430, 399190, 431330, 466040, 503520, 544000, 587720, 634940, 685940, 741020, 800500, 864740, 934120, 1009050, 1089980, 1177380, 1271770, 1373710, 1483810, 1602720, 1731140, 1869830, 2019620, 2181390, 2356100, 2544790, 2748570, 2968660, 3206350, 3463060, 3740300, 4039720, 4363100, 4712350, 5089540, 5496900, 5936850, 6412000, 6925160, 7479370, 8077920, 8724350, 9422500, 10176500, 10990820, 11870290, 12820110, 13845920, 14953790, 16150290, 17442510, 18838110, 20345360, 21973190, 23731250, 25629950, 27680550, 29895200, 32287020, 34870180, 37660000, 40673000, 43927040, 47441410, 51236920, 55336080, 59763170, 64544430, 69708190, 75285050, 81308060, 87812910, 94838140, 102425390, 110619620, 119469390, 129027140, 139349510, 150497670, 162537690, 175540910, 189584380, 204751330, 221131640, 238822370],
+    "xp_rule": "xp[n−1] é o xp mínimo do nível n (o nível 1 em 0); o nível é quantas entradas o xp da ficha alcança (engine/opt_in.py#check_levels, LEVEL_XP). A lista vai ao nível 150; passar dele pede estender a lista pela mesma fórmula",
+    "provisional": true,
+    "provisional_why": "a obra não dá xp por nível nem por abate. Curva: o nível n → n+1 custa 200 × 1,08^(n−1) xp (arredondado a 10), geométrica para o nível seguinte custar sempre mais que o abate do mesmo rank, sem teto",
+    "xp_by_kill": {
+      "source": "rpg_adaptation: a obra não dá xp por abate",
+      "provisional": true,
+      "by_rank": {"E": 10, "D": 40, "C": 160, "B": 640, "A": 2560, "S": 10240},
+      "boss_factor": 10,
+      "rule": "o Sistema dá o xp ao Jogador pelo monstro que ele mata ou ajuda a matar na luta (×4 por rank; o chefe vale boss_factor vezes o do rank dele); op inc stats.xp com reason 'abate:<rank>:<quantos>'. A massa conta pela contagem, sem ficha"
+    },
+    "campaign_measure": "medida (scratchpad, simulação de 23 dias: uma raide por dia de ~50 monstros e um chefe, no rank que o maior atributo do Jogador encara, A no máximo fora dos 3 portais S do período, 40% dos pontos no atributo principal): dia 1 nível 3, dia 3 ~54, dia 7 ~81, dia 23 ~98, o atributo principal perto de 230. Com metade das raides, ~nível 60–70. O Jogador passa do teto humano (30) na 1ª semana: é o desenho do autor (S19: 'tem de ser desequilibrado mesmo')",
+    "sheet_shape": {
+      "source": "engine/opt_in.py#check_levels (T-024)",
+      "level": "stats.level, inteiro ≥ 1",
+      "xp": "stats.xp, inteiro (o nível tem de bater com a tabela)",
+      "attributes_base": "stats.attributes_base: os mesmos sete atributos de stats.attributes (FOR, VIT, AGI, INT, PER, CAR, SOR), com o valor da criação; não muda depois",
+      "points": "stats.points.{unspent, extra}: unspent = os pontos ainda não gastos; extra = todo ponto de status que não veio do nível",
+      "equation": "soma(attributes − attributes_base) + points.unspent = 5 × (level − 1) + points.extra (LEVEL_POINTS)",
+      "extra_rule": "ponto de fora do nível entra em points.extra no mesmo turno, com o porquê na reason: 'missao_diaria:<dia>' (3, rules/system.json#daily_quest), 'missao_emergencia:<qual>' (10), 'recompensa:<qual>' (a Sorte dada pelo Sistema inclusive), 'treino:<arte>' (o +1 do relógio de treino do engine, que no Jogador também passa pelos pontos)"
+    }
+  },
+  "tutor": {
+    "source": "rpg_adaptation: chave que o engine lê em toda mudança de ficha (tutor.from_rank); a obra não tem tutor de rank",
+    "from_rank": "S",
+    "feat_required": "subir uma arte a S ou acima pede reason 'marco:<feito de demonstração>' (engine PROMOTION_FEAT)",
+    "without_tutor_days_factor": 1.5,
+    "tutor_bonus": ["vantagem no teste do feito de demonstração"]
+  },
+  "milestones": {
+    "source": "rpg_adaptation: os degraus de marco que o engine lê (trava de traço, reason 'marco:<degrau>:<feito>'), nas palavras do SL",
+    "menor": ["habilidade nova de rank baixo", "+1 atributo por treino focado"],
+    "medio": ["habilidade sobe de rank", "raide do rank seguinte limpa", "sombra promovida (rules/system.json#shadows.promotion)"],
+    "maior": ["Job Change (rules/system.json#class)", "reavaliação da Associação com rank novo", "raide S limpa"],
+    "supremo": ["Nível Nacional", "derrotar Monarca ou Governante", "peça do jogo dos Monarcas"],
+    "validation": "'matei 50 formigas' não é marco; 'limpei sozinho o portal A que a guilda não lotou' é"
+  },
+  "life_phases": {
+    "source": "rpg_adaptation: as fases que os multiplicadores da base leem (origem reencarnada, SL-RASCUNHO S12)",
+    "infancia": {"ages": [0, 12], "note": "antes do despertar comum"},
+    "adolescencia": {"ages": [12, 18], "note": "o despertar pode vir"},
+    "adulta": {"ages": [18, null], "note": "caçador, guilda, carreira"}
+  }
+}

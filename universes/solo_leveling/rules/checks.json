@@ -1,0 +1,309 @@
+{
+  "source": "SL-RASCUNHO S16, P10 (a Sorte); dev/demiurgus/solo_leveling/triagem.json T-027. Funde por chave sobre a camada base: aqui só o que o SL muda ou acrescenta",
+  "luck": {
+    "source": "SL-RASCUNHO S16 e P10 (decisão do autor, 29/11: OK nos quatro usos e no teto do crítico)",
+    "rule": "a Sorte (SOR) mexe só no que é do PC: a rolagem dele e o que ele recebe. Nunca no fato do mundo: oráculo, encontro, portal que surge, decisão ou reação de NPC (isso é Carisma)",
+    "option": "a Sorte é opção da sessão zero (adaptation/presets/sessao_zero_sl.json#session_zero.choices.sorte) e recompensa do Sistema (o ponto entra em progression.json#levels.sheet_shape.extra_rule); SOR 10, o valor de toda ficha, é sorte nenhuma",
+    "uses": {
+      "drop": "o drop do Sistema e a raridade dele são rolagem do PC (rules/system.json#shop.system_drop): o crítico pela Sorte sobe a raridade; caixa do Sistema inclusive",
+      "critico": "o crítico ampliado em todo teste do PC, Carisma inclusive (#critical_by_attribute)",
+      "rerrolagem": "N vezes por dia o PC rola de novo um dado dele, pelo engine (#rerolls_by_attribute; engine reroll)",
+      "condicao": "resistir a condição que pega ao acaso (veneno, maldição, paralisia, medo): o PC pode rolar a perícia #skills.sorte no lugar de Resistência ou Vontade (fonte: Shin Megami Tensei e Persona)",
+      "jogo_de_azar": "contra a banca a chance é da tabela (rules/economy.json#house_games); a Sorte entra só pela rerrolagem do dado da aposta (fonte: Fallout 3 e New Vegas)",
+      "fuga": "escapar de uma luta que vai mal: o PC pode rolar #skills.sorte contra a ameaça de quem o segura (fonte: Persona)"
+    },
+    "never": [
+      "oráculo",
+      "encontro aleatório",
+      "geração de portal",
+      "reação ou decisão de NPC"
+    ]
+  },
+  "critical_by_attribute": {
+    "source": "SL-RASCUNHO S16, P10 (o teto: crítico em 15–20 no máximo, decisão do autor); as faixas são rpg_adaptation",
+    "attribute": "SOR",
+    "bands": [
+      {
+        "min": 14,
+        "natural": 19
+      },
+      {
+        "min": 21,
+        "natural": 18
+      },
+      {
+        "min": 31,
+        "natural": 17
+      },
+      {
+        "min": 61,
+        "natural": 16
+      },
+      {
+        "min": 121,
+        "natural": 15
+      }
+    ],
+    "floor": 15,
+    "provisional": true,
+    "provisional_why": "a obra não tem Sorte (P9). As faixas seguem a régua do autor (S19): 14 é a primeira faixa de caçador (abaixo dela, sorte comum, nada); 21 a elite A; 31 o que só o Jogador e os Monarcas alcançam; depois dobra (61, 121) até o teto 15, 30% de crítico. Com a curva de progression.json#levels, o Jogador que põe a maior parte dos pontos na Sorte chega ao teto em ~1 semana; sem a regra do teto, Sorte 300 seria crítico em quase todo dado",
+    "note": "vale só para o PC e só na ficha que tem SOR (engine/opt_in.py#crit_from); SOR 10–13 = crítico só no 20"
+  },
+  "rerolls_by_attribute": {
+    "source": "rpg_adaptation, fonte: o talento Lucky do D&D 5e (3 pontos de sorte por descanso longo); SL-RASCUNHO S16 (OK do autor, 29/11)",
+    "attribute": "SOR",
+    "bands": [
+      {
+        "min": 14,
+        "per_day": 1
+      },
+      {
+        "min": 21,
+        "per_day": 2
+      },
+      {
+        "min": 26,
+        "per_day": 3
+      },
+      {
+        "min": 61,
+        "per_day": 4
+      },
+      {
+        "min": 121,
+        "per_day": 5
+      }
+    ],
+    "provisional": true,
+    "provisional_why": "o D&D dá 3 por descanso longo ao talento; aqui o 3 fica no teto humano (26–30, o S), e só o Jogador passa disso, até 5 no teto do crítico. Numa campanha de 23 dias: 23 a 115 rerrolagens, conforme a faixa",
+    "note": "a rerrolagem é do dado do PC, nunca do dado que já mexeu na ficha, no dano ou no que os outros sabem (engine REROLL_KIND); a cota zera por dia de jogo"
+  },
+  "threat_dc": {
+    "source": "rpg_adaptation: CD fixa pelo rank da ameaça na régua da base (a mesma escala de atributo 8–30, SL-RASCUNHO S19); rules/combat.json#monster_by_rank tira o ataque (CD padrão − 8) e o PV daqui",
+    "provisional": true,
+    "provisional_why": "a obra não dá número de monstro; vale a régua da base pela letra até o bench do SL; o Nível Nacional não é rank de ameaça (portal e monstro vão de E a S)",
+    "E": {
+      "standard": 10,
+      "boss": 12,
+      "hp": [
+        8,
+        20
+      ]
+    },
+    "D": {
+      "standard": 12,
+      "boss": 15,
+      "hp": [
+        20,
+        45
+      ]
+    },
+    "C": {
+      "standard": 15,
+      "boss": 18,
+      "hp": [
+        45,
+        90
+      ]
+    },
+    "B": {
+      "standard": 18,
+      "boss": 21,
+      "hp": [
+        90,
+        160
+      ]
+    },
+    "A": {
+      "standard": 21,
+      "boss": 25,
+      "hp": [
+        160,
+        300
+      ]
+    },
+    "S": {
+      "standard": 25,
+      "boss": 30,
+      "hp": [
+        300,
+        600
+      ]
+    }
+  },
+  "social_dc": {
+    "source": "SL-RASCUNHO P9 (o Carisma entra para o jogo social, sem a camada de corte de elite e profissional); as faixas são rpg_adaptation: 'range' = extra sem ficha (vs:<categoria>, o meio da faixa); 'training' = o ofício de quem tem ficha, somado ao 10 + mod",
+    "comum": {
+      "range": [
+        8,
+        10
+      ],
+      "training": 0,
+      "example": "pessoa regular, caçador, funcionário da Associação, dono de guilda"
+    },
+    "mente_treinada": {
+      "range": [
+        16,
+        18
+      ],
+      "training": 6,
+      "example": "interrogador, espião, quem é treinado contra manipulação"
+    },
+    "divino": {
+      "range": [
+        20,
+        30
+      ],
+      "training": 10,
+      "example": "Monarca ou Governante"
+    }
+  },
+  "contests": {
+    "source": "triagem T-033 (o pôquer é disputa, não jogo da casa; autor 29/11) e SL-RASCUNHO S17",
+    "rule": "os dois rolam d20 + mod do atributo do caso; quem age precisa SUPERAR o total do outro; empate segue 'tie'. Caso sem arte: 2+ faixas do atributo de distância é sem dado (rules/attributes.json#task_bands). A Sorte do PC entra só pelo crítico e pela rerrolagem (#luck)",
+    "poquer": {
+      "attributes": [
+        "CAR",
+        "PER"
+      ],
+      "rank": null,
+      "tie": "o pote se divide",
+      "effect": "quem vence leva o pote; a aposta é operação de dinheiro do turno",
+      "source": "SL-RASCUNHO S17 (Carisma no blefe, Percepção na leitura); 'tie' rpg_adaptation"
+    }
+  },
+  "skills": {
+    "source": "rpg_adaptation: a grade de perícias do engine (check --skill; etiqueta do menu) nos sete atributos do SL; a base não traz perícias. Percepção e Intuição em PER (o status do Sistema, anime); a Vontade em INT (a mente que segura a mana); a Sorte como perícia só nos usos de #luck.uses",
+    "atletismo": {
+      "name": "Atletismo",
+      "attribute": "FOR",
+      "verbs": "arrombar, erguer, empurrar, agarrar, escalar, nadar",
+      "arts": [
+        "espada"
+      ],
+      "resists_with": "atletismo",
+      "resists_choice": [
+        "acrobacia"
+      ]
+    },
+    "acrobacia": {
+      "name": "Acrobacia",
+      "attribute": "AGI",
+      "verbs": "equilibrar, saltar, rolar, cair sem se ferir, correr",
+      "arts": [
+        "espada"
+      ],
+      "resists_with": "acrobacia"
+    },
+    "furtividade": {
+      "name": "Furtividade",
+      "attribute": "AGI",
+      "verbs": "esconder-se, andar sem ruído, seguir sem ser visto, apagar a presença",
+      "arts": [],
+      "against": "pessoa",
+      "resists_with": "percepcao"
+    },
+    "maos_leves": {
+      "name": "Mãos Leves",
+      "attribute": "AGI",
+      "verbs": "furtar, abrir fechadura, truque de mãos, desarmar armadilha",
+      "arts": [],
+      "resists_with": "percepcao"
+    },
+    "resistencia": {
+      "name": "Resistência",
+      "attribute": "VIT",
+      "verbs": "aguentar dor, veneno, frio, fome, cansaço, bebida",
+      "arts": []
+    },
+    "investigacao": {
+      "name": "Investigação",
+      "attribute": "INT",
+      "verbs": "achar o detalhe, deduzir, examinar documento, aparelho ou corpo",
+      "arts": [],
+      "hidden_dc": "passive:<quem escondeu>:<ATR do jeito que escondeu>"
+    },
+    "conhecimento": {
+      "name": "Conhecimento",
+      "attribute": "INT",
+      "verbs": "lembrar, identificar monstro, portal, habilidade ou artefato",
+      "arts": [
+        "disciplina"
+      ]
+    },
+    "medicina": {
+      "name": "Medicina",
+      "attribute": "INT",
+      "verbs": "diagnosticar, tratar ferida, reconhecer doença ou veneno",
+      "arts": []
+    },
+    "percepcao": {
+      "name": "Percepção",
+      "attribute": "PER",
+      "verbs": "notar, ouvir, sentir mana, presença ou intenção de matar",
+      "arts": [],
+      "hidden_dc": "passive:<quem escondeu>:<ATR do jeito que escondeu>",
+      "resists_with": "furtividade"
+    },
+    "intuicao": {
+      "name": "Intuição",
+      "attribute": "PER",
+      "verbs": "ler a pessoa, perceber a mentira, medir a intenção",
+      "arts": [],
+      "against": "pessoa",
+      "social": true,
+      "resists_with": "enganacao",
+      "pc_declares": true
+    },
+    "persuasao": {
+      "name": "Persuasão",
+      "attribute": "CAR",
+      "verbs": "convencer, negociar, pedir, explicar para ganhar",
+      "arts": [],
+      "against": "pessoa",
+      "social": true,
+      "resists_with": "vontade"
+    },
+    "intimidacao": {
+      "name": "Intimidação",
+      "attribute": "CAR",
+      "verbs": "assustar, ameaçar, impor presença ou mana",
+      "arts": [],
+      "against": "pessoa",
+      "social": true,
+      "resists_with": "vontade"
+    },
+    "enganacao": {
+      "name": "Enganação",
+      "attribute": "CAR",
+      "verbs": "mentir, blefar, disfarçar a intenção ou o rank",
+      "arts": [],
+      "against": "pessoa",
+      "social": true,
+      "resists_with": "intuicao",
+      "listener": {
+        "confia": "advantage",
+        "neutro": "normal",
+        "contradiz": "disadvantage",
+        "sabe": "falls"
+      }
+    },
+    "vontade": {
+      "name": "Vontade",
+      "attribute": "INT",
+      "verbs": "resistir a medo, pressão de mana, tentação; a passiva resiste à Persuasão e à Intimidação",
+      "arts": []
+    },
+    "sorte": {
+      "name": "Sorte",
+      "attribute": "SOR",
+      "verbs": "escapar por um triz de condição que pega ao acaso, achar a brecha para fugir de uma luta que vai mal",
+      "arts": [],
+      "note": "só nos usos de #luck.uses (condicao, fuga); nunca no lugar do oráculo nem para mudar o que um NPC decide"
+    }
+  },
+  "social_dc_provisional": {
+    "provisional": true,
+    "why": "o engine pede a tabela (a categoria 'comum' é o padrão de toda ficha); sem camada de corte, ficam só a gente comum, a mente treinada contra manipulação e o divino; espera o OK do autor"
+  }
+}

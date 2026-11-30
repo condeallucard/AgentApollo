@@ -514,7 +514,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         if finish:
             used = finish()
             source = f"pool#{used[0]:04d}"
-        from .opt_in import crit_from  # a Sorte do PC alarga o crítico (checks.json:critical_by_attribute; sem ela, 20)
+        from .opt_in import crit_from  # a Sorte do PC alarga o crítico (rules/checks.json#critical_by_attribute; sem ela, 20)
 
         cf = crit_from(c, ch if is_pc else None)
         degree = R.degree(u, res["total"], dc, res["natural"], cf)
@@ -678,7 +678,7 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
                           log_id=log.get("id"), natural=res["natural"]))
     theirs, mine = rolls
     dc = theirs["total"] + 1
-    from .opt_in import crit_from  # a Sorte do PC também na disputa (checks.json:critical_by_attribute)
+    from .opt_in import crit_from  # a Sorte do PC também na disputa (rules/checks.json#critical_by_attribute)
 
     cf = crit_from(c, _who(c, actor, turn) if actor == c.meta.get("player_character") else None)
     degree = R.degree(u, mine["total"], dc, mine.pop("natural"), cf)

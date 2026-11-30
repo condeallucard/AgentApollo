@@ -1,0 +1,93 @@
+{
+  "id": "solo_leveling",
+  "name": "Solo Leveling — a era dos caçadores",
+  "module_version": 1,
+  "system": "Solo Leveling: o rascunho do autor (camada 1, source/RASCUNHO.md) sobre o anime oficial até o fim da 2ª temporada e, depois dele, a manhwa (Demiurgus, triagem de 29–30/11)",
+  "language": "pt-BR",
+  "attributes": [
+    "FOR",
+    "VIT",
+    "AGI",
+    "INT",
+    "PER",
+    "CAR",
+    "SOR"
+  ],
+  "attribute_aliases": {
+    "CON": "INT",
+    "FORCA": "FOR",
+    "VITALIDADE": "VIT",
+    "AGILIDADE": "AGI",
+    "INTELIGENCIA": "INT",
+    "PERCEPCAO": "PER",
+    "CARISMA": "CAR",
+    "SORTE": "SOR"
+  },
+  "attribute_aliases_note": "o papel do engine → o atributo do SL (o mecanismo de papéis do engine, T-034 da triagem do Naruto): os cinco status do Sistema no anime (Força, Vitalidade, Agilidade, Inteligência, Percepção) mais o Carisma (P9) e a Sorte (P10) do projeto; CON → INT porque a magia do caçador sai da Inteligência (o papel do recurso); Sorte 10 em toda ficha é sorte nenhuma (rules/checks.json#critical_by_attribute começa acima)",
+  "resource": {
+    "label": "mana"
+  },
+  "ranks": [
+    "E",
+    "D",
+    "C",
+    "B",
+    "A",
+    "S",
+    "NAC"
+  ],
+  "guild_ranks": [
+    "E",
+    "D",
+    "C",
+    "B",
+    "A",
+    "S"
+  ],
+  "max_reincarnated_per_campaign": 1,
+  "turn_size_cap": {
+    "default": 16000,
+    "creation": 32000,
+    "source": "rpg_adaptation (o teto do engine)"
+  },
+  "rules_dir": "rules",
+  "policies": {},
+  "policies_note": "sem policies/*.md: o que é do SL mora nos JSON, lido sob demanda pelo 📇; a conduta e o conteúdo de toda mesa são o AGENTS.md §13",
+  "canon_dir": "canon",
+  "adaptation_dir": "adaptation",
+  "templates_dir": "templates",
+  "presets": {
+    "sessao_zero_sl": "adaptation/presets/sessao_zero_sl.json",
+    "sessao_zero_sl_entre": "adaptation/presets/sessao_zero_sl_entre.json",
+    "sessao_zero_sl_depois": "adaptation/presets/sessao_zero_sl_depois.json"
+  },
+  "authority": "Hierarquia de fontes: 1) project = o rascunho do autor (source/RASCUNHO.md, decisões de 29/11; vence sempre); 2) obra = o anime oficial até o fim da S2 e, depois dele, a manhwa (a novel onde a manhwa cala), só onde o projeto não fala; 3) rpg_interpretation = lacuna preenchida (preços reais de Seul, outros RPGs), marcada. O engine daqui vence: o que contradiz o engine saiu (dev/demiurgus/solo_leveling/triagem.json).",
+  "source_siglas": {
+    "project": [
+      "SL-RASCUNHO",
+      "SL-CAN"
+    ],
+    "obra": [
+      "ANIME",
+      "MANHWA",
+      "NOVEL",
+      "OBRA"
+    ],
+    "rpg_interpretation": [
+      "SL-RASCUNHO",
+      "SL-CAN",
+      "ANIME",
+      "MANHWA",
+      "NOVEL",
+      "OBRA",
+      "RPG",
+      "SEUL",
+      "D&D",
+      "SMT",
+      "FALLOUT"
+    ]
+  },
+  "source_documents": [
+    "source/RASCUNHO.md"
+  ]
+}

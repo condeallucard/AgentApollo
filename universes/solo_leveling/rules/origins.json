@@ -1,0 +1,51 @@
+{
+  "source": "SL-RASCUNHO D2, D8, P6, P7, S12 (T-029, T-035): funde por chave sobre universes/_base/rules/origins.json; a origem de fora e o patrono Sistema",
+  "existing_character_paths": {
+    "source": "SL-RASCUNHO S12 (T-029, autor 29/11: entra): o fragmento de alma, PC de outra obra (o caso do autor: um Jogador do Sistema que era o Alucard, renascido)",
+    "home": "a origem de fora mora na CAMPANHA (config.background.soul e a ficha do PC), nunca no universo: nada dela entra em canon/ nem em rules/, e ninguém do mundo reconhece o personagem nem a obra",
+    "rule": "personagem de outra obra: o GM pesquisa a obra-fonte, PERGUNTA primeiro qual caminho, propõe o build passo a passo e explica a equivalência mecânica; vale com qualquer tipo de PC (Jogador do Sistema, caçador, pessoa regular)",
+    "paths": {
+      "1_fragmento_de_alma": "renasce no mundo dos caçadores com a alma desse personagem: o poder e a essência dele, com a jornada de reaprender",
+      "2_recriacao_nativa": "nasce no mundo dos caçadores com a ESSÊNCIA dele (personalidade, filosofia, estilo) reconstruída com o despertar e o Sistema daqui",
+      "3_hibrido": "alma nativa com um traço que emula UM poder dele"
+    },
+    "golden_rule": "a essência acima da conveniência mecânica; o poder da obra de lá é justo do cânone de lá, sem nerf, e o mundo daqui não o copia",
+    "soul_echo": {
+      "source": "SL-RASCUNHO S12; rpg_adaptation (o eco de alma do engine)",
+      "state": "config.background.soul = {name, work, voice, kind}",
+      "kinds": {
+        "alma": "a alma anterior era esse personagem (caminho 1): a vida de antes e os domínios são os dele",
+        "inspirada": "alma própria com a personalidade tirada desse personagem: a vida de antes é a do PC"
+      },
+      "default_kind": "alma",
+      "rule": "as falas do PC e as opções do menu saem nessa voz, sem etiqueta; a voz guia como o PC diz e faz o que o jogador escolhe, nunca o faz agir sozinho; [Antecedente: <nome>] marca só a fala que só ele diria"
+    },
+    "canon_in_sheet": "o poder de outra obra guarda em abilities.traits[].canon (ou heritage[].canon) a remissão à obra; o que a ficha resumiu e a obra mostra, o GM completa em jogo, só o que a obra mostra"
+  },
+  "patron": {
+    "source": "SL-RASCUNHO D2, D8, P6, P7 (T-035, autor 29/11)",
+    "what": "o Sistema: a interface que escolheu o Jogador, lê o personagem e lhe dá missões, recompensas, loja e nível; é o único patrono do mundo (P6)",
+    "who_has": "só o Jogador do Sistema (sessão zero, tipo_de_pc jogador). O caçador despertado comum e a pessoa regular não têm patrono (P7): vale _base#patron.no_patron, o poder vem do despertar e do treino",
+    "modes": {
+      "source": "SL-RASCUNHO D8; o modo é escolha da sessão zero (adaptation/presets/sessao_zero_sl.json#session_zero.choices.modo_do_sistema)",
+      "canonico": {"counterpart": "investidor", "rule": "o Sistema com agenda, como na obra: missão, prazo e, se a mesa escolheu, a penalidade da missão diária (P5, opção de mesa); a bênção grande vem com a agenda dele, negociada na hora"},
+      "graca_livre": {"counterpart": "graca_livre", "rule": "overpower sem penalidade: só jogar e ter vantagem; nada que o Sistema faz puxa trama (nem missão com prazo, nem convocação, nem gancho): o que puxa história é NPC por vontade"}
+    },
+    "design": {
+      "who": "o Sistema é fixo (P6): o jogador não inventa o patrono; escolhe o modo (canonico ou graca_livre) e a presença, e o GM preenche config.patron com o Sistema (counterpart pelo modo)",
+      "inspired_by_existing_figure": "o Sistema da obra (anime e manhwa): janelas, missão diária, loja, recompensa; o GM respeita o cânone dele"
+    },
+    "dials": {
+      "presence_form": {
+        "source": "SL-RASCUNHO S8–S10 (a interface do Sistema); rpg_adaptation: o Sistema não tem corpo, a forma de cada presença é a janela",
+        "distante": "só nos marcos e na quase-morte a janela aparece sozinha; no resto ela só abre quando o PC chama status, inventário ou loja, sem comentário",
+        "ativo": "a janela com aviso abre sozinha nos momentos relevantes (missão, recompensa, nível, perigo), em texto curto; sem voz",
+        "presente": "a janela responde quando o PC a chama (também em pensamento) e avisa por gatilho; o texto dela tem tom próprio e pode comentar. Nunca corpo em cena; calada fora do gatilho e nunca no fecho da cena (patron.closing)"
+      },
+      "counterpart": {
+        "graca_livre": "o Sistema dá porque dá: sem fatura, sem penalidade, sem agenda (modo graça livre)",
+        "investidor": "o Sistema tem agenda (modo canônico): a bênção grande vem com missão ou condição dita na hora, nunca retroativa"
+      }
+    }
+  }
+}

@@ -1,0 +1,404 @@
+{
+ "category": "world",
+ "description": "Os lugares do SL que o engine precisa (a cadeia distrito → cidade → país → mundo das faixas de alcance, social.json#public_reach); o resto do mundo nasce na campanha",
+ "defaults": {
+  "confidence": "obra"
+ },
+ "entries": [
+  {
+   "id": "loc_mundo",
+   "type": "location",
+   "kind": "mundo",
+   "parent": null,
+   "name": "O mundo",
+   "confidence": "project",
+   "summary": "A Terra da era dos caçadores: os portais surgem no mundo inteiro desde o primeiro despertar; a campanha pode ir a qualquer país (D4).",
+   "source": [
+    "SL-RASCUNHO D1, D4"
+   ]
+  },
+  {
+   "id": "loc_coreia",
+   "type": "location",
+   "kind": "territorio",
+   "parent": "loc_mundo",
+   "name": "Coreia do Sul",
+   "summary": "O país da obra: a Associação Coreana de Caçadores certifica, mede e administra os portais; cerca de dez caçadores rank S na era do Jinwoo.",
+   "facts": [
+    {
+     "claim": "O Jinwoo é anunciado como o 10º caçador rank S da Coreia",
+     "source": "ANIME S2 ep. 7",
+     "confidence": "obra"
+    }
+   ],
+   "source": [
+    "OBRA",
+    "ANIME S1 ep. 1"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "loc_seul",
+   "type": "location",
+   "kind": "cidade",
+   "parent": "loc_coreia",
+   "name": "Seul",
+   "summary": "A capital, onde a obra acontece; 25 distritos.",
+   "source": [
+    "ANIME S1 ep. 1"
+   ],
+   "confidence": "obra",
+   "facts": [
+    {
+     "claim": "o gerador de portais de fundo é o de Seul (rules/world.json#daily_tables)",
+     "source": "SL-RASCUNHO S7 Q3",
+     "confidence": "project"
+    }
+   ]
+  },
+  {
+   "id": "loc_jeju",
+   "type": "location",
+   "kind": "ilha",
+   "parent": "loc_coreia",
+   "name": "Ilha de Jeju",
+   "summary": "Tomada pelas formigas depois da ruptura de um portal S anos antes da história; a ilha está fechada, e as Associações da Coreia e do Japão tentaram retomá-la em operações (a 4ª é a do anime).",
+   "facts": [
+    {
+     "claim": "A operação de Jeju é conjunta com a Associação do Japão",
+     "source": "ANIME S2 ep. 8",
+     "confidence": "obra"
+    }
+   ],
+   "source": [
+    "ANIME S2 ep. 8"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "loc_japao",
+   "type": "location",
+   "kind": "territorio",
+   "parent": "loc_mundo",
+   "name": "Japão",
+   "summary": "Vizinho e rival; a Associação do Japão vai a Jeju na 4ª operação; na manhwa, a crise de Tóquio vem vários meses depois de Jeju.",
+   "source": [
+    "ANIME S2 ep. 8",
+    "MANHWA arco da crise do Japão"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "loc_eua",
+   "type": "location",
+   "kind": "territorio",
+   "parent": "loc_mundo",
+   "name": "Estados Unidos",
+   "summary": "Terra do primeiro portal S (Kamish, costa oeste) e dos caçadores de Nível Nacional Thomas Andre e Christopher Reed.",
+   "source": [
+    "MANHWA cap. 135"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "loc_seul_jongno",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Jongno (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_jung",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Jung (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_yongsan",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Yongsan (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_seongdong",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Seongdong (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_gwangjin",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Gwangjin (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_dongdaemun",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Dongdaemun (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_jungnang",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Jungnang (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_seongbuk",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Seongbuk (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_gangbuk",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Gangbuk (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_dobong",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Dobong (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_nowon",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Nowon (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_eunpyeong",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Eunpyeong (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_seodaemun",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Seodaemun (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_mapo",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Mapo (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_yangcheon",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Yangcheon (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_gangseo",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Gangseo (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_guro",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Guro (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_geumcheon",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Geumcheon (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_yeongdeungpo",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Yeongdeungpo (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_dongjak",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Dongjak (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_gwanak",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Gwanak (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_seocho",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Seocho (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_gangnam",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Gangnam (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_songpa",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Songpa (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_seul_gangdong",
+   "type": "location",
+   "kind": "distrito",
+   "parent": "loc_seul",
+   "name": "Gangdong (Seul)",
+   "summary": "Distrito de Seul; o portal do quadro do dia vira lugar no distrito que o dado der (rules/portals.json#where.seoul_districts).",
+   "source": [
+    "RPG: os 25 distritos reais de Seul"
+   ],
+   "confidence": "rpg_interpretation"
+  }
+ ]
+}

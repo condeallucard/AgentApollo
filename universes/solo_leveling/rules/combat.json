@@ -1,0 +1,41 @@
+{
+  "source": "rpg_adaptation: a régua de combate do engine (a do MT), que o S19 adota",
+  "monster_by_rank": {
+    "source": "rpg_adaptation: os números de monstro do MT pelo mesmo rank de letra (ataque = CD padrão da ameaça − 8, rules/checks.json#threat_dc); o PV do monstro sai do threat_dc.<rank>.hp",
+    "provisional": true,
+    "provisional_why": "a obra não dá número de monstro; vale a régua do MT até o bench do SL; se o threat_dc do SL mudar, o ataque acompanha",
+    "E": {"attack": 2, "damage": "1d6", "ac": 11},
+    "D": {"attack": 4, "damage": "1d8+2", "ac": 13},
+    "C": {"attack": 7, "damage": "2d8+3", "ac": 15},
+    "B": {"attack": 10, "damage": "3d10+4", "ac": 17},
+    "A": {"attack": 13, "damage": "5d10+5", "ac": 19},
+    "S": {"attack": 17, "damage": "8d10+8", "ac": 22}
+  },
+  "weapon_damage": {
+    "source": "rpg_adaptation: o dado de arma do engine (o do MT)",
+    "desarmado": "1",
+    "adaga": "1d4",
+    "espada_curta": "1d6",
+    "cajado": "1d6",
+    "arco": "1d6",
+    "espada": "1d8",
+    "lanca": "1d8",
+    "machado": "1d10",
+    "montante": "2d6",
+    "improvisada": "1d4",
+    "plus": "mod(FOR) (ou AGI em arma leve e à distância)",
+    "improvised_note": "arma improvisada: sem o bônus nem o dano extra do rank da classe"
+  },
+  "sword_rank_extra_damage": {
+    "source": "rpg_adaptation: paridade com rules/ranks.json#spell_damage (dado da arma + extra ≈ o feitiço do mesmo rank), a escada do MT pelos ranks do SL",
+    "provisional": true,
+    "provisional_why": "a obra não dá número; C 2d8 e B 3d8 dividem o degrau avançado do MT",
+    "E": "0",
+    "D": "1d8",
+    "C": "2d8",
+    "B": "3d8",
+    "A": "7d8",
+    "S": "11d8",
+    "NAC": "narrative"
+  }
+}

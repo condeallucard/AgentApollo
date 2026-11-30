@@ -540,6 +540,12 @@ class OptInTest(UniverseMechanicsCase):
         self.assertNotIn("LEVEL_POINTS", codes)
         self.edit("npc_bruno", lambda ch: ch["stats"]["attributes"].update(FOR=33))
         self.assertIn("ATTRIBUTE_CEILING", validate_campaign(self.c).codes())
+        self.edit("npc_bruno", lambda ch: ch["stats"].update(level=2))  # o nível de NPC não abre o teto do Jogador
+        self.assertIn("ATTRIBUTE_CEILING", validate_campaign(self.c).codes())
+        self.edit("npc_bruno", lambda ch: ch["stats"].pop("level"))
+        self.edit(PC, lambda ch: (lv(ch, 9, 8, bump=35, extra=3), ch["stats"]["attributes_base"].update(FOR=31)))
+        self.assertIn("ATTRIBUTE_CEILING", validate_campaign(self.c).codes())  # a base nasce no teto humano
+        self.edit(PC, lambda ch: lv(ch, 9, 8, bump=35, extra=3))
         self.edit("npc_bruno", lambda ch: ch["stats"].update(ceiling={"max": 35, "why": "Monarca (teste)"}))
         self.assertNotIn("ATTRIBUTE_CEILING", validate_campaign(self.c).codes())
 

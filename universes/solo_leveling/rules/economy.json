@@ -1,0 +1,418 @@
+{
+  "source": "SL-RASCUNHO S20 (economia em won, autor 29/11) sobre _base/rules/economy.json (funde por chave: só o que o SL muda ou acrescenta)",
+  "unit": "won",
+  "unit_note": "o dinheiro do estado é inteiro em won (o campo de estado é money.copper em todo universo; só o rótulo muda). O ouro do Sistema é outra carteira (extra_currencies.ouro), sem câmbio",
+  "unit_label": "won",
+  "orders": {
+    "source": "SL-RASCUNHO S5 (teto de 10 dias para tudo, autor 29/11) e princípio de ritmo, P4 e P8 (pressa paga; o instantâneo só no SL); triagem T-001 e T-008",
+    "provisional": true,
+    "provisional_note": "a forma é do autor (S5: compra comum em horas, obra em dias, teto 10 dias); os cortes em won e o fator do instantâneo não têm fonte. Os cortes caem entre os preços de Seul de #items: até 1 mi o dia a dia (comida, roupa, táxi), até 100 mi a compra comum grande (carro até o Genesis, móveis, equipamento), até 2 bi o apartamento e o carro de luxo, até 40 bi o prédio comercial de Gangnam (16–40 bi), acima disso a obra (prédio novo) no teto. O instantâneo a ×2: 'pagar um pouco a mais' (autor, P8), acima do urgente (×1,5 por metade do prazo)",
+    "lead_by_price": [
+      {
+        "max_copper": 1000000,
+        "hours": 1
+      },
+      {
+        "max_copper": 100000000,
+        "hours": 4
+      },
+      {
+        "max_copper": 2000000000,
+        "days": 1
+      },
+      {
+        "max_copper": 40000000000,
+        "days": 5
+      },
+      {
+        "days": 10
+      }
+    ],
+    "haste": {
+      "instantaneo": {
+        "instant": true,
+        "price_factor": 2
+      }
+    },
+    "note": "o prazo sai do custo sem a pressa (unidade × quantidade), nunca da conta do PC (AGENTS §13.5). Instantâneo: o item entra no inventário de quem recebe no próprio turno, sem agendado. Normal e urgente vêm da base. A entrega chega no fluxo, jogando o que for: nada de skip até ela"
+  },
+  "crystals": {
+    "source": "NOVEL cap. 1 e 24 (E: 'menos de cem mil won'; C: de 'vários milhões' a 'mais de dez milhões'); curva ×10 por rank: SL-RASCUNHO S20 (autor 29/11); triagem T-019",
+    "by_rank": {
+      "E": 50000,
+      "D": 500000,
+      "C": 5000000,
+      "B": 50000000,
+      "A": 500000000,
+      "S": 5000000000
+    },
+    "provisional": true,
+    "provisional_note": "B, A e S: a obra não dá número; saem da curva ×10 decidida pelo autor. E e C fecham com a obra; D é o meio da curva",
+    "rule": "won por cristal de mana na venda, pelo rank do monstro; o preço é da tabela e do mercado, nunca da conta de quem vende. O imposto (#sale_tax) sai na venda"
+  },
+  "raid_haul": {
+    "source": "NOVEL cap. 24–25 (uma raide C: 49 cristais C avaliados em 'pouco mais de 300 milhões' brutos); curva ×10 por rank: SL-RASCUNHO S20; triagem T-019",
+    "by_rank": {
+      "E": 3000000,
+      "D": 30000000,
+      "C": 300000000,
+      "B": 3000000000,
+      "A": 30000000000,
+      "S": 300000000000
+    },
+    "provisional": true,
+    "provisional_note": "C é a obra (300 mi brutos; os 49 cristais pela tabela dão 245 mi, o resto é material e drop); E e D descem e B, A e S sobem pela curva ×10 do cristal, sem número na obra. A raide A a 30 bi fica perto do prédio de 30 bi do Jinho (S20)",
+    "rule": "o saque esperado de uma raide inteira do portal daquele rank, bruto, em won. É a régua do leilão do direito (lance mínimo 1/3) e do bônus de ruptura (1×) em portals.json; o saque que sai de fato vem do que se mata e se colhe, rolado"
+  },
+  "sale_tax": {
+    "source": "NOVEL cap. 25 (40% para quem vende sozinho, 10% para guilda, porque a guilda se mobiliza quando a Associação chama; o Jinwoo vende ~300 mi e fica com ~180 mi); SL-RASCUNHO S20 (autor 29/11); triagem T-019",
+    "solo": 0.4,
+    "guild": 0.1,
+    "rule": "o imposto sai na venda do que a raide traz (cristal, material, drop físico): 40% de quem vende sozinho (autônomo, Jogador solo), 10% da guilda. Recusar um pedido da Associação não tira os 10% (S20)"
+  },
+  "raid_split": {
+    "source": "NOVEL cap. 2 e 24 (divisão igual; diária de 2 mi em dinheiro ao caçador fraco do grupo do Hwang Dongsuk); SL-RASCUNHO S20, 3ª rodada (autor 29/11: diária ×10 por rank; o Jogador solo fica com tudo); triagem T-019",
+    "rule": "o saque líquido (depois do #sale_tax) se divide em partes iguais entre quem entrou na raide. O carregador e o minerador contratados recebem a diária e ficam fora da divisão. O grupo pode combinar outra divisão antes (na dungeon dupla cada um ficou com o que pegou, cap. 2): decisão dos NPCs. O Jogador do Sistema que vai solo fica com o saque inteiro, menos os 40% de quem vende sozinho",
+    "hired_daily_by_rank": {
+      "E": 2000000,
+      "D": 20000000,
+      "C": 200000000,
+      "B": 2000000000,
+      "A": 20000000000,
+      "S": 200000000000
+    },
+    "hired_daily_note": "diária de carregador e minerador pelo rank de quem é contratado (a obra: caçador E, 2 mi pelo dia, numa raide C); paga por quem contrata, por dia de trabalho: numa campanha de 23 dias, até 23 vezes a quem trabalha todo dia. Quem contrata e por quanto é decisão do NPC",
+    "provisional": true,
+    "provisional_note": "E é a obra; D e C pela curva ×10 do autor; B, A e S sem número na obra (×10 por rank, autor)"
+  },
+  "items": {
+    "source": "SEUL: preços reais de Seul, 2024–2026 (numbeo.com, média de usuários; mbiz.heraldcorp.com/KB; asiae.co.kr; koreatimes.co.kr; koreajoongangdaily.com; koreaherald.com; wageindicator.org; biz.newdaily.co.kr; vida noturna por guia de balada, anedótico), do SL-RASCUNHO S20; onde a obra dá número, a obra (NOVEL). Fonte de fora marcada (camada 3); triagem T-020",
+    "refeicao_barata": {
+      "category": "comida",
+      "range": [
+        12000,
+        12000
+      ],
+      "base": 12000,
+      "source": "SEUL: numbeo.com"
+    },
+    "jantar_a_dois": {
+      "category": "comida",
+      "range": [
+        90000,
+        90000
+      ],
+      "base": 90000,
+      "source": "SEUL: numbeo.com"
+    },
+    "cafe": {
+      "category": "comida",
+      "range": [
+        5400,
+        5400
+      ],
+      "base": 5400,
+      "source": "SEUL: numbeo.com; NOVEL cap. 25 (menos de 10 mil)"
+    },
+    "chope": {
+      "category": "comida",
+      "range": [
+        5000,
+        5000
+      ],
+      "base": 5000,
+      "source": "SEUL: numbeo.com"
+    },
+    "metro": {
+      "category": "transporte",
+      "range": [
+        1550,
+        1550
+      ],
+      "base": 1550,
+      "source": "SEUL: numbeo.com (a passagem)"
+    },
+    "taxi_bandeirada": {
+      "category": "transporte",
+      "range": [
+        4800,
+        4800
+      ],
+      "base": 4800,
+      "source": "SEUL: numbeo.com (mais ~800 por quilômetro)"
+    },
+    "hotel_5_estrelas_noite": {
+      "category": "hospedagem",
+      "range": [
+        330000,
+        330000
+      ],
+      "base": 330000,
+      "source": "SEUL: por noite"
+    },
+    "hotel_signiel_noite": {
+      "category": "hospedagem",
+      "range": [
+        800000,
+        1000000
+      ],
+      "base": 900000,
+      "source": "SEUL: por noite"
+    },
+    "hospital_quarto_individual_dia": {
+      "category": "saude",
+      "range": [
+        210000,
+        320000
+      ],
+      "base": 265000,
+      "source": "SEUL: por dia (2021). A obra diz 'milhões de won por mês' pela mãe internada (NOVEL cap. 1; outro resumo diz 'centenas de milhares'): conflito, vale o real"
+    },
+    "room_salon_pessoa": {
+      "category": "vida_noturna",
+      "range": [
+        150000,
+        500000
+      ],
+      "base": 325000,
+      "source": "SEUL: por pessoa; a noite cheia passa de 1 mi (guia de balada, anedótico)"
+    },
+    "camarote_balada_gangnam": {
+      "category": "vida_noturna",
+      "range": [
+        350000,
+        1000000
+      ],
+      "base": 675000,
+      "source": "SEUL: por noite (guia de balada, anedótico)"
+    },
+    "carro_avante": {
+      "category": "veiculo",
+      "range": [
+        24000000,
+        32000000
+      ],
+      "base": 28000000,
+      "source": "SEUL"
+    },
+    "carro_genesis_g80": {
+      "category": "veiculo",
+      "range": [
+        60000000,
+        87000000
+      ],
+      "base": 73500000,
+      "source": "SEUL"
+    },
+    "carro_mercedes_classe_s": {
+      "category": "veiculo",
+      "range": [
+        154000000,
+        154000000
+      ],
+      "base": 154000000,
+      "source": "SEUL"
+    },
+    "carro_maybach": {
+      "category": "veiculo",
+      "range": [
+        317000000,
+        407000000
+      ],
+      "base": 362000000,
+      "source": "SEUL"
+    },
+    "carro_lamborghini_revuelto": {
+      "category": "veiculo",
+      "range": [
+        883000000,
+        883000000
+      ],
+      "base": 883000000,
+      "source": "SEUL"
+    },
+    "apartamento_seul_medio": {
+      "category": "imovel",
+      "range": [
+        1640000000,
+        1640000000
+      ],
+      "base": 1640000000,
+      "source": "SEUL: KB, 2026 (média de Seul)"
+    },
+    "apartamento_gangnam_medio": {
+      "category": "imovel",
+      "range": [
+        1980000000,
+        1980000000
+      ],
+      "base": 1980000000,
+      "source": "SEUL: KB, 2026 (média de Gangnam)"
+    },
+    "cobertura_hannam": {
+      "category": "imovel",
+      "range": [
+        17500000000,
+        19000000000
+      ],
+      "base": 18250000000,
+      "source": "SEUL: Hannam The Hill, recorde de abril de 2026"
+    },
+    "predio_comercial_gangnam": {
+      "category": "imovel",
+      "range": [
+        16000000000,
+        40000000000
+      ],
+      "base": 28000000000,
+      "source": "SEUL: vendas de 2025–2026; a obra dá o prédio de 30 bi que o Jinho oferece (S20)"
+    },
+    "aluguel_casa_simples_semana": {
+      "category": "aluguel",
+      "range": [
+        115000,
+        115000
+      ],
+      "base": 115000,
+      "source": "NOVEL cap. 25 (500 mil por mês, a casa da família do Jinwoo) × 12 / 52"
+    },
+    "aluguel_one_room_semana": {
+      "category": "aluguel",
+      "range": [
+        160000,
+        460000
+      ],
+      "base": 310000,
+      "source": "SEUL: one-room ou officetel, 0,7–2 mi por mês × 12 / 52"
+    },
+    "aluguel_apartamento_3q_semana": {
+      "category": "aluguel",
+      "range": [
+        460000,
+        920000
+      ],
+      "base": 690000,
+      "source": "SEUL: apartamento de 3 quartos, 2–4 mi por mês × 12 / 52"
+    },
+    "caucao_one_room": {
+      "category": "aluguel",
+      "range": [
+        5000000,
+        20000000
+      ],
+      "base": 12500000,
+      "source": "SEUL: o depósito do one-room, 5–20 mi, à vista na entrada e devolvido na saída"
+    }
+  },
+  "acquisitions": {
+    "source": "SL-RASCUNHO S4 e S5 (compra rápida, teto de 10 dias) com os preços SEUL de #items; triagem T-020 e T-008",
+    "items": [
+      "carro_avante",
+      "carro_genesis_g80",
+      "carro_mercedes_classe_s",
+      "carro_maybach",
+      "carro_lamborghini_revuelto",
+      "apartamento_seul_medio",
+      "apartamento_gangnam_medio",
+      "cobertura_hannam",
+      "predio_comercial_gangnam"
+    ],
+    "rule": "compra de carro, imóvel ou prédio é ordem delegada (turn add ordem): preço de #items ou o praticado no lugar, prazo de #orders.lead_by_price pelo custo, nunca pela conta do PC. Obra nova (prédio que ainda não existe) não tem preço de tabela: ancore pelo prédio comercial e registre em world/prices.json; o prazo é o teto de 10 dias"
+  },
+  "rent": {
+    "source": "SL-RASCUNHO S20 (a conta por dia ou semana, nunca por mês) com os preços SEUL e NOVEL de #items; triagem T-020",
+    "per": "semana",
+    "items": [
+      "aluguel_casa_simples_semana",
+      "aluguel_one_room_semana",
+      "aluguel_apartamento_3q_semana",
+      "caucao_one_room"
+    ],
+    "rule": "aluguel por semana, pago adiantado: cada semana é um agendado (📅) que debita quem aluga no turno em que dispara; numa campanha de 23 dias, 3 a 4 cobranças. O caução sai uma vez, à vista, na entrada. Hotel e hospital, por dia (#items). Conversão do mensal real: × 12 / 52"
+  },
+  "income_per_week": {
+    "source": "SEUL: wageindicator.org e koreatimes.co.kr (mensal e anual convertidos: mês × 12 / 52, ano / 52); triagem T-020",
+    "salario_minimo": 500000,
+    "salario_medio_liquido": 1060000,
+    "engenheiro_samsung": 3040000,
+    "medico": 5480000,
+    "note": "a renda da pessoa comum por semana (2,16 mi, 4,6 mi por mês; 158 mi e 285 mi por ano): a régua do que o NPC sem rank ganha e do que o PC pobre sente. Numa campanha de 23 dias, 3 pagamentos. Leitura: a diária de 2 mi do caçador E é ~1 mês de salário mínimo"
+  },
+  "contracts": {
+    "source": "SL-RASCUNHO S15 e S20, 3ª rodada (autor 29/11: a oferta é do dono da guilda e é criativa; cânone: as guildas disputam o Jinwoo depois do Rank S, sem valor na obra); triagem T-021",
+    "pieces": {
+      "acoes": "percentual da guilda (ações), com o que isso dá: voto e parte do lucro",
+      "fortuna": "parte da fortuna do dono, à vista ou em bens (prédio, carro, imóvel de #items)",
+      "semanal": "quantia fixa: o dono pensa por mês e paga por semana na proporção (mensal × 12 / 52), cada parcela um agendado de 7 em 7 dias que credita o PC; numa campanha de 23 dias, 3 parcelas",
+      "raide": "parte do saque das raides em que o PC entra pela guilda (o imposto da guilda é 10%, #sale_tax)",
+      "luvas": "quantia à vista na assinatura"
+    },
+    "rule": "a oferta é decisão do dono da guilda (papel NPC, rpg-npc-act): ele monta uma ou várias peças pelo que quer do PC e pelo que tem (a fortuna e a guilda da ficha), sabendo do PC só o que lhe chegou (social.json#public_reach). Nenhum número fixo nesta tabela. Sem obrigação: nenhuma cota de oferta, nenhuma multa na recusa; a oferta nasce da vontade do NPC. O que se paga com data vai pela agenda (#orders, T-001)"
+  },
+  "extra_currencies": {
+    "ouro": {
+      "label": "ouro do Sistema",
+      "source": "NOVEL cap. 22–31 (o ouro da dungeon instantânea, cap. 24, e da venda de drop na Loja: três Molares de Cérbero a 150 mil cada, cap. 29; nenhum câmbio ouro↔won); SL-RASCUNHO S9 (autor 29/11: sem câmbio, e a ponte do item materializado); triagem T-023",
+      "rule": "segunda carteira em money.ouro, só do Jogador do Sistema. Não existe câmbio ouro↔won. O drop físico (cristal, material) vende por won no mercado; o drop do Sistema vende à Loja por ouro (o catálogo é rules/system.json#shop). O item do Sistema materializado é objeto do mundo: vai ao mercado em won como qualquer objeto, e o preço é do comprador (papel NPC: o leilão, a guilda, o colecionador), nunca de tabela de câmbio. A obra: a Knight Killer, 2,8 mi de ouro na Loja, avaliada em ~100 mi de won no Leilão dos Caçadores. O laço comprar com ouro e vender por won se freia pelo mercado como NPC (quem compra, quanto e quantas vezes), nunca por regra"
+    }
+  },
+  "house_games": {
+    "source": "rpg_adaptation: a chance e o pagamento de cassino real, no d100 do engine (win_pct inteiro, d100 ≤ win_pct ganha; payout é o líquido por 1 apostado). Conta: roleta europeia, cor ou par/ímpar 18/37 = 48,6% → 49, paga 1:1 (casa 2,7%, aqui 2%); dúzia 12/37 = 32,4% → 32, paga 2:1 (casa 2,7%, aqui 4%); dados (craps, linha de passe) 244/495 = 49,3% → 49, paga 1:1 (casa 1,4%, aqui 2%); blackjack ganha ~42%, empata ~8,5% (devolve, fora do d100), perde ~49%, com o 3:2 a casa leva ~0,5% com a estratégia básica e ~2% sem ela → 49 a 1:1 (o jogador médio, 2%); bacará, sem o empate, banca 50,7% paga 0,95 (comissão de 5%; casa 1,06%) → 51 a 0,95 (aqui 0,55%), jogador 49,3% → 49 a 1:1 (casa 1,24%, aqui 2%). SL-RASCUNHO S17 (autor 29/11); triagem T-033",
+    "roleta_cor": {
+      "name": "Roleta (cor ou par/ímpar)",
+      "win_pct": 49,
+      "payout": 1
+    },
+    "roleta_duzia": {
+      "name": "Roleta (dúzia)",
+      "win_pct": 32,
+      "payout": 2
+    },
+    "dados": {
+      "name": "Dados (linha de passe)",
+      "win_pct": 49,
+      "payout": 1
+    },
+    "blackjack": {
+      "name": "Blackjack",
+      "win_pct": 49,
+      "payout": 1
+    },
+    "bacara_banca": {
+      "name": "Bacará (banca)",
+      "win_pct": 51,
+      "payout": 0.95
+    },
+    "bacara_jogador": {
+      "name": "Bacará (jogador)",
+      "win_pct": 49,
+      "payout": 1
+    },
+    "note": "fora: a roleta no número pleno (1/37 paga 35:1), que o d100 não guarda sem dar ou tirar muita vantagem (3 vira +8% ao jogador, 2 vira −28%). Onde: casa noturna ou bar com apostas e jogos (S17). A chance da tabela não muda pela Sorte: ela entra só pela rerrolagem do PC (checks.json#rerolls_by_attribute). O pôquer e todo jogo de jogador contra jogador não é jogo da casa: é disputa (checks.json#contests), teste oposto contra o NPC. A casa reage a quem ganha demais pelo dono (limite de mesa, convite a sair, segurança, entrada barrada): papel NPC (rpg-npc-act), como no cassino real; nenhuma regra corta o ganho"
+  },
+  "npc_money": {
+    "weighs_copper": 100000,
+    "provisional": true,
+    "weighs_note": "SEUL: um dia de salário mínimo (2,16 mi por mês ≈ 72 mil por dia, wageindicator.org) arredondado; a base dá 300 em cobre do MT, que em won seria troco. Pendência do autor (o valor em won)",
+    "source": "rpg_adaptation (Demiurgus, leva B): o limiar em won de quando o dinheiro dado a um NPC fora da bolsa do PC pesa e vira decisão dele"
+  },
+  "coins": {
+    "cafe": {
+      "copper": 5400,
+      "feel": "um café em Seul"
+    },
+    "refeicao": {
+      "copper": 12000,
+      "feel": "uma refeição barata"
+    },
+    "diaria_minima": {
+      "copper": 72000,
+      "feel": "um dia de salário mínimo"
+    },
+    "diaria_e": {
+      "copper": 2000000,
+      "feel": "a diária de um caçador E"
+    }
+  },
+  "coins_source": "SEUL: numbeo.com e wageindicator.org (as âncoras de preço do UNKNOWN_ITEM; nenhuma é ouro do Sistema); NOVEL cap. 24 (a diária)"
+}

@@ -354,7 +354,7 @@ def _check_skip_past_desire(c: Campaign, turn: dict, rep: Report) -> None:
 def _check_skip_flows(c: Campaign, turn: dict, rep: Report) -> None:
     """Turno que anda 1+ dia processa todos os fluxos (gm/time_and_world.md, Time skip; decisão do autor, 2026-10-31)."""
     per_day = int(c.universe.calendar()["minutes_per_day"])
-    from .opt_in import turn_world_minutes  # dentro do lugar de tempo rápido, o mundo anda menos (world.json:local_time)
+    from .opt_in import turn_world_minutes  # dentro do lugar de tempo rápido, o mundo anda menos (rules/world.json#local_time)
 
     days = turn_world_minutes(turn) // per_day
     if not days or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):

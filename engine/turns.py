@@ -251,7 +251,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
                                    --refused "<limite:id|barreira:E…|resposta>|<o que negou>" (repete; negativa da dádiva viva, origins.json#patron.gift)
   know <quem> <crença> --source …  --about --via --confidence --secret --false --fact --label <rótulo> (o npc cita @<rótulo>)
                                    --event E… (o que viu) --limit <portador>:<traço>:<limite> (o fato de UM limite de poder de outra obra)
-                                   --reach r<n> (no portador _public: a faixa da rolagem do engine reach; social.json:public_reach)
+                                   --reach r<n> (no portador _public: a faixa da rolagem do engine reach; rules/social.json#public_reach)
                                    retirar (só meta.retcon): set knowledge_changes '{"holder": "npc_x", "retract": "K…", "reason": "retcon:<motivo>"}' --append
   fact <afirmação>                 --about --tags --by --domain --secret
   rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <outro nome do PC, ou o verdadeiro> --as-why <conta do grupo com título> --since <dia|-N|"-4 anos"> (antigo) --peso notavel|extraordinario (prazo ÷2, ÷4)

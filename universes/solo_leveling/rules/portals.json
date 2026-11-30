@@ -1,0 +1,349 @@
+{
+  "source": "SL-RASCUNHO S7 (portais: direitos, leilão, quem fecha, ruptura; decisões do autor de 29/11) e S20 (economia, 2ª e 3ª rodadas). O engine lê rules/world.json; este arquivo é o que o Mestre e o World fazem com o que ele gera",
+  "principle": {
+    "source": "SL-RASCUNHO S7 (autor 29/11: 'portal não é trama')",
+    "rule": "o portal não puxa história: o PC olha o celular quando quer, vê a lista e vai ou não vai. O que puxa é NPC por vontade (guilda ou Associação que quer o PC num portal, papel NPC). A lista existe antes de o PC olhar (tabela e dado do engine) e a verdade escondida de cada portal se grava na criação do lugar, nunca depois de o PC olhar (AGENTS §8)"
+  },
+  "place": {
+    "source": "SL-RASCUNHO S7 Q2 (T-010, autor 29/11); o relógio de 7 dias e o fechamento ~1 hora depois do chefe: MANHWA (Dungeon break, fan wiki; conferir o capítulo)",
+    "when": "só vira lugar (world/locations, kind 'portal') o portal em que alguém com ficha mexe: entra, compra o direito, vigia, contém a ruptura. O resto é fundo em world/board.json#portais_seul (engine board), sem entidade; os de fora de Seul que ninguém toca não existem como lugar",
+    "id": "loc_portal_<id da linha do board> (SEL<dia>-<n>); o S da Coreia e a ruptura de fundo: loc_portal_<id do agendado>",
+    "parent": "o distrito de Seul (where.seoul_districts) ou a região da Coreia (where.korea) onde abriu",
+    "fields": {
+      "rank_apparent": "o rank que a Associação mediu: a categoria da linha do board (o S da Coreia: S). É o que o celular mostra e o que o leilão usa",
+      "rank_real": "o rank dos monstros. Igual ao aparente, salvo Vermelho ou aparelho falho (hidden_truth)",
+      "rights_owner": "id da guilda, do NPC ou do PC dono dos direitos; 'associacao' para E e D e para o C–S ainda no leilão (auction)",
+      "red": "true ou false, rolado na criação (hidden_truth.red)",
+      "measure_day": "o dia absoluto em que a Associação mediu o portal (o dia da linha do board; o S e a ruptura: o dia do agendado)",
+      "measure_faulty": "true ou false: o aparelho daquele dia era o falho (hidden_truth.faulty_device)",
+      "time_ratio": "só no Vermelho: 24 (red)",
+      "clock": "{name: 'ruptura', segments: 7, filled: <hoje − measure_day>, cadence_days: 1, next_tick_day: <amanhã>, on_complete: 'o portal rompe e os monstros saem'}: enche no dia measure_day + 7, quer o PC jogue ou não",
+      "closed": "true quando o portal fecha (abaixo)"
+    },
+    "close": "morto o chefe, o portal fica aberto ~1 hora e fecha: o Mestre agenda 1 hora (schedule com --at, o evento do fechamento) e, no evento, grava closed: true (o relógio para). A pedra de essência e o cristal se colhem antes do fechamento (MANHWA, fan wiki)",
+    "break": "relógio cheio = ruptura: o tick grava o evento e a consequência devida (CONSEQ_<lugar>_<dia>); o World diz quem vai conter (Associação e guildas, papel NPC) e o vetor da notícia; consequência natural, nunca punição; sem multa nem cassação a ninguém (SL-RASCUNHO S7 Q5)"
+  },
+  "hidden_truth": {
+    "source": "SL-RASCUNHO S7 Q7, Q8 (T-013, autor 29/11: Vermelho 1 em 10, 'mundo quente'; medida errada tem que ter); o aparelho falho: NOVEL cap. 57; o Vermelho disfarçado: ANIME S2 ep. 1–2",
+    "when": "tudo se rola pelo engine (engine roll, com --why e o turno) no turno em que o portal vira lugar, e se grava nele antes de narrar; nunca depois de o PC olhar, nunca pela escolha do Mestre",
+    "faulty_device": {
+      "chance": "1 em 15 por dia de medida",
+      "roll": "o primeiro portal medido no dia D que vira lugar rola 1d15 ('aparelho da Associação no dia D'); 1 = falho. O resultado vale para todos os portais medidos em D: o segundo lugar do mesmo dia lê measure_faulty do primeiro (procure world/locations por measure_day D) e não rola",
+      "effect": "rank_real = rank_apparent um rank acima (1d2: 2) ou abaixo (1d2: 1), entre E e S",
+      "effect_provisional": true,
+      "effect_why": "a obra só diz que o aparelho falhou e que a Associação cancelou os direitos de todos os portais que ele mediu (NOVEL cap. 57); a direção e o tamanho do erro não estão nela: um rank, a direção pelo dado",
+      "discovered": "quando o erro aparece (alguém entra e vê, ou o portal rompe acima do medido), a Associação cancela os direitos de todos os portais medidos em D (NOVEL cap. 57); o reembolso a obra não diz: é decisão da Associação como NPC",
+      "count_23_days": "1 em 15 dos dias em que algum portal vira lugar: ~1 a 2 numa campanha de 23 dias, se o PC toca portais quase todo dia"
+    },
+    "red": {
+      "chance": "1 em 10 dos portais de rank aparente B, A ou S que viram lugar",
+      "roll": "1d10 na criação ('Vermelho?'); 1 = Vermelho. Grava red: true, time_ratio: 24. De fora não se vê: o celular, a medida e os NPCs o tratam como portal comum até alguém entrar",
+      "disguise": "o Vermelho tem rank_real um acima do aparente (S fica S)",
+      "disguise_provisional": true,
+      "disguise_why": "a obra diz que o Vermelho se disfarça de rank menor (o do Kim Chul parecia B e tinha o Baruka, chefe de nível S; o da Han Song-yi parecia C, ANIME S2 ep. 1–2) mas não dá a distância; um rank é o mínimo que esconde. O Vermelho que parece C fica de fora desta tabela (só B+ aparente rola): decisão do autor se quiser",
+      "count_23_days": "~48 B e ~21 A no board em 23 dias: ~7 Vermelhos em Seul se todos virassem lugar; na mesa, ~1 a cada 10 portais B+ em que o PC ou alguém com ficha entra"
+    }
+  },
+  "red": {
+    "source": "SL-RASCUNHO S7 Q6, Q7 (T-014, autor 29/11: dois relógios, ×24); ANIME S2 ep. 1–2 (o Vermelho do Kim Chul: gelo, fome, elfos do gelo, Baruka; 3 de 12 voltaram; fora, o Baek Yoonho veio e ninguém entrou)",
+    "sealed": "ao entrar o grupo, a entrada se fecha: ninguém de fora entra nem ajuda, nem um S; a mana é cortada, então de fora nada se mede",
+    "exits": "sai-se só de três jeitos: matando o chefe, morrendo todos, ou pela ruptura (o relógio do lugar, que corre no tempo do mundo: 7 dias de fora = 168 dias dentro)",
+    "time": "time_ratio 24: 1 hora do mundo = 1 dia dentro. O engine conta o turno pelo lugar onde o PC o começou e anda o mundo ÷ 24 (rules/world.json#local_time); o tempo de dentro só enche o local_clock do lugar",
+    "inside_clock": "dentro, o relógio de cena só serve a fome, frio e cansaço (local_clock.minutes); nada do mundo dispara pelo relógio de dentro: agenda, iniciativa de NPC e relógios de fora andam só os minutos do mundo",
+    "ratio_note": "as fontes divergem (1 h fora = 1 dia dentro: beebom.com; 'uma semana dentro, poucas horas fora': gamerant.com); o autor fixou ×24 (29/11)"
+  },
+  "double": {
+    "source": "SL-RASCUNHO S7 Q7 e S14 (T-015, autor 29/11); ANIME S1 ep. 1 (o Duplo: morto o chefe, o portal não fecha e revela a segunda dungeon)",
+    "rule": "o Portal Duplo nunca sai da tabela nem de dado de portal: é a porta do Sistema (o redespertar como o do Jinwoo, montado pelo Arquiteto) e só existe pela escolha da sessão zero (adaptation/, T-031). Fora dela, é rumor entre caçadores: o Mestre nunca cria um lugar Duplo nem o revela num portal comum"
+  },
+  "where": {
+    "source": "rpg_adaptation: 'fora da Coreia, pela população' (SL-RASCUNHO S20, 2ª rodada) aplicado também dentro dela; população real arredondada (KOSIS, registro de 2024, de memória; conferir)",
+    "provisional": true,
+    "provisional_why": "os pesos são a população real das regiões (conferir os números no KOSIS); a obra não diz onde os portais nascem ('sem padrão')",
+    "korea": {
+      "roll": "1d100",
+      "note": "Jeju fica de fora: a ilha está fechada desde a ruptura S das formigas (fictionhorizon.com); o S de Seul cai em 28–46 (~18%)",
+      "table": [
+        {
+          "range": [
+            1,
+            27
+          ],
+          "region": "Gyeonggi",
+          "pop_mi": 13.69
+        },
+        {
+          "range": [
+            28,
+            46
+          ],
+          "region": "Seul",
+          "pop_mi": 9.33
+        },
+        {
+          "range": [
+            47,
+            52
+          ],
+          "region": "Busan",
+          "pop_mi": 3.27
+        },
+        {
+          "range": [
+            53,
+            58
+          ],
+          "region": "Gyeongsang do Sul",
+          "pop_mi": 3.23
+        },
+        {
+          "range": [
+            59,
+            64
+          ],
+          "region": "Incheon",
+          "pop_mi": 3.02
+        },
+        {
+          "range": [
+            65,
+            69
+          ],
+          "region": "Gyeongsang do Norte",
+          "pop_mi": 2.53
+        },
+        {
+          "range": [
+            70,
+            74
+          ],
+          "region": "Daegu",
+          "pop_mi": 2.36
+        },
+        {
+          "range": [
+            75,
+            78
+          ],
+          "region": "Chungcheong do Sul",
+          "pop_mi": 2.13
+        },
+        {
+          "range": [
+            79,
+            82
+          ],
+          "region": "Jeolla do Sul",
+          "pop_mi": 1.79
+        },
+        {
+          "range": [
+            83,
+            85
+          ],
+          "region": "Jeolla do Norte",
+          "pop_mi": 1.74
+        },
+        {
+          "range": [
+            86,
+            88
+          ],
+          "region": "Chungcheong do Norte",
+          "pop_mi": 1.59
+        },
+        {
+          "range": [
+            89,
+            91
+          ],
+          "region": "Gangwon",
+          "pop_mi": 1.52
+        },
+        {
+          "range": [
+            92,
+            94
+          ],
+          "region": "Daejeon",
+          "pop_mi": 1.44
+        },
+        {
+          "range": [
+            95,
+            97
+          ],
+          "region": "Gwangju",
+          "pop_mi": 1.4
+        },
+        {
+          "range": [
+            98,
+            99
+          ],
+          "region": "Ulsan",
+          "pop_mi": 1.1
+        },
+        {
+          "range": [
+            100,
+            100
+          ],
+          "region": "Sejong",
+          "pop_mi": 0.39
+        }
+      ]
+    },
+    "seoul_districts": {
+      "roll": "1d25",
+      "note": "distrito uniforme: a obra não dá preferência; o portal do board vira lugar no distrito que o dado dá",
+      "list": [
+        "Jongno",
+        "Jung",
+        "Yongsan",
+        "Seongdong",
+        "Gwangjin",
+        "Dongdaemun",
+        "Jungnang",
+        "Seongbuk",
+        "Gangbuk",
+        "Dobong",
+        "Nowon",
+        "Eunpyeong",
+        "Seodaemun",
+        "Mapo",
+        "Yangcheon",
+        "Gangseo",
+        "Guro",
+        "Geumcheon",
+        "Yeongdeungpo",
+        "Dongjak",
+        "Gwanak",
+        "Seocho",
+        "Gangnam",
+        "Songpa",
+        "Gangdong"
+      ]
+    }
+  },
+  "s_korea": {
+    "source": "SL-RASCUNHO S20, 2ª rodada (T-012, autor 29/11); portal S = estado de emergência, evacuação se preciso (tvtropes.org, fictionhorizon.com); Jeju (S rompido anos antes, fictionhorizon.com)",
+    "rule": "o engine agenda o S (rules/world.json#recurring s_coreia) e, no dia, o World cria o lugar (place, where.korea) com o relógio de 7 dias. Se a Associação lota a raide antes da ruptura é fato do mundo: o World consulta o oráculo uma vez, com a faixa pelo estado (quantos caçadores S e A livres na Coreia, a convocação aceita ou recusada, outro S aberto) e o --why; NÃO = ninguém entra e o portal rompe quando o relógio enche (catástrofe de fundo, consequência, nunca punição); SIM = a raide entra no prazo que o World agenda, e o resultado é dela (check pela ficha de quem lidera, ou oráculo se ninguém tem ficha)",
+    "count_23_days": "3 a 4 na Coreia (1º em 1d7, depois a cada 1d3+4)"
+  },
+  "s_outside_korea": {
+    "source": "SL-RASCUNHO S20, 2ª rodada (T-012: 'fora da Coreia, pela população do país'); população: ONU, World Population Prospects 2024 (mundo ~8,2 bi; Índia ~1,45 bi; China ~1,41 bi; EUA ~345 mi; Coreia ~51,7 mi), os outros arredondados de memória, conferir",
+    "status": "não vai ao engine nesta leva: fica como texto para o World, com a recomendação",
+    "why_not_recurring": "proporcional à Coreia (1 a cada ~6 dias para 51,7 mi), o intervalo de cada país é 6 × 51,7 ÷ população dias: abaixo de 1 dia nos maiores (Índia 0,21; China 0,22; EUA 0,9), e o agendado recorrente não volta em menos de 1 dia; uma regra por país seriam dezenas de agendados disparando pendência ao World todo dia numa mesa que joga na Coreia",
+    "count": "fora da Coreia, ~26 S por dia no mundo, ~600 numa campanha de 23 dias",
+    "by_country": [
+      {
+        "country": "Índia",
+        "pop_mi": 1451,
+        "interval_days": 0.21,
+        "in_23_days": 108
+      },
+      {
+        "country": "China",
+        "pop_mi": 1419,
+        "interval_days": 0.22,
+        "in_23_days": 105
+      },
+      {
+        "country": "EUA",
+        "pop_mi": 345,
+        "interval_days": 0.9,
+        "in_23_days": 26
+      },
+      {
+        "country": "Indonésia",
+        "pop_mi": 283,
+        "interval_days": 1.1,
+        "in_23_days": 21
+      },
+      {
+        "country": "Paquistão",
+        "pop_mi": 251,
+        "interval_days": 1.24,
+        "in_23_days": 19
+      },
+      {
+        "country": "Nigéria",
+        "pop_mi": 233,
+        "interval_days": 1.33,
+        "in_23_days": 17
+      },
+      {
+        "country": "Brasil",
+        "pop_mi": 212,
+        "interval_days": 1.46,
+        "in_23_days": 16
+      },
+      {
+        "country": "Rússia",
+        "pop_mi": 145,
+        "interval_days": 2.14,
+        "in_23_days": 11
+      },
+      {
+        "country": "México",
+        "pop_mi": 131,
+        "interval_days": 2.37,
+        "in_23_days": 10
+      },
+      {
+        "country": "Japão",
+        "pop_mi": 124,
+        "interval_days": 2.5,
+        "in_23_days": 9
+      },
+      {
+        "country": "o resto do mundo",
+        "pop_mi": 3516,
+        "interval_days": 0.09,
+        "in_23_days": 261
+      }
+    ],
+    "world_until_decided": "o S de fora da Coreia só entra na mesa quando alguém com ficha o toca (notícia que o PC procura, NPC que viaja, guilda estrangeira): o World pergunta ao oráculo se há um S aberto naquele país agora, com a faixa pela linha do país (intervalo ≤ 1 dia: certo; 1–3 dias: provavel; acima: incerto) e cria o lugar pela regra place",
+    "recommendation": "se o autor quiser o fundo do mundo no celular, a forma que o engine já tem é uma segunda tabela diária (rules/world.json#daily_tables) 's_mundo' com count ~26 por dia e os pesos pela população de by_country, keep_days 7. Fica para o autor porque o número que a regra dele dá (~600 S no mundo por campanha, um por dia nos EUA) pesa a obra, onde o S é catástrofe nacional"
+  },
+  "auction": {
+    "source": "SL-RASCUNHO S7 Q4 e S20, 3ª rodada (T-016, autor 29/11: lance mínimo 1/3; revenda livre); direitos vendidos e os altos quase todos reservados pelas guildas grandes: NOVEL cap. 57; preço C: MANHWA cap. 35–37, ANIME S1 ep. 10",
+    "ranks": [
+      "C",
+      "B",
+      "A",
+      "S"
+    ],
+    "min_bid": "1/3 do saque esperado do rank aparente: rules/economy.json#raid_haul.by_rank.<rank_apparent> ÷ 3 (a Associação vende pelo que mediu)",
+    "who_wins": "cada guilda dá lance pela vontade e pela bolsa dela (papel NPC: o quanto quer o portal e o que tem); o maior lance leva. Duas guildas que querem o mesmo portal sem o PC presente: disputa marcada pelo npc_contest (rules/social.json#npc_contest: agendado com --contest e os dois lados), nunca o Mestre escolhendo. O PC autônomo pode dar lance (Q4)",
+    "owner_at_creation": "o portal do board que vira lugar: dono já decidido é fato do mundo; o World consulta o oráculo 'o direito já foi vendido?' (linha de dias anteriores: provavel; do dia: incerto) e, se SIM, qual guilda pelo estado (território, interesse, bolsa); NÃO = rights_owner 'associacao', leilão aberto",
+    "resale": "revenda livre, sem teto: negociação com o NPC comprador, que paga pelo que quer (papel NPC). Âncora da obra: o Jinwoo pediu 300 mi por portal C e fechou três por 600 mi, com os iguais no mercado ~70 mi mais baratos; a Tigre Branco pagou acima para acertar contas com quem espionava (MANHWA cap. 37, ANIME S1 ep. 10)",
+    "e_d": "E e D não vão a leilão: a Associação os fecha com caçadores independentes e contratados (rights_owner 'associacao'; pouco lucro). O PC entra como contratado, com a diária de rules/economy.json",
+    "owner_at_creation_provisional": "as chances do oráculo (provavel nos dias anteriores, incerto no dia) são rpg_adaptation: a obra não diz quanto do quadro já tem dono"
+  },
+  "break_bonus": {
+    "source": "SL-RASCUNHO S7 Q5 e a guarda (T-017, autor 29/11: bônus em dinheiro, 1× o saque esperado, só a quem conteve sem ser dono); âncora: a recompensa dos militares no Kamish (cbr.com, MANHWA cap. 135); bônus da Associação não achado na obra (criação do autor)",
+    "who_pays": "a Associação",
+    "who_gets": "quem conteve a ruptura sem ser o dono dos direitos do portal rompido; o dono não recebe",
+    "amount": "1× rules/economy.json#raid_haul.by_rank.<rank_real do portal rompido> + os cristais do que o PC mata (rules/economy.json#crystals.by_rank), sem imposto",
+    "split": "o 1× é o bônus da ruptura inteira, dividido em partes iguais entre os que a contiveram sem ser donos; os cristais são de quem matou",
+    "split_provisional": true,
+    "split_why": "a peça não diz se o 1× é por cabeça ou do grupo; por cabeça, cem caçadores levariam 100× o saque. A divisão igual é a da obra para o tesouro da raide (NOVEL cap. 2)",
+    "no_penalty": "sem multa nem cassação a ninguém, nem ao dono que deixou romper (Q5)",
+    "count_23_days": "~7 a 8 rupturas de fundo em Seul (rules/world.json#recurring ruptura_seul) mais as dos portais-lugar que ninguém fecha; cada uma com o bônus em jogo"
+  },
+  "mobilization": {
+    "source": "SL-RASCUNHO S20 (imposto 10% da guilda porque ela se mobiliza quando a Associação chama: NOVEL cap. 25) e S20, 2ª rodada (T-018, autor 29/11); Jeju: a Associação chamou o Jinwoo para a operação (ANIME S2 ep. 8)",
+    "origin": "só nasce de evento da tabela: o portal S da Coreia (SCH_s_coreia_<n>) ou a ruptura que ninguém fecha (SCH_ruptura_seul_<n>, CONSEQ_loc_portal_…_<dia>). Nunca da escolha do Mestre: a convocação cita o id do evento de origem",
+    "origin_ids": [
+      "SCH_s_coreia_",
+      "SCH_ruptura_seul_",
+      "CONSEQ_loc_portal_"
+    ],
+    "form": "pedido no celular, como uma oferta de contrato (S15): quem pede, o portal, o prazo, o que paga",
+    "to": "as guildas (as que pagam os 10%). Na calamidade tipo Jeju (o S que a Associação não lota, ou a ruptura S), também ao PC sem guilda: recrutar ou pedir ajuda, com a mesma recusa livre",
+    "refusal": "livre: sem multa, sem cassação, e os 10% de imposto ficam (rules/economy.json); muda só a opinião da Associação sobre quem recusou, como NPC (atitude e relação gravadas pelo papel NPC)",
+    "count_23_days": "~3 a 4 S na Coreia e as rupturas sem quem feche: poucas convocações por campanha"
+  }
+}

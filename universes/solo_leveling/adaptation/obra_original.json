@@ -1,0 +1,44 @@
+{
+  "category": "obra_original",
+  "description": "Onde a obra (o anime e a manhwa) difere DESTE mundo. O rascunho do autor (source/RASCUNHO.md, camada 1) é o que vale. Estas notas existem para o agente NÃO importar da obra o que o autor removeu ou redefiniu; o lint do cânone recusa registro que case com 'blocked_patterns'.",
+  "entries": [
+    {
+      "id": "obra_taca_reencarnacao",
+      "name": "Não há reset pela Taça da Reencarnação",
+      "project": "Derrotados os Monarcas e os Governantes, os portais e os poderes continuam (T-039): acabar os portais acabaria o RPG. Nenhum evento volta o tempo nem apaga os portais.",
+      "obra": "Na manhwa, o Jinwoo usa a Taça da Reencarnação, volta o tempo dez anos e os portais deixam de existir.",
+      "source": [
+        "SL-RASCUNHO 5ª rodada"
+      ],
+      "applies_to": [],
+      "blocked_patterns": [
+        "ta[cç]a da reencarna[cç][aã]o",
+        "cup of reincarnation",
+        "os portais deixam de existir",
+        "volta o tempo dez anos"
+      ]
+    },
+    {
+      "id": "obra_jinwoo_ausente",
+      "name": "O Jinwoo está num universo paralelo",
+      "project": "O Jinwoo vive num universo paralelo (presente ou futuro); o contato é possível quando fizer sentido na história (D3). O que a obra resolveu por ele acontece com quem está lá, e o desfecho sai do oráculo com a probabilidade fixada antes pelo poder dos presentes; o PC pode entrar e mudar (T-040).",
+      "obra": "Na obra, o Jinwoo é o protagonista e resolve Jeju, a crise do Japão, a guerra dos Monarcas e o Antares.",
+      "source": [
+        "SL-RASCUNHO D3, 6ª rodada"
+      ],
+      "applies_to": [],
+      "blocked_patterns": []
+    },
+    {
+      "id": "obra_prostituicao",
+      "name": "Sem proibição de prostituição",
+      "project": "O mundo não proíbe a prostituição; ela está na vida noturna onde encaixa (T-034).",
+      "obra": "O anime não trata disso; a lei real da Coreia do Sul pune desde 2004, e fica fora.",
+      "source": [
+        "SL-RASCUNHO S18"
+      ],
+      "applies_to": [],
+      "blocked_patterns": []
+    }
+  ]
+}

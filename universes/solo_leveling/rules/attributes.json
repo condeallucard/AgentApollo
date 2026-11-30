@@ -1,0 +1,123 @@
+{
+  "source": "SL-RASCUNHO S10, S16, S19, P9, P10, P11 (Demiurgus T-024, T-025, T-026); o modificador, a geração, o feito casual, o deslocamento e o impacto cotidiano são os da base (universes/_base/rules/attributes.json), que este arquivo não toca",
+  "attributes": {
+    "FOR": {
+      "name": "Força",
+      "governs": "dano físico, carga, quebrar e segurar"
+    },
+    "VIT": {
+      "name": "Vitalidade",
+      "governs": "PV, resistência, recuperação, testes de morte, resistir a veneno e a prender o corpo"
+    },
+    "AGI": {
+      "name": "Agilidade",
+      "governs": "velocidade, esquiva, iniciativa, golpe de arma leve e à distância"
+    },
+    "INT": {
+      "name": "Inteligência",
+      "governs": "mana, magia (acerto e dano mágico), análise, aprendizado; vontade contra controle da mente (o papel do CON do engine: universe.json#attribute_aliases)"
+    },
+    "PER": {
+      "name": "Percepção",
+      "governs": "sentidos, notar, sentir mana e presença, ler o golpe vindo, mirar"
+    },
+    "CAR": {
+      "name": "Carisma",
+      "governs": "relacionamento, efeito casual na sala, mentira, persuasão, intimidação. Sem a camada de corte de elite (T-026, P9): o mesmo teste vale contra qualquer um. Mede QUÃO BEM o PC convence, nunca apaga o que o NPC quer: o sim vem do papel NPC, com o que ele quer e sabe (T-025 risco; AGENTS §9 e §13.6)",
+      "source": "SL-RASCUNHO P9 (Carisma criado, fora do anime), S19 'Um cuidado'"
+    },
+    "SOR": {
+      "name": "Sorte",
+      "governs": "só o que é do PC: drop e raridade do loot (caixas do Sistema inclusive), a faixa de crítico em todo teste dele, a rerrolagem diária, resistir a condição, o lado dele no jogo de azar, a fuga (rules/checks.json#critical_by_attribute, #rerolls_by_attribute). Nunca no oráculo, no encontro, no portal que surge nem na decisão de NPC. 10 em toda ficha = sorte nenhuma",
+      "source": "SL-RASCUNHO S16, P10 (Sorte criada, opcional, ofertada pelo Mestre); T-027"
+    }
+  },
+  "scale_bands": [
+    {
+      "min": 8,
+      "max": 13,
+      "category": "não despertado (pessoa regular)"
+    },
+    {
+      "min": 14,
+      "max": 17,
+      "category": "Rank E–D (o caçador fraco)"
+    },
+    {
+      "min": 18,
+      "max": 20,
+      "category": "Rank C–B (o grosso das guildas)"
+    },
+    {
+      "min": 21,
+      "max": 25,
+      "category": "Rank A (a elite oficial)"
+    },
+    {
+      "min": 26,
+      "max": 30,
+      "category": "Rank S e Nível Nacional (o teto humano; o Nacional no topo, 28–30)"
+    },
+    {
+      "min": 31,
+      "max": 40,
+      "category": "divindade encarnada (Monarcas e Governantes)"
+    },
+    {
+      "min": 41,
+      "max": null,
+      "category": "além (41–500): só o Jogador do Sistema, narrar como fenômeno"
+    }
+  ],
+  "scale_bands_source": "SL-RASCUNHO S19 (a régua do autor de 29/11, que recusou a proposta do S até 250) e P11 (Monarcas e Governantes 31–40); T-025",
+  "ceiling": {
+    "source": "SL-RASCUNHO S10, S19 ('em nenhum mundo alguém passa de 30; acima e até 500 só o Jogador do Sistema'); T-024; formato de engine/opt_in.py#check_levels",
+    "max": 30,
+    "exception_max": 40,
+    "leveled_max": 500,
+    "rule": "humano para em 30 (Rank S e Nível Nacional); 31–40 só Monarca ou Governante, com stats.ceiling {max, why} na ficha; com stats.level (o Jogador do Sistema, rules/progression.json#levels) o teto é 500"
+  },
+  "growth": {
+    "source": "SL-RASCUNHO S19 (fatos da obra: o rank é fixo no despertar e o caçador comum não cresce depois; o Jinwoo é a exceção pelo Sistema, e o redespertar, S14, a outra)",
+    "rule": "o Jogador do Sistema sobe pelo nível e pelos pontos (rules/progression.json#levels); o caçador comum treina dentro do teto (#ceiling.max), e o rank da Associação só muda pela reavaliação (rules/guild.json#reevaluation)"
+  },
+  "derived": {
+    "hp_max": {
+      "formula": "10 + 2*mod(VIT efetiva) + 2*marcos_fisicos (a do engine, sem calc)",
+      "source": "rpg_adaptation: a fórmula da base do engine (a régua do MT, que o S19 adota); com VIT 300, 300 PV",
+      "rank_floor": {
+        "A": 160,
+        "S": 300,
+        "NAC": 600
+      },
+      "rank_floor_note": "rpg_adaptation: o PV mínimo da ameaça do mesmo rank (o piso de PV de rules/checks.json#threat_dc, a régua do MT: A 160, S 300) pelo maior rank da ficha; NAC 600 é provisional (o teto do PV da ameaça S; a obra não dá número)",
+      "provisional": true,
+      "provisional_why": "NAC 600: sem número na obra; os pisos A e S seguem a CD de ameaça de checks.json, que é de outro escritor"
+    },
+    "ac": {
+      "formula": "10 + mod(AGI) + armadura + bonus_escola",
+      "source": "rpg_adaptation: a do engine (a régua do MT)"
+    },
+    "initiative": {
+      "formula": "mod(AGI) + bonus_escola",
+      "source": "rpg_adaptation: a do engine"
+    },
+    "mana": "por categoria (rules/magic.json#mana_categories), recurso separado",
+    "carry_capacity_kg": {
+      "per_point_of": "FOR",
+      "kg_per_point": 7,
+      "source": "rpg_adaptation: a do engine"
+    }
+  },
+  "task_bands": {
+    "source": "SL-RASCUNHO S19: o rank da ameaça no índice das faixas do SL (E–D na 1, C–B na 2, A na 3, S na 4); T-025",
+    "threat": {
+      "E": 1,
+      "D": 1,
+      "C": 2,
+      "B": 2,
+      "A": 3,
+      "S": 4
+    }
+  }
+}

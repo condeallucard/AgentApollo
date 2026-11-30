@@ -1,0 +1,51 @@
+{
+  "source": "SL-RASCUNHO D6, 'Fatos da obra' (Associação: certifica, administra portais, investiga crime de caçador) e S19 (ranks fixos no despertar pela mana medida); o rank da ficha é guild.rank",
+  "institution": "Associação dos Caçadores (uma por país; a da Coreia mede, certifica e vende os direitos dos portais)",
+  "ranks": [
+    "E",
+    "D",
+    "C",
+    "B",
+    "A",
+    "S"
+  ],
+  "meaning": "o rank é a mana medida pela Associação no despertar, fixa depois dele. É o rótulo PÚBLICO: pode não bater com o poder real (o 'fake rank' do Jinwoo, D6), e a escala usa o rank da ficha (rules/ranks.json#scale_resolution). Nível Nacional não é rank da Associação: é patamar não oficial acima do S (rules/ranks.json#order)",
+  "accept_above": 1,
+  "accept_above_source": "rpg_adaptation; a obra: a Associação completa grupo com quem tiver (sobreviventes, presos, ANIME S1 ep. 8) e o grupo do Jinho entra em portal C com caçadores fracos (ANIME S1 ep. 10); 'só no próprio rank ou abaixo' é só de uma fonte de fã (gamerant.com, a confirmar)",
+  "provisional": true,
+  "provisional_why": "accept_above 1: a obra não dá a regra de quem entra em portal acima do rank; o grupo da raide aceita quem o dono dos direitos chama",
+  "accept_rule": "sozinho, o caçador entra em portal até 1 rank acima do dele; num grupo, vai quem o dono dos direitos aceita (decisão do NPC dono, papel NPC)",
+  "promotion": {
+    "source": "SL-RASCUNHO S19 (rank fixo no despertar), S14 (redespertar); ANIME S2 ep. 7 (a reavaliação do Jinwoo vira notícia nacional)",
+    "E": {
+      "to": "D",
+      "rule": "só pela reavaliação (#reevaluation)"
+    },
+    "D": {
+      "to": "C",
+      "rule": "só pela reavaliação (#reevaluation)"
+    },
+    "C": {
+      "to": "B",
+      "rule": "só pela reavaliação (#reevaluation)"
+    },
+    "B": {
+      "to": "A",
+      "rule": "só pela reavaliação (#reevaluation)"
+    },
+    "A": {
+      "to": "S",
+      "rule": "só pela reavaliação (#reevaluation)"
+    },
+    "how": "nada de contagem de missão: o rank muda quando a Associação mede de novo; set em guild.rank com reason 'guilda:<NPC da Associação que mediu>'"
+  },
+  "reevaluation": {
+    "source": "ANIME S2 ep. 7 ('O 10º Caçador de Rank S'); SL-RASCUNHO S14 (redespertar) e D6",
+    "rule": "a Associação mede de novo quando alguém (o próprio caçador ou quem viu o poder dele) pede, com motivo: redespertar ou poder visto acima do rank. A medida dá o rank pelo poder real da ficha (a faixa de atributo do S19 e o rank das artes); o resultado é fato público na faixa de alcance do fato (rules/social.json#public_reach)",
+    "jump_note": "a obra pula ranks (o Jinwoo vai de E a S numa medida); o engine sobe um rank por set e pede quest no rank (GUILD_PROMOTION): pendência do autor P-SL-08 (dev/demiurgus/solo_leveling/triagem.json); até lá, o rank público novo da reavaliação vai como fato e rumor, e a ficha fica no rank velho"
+  },
+  "public_vs_real": {
+    "source": "SL-RASCUNHO D6, S3 (fama dupla: o que o mundo acha não é o que é)",
+    "rule": "o rank público vive em guild.rank e na fama por nome (world/fame.json#names); o poder real é a ficha. O NPC age pelo que SABE: o rank público, até ver ou ouvir outra coisa"
+  }
+}

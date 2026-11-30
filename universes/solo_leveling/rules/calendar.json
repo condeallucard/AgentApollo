@@ -1,0 +1,60 @@
+{
+  "id": "calendario_dos_cacadores",
+  "name": "Calendário da era dos caçadores (anos contados do Portal Duplo)",
+  "source": "rpg_adaptation: ano 0 = o ano do Portal Duplo (ANIME S1 ep. 1); o ano real de 365 dias vira o do engine (4 estações de 90 dias), porque a campanha dura 20–30 dias e nada conta por mês (SL-RASCUNHO, régua de tempo)",
+  "year_zero": "ano 0: o Portal Duplo (ANIME S1 ep. 1)",
+  "notation": "ano N",
+  "seasons": [
+    "primavera",
+    "verao",
+    "outono",
+    "inverno"
+  ],
+  "season_labels": {
+    "primavera": "Primavera",
+    "verao": "Verão",
+    "outono": "Outono",
+    "inverno": "Inverno"
+  },
+  "days_per_season": 90,
+  "days_per_year": 360,
+  "minutes_per_day": 1440,
+  "day_periods": {
+    "madrugada": [0, 5],
+    "amanhecer": [5, 7],
+    "manhã": [6, 12],
+    "meio-dia": [11, 13],
+    "tarde": [12, 18],
+    "entardecer": [17, 19],
+    "pôr do sol": [17, 19],
+    "noite": [18, 24],
+    "anoitecer": [18, 20],
+    "tarde da noite": [22, 26],
+    "meia-noite": [23, 25]
+  },
+  "day_periods_source": "rpg_adaptation (as horas do engine)",
+  "absolute_day_formula": "year*360 + season_index*90 + (day-1)",
+  "suggested_campaign_start": "o marco da sessão zero (antes do Duplo, entre o Duplo e Jeju, depois de Jeju): adaptation/presets/sessao_zero_sl.json",
+  "world_pace": {
+    "source": "SL-RASCUNHO, régua de tempo (autor, 29/11: todas as mesas jogam instantâneo; a campanha dura 20–30 dias); T-002",
+    "default": "instantaneo",
+    "levels": {
+      "realista": {
+        "divide": 1,
+        "close_days": 90,
+        "close_name": "estação"
+      },
+      "rapido": {
+        "divide": 3,
+        "close_days": 30,
+        "close_name": "mês"
+      },
+      "instantaneo": {
+        "divide": 12,
+        "close_days": 7,
+        "close_name": "semana"
+      }
+    },
+    "rule": "config.world_pace: os prazos do mundo ÷ divide; o fechamento a cada close_days. No SL o padrão é o instantâneo: numa campanha de 23 dias o fechamento semanal dispara 3 vezes"
+  }
+}

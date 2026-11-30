@@ -1,0 +1,24 @@
+{
+  "source": "rpg_adaptation: o mundo moderno da obra (carro, trem, avião)",
+  "scale_days": {
+    "source": "rpg_adaptation: ordem de grandeza real de transporte moderno, em dias de engine",
+    "mesma_cidade": [0.02, 0.1],
+    "outra_cidade_do_pais": [0.1, 0.3],
+    "pais_vizinho": [0.1, 0.5],
+    "outro_continente": [0.5, 1]
+  },
+  "pc_speed": {
+    "source": "rpg_adaptation: a régua do engine; um dia de viagem do mundo = um dia de carro (10 h a 80 km/h)",
+    "provisional": true,
+    "provisional_why": "km_per_world_day 800 é a conta do carro, não número da obra",
+    "from_multiplier": 3,
+    "km_per_world_day": 800,
+    "moving_hours_per_day": 10,
+    "rule": "do multiplicador from_multiplier em diante, o relógio do PC no travel é o menor entre o dial e a ficha (base_run_m_s × o multiplicador, até moving_hours_per_day por dia)"
+  },
+  "routes": {
+    "source": "rpg_adaptation: a rota se grava no lugar na primeira viagem (travel --days)",
+    "list": []
+  },
+  "teleport": "teleporte não é transporte de graça: a habilidade do Jogador que move pela sombra e a chave de portal do Sistema são ficha e catálogo (rules/system.json), nunca atalho do Mestre"
+}

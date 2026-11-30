@@ -1,0 +1,53 @@
+{
+  "source": "SL-RASCUNHO S10, S11, S19 e 'Fatos da obra' (a Associação mede a mana do caçador; extração de sombra); a forma é a do engine (rpg_adaptation)",
+  "disciplines": {
+    "mago": ["fogo", "gelo", "raio", "vento", "terra", "agua"],
+    "cura": ["cura"],
+    "suporte": ["reforco", "barreira"],
+    "sombras": ["sombras"]
+  },
+  "disciplines_source": "rpg_adaptation: o mago, o curandeiro e o suporte são classes de caçador da obra; os elementos do mago são a lacuna preenchida (a obra não fecha a lista); 'sombras' é a arte do Monarca das Sombras (SL-RASCUNHO S11). As classes de corpo (lutador, tanque, assassino, atirador) são escola em rules/swordsmanship.json, não disciplina de mana",
+  "rarity": "só o despertado molda mana; a pessoa regular não tem disciplina",
+  "mana_categories": {
+    "source": "rpg_adaptation: a escada de reserva do MT (30, 80, 300, 500, 1500, 4000) pelos ranks do SL, com o C e o B entre o 80 e o 300 e o topo dos Monarcas",
+    "nao_despertado": 0,
+    "rank_e": 30,
+    "rank_d": 80,
+    "rank_c": 150,
+    "rank_b": 300,
+    "rank_a": 500,
+    "rank_s": 1500,
+    "nacional": 4000,
+    "monarca": 10000
+  },
+  "mana_categories_provisional": {
+    "provisional": true,
+    "why": "a obra não dá número de mana; C 150 é interpolado e 'monarca' 10000 é o degrau acima do Nacional para Monarcas e Governantes (fora da tabela porque o validate lê todo número dela como categoria)"
+  },
+  "maturation_age": null,
+  "maturation_source": "SL-RASCUNHO S19, S14: a mana é fixada no despertar (em qualquer idade) e só muda pelo redespertar ou, para o Jogador, pelo Sistema; sem trava de idade (o engine não aplica o MANA_LOCKED)",
+  "recovery": {
+    "source": "rpg_adaptation: as frações do engine (a régua do MT; descanso curto de 1 hora do D&D 5e)",
+    "full_sleep": 1.0,
+    "light_rest": 0.25,
+    "light_rest_minutes": 60,
+    "rule": "a missão diária do Jogador recupera tudo (rules/system.json#daily_quest); o resto descansa"
+  },
+  "healing_table": {
+    "source": "rpg_adaptation: o que a cura de cada rank fecha, na escala de rules/ranks.json#impact_scale; a obra mostra curandeiros fechando ferida em raide, sem tabela",
+    "applies_to": ["cura"],
+    "E": "estanca sangramento, fecha corte, tira dor",
+    "D": "ferida funda, fratura simples, veneno leve",
+    "C": "fratura exposta, hemorragia interna, veneno grave",
+    "B": "órgão ferido, queimadura grande; põe de pé quem caiu na raide",
+    "A": "corpo destroçado volta a lutar; reimplanta membro cortado na hora",
+    "S": "refaz o que a lâmina tirou se o membro está à mão; tira do limiar da morte",
+    "NAC": "narrativo",
+    "never": ["ressuscitar (só o poder de Monarca ou item do Sistema, se a ficha tem)", "devolver membro perdido sem a parte"]
+  },
+  "summon_contract": {
+    "source": "SL-RASCUNHO S11; T-028",
+    "disciplines": ["sombras"],
+    "rule": "a sombra é invocada do exército do portador: a nomeada é NPC com ficha e lealdade (--invocado <id>), a massa é tropa na escala da multidão. Extração (3 tentativas, sem alvo mais forte nem Monarca, mana contaminada impede, a fala que o jogador escolhe), patentes e promoção por feito: rules/system.json#shadows"
+  }
+}

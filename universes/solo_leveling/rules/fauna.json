@@ -1,0 +1,6 @@
+{
+  "source": "SL-RASCUNHO S7 e 'Fatos da obra' (portais: o rank E a S vem da dificuldade dos monstros; fora do portal, só na ruptura)",
+  "rank_order": ["E", "D", "C", "B", "A", "S"],
+  "bands": {},
+  "rules": "fora dos portais não há fera: o bicho comum é cenário. O monstro vive no portal e tem o rank dele: o portal que vira entidade grava fauna_band [<rank>, <rank>] na ficha do lugar (rules/portals.json); o Vermelho e o rank real escondido valem pelo que foi gravado na criação (T-010, T-013). Na ruptura, os monstros saem com o rank do portal. Números: rules/combat.json#monster_by_rank"
+}

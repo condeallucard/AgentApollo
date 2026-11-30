@@ -24,7 +24,7 @@ def holder_kind(holder: str) -> str:
         return "faction"
     if holder.startswith("_group_"):
         return "group"
-    if holder == "_public":  # o portador público com faixa de alcance (opt_in, social.json:public_reach)
+    if holder == "_public":  # o portador público com faixa de alcance (opt_in, rules/social.json#public_reach)
         return "public"
     return "entity"
 

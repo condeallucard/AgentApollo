@@ -218,7 +218,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _routine_training(c, turn, rep)
     _check_scene_training(c, turn, rep)
     original_docs = _apply_ops(c, turn, rep, perms)
-    opt_in.decide_local_time(c, turn, original_docs)  # pelo lugar do PC no começo do turno (world.json:local_time)
+    opt_in.decide_local_time(c, turn, original_docs)  # pelo lugar do PC no começo do turno (rules/world.json#local_time)
     _check_roll_refs(c, turn, rep)
     _check_death_saves(c, turn, rep, original_docs)
     _check_asleep(c, turn, rep, original_docs)
@@ -256,9 +256,9 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     genealogy.check(c, turn, rep, original_docs)
     festival.check(c, turn, rep, original_docs)
     _check_file_invariants(c, turn, rep, original_docs)
-    opt_in.check_rerolls(c, turn, rep)  # a Sorte: rerrolagem só do PC e na cota do dia (checks.json:rerolls_by_attribute)
-    opt_in.check_bets(c, turn, rep)  # o jogo da casa paga ou cobra o líquido (economy.json:house_games)
-    opt_in.check_public(c, turn, rep)  # o post público leva a faixa do dado (social.json:public_reach)
+    opt_in.check_rerolls(c, turn, rep)  # a Sorte: rerrolagem só do PC e na cota do dia (rules/checks.json#rerolls_by_attribute)
+    opt_in.check_bets(c, turn, rep)  # o jogo da casa paga ou cobra o líquido (rules/economy.json#house_games)
+    opt_in.check_public(c, turn, rep)  # o post público leva a faixa do dado (rules/social.json#public_reach)
 
     # tempo (o relógio do fim do turno data eventos e conhecimento)
     cal = u.calendar()
@@ -321,7 +321,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
         k_ids += _apply_knowledge(c, tick["knowledge"], rep, turn, end_abs, [])
         turn["world_tick"] = {"from_day": start_abs, "to_day": end_abs, "report": tick["report"], "pending": tick["pending"], "events": tick_ids}
     board_lines: list[str] = []
-    opt_in.daily_tables(c, start_abs, end_abs, board_lines)  # o fundo do dia, em todo turno (world.json:daily_tables)
+    opt_in.daily_tables(c, start_abs, end_abs, board_lines)  # o fundo do dia, em todo turno (rules/world.json#daily_tables)
     if board_lines:
         turn.setdefault("world_tick", {"from_day": start_abs, "to_day": end_abs, "report": [], "pending": [], "events": []})["report"] += board_lines
     per_day = int(cal["minutes_per_day"])

@@ -1,0 +1,81 @@
+{
+  "source": "SL-RASCUNHO D6 (rank público E–S e o patamar acima do S, o Nível Nacional) e S19; os números são a régua do MT que o S19 adota (rpg_adaptation)",
+  "order": ["E", "D", "C", "B", "A", "S", "NAC"],
+  "labels": {
+    "E": "Rank E",
+    "D": "Rank D",
+    "C": "Rank C",
+    "B": "Rank B",
+    "A": "Rank A",
+    "S": "Rank S",
+    "NAC": "Nível Nacional"
+  },
+  "scope": "Por arte (classe de combate em abilities.sword, disciplina de mana em abilities.disciplines): o rank da ficha é o poder real naquela arte. O rank da Associação (guild.rank, rules/guild.json) é rótulo público e pode não bater com ele (D6). Nível Nacional é patamar não oficial acima do S (SL-RASCUNHO S19, fatos da obra)",
+  "attack_bonus": {
+    "source": "rpg_adaptation: a escada do MT (iniciante 1, intermediário 2, avançado 4, santo 6, rei 8, imperial 10) pelos ranks do SL; C 3 e B 4 dividem o avançado",
+    "provisional": true,
+    "provisional_why": "a obra não dá número; C 3 e B 4 são a divisão do degrau avançado do MT, que junta C e B",
+    "E": 1,
+    "D": 2,
+    "C": 3,
+    "B": 4,
+    "A": 6,
+    "S": 8,
+    "NAC": 10
+  },
+  "spell_damage": {
+    "source": "rpg_adaptation: a escada do MT (1d8, 2d8, 4d8, 8d8, 12d8, narrativo) pelos ranks do SL; C 3d8 entre o D e o B",
+    "provisional": true,
+    "provisional_why": "a obra não dá número; C 3d8 é interpolado; NAC narrativo como o imperial do MT (o feitiço do Nacional se narra pela escala)",
+    "E": "1d8",
+    "D": "2d8",
+    "C": "3d8",
+    "B": "4d8",
+    "A": "8d8",
+    "S": "12d8",
+    "NAC": "narrative",
+    "plus": "mod(INT) do conjurador, uma vez por feitiço (o crítico dobra os dados, não o mod)"
+  },
+  "mana_cost": {
+    "source": "rpg_adaptation: a escada do MT (5, 15, 40, 100, 250, 600) pelos ranks do SL; C 25 entre o D e o B",
+    "provisional": true,
+    "provisional_why": "a obra não dá custo de mana; C 25 é interpolado",
+    "E": 5,
+    "D": 15,
+    "C": 25,
+    "B": 40,
+    "A": 100,
+    "S": 250,
+    "NAC": 600
+  },
+  "scale_resolution": {
+    "source": "rpg_adaptation: a resolução por escala do engine (a do MT)",
+    "narrative_if_rank_diff_at_least": 2,
+    "advantage_if_rank_diff": 1,
+    "narrative_miss_if_rank_below_at_least": 3,
+    "same_rank": "combate pleno",
+    "below": "desvantagem; vencer exige plano, terreno, sacrifício ou milagre",
+    "rule": "a escala decide antes do dado e usa o rank da FICHA, nunca o rank da Associação (D6: o rank público pode estar atrás do poder real)",
+    "guild_rank_to_rank": {
+      "E": "E",
+      "D": "D",
+      "C": "C",
+      "B": "B",
+      "A": "A",
+      "S": "S"
+    },
+    "guild_rank_to_rank_source": "SL-RASCUNHO D6: o rank do portal, do monstro e da Associação usam as mesmas letras"
+  },
+  "impact_scale": {
+    "source": "rpg_adaptation: o que cada rank faz a sério, na escala do S19",
+    "E": "fere um homem; o monstro mais fraco de portal",
+    "D": "derruba um grupo de bandidos; quebra parede de alvenaria",
+    "C": "esquadrão no chão; um carro virado; uma sala em chamas",
+    "B": "o golpe de assinatura de guilda: um andar destruído",
+    "A": "decide uma raide: um prédio em ruínas",
+    "S": "redesenha o campo: um quarteirão; a ruptura contida por um só",
+    "NAC": "força de exército: uma cidade em risco; narrar pela escala",
+    "rule": "narrar no rank da ficha, nunca abaixo"
+  },
+  "elite_from": "A"
+}

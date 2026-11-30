@@ -1,0 +1,13 @@
+{
+  "source": "rpg_adaptation: o mínimo para a mesa rodar (o piso de população que o validate lê); o domínio de empresa e guilda (T-007) espera o autor e não está aqui",
+  "population_floor": {
+    "source": "rpg_adaptation: ordem de grandeza real (Coreia do Sul: o bairro, a cidade com 50 mil pela lei de autonomia local; o mundo com 8 bilhões, ONU 2022); piso obrigatório, na dúvida para cima",
+    "provisional": true,
+    "provisional_why": "distrito, vila e territorio são ordem de grandeza, não número da obra",
+    "vila": [500, 50000],
+    "distrito": [10000, 700000],
+    "cidade": [50000, null],
+    "territorio": [1000000, null],
+    "mundo": [8000000000, null]
+  }
+}

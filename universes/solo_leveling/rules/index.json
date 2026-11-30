@@ -1,0 +1,217 @@
+{
+  "source": "rpg_adaptation (Demiurgus, leva B do SL): o índice de situações do Solo Leveling; soma com o da base (o universo primeiro)",
+  "note": "as palavras do Mestre numa cena → onde está a regra; só ponteiro",
+  "situations": [
+    {
+      "when": "portal, portais do dia, lista no celular, abrir o celular, quadro de portais",
+      "see": [
+        "rules/world.json#daily_tables",
+        "rules/portals.json#principle",
+        "rules/portals.json#where"
+      ]
+    },
+    {
+      "when": "entrar no portal, portal vira lugar, rank aparente, rank real, dono dos direitos, ruptura, dungeon break",
+      "see": [
+        "rules/portals.json#place",
+        "rules/portals.json#hidden_truth",
+        "rules/world.json#clocked_places"
+      ]
+    },
+    {
+      "when": "portal vermelho, selado, tempo dentro, fome, frio",
+      "see": [
+        "rules/portals.json#red",
+        "rules/world.json#local_time"
+      ]
+    },
+    {
+      "when": "portal duplo, templo, redespertar",
+      "see": [
+        "rules/portals.json#double",
+        "rules/system.json#reawakening"
+      ]
+    },
+    {
+      "when": "portal rank S, Coreia, Associação lota, convocação, calamidade, Jeju",
+      "see": [
+        "rules/portals.json#s_korea",
+        "rules/portals.json#s_outside_korea",
+        "rules/portals.json#mobilization",
+        "rules/world.json#recurring"
+      ]
+    },
+    {
+      "when": "leilão de direitos, comprar direito de portal, revenda",
+      "see": [
+        "rules/portals.json#auction",
+        "rules/economy.json#raid_haul"
+      ]
+    },
+    {
+      "when": "bônus de ruptura, conter a ruptura",
+      "see": [
+        "rules/portals.json#break_bonus"
+      ]
+    },
+    {
+      "when": "cristal de mana, vender cristal, imposto, divisão do saque, diária de carregador",
+      "see": [
+        "rules/economy.json#crystals",
+        "rules/economy.json#sale_tax",
+        "rules/economy.json#raid_split"
+      ]
+    },
+    {
+      "when": "preço em won, custo de vida, aluguel, comprar carro, apartamento, prédio, obra, prazo de entrega, instantâneo",
+      "see": [
+        "rules/economy.json#items",
+        "rules/economy.json#acquisitions",
+        "rules/economy.json#rent",
+        "rules/economy.json#orders"
+      ]
+    },
+    {
+      "when": "contrato de guilda, oferta de guilda, luvas, ações, fundar guilda",
+      "see": [
+        "rules/economy.json#contracts",
+        "rules/social.json#contract_offers",
+        "rules/guild.json#institution"
+      ]
+    },
+    {
+      "when": "cassino, aposta, roleta, dados, blackjack, bacará, pôquer",
+      "see": [
+        "rules/economy.json#house_games",
+        "rules/checks.json#contests"
+      ]
+    },
+    {
+      "when": "Loja do Sistema, ouro, comprar com ouro, vender drop à Loja, item materializado",
+      "see": [
+        "rules/system.json#shop",
+        "rules/economy.json#extra_currencies"
+      ]
+    },
+    {
+      "when": "janela de status, nível, xp, pontos de status, subir de nível",
+      "see": [
+        "rules/system.json#principle",
+        "rules/system.json#status_window",
+        "rules/progression.json#levels"
+      ]
+    },
+    {
+      "when": "missão diária, missão de emergência, penalidade",
+      "see": [
+        "rules/system.json#daily_quest"
+      ]
+    },
+    {
+      "when": "classe, Job Change, mudança de classe",
+      "see": [
+        "rules/system.json#class"
+      ]
+    },
+    {
+      "when": "dungeon instantânea, chave de portal",
+      "see": [
+        "rules/system.json#instant_dungeon"
+      ]
+    },
+    {
+      "when": "sombra, extração, levante-se, exército de sombras, patente, promoção de sombra",
+      "see": [
+        "rules/system.json#shadows",
+        "rules/magic.json#summon_contract"
+      ]
+    },
+    {
+      "when": "Sorte, crítico, rerrolar, rerrolagem",
+      "see": [
+        "rules/checks.json#luck",
+        "rules/checks.json#critical_by_attribute",
+        "rules/checks.json#rerolls_by_attribute"
+      ]
+    },
+    {
+      "when": "teto de atributo, acima de 30, régua de poder, Nível Nacional, Monarca",
+      "see": [
+        "rules/attributes.json#ceiling",
+        "rules/attributes.json#scale_bands"
+      ]
+    },
+    {
+      "when": "rank da Associação, reavaliação, fake rank, rank público",
+      "see": [
+        "rules/guild.json#reevaluation",
+        "rules/guild.json#public_vs_real"
+      ]
+    },
+    {
+      "when": "post, rede social, viralizar, alcance, feed, curtidas, comentários",
+      "see": [
+        "rules/social.json#public_reach",
+        "rules/narration.json#feed"
+      ]
+    },
+    {
+      "when": "TV, imprensa, telejornal, notícia, entrevista, emissora",
+      "see": [
+        "rules/social.json#press",
+        "rules/social.json#interview",
+        "rules/narration.json#tv"
+      ]
+    },
+    {
+      "when": "vida noturna, garota de programa, karaokê, casa noturna, room salon",
+      "see": [
+        "rules/laws.json#nightlife",
+        "rules/laws.json#themes"
+      ]
+    },
+    {
+      "when": "crime de caçador, fiscalização da Associação",
+      "see": [
+        "rules/laws.json#hunter_crime"
+      ]
+    },
+    {
+      "when": "Sistema como patrono, modo canônico, graça livre",
+      "see": [
+        "rules/origins.json#patron"
+      ]
+    },
+    {
+      "when": "fragmento de alma, PC de outra obra, renascido Jogador",
+      "see": [
+        "rules/origins.json#existing_character_paths"
+      ]
+    },
+    {
+      "when": "ritmo do mundo, prazo, semana, fechamento",
+      "see": [
+        "rules/calendar.json#world_pace"
+      ]
+    },
+    {
+      "when": "renda semanal, salário, dinheiro de NPC, presente em dinheiro",
+      "see": [
+        "rules/economy.json#income_per_week",
+        "rules/economy.json#npc_money"
+      ]
+    },
+    {
+      "when": "aceitar portal acima do rank, entrar em raide de rank maior",
+      "see": [
+        "rules/guild.json#accept_rule"
+      ]
+    },
+    {
+      "when": "marco, conquista, degrau",
+      "see": [
+        "rules/progression.json#milestones"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "source": "obra: o mundo dos caçadores é humano; monstro de portal, Monarca e Governante têm ficha (monster.species ou NPC), não são raça de PC",
+  "content_adult_age": 18,
+  "races": {
+    "race_humano": {
+      "name": "Humano",
+      "aliases": [
+        "humano",
+        "humana",
+        "humanos",
+        "humanas"
+      ],
+      "bonuses": {},
+      "lifespan_years": 85,
+      "lifespan_source": "rpg_adaptation: ordem de grandeza da expectativa de vida real na Coreia do Sul",
+      "childlike_appearance": false,
+      "source": "obra",
+      "pc_availability": "comum"
+    }
+  },
+  "demography": {
+    "source": "rpg_adaptation",
+    "rule": "todo NPC nasce humano (o mundo inteiro, loc_mundo em canon/world/places.json), e a prosa não precisa dizer",
+    "filters": {},
+    "weights": {
+      "loc_mundo": {
+        "race_humano": 100
+      }
+    }
+  },
+  "content_minors": {
+    "source": "AGENTS.md §13 e races.json#content_rule (base): inviolável",
+    "rule": "personagem com menos de 18 anos na data da campanha (a obra tem menores no elenco, como estudantes do ensino médio) nunca entra em romance, sensualidade nem sexo, sob enquadramento nenhum"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "source": "SL-RASCUNHO S1, S2, S6, S15, S20 (triagem T-003, T-004, T-005, T-032): funde por chave sobre universes/_base/rules/social.json; aqui só o que o mundo dos caçadores muda (a rede, a imprensa, a oferta de contrato)",
+  "public_reach": {
+    "source": "SL-RASCUNHO S1 (T-003, autor 29/11): o post vira conhecimento só até onde o alcance chega; o mecanismo é engine/opt_in.py#reach_band (engine reach --turn) e o portador _public em knowledge/; os números são rpg_adaptation, provisórios",
+    "bands": [
+      {
+        "id": "bairro",
+        "kinds": [
+          "distrito"
+        ]
+      },
+      {
+        "id": "cidade",
+        "kinds": [
+          "cidade"
+        ]
+      },
+      {
+        "id": "nacional",
+        "kinds": [
+          "territorio"
+        ]
+      },
+      {
+        "id": "global",
+        "all": true
+      }
+    ],
+    "bands_note": "a faixa cobre quem está no primeiro local da cadeia da origem com o tipo dela (o bairro do post, a cidade, o país); global cobre o mundo inteiro. Fora da faixa só vê quem tem aresta em relationships/ com quem postou (o vínculo vê e comenta em qualquer rank, correção do autor de 29/11)",
+    "fame_steps": [
+      0,
+      15,
+      40,
+      90
+    ],
+    "fame_steps_note": "o PC posta pela fama: o maior renome do nome verdadeiro numa região da cadeia da origem dá a faixa base (renome 0–14 bairro, 15–39 cidade, 40–89 nacional, 90+ global). Os degraus seguem a escada de _base/rules/origins.json#starting_position.fame (conhecido na cidade ~15, nome da região ~40, lenda 90+); o país coreano não tem região entre a cidade e o território, então o ~40 vira nacional",
+    "rank_shift": {
+      "E": -1,
+      "D": 0,
+      "C": 0,
+      "B": 1,
+      "A": 1,
+      "S": 2,
+      "NAC": 3
+    },
+    "rank_shift_note": "o rank do fato (o portal, o monstro, o caçador de que o post fala; E…S, e NAC para o Nível Nacional) desloca a faixa. Conferido na obra: o Rank S novo posto pela Associação (sem rank na ficha, linha default = bairro) chega a nacional (0 + 2), que é o boletim de TV do anime S2 ep. 7 (press abaixo); um fato de Nível Nacional sai do país",
+    "die": "1d6",
+    "die_shift": {
+      "1": -1,
+      "6": 1
+    },
+    "die_note": "o dado do post: 1 cai uma faixa (ninguém viu), 6 sobe uma (viralizou); 2–5 fica na base. Rola pelo engine (engine reach), nunca na mão; a rerrolagem não vale para ele (opt_in.REROLL_NEVER)",
+    "npc_rank_path": "guild.rank",
+    "npc_band_by_rank": {
+      "E": "bairro",
+      "D": "bairro",
+      "C": "bairro",
+      "B": "cidade",
+      "A": "cidade",
+      "S": "nacional",
+      "default": "bairro"
+    },
+    "npc_band_note": "o NPC posta pela fama do rank público da ficha (guild.rank): os S da Coreia são celebridades do país (são dez quando o Jinwoo vira o 10º, anime S2 ep. 7); o A e o B são nomes da cidade; quem não tem rank (gente comum, a facção que posta, a Associação) usa default e chega longe só pelo rank do fato",
+    "count": "conta da régua (campanha de 23 dias): supondo o PC postar 1 vez a cada 2 dias (~12 posts), o 6 do dado sobe a faixa em 1/6 deles: ~2 posts viralizam por campanha (raro = 1 a 3). O post sobre fato S vai a nacional pelo rank do fato, não pelo dado; o PC de renome 40+ já posta nacional",
+    "provisional": true,
+    "provisional_note": "fame_steps, rank_shift, die_shift e npc_band_by_rank não têm fonte na obra (o anime mostra a notícia, não a conta): números do Demiurgus para o autor decidir depois de uma mesa (achado da revisão da leva A)"
+  },
+  "rumor_propagation": {
+    "source": "SL-RASCUNHO S1 (T-003, condição: o boato do SL sobrescreve rumor_propagation por chave para 'na hora, dentro da faixa')",
+    "same_settlement_days": 0,
+    "neighbor_settlement_days": 0,
+    "small_territory_days": 0,
+    "same_region_days": 0,
+    "other_region_days": 999,
+    "other_continent_days": 999,
+    "note": "no mundo dos caçadores o fato público corre pelo post (public_reach): o _public responde na hora a quem está na faixa. O boato oral (rumor) é o que se conta sem post: fica dentro da cidade e chega no menor prazo do engine (0 dia vira 1, o piso do world.rumor_reach); o país e o mundo (territorio, continente) não ouvem pela boca, 999 = fora de qualquer campanha de 23 dias: para passar da cidade, alguém posta (engine reach) ou a imprensa pauta (press). Os pesos e a distorção são os da base"
+  },
+  "fame": {
+    "no_mass_media": false,
+    "travel": "o post vai na hora até a faixa dele (public_reach); o boato oral fica na cidade e chega em 1 dia (rumor_propagation); a TV e o portal de notícias pautam pela faixa (press)",
+    "mass_media_note": "SL-RASCUNHO S1, S2: o mundo tem rede, TV e imprensa; a fama segue por região em world/fame.json (o renome da região é o que dá a faixa base do PC), e o nome do caçador e o da guilda têm contas separadas (fame.names, o fake rank do D6)"
+  },
+  "press": {
+    "source": "SL-RASCUNHO S2 (T-005, autor 29/11); ANIME S2 ep. 7 (a reavaliação do Jinwoo a Rank S vira boletim de TV nacional)",
+    "channels": {
+      "telejornal": {
+        "name": "telejornal da TV aberta",
+        "from_band": "nacional",
+        "seen": "na TV ou pelo celular (S2)",
+        "source": "ANIME S2 ep. 7"
+      },
+      "portal": {
+        "name": "portal de notícias e página de mídia na rede",
+        "from_band": "cidade",
+        "seen": "no feed do celular (narration.json#feed)",
+        "source": "rpg_adaptation: a página de mídia do S6 pauta antes da TV",
+        "provisional": true
+      },
+      "internacional": {
+        "name": "imprensa internacional (o exemplo do autor: CNN; no Brasil, a Globo Internacional)",
+        "from_band": "global",
+        "seen": "na TV ou pelo celular",
+        "source": "SL-RASCUNHO S6; o limiar global é rpg_adaptation",
+        "provisional": true
+      }
+    },
+    "rule": "a imprensa pauta pelo tamanho do fato, nunca inventa pauta: o fato do portador _public com faixa igual ou acima de from_band do canal está na pauta dele, e o canal diz só o que o fato diz (sem saber o que o fato não diz). A pauta não grava fato novo: é a apresentação do que o _public já tem; o que vem depois (entrevista, convite, oferta) é decisão de NPC (interview, contract_offers)",
+    "count": "na campanha de 23 dias: o Rank S novo e a ruptura de portal S são os fatos que chegam a nacional sem fama; com 3 a 4 portais S na Coreia por campanha (SL-RASCUNHO S20, 2ª rodada), o telejornal fala de portal S 3 a 4 vezes, e do PC só quando o fato dele chega a nacional"
+  },
+  "interview": {
+    "source": "SL-RASCUNHO S1, correção do autor de 29/11 (T-004)",
+    "rule": "a emissora é facção (canon/ do universo); o convite de entrevista é decisão dela pelo que ela sabe (o _public na faixa dela ou o vínculo com quem postou), com a fama do PC como gatilho: papel NPC (rpg-npc-act), nunca cota nem opção de menu sem o fato que a emissora conhece. Aceitar cria vínculo PC–emissora (aresta em relationships/ nos dois sentidos); recusar não tem custo",
+    "never": "convite por calendário, por turno ou porque a cena está parada; a emissora que não tem o fato na faixa não sabe que o PC existe"
+  },
+  "contract_offers": {
+    "source": "SL-RASCUNHO S15 (T-032, autor 29/11) e S20, 3ª rodada (a oferta criativa do dono da guilda)",
+    "rule": "a oferta de contrato é decisão do NPC dono da guilda pelo que ele sabe do PC (o _public na faixa dele, o que viu, o vínculo), pelo que quer dele e pelo que tem: papel NPC, nunca cota. Sem obrigação: o PC aceita, recusa, negocia, segue autônomo ou funda a própria guilda (como a Guilda Ahjin do Jinwoo; o governo da guilda espera o domínio de empresa, T-007 e P-SL-07)",
+    "forms": [
+      "parte da fortuna",
+      "ações (percentual da guilda)",
+      "quantia periódica",
+      "parte da raide",
+      "luvas",
+      "mistura delas"
+    ],
+    "pay_period": "a quantia periódica se paga por semana, na proporção da mensal (régua de 23 dias: por mês ela cairia 0 ou 1 vez)",
+    "arrives": "pelo celular (mensagem, ligação do recrutador) ou em pessoa, pelo vetor que leva o NPC até o PC",
+    "never": "oferta de guilda que não sabe do PC; oferta como prêmio do feito (é eco, rewards.json#echo_is_not_reward)"
+  }
+}

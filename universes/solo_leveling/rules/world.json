@@ -1,0 +1,52 @@
+{
+  "source": "SL-RASCUNHO S7 (portais, decisões do autor de 29/11: Q1–Q8, 2ª e 3ª rodadas); o engine lê estas chaves em engine/opt_in.py; o que o Mestre faz com elas está em rules/portals.json",
+  "local_time": {
+    "source": "SL-RASCUNHO S7 Q6 (T-014: dois relógios, ×24, autor 29/11); ANIME S2 ep. 1–2 (o Portal Vermelho)",
+    "kinds": ["portal"],
+    "note": "só o local 'portal' leva time_ratio: o Vermelho é um portal com time_ratio 24 (1 hora do mundo = 1 dia dentro). O turno conta pelo lugar onde o PC o começou; dentro anda só o local_clock (fome, frio, cansaço); nada do mundo dispara pelo relógio de dentro (rules/portals.json#red)"
+  },
+  "clocked_places": {
+    "source": "SL-RASCUNHO S7 Q2, Q7, Q8 (T-010, T-013: a verdade escondida se grava na criação, AGENTS §8)",
+    "kinds": ["portal"],
+    "required": ["rank_apparent", "rank_real", "rights_owner", "red", "measure_day", "measure_faulty"],
+    "note": "portal com relógio sem um destes campos reprova no validate (PLACE_FIELDS). O que cada um quer dizer e como se rola: rules/portals.json#place e #hidden_truth"
+  },
+  "daily_tables": [
+    {
+      "source": "SL-RASCUNHO S7 Q1, Q3 e a tabela de números (T-011, autor 29/11, 'mundo quente'); o rompimento em 7 dias: MANHWA (Dungeon break, fan wiki; conferir o capítulo)",
+      "id": "portais_seul",
+      "label": "portais de Seul",
+      "prefix": "SEL",
+      "count": "1d21+19",
+      "weights": {"E": 45, "D": 30, "C": 15, "B": 7, "A": 3},
+      "keep_days": 7,
+      "note": "o celular lista a qualquer hora (engine board); a categoria é o rank medido pela Associação (aparente); só vira lugar o portal em que alguém com ficha mexe (rules/portals.json#place). 20–40 por dia: ~690 em 23 dias, ~21 A e ~48 B"
+    }
+  ],
+  "recurring": [
+    {
+      "source": "SL-RASCUNHO S20, 2ª rodada (T-012, autor 29/11: 1 a cada 5–7 dias, com intervalo sorteado)",
+      "id": "s_coreia",
+      "label": "portal S na Coreia",
+      "description": "Abre um portal de rank S na Coreia: estado de emergência",
+      "first": "1d7",
+      "every": "1d3+4",
+      "importance": 8,
+      "on_fire": "o World cria o lugar kind 'portal' com o relógio de ruptura de 7 dias (segments 7, cadence_days 1, filled 0, next_tick_day = amanhã) e os campos de clocked_places rolados agora pelo engine (rules/portals.json#place, #hidden_truth: rank_apparent S); onde: 1d100 na tabela de regiões por população (rules/portals.json#where.korea) e, em Seul, 1d25 nos distritos; a Associação lota a raide ou não pelo oráculo (fato do mundo, rules/portals.json#s_korea): o S que ela não lota rompe quando o relógio do lugar enche (consequência natural, nunca punição); a convocação só nasce daqui ou da ruptura (rules/portals.json#mobilization)",
+      "note": "o 1º em 1d7 dias (média 4), cada próximo 1d3+4 depois (5 a 7, média 6): em 23 dias, 3 a 4 na Coreia"
+    },
+    {
+      "source": "SL-RASCUNHO S7, tabela de números ('ruptura de fundo ~1 a cada 3 dias em Seul, quase toda E–C') e T-017 (medida ~7 em 23 dias)",
+      "provisional": true,
+      "provisional_why": "a obra não dá frequência de ruptura; o '1 a cada 3 dias' é a proposta do Demiurgus que o autor aceitou como medida do T-017, nunca como número próprio; o intervalo 1d3+1 (2 a 4 dias) é a forma de dado desse ritmo",
+      "id": "ruptura_seul",
+      "label": "ruptura de fundo em Seul",
+      "description": "Um portal do fundo de Seul passa dos 7 dias sem que ninguém o feche e rompe: os monstros saem",
+      "first": "1d3",
+      "every": "1d3+1",
+      "importance": 6,
+      "on_fire": "o World rola pelo engine o rank (1d100 nos pesos da tabela de Seul: E 1–45, D 46–75, C 76–90, B 91–97, A 98–100) e o distrito (1d25, rules/portals.json#where.seoul_districts), cria o lugar kind 'portal' já rompido (clock cheio, status complete; os campos de clocked_places) se alguém com ficha vai contê-lo, e a Associação e as guildas mandam caçadores (papel NPC); o bônus a quem conteve sem ser dono: rules/portals.json#break_bonus; a convocação, só se ninguém fecha: #mobilization",
+      "note": "o 1º em 1d3 dias, cada próximo 1d3+1 depois (média 3): em 23 dias, ~7 a 8, nove em dez de rank E a C pelos pesos"
+    }
+  ]
+}

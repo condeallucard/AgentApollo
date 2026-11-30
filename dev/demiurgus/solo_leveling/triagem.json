@@ -970,6 +970,21 @@
    "id": "P-SL-07",
    "tema": "Domínio de empresa (T-007)",
    "recomendacao": "esperar a medida do T-003 do Naruto (domínio em ciclo curto)"
+  },
+  {
+   "id": "P-SL-08",
+   "tema": "Reavaliação e redespertar que pulam rank (anime S2 ep. 7: o Jinwoo de E a S numa medida; D6, S14): o engine sobe guild.rank um por vez e pede quest no rank (GUILD_PROMOTION)",
+   "recomendacao": "chave opt-in rules/guild.json#promotion.by_measure (a Associação mede: guilda:<NPC> sem contagem e com salto), inerte no MT, com teste que reprova e passa; peça de engine fora do plano da triagem: espera o OK. Até lá, o rank novo é fato e rumor, e a ficha fica no velho (guild.json#reevaluation.jump_note)"
+  },
+  {
+   "id": "P-SL-09",
+   "tema": "Portal S fora da Coreia, pela população (T-012): na proporção da Coreia dá ~26 S por dia no mundo, ~600 em 23 dias",
+   "recomendacao": "uma segunda world.json#daily_tables 's_mundo' com ~26 por dia e pesos por população; o número pesa contra a obra (o S é catástrofe nacional): o autor decide; até lá, texto para o World (portals.json#s_outside_korea), o oráculo só quando alguém com ficha toca o país"
+  },
+  {
+   "id": "P-SL-10",
+   "tema": "Números provisional da leva B que o autor confere: npc_money.weighs_copper 100 mil won; rewards.defer_max_days 10; os marcos 'entre' (dia 46) e 'depois de Jeju' (dia 121); o Vermelho só nos B+ aparentes (o da Han Song-yi parecia C); a faixa do NPC que posta pelo rank (social.json#public_reach.npc_band_by_rank); a curva de xp (progression.json#levels.xp); o instantâneo ×2 para tudo, até prédio (o risco do T-001: apagar a espera do mundo)",
+   "recomendacao": "medir na primeira mesa de verdade do SL (fora do goal, item 3) e decidir com o autor peça a peça"
   }
  ]
 }

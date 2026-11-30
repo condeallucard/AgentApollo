@@ -1,0 +1,159 @@
+"""O universo Solo Leveling roda no engine daqui (Demiurgus, leva B do goal do SL): as regras com fonte, os mecanismos de
+engine/opt_in.py ligados pelo dado do universo, e a separação dos mundos (T-037).
+
+Provas do plano (dev/demiurgus/solo_leveling/triagem.json#plano, leva B): os mundos não se leem; o índice de regras do SL acha
+cada chave que o Mestre aplica.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import unittest
+
+from support import REPO, SandboxCase
+
+from engine import lookup
+from engine import opt_in
+from engine import rules as R
+from engine.campaign import Campaign
+from engine.newcamp import new_campaign
+from engine.universe import Universe
+from engine.validate import validate_campaign
+
+SL = REPO / "universes" / "solo_leveling"
+
+
+class RulesTest(unittest.TestCase):
+    def setUp(self):
+        self.u = Universe("solo_leveling", REPO / "universes")
+
+    def test_every_block_cites_its_source(self):
+        for f in (SL / "rules").glob("*.json"):
+            self.assertTrue(json.loads(f.read_text(encoding="utf-8")).get("source"), f.name)
+
+    def test_every_rule_file_loads_over_the_base(self):
+        for f in (SL / "rules").glob("*.json"):
+            self.assertIsInstance(self.u.rules(f.stem), dict, f.name)
+
+    def test_the_opt_in_keys_are_on(self):
+        """O que a leva A deixou inerte, o SL liga pelo dado (T-003, T-010–T-014, T-023, T-024, T-027, T-033)."""
+        world = self.u.rules("world")
+        for key in ("local_time", "clocked_places", "daily_tables", "recurring"):
+            self.assertTrue(world.get(key), key)
+        self.assertTrue(self.u.rules("social")["public_reach"]["die"])
+        self.assertIn("ouro", self.u.rules("economy")["extra_currencies"])
+        self.assertTrue(self.u.rules("economy")["house_games"])
+        self.assertEqual(self.u.rules("progression")["levels"]["points_per_level"], 5)  # novel cap. 14
+        self.assertEqual(self.u.rules("attributes")["ceiling"]["max"], 30)  # S19: o teto humano
+        crit = self.u.rules("checks")["critical_by_attribute"]
+        self.assertGreaterEqual(int(crit["floor"]), 15)  # o teto do autor: crítico em 15–20 no máximo
+        self.assertEqual(self.u.rules("calendar")["world_pace"]["default"], "instantaneo")  # T-002
+
+    def test_mobilization_comes_only_from_a_table_event(self):
+        """T-018: a convocação cita o id do evento de origem, e cada prefixo aceito é de uma regra da tabela (o recorrente do
+        S ou da ruptura, a consequência do relógio do lugar), nunca da escolha do Mestre."""
+        ids = self.u.rules("portals")["mobilization"]["origin_ids"]
+        made = {f"SCH_{r['id']}_" for r in self.u.rules("world")["recurring"]} | {"CONSEQ_loc_portal_"}
+        self.assertTrue(ids)
+        self.assertEqual(set(ids) - made, set())
+
+    def test_the_index_finds_every_sl_only_key(self):
+        """A prova da leva B: o índice de situações do SL aponta cada chave que só o SL tem (portals, system) e os
+        mecanismos que o Mestre aplica."""
+        seen = {p for sit in self.u.rules("index")["situations"] for p in sit["see"]}
+        for name in ("portals", "system"):
+            for key in self.u.rules(name):
+                if key != "source":
+                    self.assertIn(f"rules/{name}.json#{key}", seen, f"{name}#{key}")
+        for ptr in seen:
+            f, key = ptr.split("#")
+            self.assertIsInstance(lookup.resolve(f, key, uid="solo_leveling"), tuple, ptr)
+
+    def test_each_marco_is_a_preset_with_its_own_date(self):
+        """A sessão zero escolhe o marco pelo preset: o relógio nasce no dia, sem andar o tick na criação."""
+        marco = self.u.preset("sessao_zero_sl")["session_zero"]["choices"]["marco"]["by_preset"]
+        days = [self.u.preset(p)["start_date"] for p in marco.values()]
+        self.assertEqual(len({(d["season"], d["day"]) for d in days}), 3)
+
+    def test_the_canon_lints(self):
+        from engine import canon as canon_mod
+        rep = canon_mod.lint(self.u)
+        self.assertTrue(rep.ok, rep.errors[:3])
+
+    def test_money_speaks_won(self):
+        self.assertEqual(self.u.money_label, "won")
+
+    def test_a_price_off_the_table_is_none_not_a_crash(self):
+        """O price_entry lia econ['coins']['ouro_asura'] (o ouro do MT) para todo item fora da tabela: KeyError no Naruto e no
+        SL. Sem a moeda das tabelas em Ouros, essas tabelas não existem ali."""
+        for uid in ("solo_leveling", "naruto"):
+            self.assertIsNone(R.price_entry(Universe(uid, REPO / "universes"), "item_que_nao_existe"), uid)
+
+    def test_sl_writes_no_line_in_the_mt(self):
+        """Trava 1 do goal: a física do SL nunca entra no MT, no Naruto nem na base."""
+        words = ("solo leveling", "portal vermelho", "jinwoo", "monarca", "won", "sung jin")
+        for d in ("mushoku_tensei", "naruto", "_base"):
+            for f in (REPO / "universes" / d / "rules").glob("*.json"):
+                text = f.read_text(encoding="utf-8").lower()
+                self.assertEqual([w for w in words if re.search(rf"\b{w}\b", text)], [], f)
+
+
+class WorldsDoNotCrossTest(unittest.TestCase):
+    def test_sl_pointer_resolves_only_in_the_sl(self):
+        """T-037: o ponteiro de regra resolve nas regras fundidas do universo da mesa; o MT não tem portal."""
+        f, (_, node) = lookup.resolve("rules/economy.json", "orders", uid="solo_leveling")
+        self.assertIn("instantaneo", node["haste"])  # o do SL, sobre a base
+        for uid in ("mushoku_tensei", "naruto", None):
+            f, (_, node) = lookup.resolve("rules/economy.json", "orders", uid=uid)
+            self.assertNotIn("instantaneo", node["haste"], uid)  # o MT e o Naruto nunca leem o bloco do SL
+            self.assertNotIn("solo_leveling", f.as_posix(), uid)
+
+
+class SlTableTest(SandboxCase):
+    """Uma mesa do SL: a ficha do Jogador do Sistema com nível e Sorte, o quadro dos portais, o validate verde."""
+
+    with_campaign = False
+
+    def setUp(self):
+        super().setUp()
+        new_campaign("sonda", universe="solo_leveling", preset="sessao_zero_sl", pc="pc_jin")
+        c = Campaign.open("sonda")
+        attrs = {"FOR": 14, "VIT": 12, "AGI": 13, "INT": 11, "PER": 12, "CAR": 10, "SOR": 10}
+        sheet = {"id": "pc_jin", "kind": "pc", "status": "alive",
+                 "profile": {"name": "Jin", "race": "race_humano", "sex": "m", "birth": {"year": -22, "season": "primavera", "day": 1},
+                             "physically_adult": True, "origin": "native", "appearance": "x", "personality": "", "voice": "",
+                             "background": ""},
+                 "stats": {"attributes": dict(attrs), "attributes_base": dict(attrs), "level": 1, "points": {"unspent": 0, "extra": 0},
+                           "hp": {"current": 30, "max": 30}, "mana": {"current": 20, "max": 20}, "ac": 10, "physical_milestones": 0},
+                 "abilities": {"disciplines": {}, "silent_casting": [], "sword": {"school": None, "rank": None},
+                               "touki": None, "techniques": [], "traits": [], "languages": []},
+                 "training": {}, "inventory": {"carried": [], "equipped": {}}, "money": {"copper": 500000, "ouro": 0},
+                 "location": None, "conditions": [], "injuries": [], "titles": [],
+                 "guild": {"rank": "E", "completed": {}, "consecutive": 0}, "faction_ids": []}
+        (c.root / "entities" / "characters").mkdir(parents=True, exist_ok=True)
+        (c.root / "entities" / "characters" / "pc_jin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        self.c = Campaign.open("sonda")
+
+    def test_the_sheet_validates_with_level_and_gold(self):
+        codes = validate_campaign(self.c).codes()
+        for code in ("MONEY_KEY", "LEVEL_UNDECLARED", "LEVEL_POINTS", "ATTRIBUTE_CEILING"):
+            self.assertNotIn(code, codes)
+
+    def test_luck_ten_gives_nothing(self):
+        """Sorte 10 em toda ficha é sorte nenhuma: crítico só no 20 e nenhuma rerrolagem."""
+        pc = self.c.character("pc_jin")
+        self.assertEqual(opt_in.crit_from(self.c, pc), 20)
+        self.assertEqual(opt_in.rerolls_per_day(self.c, pc), 0)
+
+    def test_the_board_lists_seoul_today(self):
+        """T-011: a lista de portais existe antes de o PC olhar (o board do dia de hoje)."""
+        report: list = []
+        opt_in.daily_tables(self.c, self.c.today(), self.c.today(), report)
+        self.assertEqual(len(report), 1)
+        n = int(re.search(r": (\d+) novos", report[0]).group(1))
+        self.assertTrue(20 <= n <= 40, report[0])  # Seul: 20–40 por dia (T-011)
+
+
+if __name__ == "__main__":
+    unittest.main()

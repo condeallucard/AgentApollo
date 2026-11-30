@@ -64,3 +64,12 @@ objetivos e planos), operações de transferência e rotinas de execução de NP
 **Reaberto em 2026-11-29 (Demiurgus):** o autor o fechou no pop-up pela medida "0 caso em 569 turnos", que olhou só a don e a dante. A giraud_ashton (repositório DEV, ao vivo) achou o caso no mesmo dia, T000067: a bolsa de cobre do PC confiada à Nadia com troco prometido, gravada como item no inventário dela com `value_copper`, sem saldo nem liquidação (achado DEV-20261129-01 de lá). Esperado agora: medir as três mesas e levar a proposta ao autor.
 **Medido em 2026-11-29 (três mesas, 625 turnos):** 1 caso real de custódia, a giraud T000067; don e dante 0 (os acertos do léxico eram 'trocou'). O Mestre gravou certo com o que existe: `inc money.copper -300` no PC, a bolsa como item no inventário da Nadia (`value_copper` 300) e a volta dela agendada. A liquidação (gasto, troco) ainda não aconteceu. Recomendação: esperar a volta da Nadia na giraud; se o troco voltar como `inc` no PC e a bolsa sair do inventário, o caminho de hoje basta e o achado fecha; se a bolsa ficar ou o troco se perder, é a lacuna, e a proposta vai ao autor.
 **Conferido em 2026-11-30 (Dev):** a giraud está no T000072, dia 4, 8 h; a volta da Nadia é à noite e a bolsa (`item_bolsa_escrivao`, 300) segue no inventário dela. Segue aberto até a liquidação.
+
+### DEM-20261130-01 · [DEV] O `travel` numa mesa do Naruto quebra em dois pontos do `rules/travel.json` de lá
+
+30/11 · achado do escritor das regras do Solo Leveling (leva 231, Demiurgus), conferido pelo orquestrador; nenhuma mesa do
+Naruto jogou viagem ainda. **Observado:** `universes/naruto/rules/travel.json#pc_speed` não tem `from_multiplier` nem
+`km_per_world_day`, que `engine/turns.py#_travel` lê com `[]` (KeyError no primeiro `travel` do PC sem `--world-pace`); e
+`#routes` é uma lista, e o `turns.py` chama `.get("list", [])` nela (AttributeError quando o local não tem a rota gravada).
+**Esperado:** o `pc_speed` no formato do MT (ou sem a chave, e o engine pula) e `routes: {"list": [...]}`. **Suspeito:**
+os dados do Naruto (o SL já nasceu no formato certo). Fora do goal do SL pela trava 1 (o Naruto não muda nele).

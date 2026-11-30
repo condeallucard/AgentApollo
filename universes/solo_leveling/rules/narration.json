@@ -1,0 +1,31 @@
+{
+  "source": "SL-RASCUNHO S2, S6 (T-005, T-009): funde por chave sobre universes/_base/rules/narration.json; a tela do celular e da TV como apresentação do que o estado tem",
+  "feed": {
+    "source": "SL-RASCUNHO S6 (T-009, autor 29/11): o feed mostra números e só os comentários relevantes ao PC; massa anônima ao fundo",
+    "screen": "📱 bloco curto dentro da narração: quem postou (perfil ou página) · a faixa · ❤️ curtidas · 💬 comentários · 🔁 compartilhamentos; depois 2 a 4 comentários; nunca a lista inteira",
+    "numbers": {
+      "bairro": {"curtidas": [20, 2000]},
+      "cidade": {"curtidas": [2000, 50000]},
+      "nacional": {"curtidas": [50000, 1000000]},
+      "global": {"curtidas": [1000000, 50000000]}
+    },
+    "ratio": "comentários ~metade e compartilhamentos ~um quarto das curtidas, a proporção do exemplo do autor (Rank S novo: 400 mil curtidas, 200 mil comentários, 100 mil compartilhamentos, que cai em nacional)",
+    "numbers_rule": "o número exato é apresentação: o GM escolhe dentro da faixa do post (o item do _public, social.json#public_reach), nunca fora dela, e o número não vira fato do mundo",
+    "provisional": true,
+    "provisional_note": "a obra não dá números de rede; só o exemplo do autor (S6) ancora a faixa nacional. As outras faixas são rpg_adaptation pelo tamanho do público (o bairro, a cidade, a Coreia, o mundo)",
+    "comments": {
+      "relevant_only": "só aparecem comentários relevantes ao PC: o líder da Associação local, caçador de rank alto, a página de uma guilda, página famosa de mídia, quem tem vínculo com o PC",
+      "named_npc": "NPC nomeado comenta só se o fato chegou a ele (está na faixa ou tem aresta com quem postou, opt_in.public_items) e pela atitude dele com o PC e o assunto (papel NPC); o comentário dele é decisão dele e, se diz algo novo, vai ao turno como decisão",
+      "media_page": "página de mídia é massa com nome: repete e comenta o que o fato diz, sem saber o que o fato não diz",
+      "crowd": "a massa anônima fica ao fundo em uma linha (tom geral, um meme, uma pergunta repetida), sem ficha, sem NPC novo e sem ninguém vir até o PC (como social.json#scene_cast.crowd)"
+    },
+    "phone": "o celular também traz mensagem e ligação de quem tem vínculo, a oferta de contrato (social.json#contract_offers), o convite da emissora (social.json#interview) e o contato da noite (laws.json#nightlife.contact): cada um só quando o NPC decidiu mandar",
+    "never": "feed com fato que o estado não tem; comentário de NPC que não sabe do fato; número fora da faixa; o feed puxando cena sozinho"
+  },
+  "tv": {
+    "source": "SL-RASCUNHO S2 (T-005); ANIME S2 ep. 7 (o boletim nacional do Rank S novo)",
+    "screen": "📺 a manchete na tarja, a frase do âncora e a imagem (o portal, a sede da Associação, a foto do caçador), em poucas linhas; na TV ou pelo celular",
+    "rule": "a TV mostra o fato do _public que chegou à faixa do canal (social.json#press.channels); diz só o que o fato diz, com o tom de notícia; repórter ou especialista com nome é massa com nome, sem saber o que o fato não diz",
+    "never": "pauta sem fato na faixa; notícia que revela o que nenhuma testemunha viu"
+  }
+}

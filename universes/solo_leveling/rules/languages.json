@@ -1,0 +1,13 @@
+{
+  "source": "rpg_adaptation: o mundo real da obra (D4: o mundo inteiro), cada país com a sua língua",
+  "common": {
+    "id": "lingua_coreana",
+    "name": "Coreano",
+    "rule": "na Coreia todo mundo fala coreano; fora dela, a língua do país"
+  },
+  "others": ["japones", "ingles", "chines", "russo", "frances", "alemao", "espanhol", "hindi"],
+  "others_rule": "o caçador estrangeiro fala a língua dele; sem língua em comum, intérprete ou o inglês, e a prosa marca a barreira",
+  "racial": {},
+  "racial_rule": "não há língua de raça",
+  "literacy": "todo mundo lê"
+}

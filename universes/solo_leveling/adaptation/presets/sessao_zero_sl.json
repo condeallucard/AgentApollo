@@ -1,0 +1,97 @@
+{
+  "id": "sessao_zero_sl",
+  "name": "Solo Leveling — sessão zero",
+  "source": [
+    "SL-RASCUNHO D1–D8, P5–P10, S14, 5ª rodada (início)",
+    "dev/demiurgus/solo_leveling/triagem.json T-002, T-022, T-027, T-031, T-035"
+  ],
+  "description": "O preset do SL: o mundo roda inteiro (a era do Jinwoo, o mundo todo, D1 e D4); a sessão zero escolhe só o que é do PC e da mesa. As escolhas abaixo são as decididas pelo autor; a FORMA da pergunta ao jogador ainda espera o autor (P-SL-05: conferir na sandbox).",
+  "start_date": {
+    "year": 0,
+    "season": "primavera",
+    "day": 1,
+    "minute": 480
+  },
+  "default_config": {
+    "origin": "native",
+    "background": null,
+    "starting_power": "definido_na_criacao",
+    "travel": "canonico",
+    "patron": null,
+    "supreme_gifts": [],
+    "blessings": [],
+    "heritage": "off",
+    "pace": "acelerado_total",
+    "world_pace": "instantaneo",
+    "difficulty": "narrativa",
+    "content": {
+      "themes": {
+        "slavery": "present",
+        "violence": "present",
+        "tragedy": "present"
+      }
+    },
+    "language": "pt-BR",
+    "offline_time": "none",
+    "npc_initiative_every_turns": 3,
+    "canon_regime": "sincronizado"
+  },
+  "session_zero": {
+    "source": "SL-RASCUNHO D2, D8, P5, P6, P7, P10, S14, 5ª rodada; a forma da pergunta é pendência do autor (P-SL-05)",
+    "pending": "P-SL-05: a ordem e as palavras da pergunta ao jogador se conferem com o autor na sandbox; até lá o Mestre faz uma pergunta por escolha, na ordem abaixo, sem escolher por ele (memória sessao-zero-pergunte-nao-invente)",
+    "choices": {
+      "tipo_de_pc": {
+        "options": {
+          "jogador": "Jogador do Sistema (o patrono é o Sistema; atributo acima de 30 só ele, rules/attributes.json#ceiling.leveled_max)",
+          "cacador": "caçador despertado comum (sem patrono, P7; rank da Associação fixo no despertar)",
+          "regular": "pessoa regular, não despertada"
+        },
+        "source": "SL-RASCUNHO D2"
+      },
+      "modo_do_sistema": {
+        "only_for": "jogador",
+        "options": {
+          "canonico": "o Sistema como investidor com agenda; missões e trama pelo Sistema",
+          "graca_livre": "overpower sem penalidade; só jogar e ter vantagem; nada pelo Sistema puxa trama (o que puxa é NPC)"
+        },
+        "source": "SL-RASCUNHO D8, T-035"
+      },
+      "como_chega_o_sistema": {
+        "only_for": "jogador",
+        "options": {
+          "ja_com_o_sistema": "começa com o Sistema (o normal)",
+          "redespertar": "passa pelo redespertar como o Jinwoo, pelo Portal Duplo (rules/system.json#reawakening; T-015)"
+        },
+        "source": "SL-RASCUNHO S14, T-031"
+      },
+      "penalidade_da_missao_diaria": {
+        "only_for": "jogador",
+        "options": {
+          "nao": "sem penalidade (sempre no graça livre)",
+          "sim": "a penalidade do cânone, só no modo canônico"
+        },
+        "default": "nao",
+        "source": "SL-RASCUNHO S8, P5 (opção de mesa)"
+      },
+      "sorte": {
+        "options": {
+          "nao": "Sorte 10 (nenhuma)",
+          "sim": "o Mestre oferece a Sorte na criação; o Sistema também pode dá-la como recompensa (rules/checks.json#critical_by_attribute)"
+        },
+        "source": "SL-RASCUNHO P10, T-027"
+      },
+      "marco": {
+        "by_preset": {
+          "antes_do_duplo": "sessao_zero_sl",
+          "entre_o_duplo_e_jeju": "sessao_zero_sl_entre",
+          "depois_de_jeju": "sessao_zero_sl_depois"
+        },
+        "note": "o marco é o preset do engine new (--preset): o relógio já nasce no dia do marco, sem time advance na criação (andar 120 dias rodava o tick inteiro antes de o PC existir)",
+        "provisional": true,
+        "provisional_note": "a obra não dá dias entre o Duplo e Jeju (rascunho, 7ª rodada): 45 e 120 encaixam os intervalos decididos (Jeju 60–90 dias depois de 'antes do Duplo', 15–30 depois de 'entre'); a mesa anda o relógio com time advance na criação",
+        "source": "SL-RASCUNHO 5ª rodada (início), 7ª rodada (intervalos)"
+      }
+    }
+  },
+  "table_choices": null
+}

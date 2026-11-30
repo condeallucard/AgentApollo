@@ -1,0 +1,244 @@
+{
+  "source": "SL-RASCUNHO S8–S14 (decisões do autor, 29/11); dev/demiurgus/solo_leveling/triagem.json T-022, T-023, T-028, T-030, T-031. O Sistema do Jogador: o engine não lê este arquivo, o Mestre o lê por ponteiro (rules/index.json)",
+  "principle": "o Sistema dá o que a tabela diz e lê o PC; nunca cria trama nem cota. No modo graça livre não há penalidade nenhuma (SL-RASCUNHO D8, S8); o que puxa história é NPC por vontade própria",
+  "status_window": {
+    "source": "ANIME S1 (a janela de status do Sistema); SL-RASCUNHO S10, P9, P10",
+    "rule": "o status do Sistema é o atributo do engine (mesmo número): Força (FOR), Vitalidade (VIT), Agilidade (AGI), Inteligência (INT), Percepção (PER), mais o Carisma (CAR) e a Sorte (SOR) do projeto; a janela mostra nível, xp, classe, título, PV, mana e os pontos livres (stats.points.unspent). Ponto se distribui quando o jogador diz, nunca pelo Mestre",
+    "sheet": "a forma da ficha do Jogador está em rules/progression.json#levels.sheet_shape"
+  },
+  "class": {
+    "source": "SL-RASCUNHO S10 (a classe que o Sistema gera pelo personagem, com escolhas) e S12 (a quest de Job Change sob medida)",
+    "rule": "a classe é o Sistema lendo o PC: o Mestre monta 2 a 4 opções pelo que a ficha e o ledger mostram (estilo de luta, origem, o que o PC já fez) e o jogador escolhe; nenhuma é imposta",
+    "job_change": "a quest de Job Change é sob medida, tirada da história do PC (S12: o inimigo da vida dele pode ser o chefe dela); abre num marco maior do Jogador (rules/progression.json#milestones.maior) e vale como feito",
+    "gives": "a classe dá habilidades do catálogo da classe e o título; atributo nunca, salvo ponto em points.extra com o porquê",
+    "no_number": "o nível em que a obra abre o Job Change não foi conferido: nenhum nível fixo aqui",
+    "rule_provisional": "'2 a 4 opções' é rpg_adaptation; a decisão do autor (S10) só diz que o Sistema dá as escolhas"
+  },
+  "daily_quest": {
+    "source": "NOVEL cap. 10 (recuperação total, 3 pontos de status, 1 caixa aleatória) e cap. 23 (missão de emergência, 10 pontos); SL-RASCUNHO S8, P5",
+    "task": "o treino diário do Sistema (flexões, abdominais, agachamentos e corrida, como no cânone); cumprir é rotina, não cena: um turno basta",
+    "reward": {
+      "recovery": "PV e mana cheios",
+      "status_points": 3,
+      "random_box": 1,
+      "box_rule": "a caixa aleatória é um item do catálogo do rank do Jogador (#shop.catalog), sorteado pelo dado dele; o crítico pela Sorte sobe um rank (rules/checks.json#luck.uses.drop)"
+    },
+    "points_rule": "os 3 pontos entram em stats.points.extra e stats.points.unspent no mesmo turno, reason 'missao_diaria:<dia>' (rules/progression.json#levels.sheet_shape.extra_rule)",
+    "frequency_note": "1 por dia de jogo: numa campanha de 23 dias, até 23 vezes, 69 pontos",
+    "emergency_quest": {
+      "status_points": 10,
+      "rule": "nasce só quando o mundo já pôs o Jogador em perigo de vida (o Sistema lê o perigo, não o cria); nunca por cota do Mestre",
+      "frequency_note": "rara: 1 a 3 vezes numa campanha de 23 dias, pelo que o mundo trouxer"
+    },
+    "penalty": {
+      "source": "SL-RASCUNHO S8, P5 (opção de mesa, decisão do autor)",
+      "rule": "a penalidade do cânone (a Zona de Penalidade) só existe se a sessão zero a escolheu (adaptation/presets/sessao_zero_sl.json#session_zero.choices.penalidade_da_missao_diaria = 'sim') e só no modo canônico; no graça livre, nunca",
+      "default": "nao"
+    }
+  },
+  "shop": {
+    "source": "NOVEL cap. 24 (o topo da Loja a 10 bilhões de ouro; ouro da dungeon instantânea), cap. 29 (três Molares de Cérbero vendidos a 150 mil de ouro cada), cap. 70 (chifre de demônio a 200 mil); a ponte da Knight Killer (2,8 mi de ouro na Loja, ~100 mi de won no Leilão dos Caçadores: solo-leveling.fandom.com Chapter_79, resumo da busca); SL-RASCUNHO S9, 4ª e 5ª rodadas",
+    "wallet": "money.ouro (rules/economy.json#extra_currencies.ouro); o won fica em money.copper",
+    "no_exchange": "sem câmbio ouro↔won (decisão do autor, como na obra): o Sistema nem compra nem vende por won",
+    "catalog": {
+      "source": "SL-RASCUNHO 5ª rodada: âncora da obra (Knight Killer, item B, 2,8 mi de ouro) ×10 por rank, como o cristal",
+      "provisional": true,
+      "provisional_why": "a obra dá um preço de catálogo só (a Knight Killer, cuja raridade B não foi conferida no capítulo); o resto sai da âncora ×10 por rank",
+      "equipment_by_rank": {
+        "E": 2800,
+        "D": 28000,
+        "C": 280000,
+        "B": 2800000,
+        "A": 28000000,
+        "S": 280000000
+      },
+      "top": 10000000000,
+      "top_note": "o item mais caro da Loja (novel cap. 24): fora do ×10, cerca de 36× o S",
+      "items": {
+        "equipamento": {
+          "price": "equipment_by_rank",
+          "note": "arma, armadura, acessório"
+        },
+        "habilidade_nova": {
+          "price": "equipment_by_rank",
+          "note": "pedra ou livro de habilidade do rank"
+        },
+        "melhoria_de_habilidade": {
+          "price": "equipment_by_rank × 1/2",
+          "note": "a habilidade da ficha sobe um nível"
+        },
+        "pocao": {
+          "price": "equipment_by_rank × 1/100",
+          "note": "PV ou mana; preço não achado na obra (o '100 de ouro' é de jogo de fã)"
+        },
+        "caixa_aleatoria": {
+          "price": "equipment_by_rank × 1/2",
+          "note": "um item do rank, sorteado pelo dado do PC (#daily_quest.reward.box_rule)"
+        },
+        "dungeon_instantanea": {
+          "price": "equipment_by_rank",
+          "opens": "portal",
+          "note": "T-030: #instant_dungeon"
+        },
+        "chave_de_portal": {
+          "price": "equipment_by_rank × 2",
+          "opens": "portal",
+          "note": "T-030: #instant_dungeon"
+        }
+      },
+      "rule": "preço fixo do catálogo, nunca pela conta do PC nem inventado na hora; item fora do catálogo não se compra. Compra: op dec money.ouro com reason 'loja:<item>:<rank>' e o item no inventário"
+    },
+    "sell_to_shop": {
+      "source": "NOVEL cap. 29 e 70 (150 mil e 200 mil de ouro por peça de chefe do Castelo do Demônio)",
+      "provisional": true,
+      "rule": "o drop do Sistema vende à Loja por ouro a 1/20 do equipamento do mesmo rank: um material B sai a 140 mil (fecha com os 150–200 mil da obra se o Cérbero e o demônio forem B; o rank deles não foi conferido)",
+      "physical_drop": "o drop físico (cristal de mana, material do corpo) não vai à Loja: vende-se por won no mercado (rules/economy.json#crystals)"
+    },
+    "materialized_bridge": {
+      "source": "solo-leveling.fandom.com Chapter_79 (resumo da busca): a Knight Killer, 2,8 mi de ouro, avaliada em ~100 mi de won",
+      "rule": "o item do Sistema materializado é objeto do mundo e vai ao mercado em won; o preço é o lance do NPC comprador (papel NPC), nunca câmbio. Avaliação inicial do leilão, ×10 por rank a partir da âncora B",
+      "appraisal_won_by_rank": {
+        "E": 100000,
+        "D": 1000000,
+        "C": 10000000,
+        "B": 100000000,
+        "A": 1000000000,
+        "S": 10000000000
+      },
+      "provisional": true,
+      "brake": "o laço de comprar com ouro e vender por won se freia pelo mercado (muita peça igual baixa o lance; item sem origem chama a atenção da Associação), nunca por regra que proíba"
+    },
+    "system_drop": {
+      "source": "SL-RASCUNHO S9 ('drop de monstro às vezes'), S16 (a Sorte no drop); a chance é rpg_adaptation",
+      "provisional": true,
+      "rule": "o chefe ou o monstro nomeado que o Jogador mata rola o drop do Sistema pelo dado do PC (engine roll, nunca o oráculo): d20 15–19 = um item do Sistema do rank do monstro; o crítico (20, ou a faixa da Sorte, rules/checks.json#critical_by_attribute) = o item um rank acima; abaixo de 15, nada. A massa não rola",
+      "frequency_note": "com um chefe por dia, ~7 drops numa campanha de 23 dias sem Sorte; ~10 com a Sorte no teto"
+    },
+    "gold_income": {
+      "source": "NOVEL cap. 24 e 29: o saldo de ~112 mil de ouro antes da venda dos molares saiu da dungeon instantânea",
+      "provisional": true,
+      "instant_dungeon_by_rank": {
+        "E": 10000,
+        "D": 100000,
+        "C": 1000000,
+        "B": 10000000,
+        "A": 100000000,
+        "S": 1000000000
+      },
+      "rule": "o ouro sai da dungeon instantânea limpa (a tabela, pelo rank) e da venda de drop à Loja; ouro por abate em portal comum não achado na obra: nenhum. D ≈ 100 mil fecha com os ~112 mil da obra se aquela dungeon era D (não conferido)"
+    }
+  },
+  "instant_dungeon": {
+    "source": "SL-RASCUNHO S13 (o Sistema dá, como no cânone); triagem T-030",
+    "rule": "a dungeon instantânea e a chave de portal são itens do catálogo (#shop.catalog.items) ou recompensa do Sistema; usar abre um portal (o tipo de lugar 'portal', relógio do world.json#clocked_places) do rank do item, que só o Jogador e quem ele leva entram",
+    "dungeon_instantanea": "portal só do Jogador, sem relógio de ruptura (não rompe para fora); dá o ouro de #shop.gold_income e o xp dos abates",
+    "chave_de_portal": "abre o lugar que a chave nomeia (como o Castelo do Demônio da obra), com andares e chefe; o que há dentro se grava na criação, antes de o PC entrar",
+    "loop_note": "comprar a chave, limpar e comprar de novo é escolha do PC: o freio é o tempo (cada raide se joga) e o rank que ele aguenta, nunca regra"
+  },
+  "shadows": {
+    "source": "SL-RASCUNHO S11 e 7ª rodada (decisões do autor, 29/11); extração pela obra (solo-leveling.fandom.com Shadow_Extraction, resumo da busca)",
+    "extraction": {
+      "tries": 3,
+      "rule": "3 tentativas por alvo morto; cada tentativa é teste de INT do Jogador (a mana) contra a ameaça do alvo (--dc mundo:<rank do alvo>, chefe se chefe); a escala vale (2+ ranks acima é sucesso sem dado). A terceira falha perde o alvo para sempre",
+      "never": [
+        "alvo mais forte que o Jogador",
+        "ser de nível Monarca (ou Governante)",
+        "alvo de mana contaminada (Baran, na obra)"
+      ],
+      "words": "a ordem de extração sai com a fala que o jogador escolheu, dita na prosa; o Mestre nunca a escreve por ele",
+      "count_note": "o engine não conta as 3 tentativas: o Mestre grava cada uma como rolagem do turno com o alvo no motivo",
+      "rule_provisional": "o teste de INT contra mundo:<rank do alvo> por tentativa é rpg_adaptation (a obra e a decisão só dizem 3 tentativas): o autor confere"
+    },
+    "named_vs_mass": "sombra nomeada (o jogador lhe dá nome) é NPC com ficha; a massa é tropa: contagem por espécie e patente, sem ficha, na escala da multidão",
+    "ranks": {
+      "source": "SL-RASCUNHO 7ª rodada (a régua do autor)",
+      "order": [
+        "normal",
+        "elite",
+        "cavaleiro",
+        "cavaleiro_de_elite",
+        "general",
+        "marechal",
+        "grao_marechal"
+      ],
+      "bands": {
+        "normal": {
+          "name": "Normal",
+          "attribute": [
+            18,
+            20
+          ]
+        },
+        "elite": {
+          "name": "Elite",
+          "attribute": [
+            18,
+            20
+          ]
+        },
+        "cavaleiro": {
+          "name": "Cavaleiro",
+          "attribute": [
+            21,
+            23
+          ]
+        },
+        "cavaleiro_de_elite": {
+          "name": "Cavaleiro de Elite",
+          "attribute": [
+            24,
+            26
+          ]
+        },
+        "general": {
+          "name": "General",
+          "attribute": [
+            26,
+            28
+          ]
+        },
+        "marechal": {
+          "name": "Marechal",
+          "attribute": [
+            29,
+            30
+          ]
+        },
+        "grao_marechal": {
+          "name": "Grão-Marechal",
+          "attribute": [
+            31,
+            35
+          ],
+          "one_at_a_time": true
+        }
+      },
+      "note": "o Grão-Marechal é a única sombra acima do teto humano (o exército é extensão do Jogador); um por vez"
+    },
+    "initial_rank": {
+      "rule": "a patente inicial é a da faixa do maior atributo do extraído na hora da extração; abaixo de 18, Normal; Normal e Elite dividem a faixa, e Elite é o chefe ou o destaque da espécie; no 26, que duas faixas dividem, a menor (Cavaleiro de Elite)",
+      "provisional": true,
+      "provisional_why": "a régua dá as faixas; o desempate no 18–20 e no 26 é rpg_adaptation"
+    },
+    "promotion": {
+      "rule": "a sombra sobe uma patente quando tem um feito do rank da patente seguinte e o Jogador já está acima dessa patente; nunca acima do Jogador. A ficha sobe ao piso da faixa nova, reason 'patente:<nova>:<feito>'",
+      "frequency_note": "0 a 2 promoções de General a Marechal numa campanha de 23 dias (régua do autor)"
+    },
+    "summon": "a invocação da sombra nomeada usa o summon_contract do engine (rules/magic.json#summon_contract, de outro arquivo): o cast pede a ficha do invocado (--invocado <id>)"
+  },
+  "reawakening": {
+    "source": "SL-RASCUNHO S14 (decisão do autor, 29/11); triagem T-031, T-015",
+    "jogador": "o jogador escolhe na sessão zero começar já com o Sistema (o normal) ou passar pelo redespertar como o Jinwoo, pela porta do Portal Duplo (adaptation/presets/sessao_zero_sl.json#session_zero.choices.como_chega_o_sistema)",
+    "cacador_comum": {
+      "rule": "para o caçador comum (PC ou NPC com ficha) é raro e pode acontecer: o oráculo pergunta 'redesperta?' só num gatilho, com a probabilidade fixada antes e o porquê gravado (--why); nunca o Mestre escolhe quem nem quando; a Sorte não entra (é fato do mundo)",
+      "trigger": "quase-morte: o caçador chega a 0 PV e sobrevive",
+      "likelihood": "quase_impossivel",
+      "provisional": true,
+      "provisional_why": "a obra não dá taxa; 10% por quase-morte (a faixa mais baixa do oráculo). Com 1 a 3 quase-mortes numa campanha de 23 dias, 10% a 27% de redespertar nela",
+      "result": "o rank novo sai do dado, nunca da escolha do Mestre: 1d6, 1–3 = um rank acima, 4–5 = dois, 6 = três, nunca acima de S; a Associação reavalia (o rank público muda pela medida). Não vira Jogador: o Sistema não vem pelo redespertar comum",
+      "result_provisional": true,
+      "result_why": "o tamanho do salto não está na obra nem na decisão do autor: espera o OK",
+      "trigger_provisional": "o gatilho (quase-morte, 0 PV) é rpg_adaptation; a obra não diz quando o redespertar acontece ao caçador comum"
+    }
+  }
+}

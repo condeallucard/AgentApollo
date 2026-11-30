@@ -620,7 +620,7 @@ def price_entry(u: Universe, item: str) -> dict | None:
     """Entrada de preço em cobres: rules/economy.json#items, ou as tabelas em Ouros de aquisições (SM §25) e
     investimento em negócio (SM §26), convertidas pela moeda ouro_asura. Base = meio da faixa (ou o piso, sem teto)."""
     econ = u.rules("economy")
-    entry = econ["items"].get(item)
+    entry = (econ.get("items") or {}).get(item)
     if entry is not None and "base" in entry:
         return {**entry, "table": f"items.{item}"}
     if item.startswith("aluguel_"):  # por mês, pela regra do economy.json#rent (recado nº 25, autor 2026-11-06)
@@ -631,7 +631,10 @@ def price_entry(u: Universe, item: str) -> dict | None:
         lo, hi = (round(v * rate / 12) if v is not None else None for v in home["range"])
         return {"category": "imoveis", "range": [lo, hi], "base": round(home["base"] * rate / 12), "table": f"rent ({home['table']})",
                 "per_month": True, "rate": rate, "advance_months": int((econ.get("rent") or {}).get("advance_months", 1))}
-    gold = int(econ["coins"]["ouro_asura"]["copper"])
+    coin = (econ.get("coins") or {}).get("ouro_asura")  # o universo sem a moeda das tabelas em Ouros não tem essas tabelas
+    if not coin:
+        return None
+    gold = int(coin["copper"])
     for path, category, source in GOLD_TABLES:
         node = econ
         for key in path.split("."):

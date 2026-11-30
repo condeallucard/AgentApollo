@@ -1,0 +1,8 @@
+{
+  "source": "SL-RASCUNHO S5 (teto de 10 dias, 'vale para tudo', autor 29/11) e princípio de ritmo: funde por chave sobre universes/_base/rules/rewards.json; só o prazo da entrega marcada muda",
+  "defer_max_days": 10,
+  "defer": "o feito não precisa ser pago no turno dele: a entrega pode ser marcada numa data (agent_state/world.json#scheduled com 'reward_of': <feito>), até 10 dias depois do feito (o teto de espera do mundo dos caçadores, S5), e o alarme espera; chegando a data sem a recompensa, REWARD_DUE volta",
+  "defer_note": "régua de 23 dias: os 30 da base passam da campanha inteira (um feito do dia 1 pago no dia 31 cai fora dela); com 10, o feito até o dia 13 é pago dentro da campanha, e o prazo duro da base (overdue: 14 dias ou 20 turnos) fica depois da data marcada",
+  "provisional": true,
+  "provisional_why": "10, do teto de 10 dias do S5/T-008; a triagem (T-002) pede conferir os 30 da base, que valem a campanha inteira: o autor decide o número"
+}

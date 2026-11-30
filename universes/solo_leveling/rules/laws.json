@@ -1,0 +1,29 @@
+{
+  "source": "SL-RASCUNHO S18 (T-034, autor 29/11) e Facções e elenco (a Associação): funde por chave sobre universes/_base/rules/laws.json; o que é crime onde no mundo dos caçadores",
+  "themes": {
+    "prostituicao": {
+      "source": "SL-RASCUNHO S18, decisão do autor de 29/11: sem proibição de prostituição no mundo (o anime não trata disso; a lei real da Coreia fica fora)",
+      "price_tag": "programa",
+      "crime_in": [],
+      "legal_in": [],
+      "note": "legal no mundo inteiro: não é crime em país nenhum e não pede evento crime. A mesa que quiser outra lei num país usa world/table_rules.json (campaign_override da base), por pedido do jogador"
+    }
+  },
+  "nightlife": {
+    "source": "SL-RASCUNHO S18 (T-034): no mundo moderno as garotas de programa estão em toda a vida noturna onde encaixa, não presas a uma casa",
+    "venues": ["bar", "casa noturna", "karaokê com acompanhante", "salão privado (room salon)", "quarto de hotel do encontro"],
+    "tag": "o local da vida noturna adulta leva \"adult_venue\": true (docs/state_format.md, world/locations): o NPC novo ali rola a raça com o filtro adulta e ficha de corpo não adulto é recusada (CHILDLIKE_IN_ADULT_VENUE). Leva o campo só o lugar da noite adulta (a casa noturna, o salão, a sala do karaokê, o quarto), nunca o hotel inteiro nem o bar de família",
+    "contact": "por aplicativo, por agência ou direto pelo celular (o número que ela deu, a mensagem): ela vai até o PC ou marca o lugar; o contato aparece no celular (narration.json#feed), e o feed não expõe o PC sem fato que o exponha",
+    "who": "só adultas (18+, corpo adulto; AGENTS §13): NPC com ficha e retrato rico, ação e vontade próprias, de 1 a 3 numa cena da noite, nunca fila; onde a vida noturna não encaixa (escritório, hospital, sede da Associação), não aparecem",
+    "count": "fundo do lugar, não evento: aparecem quando o PC está num lugar da noite ou chama alguém; nada as faz vir sem isso"
+  },
+  "by_country": {
+    "source": "rpg_adaptation (D4, o mundo inteiro)",
+    "rule": "lei de país só entra aqui quando a obra ou uma fonte real marcada (SEUL: ou equivalente) a disser; sem fonte, vale o que o projeto decidiu e a lei do lugar não inventa proibição"
+  },
+  "hunter_crime": {
+    "source": "SL-RASCUNHO Fatos da obra e Facções e elenco (manhwa por fan wikis: sportskeeda.com, deltiasgaming.com; Woo Jinchul, rank A, da fiscalização da Associação); capítulo a conferir",
+    "rule": "crime de caçador (despertado contra gente, contra outro caçador, dentro do portal) é investigado pela Associação: a fiscalização dela age pelo que sabe (testemunha, post na faixa, registro de entrada no portal), como NPC e facção (rpg-npc-act); o crime aplicado leva evento type crime com as testemunhas, e a investigação é decisão dela, nunca castigo automático",
+    "inside_portal": "o que acontece dentro do portal só se sabe por quem saiu vivo, pelo registro de quem entrou e por prova: o portal fechado não tem testemunha de fora"
+  }
+}

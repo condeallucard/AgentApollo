@@ -1349,7 +1349,7 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
     if tchanged:
         c.stage("threads.json", threads)
 
-    # o que só o universo liga (opt_in, a regra world.json do universo): o relógio do lugar e o agendado que volta
+    # o que só o universo liga (opt_in, rules/world.json): o relógio do lugar e o agendado que volta
     opt_in.advance_place_clocks(c, end_abs, events, report, pending, consequences, _advance)
 
     # eventos agendados

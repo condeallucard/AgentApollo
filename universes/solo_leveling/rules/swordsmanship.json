@@ -1,0 +1,52 @@
+{
+  "source": "rpg_adaptation: as classes de corpo do caçador da obra (lutador, tanque, assassino, atirador) usam a ficha de arte de combate do engine (abilities.sword = {school, rank}); o rank é o da arte (rules/ranks.json)",
+  "own_school": {
+    "source": "rpg_adaptation (a do engine)",
+    "field": "abilities.sword.school",
+    "rule": "estilo próprio é escola da mesa, com o nome do jogador; a mecânica vem da ficha, no vocabulário do catálogo",
+    "damage": 0
+  },
+  "schools": {
+    "lutador": {
+      "name": "Lutador",
+      "source": "rpg_adaptation: classe de caçador da obra (corpo a corpo: espada, lança, punhos)",
+      "mechanics": {}
+    },
+    "tanque": {
+      "name": "Tanque",
+      "source": "rpg_adaptation: classe de caçador da obra (segura a linha, escudo)",
+      "mechanics": {}
+    },
+    "assassino": {
+      "name": "Assassino",
+      "source": "rpg_adaptation: classe de caçador da obra (furtividade, adaga, golpe de surpresa)",
+      "mechanics": {}
+    },
+    "atirador": {
+      "name": "Atirador",
+      "source": "rpg_adaptation: classe de caçador da obra (arco e arma de longe)",
+      "mechanics": {}
+    }
+  },
+  "schools_note": "mechanics vazia: a obra não dá número de classe; a classe é cor até o autor decidir (sem número inventado)",
+  "ranks": "o rank da classe é o da arte (E..NAC, rules/ranks.json)",
+  "touki": {
+    "source": "rpg_adaptation: o SL não tem Touki",
+    "levels": {}
+  },
+  "techniques": {
+    "source": "rpg_adaptation: sem catálogo; a habilidade do caçador e a do Sistema vão na ficha com mecânica e origem"
+  },
+  "technique_mechanics": {
+    "source": "rpg_adaptation (o vocabulário do engine)",
+    "vocabulary": {
+      "advantage": "{when, counter}: vantagem quando a condição vale, com o contra-jogo do inimigo",
+      "initiative": "n: soma na iniciativa",
+      "speed_band": "n: sobe n faixas de deslocamento (attributes.json#speed_by_band)",
+      "FOR|VIT|AGI|INT|PER|CAR|SOR": "n: soma no atributo efetivo",
+      "limit": "texto: limite de uso que o GM controla"
+    },
+    "origins": ["tutor", "marco", "treino", "recompensa", "criada", "sistema"],
+    "origins_note": "source da técnica: tutor:<id> | marco:<feito> | treino:<arte> | recompensa:R#### | criada:<projeto> | sistema:<o que o Sistema deu> (a habilidade dada pelo Sistema ao Jogador, SL-RASCUNHO S10)"
+  }
+}
