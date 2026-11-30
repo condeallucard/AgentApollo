@@ -51,7 +51,8 @@
 ## 2. O que é configurável (sessão zero)
 
 `campaign.json#config.content.themes` regula a **exposição** a temas
-pesados (SM §1 e §31: "calibra-se a exposição com o jogador"):
+pesados (SM §1 e §31: "calibra-se a exposição com o jogador"). Cada
+mundo tem os seus (`rules/narration.json#clean_world.themes`); os do MT:
 
 | Tema | Valores |
 |---|---|

@@ -134,6 +134,19 @@ class WorldsDoNotCrossTest(unittest.TestCase):
                for uid in ("solo_leveling", "naruto", "mushoku_tensei")}
         self.assertEqual(got, {"solo_leveling": "incerto", "naruto": "incerto", "mushoku_tensei": "improvavel"})
 
+    def test_each_world_has_its_own_dark_themes(self):
+        """Leva 244 (autor 30/11): a mecânica do 🌑 é da base e cada mundo traz os próprios temas; a escravidão é só do MT,
+        o crime urbano é do SL e o do Naruto é de estrada (rules/narration.json#clean_world.themes)."""
+        from engine.universe import get_universe
+        got = {uid: get_universe(uid).rules("narration")["clean_world"] for uid in ("mushoku_tensei", "naruto", "solo_leveling")}
+        self.assertTrue(all(cw["after_scenes"] == 20 and cw["skip_rearm"] == 5 for cw in got.values()))
+        self.assertIn("slavery", got["mushoku_tensei"]["themes"])
+        self.assertEqual(set(got["naruto"]["themes"]), {"violence", "tragedy", "desire_price", "poverty", "crime", "ecchi"})
+        self.assertEqual(set(got["solo_leveling"]["themes"]),
+                         {"violence", "tragedy", "desire_price", "poverty", "crime", "sickness", "prejudice", "ecchi"})
+        self.assertEqual((got["naruto"]["themes"]["crime"]["label"], got["solo_leveling"]["themes"]["crime"]["label"]),
+                         ("crime de estrada", "crime urbano"))
+
 
 class SlTableTest(SandboxCase):
     """Uma mesa do SL: a ficha do Jogador do Sistema com nível e Sorte, o quadro dos portais, o validate verde."""
@@ -164,6 +177,15 @@ class SlTableTest(SandboxCase):
         codes = validate_campaign(self.c).codes()
         for code in ("MONEY_KEY", "LEVEL_UNDECLARED", "LEVEL_POINTS", "ATTRIBUTE_CEILING"):
             self.assertNotIn(code, codes)
+
+    def test_a_theme_the_world_lacks_is_refused(self):
+        """Leva 244: o preset do SL nasce sem a escravidão; a chave de um tema que o mundo não tem é THEME_UNKNOWN."""
+        self.assertNotIn("THEME_UNKNOWN", validate_campaign(self.c).codes())
+        path = self.c.root / "campaign.json"
+        meta = json.loads(path.read_text(encoding="utf-8"))
+        meta["config"]["content"]["themes"]["slavery"] = "present"
+        path.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        self.assertIn("THEME_UNKNOWN", validate_campaign(Campaign.open("sonda")).codes())
 
     def test_luck_ten_gives_nothing(self):
         """Sorte 10 em toda ficha é sorte nenhuma: crítico só no 20 e nenhuma rerrolagem."""

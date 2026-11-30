@@ -27,5 +27,54 @@
     "screen": "📺 a manchete na tarja, a frase do âncora e a imagem (o portal, a sede da Associação, a foto do caçador), em poucas linhas; na TV ou pelo celular",
     "rule": "a TV mostra o fato do _public que chegou à faixa do canal (social.json#press.channels); diz só o que o fato diz, com o tom de notícia; repórter ou especialista com nome é massa com nome, sem saber o que o fato não diz",
     "never": "pauta sem fato na faixa; notícia que revela o que nenhuma testemunha viu"
+  },
+  "clean_world": {
+    "themes_source": "decisão do autor, pop-up de 30/11 (leva 244): os temas sombrios deste mundo; a mecânica é da base (universes/_base/rules/narration.json#clean_world). Sem escravidão: crime urbano (a cidade de Seul), pobreza e dívida, doença, preconceito de rank e ecchi de situação. Violência e tragédia com o padrão do MT.",
+    "themes": {
+      "violence": {"label": "violência", "pattern": "sangr|(?<!cor de )(?<!sem )(?<!nem )\\bsangue\\b(?! (de |azul|nobre|real|frio|quente)|:)|feri[dm]|mat(a|ou|ar|aram)\\b|\\bmort[oa]s?\\b|cad[áa]ver|tortur|forca\\b|enforc|execu[çc]"},
+      "tragedy": {"label": "tragédia", "pattern": "luto|enterr|t[úu]mulo|vi[úu]v[oa]|[óo]rf[ãa]o|morreu|morreram|perdeu (o|a) (filh|pai|m[ãa]e|marido|mulher)"},
+      "desire_price": {"label": "desejo com preço", "pattern": "bordel|bord[ée]is|cortes[ãa]|casa de prazer|prostitu|meretri|rameira|cafet[ãa]|amante\\b|patr[ãa]o\\w* [^.;]{0,80}(cama|quarto|demit|despedi)|(criad|empregad|camareir)\\w* [^.;]{0,80}(cama|quarto d[oa] (patr|senhor)|demit|despedi)|room salon|anfitri[ãa]|acompanhante (de luxo|paga)|garota de programa|programa (pago|de luxo)", "faces": [
+        "o room salon de Gangnam onde os caçadores ricos gastam o cristal da raid, e a anfitriã que deve à casa",
+        "a caçadora de rank baixo que paga a vaga na raid com a noite no quarto do líder da guilda",
+        "o patrocinador ou herdeiro de conglomerado que quer a caçadora famosa e manda o contrato junto",
+        "a agência que vende a imagem da caçadora adulta e cobra a noite com o cliente",
+        "o agiota que aceita favor na cama no lugar da parcela",
+        "a acompanhante de luxo do hotel onde os caçadores de rank S se hospedam",
+        "a amante mantida do diretor da guilda, e a esposa que sabe e se cala pelo nome"]},
+      "poverty": {"label": "pobreza e dívida", "pattern": "mendig|pass\\w* fome|mort[oa]s? de fome|morr\\w* de fome|fome (n[ao]s?|d[oa]s?) (rua|povo|aldeia|vila|cidade|bairro|inverno|pobres)|(ano|tempo|inverno|grande) d[ae] fome|(crian|gente|povo|fam[íi]li|filh|pobre|[óo]rf)\\w* (com|de|passando) fome|famint[oa]s?\\b(?! d[eo]s? )|esmola|casebre|barraco|mis[ée]ri|andrajo|sopa dos pobres|aluguel atrasad|despej|conta(s)? d[oe] hospital|d[íi]vida (do|da|com o|da fam[íi]lia d[oa]) (hospital|agiota|pai|m[ãa]e)", "faces": [
+        "a família que paga o leito do hospital com o salário de caçador E",
+        "o aluguel atrasado e o aviso de despejo na porta do apartamento de um cômodo",
+        "o caçador E que arrisca a vida no portal por uma diária que não paga o mês",
+        "o carregador que não é caçador e carrega por diária, sem seguro",
+        "o caçador que voltou aleijado do portal e a Associação não paga mais",
+        "o bairro em volta do portal antigo, que ninguém compra e ninguém deixa"]},
+      "crime": {"label": "crime urbano", "zero_by_events": ["crime"], "pattern": "ladr[ãa]o|ladr[õo]es|\\broub|\\bfurt(o|a|ou|ar|aram|ado)s?\\b|contraband|suborn|propina|batedor de|assalt|agiota|extors|gangue|quadrilha|pelourinho|sem julgamento|golpist|golpe d[aeo]s? |mercado negro|m[áa]fia|chantag|tr[áa]fico|ca[çc]ador ilegal|guilda ilegal|capanga", "faces": [
+        "o agiota que cobra a dívida da família e manda o capanga ao hospital",
+        "o caçador que mata na dungeon e diz que foi o monstro",
+        "a guilda que explora o carregador e foge com o cristal da raid",
+        "o mercado negro de cristais e de itens de portal",
+        "o caçador ilegal que entra no portal fechado pela Associação",
+        "o despertado que usa a força na rua e a guilda grande abafa",
+        "a gangue do bairro que cobra proteção da loja de conveniência"]},
+      "sickness": {"label": "doença", "pattern": "doen[çc]a|doente|febre|peste\\b|praga\\b|lepr|enferm|curandeir|contagi|tosse (seca|de sangue|que n[ãa]o para)|sono eterno|internad|interna[çc][ãa]o", "faces": [
+        "o Sono Eterno, que nenhum curandeiro cura, e a família que paga o leito",
+        "o caçador com a ferida de portal que não fecha",
+        "o hospital lotado depois da ruptura do portal",
+        "o curandeiro de guilda que cobra o que a família não tem",
+        "o despertar que veio errado: a febre de mana que deixa o corpo de cama"]},
+      "prejudice": {"label": "preconceito de rank", "pattern": "mais fraco da humanidade|lixo de rank|(rank|ranque|ca[çc]ador(a)?) E\\b[^.;]{0,60}(lix|in[úu]til|desprez|piada|vergonha|isca)|n[ãa]o[- ]despertad\\w* [^.;]{0,40}(lix|desprez|inferior)", "faces": [
+        "o caçador E que a raid põe na frente como isca",
+        "a piada do «mais fraco da humanidade» na sala de espera do portal",
+        "o não despertado que o caçador olha como gente de segunda",
+        "a guilda grande que não abre a porta para quem vem de rank baixo",
+        "o caçador japonês e o coreano: o orgulho nacional que esquece quem morre do lado"]},
+      "ecchi": {"label": "ecchi de situação", "after_scenes": 10, "zero_by_flags": ["exposicao", "nudez"], "faces": [
+        "o portal: a garra da criatura que corta o uniforme de raid, e o resto da luta com a roupa aberta",
+        "a chuva de Seul que cola a camisa no corpo na saída do metrô",
+        "o aperto: o metrô ou o elevador lotado depois da raid",
+        "a sauna pública (jjimjilbang) e a porta errada do vestiário",
+        "o calor: o treino na academia, a caçadora de camiseta encharcada de suor",
+        "a curandeira que precisa abrir a blusa do ferido, ou a dela, para tratar no portal"]}
+    }
   }
 }

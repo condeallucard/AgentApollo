@@ -22,5 +22,41 @@
       "Daimyō"
     ]
   },
-  "jutsu_sense": "todo jutsu tem cara, som, cheiro e temperatura; nunca 'ele usa Katon' (NSM §15)"
+  "jutsu_sense": "todo jutsu tem cara, som, cheiro e temperatura; nunca 'ele usa Katon' (NSM §15)",
+  "clean_world": {
+    "themes_source": "decisão do autor, pop-up de 30/11 (leva 244): os temas sombrios deste mundo; a mecânica é da base (universes/_base/rules/narration.json#clean_world). Sem escravidão nem crime urbano: o crime do Naruto é de estrada (bandido, renegado, tirano do comércio); com pobreza e fome e o ecchi da obra. Violência e tragédia com o padrão do MT.",
+    "themes": {
+      "violence": {"label": "violência", "pattern": "sangr|(?<!cor de )(?<!sem )(?<!nem )\\bsangue\\b(?! (de |azul|nobre|real|frio|quente)|:)|feri[dm]|mat(a|ou|ar|aram)\\b|\\bmort[oa]s?\\b|cad[áa]ver|tortur|forca\\b|enforc|execu[çc]"},
+      "tragedy": {"label": "tragédia", "pattern": "luto|enterr|t[úu]mulo|vi[úu]v[oa]|[óo]rf[ãa]o|morreu|morreram|perdeu (o|a) (filh|pai|m[ãa]e|marido|mulher)"},
+      "desire_price": {"label": "desejo com preço", "pattern": "bordel|bord[ée]is|cortes[ãa]|casa de prazer|prostitu|meretri|rameira|cafet[ãa]|amante\\b|patr[ãa]o\\w* [^.;]{0,80}(cama|quarto|demit|despedi)|(criad|empregad|camareir)\\w* [^.;]{0,80}(cama|quarto d[oa] (patr|senhor)|demit|despedi)|gueixa|oiran", "faces": [
+        "a cidade de jogo e prazer da estrada (as casas de chá, as apostas, a gueixa que acompanha quem paga)",
+        "a kunoichi adulta mandada seduzir o alvo na missão, e o que a vila cobra dela depois",
+        "a dívida de jogo paga na cama do credor",
+        "a viúva de guerra que vende a noite para alimentar a casa",
+        "o senhor feudal ou o mercador rico que quer a criada da hospedaria: ela cede ou perde o lugar",
+        "a filha adulta casada com o velho rico do comércio para pagar a dívida da família",
+        "a amante mantida do daimyō, e a esposa que sabe e se cala pela casa"]},
+      "poverty": {"label": "pobreza e fome", "pattern": "mendig|pass\\w* fome|mort[oa]s? de fome|morr\\w* de fome|fome (n[ao]s?|d[oa]s?) (rua|povo|aldeia|vila|cidade|bairro|inverno|pobres)|(ano|tempo|inverno|grande) d[ae] fome|(crian|gente|povo|fam[íi]li|filh|pobre|[óo]rf)\\w* (com|de|passando) fome|famint[oa]s?\\b(?! d[eo]s? )|esmola|casebre|barraco|mis[ée]ri|andrajo|sopa dos pobres", "faces": [
+        "o país pequeno sob o tirano do comércio: o mercado vazio, a ponte parada, o pai que não volta",
+        "o órfão de guerra que rouba para comer",
+        "a aldeia que a guerra ninja queimou, e o refugiado na beira da estrada",
+        "o camponês que paga a missão com as economias da vida e mente o rank dela porque não pode pagar mais",
+        "a vila alagada e pobre que vive da guerra dos outros",
+        "o genin que aceita missão rank D atrás de missão para pagar o aluguel"]},
+      "crime": {"label": "crime de estrada", "zero_by_events": ["crime"], "pattern": "bandid|renegad|nukenin|salteador|sequestr|contraband|suborn|extors|assalt|ladr[ãa]o|ladr[õo]es|\\broub|\\bfurt(o|a|ou|ar|aram|ado)s?\\b|livro de bingo|ca[çc]ador(es)? de recompensa|pre[çc]o pela cabe[çc]a", "faces": [
+        "o bandido de estrada que assalta a caravana e a carroça do mercador",
+        "o ninja renegado com preço pela cabeça no livro de bingo",
+        "o caçador de recompensas que leva o corpo do renegado ao posto de troca",
+        "o mercador tirano que compra o país pequeno com mercenários e renegados",
+        "o sequestro do herdeiro de clã pelo resgate ou pelo sangue (o kekkei genkai)",
+        "o contrabando na fronteira entre países e o posto de controle subornado"]},
+      "ecchi": {"label": "ecchi de situação", "after_scenes": 10, "zero_by_flags": ["exposicao", "nudez"], "faces": [
+        "a fonte termal: a divisória de bambu que cai, o horário errado, o vapor que não esconde tudo",
+        "a água do treino: o lago, a cachoeira ou a chuva que cola a roupa no corpo",
+        "a queda: o salto de galho em galho que termina um por cima do outro, com a roupa fora do lugar",
+        "o rasgo: a kunai ou o vento cortante que abre a costura no meio do treino ou da luta",
+        "o Henge de brincadeira entre adultos que vira provocação e cora a sala",
+        "a troca de roupa: o biombo da hospedaria que não fecha, a costureira tirando a medida"]}
+    }
+  }
 }
