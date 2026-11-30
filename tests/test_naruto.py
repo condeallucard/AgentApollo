@@ -261,6 +261,35 @@ class WorldsDoNotCrossTest(unittest.TestCase):
         self.assertIn("rule", node)
 
 
+class NarutoTravelTest(NarutoSheetCase):
+    """DEM-20261130-01: o rules/travel.json do Naruto guarda as rotas como lista com km (sem dias) e o pc_speed como texto
+    para o Mestre; o travel quebrava (AttributeError no .get da lista, KeyError no from_multiplier). A rota sem dias não é
+    rota do engine (pede --days) e o pc_speed sem os números é só texto; nenhum número do Naruto muda."""
+
+    def test_travel_asks_days_and_moves_with_them(self):
+        from engine import turns as T
+        from engine.errors import EngineError
+        c = self.c
+        for lid, kind, parent in (("loc_pais_do_fogo", "pais", None), ("loc_konoha", "vila", "loc_pais_do_fogo"),
+                                  ("loc_suna", "vila", "loc_pais_do_fogo")):
+            (c.root / "world" / "locations" / f"{lid}.json").write_text(json.dumps(
+                {"id": lid, "name": lid, "kind": kind, "parent": parent, "fauna_band": None}), encoding="utf-8")
+        sheet = json.loads((c.root / "entities" / "characters" / "pc_shin.json").read_text(encoding="utf-8"))
+        sheet["location"] = "loc_konoha"
+        (c.root / "entities" / "characters" / "pc_shin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        c = Campaign.open("sonda")
+        tid, _ = T.new_turn(c, "Shin vai a Suna", "travel.journey")
+        with self.assertRaises(EngineError) as ctx:
+            T.add_pieces(Campaign.open("sonda"), ["travel loc_suna"])
+        self.assertEqual(ctx.exception.code, "BAD_PIECE")
+        self.assertIn("--days", ctx.exception.message)
+        T.add_pieces(Campaign.open("sonda"), ["travel loc_suna --days 3"])
+        t = Campaign.open("sonda").load(f"turns/{tid}.json")
+        self.assertEqual(t["time"]["advance_minutes"], 3 * 1440)
+        from engine.world import rumor_reach  # o rumor nascido numa vila lia a mesma tabela como dicionário
+        self.assertTrue(rumor_reach(Campaign.open("sonda"), "loc_konoha", Campaign.open("sonda").today()))
+
+
 if __name__ == "__main__":
     unittest.main()
 

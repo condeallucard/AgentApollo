@@ -997,7 +997,11 @@ def _route(c: Campaign, a: str, b: str) -> dict | None:
         hit = next((r for r in (c.location(x) or {}).get("routes") or [] if r.get("to") == y), None)
         if hit:
             return hit
-    return next((r for r in (c.universe.rules("travel").get("routes") or {}).get("list", []) if {r.get("from"), r.get("to")} == {a, b}), None)
+    from .rules import travel_routes
+
+    table = travel_routes(c.universe)
+    # rota sem dias (o Naruto dá km) não é rota do engine: o travel pede --days, e a distância em km fica para o Mestre
+    return next((r for r in table if {r.get("from"), r.get("to")} == {a, b} and r.get("days") is not None), None)
 
 
 def training_ops(c: Campaign, spec: str, days: int, per_day: int | None = None) -> list[dict]:
@@ -1048,7 +1052,7 @@ def _travel(c: Campaign, turn: dict, a) -> tuple:
         (c.meta.get("config") or {}).get("travel") or "canonico", 1.0)
     pc_days, why = days * float(dial), None
     ps = c.universe.rules("travel").get("pc_speed")
-    if ps and not a.world_pace:  # DEV-20261115-04: o Don (50×) corria 2.700 km em 2 h e o dial dava 4,5 dias
+    if ps and "from_multiplier" in ps and not a.world_pace:  # sem os números, o pc_speed é texto para o Mestre (o Naruto)  # DEV-20261115-04: o Don (50×) corria 2.700 km em 2 h e o dial dava 4,5 dias
         from .rules import speed_mult
         finite = [m for m in c.universe.rules("attributes")["speed_by_band"]["multipliers"] if m is not None]
         mult = min((speed_mult(c.universe, c.character(x) or made.get(c.character_path(x)) or {})[0] or max(finite)) for x in party)

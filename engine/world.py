@@ -86,7 +86,7 @@ def rumor_reach(c: Campaign, origin: str, start_day: int, weight: str | None = N
             for r in loc.get("routes") or []:
                 if r.get("to") == town and loc.get("id") and r.get("days") is not None:
                     at(loc["id"], days[town] + float(r["days"]))
-        for r in (c.universe.rules("travel").get("routes") or {}).get("list", []):
+        for r in R.travel_routes(c.universe):
             if town in (r.get("from"), r.get("to")) and r.get("days") is not None:
                 at(r["to"] if r.get("from") == town else r["from"], days[town] + float(r["days"]))
     return [{"to": lid, "day": int(start_day) + max(1, math.ceil(d / div))} for lid, d in days.items()]

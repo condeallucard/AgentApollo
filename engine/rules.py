@@ -338,6 +338,12 @@ def crowd_line(u: Universe, ch: dict, loc: dict | None) -> str | None:
     value = effective_attribute(u, ch, attr)[0]
     return f"👀 Em volta ({attr} {value}, lugar público): {cr['line']} (rules/social.json#scene_cast.crowd)"         if value >= int(cr.get("from_value", 18)) else None
 
+def travel_routes(u: Universe) -> list[dict]:
+    """A tabela de rotas do universo (rules/travel.json#routes.list; o Naruto guarda a lista solta, DEM-20261130-01)."""
+    table = u.rules("travel").get("routes") or {}
+    return list(table.get("list", []) if isinstance(table, dict) else table)
+
+
 def world_pace(u: Universe, cfg: dict | None) -> dict:
     """O ritmo do mundo da mesa (config.world_pace; rules/calendar.json#world_pace): divide, close_days, close_name."""
     wp = u.calendar().get("world_pace") or {}
