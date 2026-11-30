@@ -22,7 +22,8 @@ from engine.apply import ValidationFailed, apply_turn, piece_key_errors
 from engine.errors import EngineError
 from engine.knowledge import knowledge_ids, knowledge_of
 from engine.ops import apply_op
-from engine.validate import validate_campaign
+from engine.apply_base import turn_rel
+from engine.validate import turn_seal, validate_campaign
 
 
 class TurnBuilderTest(SandboxCase):
@@ -842,6 +843,21 @@ class NarrationRequiredTest(SandboxCase):
         c = self.reopen()
         ev = next(e for rel in c.listdir("events") for e in c.load(rel)["events"] if e["id"] == eid)
         self.assertEqual((ev["public_summary"], ev["amended"][0]["old"]), ("Ana jura vingança na praça", "x"))
+
+    def test_event_summary_amend_carries_the_turn_record(self):
+        """DEV-20261127-01 (giraud T000062): o amend do summary por E… trocou o ledger e deixou turns/T….json#events[n]
+        com o texto velho (5 casos nas mesas); a narração externa lê o do turno. Leva o registro junto e refaz o selo."""
+        res = self.play(events=[{"type": "social", "summary": "Ana jura na praça", "actors": [PC], "location": "loc_vila",
+                                 "importance": 3}])
+        eid = res["assigned"]["events"][0]
+        self.play(intent={"type": "meta.retcon"}, event_amend=[
+            {"event": eid, "field": "summary", "value": "Ana jura no poço", "reason": "lugar errado"}])
+        c = self.reopen()
+        tid = next(e for rel in c.listdir("events") for e in c.load(rel)["events"] if e["id"] == eid)["turn"]
+        rec = c.load(turn_rel(c, tid))
+        self.assertEqual(rec["events"][0]["summary"], "Ana jura no poço")
+        self.assertEqual(rec["seal"], turn_seal(rec))
+        self.assertEqual(rec["amended"][-1]["old"], "Ana jura na praça")
 
     def test_travel_moves_the_party_and_remembers_the_route(self):
         """T000123–T000129: 4 dias de estrada custaram 5 turnos, 7 fichas movidas à mão e um oráculo para a distância."""

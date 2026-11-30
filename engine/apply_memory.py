@@ -820,8 +820,22 @@ def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
         data = c.load_copy(rel)
         ev = next(e for e in data["events"] if e.get("id") == a["event"])
         ev.setdefault("amended", []).append({"turn": turn["turn"], "field": a["field"], "old": ev.get(a["field"]), "reason": a["reason"]})
+        old = ev.get(a["field"])
         ev[a["field"]] = a["value"]
         c.stage(rel, data)
+        if a["field"] == "summary":  # o registro do turno vai junto, como no caminho inverso (DEV-20261127-01, giraud T000062)
+            t_rel = turn_rel(c, str(ev.get("turn") or ""))
+            target = c.load_copy(t_rel) if ev.get("turn") and c.exists(t_rel) else {}
+            ids = (target.get("assigned") or {}).get("events") or []
+            n = ids.index(a["event"]) if a["event"] in ids else len(ids)
+            rec = (target.get("events") or [])[n:n + 1]
+            if rec and rec[0].get("summary") == old:
+                rec[0]["summary"] = a["value"]
+                target.setdefault("amended", []).append({"turn": turn["turn"], "field": f"events[{n}].summary",
+                                                         "old": old, "new": a["value"], "reason": a["reason"], "seal_was": target.get("seal")})
+                if target.get("seal"):
+                    target["seal"] = turn_seal(target)
+                c.stage(t_rel, target)
         if a["field"] == "arc_milestone" and a["value"]:  # o marco que chega depois ganha a linha dele; a antiga fica (recado nº 31)
             cal = c.universe.calendar()
             year, season, day = cal_mod.from_absolute(cal, int(ev["day"]))
