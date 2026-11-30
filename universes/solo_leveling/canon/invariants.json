@@ -1,0 +1,143 @@
+{
+ "category": "invariants",
+ "description": "Os invariantes do mundo do Solo Leveling: cite o id ao afirmar algo do mundo. A camada diz quem fala: project = o rascunho do autor; obra = o anime até a S2 e a manhwa",
+ "defaults": {
+  "confidence": "project"
+ },
+ "entries": [
+  {
+   "id": "SL-CAN-01",
+   "type": "invariant",
+   "name": "PORTAL TEM 7 DIAS",
+   "summary": "O portal tem 7 dias para ser limpo; depois rompe e os monstros saem (dungeon break). Morto o chefe, fica aberto cerca de 1 hora e fecha. PROTEGE: o relógio do portal (rules/portals.json#place).",
+   "facts": [],
+   "confidence": "obra",
+   "source": [
+    "MANHWA (fandom Dungeons, sportskeeda)",
+    "ANIME S1 ep. 4"
+   ]
+  },
+  {
+   "id": "SL-CAN-02",
+   "type": "invariant",
+   "name": "O RANK É FIXO NO DESPERTAR",
+   "summary": "O caçador é medido E–S pela Associação ao despertar e não cresce depois; as exceções são o Sistema (o Jogador) e o redespertar. Acima do S, o patamar não oficial do Nível Nacional. O rank público pode não bater com o poder real. PROTEGE: rules/guild.json#reevaluation.",
+   "facts": [],
+   "confidence": "project",
+   "source": [
+    "SL-RASCUNHO D6, S14, S19"
+   ]
+  },
+  {
+   "id": "SL-CAN-03",
+   "type": "invariant",
+   "name": "O PORTAL VERMELHO SELA",
+   "summary": "Parece um portal comum de rank menor e só se revela ao entrar; a entrada se fecha, ninguém de fora ajuda, nem um S; sai-se matando o chefe, morrendo todos ou pela ruptura; dentro, o tempo corre mais rápido (neste mundo: um dia dentro, uma hora fora). PROTEGE: rules/portals.json#red.",
+   "facts": [],
+   "confidence": "project",
+   "source": [
+    "SL-RASCUNHO S7 Q6, Q7, 5ª rodada"
+   ]
+  },
+  {
+   "id": "SL-CAN-04",
+   "type": "invariant",
+   "name": "O TETO HUMANO É 30",
+   "summary": "Ninguém passa de 30 num atributo: 26–30 é o Rank S e o Nível Nacional; 31–40, Monarcas e Governantes; acima, só o Jogador do Sistema, que quebra a escala. PROTEGE: rules/attributes.json#ceiling.",
+   "facts": [],
+   "confidence": "project",
+   "source": [
+    "SL-RASCUNHO S19, P11"
+   ]
+  },
+  {
+   "id": "SL-CAN-05",
+   "type": "invariant",
+   "name": "O SISTEMA É SÓ DO JOGADOR",
+   "summary": "O Sistema é o patrono do Jogador (canônico: investidor com agenda; graça livre: sem penalidade); o caçador comum e a pessoa regular não têm patrono. PROTEGE: rules/origins.json#patron.",
+   "facts": [],
+   "confidence": "project",
+   "source": [
+    "SL-RASCUNHO D2, D8, P6, P7"
+   ]
+  },
+  {
+   "id": "SL-CAN-06",
+   "type": "invariant",
+   "name": "A EXTRAÇÃO TEM LIMITE",
+   "summary": "Três tentativas por alvo; nunca em alvo mais forte que o extrator nem em ser de nível Monarca; mana contaminada impede. PROTEGE: rules/system.json#shadows.",
+   "facts": [],
+   "confidence": "obra",
+   "source": [
+    "MANHWA (fandom Shadow_Extraction)"
+   ]
+  },
+  {
+   "id": "SL-CAN-07",
+   "type": "invariant",
+   "name": "OURO NÃO VIRA WON",
+   "summary": "O ouro do Sistema não tem câmbio para o won; o item do Sistema materializado é objeto do mundo e vai ao mercado em won, pelo que o comprador quer pagar. PROTEGE: rules/system.json#shop.",
+   "facts": [],
+   "confidence": "project",
+   "source": [
+    "SL-RASCUNHO S9, 4ª rodada"
+   ]
+  },
+  {
+   "id": "SL-CAN-08",
+   "type": "invariant",
+   "name": "OS PORTAIS NÃO ACABAM",
+   "summary": "Derrotados os Monarcas e os Governantes, os portais e os poderes continuam: não há o reset do tempo da manhwa (adaptation/obra_original.json).",
+   "facts": [],
+   "confidence": "project",
+   "source": [
+    "SL-RASCUNHO 5ª rodada"
+   ]
+  },
+  {
+   "id": "SL-CAN-09",
+   "type": "invariant",
+   "name": "O JINWOO ESTÁ NOUTRO UNIVERSO",
+   "summary": "O Jinwoo vive num universo paralelo; o que a obra resolveu por ele acontece com quem está lá, e o desfecho sai do oráculo com a probabilidade fixada antes; o PC pode entrar e mudar. PROTEGE: canon/history/fila.json (resolvido_pelo_jinwoo).",
+   "facts": [],
+   "confidence": "project",
+   "source": [
+    "SL-RASCUNHO D3, 6ª rodada"
+   ]
+  },
+  {
+   "id": "SL-CAN-10",
+   "type": "invariant",
+   "name": "A SORTE NÃO DOBRA O MUNDO",
+   "summary": "A Sorte mexe só no que é do PC (o dado dele, o que ele recebe), nunca no oráculo, no encontro, no portal que surge nem na decisão de NPC. PROTEGE: rules/checks.json#luck.",
+   "facts": [],
+   "confidence": "project",
+   "source": [
+    "SL-RASCUNHO S16, P10"
+   ]
+  },
+  {
+   "id": "SL-CAN-11",
+   "type": "invariant",
+   "name": "A ASSOCIAÇÃO MEDE E ADMINISTRA",
+   "summary": "A Associação de Caçadores certifica e mede caçadores e portais, vende os direitos dos portais C–S e fecha os E e D com independentes e contratados, e investiga crime de caçador; a guilda paga 10% de imposto na venda porque se mobiliza quando ela chama. PROTEGE: rules/portals.json#auction, rules/portals.json#mobilization.",
+   "facts": [],
+   "confidence": "obra",
+   "source": [
+    "NOVEL cap. 25, 57",
+    "ANIME S1 ep. 8"
+   ]
+  },
+  {
+   "id": "SL-CAN-12",
+   "type": "invariant",
+   "name": "OS MONARCAS CHEGAM PELA FILA",
+   "summary": "Monarcas e Governantes são como na manhwa; os grandes eventos chegam como notícia na data da fila, contada do marco da sessão zero; antes deles, os Monarcas agem como facção que investiga, com motivo e vetor. O Mestre nunca adianta a fila. PROTEGE: canon/history/fila.json.",
+   "facts": [],
+   "confidence": "project",
+   "source": [
+    "SL-RASCUNHO D5, 5ª e 6ª rodadas"
+   ]
+  }
+ ]
+}

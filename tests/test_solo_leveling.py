@@ -81,6 +81,24 @@ class RulesTest(unittest.TestCase):
         rep = canon_mod.lint(self.u)
         self.assertTrue(rep.ok, rep.errors[:3])
 
+    def test_twenty_table_questions_find_the_record(self):
+        """A prova da leva C: o canon search de 20 perguntas de mesa acha o registro (T-036)."""
+        from engine import canon as canon_mod
+        for q in ("Associação", "Go Gunhee", "Cha Hae-in", "Choi Jong-in", "Tigre Branco", "Jeju", "Vermelho", "Rei Formiga",
+                  "Monarca", "Rakan", "Sillad", "Antares", "Ashborn", "Thomas Andre", "Goto Ryuji", "Governantes", "Nível Nacional",
+                  "Fiend", "Seul", "Tóquio"):
+            self.assertTrue(canon_mod.search(self.u, q), q)
+
+    def test_the_queue_flags_what_the_jinwoo_solved(self):
+        """T-038 e T-040: a fila em ordem, toda provisional; o que a obra resolveu pelo Jinwoo sai do oráculo; sem o reset (T-039)."""
+        queue = sorted((r for r in self.u.canon().values() if r.get("type") == "queue_event"), key=lambda r: r["order"])
+        self.assertEqual([r["order"] for r in queue], list(range(1, len(queue) + 1)))
+        self.assertTrue(all(r.get("provisional") and r.get("interval") for r in queue))
+        solved = [r["id"] for r in queue if r.get("resolvido_pelo_jinwoo")]
+        self.assertIn("fila_01_quarta_operacao_jeju", solved)
+        self.assertTrue(all("oráculo" in self.u.canon_get(i)["oracle"] for i in solved))
+        self.assertIn("obra_taca_reencarnacao", self.u.obra_notes())
+
     def test_money_speaks_won(self):
         self.assertEqual(self.u.money_label, "won")
 

@@ -20,7 +20,7 @@
    "risco": "o instantâneo apagar a espera do mundo",
    "contra": "—",
    "condicao": "o engine já tem a ordem (leva 214); o SL só liga orders.haste.instantaneo com instant e price_factor",
-   "estado": "ja_aqui",
+   "estado": "feito",
    "decisao": "autor 29/11 (P4, P8, OK no desenho)",
    "inerte_no_mt": "já é engine; o instantâneo só existe nos dados do SL",
    "testes": {
@@ -31,7 +31,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/economy.json#orders: os prazos do S5 (horas para compra comum, dias para obra, teto 10) e o nível instantaneo; nada no engine",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-002",
@@ -42,7 +42,7 @@
    "risco": "—",
    "contra": "—",
    "condicao": "—",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (régua de tempo)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -53,7 +53,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/calendar.json#world_pace = instantaneo; conferir social.json#discovery_days e rewards.json#defer_max_days (30 = a campanha inteira) e sobrescrever no SL se preciso",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-003",
@@ -64,7 +64,7 @@
    "risco": "virar 'público = todos'; o Mestre dar a um NPC o que ele não viu",
    "contra": "o MT tem boato de 1–180 dias, que cobre o mundo dele",
    "condicao": "knows responde sim só a quem está na faixa ou tem aresta em relationships/ com quem postou; o boato do SL sobrescreve rumor_propagation por chave para 'na hora, dentro da faixa'",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (S1 e a correção do vínculo)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -76,7 +76,8 @@
    "revisao": "engine feito; o NPC que posta pela fama do rank da ficha (npc_rank_path + npc_band_by_rank, achado da revisão: o NPC não tem conta de fama); a leva B põe as faixas e os números (provisional)",
    "plano": "engine: portador 'publico' com campo de faixa em knowledge/ e a consulta no knows; teste que reprova (NPC fora da faixa sabe) e passa; universo: as faixas e a tabela fama×rank→faixa em rules/social.json",
    "feito": {
-    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca",
+    "universo": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
    }
   },
   {
@@ -88,7 +89,7 @@
    "risco": "virar cota de convite",
    "contra": "—",
    "condicao": "decisão do NPC da emissora com a fama como gatilho (papel NPC); nunca no menu sem o fato",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -97,9 +98,9 @@
     "medida": "—",
     "gosto": "não"
    },
-   "revisao": null,
+   "revisao": "as emissoras como facções vão no cânone (leva C)",
    "plano": "universes/solo_leveling/canon: emissoras como facções; nada no engine",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-005",
@@ -110,7 +111,7 @@
    "risco": "imprensa inventar pauta",
    "contra": "—",
    "condicao": "sobre o T-003: a faixa nacional dispara a pauta",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -121,7 +122,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/social.json: canais e o limiar de pauta por faixa",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-006",
@@ -176,7 +177,7 @@
    "risco": "prazo pela conta do PC (AGENTS §13.5)",
    "contra": "—",
    "condicao": "preço e prazo da tabela, nunca da riqueza do PC",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -187,7 +188,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/economy.json#orders (com o T-001)",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-009",
@@ -198,7 +199,7 @@
    "risco": "o feed inventar fato ou comentário de NPC sem conhecimento",
    "contra": "—",
    "condicao": "número exato é apresentação dentro da faixa do T-003; NPC nomeado comenta pelo papel NPC",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -209,7 +210,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/narration.json (formato da tela); recomendação ao Designer se o formato pedir prosa nova",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-010",
@@ -220,7 +221,7 @@
    "risco": "estado inchar com centenas de portais; o Mestre decidir o fato depois de o PC olhar",
    "contra": "o MT não tem portal",
    "condicao": "a verdade escondida (rank real, Vermelho, medida falha) se grava na criação (AGENTS §8); o resto é fundo estatístico",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (Q1, Q2)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -232,7 +233,8 @@
    "revisao": "engine feito (world.json:clocked_places); a leva B põe os campos do portal",
    "plano": "engine: tipo de entidade declarado pelo universo com relógio (reusar os relógios do tick); teste que reprova e passa; universo: os campos",
    "feito": {
-    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca",
+    "universo": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
    }
   },
   {
@@ -244,7 +246,7 @@
    "risco": "o Mestre inventar a lista; gerar por cota",
    "contra": "—",
    "condicao": "por tabela e dado do engine no tick; o fundo não vira entidade (T-010)",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (Q1, Q3; números com o 'mundo quente')",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -256,7 +258,8 @@
    "revisao": "engine feito (world.json:daily_tables, board); a leva B põe a tabela de Seul",
    "plano": "engine: semeadura por tabela no tick (conferir rules/seeds.json da base antes de criar); universo: a tabela",
    "feito": {
-    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca",
+    "universo": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
    }
   },
   {
@@ -268,7 +271,7 @@
    "risco": "S frequente demais vira rotina",
    "contra": "—",
    "condicao": "intervalo sorteado pelo engine; o S que a Associação não lota rompe pelo dado (catástrofe de fundo, consequência, nunca punição)",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (1 a cada 5–7 dias, com intervalo)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -277,10 +280,11 @@
     "medida": "3 a 4 na Coreia em 23 dias",
     "gosto": "não"
    },
-   "revisao": "engine feito (world.json:recurring); fora da Coreia pela população e a ruptura do S não lotado vão como dado na leva B (on_fire + relógio do lugar)",
+   "revisao": "engine feito (world.json:recurring); fora da Coreia pela população e a ruptura do S não lotado vão como dado na leva B (on_fire + relógio do lugar); o S fora da Coreia ficou como texto para o World: P-SL-09",
    "plano": "engine: agendado recorrente com intervalo em dado (conferir o agendado do tick); universo: o intervalo e os países",
    "feito": {
-    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca",
+    "universo": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
    }
   },
   {
@@ -292,7 +296,7 @@
    "risco": "o Mestre escolher quando o Vermelho aparece",
    "contra": "—",
    "condicao": "rolado na criação do portal e gravado (T-010)",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (Vermelho fica em 1 em 10, mundo quente)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -303,7 +307,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/portals.json",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-014",
@@ -314,7 +318,7 @@
    "risco": "⚠️ RISCO DE ESTADO: o engine tem um relógio só; 'um dia dentro, uma hora fora' quebra a agenda, os relógios e a fome se não houver relógio local",
    "contra": "o MT não tem tempo local",
    "condicao": "o relógio do mundo avança 1 hora por dia dentro; dentro, relógio de cena só para fome, frio e cansaço; nada do mundo dispara pelo relógio de dentro",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (dois relógios, ×24)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -326,7 +330,8 @@
    "revisao": "engine feito (world.json:local_time, time_ratio): o turno conta pelo lugar do começo dele",
    "plano": "engine: relógio local de lugar declarado pelo universo (razão ×24), inerte sem dados; teste que reprova (a agenda dispara pelo tempo de dentro) e passa; universo: a razão em portals.json",
    "feito": {
-    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca",
+    "universo": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
    }
   },
   {
@@ -338,7 +343,7 @@
    "risco": "—",
    "contra": "—",
    "condicao": "só pela escolha da sessão zero (T-031)",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -349,7 +354,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/canon + adaptation (sessão zero)",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-016",
@@ -360,7 +365,7 @@
    "risco": "teto em regra matar a revenda da obra (o autor pegou, 29/11)",
    "contra": "—",
    "condicao": "a vontade é do NPC; o mínimo é da tabela",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (1/3 mínimo; revenda livre)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -371,7 +376,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/portals.json#auction sobre o npc_contest",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-017",
@@ -382,7 +387,7 @@
    "risco": "o dono recolher o bônus da própria ruptura",
    "contra": "—",
    "condicao": "bônus só a quem não é dono",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (Q5, a guarda, e o bônus 1× o saque esperado)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -393,7 +398,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/portals.json#break_bonus: 1× o saque esperado + os cristais do que o PC mata; sem imposto; o dono não recebe",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-018",
@@ -404,7 +409,7 @@
    "risco": "⚠️ o Mestre usar a convocação para forçar o PC (o autor pegou, 29/11)",
    "contra": "—",
    "condicao": "nunca da escolha do Mestre; muda só a opinião da Associação, como NPC",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -415,7 +420,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/portals.json#mobilization com a condição; teste de universo: convocação sem evento de origem é recusada",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-019",
@@ -426,7 +431,7 @@
    "risco": "inflação: o Jogador fica bilionário em dias (é o cânone e o modo overpower)",
    "contra": "—",
    "condicao": "preços da tabela, nunca da conta do PC; acima de C é provisional",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (curva ×10, imposto, autônomo)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -437,7 +442,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/economy.json (unit won em money.copper, como o ryō do Naruto); provisional acima de C",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-020",
@@ -448,7 +453,7 @@
    "risco": "conta mensal que dispara uma vez",
    "contra": "o MT conta aluguel por ano e soldo por mês",
    "condicao": "fonte de fora marcada (camada 3)",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -459,7 +464,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/economy.json#items, #acquisitions, #rent (por semana)",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-021",
@@ -470,7 +475,7 @@
    "risco": "o Mestre montar oferta sem o que o NPC quer e tem",
    "contra": "—",
    "condicao": "papel NPC; o pagamento vai pela agenda (T-001)",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -481,7 +486,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/economy.json#contracts (as peças da oferta, sem número fixo)",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-022",
@@ -492,7 +497,7 @@
    "risco": "—",
    "contra": "—",
    "condicao": "sem penalidade no graça livre",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (P5)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -503,7 +508,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/system.json#daily_quest e a opção na sessão zero",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-023",
@@ -514,7 +519,7 @@
    "risco": "⚠️ RISCO DE ESTADO: o dinheiro é um campo só (money.copper) em todo universo; e a loja virar pescaria",
    "contra": "—",
    "condicao": "segunda carteira só se o universo a declara; preço do catálogo, nunca inventado; sem câmbio ouro↔won (autor 29/11); o laço comprar com ouro e vender por won se freia pelo mercado como NPC, nunca por regra",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (tem que ter; sem câmbio, como na obra; a ponte do item materializado)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -526,7 +531,8 @@
    "revisao": "engine feito (economy.json:extra_currencies, MONEY_KEY); o catálogo na leva B",
    "plano": "engine: universe.json declara moedas extras (ex.: money.ouro), validate e as operações de dinheiro aceitam a chave declarada; teste que reprova e passa; MT e Naruto idênticos. Universo: o catálogo (âncora aprovada: Knight Killer 2,8 mi de ouro ≈ 100 mi de won, ×10 por rank, provisional)",
    "feito": {
-    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca",
+    "universo": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
    }
   },
   {
@@ -538,7 +544,7 @@
    "risco": "dois números para a mesma coisa; o validate travar atributo acima do teto",
    "contra": "o MT progride por rank",
    "condicao": "acima de 30 só com a marca de Jogador; o modificador é o da base",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -550,7 +556,8 @@
    "revisao": "engine feito (progression.json:levels, attributes.json:ceiling); a tabela de XP na leva B",
    "plano": "engine: nível e pontos declarados pelo universo; conferir o teto de atributo no validate e nas regras da base; universo: a tabela de XP",
    "feito": {
-    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca",
+    "universo": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
    }
   },
   {
@@ -562,7 +569,7 @@
    "risco": "Carisma 300 virar controle mental",
    "contra": "—",
    "condicao": "Carisma mede quão bem convence, nunca apaga o que o NPC quer",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -573,7 +580,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/attributes.json#scale_bands",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-026",
@@ -584,7 +591,7 @@
    "risco": "—",
    "contra": "—",
    "condicao": "o SL não liga a camada de corte",
-   "estado": "ja_aqui",
+   "estado": "feito",
    "decisao": "autor 29/11 (P9)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -595,7 +602,7 @@
    },
    "revisao": null,
    "plano": "universo: não ligar o social de elite",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-027",
@@ -606,7 +613,7 @@
    "risco": "Sorte 300 virar crítico em quase todo dado (o teto fecha)",
    "contra": "—",
    "condicao": "mexe só no que é do PC",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (OK nos quatro usos e no teto)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -618,7 +625,8 @@
    "revisao": "engine feito (checks.json:critical_by_attribute, rerolls_by_attribute; reroll): a rerrolagem nunca no dado que já mexeu na ficha, no dano ou no que os outros sabem (REROLL_KIND)",
    "plano": "engine: faixa de crítico por atributo declarada pelo universo e a rerrolagem diária pelo engine (hoje não existem); universo: a régua e o teto",
    "feito": {
-    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca",
+    "universo": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
    }
   },
   {
@@ -630,7 +638,7 @@
    "risco": "massa virar ficha por ficha; patente inventada",
    "contra": "—",
    "condicao": "sobre o summon_contract do Naruto (magic.json); patentes: Normal/Elite 18–20, Cavaleiro 21–23, Cavaleiro de Elite 24–26, General 26–28, Marechal 29–30, Grão-Marechal 31–35 (um por vez); a patente inicial sai do poder do extraído; sobe por feito do rank seguinte, nunca acima do Jogador",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (S11; patentes na régua e promoção por feito, 7ª rodada)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -641,7 +649,7 @@
    },
    "revisao": null,
    "plano": "universo: rules/system.json#shadows (extração, patentes, promoção por feito); engine só se o summon_contract não cobrir as 3 tentativas",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-029",
@@ -652,7 +660,7 @@
    "risco": "o que vem de fora entrar no universo",
    "contra": "—",
    "condicao": "mora na campanha (origem e ficha), nunca no universo",
-   "estado": "ja_aqui",
+   "estado": "feito",
    "decisao": "autor 29/11 (entra)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -663,7 +671,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/origins.json: liberar a origem de fora; nada no engine",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-030",
@@ -674,7 +682,7 @@
    "risco": "—",
    "contra": "—",
    "condicao": "item do catálogo (T-023) que abre um portal (T-010)",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -685,7 +693,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/system.json",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-031",
@@ -696,7 +704,7 @@
    "risco": "o Mestre escolher quem redesperta",
    "contra": "—",
    "condicao": "oráculo (AGENTS §8)",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -707,7 +715,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/adaptation (sessão zero) e rules/system.json#reawakening",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-032",
@@ -718,7 +726,7 @@
    "risco": "oferta por cota",
    "contra": "—",
    "condicao": "decisão do NPC pelo que sabe (faixa do T-003)",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -729,7 +737,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/canon (guildas) e o T-021",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-033",
@@ -740,7 +748,7 @@
    "risco": "Sorte 300 virar dinheiro infinito (o dono da casa reage: papel NPC)",
    "contra": "o MT tem dados de taverna",
    "condicao": "vantagem da casa fixa na tabela, rolada pelo engine; a Sorte só no crítico e na rerrolagem",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (OK, por enquanto só no SL)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -752,7 +760,8 @@
    "revisao": "engine feito (economy.json:house_games; bet); o pôquer é disputa (checks.json#contests) na leva B",
    "plano": "engine: aposta como operação de dinheiro e o jogo da casa por tabela; universo: as casas e as vantagens",
    "feito": {
-    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca",
+    "universo": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
    }
   },
   {
@@ -764,7 +773,7 @@
    "risco": "fila de cortesãs (memória encontros-reais-muitas-racas)",
    "contra": "—",
    "condicao": "só adultas; a política de conteúdo cobre",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -775,7 +784,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/rules/laws.json e as etiquetas de lugar",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-035",
@@ -786,7 +795,7 @@
    "risco": "no graça livre, nada pode puxar trama",
    "contra": "—",
    "condicao": "caçador comum sem patrono (P7)",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -797,7 +806,7 @@
    },
    "revisao": null,
    "plano": "universo: o patrono Sistema nas chaves da base; o modo em adaptation",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-036",
@@ -808,7 +817,7 @@
    "risco": "nomenclatura das guildas conflita nas fontes (Fiend, Fame, Reapers)",
    "contra": "—",
    "condicao": "cada registro com source e camada (anime / obra / autor)",
-   "estado": "pesquisa_dev",
+   "estado": "feito",
    "decisao": "autor 29/11 (D5, D7)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -819,7 +828,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/canon a partir do rascunho e da pesquisa; o que não tem fonte vira pendência",
-   "feito": null
+   "feito": "leva 232 (C): universes/solo_leveling/canon (invariantes SL-CAN-01..12, facções, elenco até Jeju, a fila dos Monarcas); pendências P-SL-11 a P-SL-13"
   },
   {
    "id": "T-037",
@@ -830,7 +839,7 @@
    "risco": "o SL vazar para o MT",
    "contra": "—",
    "condicao": "teste que acompanha todo universo novo",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "contrato da persona (28/11)",
    "inerte_no_mt": "é só teste",
    "testes": {
@@ -841,7 +850,7 @@
    },
    "revisao": null,
    "plano": "teste no padrão do Naruto (ponteiro de regra resolve no universo da mesa)",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-038",
@@ -852,7 +861,7 @@
    "risco": "o Mestre adiantar a invasão (drama por cota)",
    "contra": "—",
    "condicao": "nunca adiantada pelo Mestre; intervalos da obra provisional ('vários meses' de Jeju à crise do Japão); intervalos sorteados do fim de Jeju: Rakan 3–6 d, Tóquio 60–120 d, Reed ±10 d de Tóquio, guerra +20–40 d, Antares +30–60 d; antes de Jeju: 4ª operação em 15–30 d (marco entre o Duplo e Jeju) ou 60–90 d (antes do Duplo)",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11 (fila + sinais; intervalos da 7ª rodada)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -863,7 +872,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/canon/history/fila.json no formato do Naruto (canon_queue já no engine) e os Monarcas como facções com objetivo",
-   "feito": null
+   "feito": "leva 232 (C): universes/solo_leveling/canon (invariantes SL-CAN-01..12, facções, elenco até Jeju, a fila dos Monarcas); pendências P-SL-11 a P-SL-13"
   },
   {
    "id": "T-039",
@@ -874,7 +883,7 @@
    "risco": "—",
    "contra": "—",
    "condicao": "camada 1 vence a obra",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -885,7 +894,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/adaptation/obra_original.json: o reset da Taça removido",
-   "feito": null
+   "feito": "leva 231 (B): universes/solo_leveling, AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
   },
   {
    "id": "T-040",
@@ -896,7 +905,7 @@
    "risco": "o Mestre escolher o desfecho",
    "contra": "—",
    "condicao": "oráculo (AGENTS §8)",
-   "estado": "decidido",
+   "estado": "feito",
    "decisao": "autor 29/11",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -907,7 +916,7 @@
    },
    "revisao": null,
    "plano": "universes/solo_leveling/canon/history/fila.json: cada evento marca 'resolvido_pelo_jinwoo' e a regra do oráculo",
-   "feito": null
+   "feito": "leva 232 (C): universes/solo_leveling/canon (invariantes SL-CAN-01..12, facções, elenco até Jeju, a fila dos Monarcas); pendências P-SL-11 a P-SL-13"
   }
  ],
  "plano": {
@@ -985,6 +994,21 @@
    "id": "P-SL-10",
    "tema": "Números provisional da leva B que o autor confere: npc_money.weighs_copper 100 mil won; rewards.defer_max_days 10; os marcos 'entre' (dia 46) e 'depois de Jeju' (dia 121); o Vermelho só nos B+ aparentes (o da Han Song-yi parecia C); a faixa do NPC que posta pelo rank (social.json#public_reach.npc_band_by_rank); a curva de xp (progression.json#levels.xp); o instantâneo ×2 para tudo, até prédio (o risco do T-001: apagar a espera do mundo)",
    "recomendacao": "medir na primeira mesa de verdade do SL (fora do goal, item 3) e decidir com o autor peça a peça"
+  },
+  {
+   "id": "P-SL-11",
+   "tema": "Nomenclatura das guildas e retratos sem fonte primária: Ma Dong-wook na Fama (Wikipedia, anime) × 'Shining Star' (novel, tradução de fã); a guilda de Lim Tae-gyu (Fiend no anime, nenhuma na novel); o vice da Guilda dos Caçadores; os retratos de Woo Jinchul, Go Gunhee, Sung Jinah, Ahn Sangmin, Lim Tae-gyu e Hwang Dong-soo; a lista dos vasos dos Governantes; se o Lee Eunseok (morto na 3ª operação de Jeju, Wikipedia) é da novel ou só do anime. As guildas ficam com o nome em inglês (Fame, Fiend, Reapers) até o autor",
+   "recomendacao": "o cânone segue o anime (camada 2a vence, D7) com o conflito gravado como fato rpg_interpretation; o autor confirma os nomes em português e, quando quiser, confere os retratos no anime (canon/organizations/organizations.json, canon/characters/elenco.json)"
+  },
+  {
+   "id": "P-SL-12",
+   "tema": "O monstro passa do teto humano 30? O Rei Formiga é 'S' na obra (26–30, o mesmo do Choi e do Baek), mas mata o Goto de um golpe e derruba a Cha; como o oráculo da fila_01 sai do poder dos presentes, esse número decide Jeju",
+   "recomendacao": "o teto 30 é dos humanos (S19); monstro de chefe de calamidade (o Rei Formiga, os comandantes dos Monarcas) em 31–35 como o Grão-Marechal, abaixo dos Monarcas (31–40): o autor decide"
+  },
+  {
+   "id": "P-SL-13",
+   "tema": "A morte do Go Gunhee pelo Monarca da Geada, depois da Conferência Internacional das Guildas (manhwa, fontes secundárias), ficou fora da fila (T-038 não a trazia)",
+   "recomendacao": "entrar na fila entre o sinal de Rakan e Tóquio, com o desfecho pelo oráculo (o Jinwoo não estava lá), se o autor quiser; até lá, fato rpg_interpretation no elenco"
   }
  ]
 }

@@ -1,0 +1,346 @@
+{
+ "category": "characters",
+ "description": "O elenco até Jeju (o anime até o fim da S2) e os nomes acima dele pela manhwa; o retrato só onde a fonte diz",
+ "defaults": {
+  "confidence": "obra"
+ },
+ "entries": [
+  {
+   "id": "char_go_gunhee",
+   "type": "character",
+   "name": "Go Gunhee",
+   "rank": "S",
+   "summary": "Presidente da Associação Coreana, rank S, um homem mais velho; vaso dos Governantes (SL-RASCUNHO D2).",
+   "facts": [
+    {
+     "claim": "Na manhwa, é morto pelo Monarca da Geada no fim da Conferência Internacional das Guildas, e Woo Jinchul assume a presidência",
+     "source": "OBRA: epicstream.com, soapcentral.com",
+     "confidence": "rpg_interpretation"
+    }
+   ],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+    "NOVEL cap. 111"
+   ],
+   "confidence": "obra",
+   "appearance": "um homem mais velho (o resto do retrato não foi confirmado)",
+   "relations": [
+    {
+     "to": "org_associacao",
+     "kind": "membro"
+    }
+   ]
+  },
+  {
+   "id": "char_woo_jinchul",
+   "type": "character",
+   "name": "Woo Jinchul",
+   "rank": "A",
+   "summary": "Rank A da fiscalização da Associação; depois, presidente.",
+   "facts": [],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters"
+   ],
+   "confidence": "obra",
+   "relations": [
+    {
+     "to": "org_associacao",
+     "kind": "membro"
+    }
+   ]
+  },
+  {
+   "id": "char_choi_jongin",
+   "type": "character",
+   "name": "Choi Jong-in",
+   "rank": "S",
+   "summary": "Mestre da Guilda dos Caçadores, a número um; mago de fogo; vai à 4ª operação de Jeju.",
+   "facts": [],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+    "NOVEL cap. 112"
+   ],
+   "confidence": "obra",
+   "relations": [
+    {
+     "to": "org_guilda_cacadores",
+     "kind": "membro"
+    }
+   ]
+  },
+  {
+   "id": "char_cha_haein",
+   "type": "character",
+   "name": "Cha Hae-in",
+   "rank": "S",
+   "summary": "Caçadora rank S de espada da Guilda dos Caçadores; vai à 4ª operação de Jeju.",
+   "facts": [],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+    "NOVEL cap. 112"
+   ],
+   "confidence": "obra",
+   "appearance": "olhos cinza, cabelo curto em chanel, armadura vermelha (fonte de fã, a conferir no anime)",
+   "relations": [
+    {
+     "to": "org_guilda_cacadores",
+     "kind": "membro"
+    }
+   ]
+  },
+  {
+   "id": "char_baek_yoonho",
+   "type": "character",
+   "name": "Baek Yoonho",
+   "rank": "S",
+   "summary": "Mestre da Guilda Tigre Branco, a número dois; transforma-se em fera; vai à 4ª operação de Jeju.",
+   "facts": [],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+    "NOVEL cap. 111, 112, 117"
+   ],
+   "confidence": "obra",
+   "appearance": "olhos amarelos de fera, de pupila vertical; transformado, pelo branco e garras (NOVEL cap. 111, 112, 117)",
+   "relations": [
+    {
+     "to": "org_guilda_tigre_branco",
+     "kind": "membro"
+    }
+   ]
+  },
+  {
+   "id": "char_ma_dongwook",
+   "type": "character",
+   "name": "Ma Dong-wook",
+   "rank": "S",
+   "summary": "Mestre da Guilda Fama; tanque principal e líder do time na 4ª operação de Jeju.",
+   "facts": [],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+    "NOVEL cap. 111, 112, 117"
+   ],
+   "confidence": "obra",
+   "appearance": "gigante de meia-idade, porte de lutador de sumô, veste dobok, veias grossas nos braços e no pescoço (NOVEL cap. 111, 112, 117); cabelo preto volumoso e barba por fazer (fonte de fã, a conferir no anime)",
+   "relations": [
+    {
+     "to": "org_guilda_fama",
+     "kind": "membro"
+    }
+   ]
+  },
+  {
+   "id": "char_lim_taegyu",
+   "type": "character",
+   "name": "Lim Tae-gyu",
+   "rank": "S",
+   "summary": "Arqueiro rank S de flechas carregadas de mana; vai à 4ª operação de Jeju.",
+   "facts": [],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+    "NOVEL cap. 112, 117"
+   ],
+   "confidence": "obra",
+   "relations": [
+    {
+     "to": "org_guilda_fiend",
+     "kind": "membro"
+    }
+   ]
+  },
+  {
+   "id": "char_min_byunggyu",
+   "type": "character",
+   "name": "Min Byung-gyu",
+   "rank": "S",
+   "summary": "Curandeiro rank S com a habilidade Camuflagem (NOVEL cap. 117); vai à 4ª operação de Jeju (na obra, morre lá; aqui, o oráculo, fila_01).",
+   "facts": [],
+   "source": [
+    "NOVEL cap. 112, 117"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "char_lee_eunseok",
+   "type": "character",
+   "name": "Lee Eunseok",
+   "rank": "S",
+   "summary": "Caçador rank S coreano de relâmpago; morreu na 3ª operação de Jeju, antes da história (status dead em toda mesa).",
+   "facts": [
+    {
+     "claim": "Se ele vem da novel ou só do anime não está confirmado (P-SL-11)",
+     "source": "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+     "confidence": "rpg_interpretation"
+    }
+   ],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "char_park_jongsoo",
+   "type": "character",
+   "name": "Park Jong-soo",
+   "rank": "A",
+   "summary": "Mestre da Guilda dos Cavaleiros, tanque.",
+   "facts": [],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters"
+   ],
+   "confidence": "obra",
+   "relations": [
+    {
+     "to": "org_guilda_cavaleiros",
+     "kind": "membro"
+    }
+   ]
+  },
+  {
+   "id": "char_ahn_sangmin",
+   "type": "character",
+   "name": "Ahn Sangmin",
+   "rank": null,
+   "summary": "Chefe do departamento de gestão da 2ª divisão da Guilda Tigre Branco.",
+   "facts": [],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters"
+   ],
+   "confidence": "obra",
+   "relations": [
+    {
+     "to": "org_guilda_tigre_branco",
+     "kind": "membro"
+    }
+   ]
+  },
+  {
+   "id": "char_yoo_jinho",
+   "type": "character",
+   "name": "Yoo Jinho",
+   "rank": "D",
+   "summary": "Rank D, herdeiro rico que compra direitos de portais C e monta grupo com caçadores fracos.",
+   "facts": [],
+   "source": [
+    "ANIME S1 ep. 10",
+    "MANHWA cap. 35"
+   ],
+   "confidence": "obra",
+   "appearance": "cabelo raspado cor de creme, olhos cinza (fonte de fã, a conferir no anime)"
+  },
+  {
+   "id": "char_hwang_dongsoo",
+   "type": "character",
+   "name": "Hwang Dong-soo",
+   "rank": "S",
+   "summary": "Caçador rank S coreano baseado nos EUA.",
+   "facts": [],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "char_goto_ryuji",
+   "type": "character",
+   "name": "Goto Ryuji",
+   "rank": "S",
+   "summary": "O caçador mais forte do Japão; vai à 4ª operação de Jeju (na obra, morre de um golpe do Rei Formiga; aqui, o oráculo, fila_01).",
+   "facts": [],
+   "source": [
+    "NOVEL cap. 117"
+   ],
+   "confidence": "obra",
+   "relations": [
+    {
+     "to": "org_associacao_japao",
+     "kind": "membro"
+    }
+   ]
+  },
+  {
+   "id": "char_thomas_andre",
+   "type": "character",
+   "name": "Thomas Andre",
+   "rank": "NAC",
+   "summary": "Caçador de Nível Nacional dos EUA, da guilda Scavenger.",
+   "facts": [
+    {
+     "claim": "Que ele seja vaso dos Governantes não está confirmado na fonte primária",
+     "source": "OBRA: fandom",
+     "confidence": "rpg_interpretation"
+    }
+   ],
+   "source": [
+    "OBRA: beebom.com"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "char_christopher_reed",
+   "type": "character",
+   "name": "Christopher Reed",
+   "rank": "NAC",
+   "summary": "Caçador de Nível Nacional dos EUA; vaso dos Governantes; na manhwa, morre pelos Monarcas.",
+   "facts": [],
+   "source": [
+    "OBRA: beebom.com",
+    "MANHWA (gamerant.com)"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "char_liu_zhigang",
+   "type": "character",
+   "name": "Liu Zhigang",
+   "rank": "NAC",
+   "summary": "Caçador de Nível Nacional da China.",
+   "facts": [],
+   "source": [
+    "OBRA: beebom.com"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "char_siddharth_bachchan",
+   "type": "character",
+   "name": "Siddharth Bachchan",
+   "rank": "NAC",
+   "summary": "Caçador de Nível Nacional da Índia.",
+   "facts": [],
+   "source": [
+    "OBRA: beebom.com"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "char_sung_jinwoo",
+   "type": "character",
+   "name": "Sung Jinwoo",
+   "rank": "S",
+   "summary": "O protagonista da obra: o 10º rank S da Coreia, o Monarca das Sombras. Neste mundo vive num universo paralelo; contato só quando fizer sentido na história (SL-CAN-09).",
+   "facts": [
+    {
+     "claim": "Está num universo paralelo, presente ou futuro",
+     "source": "SL-RASCUNHO D3",
+     "confidence": "project"
+    }
+   ],
+   "source": [
+    "ANIME S2 ep. 7"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "char_rei_formiga",
+   "type": "character",
+   "name": "O Rei Formiga",
+   "rank": "S",
+   "summary": "O rei das formigas de Jeju (na obra, mata Goto Ryuji e Min Byung-gyu na 4ª operação). O rank S é o da obra; se o monstro passa do teto humano 30 é pendência do autor (P-SL-12).",
+   "facts": [],
+   "source": [
+    "NOVEL cap. 117"
+   ],
+   "confidence": "obra"
+  }
+ ]
+}

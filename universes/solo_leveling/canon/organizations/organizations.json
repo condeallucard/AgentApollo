@@ -1,0 +1,253 @@
+{
+ "category": "organizations",
+ "description": "Facções do SL: a Associação, as guildas grandes da Coreia, o Japão, a imprensa, os Monarcas e os Governantes",
+ "defaults": {
+  "confidence": "obra"
+ },
+ "entries": [
+  {
+   "id": "org_associacao",
+   "type": "organization",
+   "name": "Associação Coreana de Caçadores",
+   "summary": "Certifica e mede caçadores e portais, administra os portais (vende os direitos C–S, fecha os E e D), tem portais próprios menores que os das guildas e investiga crime de caçador pela fiscalização. Presidente: Go Gunhee (S); Woo Jinchul (A) na fiscalização.",
+   "facts": [
+    {
+     "claim": "Completa grupo com sobreviventes e até presos por redução de pena",
+     "source": "ANIME S1 ep. 8",
+     "confidence": "obra"
+    },
+    {
+     "claim": "Na obra, chamou o Jinwoo para a 4ª operação de Jeju, e ele recusou o convite",
+     "source": "NOVEL cap. 113",
+     "confidence": "obra"
+    }
+   ],
+   "source": [
+    "ANIME S1 ep. 1",
+    "NOVEL cap. 57"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "org_guilda_cacadores",
+   "type": "organization",
+   "name": "Guilda dos Caçadores (Hunters Guild)",
+   "summary": "A guilda número um da Coreia. Mestre: Choi Jong-in (S, magia de fogo); Cha Hae-in (S, espada) é dela.",
+   "facts": [
+    {
+     "claim": "O cargo de vice-mestre de Cha Hae-in não está confirmado na fonte primária",
+     "source": "NOVEL cap. 112",
+     "confidence": "rpg_interpretation"
+    }
+   ],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+    "NOVEL cap. 112"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "org_guilda_tigre_branco",
+   "type": "organization",
+   "name": "Guilda Tigre Branco (White Tiger Guild)",
+   "summary": "A guilda número dois da Coreia. Mestre: Baek Yoonho (S, transformação em fera). Ahn Sangmin chefia o departamento de gestão da 2ª divisão.",
+   "facts": [
+    {
+     "claim": "Na obra, comprou do Jinwoo três direitos de portal C por 600 milhões, acima do mercado (as fontes se contradizem nos números)",
+     "source": "MANHWA cap. 37",
+     "confidence": "obra"
+    },
+    {
+     "claim": "Na obra, do lado de fora do Portal Vermelho, chamou ajuda; o Baek veio, ninguém entrou",
+     "source": "ANIME S2 ep. 2",
+     "confidence": "obra"
+    }
+   ],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+    "NOVEL cap. 112"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "org_guilda_cavaleiros",
+   "type": "organization",
+   "name": "Guilda dos Cavaleiros (Knights Guild)",
+   "summary": "Guilda média. Mestre: Park Jong-soo (A, tanque).",
+   "facts": [],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "org_guilda_fama",
+   "type": "organization",
+   "name": "Fame Guild",
+   "summary": "Mestre: Ma Dong-wook (S, tanque de gigantismo).",
+   "facts": [
+    {
+     "claim": "A tradução de fã da novel chama a guilda dele de 'Shining Star': o nome em português espera o autor (P-SL-11)",
+     "source": "NOVEL cap. 112",
+     "confidence": "rpg_interpretation"
+    }
+   ],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "org_guilda_fiend",
+   "type": "organization",
+   "name": "Fiend Guild",
+   "summary": "Mestre: Lim Tae-gyu (S, arqueiro de magia).",
+   "facts": [
+    {
+     "claim": "A novel original não dá guilda ao Lim Tae-gyu, e as fontes de fã conflitam (Fiend, Fame, Reapers): P-SL-11",
+     "source": "NOVEL cap. 111, 112, 117",
+     "confidence": "rpg_interpretation"
+    }
+   ],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "org_guilda_reapers",
+   "type": "organization",
+   "name": "Reapers Guild",
+   "summary": "A guilda em que entra Lee Min-sung, ator que desperta rank A. O líder não está confirmado.",
+   "facts": [],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "org_associacao_japao",
+   "type": "organization",
+   "name": "Associação de Caçadores do Japão",
+   "summary": "Vai a Jeju com a Coreia na 4ª operação; o presidente Matsumoto quer usar Jeju para reivindicar a ilha. Goto Ryuji é o mais forte do Japão (na obra, morre lá; aqui, o desfecho sai do oráculo, fila_01).",
+   "facts": [],
+   "source": [
+    "ANIME S2 ep. 8",
+    "NOVEL cap. 117"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "org_imprensa",
+   "type": "organization",
+   "name": "As emissoras e a imprensa",
+   "summary": "TV, portais de notícia e a imprensa internacional pautam pelo tamanho do fato (o Rank S novo vai à TV nacional). A emissora que convida o PC para entrevista é facção criada na campanha quando age, com nome dado pela mesa; ela decide pelo que sabe, e aceitar cria vínculo.",
+   "facts": [
+    {
+     "claim": "O boletim de TV do Rank S novo",
+     "source": "ANIME S2 ep. 7",
+     "confidence": "obra"
+    }
+   ],
+   "source": [
+    "SL-RASCUNHO S1, S2"
+   ],
+   "confidence": "project"
+  },
+  {
+   "id": "org_monarcas",
+   "type": "organization",
+   "name": "Os Monarcas",
+   "summary": "Os reis do caos que invadem a Terra pelos portais, como na manhwa; no fim da S2 do anime, Sillad (Geada) e Rakan (Presas) passam a investigar o poder do Monarca das Sombras; aqui, só se um Jogador com sombras der o motivo (fila_02). Agem como facção que investiga, com motivo e vetor, e os grandes eventos chegam pela fila (SL-CAN-12). Atributo 31–40 (SL-CAN-04).",
+   "facts": [
+    {
+     "claim": "Ashborn: Rei dos Mortos, Monarca das Sombras",
+     "source": "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+     "confidence": "obra"
+    },
+    {
+     "claim": "Antares: Rei dos Dragões, Monarca da Destruição",
+     "source": "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+     "confidence": "obra"
+    },
+    {
+     "claim": "Baran: Rei dos Demônios, Monarca da Chama Branca",
+     "source": "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+     "confidence": "obra"
+    },
+    {
+     "claim": "Rakan: Rei das Bestas, Monarca das Presas",
+     "source": "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+     "confidence": "obra"
+    },
+    {
+     "claim": "Sillad: Rei do Povo da Neve, Monarca da Geada",
+     "source": "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+     "confidence": "obra"
+    },
+    {
+     "claim": "Tarnak: Rei dos Humanoides Monstruosos, Monarca do Corpo de Ferro",
+     "source": "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+     "confidence": "obra"
+    },
+    {
+     "claim": "Legia: Rei dos Gigantes, Monarca do Início",
+     "source": "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+     "confidence": "obra"
+    },
+    {
+     "claim": "Querehsha: Rainha dos Insetos, Monarca das Pragas",
+     "source": "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+     "confidence": "obra"
+    },
+    {
+     "claim": "Yogumunt: Rei dos Espectros Demoníacos, Monarca da Transfiguração",
+     "source": "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+     "confidence": "obra"
+    },
+    {
+     "claim": "Que Rakan, Sillad e Tarnak tenham nome na obra original, e não só no material derivado, não está confirmado",
+     "source": "OBRA: fictionhorizon.com",
+     "confidence": "rpg_interpretation"
+    },
+    {
+     "claim": "Os Monarcas e os Governantes ficam como na manhwa, em 31–40",
+     "source": "SL-RASCUNHO D5, P11",
+     "confidence": "project"
+    }
+   ],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+    "ANIME S2 ep. 13"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "org_governantes",
+   "type": "organization",
+   "name": "Os Governantes (Fragmentos da Luz Brilhante)",
+   "summary": "Raça antiga de seres alados que protege a humanidade dos Monarcas; escolheram vasos humanos e lhes deram parte do poder: os caçadores de Nível Nacional e o Go Gunhee. O caçador comum não é vaso. Atributo 31–40 (SL-CAN-04).",
+   "facts": [
+    {
+     "claim": "Os vasos são os Nível Nacional e o Go Gunhee; o caçador comum não",
+     "source": "SL-RASCUNHO D2",
+     "confidence": "project"
+    },
+    {
+     "claim": "Christopher Reed é vaso e morre pelos Monarcas",
+     "source": "MANHWA (gamerant.com)",
+     "confidence": "obra"
+    },
+    {
+     "claim": "A lista completa dos vasos e o capítulo de cada morte não estão confirmados",
+     "source": "OBRA: deltiasgaming.com",
+     "confidence": "rpg_interpretation"
+    }
+   ],
+   "source": [
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters"
+   ],
+   "confidence": "obra"
+  }
+ ]
+}

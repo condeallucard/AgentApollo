@@ -1,0 +1,184 @@
+{
+ "category": "history",
+ "description": "A fila dos Monarcas (T-038): os grandes eventos da manhwa como relógio. O cânone dá a ordem; o intervalo (interval, provisional: a obra diz só 'vários dias' e 'vários meses') vale do marco da sessão zero ou do evento anterior, e o World agenda com dia e porquê (roll --why com o intervalo): chega como notícia, nunca como menu nem chamado, e o Mestre nunca adianta. O evento que a obra resolveu pelo Jinwoo (resolvido_pelo_jinwoo) acontece com quem está lá (T-040).",
+ "defaults": {
+  "confidence": "project"
+ },
+ "entries": [
+  {
+   "id": "fila_01_quarta_operacao_jeju",
+   "type": "queue_event",
+   "name": "A 4ª operação de Jeju",
+   "summary": "As Associações da Coreia e do Japão tentam retomar Jeju com os rank S (Choi, Ma, Baek, Cha, Lim, Min; Goto e os japoneses). Na obra, o Rei Formiga mata Goto e Min e o Jinwoo resolve; aqui, quem morre e quem vence sai do oráculo pelo poder dos presentes.",
+   "year": 0,
+   "order": 1,
+   "interval": {
+    "antes_do_duplo": {
+     "from": "marco",
+     "dias": "60–90"
+    },
+    "entre_o_duplo_e_jeju": {
+     "from": "marco",
+     "dias": "15–30"
+    },
+    "depois_de_jeju": {
+     "from": "marco",
+     "dias": "já aconteceu",
+     "rule": "na sessão zero o World grava o agendado done com o fim de Jeju 1d7 dias antes do marco (roll --why) e o desfecho pelo oráculo; os intervalos seguintes contam desse dia"
+    }
+   },
+   "provisional": true,
+   "facts": [
+    {
+     "claim": "o evento na obra: A 4ª operação de Jeju",
+     "source": "ANIME S2 ep. 8",
+     "confidence": "obra"
+    },
+    {
+     "claim": "o evento na obra: A 4ª operação de Jeju",
+     "source": "NOVEL cap. 111",
+     "confidence": "obra"
+    },
+    {
+     "claim": "o evento na obra: A 4ª operação de Jeju",
+     "source": "NOVEL cap. 117",
+     "confidence": "obra"
+    }
+   ],
+   "source": [
+    "SL-RASCUNHO 7ª rodada"
+   ],
+   "confidence": "project",
+   "resolvido_pelo_jinwoo": true,
+   "oracle": "o desfecho sai do oráculo com a probabilidade fixada antes pelo poder dos presentes (rank e faixa de quem está lá; AGENTS §8); o PC pode entrar e mudar (T-040)"
+  },
+  {
+   "id": "fila_02_sinal_de_rakan",
+   "type": "queue_event",
+   "name": "Rakan sente o Monarca das Sombras",
+   "summary": "Na obra, vários dias depois de Jeju, Rakan (Monarca das Presas) sente o poder das sombras na ilha. Aqui, só se um Jogador usou sombras em Jeju (o motivo); sem ele, o agendado vai cancelled com o porquê, e os Monarcas investigam só por outro motivo gravado (sinais: 1 a 3 por campanha, com motivo e vetor).",
+   "year": 0,
+   "order": 2,
+   "interval": {
+    "from": "fila_01_quarta_operacao_jeju",
+    "dias": "3–6",
+    "only_if": "sombras de um Jogador em Jeju"
+   },
+   "provisional": true,
+   "facts": [
+    {
+     "claim": "o evento na obra: Rakan sente o Monarca das Sombras",
+     "source": "MANHWA (fandom Monarchs)",
+     "confidence": "obra"
+    }
+   ],
+   "source": [
+    "SL-RASCUNHO 7ª rodada"
+   ],
+   "confidence": "project"
+  },
+  {
+   "id": "fila_03_portal_s_toquio",
+   "type": "queue_event",
+   "name": "O portal S de Tóquio",
+   "summary": "Os Governantes abrem um portal S em Tóquio: a crise do Japão. Na obra, o Jinwoo resolve.",
+   "year": 0,
+   "order": 3,
+   "interval": {
+    "from": "fila_01_quarta_operacao_jeju",
+    "dias": "60–120"
+   },
+   "provisional": true,
+   "facts": [
+    {
+     "claim": "o evento na obra: O portal S de Tóquio",
+     "source": "MANHWA arco da crise do Japão (gamerant.com)",
+     "confidence": "obra"
+    }
+   ],
+   "source": [
+    "SL-RASCUNHO 7ª rodada"
+   ],
+   "confidence": "project",
+   "resolvido_pelo_jinwoo": true,
+   "oracle": "o desfecho sai do oráculo com a probabilidade fixada antes pelo poder dos presentes (rank e faixa de quem está lá; AGENTS §8); o PC pode entrar e mudar (T-040)"
+  },
+  {
+   "id": "fila_04_morte_de_christopher_reed",
+   "type": "queue_event",
+   "name": "Os Monarcas matam Christopher Reed",
+   "summary": "Na mesma época de Tóquio, os Monarcas caçam os vasos dos Governantes e matam Christopher Reed.",
+   "year": 0,
+   "order": 4,
+   "interval": {
+    "from": "fila_03_portal_s_toquio",
+    "dias": "−10 a +10"
+   },
+   "provisional": true,
+   "facts": [
+    {
+     "claim": "o evento na obra: Os Monarcas matam Christopher Reed",
+     "source": "MANHWA (gamerant.com)",
+     "confidence": "obra"
+    }
+   ],
+   "source": [
+    "SL-RASCUNHO 7ª rodada"
+   ],
+   "confidence": "project"
+  },
+  {
+   "id": "fila_05_guerra_dos_monarcas",
+   "type": "queue_event",
+   "name": "A guerra dos Monarcas",
+   "summary": "Os Monarcas e os Governantes entram em guerra aberta na Terra. Na obra, o Jinwoo decide.",
+   "year": 0,
+   "order": 5,
+   "interval": {
+    "from": "fila_03_portal_s_toquio",
+    "dias": "20–40"
+   },
+   "provisional": true,
+   "facts": [
+    {
+     "claim": "o evento na obra: A guerra dos Monarcas",
+     "source": "MANHWA (fandom Monarchs)",
+     "confidence": "obra"
+    }
+   ],
+   "source": [
+    "SL-RASCUNHO 7ª rodada"
+   ],
+   "confidence": "project",
+   "resolvido_pelo_jinwoo": true,
+   "oracle": "o desfecho sai do oráculo com a probabilidade fixada antes pelo poder dos presentes (rank e faixa de quem está lá; AGENTS §8); o PC pode entrar e mudar (T-040)"
+  },
+  {
+   "id": "fila_06_antares",
+   "type": "queue_event",
+   "name": "Antares, o Monarca da Destruição",
+   "summary": "O Rei dos Dragões chega com o exército dele. Na obra, o Jinwoo o derrota; aqui, os presentes, e depois os portais continuam (SL-CAN-08).",
+   "year": 0,
+   "order": 6,
+   "interval": {
+    "from": "fila_05_guerra_dos_monarcas",
+    "dias": "30–60"
+   },
+   "provisional": true,
+   "facts": [
+    {
+     "claim": "o evento na obra: Antares, o Monarca da Destruição",
+     "source": "MANHWA",
+     "confidence": "obra"
+    }
+   ],
+   "source": [
+    "SL-RASCUNHO 5ª rodada",
+    "SL-RASCUNHO 7ª rodada"
+   ],
+   "confidence": "project",
+   "resolvido_pelo_jinwoo": true,
+   "oracle": "o desfecho sai do oráculo com a probabilidade fixada antes pelo poder dos presentes (rank e faixa de quem está lá; AGENTS §8); o PC pode entrar e mudar (T-040)"
+  }
+ ]
+}
