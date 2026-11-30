@@ -635,6 +635,12 @@ def _check_guild_promotion(c: Campaign, rep: Report, rel: str, old: dict, new: d
     o, n = old.get("rank"), new.get("rank")
     if o not in ranks or n not in ranks or ranks.index(n) <= ranks.index(o):
         return
+    by_guild = [r.split(":", 1)[1].split(";")[0].strip() for r in reasons if r.startswith("guilda:")]
+    if c.universe.rules("guild")["promotion"].get("by_measure"):  # P-SL-08: a Associação mede de novo; o rank salta e não conta quest
+        if not any(c.character(npc) for npc in by_guild):
+            rep.error("GUILD_PROMOTION", f"{rel}: guilda {o} → {n} sem reason 'guilda:<NPC que mediu>' — o rank muda quando alguém "
+                                         f"mede de novo (rules/guild.json#promotion.by_measure)")
+        return
     if ranks.index(n) - ranks.index(o) > 1:
         rep.error("GUILD_PROMOTION", f"{rel}: guilda {o} → {n} pula rank; a promoção sobe um por vez (rules/guild.json#promotion)")
         return
@@ -642,7 +648,6 @@ def _check_guild_promotion(c: Campaign, rep: Report, rel: str, old: dict, new: d
     done = int((old.get("completed") or {}).get(o, 0) or 0)
     if rule.get("quests_of_rank") and (done >= rule["quests_of_rank"] or int(old.get("consecutive", 0) or 0) >= rule.get("or_consecutive", 10 ** 9)):
         return
-    by_guild = [r.split(":", 1)[1].split(";")[0].strip() for r in reasons if r.startswith("guilda:")]
     if not any(c.character(npc) for npc in by_guild):
         rep.error("GUILD_PROMOTION", f"{rel}: guilda {o} → {n} sem a contagem ({done}/{rule.get('quests_of_rank', 'avaliação')}) nem "
                                      f"reason 'guilda:<NPC da guilda>' — a guilda promove, o PC não se promove (SM §22)")

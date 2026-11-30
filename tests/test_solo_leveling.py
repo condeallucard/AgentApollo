@@ -186,6 +186,21 @@ class SlTableTest(SandboxCase):
         self.assertIn("PATRON_INCOMPLETE", rep.codes())  # faltam domain, personality, why_this_soul, intervention
         self.assertNotIn("PATRON_WITHOUT_ORIGIN", [w["code"] for w in rep.warnings])
 
+    def test_the_association_measures_and_the_rank_jumps(self):
+        """P-SL-08: a reavaliação (anime S2 ep. 7) leva o Jogador de E a S numa medida, sem quest no rank;
+        sem o NPC que mediu, recusa (rules/guild.json#promotion.by_measure)."""
+        from engine.apply_sheet import _check_guild_promotion
+        from engine.errors import Report
+        (self.c.root / "entities" / "characters" / "npc_woo.json").write_text(json.dumps(
+            {"id": "npc_woo", "kind": "npc", "status": "alive", "profile": {"name": "Woo Jinchul"}}), encoding="utf-8")
+        c, old, new = Campaign.open("sonda"), {"rank": "E", "completed": {}}, {"rank": "S", "completed": {}}
+        rep = Report()
+        _check_guild_promotion(c, rep, "pc_jin", old, new, [])
+        self.assertIn("GUILD_PROMOTION", rep.codes())
+        rep = Report()
+        _check_guild_promotion(c, rep, "pc_jin", old, new, ["guilda:npc_woo; a reavaliação"])
+        self.assertEqual(rep.codes(), [])
+
 
 if __name__ == "__main__":
     unittest.main()

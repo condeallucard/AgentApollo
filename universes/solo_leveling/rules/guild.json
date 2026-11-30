@@ -37,12 +37,13 @@
       "to": "S",
       "rule": "só pela reavaliação (#reevaluation)"
     },
-    "how": "nada de contagem de missão: o rank muda quando a Associação mede de novo; set em guild.rank com reason 'guilda:<NPC da Associação que mediu>'"
+    "how": "nada de contagem de missão: o rank muda quando a Associação mede de novo; set em guild.rank com reason 'guilda:<NPC da Associação que mediu>'",
+    "by_measure": true
   },
   "reevaluation": {
     "source": "ANIME S2 ep. 7 ('O 10º Caçador de Rank S'); SL-RASCUNHO S14 (redespertar) e D6",
     "rule": "a Associação mede de novo quando alguém (o próprio caçador ou quem viu o poder dele) pede, com motivo: redespertar ou poder visto acima do rank. A medida dá o rank pelo poder real da ficha (a faixa de atributo do S19 e o rank das artes); o resultado é fato público na faixa de alcance do fato (rules/social.json#public_reach)",
-    "jump_note": "a obra pula ranks (o Jinwoo vai de E a S numa medida); o engine sobe um rank por set e pede quest no rank (GUILD_PROMOTION): pendência do autor P-SL-08 (a triagem do Demiurgus); até lá, o rank público novo da reavaliação vai como fato e rumor, e a ficha fica no rank velho"
+    "jump_note": "a obra pula ranks (o Jinwoo vai de E a S numa medida): com promotion.by_measure (P-SL-08, autor 30/11) o set em guild.rank pode saltar e não pede quest; pede só o reason 'guilda:<NPC da Associação que mediu>', e o rank novo é fato público na faixa de alcance"
   },
   "public_vs_real": {
     "source": "SL-RASCUNHO D6, S3 (fama dupla: o que o mundo acha não é o que é)",
