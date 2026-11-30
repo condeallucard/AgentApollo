@@ -81,6 +81,10 @@ número.
   desses dois arquivos; o que sobra para o engine fica na lista como [DEV]. Se o DEV estiver
   trabalhando, perguntar a ele antes (SendMessage), para os dois não editarem o mesmo arquivo.
 
+**Nas duas pastas, sempre** (autor, 2026-11-29): o que o Designer escreve em `design/` e o [Design] respondido valem
+no `MUSHOKU TENSEI RPG` e no `MUSHOKU TENSEI - DEV`, cada um com o seu commit e push; no DEV, pelo patch dos caminhos
+de `design/` (`git apply --check`) num worktree, nunca copiando a árvore.
+
 ## O que fica aqui
 
 | Arquivo | O que é |

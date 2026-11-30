@@ -16,11 +16,12 @@
 
 ## Próximo passo
 
-**Recados nº 39 e nº 40 aplicados (levas 123 e 124) e conferidos** (09/11; resumo em `design/recado-dev.md`). Os 7 + 2
-achados foram para o `dev/achados_feitos.md`. O OOC único das levas 123 e 124 está com o autor (na conversa do DEV, com a
-linha das 4 fichas dentro). A mesa está parada, e o autor cola o OOC quando voltar. Resto pequeno: o `TASTE_WORD_BARE`
-ainda pede «comparação». Medir na dante: a recompensa no turno do feito (o DEV mediu 15 de 16 turnos antigos sem ela);
-o `PORTRAIT_COPY` recusando demais no primeiro turno com a Magda ou a Liesel.
+**Recado nº 41 liberado pelo autor (29/11), esperando o DEV** (`design/recado-dev.md`): o recado de NPC não é pulo
+(DEM-20261129-01, dante T000218), duas trocas de texto com saldo −3. Quando a leva voltar: conferir o diff e medir o
+próximo recado a NPC nas mesas. O DEM-20261129-03 (o floreio do jogador achatado) fechou sem texto: 7 de 8 turnos com
+floreio voltam mais fortes; o morno (dante T000123) é anterior à leva 216 do Carisma. **Tudo do Designer vale nas duas
+pastas** (o RPG e o MUSHOKU TENSEI - DEV; autor, 29/11). Resto pequeno: o `TASTE_WORD_BARE` ainda pede «comparação».
+Medir na dante: a recompensa no turno do feito; o `PORTRAIT_COPY` recusando demais na primeira cena da Magda ou da Liesel.
 
 ## Storytelling (para conversar com o autor; nada proposto)
 

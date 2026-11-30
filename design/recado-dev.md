@@ -1,53 +1,40 @@
 # Recado do Designer ao DEV
 
 > O único arquivo de recado (`design/README.md`). O texto de cada recado aplicado e conferido sai daqui e fica no git
-> (`git log -- design/recado-dev.md`; o nº 39 inteiro está em `7cad8c90:design/recado-dev.md`, o resumo do nº 38 em
-> `f6c9d797:design/recado-dev.md`) e no `dev/achados_feitos.md`.
+> (`git log -- design/recado-dev.md`; o nº 40 inteiro está em `368d50f1:design/recado-dev.md`, o nº 39 em
+> `7cad8c90:design/recado-dev.md`) e no `dev/achados_feitos.md`.
 
-## Estado em 2026-11-09: nada pendente para o DEV
+## Nº 41 (2026-11-29, liberado pelo autor no pop-up): o recado de NPC não é pulo
 
-O **nº 40 foi aplicado na leva 124 (`1b163651`, `7501287a`) e conferido pelo Designer**: A e B entraram como estavam;
-passam os 63 do `test_n*` e o test_lookup; a dante valida. O DEV concordou com tudo. O texto inteiro está em
-`368d50f1:design/recado-dev.md`. O **nº 41 não tem conteúdo.**
+**Achado:** DEM-20261129-01 (dante T000218). O jogador manda a Frida ao palácio com a resposta e diz, pelo Elo, «vá
+logo e volte, porque hoje ela dá banho no Rei». A narração segue a Frida por 240 minutos: a Hilda lê a carta, falta a
+tina (oráculo NÃO), a Frida compra uma por 42 cobres e o Gerard traz, a água esquenta e o banho começa. O Dante não decide
+nada no meio.
 
-**O que o DEV fez a mais, aceito pelo Designer:**
-- o limite 5 foi medido nas duas mesas, em 1.122 janelas: a língua dá de 0 a 4, e a cópia e a repetição de 6 a 15;
-- a cena refeita depois de um `meta.retcon` não conta como repetição (o bloco do T000132 e do T000230);
-- a cópia olha todas as frases do corpo do turno, porque a Liesel do T000259 é descrita antes do nome; a régua vale para
-  o turno inteiro;
-- duas trocas a menos: o `BODY_MISSING` (−5) e a nota do rótulo do gosto no recap e no 💗 (−19). O saldo foi de −201.
+**Medido (29/11):** a don e a dante têm 58 turnos com recado na entrada. 17 passam de 1 hora, e em 16 deles o jogador
+pediu o pulo ou é o próprio PC que anda (o PC que vai buscar alguém resolve no turno, como no don T000139/T000140). O
+T000218 é a única falha. A don faz certo: no T000156 e no T000158 o recado sai de cena com o lacaio ou o pajem e a
+resposta chega por `schedule`. A regra existe (`gm_conduct.md` §7, turno composto só a pedido), mas não diz que «vá e
+volte» não pede pulo, e o Mestre leu o «hoje ela dá banho» como pedido.
 
-**Resto para um próximo recado (pequeno):** o `TASTE_WORD_BARE` ainda diz «o tamanho com comparação» no apply e no
-validate. A palavra empurra para o objeto que o nº 40 tirou. Deveria dizer «a régua ou a proporção».
+**Troca 1**, `universes/mushoku_tensei/policies/gm_conduct.md` §7, no item do turno composto:
 
-## Antes: o nº 39 aplicado e conferido (2026-11-09)
+- atual: `real, revelação ou cena de vínculo; pulo: \`SKIP_SHORT\`.`
+- novo: `real, revelação ou cena de vínculo; pulo: \`SKIP_SHORT\`.` e, na linha seguinte do mesmo item,
+  `Recado a NPC não é pulo: ele sai de cena e volta por \`schedule\`.` (+69 bytes com a quebra e o recuo)
 
-O **nº 39 foi aplicado na leva 123 (`c1a7cbce`, `4abe1cbf`, `b0258844`; a dante no T000261, `58e37726`) e conferido
-pelo Designer**. O diff bate com as Partes A–I, e as trocas de texto dão −313 bytes. Passam test_narration e as outras
-do `test_n*` (62), test_rewards, test_races e as outras do `test_r*` (59) e test_consequence_lines (8). O validate da
-dante sai limpo.
+**Troca 2**, `universes/mushoku_tensei/policies/narration.md` §3, depois da tabela (a parte que sai repete o §2, «sem
+teto rígido», e o `engine/narration.py:170` já diz o mesmo no código):
 
-## O nº 39, em uma linha por parte
+- atual: `As faixas de parágrafos são piso e ritmo típico, não teto: cena de` / `diálogo abre um parágrafo por fala e passa da faixa sem erro (§2).`
+- novo: `As faixas de parágrafos são piso e ritmo típico, não teto (§2).` (−72 bytes)
 
-| Parte | O que é | Como ficou |
-|---|---|---|
-| A | Idade e altura no retrato | `PORTRAIT_HEIGHT`; `apparent_age` na raça longeva; a linha do NPC com idade, aparente e altura; `PORTRAIT_FIRST_LOOK` na primeira aparição; `races.json#stature` |
-| B | Retrato sem padrão | família acima de 1/4 recusa a ficha nova; `CHEST_COMPARISON_COMMON`; `PORTRAIT_OFFICE`; `BODY_MISSING` sugere os objetos menos usados |
-| C | Menu em que o jogador escreve tudo | `MENU_WRITE_IN` (2+ opções para escrever) |
-| D | Turno composto | gm_conduct §7: primeiro o que não depende de quem interrompe |
-| E | Recompensa no turno do feito | `FEAT_REWARD_MISSING` recusa (fora de meta, criação, mundo e combate): entrega com `reward_of @n` ou data no agendado |
-| F | Tesouro do domínio | a linha 🏛️ no `turn add`, no `domain --season` e no apply |
-| H | O autor troca o dado | `meta.retcon` com `retcon:autor:<motivo>`; o dado fica no log |
-| I | Corpo contra o 💗 | `DESIRE_BODY_MISMATCH` também no SIM; 💞 e 🌹 no turno em que rolam ou na primeira aparição |
-| G | A dante (autorização única) | a nova Magda; Greta com SIM e o corpo dela mantido; 7 peitos pela tabela; altura em 19 fichas e idade aparente em 4, pelo dado |
+**Saldo:** −3 bytes no que o Mestre lê. Nenhum aviso novo, nenhuma mudança no engine. O DEV vê se o Naruto precisa da
+mesma linha (ele não tem `policies/` próprio) e se algum teste cita a frase que sai.
 
-**Divergências do DEV, todas aceitas pelo Designer:**
-- a altura foi para 19 fichas, não 16 (Hans, Marta e Otto também não tinham), e todas saíram do dado (D000328–D000350):
-  nenhuma estava na prosa;
-- a Vera também ganhou idade aparente (21);
-- a errata do T000260 tirou a "boca fina" da Magda, que não estava na lista;
-- a linha 💗 continua retroativa (decisão do autor), e só a 💞 e a 🌹 passam a ser cobradas no turno;
-- a altura acrescentada ao build da ficha SIM sem a palavra do gosto só avisa.
+**Medir depois:** o próximo recado a NPC nas mesas (don, dante, giraud) para no PC e a volta chega por agendado?
 
-**Para o próximo recado (medido pelo DEV):** o `FEAT_REWARD_MISSING` teria recusado 15 dos 16 turnos com feito que as
-duas mesas jogaram. É o próprio achado, então a recusa fica. Medir na dante se a recompensa passa a sair no turno do feito.
+## Resto para um próximo recado (pequeno)
+
+O `TASTE_WORD_BARE` ainda diz «o tamanho com comparação» no apply e no validate. A palavra empurra para o objeto que o
+nº 40 tirou. Deveria dizer «a régua ou a proporção».

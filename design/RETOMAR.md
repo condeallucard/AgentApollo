@@ -5,8 +5,8 @@
 
 - **Modo:** DESIGN
 - **Campanha:** —
-- **Próximo passo:** Levas 184–185 (Designer e Dev no mesmo chat, 17/11): DA-20261117-02 a 04 resolvidos; o pente fino agora trava o turno de jogo até a revisão. Próximo: medir nas revisões world.revisao da don e da dante quanto é 'fica' e quanto é mudança (carimbo sem leitura = endurecer), e se a provocação de NPC fecha o beat. Resto pequeno para o nº 41: o TASTE_WORD_BARE ainda pede 'comparação'.
-- **Escrito em:** 2026-11-17 22:02 UTC
+- **Próximo passo:** Recado nº 41 liberado (29/11): o recado de NPC não é pulo (DEM-20261129-01), duas trocas com saldo −3, esperando a leva do DEV; conferir o diff e medir o próximo recado a NPC nas mesas. DEM-20261129-03 fechado sem texto (7 de 8 floreios voltam mais fortes). Tudo do Designer vale nas duas pastas (RPG e MUSHOKU TENSEI - DEV). Resto pequeno: o TASTE_WORD_BARE ainda pede 'comparação'.
+- **Escrito em:** 2026-11-30 02:17 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
