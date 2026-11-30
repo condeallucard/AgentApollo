@@ -1,0 +1,107 @@
+{
+  "turn": "T000005",
+  "session": "S0001",
+  "base_revision": 4,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 120,
+    "minute": 810
+  },
+  "player_input": "Jin vende os cristais sozinho no Leilão dos Caçadores",
+  "intent": {
+    "type": "social.trade",
+    "actor": "pc_jin",
+    "targets": [],
+    "summary": "Jin vende os cristais sozinho no Leilão dos Caçadores"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "os 49 cristais C a 5000000 won cada, menos os 40% de quem vende sozinho: 147000000 won líquidos",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "remove",
+      "file": "entities/characters/pc_jin.json",
+      "path": "inventory.carried[id=cristal_c]",
+      "reason": "venda:cristal_c"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_jin.json",
+      "path": "money.copper",
+      "value": 147000000,
+      "reason": "venda:cristal_c (49 × cristal C, 40% de imposto de quem vende sozinho: rules/economy.json#sale_tax)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Jin vende 49 cristais C sozinho e recebe 147000000 won depois do imposto",
+      "actors": [
+        "pc_jin"
+      ],
+      "location": "loc_seul_gangnam",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {},
+  "menu": {
+    "free": "4. Outra ação (descreva)",
+    "options": [
+      "abrir a Loja do Sistema",
+      "procurar uma guilda (imposto de 10%)",
+      "dormir"
+    ]
+  },
+  "mentions": [
+    "pc_jin"
+  ],
+  "content_flags": [],
+  "narrative": "O aplicativo do Leilão mostra a venda fechada: 49 cristais C. 147.000.000 won depois dos 40% da Associação.\n\n1. abrir a Loja do Sistema\n2. procurar uma guilda (imposto de 10%)\n3. dormir\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 120,
+    "to_day": 120,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 4 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); quem está fora avança o próprio plano, longe do PC, e a notícia chega por um vetor (skill rpg-npc-act, 'initiative': true; policies/npc_conduct.md, 'NPC de vínculo')"
+    ],
+    "events": []
+  },
+  "revision_after": 5,
+  "clock_after": {
+    "absolute_day": 120,
+    "minute": 870,
+    "label": "K0 Verão 31, 14:30"
+  },
+  "assigned": {
+    "events": [
+      "E000005"
+    ],
+    "knowledge": [
+      "K0004"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-30T19:14:16+00:00",
+  "seal": "e930adc58951646a0a0be6732e0acdcd64646b9aaca0e46cd88e7a78091c3d67"
+}

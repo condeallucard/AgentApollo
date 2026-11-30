@@ -1,0 +1,99 @@
+{
+  "turn": "T000007",
+  "session": "S0001",
+  "base_revision": 6,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 120,
+    "minute": 880
+  },
+  "player_input": "Jin abre a Loja do Sistema e compra uma poção C com ouro",
+  "intent": {
+    "type": "social.trade",
+    "actor": "pc_jin",
+    "targets": [],
+    "summary": "Jin abre a Loja do Sistema e compra uma poção C com ouro"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "poção C pelo catálogo: equipamento C (280000) × 1/100 = 2800 de ouro; sem câmbio para won",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_jin.json",
+      "path": "money.ouro",
+      "value": -2800,
+      "reason": "loja:pocao:C (rules/system.json#shop.catalog)"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/pc_jin.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "pocao_c",
+        "name": "poção de recuperação C",
+        "qty": 1,
+        "value_copper": 0
+      },
+      "reason": "loja:pocao:C"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "free": "4. Outra ação (descreva)",
+    "options": [
+      "beber a poção agora",
+      "guardar para o próximo portal",
+      "fechar a Loja"
+    ]
+  },
+  "mentions": [
+    "pc_jin"
+  ],
+  "content_flags": [],
+  "narrative": "A janela azul abre a Loja. Poção de recuperação C: 2800 de ouro. Jin toca em comprar; o frasco pesa na mão.\n\n1. beber a poção agora\n2. guardar para o próximo portal\n3. fechar a Loja\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 120,
+    "to_day": 120,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 6 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); quem está fora avança o próprio plano, longe do PC, e a notícia chega por um vetor (skill rpg-npc-act, 'initiative': true; policies/npc_conduct.md, 'NPC de vínculo')"
+    ],
+    "events": []
+  },
+  "revision_after": 7,
+  "clock_after": {
+    "absolute_day": 120,
+    "minute": 880,
+    "label": "K0 Verão 31, 14:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-30T19:14:17+00:00",
+  "seal": "af33f427694e3dfa8aca6a1c80fd4b616fb6e3e0ad05f948d3c4c04d33b0166c"
+}

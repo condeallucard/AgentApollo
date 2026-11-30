@@ -1,0 +1,82 @@
+{
+  "holder": "pc_jin",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Jin acorda com a janela azul do Sistema no quarto de Gangnam",
+      "about": [
+        "pc_jin"
+      ],
+      "source": "witnessed",
+      "event": "E000001",
+      "confidence": "high",
+      "id": "K0001",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 120,
+        "turn": "T000001"
+      }
+    },
+    {
+      "belief": "Jin compra o direito do portal C SEL120-1 no leilão da Associação",
+      "about": [
+        "pc_jin"
+      ],
+      "source": "witnessed",
+      "event": "E000002",
+      "confidence": "high",
+      "id": "K0002",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 120,
+        "turn": "T000003"
+      }
+    },
+    {
+      "belief": "Jin mata o chefe do portal C de Gangnam sozinho",
+      "about": [
+        "pc_jin"
+      ],
+      "source": "witnessed",
+      "event": "E000003",
+      "confidence": "high",
+      "id": "K0003",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 120,
+        "turn": "T000004"
+      }
+    },
+    {
+      "belief": "Jin vende 49 cristais C sozinho e recebe 147000000 won depois do imposto",
+      "about": [
+        "pc_jin"
+      ],
+      "source": "witnessed",
+      "event": "E000005",
+      "confidence": "high",
+      "id": "K0004",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 120,
+        "turn": "T000005"
+      }
+    }
+  ]
+}

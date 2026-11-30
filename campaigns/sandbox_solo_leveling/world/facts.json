@@ -1,0 +1,21 @@
+{
+  "facts": [
+    {
+      "id": "F0001",
+      "statement": "Jin tentou extrair a sombra do orc chefe do portal C de Gangnam (3 tentativas no máximo)",
+      "about": [
+        "pc_jin"
+      ],
+      "tags": [
+        "sombra"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000006",
+        "day": 120,
+        "by": "event"
+      }
+    }
+  ]
+}

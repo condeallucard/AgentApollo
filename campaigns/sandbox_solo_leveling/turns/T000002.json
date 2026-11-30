@@ -1,0 +1,68 @@
+{
+  "turn": "T000002",
+  "session": "S0001",
+  "base_revision": 1,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 120,
+    "minute": 480
+  },
+  "player_input": "Jin abre o celular e olha os portais de hoje em Seul",
+  "intent": {
+    "type": "explore.search",
+    "actor": "pc_jin",
+    "targets": [],
+    "summary": "Jin abre o celular e olha os portais de hoje em Seul"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "o celular lista o quadro do dia",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {},
+  "menu": {
+    "free": "4. Outra ação (descreva)",
+    "options": [
+      "dar lance no direito do C de Gangnam",
+      "olhar os E e D da Associação",
+      "fechar o celular"
+    ]
+  },
+  "mentions": [
+    "pc_jin"
+  ],
+  "content_flags": [],
+  "narrative": "Jin senta na beira da cama e destrava o celular. 📱 🗂️ portais de Seul: 37 abertos (E 12, D 14, C 5, B 4, A 2) · o celular lista a qualquer hora (engine board); a categoria é o rank medido pela Associação (aparente); só vira lugar o portal em que alguém com ficha mexe (rules/portals.json#place). 20–40 por dia: ~690 em 23 dias, ~21 A e ~48 B ·    E: SEL120-15, SEL120-18, SEL120-25, SEL120-27, SEL120-30, SEL120-32, SEL120-34, SEL120-35 (+4) ·    D: SEL120-19, SEL120-21, SEL120-23, SEL120-29, SEL120-31, SEL120-33, SEL120-36, SEL120-37 (+6) ·    C: SEL120-1, SEL120-13, SEL120-20, SEL120-24, SEL120-28 ·    B: SEL120-4, SEL120-5, SEL120-11, SEL120-17 ·    A: SEL120-22, SEL120-26\n\nUm C no Gangnam, a quatro quadras dali.\n\n1. dar lance no direito do C de Gangnam\n2. olhar os E e D da Associação\n3. fechar o celular\n4. Outra ação (descreva)",
+  "revision_after": 2,
+  "clock_after": {
+    "absolute_day": 120,
+    "minute": 510,
+    "label": "K0 Verão 31, 08:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-30T19:14:16+00:00",
+  "seal": "adfa758679ec07300ef1ef5a95cd84a06894049ad79d28f7b59dcc77b5450a22"
+}

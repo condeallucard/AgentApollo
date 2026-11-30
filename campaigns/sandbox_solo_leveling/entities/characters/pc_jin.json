@@ -1,0 +1,133 @@
+{
+  "id": "pc_jin",
+  "kind": "pc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Jin",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": -22,
+      "season": "primavera",
+      "day": 1
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "cabelo preto liso cortado curto como escova, rosto magro de maçãs altas, olhos escuros e fundos",
+    "build": "1,78 m, magro e seco, ombros estreitos, braços de veias aparentes",
+    "personality": "contido, observador",
+    "voice": "baixa e seca",
+    "background": "caçador de Seul",
+    "marks": [
+      "cicatriz de garra no antebraço direito",
+      "a janela azul do Sistema que só ele vê"
+    ],
+    "outfit": "moletom cinza gasto nos punhos, calça cargo preta, tênis com a sola descolando",
+    "stance": {
+      "nao_suporta": "quem larga o grupo no portal"
+    },
+    "guard_line": "a guarda é a do ofício",
+    "desire_line": "",
+    "fetish": "",
+    "earth_background": null,
+    "wants": "sair vivo do próximo portal",
+    "wound": ""
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 24,
+      "VIT": 20,
+      "AGI": 26,
+      "INT": 18,
+      "PER": 22,
+      "CAR": 12,
+      "SOR": 14
+    },
+    "hp": {
+      "current": 20,
+      "max": 20
+    },
+    "mana": {
+      "current": 60,
+      "max": 60,
+      "category": "rank_e"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "casual_feats": {
+      "FOR": [
+        "arranca a porta do carro pela maçaneta sem fazer força",
+        "segura o orc pelo pulso e ele não avança"
+      ],
+      "AGI": [
+        "está atrás do monstro antes de o monstro virar",
+        "pega a faca no ar pelo cabo"
+      ],
+      "PER": [
+        "ouve o passo do chefe três salas antes",
+        "vê o fio de mana da armadilha no chão"
+      ]
+    },
+    "casual_feats_band": {
+      "FOR": "Rank A (a elite oficial)",
+      "AGI": "Rank S e Nível Nacional (o teto humano; o Nacional no topo, 28–30)",
+      "PER": "Rank A (a elite oficial)"
+    },
+    "level": 12,
+    "xp": 3320,
+    "attributes_base": {
+      "FOR": 14,
+      "VIT": 14,
+      "AGI": 14,
+      "INT": 14,
+      "PER": 14,
+      "CAR": 12,
+      "SOR": 14
+    },
+    "points": {
+      "unspent": 17,
+      "extra": 2
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "coreano"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "pocao_c",
+        "name": "poção de recuperação C",
+        "qty": 1,
+        "value_copper": 0
+      }
+    ],
+    "equipped": {}
+  },
+  "location": "loc_seul_gangnam",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": "E",
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [],
+  "money": {
+    "copper": 197000000,
+    "ouro": 97200
+  }
+}
