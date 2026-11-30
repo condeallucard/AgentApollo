@@ -335,7 +335,7 @@
    "type": "character",
    "name": "O Rei Formiga",
    "rank": "S",
-   "summary": "O rei das formigas de Jeju (na obra, mata Goto Ryuji e Min Byung-gyu na 4ª operação). O rank S é o da obra; se o monstro passa do teto humano 30 é pendência do autor (P-SL-12).",
+   "summary": "O rei das formigas de Jeju (na obra, mata Goto Ryuji e Min Byung-gyu na 4ª operação). O rank S é o rótulo da obra (D6); o poder real é de chefe de calamidade, 31–35 (rules/attributes.json#ceiling; P-SL-12, autor 30/11).",
    "facts": [],
    "source": [
     "NOVEL cap. 117"

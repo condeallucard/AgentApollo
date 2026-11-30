@@ -61,7 +61,7 @@
     {
       "min": 31,
       "max": 40,
-      "category": "divindade encarnada (Monarcas e Governantes)"
+      "category": "divindade encarnada (Monarcas e Governantes, 31–40); o chefe de calamidade (o Rei Formiga, os comandantes dos Monarcas) em 31–35, abaixo deles (P-SL-12)"
     },
     {
       "min": 41,
@@ -75,7 +75,7 @@
     "max": 30,
     "exception_max": 40,
     "leveled_max": 500,
-    "rule": "humano para em 30 (Rank S e Nível Nacional); 31–40 só Monarca ou Governante, com stats.ceiling {max, why} na ficha; com stats.level (o Jogador do Sistema, rules/progression.json#levels) o teto é 500"
+    "rule": "humano para em 30 (Rank S e Nível Nacional); 31–40 só Monarca ou Governante, e 31–35 o chefe de calamidade (P-SL-12, autor 30/11: o Rei Formiga é S na obra e mata o Goto de um golpe; o rótulo público segue S, D6), com stats.ceiling {max, why} na ficha; com stats.level (o Jogador do Sistema, rules/progression.json#levels) o teto é 500"
   },
   "growth": {
     "source": "SL-RASCUNHO S19 (fatos da obra: o rank é fixo no despertar e o caçador comum não cresce depois; o Jinwoo é a exceção pelo Sistema, e o redespertar, S14, a outra)",
