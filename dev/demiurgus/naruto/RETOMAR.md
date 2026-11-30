@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** 29/11: FEITAS as levas 223 (catálogo de recompensa do Naruto), 224 (ordem em ryō; triagem sem estado velho; T-092/T-122/T-126 assinadas) e 225 (T-020: MYSTERY_MEANS, a verdade do mistério diz o meio), nos dois repos (RPG 3d4ced7b, 5a1cde8b, 2d3001c9; DEV 9f2a790, efced4b, 9b70580). ABERTOS: DEM-20261129-04 [DEV] 'cobres' em 21 linhas do engine no Naruto (sem mesa do Naruto, sem erro visto em jogo); AM-20261111-07 [DEV] custódia na delegação (antigo, liga com a T-003 c). ESPERAM JOGO: P-09 e T-003 (b, c), uma semana de jogo na don e na dante (0 turno desde a leva 214); os números provisórios do Naruto esperam a mesa do autor. [Design] ao Designer: DEM-20261129-01 e -03. A próxima leva é a 226.
-- **Escrito em:** 2026-11-30 01:52 UTC
+- **Próximo passo:** 29/11: FEITAS as levas 223 (catálogo de recompensa do Naruto), 224 (ordem em ryō; triagem sem estado velho), 225 (T-020, MYSTERY_MEANS) e 226 (o rótulo do dinheiro pela moeda do universo), nos dois repos (RPG até b5833066; DEV até 0558ca6). REABERTO: AM-20261111-07 (custódia na delegação), fechado pela medida da don e da dante e desmentido no mesmo dia pela giraud T000067 (bolsa confiada à Nadia, sem saldo nem liquidação): medir as três mesas e levar a proposta ao autor. ESPERAM JOGO: P-09 e T-003 (b, c), uma semana de jogo na don e na dante; números provisórios do Naruto, a mesa do autor. Do DEV (não do Demiurgus), sem commit no repo DEV: DEV-20261127-01 (event_amend) e DEV-20261129-01 (NAME_UNREGISTERED no 📅). A próxima leva é a 227.
+- **Escrito em:** 2026-11-30 02:03 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
