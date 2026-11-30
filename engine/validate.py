@@ -115,7 +115,9 @@ def validate_campaign(c: Campaign) -> Report:
     for th, dose in ((((meta.get("config") or {}).get("content") or {}).get("themes")) or {}).items():
         if th not in known:  # leva 244: o preset do SL trazia a escravidão, que o mundo não tem (autor 30/11)
             rep.error("THEME_UNKNOWN", f"config.content.themes.{th}: o tema não existe em {u.id} (rules/narration.json#"
-                                       f"clean_world.themes: {', '.join(known) or 'nenhum'}); tire a chave", "campaign.json")
+                                       f"clean_world.themes: {', '.join(known) or 'nenhum'}); tire a chave no turno "
+                                       f"creation.* ou meta.config: set config '{{\"content\": {{\"themes\": {{\"{th}\": null}}}}}}'",
+                     "campaign.json")
         elif doses and dose not in doses:  # o 'absent' tirava o tema do mundo: um dial no mundo (recado nº 13 do Designer)
             rep.error("SCHEMA", f"config.content.themes.{th} = {dose!r} fora de {doses}: Mundo Pleno: o tema pesado não sai do "
                                 f"mundo; `background` o deixa na borda (policies/gm_conduct.md §8)", "campaign.json")

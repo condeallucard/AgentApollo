@@ -408,6 +408,19 @@ def check_levels(c: Campaign, ch: dict, rep: Report, where: str) -> None:
         if over:
             rep.error("ATTRIBUTE_CEILING", f"{', '.join(over)} acima do teto {top} (rules/attributes.json#ceiling: "
                                            f"{ceiling.get('rule', '')})", where)
+    glow = u.optional_rules("system").get("glow_up") or {}
+    if glow and levels and "level" in stats and ch.get("kind") == "pc":  # o glow up do Jogador (leva 245, autor 30/11)
+        from . import rules as R
+
+        names = [b["category"] for b in u.rules("attributes")["scale_bands"]]
+        idx, attr = max(((R.band_index(u, R.effective_attribute(u, ch, a)[0]), a) for a in glow["attributes"] if a in attrs),
+                        default=(0, None))
+        written = (ch.get("profile") or {}).get("appearance_band")
+        if attr and (written not in names or names.index(written) < idx):
+            rep.warn("APPEARANCE_STALE", f"{attr} leva o corpo a '{names[idx]}', e o profile.appearance é de "
+                                         f"{repr(written) if written else 'faixa não gravada'}: op set profile.appearance com o corpo "
+                                         f"da faixa nova e profile.appearance_band = '{names[idx]}', reason glow:{names[idx]}:{attr}; "
+                                         f"quem o conhecia antes estranha na primeira cena com ele (rules/system.json#glow_up)", where)
 
 
 # ---------------------------------------------------------------- T-027: crítico e rerrolagem

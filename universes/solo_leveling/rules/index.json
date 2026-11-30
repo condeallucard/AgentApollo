@@ -114,6 +114,12 @@
       ]
     },
     {
+      "when": "corpo do Jogador, aparência, glow up, mais alto, não o reconhece",
+      "see": [
+        "rules/system.json#glow_up"
+      ]
+    },
+    {
       "when": "dungeon instantânea, chave de portal",
       "see": [
         "rules/system.json#instant_dungeon"

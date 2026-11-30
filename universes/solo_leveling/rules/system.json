@@ -240,5 +240,11 @@
       "result_why": "o tamanho do salto não está na obra nem na decisão do autor: espera o OK",
       "trigger_provisional": "o gatilho (quase-morte, 0 PV) é rpg_adaptation; a obra não diz quando o redespertar acontece ao caçador comum"
     }
+  },
+  "glow_up": {
+    "source": "anime S1, ep. 4–5: o corpo do Jinwoo muda pelo Sistema e pelos pontos de status (sobretudo a Força), não pelo treino; mais alto, mais largo, rosto mais maduro; a irmã nota que ele cresceu e as enfermeiras estranham (dexerto.fr, 02/02/2024; criticalhits.com.br, 10/02/2025). Achado DEV-20261130-SL-02 (klein_orleans), decisão do autor no pop-up de 30/11 (leva 245): a faixa, o corpo e o CAR; aviso, não recusa; o redespertar renova",
+    "attributes": ["FOR", "VIT", "AGI", "CAR"],
+    "rule": "só o Jogador do Sistema (PC com nível). Quando o maior efetivo entre attributes entra numa faixa de rules/attributes.json#scale_bands acima de profile.appearance_band, o corpo sobe um degrau (APPEARANCE_STALE): op set profile.appearance com o corpo da faixa nova (FOR, VIT e AGI: altura, ombro, músculo, postura; CAR: o rosto, o olhar e a presença) e profile.appearance_band com a categoria da faixa, reason glow:<faixa>:<ATR>. Quem o conhecia antes do degrau estranha na primeira cena com ele, pela vontade e pelo que sabe (a irmã: 'você cresceu?'); nunca cena posta só para isso",
+    "reawakening": "o redespertar pela porta do Portal Duplo (#reawakening.jogador) é o primeiro degrau: o corpo velho se renova (a cicatriz, a vista ruim, a postura curvada somem) e o appearance se reescreve no turno do redespertar"
   }
 }

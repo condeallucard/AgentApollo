@@ -185,7 +185,22 @@ class SlTableTest(SandboxCase):
         meta = json.loads(path.read_text(encoding="utf-8"))
         meta["config"]["content"]["themes"]["slavery"] = "present"
         path.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
-        self.assertIn("THEME_UNKNOWN", validate_campaign(Campaign.open("sonda")).codes())
+        rep = validate_campaign(Campaign.open("sonda"))
+        self.assertIn("THEME_UNKNOWN", rep.codes())
+        self.assertIn('"slavery": null', str(rep.errors))  # a recusa diz como tirar (klein_orleans, 30/11)
+
+    def test_the_body_climbs_with_the_band(self):
+        """Leva 245 (DEV-20261130-SL-02; autor 30/11): o corpo do Jogador sobe um degrau quando o maior entre FOR, VIT, AGI
+        e CAR cruza a faixa (rules/system.json#glow_up): FOR 14 é 'Rank E–D', e o appearance da faixa abaixo avisa."""
+        def stale(band):
+            path = self.c.root / "entities" / "characters" / "pc_jin.json"
+            sheet = json.loads(path.read_text(encoding="utf-8"))
+            sheet["profile"]["appearance_band"] = band
+            path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+            return [w for w in validate_campaign(Campaign.open("sonda")).warnings if w["code"] == "APPEARANCE_STALE"]
+        names = [b["category"] for b in self.c.universe.rules("attributes")["scale_bands"]]
+        self.assertIn("glow:Rank E–D (o caçador fraco):FOR", stale(names[0])[0]["message"])
+        self.assertEqual(stale(names[1]), [])
 
     def test_luck_ten_gives_nothing(self):
         """Sorte 10 em toda ficha é sorte nenhuma: crítico só no 20 e nenhuma rerrolagem."""
