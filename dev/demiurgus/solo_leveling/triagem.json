@@ -978,7 +978,9 @@
   {
    "id": "P-SL-05",
    "tema": "Sessão zero do SL: o desenho decidido (modo, tipo de PC, Sistema ou redespertar, penalidade, Sorte, marco de início); falta a forma da pergunta",
-   "recomendacao": "o goal monta o preset em adaptation/ com as escolhas decididas; a forma da pergunta se confere com o autor na sandbox"
+   "recomendacao": "o goal monta o preset em adaptation/ com as escolhas decididas; a forma da pergunta se confere com o autor na sandbox",
+   "estado": "decidido",
+   "decisao": "autor 30/11 (pop-up): dois blocos: 1º o marco (o relógio nasce nele) e o tipo de PC; 2º, só para o Jogador, modo, como chega o Sistema, penalidade (só no canônico) e Sorte; até 4 perguntas por bloco. O preset semeia as camadas do mundo e 3–5 fios pelo cânone (Associação, Monarcas, a fila), sem perguntar (decidido junto da P-SL-14)"
   },
   {
    "id": "P-SL-07",
@@ -988,37 +990,51 @@
   {
    "id": "P-SL-08",
    "tema": "Reavaliação e redespertar que pulam rank (anime S2 ep. 7: o Jinwoo de E a S numa medida; D6, S14): o engine sobe guild.rank um por vez e pede quest no rank (GUILD_PROMOTION)",
-   "recomendacao": "chave opt-in rules/guild.json#promotion.by_measure (a Associação mede: guilda:<NPC> sem contagem e com salto), inerte no MT, com teste que reprova e passa; peça de engine fora do plano da triagem: espera o OK. Até lá, o rank novo é fato e rumor, e a ficha fica no velho (guild.json#reevaluation.jump_note)"
+   "recomendacao": "chave opt-in rules/guild.json#promotion.by_measure (a Associação mede: guilda:<NPC> sem contagem e com salto), inerte no MT, com teste que reprova e passa; peça de engine fora do plano da triagem: espera o OK. Até lá, o rank novo é fato e rumor, e a ficha fica no velho (guild.json#reevaluation.jump_note)",
+   "estado": "decidido",
+   "decisao": "autor 30/11 (pop-up): chave opt-in rules/guild.json#promotion.by_measure: a Associação mede (reason guilda:<NPC>), sem contagem de quest e com salto; inerte no MT; teste que reprova e passa. Medida: hoje o GUILD_PROMOTION recusa salto >1 e a subida de 1 rank com guilda:<NPC> exige 1 quest do rank velho (engine/apply_sheet.py#_check_guild_promotion)"
   },
   {
    "id": "P-SL-09",
    "tema": "Portal S fora da Coreia, pela população (T-012): na proporção da Coreia dá ~26 S por dia no mundo, ~600 em 23 dias",
-   "recomendacao": "uma segunda world.json#daily_tables 's_mundo' com ~26 por dia e pesos por população; o número pesa contra a obra (o S é catástrofe nacional): o autor decide; até lá, texto para o World (portals.json#s_outside_korea), o oráculo só quando alguém com ficha toca o país"
+   "recomendacao": "uma segunda world.json#daily_tables 's_mundo' com ~26 por dia e pesos por população; o número pesa contra a obra (o S é catástrofe nacional): o autor decide; até lá, texto para o World (portals.json#s_outside_korea), o oráculo só quando alguém com ficha toca o país",
+   "estado": "decidido",
+   "decisao": "autor 30/11 (pop-up): fica como texto para o World (portals.json#s_outside_korea); vira fato só pelo oráculo quando alguém com ficha toca o país; nenhuma tabela s_mundo"
   },
   {
    "id": "P-SL-10",
    "tema": "Números provisional da leva B que o autor confere: npc_money.weighs_copper 100 mil won; rewards.defer_max_days 10; os marcos 'entre' (dia 46) e 'depois de Jeju' (dia 121); o Vermelho só nos B+ aparentes (o da Han Song-yi parecia C); a faixa do NPC que posta pelo rank (social.json#public_reach.npc_band_by_rank); a curva de xp (progression.json#levels.xp); o instantâneo ×2 para tudo, até prédio (o risco do T-001: apagar a espera do mundo); a extração por INT contra mundo:<rank>:boss (rpg_adaptation): INT 18 (+4) contra o chefe C (CD 18) acerta 35% por tentativa, ~73% em 3; na sandbox v2 as 3 falharam; na v3 acertou na 3ª; o saque rolado da raide não tem fórmula (economy.json#raid_haul.rule diz só 'rolado'): a sandbox usou 2d10+39 cristais num C, escolha de teste; o autor dá a faixa por rank",
-   "recomendacao": "medir na primeira mesa de verdade do SL (fora do goal, item 3) e decidir com o autor peça a peça"
+   "recomendacao": "medir na primeira mesa de verdade do SL (fora do goal, item 3) e decidir com o autor peça a peça",
+   "estado": "decidido",
+   "decisao": "autor 30/11 (pop-up): (1) os números provisional ficam e se medem na primeira mesa de verdade do SL, peça a peça, o instantâneo ×2 primeiro; (2) o saque rolado: 2d10+39 cristais do rank do portal (média ~49, o C da novel), e cada 10 natural num d10 abre outro veio: soma mais 2d10+39, encadeando, sem teto (o cristal se minera do veio na obra, SL-RASCUNHO S20; o autor: portal com mais cristais é cânone e não pode morrer pela fórmula). Medida: 19% rendem o dobro ou mais, ~4% o triplo ou mais, média ~61. Provisional, medir na 1ª mesa"
   },
   {
    "id": "P-SL-11",
    "tema": "Nomenclatura das guildas e retratos sem fonte primária: Ma Dong-wook na Fama (Wikipedia, anime) × 'Shining Star' (novel, tradução de fã); a guilda de Lim Tae-gyu (Fiend no anime, nenhuma na novel); o vice da Guilda dos Caçadores; os retratos de Woo Jinchul, Go Gunhee, Sung Jinah, Ahn Sangmin, Lim Tae-gyu e Hwang Dong-soo; a lista dos vasos dos Governantes; se o Lee Eunseok (morto na 3ª operação de Jeju, Wikipedia) é da novel ou só do anime. As guildas ficam com o nome em inglês (Fame, Fiend, Reapers) até o autor",
-   "recomendacao": "o cânone segue o anime (camada 2a vence, D7) com o conflito gravado como fato rpg_interpretation; o autor confirma os nomes em português e, quando quiser, confere os retratos no anime (canon/organizations/organizations.json, canon/characters/elenco.json)"
+   "recomendacao": "o cânone segue o anime (camada 2a vence, D7) com o conflito gravado como fato rpg_interpretation; o autor confirma os nomes em português e, quando quiser, confere os retratos no anime (canon/organizations/organizations.json, canon/characters/elenco.json)",
+   "estado": "decidido",
+   "decisao": "autor 30/11 (pop-up): as guildas ficam com o nome em inglês (Fame, Fiend, Reapers…); 'Shining Star' é erro de tradução, não conflito de cânone: sai do registro. Retratos sem fonte ficam como estão até uma mesa precisar"
   },
   {
    "id": "P-SL-12",
    "tema": "O monstro passa do teto humano 30? O Rei Formiga é 'S' na obra (26–30, o mesmo do Choi e do Baek), mas mata o Goto de um golpe e derruba a Cha; como o oráculo da fila_01 sai do poder dos presentes, esse número decide Jeju",
-   "recomendacao": "o teto 30 é dos humanos (S19); monstro de chefe de calamidade (o Rei Formiga, os comandantes dos Monarcas) em 31–35 como o Grão-Marechal, abaixo dos Monarcas (31–40): o autor decide"
+   "recomendacao": "o teto 30 é dos humanos (S19); monstro de chefe de calamidade (o Rei Formiga, os comandantes dos Monarcas) em 31–35 como o Grão-Marechal, abaixo dos Monarcas (31–40): o autor decide",
+   "estado": "decidido",
+   "decisao": "autor 30/11 (pop-up): o teto 30 é dos humanos (S19); chefe de calamidade (o Rei Formiga, os comandantes dos Monarcas) em 31–35, como o Grão-Marechal, abaixo dos Monarcas (31–40); o rótulo público segue 'S' (D6)"
   },
   {
    "id": "P-SL-13",
    "tema": "A morte do Go Gunhee pelo Monarca da Geada, depois da Conferência Internacional das Guildas (manhwa, fontes secundárias), ficou fora da fila (T-038 não a trazia)",
-   "recomendacao": "entrar na fila entre o sinal de Rakan e Tóquio, com o desfecho pelo oráculo (o Jinwoo não estava lá), se o autor quiser; até lá, fato rpg_interpretation no elenco"
+   "recomendacao": "entrar na fila entre o sinal de Rakan e Tóquio, com o desfecho pelo oráculo (o Jinwoo não estava lá), se o autor quiser; até lá, fato rpg_interpretation no elenco",
+   "estado": "decidido",
+   "decisao": "autor 30/11 (pop-up): entra na fila dos Monarcas entre o sinal de Rakan e Tóquio, desfecho pelo oráculo pelo poder dos presentes; o jogador fica sabendo antes, com tempo de agir, para poder evitar; se evitar, o Go Gunhee continua vivo (consequência permanente)"
   },
   {
    "id": "P-SL-14",
    "tema": "O que a sandbox (tag arquivo/sandbox-solo-leveling-v3) achou na criação: (1) o Jogador nasce com config.origin native e patron null, e a checagem do patrono (counterpart, presença) só roda com reincarnated_with_patron; (2) a criação pede o mundo em camadas (WORLD_LAYERS: um poder de reino e um de mundo com wound e clock) e 3–5 fios (FEW_THREADS)",
-   "recomendacao": "decidir junto da P-SL-05 (a sessão zero, com o autor): como o Sistema entra no config como patrono, e a sessão zero do SL semear o mundo pelo cânone (a Associação, os Monarcas); e a primeira mesa de verdade joga o leilão com uma guilda com ficha (o lance pelo papel NPC, portals.json#auction.who_wins), o fechamento pelo schedule e a raide pelo rpg-combat"
+   "recomendacao": "decidir junto da P-SL-05 (a sessão zero, com o autor): como o Sistema entra no config como patrono, e a sessão zero do SL semear o mundo pelo cânone (a Associação, os Monarcas); e a primeira mesa de verdade joga o leilão com uma guilda com ficha (o lance pelo papel NPC, portals.json#auction.who_wins), o fechamento pelo schedule e a raide pelo rpg-combat",
+   "estado": "decidido",
+   "decisao": "autor 30/11 (pop-up): chave opt-in no SL (origins.json#patron) que permite patrono em nativo: com ela, a checagem do patrono (counterpart pelo modo, presença) roda quando config.patron existe, sem exigir reincarnated_with_patron nem vida passada; MT inerte; teste que reprova e passa. A sessão zero segue a P-SL-05"
   }
  ]
 }
