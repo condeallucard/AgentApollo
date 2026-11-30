@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 214 da ordem delegada entregue nos dois repos (turn add ordem; entrega no fluxo; prazo por faixa de custo e pressa em universes/_base/rules/economy.json#orders, provisional). Próximo: o Solo Leveling liga o nível instantaneo (orders.haste.instantaneo com instant e price_factor) quando ganhar universes/; o Naruto herda a tabela em cobres, mas o money dele é ryō: faixas próprias do Naruto são pendência do autor (escala). Observar nas mesas se o Mestre usa a ordem em vez de debitar e agendar à mão.
-- **Escrito em:** 2026-11-29 07:18 UTC
+- **Próximo passo:** 29/11: a leva 224 pôs as faixas do Naruto em ryō (universes/naruto/rules/economy.json#orders.lead_by_price ×20, provisional; AgentApollo 5a1cde8b, DEV efced4b). Abertos: o Solo Leveling liga o nível instantaneo quando ganhar universes/; observar nas mesas se o Mestre usa a ordem em vez de debitar e agendar à mão (0 turno de jogo desde a leva 214); o rótulo 'cobres' no fato da ordem do Naruto é o DEM-20261129-04.
+- **Escrito em:** 2026-11-30 01:40 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
