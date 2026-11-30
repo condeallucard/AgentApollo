@@ -5,7 +5,7 @@
     "SL-RASCUNHO D1–D8, P5–P10, S14, 5ª rodada (início)",
     "dev/demiurgus/solo_leveling/triagem.json T-002, T-022, T-027, T-031, T-035"
   ],
-  "description": "O preset do SL: o mundo roda inteiro (a era do Jinwoo, o mundo todo, D1 e D4); a sessão zero escolhe só o que é do PC e da mesa. As escolhas abaixo são as decididas pelo autor; a FORMA da pergunta ao jogador ainda espera o autor (P-SL-05: conferir na sandbox).",
+  "description": "O preset do SL: o mundo roda inteiro (a era do Jinwoo, o mundo todo, D1 e D4); a sessão zero escolhe só o que é do PC e da mesa. As escolhas abaixo são as decididas pelo autor; a forma da pergunta está em #session_zero.form (P-SL-05, autor 30/11).",
   "start_date": {
     "year": 0,
     "season": "primavera",
@@ -37,8 +37,14 @@
     "canon_regime": "sincronizado"
   },
   "session_zero": {
-    "source": "SL-RASCUNHO D2, D8, P5, P6, P7, P10, S14, 5ª rodada; a forma da pergunta é pendência do autor (P-SL-05)",
-    "pending": "P-SL-05: a ordem e as palavras da pergunta ao jogador se conferem com o autor na sandbox; até lá o Mestre faz uma pergunta por escolha, na ordem abaixo, sem escolher por ele (memória sessao-zero-pergunte-nao-invente)",
+    "source": "SL-RASCUNHO D2, D8, P5, P6, P7, P10, S14, 5ª rodada, e a forma, P-SL-05 (autor 30/11)",
+    "form": {
+      "source": "P-SL-05 e P-SL-14 (autor 30/11, pop-up): dois blocos, até 4 perguntas cada, uma escolha por pergunta, sem escolher pelo jogador",
+      "block_1": "antes do engine new: o marco (o preset: antes_do_duplo, entre_o_duplo_e_jeju, depois_de_jeju; o relógio já nasce nele) e o tipo de PC",
+      "block_2": "só para o Jogador, depois do engine new: modo do Sistema, como chega o Sistema, penalidade da missão diária (só no modo canônico; no graça livre é não, sem perguntar) e Sorte",
+      "patron": "o Jogador é nativo (config.origin native) e o patrono é o Sistema (rules/origins.json#patron.native_origin): config.patron completo, counterpart pelo modo, e a entidade do Sistema em entities/characters/, no creation.setup",
+      "world": "sem perguntar ao jogador, o creation.world semeia o mundo pelo cânone: as camadas (a Associação como poder de reino, os Monarcas como poder de mundo, com wound e clock) e 3–5 fios de naturezas diferentes da fila e dos portais"
+    },
     "choices": {
       "tipo_de_pc": {
         "options": {
