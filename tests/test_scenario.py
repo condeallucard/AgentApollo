@@ -150,9 +150,9 @@ class BuilderAllChecksTest(AllChecksOn, SandboxCase):
         # NPC nova pelo montador: o dado dá o temperamento e a guarda
         gerda = character("npc_gerda", name="Gerda")
         gerda["profile"].update(body=BODY, chest=dict(CHEST))
-        self.turn("", "creation.npc", [["op", "create", "npc_gerda", json.dumps(gerda)]], rng=scripted(4, 70))
+        self.turn("", "creation.npc", [["op", "create", "npc_gerda", json.dumps(gerda)]], rng=(lambda it: lambda sides: 1 if sides == 3 else it(sides))(scripted(4, 70)))  # o 1d3 da quantidade dá 1 (leva 242)
         prof = self.reopen().character("npc_gerda")["profile"]
-        self.assertEqual((prof["temperament"], prof["guard"]), ("exibicionista", "timida"))
+        self.assertEqual((prof["temperament"], prof["guard"]), (["exibicionista"], "timida"))
         # vínculo: cenas novas com Bruno até a revisão ser cobrada, e a revisão pelo montador
         for loc in ("loc_mata", "loc_fittoa", "loc_roa", "loc_ars", "loc_vila") * 2:
             tid = self.propose(scene={"location": loc, "present": [PC, "npc_bruno"]})

@@ -314,7 +314,7 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   `profile.pc_interest` (quer, segura, nota, nem_nota: só o dado do engine grava, `rules/social.json#npc_interest`; rola de
   novo quando o vínculo com o PC sobe, e nunca desce; quem quer ou segura e decide em cena com o PC sem `--motive desejo`
   ganha `DESIRE_UNSHOWN`, já na 1ª decisão sem guarda, na 3ª com guarda), `profile.desire_only_pc` (true: o temperamento,
-  o fetiche e o desejo dela são só com o PC; o 🫂 o diz), `profile.fetish_kind` (o tipo do dado; o do autor pode ser lista),
+  o fetiche e o desejo dela são só com o PC; o 🫂 o diz), `profile.fetish_kind` (1d3 tipos do dado, em lista; a ficha velha tem um em texto),
   `profile.kin_of_pc` (o parentesco com o PC: `mae`, `irma`, `prima`… da lista `rules/social.json#kinship.close` não rolam
   gosto, interesse nem temperamento, e desejo com o PC recusa `CONTENT_KIN`; `prima_segunda`, `parente_afim` rolam;
   `profile.kin_romance: true` é a liberação do autor, por meta.retcon),
@@ -336,7 +336,7 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   ventre, pelos; a pele sem marca também é resposta), `profile.chest` (`{shape, size, areolae, nipples}`: o peito pelas quatro
   perguntas, o tamanho e as aréolas pela régua (cm ou mãos) e pela proporção no corpo dela, nunca por objeto (o
   `BODY_MISSING` recusa, também na ficha antiga que aparece num turno fora de meta; `portrait.chest.her_body`); na NPC do filtro do `BODY_MISSING`; `rules/narration.json#portrait.chest`),
-  `profile.temperament` e `profile.guard` (só o dado do engine grava, `rules/social.json#npc_temperament`, e só na NPC de
+  `profile.temperament` (1d3 distintos do dado, em lista; a ficha velha tem um em texto; depois da cena íntima, soma ou troca com reason `cena:<turno>`, `#npc_temperament.evolves`) e `profile.guard` (só o dado do engine grava, `rules/social.json#npc_temperament`, e só na NPC de
   um sexo do `profile.desire.attracted_to` do PC: fora dele, `TEMPERAMENT_OFF_RULE` pede `op remove`; o 🌹 e o 🫂 dizem o
   rótulo no gênero gramatical da ficha, `forms`: tímida, tímido; a NPC que já teve
   cena íntima, pelo que a mesa mostrou), `profile.guard_line` (como o temperamento aparece com a guarda) e `profile.fetish`

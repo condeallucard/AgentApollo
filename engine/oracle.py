@@ -200,11 +200,38 @@ def temperament_form(c: Campaign, prof: dict, key: str | None) -> str:
     return (forms.get(grammatical_gender(prof) or "") or {}).get(key or "") or str(key or "").replace("_", " ")
 
 
-def guard_table(c: Campaign, temperament: str, race: str) -> dict[str, int]:
-    """Os pesos da guarda sem os pares proibidos para essa NPC: as outras chances se redistribuem."""
+def temper_list(value) -> list[str]:
+    """O temperamento ou o tipo de fetiche como lista: o texto da ficha velha (um só) ou a lista do dado 1d3 (leva 242)."""
+    return [v for v in (value if isinstance(value, list) else [value]) if v]
+
+
+def temper_label(c: Campaign, prof: dict, value) -> str:
+    """Os rótulos no gênero gramatical da ficha, separados por vírgula."""
+    return ", ".join(temperament_form(c, prof, k) for k in temper_list(value))
+
+
+def _distinct(table: list[str], rng: Callable[[int], int] | None) -> tuple[list[str], list[list]]:
+    """1d3 itens distintos da tabela (decisão do autor, 2026-11-30: 'limitar em um é quase capar o NPC'): (quais, [[dado, valor]])."""
+    n = (dice_mod.roll("1d3", rng=rng)["total"] - 1) % 3 + 1
+    pool, got, dice = list(table), [], [["1d3", n]]
+    while len(got) < n and pool:
+        t = (dice_mod.roll(f"1d{len(pool)}", rng=rng)["total"] - 1) % len(pool) + 1  # o rng fixo de teste pode passar do lado
+        dice.append([f"1d{len(pool)}", t])
+        got.append(pool.pop(t - 1))
+    return got, dice
+
+
+def roll_text(r: dict) -> str:
+    """'1d3 → 2; 1d7 → 4; 1d6 → 1' do dado de 1d3 (leva 242), ou o 'expr → total' do log velho."""
+    return "; ".join(f"{e} → {t}" for e, t in r["dice"]) if r.get("dice") else f"{r.get('expr')} → {r.get('total')}"
+
+
+def guard_table(c: Campaign, temperament, race: str) -> dict[str, int]:
+    """Os pesos da guarda sem os pares proibidos para essa NPC (qualquer dos temperamentos dela): as outras chances se redistribuem."""
     rule = c.universe.rules("social")["npc_temperament"]
+    temps = temper_list(temperament)
     banned = {f["guard"] for f in rule.get("forbidden") or []
-              if f.get("temperament", temperament) == temperament and f.get("race", race) == race}
+              if ("temperament" not in f or f["temperament"] in temps) and f.get("race", race) == race}
     return {k: int(v["weight"]) for k, v in rule["guards"].items() if k not in banned}
 
 
@@ -224,8 +251,8 @@ def temperament_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] 
         return {}
     rule = c.universe.rules("social")["npc_temperament"]
     temps = list(rule["temperaments"])
-    t = (dice_mod.roll(f"1d{len(temps)}", rng=rng)["total"] - 1) % len(temps) + 1  # o rng fixo de teste pode passar do lado
-    table = guard_table(c, temps[t - 1], (ch.get("profile") or {}).get("race") or "")
+    picked, dice = _distinct(temps, rng)
+    table = guard_table(c, picked, (ch.get("profile") or {}).get("race") or "")
     g = (dice_mod.roll(f"1d{sum(table.values())}", rng=rng)["total"] - 1) % sum(table.values()) + 1
     acc, guard = 0, None
     for k, w in table.items():
@@ -233,8 +260,8 @@ def temperament_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] 
         if g <= acc:
             guard = k
             break
-    return dice_mod.append_log(c.root, {"kind": "temperament", "npc": npc, "expr": f"1d{len(temps)}", "total": t,
-                                        "temperament": temps[t - 1], "guard_expr": f"1d{sum(table.values())}", "guard_total": g,
+    return dice_mod.append_log(c.root, {"kind": "temperament", "npc": npc, "expr": "+".join(e for e, _ in dice),
+                                        "total": [t for _, t in dice], "dice": dice, "temperament": picked, "guard_expr": f"1d{sum(table.values())}", "guard_total": g,
                                         "guard": guard, "guard_table": table})
 
 
@@ -247,8 +274,9 @@ def fetish_roll(c: Campaign, npc: str, rng: Callable[[int], int] | None = None, 
         return done
     if not draw:
         return {}
-    t = (dice_mod.roll(f"1d{len(kinds)}", rng=rng)["total"] - 1) % len(kinds) + 1
-    return dice_mod.append_log(c.root, {"kind": "fetish", "npc": npc, "expr": f"1d{len(kinds)}", "total": t, "fetish_kind": kinds[t - 1]})
+    picked, dice = _distinct(kinds, rng)
+    return dice_mod.append_log(c.root, {"kind": "fetish", "npc": npc, "expr": "+".join(e for e, _ in dice),
+                                        "total": [t for _, t in dice], "dice": dice, "fetish_kind": picked})
 
 
 def demography_at(c: Campaign, lid: str | None) -> str | None:

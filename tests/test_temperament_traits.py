@@ -107,14 +107,14 @@ class TemperamentTest(SandboxCase):
     def test_the_dice_sets_temperament_and_guard_and_the_gm_cannot_change_them(self):
         """D1 e D2: toda NPC adulta e romance_eligible de um sexo do attracted_to do PC, sem o gosto dele; 7 temperamentos e a
         guarda 64/12/12/12. O 4 é exibicionista; 70 cai na tímida (65–76). O homem, fora do attracted_to, não rola."""
-        res = self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(4, 70))
-        self.assertIn("🌹 npc_gerda: temperamento 1d7 → 4: exibicionista", "\n".join(res["temperament"]))
+        res = self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(1, 4, 70))
+        self.assertIn("🌹 npc_gerda: temperamento 1d3 → 1; 1d7 → 4: exibicionista", "\n".join(res["temperament"]))
         self.assertIn("1d88 → 70: tímida", "\n".join(res["temperament"]))  # exibicionista: sem o pouco interesse, 1d88
         # achado DEV-20261124-03 e adendo (giraud T000050–T000053): na ficha nova, o 🌹 pede o desejo da vida dela, não da tabela
         self.assertIn("saem da vida dela (ferida, ofício, história)", "\n".join(res["temperament"]))
         self.apply_pending()
         prof = self.reopen().character("npc_gerda")["profile"]
-        self.assertEqual((prof["temperament"], prof["guard"]), ("exibicionista", "timida"))
+        self.assertEqual((prof["temperament"], prof["guard"]), (["exibicionista"], "timida"))
         self.assert_refused("TEMPERAMENT_ROLL_OVERRIDE", state_changes=[
             op("gm", "set", "entities/characters/npc_gerda.json", "profile.temperament", "carinhosa")])
         self.play(intent={"type": "meta.retcon"}, state_changes=[  # a troca do autor (achado dante T000255)
@@ -133,7 +133,7 @@ class TemperamentTest(SandboxCase):
     def test_the_author_change_survives_her_next_scene(self):
         """Achado dante_silbern T000262: a guarda da Magda trocada por retcon:autor voltava ao dado do log no turn new seguinte
         com ela em cena com o PC (o temperament_ops via a ficha diferente do dado e regravava os dois)."""
-        self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(4, 70))  # exibicionista, tímida
+        self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(1, 4, 70))  # exibicionista, tímida
         self.apply_pending()
         self.play(intent={"type": "meta.retcon"}, state_changes=[
             op("gm", "set", "entities/characters/npc_gerda.json", "profile.guard", "nenhuma", reason="retcon:autor:a nova Gerda")])
@@ -152,7 +152,7 @@ class TemperamentTest(SandboxCase):
         sheet["profile"].pop("fetish_kind", None)
         c.write_now("entities/characters/npc_gerda.json", sheet)
         c.write_now("scene.json", dict(c.load("scene.json"), present=[PC, "npc_gerda"]))
-        with mock.patch.object(dice_mod, "default_rng", seq(3, 5, 7)):  # fetiche, guarda nenhuma; o 7 seria o tipo
+        with mock.patch.object(dice_mod, "default_rng", seq(1, 3, 5, 7)):  # fetiche, guarda nenhuma; o 7 seria o tipo
             tid, _ = turns_mod.new_turn(self.reopen(), "olho", "")
         c = self.reopen()
         self.assertEqual([o for o in c.load(f"turns/{tid}.json")["state_changes"] if o.get("path") == "profile.fetish_kind"], [])
@@ -167,12 +167,12 @@ class TemperamentTest(SandboxCase):
         sheet["profile"].pop("guard_line")
         sheet["profile"].pop("fetish")
         sheet["profile"].pop("desire_line")
-        res = self.born("npc_gerda", sheet, seq(3, 80, 7))  # fetiche, reservada; o tipo 7 da lista (leva 133)
+        res = self.born("npc_gerda", sheet, seq(1, 3, 80, 1, 7))  # fetiche, reservada; o tipo 7 da lista (leva 133)
         self.assertIn("TEMPERAMENT_LINE", [e["code"] for e in res["pending"]])
         kinds = list(self.reopen().universe.rules("social")["npc_temperament"]["fetishes"])
         made = next(o for o in json.loads((self.reopen().root / "turns" / f"{next_turn_id(self.reopen())}.json").read_text(encoding="utf-8"))
                     ["state_changes"] if o.get("op") == "create")
-        self.assertEqual(made["value"]["profile"]["fetish_kind"], kinds[6])  # o tipo é do dado, não do Mestre
+        self.assertEqual(made["value"]["profile"]["fetish_kind"], [kinds[6]])  # o tipo é do dado, não do Mestre
         with self.assertRaises(ValidationFailed) as ctx:
             self.apply_pending()
         for need in ("profile.guard_line", "profile.fetish", "profile.desire_line"):
@@ -193,7 +193,7 @@ class TemperamentTest(SandboxCase):
         sheet["profile"].pop("guard_line")
         c.write_now("entities/characters/npc_gerda.json", sheet)
         c.write_now("scene.json", dict(c.load("scene.json"), present=[PC, "npc_gerda"]))
-        with mock.patch.object(dice_mod, "default_rng", seq(1, 70)):  # carinhosa, tímida
+        with mock.patch.object(dice_mod, "default_rng", seq(1, 1, 70)):  # carinhosa, tímida
             self.play(intent={"type": "meta.config"}, resolution="mesa", narrative="OOC: nota.")
         self.assertEqual(self.reopen().character("npc_gerda")["profile"]["guard"], "timida")
         self.assert_refused("TEMPERAMENT_LINE", intent={"type": "social.flirt", "targets": ["npc_gerda"]}, content_flags=["romance"])
@@ -205,12 +205,45 @@ class TemperamentTest(SandboxCase):
         self.assertNotIn("pouco_interesse", oracle.guard_table(c, "exibicionista", "race_humano"))
         self.assertNotIn("pouco_interesse", oracle.guard_table(c, "carinhosa", "race_bestial"))
         self.assertIn("pouco_interesse", oracle.guard_table(c, "carinhosa", "race_humano"))
-        res = self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(2, 88))  # libido alta: 1d88, o 88 é reservada
+        res = self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(1, 2, 88))  # libido alta: 1d88, o 88 é reservada
         self.assertIn("1d88 → 88: reservada", "\n".join(res["temperament"]))
+
+    def test_she_rolls_up_to_three_temperaments_and_three_fetishes(self):
+        """Leva 242 (decisão do autor, 2026-11-30: 'limitar em um é quase capar o NPC'): 1d3 temperamentos distintos e, com
+        fetiche, 1d3 tipos; a guarda proibida por qualquer um deles sai da tabela (a libido alta tira o pouco interesse)."""
+        res = self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(3, 1, 1, 1, 70, 2, 1, 1))
+        lines = "\n".join(res["temperament"])
+        self.assertIn("temperamento 1d3 → 3; 1d7 → 1; 1d6 → 1; 1d5 → 1: carinhosa, libido alta, fetiche", lines)
+        self.assertIn("1d88 → 70", lines)
+        self.apply_pending()
+        prof = self.reopen().character("npc_gerda")["profile"]
+        kinds = list(self.reopen().universe.rules("social")["npc_temperament"]["fetishes"])
+        self.assertEqual((prof["temperament"], prof["fetish_kind"]), (["carinhosa", "libido_alta", "fetiche"], kinds[:2]))
+        self.assertIn("temperamento carinhosa, libido alta, fetiche", "\n".join(npc_lines(self.reopen(), [PC, "npc_gerda"])))
+
+    def test_after_an_intimate_scene_the_fetish_and_temperament_evolve(self):
+        """Leva 242 (decisão do autor, 2026-11-30: 'ele evolui e ainda pode mudar o fetiche'): sem cena íntima, o dado manda;
+        com ela, o Mestre soma ou troca pelo que a cena mostrou (reason 'cena:<turno>'), e o dado não volta por cima."""
+        self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(1, 3, 5, 1, 7))  # fetiche, nenhuma; o tipo 7
+        self.apply_pending()
+        kinds = list(self.reopen().universe.rules("social")["npc_temperament"]["fetishes"])
+        grow = [op("gm", "set", "entities/characters/npc_gerda.json", "profile.fetish_kind", [kinds[6], kinds[0]], reason="cena:T000009"),
+                op("gm", "set", "entities/characters/npc_gerda.json", "profile.temperament", ["fetiche", "curiosa"], reason="cena:T000009")]
+        self.assert_refused("FETISH_ROLL_OVERRIDE", state_changes=grow)
+        with mock.patch.object(oracle, "intimate_history", lambda c, npc: npc == "npc_gerda"):
+            self.assert_refused("TEMPERAMENT_ROLL_OVERRIDE", state_changes=[dict(grow[1], value=["safada"])])
+            self.play(state_changes=grow)
+        prof = self.reopen().character("npc_gerda")["profile"]
+        self.assertEqual((prof["fetish_kind"], prof["temperament"]), ([kinds[6], kinds[0]], ["fetiche", "curiosa"]))
+        c = self.reopen()
+        c.write_now("scene.json", dict(c.load("scene.json"), present=[PC, "npc_gerda"]))
+        tid, _ = turns_mod.new_turn(self.reopen(), "olho", "")
+        self.assertEqual([o for o in self.reopen().load(f"turns/{tid}.json")["state_changes"]
+                          if o.get("path") in ("profile.temperament", "profile.guard", "profile.fetish_kind")], [])
 
     def test_the_guard_opens_with_the_bond_in_the_npc_block(self):
         """D5 e D6: o 🫂 mostra a guarda no estado de agora, pelo vínculo com o PC (0–2 inteira, 3 abrindo, 5 aberta)."""
-        self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(4, 70))
+        self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(1, 4, 70))
         self.apply_pending()
         c = self.reopen()
         block = lambda: "\n".join(npc_lines(self.reopen(), [PC, "npc_gerda"]))  # noqa: E731
@@ -226,10 +259,10 @@ class TemperamentTest(SandboxCase):
         c = self.reopen()
         c.write_now("entities/characters/npc_gerda.json", character("npc_gerda", name="Gerda"))
         c.write_now("scene.json", dict(c.load("scene.json"), present=[PC, "npc_gerda"]))
-        with mock.patch.object(dice_mod, "default_rng", seq(6, 10)):
+        with mock.patch.object(dice_mod, "default_rng", seq(1, 6, 10)):
             tid, _ = turns_mod.new_turn(self.reopen(), "olho", "")
         ops = [o for o in self.reopen().load(f"turns/{tid}.json")["state_changes"] if o.get("path") in ("profile.temperament", "profile.guard")]
-        self.assertEqual([o["value"] for o in ops], ["entrega", "nenhuma"])
+        self.assertEqual([o["value"] for o in ops], [["entrega"], "nenhuma"])
         turns_mod.discard_turn(self.reopen(), tid)
         c = self.reopen()
         c.write_now("entities/characters/npc_hilde.json", character("npc_hilde", name="Hilde"))
@@ -267,7 +300,7 @@ class TemperamentTest(SandboxCase):
         pc = c.character(PC)
         pc["profile"].pop("desire")
         c.write_now(f"entities/characters/{PC}.json", pc)
-        self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(4, 70))
+        self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(1, 4, 70))
         self.apply_pending()
         self.assertNotIn("temperament", self.reopen().character("npc_gerda")["profile"])
 
@@ -278,7 +311,7 @@ class TemperamentTest(SandboxCase):
         mae = character("npc_mae", name="Isolde")
         mae["profile"]["kin_of_pc"] = "mae"
         mae["profile"]["chest"] = {"shape": "altos e cheios", "size": "uns 21 cm de lado a lado cada um"}  # sem aréola nem mamilo
-        self.assertFalse([t for t in self.born("npc_mae", mae, seq(4, 70))["temperament"] if "npc_mae" in t])
+        self.assertFalse([t for t in self.born("npc_mae", mae, seq(1, 4, 70))["temperament"] if "npc_mae" in t])
         self.apply_pending()
         c = self.reopen()
         ch = c.character("npc_mae")
@@ -287,7 +320,7 @@ class TemperamentTest(SandboxCase):
         self.assertIsNone(oracle.interest_roll(c, "npc_mae", ch, draw=False))
         longe = character("npc_prima", name="Greta")
         longe["profile"]["kin_of_pc"] = "prima_segunda"
-        self.assertTrue([t for t in self.born("npc_prima", longe, seq(4, 70))["temperament"] if "npc_prima" in t])
+        self.assertTrue([t for t in self.born("npc_prima", longe, seq(1, 4, 70))["temperament"] if "npc_prima" in t])
         self.apply_pending()
         from engine.apply_narrative import _check_mentions_and_content
         from engine.errors import Report
@@ -310,8 +343,8 @@ class TemperamentTest(SandboxCase):
         self.desire(["m"])
         man = character("npc_otto2", name="Otto")
         man["profile"]["sex"] = "m"
-        res = "\n".join(self.born("npc_otto2", man, seq(7, 70))["temperament"])  # curiosa, tímida
-        self.assertIn("1d7 → 7: curioso", res)
+        res = "\n".join(self.born("npc_otto2", man, seq(1, 7, 70))["temperament"])  # curiosa, tímida
+        self.assertIn("1d3 → 1; 1d7 → 7: curioso", res)
         self.assertIn("1d100 → 70: tímido", res)
         self.assertNotIn("tímida", res)
         turns_mod.add_pieces(self.reopen(), [["op", "set", "npc_otto2", "profile.guard_line", json.dumps("cora e quer provar")]])

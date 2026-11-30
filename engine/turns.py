@@ -538,7 +538,9 @@ def _temperament_new(c: Campaign, rel: str, sheet) -> None:
             if isinstance(sheet, dict) and not c.exists(rel) else None
     if roll:
         sheet.setdefault("profile", {}).update(temperament=roll["temperament"], guard=roll["guard"])
-        if roll["temperament"] == "fetiche":
+        from .oracle import temper_list
+
+        if "fetiche" in temper_list(roll["temperament"]):
             from .oracle import fetish_roll
 
             kind = fetish_roll(c, rel.rsplit("/", 1)[-1].removesuffix(".json"))
@@ -567,7 +569,7 @@ def stub_completed(c: Campaign, turn: dict) -> dict:
 def stub_roll_ops(c: Campaign, turn: dict) -> None:
     """O esboço completado no turno rola como a ficha nova (o create do _op), antes da prosa; o dado vira op, e refazer o
     lote devolve o mesmo dado do log."""
-    from .oracle import desire_roll, fetish_roll, interest_roll, temperament_roll
+    from .oracle import desire_roll, fetish_roll, interest_roll, temper_list, temperament_roll
 
     ops = turn.setdefault("state_changes", [])
     for npc, after in stub_completed(c, turn).items():
@@ -578,7 +580,7 @@ def stub_roll_ops(c: Campaign, turn: dict) -> None:
             got["pc_interest"] = roll["reading"]
         if roll := temperament_roll(c, npc, after, new=True):
             got.update(temperament=roll["temperament"], guard=roll["guard"])
-            if roll["temperament"] == "fetiche" and (kind := fetish_roll(c, npc)):
+            if "fetiche" in temper_list(roll["temperament"]) and (kind := fetish_roll(c, npc)):
                 got["fetish_kind"] = kind["fetish_kind"]
         for key, value in got.items():
             if not any(o.get("file") == rel and o.get("path") == f"profile.{key}" for o in ops):
@@ -590,7 +592,7 @@ def temperament_ops(c: Campaign, turn: dict) -> None:
     """A ficha antiga em cena com o PC rola uma vez (rules/social.json#npc_temperament), como o interest_ops: o dado vira as
     ops que gravam profile.temperament e profile.guard; refazer o lote devolve o mesmo dado."""
     from .apply_narrative import author_overrides
-    from .oracle import temperament_roll
+    from .oracle import temper_list, temperament_roll
 
     pc = c.meta.get("player_character")
     present = list(dict.fromkeys((c.load("scene.json", {}).get("present") or []) + ((turn.get("scene") or {}).get("present") or [])))
@@ -607,12 +609,12 @@ def temperament_ops(c: Campaign, turn: dict) -> None:
             continue  # a troca do autor vence o dado do log (achado dante_silbern T000262)
         roll = temperament_roll(c, npc, ch)
         prof = ch.get("profile") or {}
-        if roll and (prof.get("temperament"), prof.get("guard")) != (roll["temperament"], roll["guard"]):
+        if roll and (temper_list(prof.get("temperament")), prof.get("guard")) != (temper_list(roll["temperament"]), roll["guard"]):
             why = f"dado do temperamento e da guarda ({roll['id']}; rules/social.json#npc_temperament)"
             ops += [{"by": "rules", "op": "set", "file": rel, "path": "profile.temperament", "value": roll["temperament"], "reason": why},
                     {"by": "rules", "op": "set", "file": rel, "path": "profile.guard", "value": roll["guard"], "reason": why}]
         temper = (roll or {}).get("temperament") or prof.get("temperament")
-        if temper == "fetiche" and not prof.get("fetish_kind") and (rel, "profile.fetish_kind") not in mine \
+        if "fetiche" in temper_list(temper) and not prof.get("fetish_kind") and (rel, "profile.fetish_kind") not in mine \
                 and not any(o.get("file") == rel and o.get("path") == "profile.fetish_kind" for o in ops):
             from .oracle import fetish_roll, fetish_shown  # a de fetiche sem o tipo rola uma vez (leva 133)
 
@@ -625,7 +627,7 @@ def temperament_ops(c: Campaign, turn: dict) -> None:
 def temperament_lines(c: Campaign, turn: dict) -> list[str]:
     """O 🌹 do turno: o dado do temperamento e da guarda de cada NPC que o turno grava, com o que a ficha ainda pede."""
     from .dice import read_log
-    from .oracle import grammatical_gender, temperament_form
+    from .oracle import grammatical_gender, roll_text, temper_label, temper_list, temperament_form
 
     rule = c.universe.rules("social").get("npc_temperament") or {}
     log = {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == "temperament"}
@@ -640,10 +642,11 @@ def temperament_lines(c: Campaign, turn: dict) -> list[str]:
         prof = ((o.get("value") if o.get("op") == "create" else c.character(npc)) or {}).get("profile") or {}
         need = (["profile.guard_line (como o temperamento aparece com a guarda)"] if r["guard"] != "nenhuma"
                 and not str(prof.get("guard_line") or "").strip() else []) \
-            + (["profile.fetish (qual)"] if r["temperament"] == "fetiche" and not str(prof.get("fetish") or "").strip() else [])
-        meaning = ((rule.get("forms") or {}).get("meaning_m") or {}).get(r["temperament"]) if grammatical_gender(prof) == "m" else None
-        meaning = meaning or (rule.get("temperaments") or {}).get(r["temperament"], "")
-        out.append(f"🌹 {npc}: temperamento {r['expr']} → {r['total']}: {temperament_form(c, prof, r['temperament'])} ({meaning}); "
+            + (["profile.fetish (qual)"] if "fetiche" in temper_list(r["temperament"]) and not str(prof.get("fetish") or "").strip() else [])
+        male = grammatical_gender(prof) == "m"
+        meaning = "; ".join((((rule.get("forms") or {}).get("meaning_m") or {}).get(t) if male else None)
+                            or (rule.get("temperaments") or {}).get(t, "") for t in temper_list(r["temperament"]))
+        out.append(f"🌹 {npc}: temperamento {roll_text(r)}: {temper_label(c, prof, r['temperament'])} ({meaning}); "
                    f"guarda {r['guard_expr']} → {r['guard_total']}: {temperament_form(c, prof, r['guard'])}"
                    + (f"; grave {' e '.join(need)} neste turno" if need else "")
                    + ("; na ficha antiga, é o que já era e não se mostrou: revela-se daqui em diante, sem retcon"

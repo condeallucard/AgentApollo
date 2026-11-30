@@ -416,10 +416,11 @@ def intimate_bit(c: Campaign, cid: str, prof: dict) -> str | None:
 def temperament_bit(c: Campaign, cid: str, ch: dict, bond) -> str | None:
     """O temperamento e a guarda no estado de agora, pelo vínculo com o PC (rules/social.json#npc_temperament.opens), ou o
     pedido de gravá-los pela história na NPC que já teve cena íntima e nunca rolou (recado nº 38 D)."""
-    from .oracle import fetish_shown, grammatical_gender, intimate_history, temperament_applies, temperament_form
+    from .oracle import fetish_shown, grammatical_gender, intimate_history, temper_label, temper_list, temperament_applies, temperament_form
 
     rule, prof = c.universe.rules("social").get("npc_temperament") or {}, ch.get("profile") or {}
     temper, guard = prof.get("temperament"), prof.get("guard")
+    temps = temper_list(temper)
     if not rule or not temperament_applies(c, ch):
         return None
     if not temper:
@@ -428,11 +429,11 @@ def temperament_bit(c: Campaign, cid: str, ch: dict, bond) -> str | None:
     kind = prof.get("fetish_kind")
     kinds = "; ".join(filter(None, ((rule.get("fetishes") or {}).get(k) for k in (kind if isinstance(kind, list) else [kind] if kind else []))))
     fetish = ": ".join(x for x in (kinds, prof.get("fetish")) if x)
-    out = f"temperamento {temperament_form(c, prof, temper)}" + (f" ({fetish})" if temper == "fetiche" and fetish else "")
+    out = f"temperamento {temper_label(c, prof, temper)}" + (f" ({fetish})" if "fetiche" in temps and fetish else "")
     if prof.get("desire_only_pc"):  # rules/social.json#npc_temperament.only_pc (leva 136)
         pcp = (c.character(c.meta.get("player_character")) or {}).get("profile") or {}
         out += f" · só com {'ela' if grammatical_gender(pcp) == 'f' else 'ele'}, o PC: com os outros, a postura de sempre"
-    if temper == "fetiche" and not kind and fetish_shown(c, cid):  # não rola: o tipo vem do que a mesa já mostrou
+    if "fetiche" in temps and not kind and fetish_shown(c, cid):  # não rola: o tipo vem do que a mesa já mostrou
         out += f" · grave profile.fetish_kind pelo que a mesa mostrou ({', '.join(rule.get('fetishes') or {})})"
     if guard and guard != "nenhuma":
         level = bond if isinstance(bond, int) else 0
@@ -442,7 +443,8 @@ def temperament_bit(c: Campaign, cid: str, ch: dict, bond) -> str | None:
         them = "com ela" if grammatical_gender(pc) == "f" else "com ele"  # o PC (o rótulo no gênero da ficha: decisão de 2026-11-09)
         out += f" · guarda {temperament_form(c, prof, guard)}" + (f": {word} {them}, vínculo {level} ({state[0]['meaning']})" if state else "")
         out += f"; {prof['guard_line']}" if str(prof.get("guard_line") or "").strip() else ""
-    line, shows = str(prof.get("desire_line") or "").strip(), (rule.get("shows") or {}).get(temper)  # o dela, senão o shows (leva 133)
+    line = str(prof.get("desire_line") or "").strip()  # o dela, senão o shows de cada temperamento (leva 133; leva 242)
+    shows = "; ".join(filter(None, ((rule.get("shows") or {}).get(t) for t in temps)))
     out += f" — {line}" if line else (f" — em cena: {shows} (grave profile.desire_line: como aparece "
                                       f"{'nele' if grammatical_gender(prof) == 'm' else 'nela'})" if shows else "")
     return out

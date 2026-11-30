@@ -57,8 +57,8 @@ def author_override(c: Campaign, turn: dict, o: dict, rep: Report, paths: tuple)
                "profile.fetish_kind": list(social["npc_temperament"].get("fetishes") or {})}.get(o.get("path"))
     if allowed is None:
         return False
-    value = o.get("value")  # o fetish_kind do autor pode juntar tipos (a Mila: cheiro e obediência; leva 136)
-    if not (value in allowed or (o.get("path") == "profile.fetish_kind" and isinstance(value, list) and value
+    value = o.get("value")  # o fetish_kind e o temperamento podem juntar tipos (a Mila: cheiro e obediência; leva 136; leva 242)
+    if not (value in allowed or (o.get("path") in ("profile.fetish_kind", "profile.temperament") and isinstance(value, list) and value
                                  and all(v in allowed for v in value))):
         rep.error("AUTHOR_OVERRIDE_VALUE", f"{o.get('file')}: {o.get('path')} {o.get('value')!r} fora da regra ({', '.join(allowed)})")
     return True
@@ -66,14 +66,32 @@ def author_override(c: Campaign, turn: dict, o: dict, rep: Report, paths: tuple)
 
 def author_overrides(c: Campaign) -> set[tuple[str, str]]:
     """(file, path) que o autor já trocou num meta.retcon aplicado: o dado do dice/log não volta por cima da troca no turno
-    seguinte (achado dante_silbern T000262: a guarda da Magda)."""
+    seguinte (achado dante_silbern T000262: a guarda da Magda); e a evolução gravada pela cena íntima (reason 'cena:', leva 242)."""
     out = set()
     for rel in c.listdir("turns"):
         t = c.load(rel)
-        if t.get("status") == "applied" and str((t.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
-            out |= {(o.get("file"), o.get("path")) for o in t.get("state_changes") or []
-                    if o.get("op") == "set" and AUTHOR_RETCON.match(str(o.get("reason") or ""))}
+        if t.get("status") != "applied":
+            continue
+        retcon = str((t.get("intent") or {}).get("type") or "").startswith("meta.retcon")
+        out |= {(o.get("file"), o.get("path")) for o in t.get("state_changes") or [] if o.get("op") == "set" and (
+            (retcon and AUTHOR_RETCON.match(str(o.get("reason") or "")))
+            or (o.get("path") in EVOLVES and str(o.get("reason") or "").startswith("cena:")))}
     return out
+
+
+EVOLVES = ("profile.temperament", "profile.fetish_kind")
+
+
+def scene_evolves(c: Campaign, turn: dict, npc: str, o: dict) -> bool:
+    """Leva 242 (decisão do autor, 2026-11-30: 'ele evolui e ainda pode mudar o fetiche'): depois de cena íntima gravada, ou
+    nesta, o temperamento e o fetiche somam ou trocam pelo que a cena mostrou: op set com reason 'cena:<turno>'; o dado
+    fica no dice/log e não volta por cima (author_overrides)."""
+    from .oracle import intimate_history
+
+    if o.get("path") not in EVOLVES or o.get("op") != "set" or not str(o.get("reason") or "").startswith("cena:"):
+        return False
+    here = npc in (turn.get("content_participants") or []) and set(turn.get("content_flags") or []) & {"intimidade", "sexual"}
+    return bool(here) or intimate_history(c, npc)
 
 
 def check_desire(c: Campaign, turn: dict, rep: Report) -> None:
@@ -170,7 +188,7 @@ def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
     pc_interest. A que já teve cena íntima gravada não rola: o Mestre os grava pelo que a mesa mostrou. A ficha criada sem o
     turn add (sem o dado) rola na primeira cena com o PC. Roda antes das operações."""
     from .dice import read_log
-    from .oracle import intimate_history, temperament_applies, temperament_roll
+    from .oracle import intimate_history, temper_list, temperament_applies, temperament_roll
 
     rule = c.universe.rules("social").get("npc_temperament") or {}
     if not rule:
@@ -190,12 +208,17 @@ def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
             if prof.get("temperament") is None and prof.get("guard") is None:
                 continue  # sem o dado na criação: rola na primeira cena com o PC
             r = temperament_roll(c, npc, value, draw=False, new=True)
-            if (prof.get("temperament"), prof.get("guard")) != ((r or {}).get("temperament"), (r or {}).get("guard")):
+            if (temper_list(prof.get("temperament")), prof.get("guard")) != (temper_list((r or {}).get("temperament")), (r or {}).get("guard")):
                 rep.error("TEMPERAMENT_ROLL_OVERRIDE", f"{npc}: profile.temperament/guard {prof.get('temperament')!r}/{prof.get('guard')!r}, "
                                                        f"e o dado do engine deu {(r or {}).get('temperament')!r}/{(r or {}).get('guard')!r}: "
                                                        f"crie a ficha {how}")
         elif author_override(c, turn, o, rep, TEMPER_PATHS + ("profile.fetish_kind",)):
             continue
+        elif scene_evolves(c, turn, npc, o):
+            table = (rule.get("fetishes") if o.get("path") == "profile.fetish_kind" else rule.get("temperaments")) or {}
+            if not temper_list(value) or any(v not in table for v in temper_list(value)):
+                rep.error("TEMPERAMENT_ROLL_OVERRIDE", f"{npc}: {o.get('path')} {value!r} pela cena: um id ou lista de ids de "
+                                                       f"{', '.join(table)} (rules/social.json#npc_temperament.evolves)")
         elif o.get("path") == "profile.fetish_kind" and o.get("op") != "remove":
             from .oracle import fetish_roll, fetish_shown
 
@@ -203,7 +226,7 @@ def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
             kinds = (rule.get("fetishes") or {}) if rule else {}
             shown = not r and fetish_shown(c, npc) and bool(value) and all(
                 isinstance(v, str) and v in kinds for v in (value if isinstance(value, list) else [value]))
-            if (r or {}).get("fetish_kind") != value and not shown:  # a que já teve cena íntima: pelo que a mesa mostrou
+            if temper_list((r or {}).get("fetish_kind")) != temper_list(value) and not shown:  # a que já teve cena íntima: pelo que a mesa mostrou
                 rep.error("FETISH_ROLL_OVERRIDE", f"{npc}: profile.fetish_kind é do dado do engine ({(r or {}).get('fetish_kind')!r}), "
                                                   f"que o turn new ou o turn add rolam na cena com o PC; o detalhe dela vai em "
                                                   f"profile.fetish (rules/social.json#npc_temperament.fetishes)")
@@ -217,10 +240,12 @@ def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
                 continue
             r = log.get(npc)
             key = str(o.get("path") or "").removeprefix("profile.")
-            if r and o.get("path") in TEMPER_PATHS and r.get(key) == value:
+            if r and o.get("path") in TEMPER_PATHS and (temper_list(r.get(key)) == temper_list(value) if key == "temperament"
+                                                         else r.get(key) == value):
                 continue
-            if not r and o.get("path") in TEMPER_PATHS and intimate_history(c, npc) and \
-                    value in (rule.get("temperaments") if key == "temperament" else rule.get("guards") or {}):
+            if not r and o.get("path") in TEMPER_PATHS and intimate_history(c, npc) and temper_list(value) and \
+                    all(v in (rule.get("temperaments") if key == "temperament" else rule.get("guards") or {}) for v in temper_list(value)) \
+                    and (key == "temperament" or not isinstance(value, list)):
                 continue  # a que já teve cena íntima: pelo que a mesa mostrou, sem dado (recado nº 38 D9)
             rep.error("TEMPERAMENT_ROLL_OVERRIDE", f"{npc}: profile.{key or 'temperament'} é do dado do engine "
                                                    f"({(r or {}).get(key)!r}); o Mestre só o grava, pelo que a mesa mostrou, na NPC que "
@@ -237,7 +262,7 @@ def check_temperament_lines(c: Campaign, turn: dict, rep: Report, originals: dic
             + (["profile.guard_line (como o temperamento aparece com a guarda: a tímida exibicionista)"]
                if prof.get("guard") not in (None, "nenhuma") and not str(prof.get("guard_line") or "").strip() else []) \
             + ([f"profile.fetish (o detalhe dela no tipo {prof.get('fetish_kind') or 'do dado'}, nunca o ofício nem o PC)"]
-               if prof.get("temperament") == "fetiche" and not str(prof.get("fetish") or "").strip() else [])
+               if "fetiche" in temper_list(prof.get("temperament")) and not str(prof.get("fetish") or "").strip() else [])
 
     intent = turn.get("intent") or {}
     rolled = [] if str(intent.get("type") or "").startswith("meta.") else [
@@ -245,7 +270,7 @@ def check_temperament_lines(c: Campaign, turn: dict, rep: Report, originals: dic
         and (o.get("op") == "create" or o.get("path") in TEMPER_PATHS)]
     if set(turn.get("content_flags") or []) & {"romance", "intimidade", "sexual"}:
         rolled += [f"entities/characters/{w}.json" for w in [*(intent.get("targets") or []), *(turn.get("content_participants") or [])]]
-    from .oracle import temperament_applies
+    from .oracle import temper_list, temperament_applies
 
     for rel in dict.fromkeys(rolled):
         sheet = c.load(rel, {}) or {}
@@ -1399,6 +1424,7 @@ def check_roll_lines(c: Campaign, turn: dict, rep: Report, looks: list[str]) -> 
     2026-11-09): a 💗 que o jogador nunca viu, na cena em que a NPC está; a 💞 e a 🌹 no turno de jogo em que rolam ou em que
     a NPC aparece pela primeira vez com o PC. Só a ficha que tem o campo. Numa recusa só, com as linhas prontas."""
     from .dice import read_log
+    from .oracle import temper_label
     from .turns import interest_lines, temperament_lines
 
     if not _play_turn(turn):
@@ -1415,8 +1441,8 @@ def check_roll_lines(c: Campaign, turn: dict, rep: Report, looks: list[str]) -> 
                 continue
             # a ficha vence o log: a troca do autor (meta.retcon) não volta como o dado velho (achado don_asura T000056)
             rolled_value = {"desire": r.get("answer"), "interest": r.get("reading"),
-                            "temperament": f"{r.get('temperament')}, guarda {r.get('guard')}"}[kind]
-            sheet = f"{prof.get('temperament')}, guarda {prof.get('guard')}" if kind == "temperament" else prof.get(field)
+                            "temperament": f"{temper_label(c, prof, r.get('temperament'))}, guarda {r.get('guard')}"}[kind]
+            sheet = f"{temper_label(c, prof, prof.get('temperament'))}, guarda {prof.get('guard')}" if kind == "temperament" else prof.get(field)
             moved = f"«{emoji} {npc}: {sheet} (da ficha; o dado {r.get('id')} deu {rolled_value})»" if sheet != rolled_value else None
             if kind == "desire":
                 if past is None:
@@ -1426,7 +1452,7 @@ def check_roll_lines(c: Campaign, turn: dict, rep: Report, looks: list[str]) -> 
                 lines.append(moved or f"«💗 {npc}: d100 {r['total']} contra {r['chance']}% → {r['answer']}»")
             elif npc in rolled or npc in looks:
                 lines.append(moved or (f"«💞 {npc}: d100 {r['total']} → {r['reading']}»" if kind == "interest"
-                                       else f"«🌹 {npc}: {r['temperament']}, guarda {r['guard']}»"))
+                                       else f"«🌹 {npc}: {temper_label(c, prof, r['temperament'])}, guarda {r['guard']}»"))
     if lines:  # numa recusa só: a cena com cinco pendentes dava cinco erros e cinco 📚 iguais (simulação da leva 123)
         rep.error("DESIRE_LINE_UNSHOWN", f"o jogador não viu o dado: ponha na narração, uma por linha (o turn add as imprime; o nome "
                                          f"no lugar do id, se quiser), {' '.join(lines)} (rules/social.json#pc_desire)")

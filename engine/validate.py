@@ -250,7 +250,9 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                                       and all(isinstance(v, str) for v in chest.values())):
             rep.error("SCHEMA", "profile.chest é {shape, size, areolae, nipples: \"texto\"} (rules/narration.json#portrait.chest)", where)
         temper = u.rules("social").get("npc_temperament") or {}  # recado nº 38 D
-        if prof.get("temperament") not in (None, *(temper.get("temperaments") or {})) or \
+        from .oracle import temper_list
+
+        if any(t not in (temper.get("temperaments") or {}) for t in temper_list(prof.get("temperament"))) or \
                 prof.get("guard") not in (None, *(temper.get("guards") or {})):
             rep.error("SCHEMA", f"profile.temperament {prof.get('temperament')!r} / profile.guard {prof.get('guard')!r}: os ids de "
                                 f"rules/social.json#npc_temperament", where)
