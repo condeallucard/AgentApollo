@@ -62,6 +62,7 @@ Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_f
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
 
 **Reaberto em 2026-11-29 (Demiurgus):** o autor o fechou no pop-up pela medida "0 caso em 569 turnos", que olhou só a don e a dante. A giraud_ashton (repositório DEV, ao vivo) achou o caso no mesmo dia, T000067: a bolsa de cobre do PC confiada à Nadia com troco prometido, gravada como item no inventário dela com `value_copper`, sem saldo nem liquidação (achado DEV-20261129-01 de lá). Esperado agora: medir as três mesas e levar a proposta ao autor.
+**Medido em 2026-11-29 (três mesas, 625 turnos):** 1 caso real de custódia, a giraud T000067; don e dante 0 (os acertos do léxico eram 'trocou'). O Mestre gravou certo com o que existe: `inc money.copper -300` no PC, a bolsa como item no inventário da Nadia (`value_copper` 300) e a volta dela agendada. A liquidação (gasto, troco) ainda não aconteceu. Recomendação: esperar a volta da Nadia na giraud; se o troco voltar como `inc` no PC e a bolsa sair do inventário, o caminho de hoje basta e o achado fecha; se a bolsa ficar ou o troco se perder, é a lacuna, e a proposta vai ao autor.
 
 ### DEM-20261129-01 · [Design] O recado de NPC que engole a cena (dante T000218)
 
