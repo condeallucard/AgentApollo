@@ -86,7 +86,7 @@
           "note": "T-030: #instant_dungeon"
         }
       },
-      "rule": "preço fixo do catálogo, nunca pela conta do PC nem inventado na hora; item fora do catálogo não se compra. Compra: op dec money.ouro com reason 'loja:<item>:<rank>' e o item no inventário"
+      "rule": "preço fixo do catálogo, nunca pela conta do PC nem inventado na hora; item fora do catálogo não se compra. Compra: op inc money.ouro com o valor negativo com reason 'loja:<item>:<rank>' e o item no inventário"
     },
     "sell_to_shop": {
       "source": "NOVEL cap. 29 e 70 (150 mil e 200 mil de ouro por peça de chefe do Castelo do Demônio)",
