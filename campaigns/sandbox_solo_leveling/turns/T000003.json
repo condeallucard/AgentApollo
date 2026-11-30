@@ -1,0 +1,200 @@
+{
+  "turn": "T000003",
+  "session": "S0001",
+  "base_revision": 2,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 120,
+    "minute": 510
+  },
+  "player_input": "Jin dá o lance mínimo no direito de um portal C do dia",
+  "intent": {
+    "type": "social.trade",
+    "actor": "pc_jin",
+    "targets": [],
+    "summary": "Jin dá o lance mínimo no direito de um portal C do dia"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d15",
+      "mode": "normal",
+      "dice": [
+        5
+      ],
+      "kept": 5,
+      "modifier": 0,
+      "total": 5,
+      "source": "engine",
+      "purpose": "aparelho falho no dia da medida",
+      "why": "rules/portals.json#hidden_truth.faulty_device: 1 em 15 por dia de medida",
+      "log_id": "D000004",
+      "id": "r1"
+    },
+    {
+      "formula": "1d25",
+      "mode": "normal",
+      "dice": [
+        24
+      ],
+      "kept": 24,
+      "modifier": 0,
+      "total": 24,
+      "source": "engine",
+      "purpose": "o distrito do portal",
+      "why": "rules/portals.json#where.seoul_districts: 1d25, o distrito onde o portal abriu",
+      "log_id": "D000005",
+      "id": "r2"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "o direito do portal C SEL120-1 já foi vendido a alguma guilda?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "rules/portals.json#auction.owner_at_creation: portal do quadro do dia, incerto",
+      "roll": 33,
+      "answer": "SIM",
+      "log_id": "D000001"
+    },
+    {
+      "question": "o direito do portal C SEL120-13 já foi vendido a alguma guilda?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "rules/portals.json#auction.owner_at_creation: portal do quadro do dia, incerto",
+      "roll": 11,
+      "answer": "SIM",
+      "log_id": "D000002"
+    },
+    {
+      "question": "o direito do portal C SEL120-20 já foi vendido a alguma guilda?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "rules/portals.json#auction.owner_at_creation: portal do quadro do dia, incerto",
+      "roll": 66,
+      "answer": "NÃO",
+      "log_id": "D000003"
+    }
+  ],
+  "resolution": "o direito do C SEL120-20 estava livre (oráculo); as guildas grandes não cobrem o lance de um C de bairro no dia (papel NPC, o Mestre pelas guildas sem ficha nesta mesa: o portal C rende pouco para elas); Jin leva pelo lance mínimo de 1/3 do saque esperado (100000000 won)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_portal_sel120_20.json",
+      "value": {
+        "id": "loc_portal_sel120_20",
+        "name": "Portal C de Songpa (SEL120-20)",
+        "kind": "portal",
+        "parent": "loc_seul_songpa",
+        "fauna_band": [
+          "C",
+          "C"
+        ],
+        "rank_apparent": "C",
+        "rank_real": "C",
+        "rights_owner": "pc_jin",
+        "red": false,
+        "measure_day": 120,
+        "measure_faulty": false,
+        "clock": {
+          "name": "ruptura",
+          "segments": 7,
+          "filled": 0,
+          "cadence_days": 1,
+          "next_tick_day": 121,
+          "on_complete": "os monstros saem do portal (dungeon break)"
+        }
+      }
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_jin.json",
+      "path": "money.copper",
+      "value": -100000000,
+      "reason": "leilao:loc_portal_sel120_20"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "o direito do portal C SEL120-1 já foi vendido a alguma guilda? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "o direito do portal C SEL120-13 já foi vendido a alguma guilda? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "o direito do portal C SEL120-20 já foi vendido a alguma guilda? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Jin compra o direito do portal C SEL120-20 no leilão da Associação",
+      "actors": [
+        "pc_jin"
+      ],
+      "location": "loc_seul_gangnam",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {},
+  "menu": {
+    "free": "4. Outra ação (descreva)",
+    "options": [
+      "ir ao portal agora, sozinho",
+      "comprar equipamento antes",
+      "esperar até a noite"
+    ]
+  },
+  "mentions": [
+    "pc_jin",
+    "loc_portal_sel120_20"
+  ],
+  "content_flags": [],
+  "narrative": "O aplicativo da Associação abre o leilão do dia.\n\n🔮 Oráculo (incerto, 50%): o direito do portal C SEL120-1 já foi vendido a alguma guilda? → d100 = 33 → SIM\n🔮 Oráculo (incerto, 50%): o direito do portal C SEL120-13 já foi vendido a alguma guilda? → d100 = 11 → SIM\n🔮 Oráculo (incerto, 50%): o direito do portal C SEL120-20 já foi vendido a alguma guilda? → d100 = 66 → NÃO\n🎲 1d15 = [5] = 5\n🎲 1d25 = [24] = 24\n\nO lance mínimo de Jin fica sozinho até o fechamento; o dinheiro sai da conta antes de ele piscar.\n\n1. ir ao portal agora, sozinho\n2. comprar equipamento antes\n3. esperar até a noite\n4. Outra ação (descreva)",
+  "revision_after": 3,
+  "clock_after": {
+    "absolute_day": 120,
+    "minute": 570,
+    "label": "K0 Verão 31, 09:30"
+  },
+  "assigned": {
+    "events": [
+      "E000002"
+    ],
+    "knowledge": [
+      "K0002"
+    ],
+    "facts": [
+      "F0001",
+      "F0002",
+      "F0003"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-30T19:26:37+00:00",
+  "seal": "9c5b43731e0703081c08607d3855f7319f0b94ac0324ac49b774c8005ef66c06"
+}

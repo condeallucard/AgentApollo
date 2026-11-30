@@ -1,0 +1,183 @@
+{
+  "turn": "T000004",
+  "session": "S0001",
+  "base_revision": 3,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 120,
+    "minute": 570
+  },
+  "player_input": "Jin entra sozinho no portal C e caça até o chefe",
+  "intent": {
+    "type": "combat.fight",
+    "actor": "pc_jin",
+    "targets": [],
+    "summary": "Jin entra sozinho no portal C e caça até o chefe"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_jin",
+      "purpose": "troca 1 com o chefe do portal C, sozinho",
+      "attribute": "FOR",
+      "dc": 18,
+      "dc_basis": "CD 18 = ameaça C chefe (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "formula": "1d20+7",
+      "mode": "normal",
+      "dice": [
+        18
+      ],
+      "kept": 18,
+      "modifier": 7,
+      "total": 25,
+      "margin": 7,
+      "degree": "success",
+      "source": "engine",
+      "crit_from": 19,
+      "band": "limpo",
+      "log_id": "D000006",
+      "provenance": "FOR 24 → mod +7 (ficha pc_jin) · CD 18 = ameaça C chefe (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "id": "r1"
+    },
+    {
+      "formula": "2d10+39",
+      "mode": "normal",
+      "dice": [
+        6,
+        8
+      ],
+      "kept": 14,
+      "modifier": 39,
+      "total": 53,
+      "source": "engine",
+      "purpose": "cristais colhidos no portal C",
+      "why": "rules/economy.json#raid_haul.rule (o saque sai do que se colhe, rolado): ~49 cristais numa raide C (NOVEL cap. 24); a faixa 41–59 é escolha de teste da sandbox",
+      "log_id": "D000007",
+      "id": "r2"
+    },
+    {
+      "formula": "1d20",
+      "mode": "normal",
+      "dice": [
+        18
+      ],
+      "kept": 18,
+      "modifier": 0,
+      "total": 18,
+      "source": "engine",
+      "purpose": "drop do Sistema do chefe C",
+      "why": "rules/system.json#shop.system_drop: d20 15–19 = item do rank do chefe; o crítico do PC, um acima",
+      "log_id": "D000008",
+      "id": "r3"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Jin mata o chefe do portal C sozinho e colhe os cristais; o portal fica aberto ~1 hora",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/pc_jin.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "cristal_c",
+        "name": "cristal de mana C",
+        "qty": 53,
+        "value_copper": 5000000
+      },
+      "reason": "saque:loc_portal_sel120_20"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_jin.json",
+      "path": "location",
+      "value": "loc_portal_sel120_20"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/pc_jin.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "presa_negra",
+        "name": "presa negra do chefe (drop do Sistema, C)",
+        "qty": 1,
+        "value_copper": 0
+      },
+      "reason": "drop:loc_portal_sel120_20 (rules/system.json#shop.system_drop)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "combat",
+      "summary": "Jin mata o chefe do portal C de Songpa sozinho",
+      "actors": [
+        "pc_jin"
+      ],
+      "location": "loc_portal_sel120_20",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 180
+  },
+  "scene": {
+    "location": "loc_portal_sel120_20",
+    "time_label": "tarde",
+    "present": [
+      "pc_jin"
+    ],
+    "situation": "a sala do chefe",
+    "last_image": "o orc caído"
+  },
+  "menu": {
+    "free": "4. Outra ação (descreva)",
+    "options": [
+      "tentar extrair a sombra do chefe",
+      "sair do portal e vender os cristais",
+      "descansar ali dentro"
+    ]
+  },
+  "mentions": [
+    "pc_jin",
+    "loc_portal_sel120_20"
+  ],
+  "content_flags": [],
+  "narrative": "O chefe vem de frente, um orc de três metros com um machado de açougue.\n\n🎲 FOR 1d20+7 = [18]+7 = 25 vs CD 18 → SUCESSO (margem +7) · limpo\n\nO golpe de Jin entra pelo queixo e o orc cai de joelhos.\n\n🎲 2d10+39 = [6, 8]+39 = 53\n🎲 1d20 = [18] = 18\n\numa presa negra cai do chefe e some na janela do inventário. 53 cristais na mochila; a fenda atrás dele ainda brilha.\n\n1. tentar extrair a sombra do chefe\n2. sair do portal e vender os cristais\n3. descansar ali dentro\n4. Outra ação (descreva)",
+  "revision_after": 4,
+  "clock_after": {
+    "absolute_day": 120,
+    "minute": 750,
+    "label": "K0 Verão 31, 12:30"
+  },
+  "assigned": {
+    "events": [
+      "E000003"
+    ],
+    "knowledge": [
+      "K0003"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-30T19:26:37+00:00",
+  "seal": "162fddd41de22112e40629bcad658c01b6ef6ce52b64abd0e56387b0a8b1405d"
+}

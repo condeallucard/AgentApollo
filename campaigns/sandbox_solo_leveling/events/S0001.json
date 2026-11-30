@@ -1,0 +1,105 @@
+{
+  "session": "S0001",
+  "events": [
+    {
+      "type": "creation",
+      "summary": "Jin acorda com a janela azul do Sistema no quarto de Gangnam",
+      "actors": [
+        "pc_jin"
+      ],
+      "location": "loc_seul_gangnam",
+      "importance": 3,
+      "id": "E000001",
+      "turn": "T000001",
+      "day": 120,
+      "minute": 480,
+      "witnesses": [],
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Jin compra o direito do portal C SEL120-20 no leilão da Associação",
+      "actors": [
+        "pc_jin"
+      ],
+      "location": "loc_seul_gangnam",
+      "importance": 3,
+      "id": "E000002",
+      "turn": "T000003",
+      "day": 120,
+      "minute": 570,
+      "witnesses": [],
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Jin mata o chefe do portal C de Songpa sozinho",
+      "actors": [
+        "pc_jin"
+      ],
+      "location": "loc_portal_sel120_20",
+      "importance": 4,
+      "id": "E000003",
+      "turn": "T000004",
+      "day": 120,
+      "minute": 750,
+      "witnesses": [],
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "O portal C de Songpa fecha uma hora depois do chefe",
+      "actors": [],
+      "location": "loc_seul_songpa",
+      "witnesses": [
+        "pc_jin"
+      ],
+      "importance": 2,
+      "id": "E000004",
+      "turn": "T000006",
+      "day": 120,
+      "minute": 820,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Jin vende 53 cristais C sozinho e recebe 159000000 won depois do imposto",
+      "actors": [
+        "pc_jin"
+      ],
+      "location": "loc_seul_songpa",
+      "importance": 2,
+      "id": "E000005",
+      "turn": "T000006",
+      "day": 120,
+      "minute": 820,
+      "witnesses": [],
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

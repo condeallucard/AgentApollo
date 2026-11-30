@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "sandbox_solo_leveling",
+  "title": "sandbox_solo_leveling",
+  "universe": "solo_leveling",
+  "preset": "sessao_zero_sl_depois",
+  "status": "active",
+  "revision": 7,
+  "player_character": "pc_jin",
+  "config": {
+    "origin": "native",
+    "background": null,
+    "starting_power": "definido_na_criacao",
+    "travel": "canonico",
+    "patron": null,
+    "supreme_gifts": [],
+    "blessings": [],
+    "heritage": "off",
+    "pace": "acelerado_total",
+    "world_pace": "instantaneo",
+    "difficulty": "narrativa",
+    "content": {
+      "themes": {
+        "slavery": "present",
+        "violence": "present",
+        "tragedy": "present"
+      }
+    },
+    "language": "pt-BR",
+    "offline_time": "none",
+    "npc_initiative_every_turns": 3,
+    "canon_regime": "sincronizado"
+  },
+  "session": {
+    "current": "S0001",
+    "open": true
+  },
+  "current": {
+    "turn": "T000007"
+  },
+  "counters": {
+    "turn": 8,
+    "event": 6,
+    "knowledge": 6,
+    "fact": 5,
+    "rumor": 1,
+    "memory": 2
+  },
+  "last_checkpoint": null,
+  "sealed_from": "T000001"
+}

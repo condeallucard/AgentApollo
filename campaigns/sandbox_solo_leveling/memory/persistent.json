@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "M0001",
+      "kind": "goal",
+      "text": "Jin quer subir de nível",
+      "importance": 5,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000001"
+      ],
+      "created_turn": "T000001",
+      "resolved_turn": null
+    }
+  ]
+}

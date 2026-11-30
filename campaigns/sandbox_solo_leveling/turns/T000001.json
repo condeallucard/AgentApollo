@@ -1,0 +1,266 @@
+{
+  "turn": "T000001",
+  "session": "S0001",
+  "base_revision": 0,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 120,
+    "minute": 480
+  },
+  "player_input": "sessão zero (sandbox do Demiurgus): Jogador do Sistema, graça livre, depois de Jeju",
+  "intent": {
+    "type": "creation.setup",
+    "targets": [],
+    "summary": "Jin, Jogador do Sistema, rank E público, em Gangnam"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "create",
+      "file": "entities/characters/pc_jin.json",
+      "value": {
+        "id": "pc_jin",
+        "kind": "pc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Jin",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": -22,
+            "season": "primavera",
+            "day": 1
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "cabelo preto liso cortado curto como escova, rosto magro de maçãs altas, olhos escuros e fundos",
+          "build": "1,78 m, magro e seco, ombros estreitos, braços de veias aparentes",
+          "personality": "contido, observador",
+          "voice": "baixa e seca",
+          "background": "caçador de Seul",
+          "marks": [
+            "cicatriz de garra no antebraço direito",
+            "a janela azul do Sistema que só ele vê"
+          ],
+          "outfit": "moletom cinza gasto nos punhos, calça cargo preta, tênis com a sola descolando",
+          "stance": {
+            "nao_suporta": "quem larga o grupo no portal"
+          },
+          "guard_line": "a guarda é a do ofício",
+          "desire_line": "",
+          "fetish": "",
+          "earth_background": null,
+          "wants": "sair vivo do próximo portal",
+          "wound": ""
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 24,
+            "VIT": 20,
+            "AGI": 26,
+            "INT": 18,
+            "PER": 22,
+            "CAR": 12,
+            "SOR": 14
+          },
+          "hp": {
+            "current": 20,
+            "max": 20
+          },
+          "mana": {
+            "current": 60,
+            "max": 60,
+            "category": "rank_e"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "casual_feats": {
+            "FOR": [
+              "arranca a porta do carro pela maçaneta sem fazer força",
+              "segura o orc pelo pulso e ele não avança"
+            ],
+            "AGI": [
+              "está atrás do monstro antes de o monstro virar",
+              "pega a faca no ar pelo cabo"
+            ],
+            "PER": [
+              "ouve o passo do chefe três salas antes",
+              "vê o fio de mana da armadilha no chão"
+            ]
+          },
+          "casual_feats_band": {
+            "FOR": "Rank A (a elite oficial)",
+            "AGI": "Rank S e Nível Nacional (o teto humano; o Nacional no topo, 28–30)",
+            "PER": "Rank A (a elite oficial)"
+          },
+          "level": 12,
+          "xp": 3320,
+          "attributes_base": {
+            "FOR": 14,
+            "VIT": 14,
+            "AGI": 14,
+            "INT": 14,
+            "PER": 14,
+            "CAR": 12,
+            "SOR": 14
+          },
+          "points": {
+            "unspent": 17,
+            "extra": 2
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "coreano"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_seul_gangnam",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": "E",
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [],
+        "money": {
+          "copper": 150000000,
+          "ouro": 100000
+        }
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers",
+      "value": [
+        {
+          "id": "pot_associacao",
+          "name": "Associação Coreana de Caçadores",
+          "scale": "reino",
+          "seat": "loc_seul",
+          "relation_to_pc": "unaware",
+          "agenda": "manter os portais fechados e a Coreia de pé depois de Jeju",
+          "face": "Go Gunhee",
+          "next_move_day": 127
+        },
+        {
+          "id": "pot_monarcas",
+          "name": "Os Monarcas",
+          "scale": "mundo",
+          "seat": null,
+          "relation_to_pc": "unaware",
+          "agenda": "achar quem herdou o poder das sombras",
+          "face": "Rakan",
+          "next_move_day": 125
+        }
+      ]
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "creation",
+      "summary": "Jin acorda com a janela azul do Sistema no quarto de Gangnam",
+      "actors": [
+        "pc_jin"
+      ],
+      "location": "loc_seul_gangnam",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Jin acorda Jogador",
+    "persistent": [
+      {
+        "kind": "goal",
+        "text": "Jin quer subir de nível",
+        "importance": 5
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "location": "loc_seul_gangnam",
+    "time_label": "manhã",
+    "present": [
+      "pc_jin"
+    ],
+    "situation": "o quarto alugado em Gangnam",
+    "last_image": "a janela azul flutuando sobre a cama"
+  },
+  "menu": {
+    "free": "4. Outra ação (descreva)",
+    "options": [
+      "abrir o celular e ver os portais do dia",
+      "abrir a janela de status",
+      "sair para a rua"
+    ]
+  },
+  "mentions": [
+    "pc_jin",
+    "loc_seul_gangnam"
+  ],
+  "content_flags": [],
+  "narrative": "O quarto de Gangnam cheira a ramen frio e a poeira de ventilador. A janela azul flutua sobre a cama.\n\n1. abrir o celular e ver os portais do dia\n2. abrir a janela de status\n3. sair para a rua\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 120,
+    "to_day": 120,
+    "report": [
+      "🗂️ portais de Seul, dia 120: 37 novos (E 12, D 14, C 5, B 4, A 2)"
+    ],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 1,
+  "clock_after": {
+    "absolute_day": 120,
+    "minute": 480,
+    "label": "K0 Verão 31, 08:00"
+  },
+  "assigned": {
+    "events": [
+      "E000001"
+    ],
+    "knowledge": [
+      "K0001"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0001"
+    ]
+  },
+  "applied_at": "2026-11-30T19:26:37+00:00",
+  "seal": "6c481badbd1f34c2cd142a48febff4b0234d2b837c0b964213ee5921760a4c2a"
+}

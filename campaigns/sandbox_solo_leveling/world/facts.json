@@ -1,0 +1,60 @@
+{
+  "facts": [
+    {
+      "id": "F0001",
+      "statement": "o direito do portal C SEL120-1 já foi vendido a alguma guilda? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000003",
+        "day": 120,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0002",
+      "statement": "o direito do portal C SEL120-13 já foi vendido a alguma guilda? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000003",
+        "day": 120,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0003",
+      "statement": "o direito do portal C SEL120-20 já foi vendido a alguma guilda? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000003",
+        "day": 120,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0004",
+      "statement": "A tropa de sombras de Jin: 1 orc (o chefe do portal C de Songpa), massa sem ficha",
+      "about": [
+        "pc_jin"
+      ],
+      "tags": [
+        "sombra"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000005",
+        "day": 120,
+        "by": "event"
+      }
+    }
+  ]
+}
