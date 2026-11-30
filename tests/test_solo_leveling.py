@@ -172,6 +172,20 @@ class SlTableTest(SandboxCase):
         n = int(re.search(r": (\d+) novos", report[0]).group(1))
         self.assertTrue(20 <= n <= 40, report[0])  # Seul: 20–40 por dia (T-011)
 
+    def test_the_system_is_a_checked_patron_of_a_native(self):
+        """P-SL-14: o Jogador é nativo e tem o Sistema como patrono; o config.patron dele é conferido como o do reencarnado
+        (origins.json#patron.native_origin). Sem a chave, só o aviso PATRON_WITHOUT_ORIGIN e nada conferido."""
+        from engine import sm_rules
+        from engine.errors import Report
+        meta = json.loads((self.c.root / "campaign.json").read_text(encoding="utf-8"))
+        meta["config"]["patron"] = {"id": "npc_sistema", "name": "o Sistema", "presence": "ativo", "counterpart": "investidor"}
+        (self.c.root / "campaign.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        c = Campaign.open("sonda")
+        rep = Report()
+        sm_rules._config_and_origin(c, rep, {"pc_jin": c.character("pc_jin")}, 1)
+        self.assertIn("PATRON_INCOMPLETE", rep.codes())  # faltam domain, personality, why_this_soul, intervention
+        self.assertNotIn("PATRON_WITHOUT_ORIGIN", [w["code"] for w in rep.warnings])
+
 
 if __name__ == "__main__":
     unittest.main()

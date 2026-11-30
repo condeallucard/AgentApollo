@@ -26,6 +26,8 @@
     "source": "SL-RASCUNHO D2, D8, P6, P7 (T-035, autor 29/11)",
     "what": "o Sistema: a interface que escolheu o Jogador, lê o personagem e lhe dá missões, recompensas, loja e nível; é o único patrono do mundo (P6)",
     "who_has": "só o Jogador do Sistema (sessão zero, tipo_de_pc jogador). O caçador despertado comum e a pessoa regular não têm patrono (P7): vale _base#patron.no_patron, o poder vem do despertar e do treino",
+    "native_origin": true,
+    "native_origin_note": "P-SL-14 (autor 30/11): o Jogador do Sistema é nativo (config.origin native) e tem patrono; com a chave, o engine confere o config.patron dele como o do reencarnado (id, presença, contrapartida pelo modo, a entidade do Sistema em entities/characters/), sem pedir vida passada",
     "modes": {
       "source": "SL-RASCUNHO D8; o modo é escolha da sessão zero (adaptation/presets/sessao_zero_sl.json#session_zero.choices.modo_do_sistema)",
       "canonico": {"counterpart": "investidor", "rule": "o Sistema com agenda, como na obra: missão, prazo e, se a mesa escolheu, a penalidade da missão diária (P5, opção de mesa); a bênção grande vem com a agenda dele, negociada na hora"},

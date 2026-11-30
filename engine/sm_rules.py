@@ -113,7 +113,9 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
                                          f"governa as falas do PC (rules/origins.json#existing_character_paths.soul_echo)", where)
     patron = cfg.get("patron")
     dials = u.rules("origins").get("patron", {}).get("dials", {})
-    if origin == "reincarnated_with_patron":
+    # P-SL-14: o universo que dá patrono a nativo (o Sistema do SL) liga origins.json#patron.native_origin; sem a chave (o MT), só o reencarnado
+    native_ok = origin == "native" and bool(patron) and bool(u.rules("origins").get("patron", {}).get("native_origin"))
+    if origin == "reincarnated_with_patron" or native_ok:
         need = ("id", "name", "domain", "personality", "why_this_soul", "presence", "counterpart", "intervention")
         if not isinstance(patron, dict) or any(not patron.get(k) for k in need):
             rep.error("PATRON_INCOMPLETE", f"origem com patrono exige config.patron com {', '.join(need)} — desenhado na criação, junto com o PC (SM XI-3)", where)
