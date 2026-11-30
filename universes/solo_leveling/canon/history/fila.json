@@ -78,12 +78,42 @@
    "confidence": "project"
   },
   {
+   "id": "fila_02b_morte_de_go_gunhee",
+   "type": "queue_event",
+   "name": "O Monarca da Geada vai atrás do Go Gunhee",
+   "summary": "Na obra (manhwa), depois da Conferência Internacional das Guildas, o Monarca da Geada ataca o Go Gunhee, presidente da Associação, e ele morre; o Jinwoo não estava lá. Aqui, o desfecho sai do oráculo pelo poder dos presentes, e o jogador fica sabendo antes, com tempo de agir: se o PC evitar, o Go Gunhee continua vivo, e a fila segue com ele vivo.",
+   "year": 0,
+   "order": 3,
+   "interval": {
+    "from": "fila_01_quarta_operacao_jeju",
+    "dias": "30–60"
+   },
+   "provisional": true,
+   "warning": {
+    "source": "P-SL-13 (autor 30/11: 'deixe o Player saber para poder evitar. E se evitar ele continua vivo')",
+    "rule": "ao agendar o ataque, o World agenda também o aviso, 1d3 dias antes (roll --why), que chega ao PC no turno do dia: notícia, recado da Associação ou um sinal que o PC tem como ler (o Sistema no modo canônico); diz que o Go Gunhee corre perigo e de onde, nunca o desfecho. É a exceção da fila, que no resto chega como notícia depois",
+    "if_prevented": "o Go Gunhee vivo é fato permanente; os eventos seguintes contam com ele (AGENTS §4)"
+   },
+   "oracle": "o desfecho sai do oráculo com a probabilidade fixada antes pelo poder dos presentes (o Go Gunhee, vaso de um Governante, e quem estiver lá; AGENTS §8); o PC pode entrar e mudar (T-040)",
+   "facts": [
+    {
+     "claim": "o evento na obra: o Monarca da Geada mata o Go Gunhee depois da Conferência Internacional das Guildas",
+     "source": "OBRA: epicstream.com, soapcentral.com",
+     "confidence": "obra"
+    }
+   ],
+   "source": [
+    "SL-RASCUNHO 7ª rodada"
+   ],
+   "confidence": "project"
+  },
+  {
    "id": "fila_03_portal_s_toquio",
    "type": "queue_event",
    "name": "O portal S de Tóquio",
    "summary": "Os Governantes abrem um portal S em Tóquio: a crise do Japão. Na obra, o Jinwoo resolve.",
    "year": 0,
-   "order": 3,
+   "order": 4,
    "interval": {
     "from": "fila_01_quarta_operacao_jeju",
     "dias": "60–120"
@@ -109,7 +139,7 @@
    "name": "Os Monarcas matam Christopher Reed",
    "summary": "Na mesma época de Tóquio, os Monarcas caçam os vasos dos Governantes e matam Christopher Reed.",
    "year": 0,
-   "order": 4,
+   "order": 5,
    "interval": {
     "from": "fila_03_portal_s_toquio",
     "dias": "−10 a +10"
@@ -133,7 +163,7 @@
    "name": "A guerra dos Monarcas",
    "summary": "Os Monarcas e os Governantes entram em guerra aberta na Terra. Na obra, o Jinwoo decide.",
    "year": 0,
-   "order": 5,
+   "order": 6,
    "interval": {
     "from": "fila_03_portal_s_toquio",
     "dias": "20–40"
@@ -159,7 +189,7 @@
    "name": "Antares, o Monarca da Destruição",
    "summary": "O Rei dos Dragões chega com o exército dele. Na obra, o Jinwoo o derrota; aqui, os presentes, e depois os portais continuam (SL-CAN-08).",
    "year": 0,
-   "order": 6,
+   "order": 7,
    "interval": {
     "from": "fila_05_guerra_dos_monarcas",
     "dias": "30–60"
