@@ -44,7 +44,7 @@
       "risco": "lá o Mestre pegou pesado e acalmar deu muito trabalho; engine exigindo cascata = cota de drama; reescrever eventos órfãos = Mestre inventando",
       "contra": "no MT matar uma figura canônica já se resolve por conhecimento, rumor, relógio e NPC",
       "condicao": "só no universo Naruto; desligada de padrão na sessão zero; vem com as travas V-19/V-20 (só de ação declarada do PC, sem encadear, custo zero de padrão); o engine NÃO exige cascata; evento que não pode mais acontecer sai da fila sem substituto",
-      "estado": "decidida",
+      "estado": "feito",
       "decisao": "2026-11-29, autor: não construir o regime divergente; simular a fila e, se o buraco acontecer, fechá-lo. Simulado (worktree descartável, sandbox_naruto): (1) o tick só lembra o 1º evento fora da agenda (nxt[0]): evento impossível na frente trava a fila inteira; (2) a saída existe sem nome (scheduled com canon_queue e status 'caiu', sem dia, destrava: a fila andou ao fila_03), mas o lembrete não a diz e o validate aceita qualquer status; (3) o turn add responde ❌ KeyError 'day' e grava mesmo assim; (4) fora da fila: narration.py lê rules['earth_terms'] (só o MT tem): todo turno com narração no Naruto quebra. Fechar os quatro numa leva pequena",
       "testes": {
         "dois_mundos": "NÃO como regra: no MT matar figura canônica já se resolve por conhecimento, rumor, relógio e NPC",
@@ -64,7 +64,8 @@
         "teste": "a opção existe só no Naruto e nasce desligada",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
       },
-      "recomendacao": "deixar a divergência desligada de padrão e ligar só com config.canon_regime (sincronizado → aberto já existe pela T-013); o regime divergente pede três decisões do autor: (1) quem decide que um evento não pode mais acontecer (o Mestre com fonte no estado, nunca por gosto); (2) se o evento que caiu sai da fila sem substituto (recomendo sim, a condição já diz); (3) a trava V-19/V-20 de lá (só ação declarada do PC, sem cascata, custo zero de padrão). Sem isso, construir o mecanismo seria regra para erro que não aconteceu"
+      "recomendacao": "deixar a divergência desligada de padrão e ligar só com config.canon_regime (sincronizado → aberto já existe pela T-013); o regime divergente pede três decisões do autor: (1) quem decide que um evento não pode mais acontecer (o Mestre com fonte no estado, nunca por gosto); (2) se o evento que caiu sai da fila sem substituto (recomendo sim, a condição já diz); (3) a trava V-19/V-20 de lá (só ação declarada do PC, sem cascata, custo zero de padrão). Sem isso, construir o mecanismo seria regra para erro que não aconteceu",
+      "feito": "leva 213 (a fila do cânone com saída nomeada, status cancelled; o KeyError do turn add; o earth_terms do Naruto): os quatro buracos da simulação fechados; o regime divergente não se constrói (decisão do autor)"
     },
     {
       "id": "T-003",
@@ -546,6 +547,11 @@
       "revisao": {
         "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
         "evidencia": "erro visto e decidido (autor, 26/11); fica engine; não está nas levas A–D do goal: espera a leva própria"
+      },
+      "plano": {
+        "leva": "225",
+        "escopo": "decisão do autor (pop-up de 2026-11-29, depois da medida): recusa MYSTERY_MEANS no ponto de uso, só no mistério; a verdade nova ou mudada leva means (registro do cânone, id do estado, ou {created, rank, who}); o mistério da don não é tocado; plano de NPC fora de mistério fica de fora (sem erro visto)",
+        "medida": "1 mistério criado nas mesas (don thread_dragao, T000006), 1 com meio inventado (cristal-isca, sem registro no cânone do MT); as tramas contra o PC fora de mistério têm o meio no estado (prata do Ulf, ouro da Cassandra, mentira do Gustav); dispararia ~1 vez a cada 2 campanhas"
       }
     },
     {
@@ -558,8 +564,8 @@
       "contra": "o MT já tem o registro épico e a decupagem de anime (policies/narration.md §3) e o painel de reação; a profundidade do NPC canônico vem do cânone, não de regra",
       "condicao": "comparar linha a linha as duas narrações; o ofício genérico sobe à base, o registro fica no universo; o Designer decide",
       "medicao": "não medido",
-      "estado": "proposta",
-      "decisao": null,
+      "estado": "revisto",
+      "decisao": "2026-11-29: absorvida pela T-127 (o floreio amplificado vai ao Designer, DEM-20261129-03; o grito proporcional segue no universo Naruto, T-052)",
       "testes": {
         "dois_mundos": "o ofício genérico talvez; o registro (Naruto brilhante, o grito) é do universo",
         "pc_parado": "sim",
@@ -1013,7 +1019,7 @@
       "contra": "o MT pode ter outro cânone de volume (Rudeus, Roxy, Orsted) que a tabela já serve",
       "condicao": "ferramenta de bench no engine (critérios e âncoras lidos do universo); roda primeiro no MT com âncoras do cânone do MT; trocar número só com a medida e o OK do autor",
       "medicao": "leva E (29/11): âncoras do projeto (SM §5-A: nativo prodígio raramente passa de Grande 200; §18: Rei custa 250) e da obra (Roxy, Rei de água nativa: 1 feitiço Rei por dia e quase cai; Rudeus criança lança o Santo pelo Fator Laplace; fontes de fã, a conferir no LN); a tabela do MT reprova 2 de 5: o Rei nativo Grande não lança o próprio rank (0), o Santo nativo só tem 2 num duelo de 3–5; Média 120 e Grande 300 passam as 5 (Roxy fica a 17%, o Santo nativo 3, Bola de Fogo de todos, ×10 do Santo só Descomunal+); nas mesas: don media 2, dante media 3 e grande 2, giraud grande 1, nenhum PC",
-      "estado": "decidida",
+      "estado": "feito",
       "decisao": "2026-11-29, autor: subir Média 80→120 e Grande 200→300 (universes/mushoku_tensei/rules/magic.json#mana_categories); o resto da tabela e os custos ficam; as 8 fichas das mesas pelo fix na leva",
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
@@ -2410,8 +2416,8 @@
       "contra": "o grave que morre sem atendimento já está nos testes de morte daqui",
       "condicao": "o Naruto roda com PV",
       "medicao": "—",
-      "estado": "proposta",
-      "decisao": null
+      "estado": "decidido",
+      "decisao": "2026-11-29, autor (pop-up): descarta confirmado: o Naruto roda com PV (P-01)"
     },
     {
       "id": "T-093",
@@ -3162,8 +3168,8 @@
       "contra": "—",
       "condicao": "fica lá (dito no T-029)",
       "medicao": "—",
-      "estado": "proposta",
-      "decisao": null
+      "estado": "decidido",
+      "decisao": "2026-11-29, autor (pop-up): fica lá confirmado: o dia de treino e o relógio daqui vencem"
     },
     {
       "id": "T-123",
@@ -3253,8 +3259,8 @@
       "contra": "—",
       "condicao": "fica lá",
       "medicao": "—",
-      "estado": "proposta",
-      "decisao": null
+      "estado": "decidido",
+      "decisao": "2026-11-29, autor (pop-up): fica lá confirmado: o par daqui é o config.pace e o teto de tamanho do turno"
     },
     {
       "id": "T-127",

@@ -31,5 +31,16 @@
     ],
     "source": "FB1 (NSM §36, TM-28)"
   },
-  "teaching": "o ensino segue a regra do engine (horas de prática para quem ensina); o ensino pago de lá não vem (T-015, o engine vence)"
+  "teaching": "o ensino segue a regra do engine (horas de prática para quem ensina); o ensino pago de lá não vem (T-015, o engine vence)",
+  "orders": {
+    "source": "decisão do autor, 2026-11-29 (Demiurgus, pop-up): as faixas da base (_base/rules/economy.json#orders) são em cobre do MT; o Naruto conta em ryō, com preços de ×9 (lámen 70) a ×37 (restaurante 150–300, NARUTO RPG rules/ECONOMIA-E-MAPA.md 36-4 ①) da refeição de taberna do MT (8 cobres): ×20, para a compra chegar na mesma faixa que no MT",
+    "provisional": true,
+    "lead_by_price": [
+      {"max_copper": 2000, "hours": 4},
+      {"max_copper": 40000, "days": 1},
+      {"max_copper": 400000, "days": 3},
+      {"max_copper": 4000000, "days": 7},
+      {"days": 10}
+    ]
+  }
 }

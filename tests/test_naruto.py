@@ -52,6 +52,16 @@ class PhysicsTest(unittest.TestCase):
             data = json.loads(f.read_text(encoding="utf-8"))
             self.assertTrue(data.get("source"), f.name)
 
+    def test_order_lead_tiers_are_in_ryo(self):
+        """Leva 224 (autor, 29/11): as faixas de prazo da ordem delegada estavam em cobre do MT; no Naruto (1 ryō = 1 unidade,
+        preços ×9 a ×37) tudo chegava uma faixa mais devagar. O Naruto põe as faixas ×20; o MT segue com as da base."""
+        base = json.loads((REPO / "universes" / "_base" / "rules" / "economy.json").read_text(encoding="utf-8"))["orders"]["lead_by_price"]
+        tiers = self.u.rules("economy")["orders"]["lead_by_price"]
+        self.assertEqual([t.get("max_copper") for t in tiers], [t["max_copper"] * 20 if "max_copper" in t else None for t in base])
+        self.assertEqual([(t.get("days"), t.get("hours")) for t in tiers], [(t.get("days"), t.get("hours")) for t in base])
+        mt = Universe("mushoku_tensei", REPO / "universes").rules("economy")["orders"]["lead_by_price"]
+        self.assertEqual(mt, base)
+
     def test_the_reward_catalog_is_the_eight_of_the_source(self):
         """DEM-20261129-02 (autor, 29/11): o Naruto paga com as 8 categorias do NARUTO RPG §55-2, mais o atributo da base;
         sem elas, toda recompensa que não é atributo recusava com REWARD_CATEGORY. O peso é o do MT (step 0)."""
