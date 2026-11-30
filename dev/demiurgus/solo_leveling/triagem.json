@@ -937,7 +937,8 @@
      "T-006",
      "T-014"
     ],
-    "prova": "regras fundidas do MT e do Naruto idênticas; validate das mesas igual; cada peça com teste que reprova e passa"
+    "prova": "regras fundidas do MT e do Naruto idênticas; validate das mesas igual; cada peça com teste que reprova e passa",
+    "feito": "leva 230: AgentApollo 886b4390, DEV fb5baca"
    },
    {
     "leva": "B",
@@ -946,7 +947,8 @@
     "depende": [
      "A"
     ],
-    "prova": "T-037 (os mundos não se leem); index de regras do SL acha cada chave"
+    "prova": "T-037 (os mundos não se leem); index de regras do SL acha cada chave",
+    "feito": "leva 231: AgentApollo f6c2adc2 + 71bbfc71, DEV 7ed4b80 + a500114"
    },
    {
     "leva": "C",
@@ -957,7 +959,8 @@
     "depende": [
      "B"
     ],
-    "prova": "canon search de 20 perguntas de mesa acha o registro"
+    "prova": "canon search de 20 perguntas de mesa acha o registro",
+    "feito": "leva 232: AgentApollo 47662788, DEV e0ea915"
    },
    {
     "leva": "D",
@@ -965,7 +968,8 @@
     "depende": [
      "C"
     ],
-    "prova": "mesa curta: criação do Jogador, celular com portais, leilão, raide C solo, venda com 40%, extração de sombra, Loja em ouro; validate verde; arquivada na tag arquivo/sandbox-solo-leveling e removida da árvore"
+    "prova": "mesa curta: criação do Jogador, celular com portais, leilão, raide C solo, venda com 40%, extração de sombra, Loja em ouro; validate verde; arquivada na tag arquivo/sandbox-solo-leveling e removida da árvore",
+    "feito": "tag arquivo/sandbox-solo-leveling nos dois repositórios (AgentApollo e DEV): criação do Jogador, celular, leilão do C, raide solo, venda com 40%, extração, Loja em ouro; validate verde"
    }
   ]
  },
@@ -973,7 +977,7 @@
   {
    "id": "P-SL-05",
    "tema": "Sessão zero do SL: o desenho decidido (modo, tipo de PC, Sistema ou redespertar, penalidade, Sorte, marco de início); falta a forma da pergunta",
-   "recomendacao": "o goal monta o preset em adaptation/ com as escolhas decididas; a forma da pergunta se confere com o autor na sandbox"
+   "recomendacao": "o goal monta o preset em adaptation/ com as escolhas decididas; a forma da pergunta se confere com o autor na sandbox; a sandbox (tag arquivo/sandbox-solo-leveling) achou: (1) o Jogador nasce com config.origin native e patron null, e a checagem do patrono (counterpart, presença) só roda com reincarnated_with_patron: decidir com o autor como o Sistema entra no config (o patrono declarado) na forma da pergunta; (2) a criação pede o mundo em camadas (WORLD_LAYERS: um poder de reino e um de mundo com wound e clock) e 3–5 fios (FEW_THREADS): a sessão zero do SL os semeia pelo cânone (a Associação, os Monarcas)"
   },
   {
    "id": "P-SL-07",
@@ -992,7 +996,7 @@
   },
   {
    "id": "P-SL-10",
-   "tema": "Números provisional da leva B que o autor confere: npc_money.weighs_copper 100 mil won; rewards.defer_max_days 10; os marcos 'entre' (dia 46) e 'depois de Jeju' (dia 121); o Vermelho só nos B+ aparentes (o da Han Song-yi parecia C); a faixa do NPC que posta pelo rank (social.json#public_reach.npc_band_by_rank); a curva de xp (progression.json#levels.xp); o instantâneo ×2 para tudo, até prédio (o risco do T-001: apagar a espera do mundo)",
+   "tema": "Números provisional da leva B que o autor confere: npc_money.weighs_copper 100 mil won; rewards.defer_max_days 10; os marcos 'entre' (dia 46) e 'depois de Jeju' (dia 121); o Vermelho só nos B+ aparentes (o da Han Song-yi parecia C); a faixa do NPC que posta pelo rank (social.json#public_reach.npc_band_by_rank); a curva de xp (progression.json#levels.xp); o instantâneo ×2 para tudo, até prédio (o risco do T-001: apagar a espera do mundo); a extração por INT contra mundo:<rank> (rpg_adaptation): numa rodada da sandbox, INT 18 errou as 3 contra um C (~55% por tentativa)",
    "recomendacao": "medir na primeira mesa de verdade do SL (fora do goal, item 3) e decidir com o autor peça a peça"
   },
   {

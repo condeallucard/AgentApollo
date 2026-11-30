@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** GOAL em curso (OK do autor 30/11). FEITA a leva A = leva 230 (engine/opt_in.py; RPG 886b4390, DEV fb5baca; linha de base do inerte em scratchpad, idêntica). PRÓXIMO: leva B = leva 231 (universo solo_leveling: universe.json, rules/ com 5 subagentes por arquivo, adaptation/, source/RASCUNHO.md; os ponteiros world.json:… do engine voltam a rules/world.json#…); depois C (cânone, 232) e D (sandbox, 233). Não tocar T-007, P-SL-05, P-SL-07. Decisão do autor pendente nova: a faixa do NPC que posta pelo rank da ficha (T-003, provisional).
-- **Escrito em:** 2026-11-30 11:19 UTC
+- **Próximo passo:** GOAL DO SL FECHADO em 30/11 (o GOAL.md em 47662788): levas 230 (engine opt_in), 231 (universo), 232 (cânone) nos dois repositórios; sandbox na tag arquivo/sandbox-solo-leveling. PRECISA DO AUTOR (triagem.json#pendencias_do_goal, cada uma com a recomendação): P-SL-05 a forma da pergunta da sessão zero + como o Sistema entra no config como patrono + semear o mundo em camadas e os fios; P-SL-07 domínio de empresa (T-007, espera o T-003 do Naruto); P-SL-08 reavaliação que pula rank (peça de engine opt-in); P-SL-09 portal S fora da Coreia; P-SL-10 os números provisional (npc_money, defer 10, marcos, curva de xp, instantâneo para tudo, extração por INT); P-SL-11 nomes das guildas e retratos; P-SL-12 monstro acima de 30 (Rei Formiga); P-SL-13 a morte do Go Gunhee na fila. Para o Dev: DEM-20261130-01 (travel do Naruto) em dev/achados.md. Depois: a primeira mesa de verdade do SL mede os provisional.
+- **Escrito em:** 2026-11-30 19:15 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

@@ -15,7 +15,7 @@ Ao fechar: `retomar --mode dev --persona demiurgus/<mundo> --next "..."`. O
 | subpasta | mundo | origem |
 |---|---|---|
 | `naruto/` | Naruto | projeto do autor `C:\Users\Daniel\OneDrive\Documentos\NARUTO RPG`; as peças, o plano e as pendências do autor em `naruto/triagem.json` (o goal de 28/11 fechou: `git show 422351ce:dev/demiurgus/naruto/GOAL.md`); o universo em `universes/naruto/` |
-| `solo_leveling/` | Solo Leveling | sem projeto de origem: o rascunho do autor é a camada 1 (`source/`), a obra fica abaixo dele (AGENTS §10); as peças em `solo_leveling/triagem.json` e o goal de implementação em `solo_leveling/GOAL.md` (curadoria fechada em 30/11) |
+| `solo_leveling/` | Solo Leveling | sem projeto de origem: o rascunho do autor é a camada 1 (`source/`), a obra fica abaixo dele (AGENTS §10); as peças e as pendências do autor em `solo_leveling/triagem.json`; o goal de 30/11 fechou (`git show 47662788:dev/demiurgus/solo_leveling/GOAL.md`); o universo em `universes/solo_leveling/`, a sandbox na tag `arquivo/sandbox-solo-leveling` |
 
 Mundo novo = subpasta nova, com o cursor e a triagem dela.
 
