@@ -16,9 +16,8 @@
 
 ## Próximo passo
 
-**Recado nº 41 liberado pelo autor (29/11), esperando o DEV** (`design/recado-dev.md`): o recado de NPC não é pulo
-(DEM-20261129-01, dante T000218), duas trocas de texto com saldo −3. Quando a leva voltar: conferir o diff e medir o
-próximo recado a NPC nas mesas. O DEM-20261129-03 (o floreio do jogador achatado) fechou sem texto: 7 de 8 turnos com
+**Recado nº 41 aplicado (leva 229) e conferido (30/11)**: o recado de NPC não é pulo (DEM-20261129-01). Nada pendente
+para o DEV. Medir: o próximo recado a NPC nas mesas para no PC e volta por agendado? O DEM-20261129-03 (o floreio do jogador achatado) fechou sem texto: 7 de 8 turnos com
 floreio voltam mais fortes; o morno (dante T000123) é anterior à leva 216 do Carisma. **Tudo do Designer vale nas duas
 pastas** (o RPG e o MUSHOKU TENSEI - DEV; autor, 29/11). Resto pequeno: o `TASTE_WORD_BARE` ainda pede «comparação».
 Medir na dante: a recompensa no turno do feito; o `PORTRAIT_COPY` recusando demais na primeira cena da Magda ou da Liesel.
