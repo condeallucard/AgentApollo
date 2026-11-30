@@ -237,6 +237,16 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
         elif isinstance(desire, dict) and desire.get("taste_words") is not None and not (
                 isinstance(desire["taste_words"], list) and all(isinstance(w, str) and w.strip() for w in desire["taste_words"])):
             rep.error("SCHEMA", "profile.desire.taste_words é lista de palavras (rules/social.json#pc_desire)", where)
+        likes = desire.get("likes") if isinstance(desire, dict) else None
+        if likes is not None:  # leva 243: o que o PC gosta numa NPC (rules/social.json#npc_temperament.pc_likes)
+            temper = u.rules("social").get("npc_temperament") or {}
+            ok = isinstance(likes, dict) and set(likes) <= {"temperaments", "fetishes", "free"} and isinstance(likes.get("free", ""), str)
+            for key, table in (("temperaments", temper.get("temperaments") or {}), ("fetishes", temper.get("fetishes") or {})):
+                ok = ok and isinstance(likes.get(key, []), list) and all(v in table for v in likes.get(key, []))
+            if not ok:
+                rep.error("SCHEMA", f"profile.desire.likes é {{temperaments: [{', '.join(temper.get('temperaments') or {})}], "
+                                    f"fetishes: [{', '.join(temper.get('fetishes') or {})}], free: \"o que não está nas listas\"}} "
+                                    f"(rules/social.json#npc_temperament.pc_likes)", where)
         if desire is None and (taste := _taste_words(c)):  # a ficha velha com o rótulo sozinho: o apply recusa só a que o lote toca
             from .portrait import bare_label
 

@@ -221,6 +221,25 @@ class TemperamentTest(SandboxCase):
         self.assertEqual((prof["temperament"], prof["fetish_kind"]), (["carinhosa", "libido_alta", "fetiche"], kinds[:2]))
         self.assertIn("temperamento carinhosa, libido alta, fetiche", "\n".join(npc_lines(self.reopen(), [PC, "npc_gerda"])))
 
+    def test_the_pc_likes_seed_the_roll_in_the_taste_chance(self):
+        """Leva 243 (decisão do autor, 2026-11-30): o PC diz o que gosta (profile.desire.likes); a NPC rola d100 na chance do 💗
+        pela raça (humana do MT 30%): no SIM, um item das listas dele é um dos 1d3 (o fetiche dá o temperamento e o tipo)."""
+        c = self.reopen()
+        pc = c.character(PC)
+        pc["profile"]["desire"]["likes"] = {"temperaments": ["entrega"], "fetishes": ["cordas"], "free": "a voz baixa"}
+        c.write_now(f"entities/characters/{PC}.json", pc)
+        res = self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(10, 2, 1, 70, 1))  # SIM; 1d2 → cordas
+        self.assertIn("gosto do PC d100 10 contra 30%", "\n".join(res["temperament"]))
+        self.apply_pending()
+        prof = self.reopen().character("npc_gerda")["profile"]
+        self.assertEqual((prof["temperament"], prof["fetish_kind"]), (["fetiche"], ["cordas"]))
+        res = self.born("npc_hilde", character("npc_hilde", name="Hilde"), seq(90, 1, 1, 70))  # NÃO: o dado de sempre
+        self.assertIn("gosto do PC d100 90 contra 30% → NÃO", "\n".join(res["temperament"]))
+        pc["profile"]["desire"]["likes"] = {"fetishes": ["nao_existe"]}
+        c = self.reopen()
+        c.write_now(f"entities/characters/{PC}.json", pc)
+        self.assertIn("SCHEMA", validate_campaign(self.reopen()).codes())
+
     def test_after_an_intimate_scene_the_fetish_and_temperament_evolve(self):
         """Leva 242 (decisão do autor, 2026-11-30: 'ele evolui e ainda pode mudar o fetiche'): sem cena íntima, o dado manda;
         com ela, o Mestre soma ou troca pelo que a cena mostrou (reason 'cena:<turno>'), e o dado não volta por cima."""

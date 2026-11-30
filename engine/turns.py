@@ -646,7 +646,10 @@ def temperament_lines(c: Campaign, turn: dict) -> list[str]:
         male = grammatical_gender(prof) == "m"
         meaning = "; ".join((((rule.get("forms") or {}).get("meaning_m") or {}).get(t) if male else None)
                             or (rule.get("temperaments") or {}).get(t, "") for t in temper_list(r["temperament"]))
-        out.append(f"🌹 {npc}: temperamento {roll_text(r)}: {temper_label(c, prof, r['temperament'])} ({meaning}); "
+        lk = r.get("likes") or {}
+        liked = (f"gosto do PC d100 {lk['total']} contra {lk['chance']}% → {lk['answer']}"
+                 + (f" ({lk['pick_expr']}: {lk['pick'].replace('fetiche:', 'fetiche ')})" if lk.get("pick") else "") + "; ") if lk else ""
+        out.append(f"🌹 {npc}: {liked}temperamento {roll_text(r)}: {temper_label(c, prof, r['temperament'])} ({meaning}); "
                    f"guarda {r['guard_expr']} → {r['guard_total']}: {temperament_form(c, prof, r['guard'])}"
                    + (f"; grave {' e '.join(need)} neste turno" if need else "")
                    + ("; na ficha antiga, é o que já era e não se mostrou: revela-se daqui em diante, sem retcon"

@@ -210,15 +210,34 @@ def temper_label(c: Campaign, prof: dict, value) -> str:
     return ", ".join(temperament_form(c, prof, k) for k in temper_list(value))
 
 
-def _distinct(table: list[str], rng: Callable[[int], int] | None) -> tuple[list[str], list[list]]:
-    """1d3 itens distintos da tabela (decisão do autor, 2026-11-30: 'limitar em um é quase capar o NPC'): (quais, [[dado, valor]])."""
+def _distinct(table: list[str], rng: Callable[[int], int] | None, seed: str | None = None) -> tuple[list[str], list[list]]:
+    """1d3 itens distintos da tabela (decisão do autor, 2026-11-30: 'limitar em um é quase capar o NPC'): (quais, [[dado, valor]]).
+    ``seed``: o item que o gosto do PC já deu (leva 243), que conta como um dos 1d3."""
     n = (dice_mod.roll("1d3", rng=rng)["total"] - 1) % 3 + 1
-    pool, got, dice = list(table), [], [["1d3", n]]
+    pool, got, dice = [x for x in table if x != seed], [seed] if seed else [], [["1d3", n]]
     while len(got) < n and pool:
         t = (dice_mod.roll(f"1d{len(pool)}", rng=rng)["total"] - 1) % len(pool) + 1  # o rng fixo de teste pode passar do lado
         dice.append([f"1d{len(pool)}", t])
         got.append(pool.pop(t - 1))
     return got, dice
+
+
+def likes_roll(c: Campaign, ch: dict, rng: Callable[[int], int] | None) -> dict | None:
+    """Leva 243 (decisão do autor, 2026-11-30): a NPC partilha um gosto do PC? d100 na chance do 💗 pela raça
+    (rules/social.json#pc_desire.chance); no SIM, um item das listas dele (profile.desire.likes), sorteado. None: sem listas."""
+    likes = (pc_desire(c) or {}).get("likes") or {}
+    options = list(likes.get("temperaments") or []) + [f"fetiche:{k}" for k in likes.get("fetishes") or []]
+    if not options:
+        return None
+    chances = c.universe.rules("social")["pc_desire"]["chance"]
+    likelihood = chances.get((ch.get("profile") or {}).get("race"), chances["default"])
+    chance = R.oracle_chance(c.universe, likelihood)
+    value = dice_mod.roll("1d100", rng=rng)["total"]
+    out = {"likelihood": likelihood, "chance": chance, "total": value, "answer": R.oracle_answer(c.universe, chance, value)}
+    if out["answer"].startswith("SIM"):
+        i = (dice_mod.roll(f"1d{len(options)}", rng=rng)["total"] - 1) % len(options)
+        out.update(pick=options[i], pick_expr=f"1d{len(options)} → {i + 1}")
+    return out
 
 
 def roll_text(r: dict) -> str:
@@ -251,7 +270,9 @@ def temperament_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] 
         return {}
     rule = c.universe.rules("social")["npc_temperament"]
     temps = list(rule["temperaments"])
-    picked, dice = _distinct(temps, rng)
+    likes = likes_roll(c, ch, rng)
+    pick = (likes or {}).get("pick")
+    picked, dice = _distinct(temps, rng, "fetiche" if str(pick or "").startswith("fetiche:") else pick)
     table = guard_table(c, picked, (ch.get("profile") or {}).get("race") or "")
     g = (dice_mod.roll(f"1d{sum(table.values())}", rng=rng)["total"] - 1) % sum(table.values()) + 1
     acc, guard = 0, None
@@ -261,7 +282,8 @@ def temperament_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] 
             guard = k
             break
     return dice_mod.append_log(c.root, {"kind": "temperament", "npc": npc, "expr": "+".join(e for e, _ in dice),
-                                        "total": [t for _, t in dice], "dice": dice, "temperament": picked, "guard_expr": f"1d{sum(table.values())}", "guard_total": g,
+                                        "total": [t for _, t in dice], "dice": dice, "temperament": picked,
+                                        **({"likes": likes} if likes else {}), "guard_expr": f"1d{sum(table.values())}", "guard_total": g,
                                         "guard": guard, "guard_table": table})
 
 
@@ -274,7 +296,9 @@ def fetish_roll(c: Campaign, npc: str, rng: Callable[[int], int] | None = None, 
         return done
     if not draw:
         return {}
-    picked, dice = _distinct(kinds, rng)
+    temper = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "temperament" and r.get("npc") == npc), {})
+    pick = str(((temper.get("likes") or {}).get("pick")) or "")  # o gosto do PC que saiu no 🌹 é um dos tipos (leva 243)
+    picked, dice = _distinct(kinds, rng, pick.removeprefix("fetiche:") if pick.startswith("fetiche:") else None)
     return dice_mod.append_log(c.root, {"kind": "fetish", "npc": npc, "expr": "+".join(e for e, _ in dice),
                                         "total": [t for _, t in dice], "dice": dice, "fetish_kind": picked})
 
