@@ -1,0 +1,13 @@
+{
+  "agent_state/world.json": "04ccbde44a94e1eb7d2a71248521f9a1c0eba6b85aaed095c4abf62cfdb08be4",
+  "entities/characters/pc_jin.json": "d1ad4eb23cdd639055dc039561bdfaa3fd15b5a5475f0c895b35f9a295d3a16c",
+  "events/S0001.json": "8d1151562670ec2ae830465ae03efeb57b9ff093eac3f5568f631ec2833157ce",
+  "knowledge/pc_jin.json": "242b8d8cf866ed7c42d0414567dc192ab4497759eb8e7350c6b243db1faae77d",
+  "memory/persistent.json": "667a028e078af42bb9e56018f5d0e3bd88eb1311ef63835fcd43e0588252a135",
+  "scene.json": "4b48198ebacb46ac2873eece7fd75427b0a7997b036c6bac06ca5abb9ad6517a",
+  "world/board.json": "06313e55262b3b20b6ba8a291e14263927fa5249be178869fa4d2743f9b1dccf",
+  "world/political_map.json": "2466781a147d6f9a859f180bb88a74cfd7ea075a134e64acb29383b0d48855db",
+  "world/clock.json": "90b9d768fecb34743bccf781b2567ad76be8d689868bebee6fcbf5541bb30312",
+  "world/facts.json": "b22110239697be2f6c357c8bc396741040604acc18d7811cce17abaf9960ed8c",
+  "world/locations/loc_portal_sel120_13.json": "43daf3e49e7d210ebdbdf9f878ffe85f3f148c619e2790af60891ae35177d07b"
+}

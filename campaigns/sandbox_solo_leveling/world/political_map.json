@@ -1,0 +1,24 @@
+{
+  "powers": [
+    {
+      "id": "pot_associacao",
+      "name": "Associação Coreana de Caçadores",
+      "scale": "reino",
+      "seat": "loc_seul",
+      "relation_to_pc": "unaware",
+      "agenda": "manter os portais fechados e a Coreia de pé depois de Jeju",
+      "face": "Go Gunhee",
+      "next_move_day": 127
+    },
+    {
+      "id": "pot_monarcas",
+      "name": "Os Monarcas",
+      "scale": "mundo",
+      "seat": null,
+      "relation_to_pc": "unaware",
+      "agenda": "achar quem herdou o poder das sombras",
+      "face": "Rakan",
+      "next_move_day": 125
+    }
+  ]
+}

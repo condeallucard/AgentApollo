@@ -1,0 +1,25 @@
+{
+  "id": "loc_portal_sel120_13",
+  "name": "Portal C de Jung (SEL120-13)",
+  "kind": "portal",
+  "parent": "loc_seul_jung",
+  "fauna_band": [
+    "C",
+    "C"
+  ],
+  "rank_apparent": "C",
+  "rank_real": "C",
+  "rights_owner": "pc_jin",
+  "red": false,
+  "measure_day": 120,
+  "measure_faulty": false,
+  "clock": {
+    "name": "ruptura",
+    "segments": 7,
+    "filled": 0,
+    "cadence_days": 1,
+    "next_tick_day": 121,
+    "on_complete": "os monstros saem do portal (dungeon break)"
+  },
+  "closed": true
+}

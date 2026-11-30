@@ -1,0 +1,27 @@
+{
+  "location": "loc_seul_jung",
+  "time_label": "tarde",
+  "present": [
+    "pc_jin"
+  ],
+  "situation": "a calçada de Jung",
+  "recent": [
+    "Jin dá o lance mínimo no direito de um portal C do dia",
+    "Jin entra sozinho no portal C e caça até o chefe",
+    "Jin estende a mão sobre o corpo do orc: — Levante-se.",
+    "Jin sai do portal e vende os cristais sozinho no Leilão dos Caçadores",
+    "Jin abre a Loja do Sistema e compra uma poção C com ouro"
+  ],
+  "last_image": "A janela azul abre a Loja. Poção de recuperação C: 2800 de ouro. Jin toca em comprar; o frasco pesa na mão.",
+  "pending_menu": {
+    "options": [
+      "beber a poção agora",
+      "guardar para o próximo portal",
+      "fechar a Loja"
+    ],
+    "free": "4. Outra ação (descreva)",
+    "served_turn": "T000007"
+  },
+  "pending_question": null,
+  "updated_turn": "T000007"
+}

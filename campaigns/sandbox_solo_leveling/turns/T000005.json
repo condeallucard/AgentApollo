@@ -1,0 +1,167 @@
+{
+  "turn": "T000005",
+  "session": "S0001",
+  "base_revision": 4,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 120,
+    "minute": 750
+  },
+  "player_input": "Jin estende a mão sobre o corpo do orc: — Levante-se.",
+  "intent": {
+    "type": "magic.cast",
+    "actor": "pc_jin",
+    "targets": [],
+    "summary": "Jin estende a mão sobre o corpo do orc: — Levante-se."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_jin",
+      "purpose": "extração 1/3: o orc chefe do portal C",
+      "attribute": "INT",
+      "dc": 18,
+      "dc_basis": "CD 18 = ameaça C chefe (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "formula": "1d20+4",
+      "mode": "normal",
+      "dice": [
+        12
+      ],
+      "kept": 12,
+      "modifier": 4,
+      "total": 16,
+      "margin": -2,
+      "degree": "failure",
+      "source": "engine",
+      "crit_from": 19,
+      "log_id": "D000010",
+      "provenance": "INT 18 → mod +4 (ficha pc_jin) · CD 18 = ameaça C chefe (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "id": "r1"
+    },
+    {
+      "actor": "pc_jin",
+      "purpose": "extração 2/3: o orc chefe do portal C",
+      "attribute": "INT",
+      "dc": 18,
+      "dc_basis": "CD 18 = ameaça C chefe (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "formula": "1d20+4",
+      "mode": "normal",
+      "dice": [
+        5
+      ],
+      "kept": 5,
+      "modifier": 4,
+      "total": 9,
+      "margin": -9,
+      "degree": "failure",
+      "source": "engine",
+      "crit_from": 19,
+      "log_id": "D000011",
+      "provenance": "INT 18 → mod +4 (ficha pc_jin) · CD 18 = ameaça C chefe (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "id": "r2"
+    },
+    {
+      "actor": "pc_jin",
+      "purpose": "extração 3/3: o orc chefe do portal C",
+      "attribute": "INT",
+      "dc": 18,
+      "dc_basis": "CD 18 = ameaça C chefe (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "formula": "1d20+4",
+      "mode": "normal",
+      "dice": [
+        11
+      ],
+      "kept": 11,
+      "modifier": 4,
+      "total": 15,
+      "margin": -3,
+      "degree": "failure",
+      "source": "engine",
+      "crit_from": 19,
+      "log_id": "D000012",
+      "provenance": "INT 18 → mod +4 (ficha pc_jin) · CD 18 = ameaça C chefe (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "id": "r3"
+    }
+  ],
+  "oracle": [],
+  "resolution": "a extração de sombra do orc chefe, até 3 tentativas (rules/system.json#shadows.extraction): as 3 falham: o orc se perde para sempre",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O orc chefe do portal C de Jung não pode mais ser extraído: as 3 tentativas de Jin falharam",
+      "about": [
+        "pc_jin"
+      ],
+      "tags": [
+        "sombra"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {},
+  "menu": {
+    "free": "4. Outra ação (descreva)",
+    "options": [
+      "sair do portal e vender os cristais",
+      "olhar a sala do chefe",
+      "abrir a janela de status"
+    ]
+  },
+  "mentions": [
+    "pc_jin",
+    "loc_portal_sel120_13"
+  ],
+  "content_flags": [],
+  "narrative": "— Levante-se — diz Jin, a mão aberta sobre o corpo ainda quente do orc.\n\n🎲 INT 1d20+4 = [12]+4 = 16 vs CD 18 → FALHA (margem -2)\n🎲 INT 1d20+4 = [5]+4 = 9 vs CD 18 → FALHA (margem -9)\n🎲 INT 1d20+4 = [11]+4 = 15 vs CD 18 → FALHA (margem -3)\n\nA sombra se desfaz no ar: o orc se perde para sempre.\n\n1. sair do portal e vender os cristais\n2. olhar a sala do chefe\n3. abrir a janela de status\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 120,
+    "to_day": 120,
+    "report": [],
+    "pending": [
+      "Mundo vivo: 4 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); quem está fora avança o próprio plano, longe do PC, e a notícia chega por um vetor (skill rpg-npc-act, 'initiative': true; policies/npc_conduct.md, 'NPC de vínculo')"
+    ],
+    "events": []
+  },
+  "revision_after": 5,
+  "clock_after": {
+    "absolute_day": 120,
+    "minute": 760,
+    "label": "K0 Verão 31, 12:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0003"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-30T19:23:15+00:00",
+  "seal": "ffacd133a4237531f8e4818d4184725ed520b8ec2e59d7184a3aef32f11add71"
+}
