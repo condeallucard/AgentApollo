@@ -514,10 +514,15 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         if finish:
             used = finish()
             source = f"pool#{used[0]:04d}"
-        degree = R.degree(u, res["total"], dc, res["natural"])
+        from .opt_in import crit_from  # a Sorte do PC alarga o crítico (checks.json:critical_by_attribute; sem ela, 20)
+
+        cf = crit_from(c, ch if is_pc else None)
+        degree = R.degree(u, res["total"], dc, res["natural"], cf)
         margin = res["total"] - dc
         record.update({"formula": expr, "mode": mode, "dice": res["dice"], "kept": res["kept"], "modifier": total_mod,
                        "total": res["total"], "margin": margin, "degree": degree, "source": source})
+        if cf != 20:
+            record["crit_from"] = cf
         dice_txt = f"[{', '.join(map(str, res['dice']))}]" + (f"→{res['kept']}" if mode != "normal" else "")
         adv = MODE_PT.get(mode, "")
         line = f"🎲 {label} {expr}{adv} = {dice_txt}{total_mod:+d} = {res['total']} vs CD {dc} → {DEGREE_PT[degree]} (margem {margin:+d})"
@@ -673,7 +678,12 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
                           log_id=log.get("id"), natural=res["natural"]))
     theirs, mine = rolls
     dc = theirs["total"] + 1
-    degree = R.degree(u, mine["total"], dc, mine.pop("natural"))
+    from .opt_in import crit_from  # a Sorte do PC também na disputa (checks.json:critical_by_attribute)
+
+    cf = crit_from(c, _who(c, actor, turn) if actor == c.meta.get("player_character") else None)
+    degree = R.degree(u, mine["total"], dc, mine.pop("natural"), cf)
+    if cf != 20:
+        mine["crit_from"] = cf
     theirs.pop("natural")
     margin = mine["total"] - theirs["total"]
     mine.update({"vs": vs, "dc": dc, "dc_basis": f"CD {dc} = total de {vs} ({theirs['total']}) + 1: precisa superar (disputa '{case}')",

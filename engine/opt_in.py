@@ -1,0 +1,567 @@
+"""Mecanismos que só o universo liga (Demiurgus, Solo Leveling, leva A): sem a chave nas regras do universo, nada roda
+e a mesa segue igual. Cada função diz a chave que a liga.
+
+- ``world.json:local_time`` e ``locations[].time_ratio``: o lugar onde o tempo corre mais rápido (T-014);
+- ``world.json:clocked_places``: o lugar com relógio que o tick enche (T-010);
+- ``world.json:daily_tables``: o fundo gerado por tabela a cada dia (T-011), em ``world/board.json``;
+- ``world.json:recurring``: o agendado que volta com intervalo sorteado (T-012);
+- ``social.json:public_reach``: o portador ``_public`` com a faixa de alcance (T-003);
+- ``economy.json:extra_currencies``: a segunda carteira em ``money.<chave>`` (T-023);
+- ``progression.json:levels`` e ``attributes.json:ceiling``: nível, pontos e o teto do atributo (T-024);
+- ``checks.json:critical_by_attribute`` e ``#rerolls_by_attribute``: o crítico e a rerrolagem do PC (T-027);
+- ``economy.json:house_games``: o jogo da casa (T-033).
+
+O dado do tick sai fixo pela semente (a campanha, a regra e o dia), como a disputa agendada (``checks.run_contest``):
+refazer o apply não rerrola, e quem audita refaz pela semente.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import math
+import random
+from typing import Callable
+
+from . import dice as dice_mod
+from .campaign import Campaign
+from .errors import EngineError, Report
+
+
+def seeded(*parts) -> Callable[[int], int]:
+    gen = random.Random(int(hashlib.md5(":".join(map(str, parts)).encode()).hexdigest(), 16))
+    return lambda sides: gen.randint(1, sides)
+
+
+def _roll(expr: str, rng) -> int:
+    return int(dice_mod.roll(expr, rng=rng)["total"])
+
+
+def world_rules(c: Campaign) -> dict:
+    return c.universe.optional_rules("world")
+
+
+# ---------------------------------------------------------------- T-014: tempo local
+def local_time(c: Campaign, at: str | None = None) -> tuple[str, float] | None:
+    """(local, razão) do lugar onde o tempo corre mais rápido na cadeia de ``at`` (padrão: o lugar do PC), ou None (sem
+    world.json:local_time, sempre None)."""
+    if not world_rules(c).get("local_time"):
+        return None
+    if at is None:
+        at = (c.character(c.meta.get("player_character")) or {}).get("location")
+    for lid in c.location_chain(at):
+        ratio = (c.location(lid) or {}).get("time_ratio")
+        if isinstance(ratio, (int, float)) and ratio > 1:
+            return lid, ratio
+    return None
+
+
+def world_minutes(c: Campaign, minutes: int, at: str | None = None) -> int:
+    """Os minutos que o relógio do mundo anda: dentro do lugar de razão N, minutos ÷ N (para cima); fora, os mesmos."""
+    inner = local_time(c, at) if minutes else None
+    return minutes if not inner else math.ceil(int(minutes) / inner[1])
+
+
+def decide_local_time(c: Campaign, turn: dict, originals: dict) -> None:
+    """apply: o tempo do turno conta pelo lugar do PC no começo dele (quem entra ou sai no turno anda o turno pelo lugar de
+    onde partiu, como o 🕰️ do turn new). Grava as duas contas no turno (campo do engine)."""
+    turn.pop("local_time", None)
+    minutes = int((turn.get("time") or {}).get("advance_minutes", 0) or 0)
+    pc = c.meta.get("player_character")
+    rel = c.character_path(pc) if pc else None
+    doc = originals.get(rel) if rel in originals else c.character(pc) if pc else None
+    inner = local_time(c, (doc or {}).get("location")) if minutes > 0 and isinstance(doc, dict) else None
+    if inner:
+        turn["local_time"] = {"location": inner[0], "ratio": inner[1], "minutes": minutes,
+                              "world_minutes": math.ceil(minutes / inner[1])}
+
+
+def turn_world_minutes(turn: dict) -> int:
+    """Os minutos do mundo do turno: os do tempo local, se houve, senão o advance_minutes."""
+    lt = turn.get("local_time")
+    return int(lt["world_minutes"]) if lt else max(0, int((turn.get("time") or {}).get("advance_minutes", 0) or 0))
+
+
+def stage_local_clock(c: Campaign, turn: dict) -> None:
+    """O relógio de dentro (fome, frio, cansaço) anda os minutos inteiros e fica no local."""
+    lt = turn.get("local_time")
+    rel = f"world/locations/{lt['location']}.json" if lt else None
+    if not lt or not c.exists(rel):
+        return
+    loc = c.load_copy(rel)
+    lc = loc.setdefault("local_clock", {"minutes": 0})
+    lc["minutes"] = int(lc.get("minutes", 0)) + int(lt["minutes"])
+    c.stage(rel, loc)
+
+
+def check_locations(c: Campaign, rep: Report) -> None:
+    """validate: razão de tempo e relógio de lugar só nos tipos que o universo declara (world.json)."""
+    rules = world_rules(c)
+    lt = rules.get("local_time") or {}
+    cp = rules.get("clocked_places") or {}
+    for rel in c.listdir("world/locations"):
+        loc = c.load(rel, {}) or {}
+        kind = loc.get("kind")
+        if loc.get("time_ratio") is not None and kind not in (lt.get("kinds") or []):
+            rep.error("LOCAL_TIME_KIND", f"time_ratio em local '{kind}': só nos tipos de world.json:local_time.kinds "
+                                         f"({', '.join(lt.get('kinds') or []) or 'nenhum neste universo'})", rel)
+        if loc.get("clock") is not None:
+            if kind not in (cp.get("kinds") or []):
+                rep.error("PLACE_CLOCK_KIND", f"relógio em local '{kind}': só nos tipos de world.json:clocked_places.kinds "
+                                              f"({', '.join(cp.get('kinds') or []) or 'nenhum neste universo'})", rel)
+                continue
+            miss = [f for f in cp.get("required") or [] if loc.get(f) in (None, "")]
+            if miss:
+                rep.error("PLACE_FIELDS", f"local '{kind}' com relógio sem {', '.join(miss)}: a verdade se grava na criação "
+                                          f"(world.json:clocked_places.required; AGENTS §8)", rel)
+
+
+# ---------------------------------------------------------------- T-010: relógio de lugar
+def advance_place_clocks(c: Campaign, end_abs: int, events: list, report: list, pending: list, consequences: list, advance) -> None:
+    """O relógio do lugar enche pela cadência, como o do fio; cheio, vira evento e consequência devida (a ruptura)."""
+    kinds = (world_rules(c).get("clocked_places") or {}).get("kinds") or []
+    if not kinds:
+        return
+    for rel in c.listdir("world/locations"):
+        loc = c.load_copy(rel)
+        clk = loc.get("clock") or {}
+        if loc.get("kind") not in kinds or loc.get("closed") or clk.get("status") == "complete" \
+                or not clk.get("cadence_days") or clk.get("next_tick_day") is None:
+            continue
+        steps = advance(clk, end_abs)
+        for n in steps:
+            report.append(f"⏳ {loc.get('name', loc.get('id'))}: '{clk.get('name')}' {n}/{clk['segments']}")
+        if int(clk["filled"]) >= int(clk["segments"]):
+            clk["status"] = "complete"
+            events.append({"type": "clock", "summary": f"Relógio cheio — {loc.get('name')}: {clk.get('on_complete', '')}".strip(),
+                           "actors": [], "witnesses": [], "location": loc.get("id"), "importance": 6, "offscreen": True,
+                           "auto_knowledge": False})
+            sid = f"CONSEQ_{loc.get('id')}_{end_abs}"
+            consequences.append({"id": sid, "day": end_abs, "status": "due", "reminder": True, "consequence_of": loc.get("id"),
+                                 "description": f"Consequência devida — {loc.get('name')}: {clk.get('on_complete', '')}"})
+            pending.append(f"Relógio do lugar {loc.get('id')} cheio: consequência natural, nunca punição; fica no recap como {sid} "
+                           f"até o evento que a concretiza levar --fulfills {sid}")
+        if steps or clk.get("status") == "complete":
+            c.stage(rel, loc)
+
+
+# ---------------------------------------------------------------- T-011: tabela diária
+def daily_tables(c: Campaign, start_abs: int, end_abs: int, report: list) -> None:
+    """Cada dia que o turno alcança ganha o fundo da tabela (quantidade e categoria pelo dado da semente), em
+    ``world/board.json#<tabela>``; o que passou de ``keep_days`` sai. O fundo não é entidade: vira lugar só o que alguém
+    com ficha mexe."""
+    tables = world_rules(c).get("daily_tables") or []
+    if not tables:
+        return
+    board = c.load_copy("world/board.json", {})
+    changed = False
+    for t in tables:
+        keep = int(t.get("keep_days", 1))
+        rows = [r for r in board.get(t["id"], []) if int(r["day"]) > end_abs - keep]
+        have = {int(r["day"]) for r in rows}
+        for day in sorted(set(range(max(start_abs + 1, end_abs - keep + 1), end_abs + 1)) | {end_abs}):  # hoje sempre: a lista existe antes de o PC olhar
+            if day in have:
+                continue
+            rng = seeded(c.meta.get("id"), t["id"], day)
+            n = _roll(t["count"], rng)
+            weights = t["weights"]
+            got: dict[str, int] = {}
+            for k in range(n):
+                pick, acc = rng(sum(weights.values())), 0
+                cat = next(cat for cat, w in weights.items() if (acc := acc + w) >= pick)
+                rows.append({"id": f"{t.get('prefix', t['id'])}{day}-{k + 1}", "day": day, "category": cat})
+                got[cat] = got.get(cat, 0) + 1
+            report.append(f"🗂️ {t.get('label', t['id'])}, dia {day}: {n} novos ("
+                          + ", ".join(f"{cat} {got[cat]}" for cat in weights if cat in got) + ")")
+        if rows != board.get(t["id"]):
+            board[t["id"]] = rows
+            changed = True
+    if changed:
+        c.stage("world/board.json", board)
+
+
+def board_text(c: Campaign, table: str | None = None) -> str:
+    tables = world_rules(c).get("daily_tables") or []
+    if not tables:
+        raise EngineError("BOARD_UNDECLARED", "este universo não tem tabela diária (world.json:daily_tables)")
+    board = c.load("world/board.json", {})
+    out = []
+    for t in tables:
+        if table and t["id"] != table:
+            continue
+        rows = board.get(t["id"], [])
+        by = {}
+        for r in rows:
+            by.setdefault(r["category"], []).append(r["id"])
+        out.append(f"🗂️ {t.get('label', t['id'])}: {len(rows)} abertos (" + ", ".join(f"{k} {len(by.get(k, []))}" for k in t["weights"]) + ")"
+                   + (f" · {t['note']}" if t.get("note") else ""))
+        for k in t["weights"]:
+            if by.get(k):
+                out.append(f"   {k}: {', '.join(by[k][-8:])}" + (f" (+{len(by[k]) - 8})" if len(by[k]) > 8 else ""))
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- T-012: agendado recorrente
+def recurring(c: Campaign, ws: dict, start_abs: int, end_abs: int, report: list) -> None:
+    """O agendado que volta: o primeiro em ``first`` dias, cada próximo ``every`` dias depois do anterior (dado da semente),
+    até passar do dia do turno; o que vence o tick dispara como todo agendado."""
+    rules = world_rules(c).get("recurring") or []
+    sched = ws.setdefault("scheduled", [])
+    for rule in rules:
+        mine = sorted((s for s in sched if s.get("recurring") == rule["id"]), key=lambda s: int(s.get("day", 0)))
+        if not mine:
+            base = start_abs  # o primeiro conta do dia em que a regra começou a valer na mesa
+            day = base + max(1, _roll(rule["first"], seeded(c.meta.get("id"), rule["id"], "first")))
+            mine.append(_occurrence(c, sched, rule, day))
+        while int(mine[-1]["day"]) <= end_abs:
+            last = int(mine[-1]["day"])
+            mine.append(_occurrence(c, sched, rule, last + max(1, _roll(rule["every"], seeded(c.meta.get("id"), rule["id"], last)))))
+        nxt = mine[-1]
+        if nxt.get("_new"):
+            nxt.pop("_new")
+            report.append(f"🔁 {rule.get('label', rule['id'])}: o próximo no dia {nxt['day']} ({nxt['id']})")
+        for s in mine:
+            s.pop("_new", None)
+
+
+def _occurrence(c: Campaign, sched: list, rule: dict, day: int) -> dict:
+    n = sum(1 for s in sched if s.get("recurring") == rule["id"]) + 1
+    s = {"id": f"SCH_{rule['id']}_{n}", "day": day, "status": "pending", "recurring": rule["id"], "_new": True,
+         "description": rule["description"],
+         "event": {"type": "world", "summary": rule["description"], "importance": int(rule.get("importance", 6)),
+                   **({"location": rule["location"]} if rule.get("location") else {})}}
+    sched.append(s)
+    return s
+
+
+def recurring_pending(c: Campaign, fired: list[str]) -> list[str]:
+    rules = {r["id"]: r for r in world_rules(c).get("recurring") or []}
+    return [f"🔁 {rules[r].get('label', r)} disparou: {rules[r]['on_fire']}" for r in fired if rules.get(r, {}).get("on_fire")]
+
+
+# ---------------------------------------------------------------- T-003: alcance público
+PUBLIC = "_public"
+
+
+def public_rule(c: Campaign) -> dict:
+    return c.universe.rules("social").get("public_reach") or {}
+
+
+def reach_covers(c: Campaign, reach: dict, where: str | None) -> bool:
+    """A faixa cobre quem está em ``where``: o primeiro local da cadeia da origem com o tipo da faixa está na cadeia dele."""
+    band = next((b for b in public_rule(c).get("bands") or [] if b.get("id") == (reach or {}).get("band")), None)
+    if band is None:
+        return False
+    if band.get("all"):
+        return True
+    origin = c.location_chain(reach.get("origin"))
+    anchor = next((x for x in origin if (c.location(x) or {}).get("kind") in (band.get("kinds") or [])), reach.get("origin"))
+    return anchor in c.location_chain(where)
+
+
+def tied(c: Campaign, a: str, b: str | None) -> bool:
+    """Aresta em relationships/ de um para o outro, em qualquer sentido (o vínculo vê fora da faixa)."""
+    if not b:
+        return False
+    if a == b:
+        return True
+    for src, dst in ((a, b), (b, a)):
+        if any(e.get("to") == dst for e in c.load(f"relationships/{src}.json", {}).get("edges", []) or []):
+            return True
+    return False
+
+
+def public_items(c: Campaign, character_id: str) -> list[dict]:
+    """O que o portador público tem e alcança o personagem (faixa ou vínculo com quem postou)."""
+    if not public_rule(c):
+        return []
+    ch = c.character(character_id) or {}
+    out = []
+    for item in c.load(f"knowledge/{PUBLIC}.json", {"items": []}).get("items", []):
+        reach = item.get("reach") or {}
+        if not item.get("retracted") and (reach_covers(c, reach, ch.get("location")) or tied(c, character_id, reach.get("poster"))):
+            out.append(item)
+    return out
+
+
+def reach_band(c: Campaign, poster: str, rank: str, origin: str, *, turn: str | None = None, rng=None) -> dict:
+    """``reach``: a faixa do post pela fama de quem posta (o PC: o maior renome do nome verdadeiro numa região da cadeia da
+    origem; o NPC: o rank da ficha em npc_rank_path, pela npc_band_by_rank), o rank do fato e o dado (social.json:public_reach). Rola pelo
+    engine e anexa ao turno, que é obrigatório: o dado sem turno seria escolher o dado."""
+    from .checks import _engine_roll, attach_roll
+    from .domain import fame_records
+
+    rule = public_rule(c)
+    if not rule:
+        raise EngineError("PUBLIC_UNDECLARED", "este universo não tem alcance público (social.json:public_reach)")
+    if c.location(origin) is None:
+        raise EngineError("REF", f"origem inexistente: {origin}")
+    if not c.entity_exists(poster):
+        raise EngineError("REF", f"quem posta não existe: {poster}")
+    if not turn:
+        raise EngineError("BAD_ARGS", "reach exige --turn (o dado vai ao turno)")
+    bands = [b["id"] for b in rule["bands"]]
+    chain = set(c.location_chain(origin))
+    if poster == c.meta.get("player_character"):  # a fama do PC: o maior renome numa região da cadeia da origem
+        renome = max([int((r or {}).get("renome", 0) or 0) for name, loc, r in fame_records(c.load("world/fame.json", {}) or {})
+                      if name is None and loc in chain] or [0])  # o disfarce e o nome do grupo têm a conta deles (fame.names)
+        base = sum(1 for step in rule["fame_steps"] if renome >= step) - 1
+    else:  # o NPC posta pela fama do rank da ficha (npc_band_by_rank; quem não tem rank, a linha 'default')
+        renome = None
+        table = rule.get("npc_band_by_rank") or {}
+        nrank = c.character(poster) or {}
+        for part in str(rule.get("npc_rank_path") or "").split("."):  # o campo da ficha com o rank público (dado do universo)
+            nrank = nrank.get(part) if isinstance(nrank, dict) else None
+        band = table.get(nrank, table.get("default"))
+        if band not in bands:
+            raise EngineError("PUBLIC_NPC_BAND", f"{poster} (rank {nrank}) sem faixa em social.json:public_reach "
+                                                 f"(npc_band_by_rank.<rank> ou .default)")
+        base = bands.index(band)
+    shift = int((rule.get("rank_shift") or {}).get(rank, 0))
+    rec = _engine_roll(c, rule["die"], f"alcance do post de {poster}", turn, poster, rng)
+    rec.pop("_natural", None)
+    dshift = int((rule.get("die_shift") or {}).get(str(rec["total"]), 0))
+    idx = max(0, min(len(bands) - 1, base + shift + dshift))
+    rec["reach"] = {"band": bands[idx], "poster": poster, "origin": origin, "rank": rank, "renome": renome}
+    if turn:
+        attach_roll(c, turn, rec)
+    line = (f"📣 alcance de {poster}: {bands[idx]} ({'renome ' + str(renome) if renome is not None else 'rank da ficha'} → {bands[max(0, base)]}, fato {rank} {shift:+d}, "
+            f"🎲 {rec['formula']} = {rec['total']} {dshift:+d})")
+    return {"line": line, "roll": rec}
+
+
+def check_public(c: Campaign, turn: dict, rep: Report) -> None:
+    """apply: o item do portador público leva a faixa de uma rolagem de alcance do turno (reach: {roll, band})."""
+    gone = superseded(turn)
+    rolls = {r.get("id"): r for r in turn.get("rolls", []) or [] if r.get("id") not in gone}
+    for i, kc in enumerate(turn.get("knowledge_changes", []) or []):
+        if kc.get("holder") != PUBLIC or kc.get("retract"):
+            if (kc.get("item") or {}).get("reach") is not None:
+                rep.error("SCHEMA", f"knowledge_changes[{i}]: reach só no portador {PUBLIC} (social.json:public_reach)")
+            continue
+        reach = (kc.get("item") or {}).get("reach") or {}
+        roll = rolls.get(reach.get("roll"))
+        if not roll or not roll.get("reach") or reach.get("band") not in (None, roll["reach"].get("band")):
+            rep.error("PUBLIC_REACH", f"knowledge_changes[{i}]: o post vai ao portador público com a faixa do dado: "
+                                      f"engine reach --turn, e reach: {{\"roll\": \"r<n>\", \"band\": <a da rolagem>}} "
+                                      f"(social.json:public_reach)")
+            continue
+        (kc.setdefault("item", {}))["reach"] = {**roll["reach"], "roll": reach["roll"]}
+
+
+# ---------------------------------------------------------------- T-023: segunda carteira
+def currencies(c: Campaign) -> dict:
+    return (c.universe.rules("economy").get("extra_currencies") or {})
+
+
+def check_money(c: Campaign, ch: dict, rep: Report, where: str) -> None:
+    extra = currencies(c)
+    for key, value in (ch.get("money") or {}).items():
+        if key == "copper":
+            continue
+        if key not in extra:
+            rep.error("MONEY_KEY", f"money.{key}: carteira que o universo não declara (economy.json:extra_currencies"
+                                   f"{': ' + ', '.join(extra) if extra else ', nenhuma'})", where)
+        elif not isinstance(value, int):
+            rep.error("SCHEMA", f"money.{key} deve ser inteiro ({extra[key].get('label', key)})", where)
+        elif value < 0:
+            rep.error("MONEY_NEGATIVE", f"{extra[key].get('label', key)} negativo", where)
+
+
+# ---------------------------------------------------------------- T-024: nível, pontos e teto
+def check_levels(c: Campaign, ch: dict, rep: Report, where: str) -> None:
+    u = c.universe
+    stats = ch.get("stats") or {}
+    attrs = stats.get("attributes") or {}
+    ceiling = u.rules("attributes").get("ceiling") or {}
+    levels = u.rules("progression").get("levels") or {}
+    if "level" in stats and not levels:
+        rep.error("LEVEL_UNDECLARED", "stats.level num universo sem nível (progression.json:levels)", where)
+    if levels and "level" in stats:
+        base = stats.get("attributes_base") or {}
+        pts = stats.get("points") or {}
+        if not isinstance(stats["level"], int) or stats["level"] < 1 or set(base) != set(attrs) \
+                or not isinstance(pts.get("unspent"), int) or not isinstance(pts.get("extra", 0), int):
+            rep.error("SCHEMA", "o nível pede stats.level ≥ 1, stats.attributes_base com os mesmos atributos e "
+                                "stats.points.{unspent, extra} inteiros (progression.json:levels)", where)
+        else:
+            spent = sum(int(attrs[a]) - int(base[a]) for a in attrs)
+            earned = int(levels["points_per_level"]) * (stats["level"] - 1) + int(pts.get("extra", 0))
+            if spent + pts["unspent"] != earned or pts["unspent"] < 0:
+                rep.error("LEVEL_POINTS", f"pontos não fecham: gastos {spent} + livres {pts['unspent']} ≠ "
+                                          f"{levels['points_per_level']} × (nível {stats['level']} − 1) + extra {pts.get('extra', 0)} "
+                                          f"(progression.json:levels; o ponto de fora do nível entra em points.extra com o porquê)", where)
+            xp_table = levels.get("xp")
+            if xp_table and isinstance(stats.get("xp"), int):
+                due = sum(1 for need in xp_table if stats["xp"] >= need)
+                if stats["level"] != due:
+                    rep.error("LEVEL_XP", f"nível {stats['level']} com xp {stats['xp']}: a tabela dá {due} "
+                                          f"(progression.json:levels.xp)", where)
+    if ceiling:
+        exc = stats.get("ceiling") or {}
+        top = int(ceiling["leveled_max"]) if "level" in stats and levels else \
+            min(int(exc.get("max", 0)), int(ceiling["exception_max"])) if exc.get("why") and exc.get("max") else int(ceiling["max"])
+        over = [f"{a} {v}" for a, v in attrs.items() if isinstance(v, int) and v > top]
+        if over:
+            rep.error("ATTRIBUTE_CEILING", f"{', '.join(over)} acima do teto {top} (attributes.json:ceiling: "
+                                           f"{ceiling.get('rule', '')})", where)
+
+
+# ---------------------------------------------------------------- T-027: crítico e rerrolagem
+def _by_attr(c: Campaign, key: str, ch: dict | None, field: str):
+    rule = c.universe.rules("checks").get(key) or {}
+    if not rule or not ch or ch.get("kind") != "pc":
+        return None, rule
+    from . import rules as R
+
+    if rule["attribute"] not in ((ch.get("stats") or {}).get("attributes") or {}):  # ficha sem o atributo: sorte nenhuma
+        return None, rule
+    value = R.effective_attribute(c.universe, ch, rule["attribute"])[0]
+    hit = [b[field] for b in rule.get("bands") or [] if value >= int(b["min"])]
+    return (hit[-1] if hit else None), rule
+
+
+def crit_from(c: Campaign, ch: dict | None) -> int:
+    """O natural a partir do qual o d20 do PC é crítico (20 sem a regra; nunca abaixo do ``floor``)."""
+    got, rule = _by_attr(c, "critical_by_attribute", ch, "natural")
+    return 20 if got is None else max(int(rule["floor"]), int(got))  # o teto do crítico é dado do universo, obrigatório
+
+
+def rerolls_per_day(c: Campaign, ch: dict | None) -> int:
+    got, _ = _by_attr(c, "rerolls_by_attribute", ch, "per_day")
+    return int(got or 0)
+
+
+def run_reroll(c: Campaign, turn: str, rid: str, rng=None) -> dict:
+    """``reroll``: o PC rola de novo um dado dele no turno (a mesma fórmula, modo e CD); o primeiro fica no registro."""
+    from . import rules as R
+    from .apply import turn_rel
+    from .checks import attach_roll
+
+    data = c.load(turn_rel(c, turn))
+    rolls = data.get("rolls") or []
+    old = next((r for r in rolls if r.get("id") == rid), None)
+    pc = c.meta.get("player_character")
+    if old is None:
+        raise EngineError("REF", f"rolagem inexistente no turno: {rid}")
+    if old.get("actor") != pc or not old.get("formula"):
+        raise EngineError("REROLL_NOT_PC", f"{rid} não é dado do PC (a sorte mexe só no que é dele)")
+    if any(r.get("reroll_of") == rid for r in rolls):
+        raise EngineError("REROLL_TWICE", f"{rid} já foi rerrolada")
+    if not (old.get("bet") or (old.get("dc") is not None and old.get("degree"))) or any(old.get(k) for k in REROLL_NEVER):
+        raise EngineError("REROLL_KIND", f"{rid} não se rerrola: só o teste do PC com CD e a aposta (nunca {', '.join(REROLL_NEVER)}: "
+                                         f"o dado que já mexeu na ficha, no dano ou no que os outros sabem)")
+    per_day, used = rerolls_per_day(c, c.character(pc)), rerolls_used(c, turn, rolls)
+    if used + 1 > per_day:  # antes do dado: o apply recusaria o turno inteiro depois
+        raise EngineError("REROLL_LIMIT", f"rerrolagem {used + 1} do dia, e a cota é {per_day} (checks.json:rerolls_by_attribute)")
+    res = dice_mod.roll(old["formula"], mode=old.get("mode", "normal"), rng=rng)
+    rec = {k: v for k, v in old.items() if k not in ("id", "log_id", "dice", "kept", "total", "margin", "degree", "band")}
+    rec.update({"dice": res["dice"], "kept": res["kept"], "total": res["total"], "reroll_of": rid, "source": "engine"})
+    if old.get("dc") is not None:
+        rec["margin"] = res["total"] - int(old["dc"])
+        rec["degree"] = R.degree(c.universe, res["total"], int(old["dc"]), res["natural"], int(old.get("crit_from", 20)))
+    if old.get("bet"):
+        rec["bet"] = bet_result(c, old["bet"]["game"], int(old["bet"]["stake"]), res["kept"])
+    log = dice_mod.append_log(c.root, {"expr": old["formula"], "mode": rec.get("mode", "normal"), "dice": res["dice"], "kept": res["kept"],
+                                       "modifier": rec.get("modifier", 0), "total": res["total"], "source": "engine",
+                                       "purpose": f"rerrolagem de {rid}", "turn": turn, "actor": pc})
+    rec["log_id"] = log["id"]
+    attach_roll(c, turn, rec)
+    line = f"🍀 rerrolagem de {rid}: {old['formula']} = {res['dice']} → {res['total']}" + (f" · {rec['degree']}" if rec.get("degree") else "")
+    return {"line": line, "roll": rec}
+
+
+REROLL_NEVER = ("death_save", "training", "initiative", "reach", "attack")
+
+
+def rerolls_used(c: Campaign, turn_id: str | None, rolls: list) -> int:
+    """As rerrolagens do dia: as dos turnos aplicados que começaram hoje e as deste turno."""
+    day = int(c.load("world/clock.json")["absolute_day"])
+    used = sum(1 for r in rolls or [] if r.get("reroll_of"))
+    for rel in c.listdir("turns"):
+        t = c.load(rel, {})
+        if t.get("status") == "applied" and t.get("turn") != turn_id                 and int((t.get("clock_before") or {}).get("absolute_day", -1)) == day:
+            used += sum(1 for r in t.get("rolls", []) or [] if r.get("reroll_of"))
+    return used
+
+
+def superseded(turn: dict) -> set[str]:
+    return {r.get("reroll_of") for r in turn.get("rolls", []) or [] if r.get("reroll_of")}
+
+
+def check_rerolls(c: Campaign, turn: dict, rep: Report) -> None:
+    """apply: rerrolagem só do PC, só com a regra, e no máximo a cota do dia (contando os turnos do mesmo dia)."""
+    mine = [r for r in turn.get("rolls", []) or [] if r.get("reroll_of")]
+    if not mine:
+        return
+    pc_id = c.meta.get("player_character")
+    per_day = rerolls_per_day(c, c.character(pc_id))
+    used = rerolls_used(c, turn.get("turn"), [])
+    for r in mine:
+        used += 1
+        if r.get("actor") != pc_id or any(r.get(k) for k in REROLL_NEVER):
+            rep.error("REROLL_NOT_PC", f"rerrolagem de {r.get('reroll_of')} de quem não é o PC")
+        elif used > per_day:
+            rep.error("REROLL_LIMIT", f"rerrolagem {used} do dia, e a cota é {per_day} (checks.json:rerolls_by_attribute)")
+
+
+# ---------------------------------------------------------------- T-033: jogo da casa
+def bet_result(c: Campaign, game: str, stake: int, kept: int) -> dict:
+    games = c.universe.rules("economy").get("house_games") or {}
+    g = games.get(game)
+    if not isinstance(g, dict):
+        raise EngineError("BET_GAME", f"jogo fora da tabela: {game} ({', '.join(k for k, v in games.items() if isinstance(v, dict)) or 'nenhum'};"
+                                      f" economy.json:house_games)")
+    win = kept <= int(g["win_pct"])
+    return {"game": game, "stake": stake, "win": win, "net": int(stake * g["payout"]) if win else -stake}
+
+
+def run_bet(c: Campaign, actor: str, game: str, stake: int, *, turn: str | None = None, rng=None) -> dict:
+    """``bet``: a aposta contra a casa (d100 ≤ a chance da tabela); o dinheiro muda pela operação do turno com
+    reason ``aposta:<r>`` e o valor líquido."""
+    from .checks import _engine_roll, attach_roll
+
+    if stake <= 0:
+        raise EngineError("BAD_ARGS", "aposta precisa de valor positivo")
+    ch = c.character(actor)
+    if ch is None:
+        raise EngineError("REF", f"inexistente: {actor}")
+    if int((ch.get("money") or {}).get("copper", 0)) < stake:
+        raise EngineError("BET_FUNDS", f"{actor} não tem {stake} {c.universe.money_label} para apostar")
+    if not turn:
+        raise EngineError("BAD_ARGS", "bet exige --turn (o dado vai ao turno)")
+    bet_result(c, game, stake, 1)  # o jogo da tabela antes do dado: rolagem solta no log seria escolher o dado
+    rec = _engine_roll(c, "1d100", f"aposta: {game}", turn, actor, rng)
+    rec.pop("_natural", None)
+    rec["bet"] = bet_result(c, game, stake, rec["kept"])
+    g = c.universe.rules("economy")["house_games"][game]
+    attach_roll(c, turn, rec)
+    from .apply import turn_rel
+    rid = (c.load(turn_rel(c, turn)).get("rolls") or [{}])[-1].get("id")
+    b = rec["bet"]
+    line = (f"🎰 {g.get('name', game)}: 🎲 1d100 = {rec['kept']} vs ≤ {g['win_pct']} → {'ganha' if b['win'] else 'perde'} "
+            f"{abs(b['net'])} {c.universe.money_label}"
+            + (f"\n   grave: op inc {actor} money.copper {b['net']} --reason aposta:{rid}" if rid else ""))
+    return {"line": line, "roll": rec}
+
+
+def check_bets(c: Campaign, turn: dict, rep: Report) -> None:
+    """apply: a aposta que vale (a última, se rerrolada) paga ou cobra o líquido no dinheiro de quem apostou."""
+    gone = superseded(turn)
+    ops = turn.get("state_changes", []) or []
+    for r in turn.get("rolls", []) or []:
+        if not r.get("bet") or r.get("id") in gone:
+            continue
+        try:
+            want = bet_result(c, r["bet"]["game"], int(r["bet"]["stake"]), int(r.get("kept", 0)))
+        except EngineError as exc:
+            rep.error(exc.code, f"rolls {r.get('id')}: {exc.message}")
+            continue
+        if want != r["bet"]:
+            rep.error("BET_MATH", f"aposta {r.get('id')}: {r['bet']} ≠ {want} pela tabela (economy.json:house_games)")
+            continue
+        rel = c.character_path(r.get("actor") or "")
+        paid = [o for o in ops if o.get("file") == rel and o.get("path") == "money.copper" and o.get("op") == "inc"
+                and str(o.get("reason") or "") == f"aposta:{r.get('id')}"]
+        if len(paid) != 1 or paid[0].get("value") != want["net"]:
+            rep.error("BET_UNPAID", f"aposta {r.get('id')}: grave op inc {r.get('actor')} money.copper {want['net']} "
+                                    f"--reason aposta:{r.get('id')} (uma vez)")

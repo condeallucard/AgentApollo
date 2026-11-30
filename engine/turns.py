@@ -251,6 +251,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
                                    --refused "<limite:id|barreira:E…|resposta>|<o que negou>" (repete; negativa da dádiva viva, origins.json#patron.gift)
   know <quem> <crença> --source …  --about --via --confidence --secret --false --fact --label <rótulo> (o npc cita @<rótulo>)
                                    --event E… (o que viu) --limit <portador>:<traço>:<limite> (o fato de UM limite de poder de outra obra)
+                                   --reach r<n> (no portador _public: a faixa da rolagem do engine reach; social.json:public_reach)
                                    retirar (só meta.retcon): set knowledge_changes '{"holder": "npc_x", "retract": "K…", "reason": "retcon:<motivo>"}' --append
   fact <afirmação>                 --about --tags --by --domain --secret
   rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <outro nome do PC, ou o verdadeiro> --as-why <conta do grupo com título> --since <dia|-N|"-4 anos"> (antigo) --peso notavel|extraordinario (prazo ÷2, ÷4)
@@ -316,8 +317,8 @@ def piece_parser() -> argparse.ArgumentParser:
     k.add_argument("holder")
     k.add_argument("belief")
     k.add_argument("--source", required=True)
-    for flag in ("--about", "--via", "--fact", "--event", "--limit"):  # --limit <portador>:<traço>:<limite> (combat.json#outside_powers.limits)
-        k.add_argument(flag)
+    for flag in ("--about", "--via", "--fact", "--event", "--limit", "--reach"):  # --limit <portador>:<traço>:<limite> (combat.json#outside_powers.limits)
+        k.add_argument(flag)  # --reach r<n>: o post no portador _public, com a faixa da rolagem do engine reach
     k.add_argument("--confidence", default="high")
     k.add_argument("--label")
     k.add_argument("--secret", action="store_true")
@@ -832,7 +833,7 @@ def _npc(c: Campaign, turn: dict, a) -> tuple:
 def _know(c: Campaign, turn: dict, a) -> tuple:
     item = {"belief": a.belief, "about": _ids(a.about), "source": a.source, "confidence": a.confidence}
     for key, value in (("via", a.via), ("fact", a.fact), ("event", a.event), ("limit", a.limit), ("secret", a.secret or None),
-                       ("accurate", False if a.inaccurate else None)):
+                       ("accurate", False if a.inaccurate else None), ("reach", {"roll": a.reach} if a.reach else None)):
         if value is not None:
             item[key] = value
     kc = {"holder": a.holder, "item": item}
@@ -1299,7 +1300,9 @@ def header_line(c: Campaign, turn: dict) -> str:
     """A linha que abre todo turno narrado (decisão do autor, 2026-10-18; policies/narration.md §6 item 1): 📍 lugar · 🕰️ dia e
     período · 📅 até 4 agendados, no fim do turno (relógio + time.advance_minutes), com nomes do mundo e sem id."""
     cal = c.universe.calendar()
-    clock = cal_mod.advance(cal, c.clock, int((turn.get("time") or {}).get("advance_minutes") or 0))
+    from .opt_in import world_minutes
+
+    clock = cal_mod.advance(cal, c.clock, world_minutes(c, int((turn.get("time") or {}).get("advance_minutes") or 0)))
     loc = (turn.get("scene") or {}).get("location") or c.load("scene.json", {}).get("location")
     with batch_locations(c, turn):  # o local que o próprio lote cria (achado dante T000140: `📍 ?`)
         place = ((c.location(loc) if loc else None) or {}).get("name") or "?"

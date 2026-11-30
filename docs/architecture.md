@@ -455,7 +455,7 @@ nenhum, pergunta-se.
   `#stock`, `#transfer`, `#nature_wheel`, `#summon_contract`;
   `rules/combat.json#body_price`; `rules/origins.json#patron.native_allowed` e
   `#native_ceiling`; no cânone, `eras` (`canon get --year`) e `named_from`
-  (`TERM_NOT_YET_NAMED`). O grep de palavra de mundo no engine é teste
+  (`TERM_NOT_YET_NAMED`); o que só o Solo Leveling liga, em `engine/opt_in.py`. O grep de palavra de mundo no engine é teste
   (`tests/test_project.py#EngineWorldWordsTest`): o nome vem do universo.
 - **Consulta entre mundos** (Demiurgus T-004): `canon get|search --universe <outro>
   --campaign <mesa>` lê o cânone de outro universo, marcado 🌐 e só leitura; o

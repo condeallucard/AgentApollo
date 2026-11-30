@@ -28,6 +28,7 @@ from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from . import external
 from .validate import seal_issue, stage_state_seal, technique_issues, turn_seal, validate_campaign
+from . import opt_in
 from .world import compute_tick, contest_issue, recovery_due, rested, scene_city, scheduled_tick, theme_canon, theme_carriers, theme_fact_echo, theme_holders
 from .apply_base import DEFAULT_SCENE, _reasons_for, turn_rel
 from .apply_domain import (_check_fame_and_devotion, _check_fame_due, _check_feat_marked, _check_laws, _check_population, _check_quest_card, _check_quest_scale,
@@ -50,7 +51,8 @@ from .apply_sheet import (_check_absorption, _check_asleep, _check_sealed, _chec
 DEFAULT_WORLD_STATE = {"last_tick": None, "turns_since_npc_initiative": 0, "turns_since_offstage_event": 0, "scheduled": []}
 # campos que o engine escreve no registro (o turn add recusa; o teto de tamanho não os conta)
 ENGINE_FIELDS = {"turn", "session", "base_revision", "status", "applied", "clock_before", "revision_after", "clock_after",
-                 "assigned", "world_tick", "applied_at", "rolls", "casts", "resources", "oracle", "seal", "resealed", "amended", "sage_cues"}
+                 "assigned", "world_tick", "applied_at", "rolls", "casts", "resources", "oracle", "seal", "resealed", "amended", "sage_cues",
+                 "local_time"}
 # registro de estado que o GM escreve: fora do teto de tamanho no turno de cena (o que precisa ficar gravado não se corta)
 TURN_RECORD = ("state_changes", "knowledge_changes", "events", "facts", "rumors", "npc_decisions", "memory")
 # as chaves que cada pedaço do turno pode ter (docs/state_format.md): a de fora ia solta ao ledger, ou sumia calada no fato
@@ -68,7 +70,7 @@ PIECE_KEYS = {
     "state_changes": ("by", "op", "file", "path", "value", "reason", "match"),
 }
 KNOWLEDGE_ITEM_KEYS = ("belief", "about", "source", "confidence", "via", "fact", "event", "limit", "secret", "accurate", "domain",
-                       "sealed")
+                       "sealed", "reach")
 PIECE_KEY_MEANT = {"facts": {"source": "by"}}  # o nome que o Mestre usou e o que ele quis (klein: o source dos fatos = quem o fixou)
 
 
@@ -216,6 +218,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _routine_training(c, turn, rep)
     _check_scene_training(c, turn, rep)
     original_docs = _apply_ops(c, turn, rep, perms)
+    opt_in.decide_local_time(c, turn, original_docs)  # pelo lugar do PC no começo do turno (world.json:local_time)
     _check_roll_refs(c, turn, rep)
     _check_death_saves(c, turn, rep, original_docs)
     _check_asleep(c, turn, rep, original_docs)
@@ -253,6 +256,9 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     genealogy.check(c, turn, rep, original_docs)
     festival.check(c, turn, rep, original_docs)
     _check_file_invariants(c, turn, rep, original_docs)
+    opt_in.check_rerolls(c, turn, rep)  # a Sorte: rerrolagem só do PC e na cota do dia (checks.json:rerolls_by_attribute)
+    opt_in.check_bets(c, turn, rep)  # o jogo da casa paga ou cobra o líquido (economy.json:house_games)
+    opt_in.check_public(c, turn, rep)  # o post público leva a faixa do dado (social.json:public_reach)
 
     # tempo (o relógio do fim do turno data eventos e conhecimento)
     cal = u.calendar()
@@ -262,8 +268,10 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     if minutes < 0:
         rep.error("TIME_BACKWARDS", "advance_minutes negativo")
         minutes = 0
-    clock_after = cal_mod.advance(cal, clock_before, minutes) if minutes else clock_before
-    if minutes:
+    world_min = opt_in.turn_world_minutes(turn) if minutes else 0  # no lugar de tempo rápido, o mundo anda menos
+    opt_in.stage_local_clock(c, turn)
+    clock_after = cal_mod.advance(cal, clock_before, world_min) if world_min else clock_before
+    if world_min:
         c.stage("world/clock.json", clock_after)
     end_abs = int(clock_after["absolute_day"])
     external.check_turn(c, turn, rep, end_abs > start_abs)  # cena externa aberta: o mundo para (EXTERNAL_SCOPE)
@@ -312,6 +320,10 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
         event_ids.extend(tick_ids)
         k_ids += _apply_knowledge(c, tick["knowledge"], rep, turn, end_abs, [])
         turn["world_tick"] = {"from_day": start_abs, "to_day": end_abs, "report": tick["report"], "pending": tick["pending"], "events": tick_ids}
+    board_lines: list[str] = []
+    opt_in.daily_tables(c, start_abs, end_abs, board_lines)  # o fundo do dia, em todo turno (world.json:daily_tables)
+    if board_lines:
+        turn.setdefault("world_tick", {"from_day": start_abs, "to_day": end_abs, "report": [], "pending": [], "events": []})["report"] += board_lines
     per_day = int(cal["minutes_per_day"])
     pending = recovery_due(c, minutes, per_day, original_docs) if rested(turn, per_day) else []  # o descanso, não a data
 
@@ -810,7 +822,9 @@ def _routine_training(c: Campaign, turn: dict, rep: Report) -> None:
     clock = c.load("world/clock.json")
     minutes = max(0, int((turn.get("time") or {}).get("advance_minutes", 0) or 0))
     start = int(clock["absolute_day"])
-    end = int(cal_mod.advance(c.universe.calendar(), clock, minutes)["absolute_day"]) if minutes else start
+    from .opt_in import world_minutes
+
+    end = int(cal_mod.advance(c.universe.calendar(), clock, world_minutes(c, minutes))["absolute_day"]) if minutes else start
     explicit = {(o.get("file"), o.get("path")) for o in ops}
     if end == start and not any(str(path).startswith("training.") for _, path in explicit):
         return

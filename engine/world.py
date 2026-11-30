@@ -16,6 +16,7 @@ import json
 import re
 
 from . import calendar as cal_mod
+from . import opt_in
 from . import rules as R
 from .campaign import Campaign
 from .domain import fame_records
@@ -1348,9 +1349,16 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
     if tchanged:
         c.stage("threads.json", threads)
 
+    # o que só o universo liga (opt_in, a regra world.json do universo): o relógio do lugar e o agendado que volta
+    opt_in.advance_place_clocks(c, end_abs, events, report, pending, consequences, _advance)
+
     # eventos agendados
     ws = c.load_copy("agent_state/world.json", {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []})
+    opt_in.recurring(c, ws, start_abs, end_abs, report)
+    before_rec = {s.get("id") for s in ws.get("scheduled", []) if s.get("recurring") and s.get("status") == "done"}
     _fire_scheduled(c, ws, end_abs, int(end_clock.get("minute", 0)), events, report, pending)
+    pending += opt_in.recurring_pending(c, [s["recurring"] for s in ws.get("scheduled", [])
+                                            if s.get("recurring") and s.get("status") == "done" and s.get("id") not in before_rec])
     for consequence in consequences:
         if not any(s.get("id") == consequence["id"] for s in ws.setdefault("scheduled", [])):
             ws["scheduled"].append(consequence)

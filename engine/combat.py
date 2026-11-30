@@ -492,7 +492,12 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             mode = _with_dis(mode)
         hit = _engine_roll(c, f"1d20{hit_mod:+d}", f"ataque em {target}", turn, attacker, rng, mode)
         natural = hit.pop("_natural")
-        degree = R.degree(u, hit["total"], ac, natural)
+        from .opt_in import crit_from  # a Sorte do PC alarga o crítico (checks.json:critical_by_attribute; sem ela, 20)
+
+        cf = crit_from(c, att if attacker == c.meta.get("player_character") else None)
+        degree = R.degree(u, hit["total"], ac, natural, cf)
+        if cf != 20:
+            hit["crit_from"] = cf
         hit.update({"dc": ac, "dc_basis": f"CA de {target} (ficha)", "margin": hit["total"] - ac, "degree": degree})
     hit.update({"attack": True, "provenance": " · ".join(prov)})
     records.append(hit)

@@ -626,6 +626,38 @@ def cmd_roll(args) -> int:
     return _out(args, True, res, res["line"])
 
 
+def cmd_reach(args) -> int:
+    from . import opt_in
+
+    c = Campaign.open(args.campaign)
+    res = opt_in.reach_band(c, args.poster, args.rank, args.origin, turn=args.turn)
+    return _out(args, True, res, res["line"])
+
+
+def cmd_reroll(args) -> int:
+    from . import opt_in
+
+    c = Campaign.open(args.campaign)
+    res = opt_in.run_reroll(c, args.turn, args.roll)
+    return _out(args, True, res, res["line"])
+
+
+def cmd_bet(args) -> int:
+    from . import opt_in
+
+    c = Campaign.open(args.campaign)
+    res = opt_in.run_bet(c, args.actor, args.game, args.stake, turn=args.turn)
+    return _out(args, True, res, res["line"])
+
+
+def cmd_board(args) -> int:
+    from . import opt_in
+
+    c = Campaign.open(args.campaign)
+    text = opt_in.board_text(c, args.table)
+    return _out(args, True, c.load("world/board.json", {}), text)
+
+
 def cmd_crowd(args) -> int:
     c = Campaign.open(args.campaign)
     res = checks.run_crowd(c, args.local, args.pede, incentive=args.incentivo, reach=args.alcance, who=args.quem, turn=args.turn,
@@ -1061,6 +1093,26 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--why", help="fato do mundo que o estado não tem: a base da faixa (o que está gravado, por que esse dado)")
     sp.add_argument("--turn")
     sp.add_argument("--pool", action="store_true")
+
+    sp = add("reach", cmd_reach, "alcance do post público: faixa pela fama, rank do fato e dado (social.json:public_reach)")
+    sp.add_argument("campaign")
+    sp.add_argument("--poster", required=True, help="quem posta (o PC pela fama; o NPC pela profile.public_band)")
+    sp.add_argument("--rank", required=True, help="o rank do fato postado")
+    sp.add_argument("--origin", required=True, help="o local de onde sai o post")
+    sp.add_argument("--turn")
+    sp = add("reroll", cmd_reroll, "o PC rola de novo um dado dele no turno (checks.json:rerolls_by_attribute)")
+    sp.add_argument("campaign")
+    sp.add_argument("--turn", required=True)
+    sp.add_argument("--roll", required=True, help="o id da rolagem (r<n>)")
+    sp = add("bet", cmd_bet, "aposta contra a casa (economy.json:house_games)")
+    sp.add_argument("campaign")
+    sp.add_argument("--actor", required=True)
+    sp.add_argument("--game", required=True)
+    sp.add_argument("--stake", required=True, type=int)
+    sp.add_argument("--turn")
+    sp = add("board", cmd_board, "o fundo do dia gerado por tabela (world.json:daily_tables)")
+    sp.add_argument("campaign")
+    sp.add_argument("--table")
 
     sp = add("crowd", cmd_crowd, "quantos respondem a um chamado público, na escala da população (rules/social.json#recruitment_call)")
     sp.add_argument("campaign")

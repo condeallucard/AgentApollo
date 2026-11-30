@@ -42,7 +42,14 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
             rep.error("ROLL_MATH", f"{where}: total {roll['total']} ≠ {kept} + {mod}")
         if roll.get("dc") is not None and roll.get("degree"):
             natural = kept if roll.get("formula", "").lower().startswith(("1d20", "d20")) else None
-            expected = R.degree(u, int(roll["total"]), int(roll["dc"]), natural)
+            cf = int(roll.get("crit_from", 20))
+            if cf != 20:  # o crítico alargado é o da ficha do PC, pela regra do universo (checks.json:critical_by_attribute)
+                from .opt_in import crit_from
+
+                if cf != crit_from(c, c.character(roll.get("actor") or "")):
+                    rep.error("ROLL_DEGREE", f"{where}: crítico a partir de {cf} não é o da ficha de {roll.get('actor')} "
+                                             f"(checks.json:critical_by_attribute)")
+            expected = R.degree(u, int(roll["total"]), int(roll["dc"]), natural, cf)
             if expected != roll["degree"]:
                 rep.error("ROLL_DEGREE", f"{where}: grau '{roll['degree']}' ≠ '{expected}' pelas regras")
         if src == "engine":

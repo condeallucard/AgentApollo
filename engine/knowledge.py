@@ -24,6 +24,8 @@ def holder_kind(holder: str) -> str:
         return "faction"
     if holder.startswith("_group_"):
         return "group"
+    if holder == "_public":  # o portador público com faixa de alcance (opt_in, social.json:public_reach)
+        return "public"
     return "entity"
 
 
@@ -41,6 +43,8 @@ def holder_valid(c: Campaign, holder: str) -> bool:
         return c.faction(holder[len("_faction_") :]) is not None
     if kind == "group":
         return group_ok(c, c.load(holder_path(holder), {}).get("group"))
+    if kind == "public":
+        return bool(c.universe.rules("social").get("public_reach"))
     return c.character(holder) is not None
 
 
@@ -66,12 +70,16 @@ def sources_for(c: Campaign, character_id: str) -> list[str]:
 
 
 def knowledge_of(c: Campaign, character_id: str) -> list[dict]:
+    from .opt_in import PUBLIC, public_items
+
     out = []
     for holder in sources_for(c, character_id):
         for item in own_items(c, holder):
             rec = dict(item)
             rec["_holder"] = holder
             out.append(rec)
+    for item in public_items(c, character_id):  # o público só até onde a faixa chega, ou a quem tem vínculo com quem postou
+        out.append({**item, "_holder": PUBLIC})
     return out
 
 

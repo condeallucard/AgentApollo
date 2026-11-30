@@ -15,6 +15,7 @@ from . import calendar as cal_mod
 from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError, Report
+from . import opt_in
 from .knowledge import CONFIDENCE, SOURCES, holder_kind, holder_valid
 from .outside_powers import trait_issues
 from .sm_rules import validate_sm
@@ -315,6 +316,8 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             rep.error("SCHEMA", f"money.copper deve ser inteiro ({c.universe.money_label})", where)
         elif money < 0:
             rep.error("MONEY_NEGATIVE", "dinheiro negativo", where)
+        opt_in.check_money(c, ch, rep, where)  # a segunda carteira (economy.json:extra_currencies)
+        opt_in.check_levels(c, ch, rep, where)  # nível, pontos e teto (progression.json:levels, attributes.json:ceiling)
         ab = ch.get("abilities", {})
         for disc, rank in (ab.get("disciplines") or {}).items():
             if not _rank_ok(c, rank):
@@ -945,6 +948,7 @@ def _validate_events(c: Campaign, rep: Report) -> None:
 
 
 def _validate_locations(c: Campaign, rep: Report) -> None:
+    opt_in.check_locations(c, rep)  # tempo rápido e relógio de lugar só nos tipos do universo (a regra world.json do universo)
     for rel in c.listdir("world/locations"):
         priv = (c.load(rel, {}) or {}).get("private_to", [])  # rules/social.json#scene_cast.private (recado nº 26)
         if not isinstance(priv, list) or any(not c.character(str(x)) for x in priv):

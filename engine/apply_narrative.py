@@ -354,7 +354,9 @@ def _check_skip_past_desire(c: Campaign, turn: dict, rep: Report) -> None:
 def _check_skip_flows(c: Campaign, turn: dict, rep: Report) -> None:
     """Turno que anda 1+ dia processa todos os fluxos (gm/time_and_world.md, Time skip; decisão do autor, 2026-10-31)."""
     per_day = int(c.universe.calendar()["minutes_per_day"])
-    days = int((turn.get("time") or {}).get("advance_minutes", 0) or 0) // per_day
+    from .opt_in import turn_world_minutes  # dentro do lugar de tempo rápido, o mundo anda menos (world.json:local_time)
+
+    days = turn_world_minutes(turn) // per_day
     if not days or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):
         return
     touched = {(o.get("file"), str(o.get("path") or "")) for o in turn.get("state_changes") or []}
@@ -492,7 +494,9 @@ def _check_menu_day(c: Campaign, turn: dict, rep: Report) -> None:
             rep.error("MENU_DAY", f"menu --day {day}: não é opção do menu (1 a {len(options)})")
         return
     start = int((turn.get("clock_before") or c.clock).get("minute", 0) or 0)
-    ends_today = start + int((turn.get("time") or {}).get("advance_minutes", 0) or 0) < int(c.universe.calendar()["minutes_per_day"])
+    from .opt_in import turn_world_minutes
+
+    ends_today = start + turn_world_minutes(turn) < int(c.universe.calendar()["minutes_per_day"])
     n = long_day_turn(c)
     if n and ends_today and not str(menu.get("day_skip") or "").strip():
         rep.error("MENU_DAY", f"{n}º turno de jogo no mesmo dia: o menu traz uma opção que vira o dia (dormir, viajar, a semana de "

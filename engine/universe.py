@@ -80,6 +80,12 @@ class Universe:
             self._rules[name] = data
         return self._rules[name]
 
+    def optional_rules(self, name: str) -> dict:
+        """A regra que só um universo traz (Demiurgus, Solo Leveling): sem o arquivo em nenhuma camada, {} e nada liga."""
+        if not any((d / f"{name}.json").exists() for d in self.rule_dirs()):
+            return {}
+        return self.rules(name)
+
     @property
     def ranks(self) -> list[str]:
         return list(self.rules("ranks")["order"])

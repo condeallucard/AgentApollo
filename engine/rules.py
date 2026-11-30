@@ -58,7 +58,8 @@ def social_dc(u: Universe, category: str, value: int | None = None) -> int:
     return int(value)
 
 
-def degree(u: Universe, total: int, dc: int, natural: int | None = None) -> str:
+def degree(u: Universe, total: int, dc: int, natural: int | None = None, crit_from: int = 20) -> str:
+    """``crit_from``: o natural a partir do qual o d20 sobe um grau (20; menos só pela regra do universo, opt_in.crit_from)."""
     d = u.rules("checks")["degrees"]
     names = d["names"]  # [critical_failure, failure, success, critical_success]
     margin = int(total) - int(dc)
@@ -72,7 +73,7 @@ def degree(u: Universe, total: int, dc: int, natural: int | None = None) -> str:
         idx = 0
     else:
         idx = 1
-    if natural == 20:
+    if natural is not None and natural != 1 and natural >= min(20, int(crit_from)):
         idx = min(3, idx + int(d["natural_20"]))
     elif natural == 1:
         idx = max(0, idx + int(d["natural_1"]))

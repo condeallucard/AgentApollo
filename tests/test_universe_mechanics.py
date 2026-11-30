@@ -392,5 +392,238 @@ class WorldInstitutionsInertInMtTest(SandboxCase):
         self.assertNotIn("THREAT_REGISTRY", validate_campaign(self.c).codes())
 
 
+WORLD = {
+    "local_time": {"kinds": ["fenda"]},
+    "clocked_places": {"kinds": ["fenda"], "required": ["rank_apparent", "rank_real"]},
+    "daily_tables": [{"id": "fendas", "label": "fendas do dia", "prefix": "F", "count": "1d4+1", "weights": {"E": 70, "S": 30},
+                      "keep_days": 3}],
+    "recurring": [{"id": "grande", "label": "fenda grande", "description": "Abre uma fenda grande", "first": "1d7",
+                   "every": "1d3+4", "on_fire": "o World cria o lugar com o relógio"}],
+}
+PUBLIC = {"bands": [{"id": "bairro", "kinds": ["vila"]}, {"id": "cidade", "kinds": ["cidade"]},
+                    {"id": "nacional", "kinds": ["reino"]}, {"id": "global", "all": True}],
+          "fame_steps": [0, 30, 60, 90], "rank_shift": {"C": 1, "S": 2}, "die": "1d6", "die_shift": {"1": -1, "6": 1}}
+
+
+class OptInTest(UniverseMechanicsCase):
+    """Demiurgus, Solo Leveling leva A: os mecanismos que só o universo liga (engine/opt_in.py). Cada um reprova no
+    engine antigo (o mundo_b com a chave não muda nada) e passa no novo; o MT, sem a chave, segue igual (OptInInertTest)."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        rules = self.root / "universes" / "mundo_b" / "rules"
+        (rules / "world.json").write_text(json.dumps(WORLD), encoding="utf-8")
+        self._merge(rules / "social.json", {"public_reach": PUBLIC})
+        self._merge(rules / "progression.json", {"levels": {"points_per_level": 5, "xp": [0, 100, 300]}})
+        self._merge(rules / "attributes.json", {"ceiling": {"max": 30, "exception_max": 40, "leveled_max": 500, "rule": "teste"}})
+        self._merge(rules / "economy.json", {"extra_currencies": {"ouro": {"label": "ouro"}},
+                                             "house_games": {"roleta": {"name": "Roleta", "win_pct": 47, "payout": 1}}})
+        self._merge(rules / "checks.json", {"critical_by_attribute": {"attribute": "CAR", "bands": [{"min": 10, "natural": 15}], "floor": 15},
+                                            "rerolls_by_attribute": {"attribute": "CAR", "bands": [{"min": 10, "per_day": 1}]}})
+        clear_cache()
+        self.c = self.reopen()
+
+    def place(self, lid: str, **fields) -> None:
+        d = self.root / "campaigns" / "teste" / "world" / "locations"
+        (d / f"{lid}.json").write_text(json.dumps({"id": lid, "name": lid, "parent": "loc_vila", **fields}), encoding="utf-8")
+        self.c = self.reopen()
+
+    def test_local_time_moves_the_world_an_hour_per_inner_day(self):
+        """T-014: dentro da fenda (razão 24), 1 dia de dentro anda 1 hora no mundo; o relógio de dentro anda o dia."""
+        self.place("loc_fenda", kind="fenda", time_ratio=24)
+        self.edit(PC, lambda ch: ch.update(location="loc_fenda"))
+        day, minute = self.c.today(), self.c.clock["minute"]
+        self.play(time={"advance_minutes": 1440}, scene={"location": "loc_fenda", "present": [PC]})
+        c = self.reopen()
+        self.assertEqual((c.today(), c.clock["minute"]), (day, minute + 60))
+        self.assertEqual(c.load("world/locations/loc_fenda.json")["local_clock"]["minutes"], 1440)
+        # quem sai no turno anda o turno pelo lugar de onde partiu (o 🕰️ do turn new mostra o mesmo)
+        self.play(time={"advance_minutes": 240}, scene={"location": "loc_vila", "present": [PC]},
+                  state_changes=[{"by": "gm", "op": "set", "file": f"entities/characters/{PC}.json", "path": "location", "value": "loc_vila"}])
+        self.assertEqual(self.reopen().clock["minute"], minute + 70)
+
+    def test_place_clock_fills_and_breaks(self):
+        """T-010: o relógio do lugar enche pela cadência; cheio, evento e consequência devida; a verdade vem na criação."""
+        from engine.validate import validate_campaign
+        today = self.c.today()
+        self.place("loc_fenda", kind="fenda", rank_apparent="C", rank_real="B",
+                   clock={"name": "ruptura", "segments": 3, "filled": 0, "cadence_days": 1, "next_tick_day": today + 1,
+                          "on_complete": "os monstros saem"})
+        self.play(time={"advance_minutes": 3 * 1440})
+        c = self.reopen()
+        self.assertEqual(c.load("world/locations/loc_fenda.json")["clock"]["status"], "complete")
+        self.assertTrue(any(s.get("consequence_of") == "loc_fenda" for s in c.load("agent_state/world.json")["scheduled"]))
+        self.place("loc_fenda2", kind="fenda", clock={"segments": 3, "filled": 0})
+        self.assertIn("PLACE_FIELDS", validate_campaign(self.reopen()).codes())
+
+    def test_daily_table_fills_the_board_by_the_seed(self):
+        """T-011: cada dia ganha 2–5 do fundo pela semente; o que passa de keep_days sai."""
+        from engine import opt_in
+        self.play()  # a lista existe antes de o PC olhar: o primeiro turno, sem virar o dia, já traz o dia de hoje
+        self.assertEqual({r["day"] for r in self.load("world/board.json")["fendas"]}, {self.c.today()})
+        self.play(time={"advance_minutes": 5 * 1440})
+        board = self.load("world/board.json")["fendas"]
+        days = sorted({r["day"] for r in board})
+        self.assertEqual(days, [self.reopen().today() - 2, self.c.today() - 1, self.c.today()])
+        for d in days:
+            self.assertTrue(2 <= sum(1 for r in board if r["day"] == d) <= 5)
+        self.assertIn("fendas do dia", opt_in.board_text(self.reopen()))
+
+    def test_recurring_draws_the_next_interval(self):
+        """T-012: o primeiro em 1d7, cada próximo 1d3+4 depois do anterior; o vencido dispara, o último espera."""
+        start = self.c.today()
+        self.play(time={"advance_minutes": 25 * 1440})
+        sched = sorted((s for s in self.load("agent_state/world.json")["scheduled"] if s.get("recurring") == "grande"),
+                       key=lambda s: s["day"])
+        self.assertTrue(1 <= sched[0]["day"] - start <= 7)
+        self.assertTrue(all(5 <= b["day"] - a["day"] <= 7 for a, b in zip(sched, sched[1:])))
+        self.assertEqual(sched[-1]["status"], "pending")
+        self.assertTrue(sched[-1]["day"] > start + 25)
+        self.assertTrue(all(s["status"] == "done" for s in sched[:-1]))
+
+    def test_public_post_reaches_by_band_or_tie(self):
+        """T-003: o post na faixa 'cidade' chega a quem está na cidade e a quem tem vínculo com quem postou, nunca ao resto."""
+        from engine import opt_in
+        from engine.apply import apply_turn
+        from engine.knowledge import knowledge_ids
+        tid = self.propose()
+        res = opt_in.reach_band(self.c, PC, "C", "loc_vila", turn=tid, rng=lambda s: 3)  # renome 0 → bairro, C +1 → cidade
+        self.assertEqual(res["roll"]["reach"]["band"], "cidade")
+        t = self.load(f"turns/{tid}.json")
+        t["knowledge_changes"] = [{"holder": "_public", "item": {"belief": "Ana fechou a fenda C sozinha", "source": "document",
+                                                                 "reach": {"roll": "r1", "band": "cidade"}}}]
+        self.c.write_now(f"turns/{tid}.json", t)
+        apply_turn(self.reopen(), tid)
+        c = self.reopen()
+        kid = c.load("knowledge/_public.json")["items"][0]["id"]
+        self.assertIn(kid, knowledge_ids(c, "npc_bruno"))  # na vila, dentro de Roa
+        self.assertNotIn(kid, knowledge_ids(c, "npc_davi"))  # em Ars
+        (self.root / "campaigns" / "teste" / "relationships" / "npc_davi.json").write_text(
+            json.dumps({"from": "npc_davi", "edges": [{"to": PC, "bond": 1}]}), encoding="utf-8")
+        self.assertIn(kid, knowledge_ids(self.reopen(), "npc_davi"))  # o vínculo vê fora da faixa
+        self.assert_refused("PUBLIC_REACH", knowledge_changes=[
+            {"holder": "_public", "item": {"belief": "x", "source": "document", "reach": {"band": "global"}}}])
+        tid = self.propose()
+        with self.assertRaises(EngineError) as ctx:  # o NPC posta pelo rank da ficha, e a tabela tem de dizer a faixa dele
+            opt_in.reach_band(self.reopen(), "npc_bruno", "C", "loc_vila", turn=tid, rng=lambda s: 3)
+        self.assertEqual(ctx.exception.code, "PUBLIC_NPC_BAND")
+        with self.assertRaises(EngineError) as ctx:  # a sorte nunca mexe em quem sabe
+            opt_in.reach_band(self.c, PC, "C", "loc_vila", turn=tid, rng=lambda s: 3)
+            opt_in.run_reroll(self.c, tid, "r1", rng=lambda s: 6)
+        self.assertEqual(ctx.exception.code, "REROLL_KIND")
+
+    def test_second_wallet_is_declared(self):
+        """T-023: money.ouro só com a carteira declarada, inteira e nunca negativa."""
+        from engine.validate import validate_campaign
+        self.edit(PC, lambda ch: ch["money"].update(ouro=-5))
+        self.assertIn("MONEY_NEGATIVE", validate_campaign(self.c).codes())
+        self.edit(PC, lambda ch: ch["money"].update(ouro=10, prata=3))
+        codes = validate_campaign(self.c).codes()
+        self.assertIn("MONEY_KEY", codes)
+        self.assertNotIn("MONEY_NEGATIVE", codes)
+
+    def test_levels_close_the_points_and_the_ceiling(self):
+        """T-024: pontos gastos + livres = 5 × (nível − 1) + extra; acima de 30 só quem tem nível (ou a exceção com porquê)."""
+        from engine.validate import validate_campaign
+        base = dict(self.char()["stats"]["attributes"])
+
+        def lv(ch, level, unspent, bump=0, extra=0):
+            ch["stats"].update(level=level, attributes_base=dict(base), points={"unspent": unspent, "extra": extra})
+            ch["stats"]["attributes"]["FOR"] = base["FOR"] + bump
+        self.edit(PC, lambda ch: lv(ch, 3, 6, bump=4))
+        self.assertNotIn("LEVEL_POINTS", validate_campaign(self.c).codes())
+        self.edit(PC, lambda ch: lv(ch, 3, 7, bump=4))
+        self.assertIn("LEVEL_POINTS", validate_campaign(self.c).codes())
+        self.edit(PC, lambda ch: lv(ch, 9, 8, bump=35, extra=3))  # FOR 43: quem tem nível passa de 30
+        codes = validate_campaign(self.c).codes()
+        self.assertNotIn("ATTRIBUTE_CEILING", codes)
+        self.assertNotIn("LEVEL_POINTS", codes)
+        self.edit("npc_bruno", lambda ch: ch["stats"]["attributes"].update(FOR=33))
+        self.assertIn("ATTRIBUTE_CEILING", validate_campaign(self.c).codes())
+        self.edit("npc_bruno", lambda ch: ch["stats"].update(ceiling={"max": 35, "why": "Monarca (teste)"}))
+        self.assertNotIn("ATTRIBUTE_CEILING", validate_campaign(self.c).codes())
+
+    def test_luck_widens_the_pc_crit_and_rerolls_once_a_day(self):
+        """T-027: o natural 16 do PC sobe um grau com o crítico a partir de 15; o do NPC não; uma rerrolagem por dia."""
+        from engine import opt_in
+        from engine.apply import ValidationFailed, apply_turn
+        tid = self.propose()
+        r = run_check(self.c, PC, "INT", "25", purpose="teste", turn=tid, rng=lambda s: 16)
+        self.assertEqual((r["roll"]["degree"], r["roll"]["crit_from"]), ("success", 15))  # falha + crítico = sucesso
+        r = run_check(self.c, "npc_bruno", "INT", "25", purpose="teste", turn=tid, rng=lambda s: 16)
+        self.assertEqual(r["roll"]["degree"], "failure")
+        opt_in.run_reroll(self.c, tid, "r1", rng=lambda s: 20)
+        with self.assertRaises(EngineError):
+            opt_in.run_reroll(self.c, tid, "r1", rng=lambda s: 20)  # a mesma duas vezes
+        apply_turn(self.reopen(), tid)
+        tid = self.propose()
+        run_check(self.reopen(), PC, "INT", "25", purpose="teste", turn=tid, rng=lambda s: 2)
+        with self.assertRaises(EngineError) as ctx:  # a cota do dia acabou: recusa antes do dado
+            opt_in.run_reroll(self.c, tid, "r1", rng=lambda s: 2)
+        self.assertEqual(ctx.exception.code, "REROLL_LIMIT")
+        t = self.load(f"turns/{tid}.json")  # e o turno que traz a rerrolagem a mais à mão o apply recusa
+        t["rolls"].append(dict(t["rolls"][0], id="r2", reroll_of="r1"))
+        self.c.write_now(f"turns/{tid}.json", t)
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), tid)
+        self.assertIn("REROLL_LIMIT", ctx.exception.report.codes())
+
+    def test_house_game_pays_the_net(self):
+        """T-033: d100 ≤ 47 ganha o valor apostado; a operação do dinheiro é a do líquido, com aposta:<r>."""
+        from engine import opt_in
+        from engine.apply import ValidationFailed, apply_turn
+        self.edit(PC, lambda ch: ch["money"].update(copper=1000))
+        tid = self.propose()
+        res = opt_in.run_bet(self.c, PC, "roleta", 200, turn=tid, rng=lambda s: 30)
+        self.assertEqual(res["roll"]["bet"]["net"], 200)
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), tid)
+        self.assertIn("BET_UNPAID", ctx.exception.report.codes())
+        t = self.load(f"turns/{tid}.json")
+        t["state_changes"] = [{"by": "rules", "op": "inc", "file": f"entities/characters/{PC}.json", "path": "money.copper",
+                               "value": 200, "reason": "aposta:r1"}]
+        self.c.write_now(f"turns/{tid}.json", t)
+        apply_turn(self.reopen(), tid)
+        self.assertEqual(self.char()["money"]["copper"], 1200)
+
+    def test_faction_fame_and_world_region_are_data(self):
+        """T-006 (pesquisa_dev): a fama do nome da guilda (names.<nome>, guild.alias) numa região que é a raiz do mundo já
+        passa sem código: é dado do universo."""
+        from engine.validate import validate_campaign
+        self.edit(PC, lambda ch: ch.setdefault("guild", {}).update(alias="Os Teste"))
+        top = self.c.location_chain("loc_vila")[-1]
+        p = self.root / "campaigns" / "teste" / "world" / "fame.json"
+        p.write_text(json.dumps({"regions": {}, "names": {"Os Teste": {"regions": {top: {"renome": 5, "reputacao": 50}}}}}),
+                     encoding="utf-8")
+        codes = validate_campaign(self.reopen()).codes()
+        self.assertNotIn("REF", codes)
+        self.assertNotIn("FAME_RANGE", codes)
+
+
+class OptInInertTest(SandboxCase):
+    """O MT não declara nenhuma das chaves: os mesmos campos ali são recusados, e o tick não gera nada."""
+
+    def test_mt_refuses_the_fields_and_generates_nothing(self):
+        from engine.validate import validate_campaign
+        d = self.root / "campaigns" / "teste" / "world" / "locations"
+        (d / "loc_x.json").write_text(json.dumps({"id": "loc_x", "name": "x", "kind": "vila", "parent": "loc_vila", "time_ratio": 24,
+                                                  "clock": {"segments": 1}}), encoding="utf-8")
+        p = self.root / "campaigns" / "teste" / "entities" / "characters" / f"{PC}.json"
+        ch = json.loads(p.read_text(encoding="utf-8"))
+        ch["money"]["ouro"] = 1
+        ch["stats"]["level"] = 2
+        p.write_text(json.dumps(ch, ensure_ascii=False), encoding="utf-8")
+        codes = validate_campaign(self.reopen()).codes()
+        for code in ("LOCAL_TIME_KIND", "PLACE_CLOCK_KIND", "MONEY_KEY", "LEVEL_UNDECLARED"):
+            self.assertIn(code, codes)
+        (d / "loc_x.json").unlink()
+        ch["money"].pop("ouro")
+        ch["stats"].pop("level")
+        p.write_text(json.dumps(ch, ensure_ascii=False), encoding="utf-8")
+        self.play(self.reopen(), time={"advance_minutes": 3 * 1440})
+        self.assertIsNone(self.load("world/board.json"))
+        self.assertFalse(any(s.get("recurring") for s in self.load("agent_state/world.json")["scheduled"]))
+
+
 if __name__ == "__main__":
     unittest.main()
