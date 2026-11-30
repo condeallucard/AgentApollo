@@ -33,7 +33,7 @@ from .apply_base import DEFAULT_SCENE, _reasons_for, turn_rel
 from .apply_domain import (_check_fame_and_devotion, _check_fame_due, _check_feat_marked, _check_laws, _check_population, _check_quest_card, _check_quest_scale,
                            _check_position_scope, _check_seal_transfers, _check_treasury, _check_treaties, _check_world_layers)
 from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_facts, _apply_knowledge, _apply_memory, _apply_rumors,
-                           _fulfill_scheduled, _resolve_truth_refs)
+                           _check_mystery_means, _fulfill_scheduled, _resolve_truth_refs)
 from .portrait import check_portrait_touched
 from .apply_narrative import (_check_combat_round, _check_mentions_and_content, _check_menu_day, _check_menu_edge, _check_menu_tags, _patron_id, check_consequence_lines,
                                check_desire, check_desire_body, check_interest, check_prose_tics, check_taste_word, check_temperament, check_temperament_lines)
@@ -277,6 +277,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_ties(c, turn, rep, original_docs)
     f_ids, f_index = _apply_facts(c, turn, rep, end_abs)
     _resolve_truth_refs(c, rep, event_ids, f_index)
+    _check_mystery_means(c, turn, rep, original_docs)  # depois do '@f<n>': a verdade do turno já tem o id do fato
     r_ids, rumor_k, rumor_report = _apply_rumors(c, turn, rep, end_abs, event_ids)
     k_ids += _apply_knowledge(c, rumor_k, rep, turn, end_abs, [])
 

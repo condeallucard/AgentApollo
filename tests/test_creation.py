@@ -19,7 +19,8 @@ from engine.validate import validate_campaign
 
 PCF = f"entities/characters/{PC}.json"
 MYSTERY = {"question": "Quem leva as carroças pelo bosque?",
-           "truth": {"statement": "Os Eurus desviam a prata pelo bosque", "source": "@f0"},
+           "truth": {"statement": "Os Eurus desviam a prata pelo bosque", "source": "@f0",
+                     "means": [{"created": "carroças de fundo falso", "rank": "D", "who": "npc_bruno"}]},
            "revelations": [{"id": "R1", "text": "As rodas vêm carregadas de prata", "paths": ["sulco", "ferreiro", "guarda"]}],
            "open": [{"q": "Para onde vai a prata?", "link": "quem recebe a prata desvia a prata"}]}
 POWER = {"name": "Flechas Azuis", "effect": "flechas de mana pura", "discipline": "agua", "cost": "custo do rank",

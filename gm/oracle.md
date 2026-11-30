@@ -65,7 +65,8 @@ Regra: `rules/checks.json#mystery` (plano no git: `git show 88334ff:dev/plano_fi
    no mesmo turno, fio com `mystery` em `threads.json`: `question` e
    `truth.statement`, tirada por dado sobre candidatos já no estado
    (`engine roll 1dN` numa lista declarada) ou de fato gravado, com o id em
-   `truth.source` (`MYSTERY_NO_TRUTH`). Sem verdade não é mistério: é cor da
+   `truth.source` (`MYSTERY_NO_TRUTH`), e o meio em `truth.means`: id do
+   cânone ou do estado, ou o criado com rank e quem o tem (`MYSTERY_MEANS`). Sem verdade não é mistério: é cor da
    cena, e se diz assim. A resposta sai da verdade gravada, não de pedaços de oráculo.
 2. **Revelações com três caminhos.** De 3 a 5 em `revelations` (`id` R1…,
    `text`, `paths` com 3+ caminhos — pessoa, lugar, documento — ou

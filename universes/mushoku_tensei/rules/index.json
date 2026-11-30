@@ -11,7 +11,7 @@
     {"when": "crítico, falha crítica, tirou 20 ou 1 no dado, 20 natural, graus de sucesso, folga do teste, raspando, com sobra", "see": ["rules/checks.json#degrees", "rules/checks.json#margin_bands"]},
     {"when": "PC muito acima, sem dado, escala, feito casual, dois ranks acima, tarefa trivial", "see": ["rules/ranks.json#scale_resolution", "rules/attributes.json#casual_feats", "gm/dice.md \"Quando NÃO rolar\""]},
     {"when": "oráculo, pergunta que o estado não responde, fato do mundo, existe ou não", "see": ["gm/oracle.md \"Oráculo\"", "rules/checks.json#oracle"]},
-    {"when": "investigação, pista, procurar, achar, mistério, fio com verdade e revelação", "see": ["gm/oracle.md §2", "gm/oracle.md §3-A", "rules/checks.json#mystery"]},
+    {"when": "investigação, pista, procurar, achar, mistério, fio com verdade e revelação", "see": ["gm/oracle.md §2", "gm/oracle.md §3-A", "rules/checks.json#mystery", "rules/checks.json#mystery.means"]},
     {"when": "o que o NPC quer está velho, objetivo ou intenção que a história já cumpriu, ordem vencida, conferir antes de decidir, NPC_WANTS_UNCHECKED, --checked, 🔎 no 🫂", "see": ["rules/social.json#npc_in_scene.review_note", "agents/npc.md"]},
     {"when": "mesada, renda ou dinheiro do herdeiro e da família nobre, a casa paga a vida", "see": ["rules/domain.json#household"]},
     {"when": "renda, ofício, trabalho pago, fonte de dinheiro, sustento", "see": ["rules/economy.json#income_sources", "rules/economy.json#quest_rewards"]},

@@ -454,6 +454,40 @@ def _resolve_truth_refs(c: Campaign, rep: Report, event_ids: list[str], fact_ids
         c.stage("threads.json", data)
 
 
+def _means_problem(c: Campaign, m) -> str | None:
+    if isinstance(m, str):
+        ok = c.entity_exists(m) or m in (c.universe.rules("economy").get("items") or {})
+        return None if ok else f"'{m}' não é id do cânone, do estado nem item da tabela"
+    if not isinstance(m, dict) or not str(m.get("created") or "").strip():
+        return f"{m!r}: o meio criado é {{created, rank, who}}"
+    if m.get("rank") not in c.universe.work_ranks:
+        return f"{m['created']}: rank '{m.get('rank')}' fora de {c.universe.work_ranks} (o rank do efeito)"
+    if not c.entity_exists(str(m.get("who") or "")):
+        return f"{m['created']}: who '{m.get('who')}' não existe (quem tem o rank ou vendeu)"
+    return None
+
+
+def _check_mystery_means(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """A verdade nova do mistério diz o meio com fonte (rules/checks.json#mystery.means; Demiurgus T-020)."""
+    from . import rules as R
+    if "threads.json" not in originals or not R.mystery_rules(c.universe).get("means"):
+        return
+    before = {t.get("id"): t for t in (originals["threads.json"] or {}).get("threads", []) or []}
+    for t in c.load("threads.json", {"threads": []}).get("threads", []) or []:
+        truth = (t.get("mystery") or {}).get("truth") if isinstance(t.get("mystery"), dict) else None
+        if not isinstance(truth, dict) or not truth.get("statement"):
+            continue
+        old = ((before.get(t.get("id")) or {}).get("mystery") or {}).get("truth") or {}
+        if (old.get("statement"), old.get("means")) == (truth.get("statement"), truth.get("means")):
+            continue
+        means = truth.get("means") if isinstance(truth.get("means"), list) else []
+        bad = [p for p in map(lambda m: _means_problem(c, m), means) if p]
+        if not means or bad:
+            rep.error("MYSTERY_MEANS", f"fio {t.get('id')}: a verdade diz o meio em truth.means ({'; '.join(bad) or 'vazio'}): id do "
+                                       f"cânone ou do estado, item da tabela, ou {{\"created\", \"rank\", \"who\"}} com quem o tem ou "
+                                       f"vendeu (rules/checks.json#mystery.means)", "threads.json")
+
+
 def _retract_rumor(c: Campaign, rep: Report, where: str, data: dict, r: dict, turn: dict) -> None:
     """Anula um rumor que nunca deveria ter nascido (achado klein_caelwyn T000094: o retcon do T000093 não tirava o
     'Calamidade'). Só em /retcon aprovado: o rumor fica no arquivo, marcado, para de se espalhar, deixa de ser fonte

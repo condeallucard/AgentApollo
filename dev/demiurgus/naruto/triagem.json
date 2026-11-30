@@ -536,7 +536,7 @@
       "contra": "o mistério do MT já exige verdade com fonte (checks.json#mystery), mas a fonte pode ser um fato que o próprio Mestre acabou de inventar",
       "condicao": "fato que dá o MEIO de um plano contra o PC cita registro do cânone, item ou ficha do estado; objeto ou técnica que não existe no cânone nasce marcado como criado (rpg_created) e com o rank do efeito; atrair uma criatura de rank X pede quem tem rank X ou quem vendeu, com o preço da economy.json",
       "medicao": "don_asura: thread_dragao.mystery.truth = F0001 ('um mago a serviço da casa Redbat o atraiu com um cristal-isca de dragão, comprado por uma caravana'); 'cristal-isca' não existe em universes/mushoku_tensei/canon; o oráculo depois o fez mercadoria (facts.json, SIM excepcional)",
-      "estado": "decidido",
+      "estado": "feito",
       "decisao": "2026-11-26, autor: concordo",
       "testes": {
         "dois_mundos": "sim",
@@ -552,7 +552,8 @@
         "leva": "225",
         "escopo": "decisão do autor (pop-up de 2026-11-29, depois da medida): recusa MYSTERY_MEANS no ponto de uso, só no mistério; a verdade nova ou mudada leva means (registro do cânone, id do estado, ou {created, rank, who}); o mistério da don não é tocado; plano de NPC fora de mistério fica de fora (sem erro visto)",
         "medida": "1 mistério criado nas mesas (don thread_dragao, T000006), 1 com meio inventado (cristal-isca, sem registro no cânone do MT); as tramas contra o PC fora de mistério têm o meio no estado (prata do Ulf, ouro da Cassandra, mentira do Gustav); dispararia ~1 vez a cada 2 campanhas"
-      }
+      },
+      "feito": "leva 225: rules/checks.json#mystery.means (base) e MYSTERY_MEANS no apply (engine/apply_memory.py#_check_mystery_means): a verdade nova ou mudada diz o meio (id do cânone ou do estado, item da tabela, ou {created, rank, who}); o fio de antes não muda; testado numa cópia da don (o fio do dragão passa; mistério novo sem meio recusa)"
     },
     {
       "id": "T-021",

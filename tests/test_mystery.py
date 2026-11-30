@@ -56,6 +56,22 @@ class MysteryTest(SandboxCase):
     def codes(self) -> list[str]:
         return [w["code"] for w in validate_campaign(self.reopen()).warnings]
 
+    def test_truth_names_its_means(self):
+        """T-020 (autor, 26/11 e 29/11): a verdade nova diz o meio com fonte (cânone, id do estado ou o criado com rank e quem
+        o tem ou vendeu). Medido: na don, o dragão atraído por um 'cristal-isca' sem registro no cânone. O fio antigo não muda."""
+        def thread(**truth):
+            return {"id": "thread_ponte", "title": "A ponte", "nature": "aventura", "status": "active", "hook": "h",
+                    "related": [], "mystery": dict(copy.deepcopy(MYSTERY), truth={"statement": "A ponte caiu de propósito",
+                                                                                   "source": "D000001", **truth})}
+        add = lambda t: {"state_changes": [op("world", "append", "threads.json", "threads", t)]}
+        self.assert_refused("MYSTERY_MEANS", **add(thread()))
+        self.assert_refused("MYSTERY_MEANS", **add(thread(means=["npc_ninguem"])))
+        self.assert_refused("MYSTERY_MEANS", **add(thread(means=[{"created": "cristal-isca", "rank": "S", "who": "npc_ninguem"}])))
+        self.assert_refused("MYSTERY_MEANS", **add(thread(means=[{"created": "cristal-isca", "who": "npc_carla"}])))
+        self.play(**add(thread(means=["npc_carla", {"created": "serra de lâmina fina", "rank": "D", "who": "npc_carla"}])))
+        path = f"threads[id={TID}].mystery.revelations[id=R1].found"  # o fio de antes, sem means: a pista ainda anda
+        self.play(facts=[{"statement": "a horta do moleiro"}], state_changes=[op("gm", "set", "threads.json", path, "@f0")])
+
     def test_mystery_is_born_with_its_truth(self):
         """P1: sem verdade fixada por dado ou fato (truth.source D/F/E/K), o mistério não se apresenta como mistério."""
         self.assertNotIn("MYSTERY_NO_TRUTH", self.codes())
