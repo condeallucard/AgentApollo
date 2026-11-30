@@ -127,6 +127,13 @@ class WorldsDoNotCrossTest(unittest.TestCase):
             self.assertNotIn("instantaneo", node["haste"], uid)  # o MT e o Naruto nunca leem o bloco do SL
             self.assertNotIn("solo_leveling", f.as_posix(), uid)
 
+    def test_the_human_rolls_at_half_where_everyone_is_human(self):
+        """Autor 30/11: no SL e no Naruto toda NPC é humana, e a humana rola o gosto do PC com 50%; o MT fica nos 30%."""
+        from engine.universe import get_universe
+        got = {uid: get_universe(uid).rules("social")["pc_desire"]["chance"]["race_humano"]
+               for uid in ("solo_leveling", "naruto", "mushoku_tensei")}
+        self.assertEqual(got, {"solo_leveling": "incerto", "naruto": "incerto", "mushoku_tensei": "improvavel"})
+
 
 class SlTableTest(SandboxCase):
     """Uma mesa do SL: a ficha do Jogador do Sistema com nível e Sorte, o quadro dos portais, o validate verde."""

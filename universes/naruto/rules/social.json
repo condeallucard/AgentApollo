@@ -16,5 +16,9 @@
     "source": "CAN-32; world/ORDEM.md §11 (T-015)",
     "name": "Livro Bingo",
     "rule": "mantido pelas vilas: quem entra tem rank e recompensa por cabeça (ficha bingo {rank, recompensa_copper, fonte}); entra o que foi testemunhado (sobrecarga ×10 vira entrada); quem lê é shinobi de vila e caçador"
+  },
+  "pc_desire": {
+    "chance": {"race_humano": "incerto"},
+    "chance_note": "no Naruto toda NPC é humana: a humana rola com 50% (incerto), a frequência de uma rua mista do MT; vale no 💗 do corpo e no dado do gosto do PC (#npc_temperament.pc_likes). Decisão do autor, 2026-11-30 (pop-up: 'aplicar isso no Naruto também. Só o MT fica igual')"
   }
 }
