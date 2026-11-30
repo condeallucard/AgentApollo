@@ -90,8 +90,7 @@ pode reagir ao que não viu acontecer.
 | **Tensão** | combate comum, negociação dura, infiltração | ritmo curto, sensorial, consequência a cada troca, 3–5 parágrafos |
 | **Épico** (obrigatório nos marcos) | liberação de poder, duelo de elite, feitiço-lenda, coroação | 5–8 parágrafos; o mundo reage; testemunhas; o nome em destaque; uma batida de silêncio no fim |
 
-As faixas de parágrafos são piso e ritmo típico, não teto: cena de
-diálogo abre um parágrafo por fala e passa da faixa sem erro (§2).
+As faixas de parágrafos são piso e ritmo típico, não teto (§2).
 
 ### Decupagem do registro épico ("episódio de anime")
 1. o instante antes; 2. o canto/nome (ou, no silencioso, o mundo mudando

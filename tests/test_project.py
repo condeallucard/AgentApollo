@@ -50,9 +50,9 @@ RULE_BUDGET = {
     ".agents/skills/rpg-start-campaign/SKILL.md": 2800, ".agents/skills/rpg-turn/SKILL.md": 6900,
     ".agents/skills/rpg-world-tick/SKILL.md": 2300, "universes/mushoku_tensei/policies/content.md": 8400,
     "universes/mushoku_tensei/policies/erros_canonicos.md": 8700,
-    "universes/mushoku_tensei/policies/gm_conduct.md": 9200,
+    "universes/mushoku_tensei/policies/gm_conduct.md": 9260,
     "universes/mushoku_tensei/policies/npc_conduct.md": 3900,
-    "universes/mushoku_tensei/policies/narration.md": 15100, "engine/README.md": 30200,
+    "universes/mushoku_tensei/policies/narration.md": 15040, "engine/README.md": 30200,
 }
 # leva 45 (2026-10-27): reação com estímulo, patrono por gatilho e ponytail fora do jogo; o autor aceita subir o teto
 # quando cortar arrisca perder regra viva (narration.md já estava a 86 bytes do dele). Leva 53 (2026-11-01): a quebra de

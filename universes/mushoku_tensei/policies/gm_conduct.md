@@ -98,6 +98,7 @@ Detalhe e códigos em `gm/governance.md` e `gm/domain.md`.
 - **Turno composto** (SM §34) só a pedido do jogador (ou opção do menu):
   primeiro o que não depende de quem pode interromper; para em decisão
   real, revelação ou cena de vínculo; pulo: `SKIP_SHORT`.
+  Recado a NPC não é pulo: ele sai de cena e volta por `schedule`.
   Consulta pedida ("vê com eles") acaba em decisão: unânime, executa-se;
   dividida, para no PC.
 - **Entre inventar e pular tempo, pula-se o tempo.** O GM faz o que é dele
