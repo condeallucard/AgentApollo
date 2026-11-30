@@ -73,9 +73,11 @@
     "medida": "—",
     "gosto": "não"
    },
-   "revisao": null,
+   "revisao": "engine feito; o NPC que posta pela fama do rank da ficha (npc_rank_path + npc_band_by_rank, achado da revisão: o NPC não tem conta de fama); a leva B põe as faixas e os números (provisional)",
    "plano": "engine: portador 'publico' com campo de faixa em knowledge/ e a consulta no knows; teste que reprova (NPC fora da faixa sabe) e passa; universo: as faixas e a tabela fama×rank→faixa em rules/social.json",
-   "feito": null
+   "feito": {
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+   }
   },
   {
    "id": "T-004",
@@ -130,7 +132,7 @@
    "risco": "fama dupla virar duas verdades",
    "contra": "o MT tem fama por região",
    "condicao": "conferir se fame.json#names aceita facção e uma região 'global'; se aceita, é só dado",
-   "estado": "pesquisa_dev",
+   "estado": "feito",
    "decisao": "autor 29/11 (S3, D6)",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
@@ -139,9 +141,9 @@
     "medida": "—",
     "gosto": "não"
    },
-   "revisao": null,
+   "revisao": "pesquisa_dev resolvida: só dado",
    "plano": "grep em engine/ do que fame aceita; se precisar de código, mecanismo inerte: região global só existe se o universo a declara",
-   "feito": null
+   "feito": "leva 230 (A), sem código: a pesquisa mostrou que names.<nome da guilda> e a região raiz do mundo já passam no validate (tests/test_universe_mechanics.py#OptInTest.test_faction_fame_and_world_region_are_data); AgentApollo 886b4390, DEV fb5baca"
   },
   {
    "id": "T-007",
@@ -227,9 +229,11 @@
     "medida": "—",
     "gosto": "não"
    },
-   "revisao": null,
+   "revisao": "engine feito (world.json:clocked_places); a leva B põe os campos do portal",
    "plano": "engine: tipo de entidade declarado pelo universo com relógio (reusar os relógios do tick); teste que reprova e passa; universo: os campos",
-   "feito": null
+   "feito": {
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+   }
   },
   {
    "id": "T-011",
@@ -249,9 +253,11 @@
     "medida": "~700 portais em 23 dias; ~20 A, ~50 B",
     "gosto": "não"
    },
-   "revisao": null,
+   "revisao": "engine feito (world.json:daily_tables, board); a leva B põe a tabela de Seul",
    "plano": "engine: semeadura por tabela no tick (conferir rules/seeds.json da base antes de criar); universo: a tabela",
-   "feito": null
+   "feito": {
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+   }
   },
   {
    "id": "T-012",
@@ -271,9 +277,11 @@
     "medida": "3 a 4 na Coreia em 23 dias",
     "gosto": "não"
    },
-   "revisao": null,
+   "revisao": "engine feito (world.json:recurring); fora da Coreia pela população e a ruptura do S não lotado vão como dado na leva B (on_fire + relógio do lugar)",
    "plano": "engine: agendado recorrente com intervalo em dado (conferir o agendado do tick); universo: o intervalo e os países",
-   "feito": null
+   "feito": {
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+   }
   },
   {
    "id": "T-013",
@@ -315,9 +323,11 @@
     "medida": "—",
     "gosto": "não"
    },
-   "revisao": null,
+   "revisao": "engine feito (world.json:local_time, time_ratio): o turno conta pelo lugar do começo dele",
    "plano": "engine: relógio local de lugar declarado pelo universo (razão ×24), inerte sem dados; teste que reprova (a agenda dispara pelo tempo de dentro) e passa; universo: a razão em portals.json",
-   "feito": null
+   "feito": {
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+   }
   },
   {
    "id": "T-015",
@@ -513,9 +523,11 @@
     "medida": "—",
     "gosto": "não"
    },
-   "revisao": null,
+   "revisao": "engine feito (economy.json:extra_currencies, MONEY_KEY); o catálogo na leva B",
    "plano": "engine: universe.json declara moedas extras (ex.: money.ouro), validate e as operações de dinheiro aceitam a chave declarada; teste que reprova e passa; MT e Naruto idênticos. Universo: o catálogo (âncora aprovada: Knight Killer 2,8 mi de ouro ≈ 100 mi de won, ×10 por rank, provisional)",
-   "feito": null
+   "feito": {
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+   }
   },
   {
    "id": "T-024",
@@ -535,9 +547,11 @@
     "medida": "—",
     "gosto": "não"
    },
-   "revisao": null,
+   "revisao": "engine feito (progression.json:levels, attributes.json:ceiling); a tabela de XP na leva B",
    "plano": "engine: nível e pontos declarados pelo universo; conferir o teto de atributo no validate e nas regras da base; universo: a tabela de XP",
-   "feito": null
+   "feito": {
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+   }
   },
   {
    "id": "T-025",
@@ -601,9 +615,11 @@
     "medida": "—",
     "gosto": "Sorte é opção da sessão zero"
    },
-   "revisao": null,
+   "revisao": "engine feito (checks.json:critical_by_attribute, rerolls_by_attribute; reroll): a rerrolagem nunca no dado que já mexeu na ficha, no dano ou no que os outros sabem (REROLL_KIND)",
    "plano": "engine: faixa de crítico por atributo declarada pelo universo e a rerrolagem diária pelo engine (hoje não existem); universo: a régua e o teto",
-   "feito": null
+   "feito": {
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+   }
   },
   {
    "id": "T-028",
@@ -733,9 +749,11 @@
     "medida": "—",
     "gosto": "não"
    },
-   "revisao": null,
+   "revisao": "engine feito (economy.json:house_games; bet); o pôquer é disputa (checks.json#contests) na leva B",
    "plano": "engine: aposta como operação de dinheiro e o jogo da casa por tabela; universo: as casas e as vantagens",
-   "feito": null
+   "feito": {
+    "engine": "leva 230 (A): engine/opt_in.py, AgentApollo 886b4390, DEV fb5baca"
+   }
   },
   {
    "id": "T-034",
