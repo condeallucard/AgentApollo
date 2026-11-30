@@ -708,6 +708,19 @@ class NarrationAuditTest(SandboxCase):
                         facts=[{"statement": "O Jardim dos Doces Pecados corre de mão em mão na vila", "about": ["loc_vila"]}])
         self.assertNotIn("NAME_UNREGISTERED", {w["code"] for w in res["warnings"]})
 
+    def test_name_in_a_recorded_schedule_is_not_unregistered(self):
+        """DEV-20261129-01 (giraud T000067): 'Lene', a mentira do Aldric no texto do agendado, avisava NAME_UNREGISTERED a
+        cada 📅 do cabeçalho (16 turnos). O texto de um schedule gravado é conhecido, como fato e rumor."""
+        prose = "📍 Vila · 📅 Bruno conta na praça que o ladrão era a Lene (amanhã)\n\nA chuva engrossa.\n\n" + MENU_TXT
+        res = self.play(menu=MENU, narrative=prose, player_input="espero")
+        self.assertIn("Lene", " ".join(w["message"] for w in res["warnings"] if w["code"] == "NAME_UNREGISTERED"))
+        self.play(state_changes=[op("world", "append", "agent_state/world.json", "scheduled", {
+            "id": "SCH0009", "day": self.reopen().today() + 1, "status": "pending", "agenda": True,
+            "description": "Bruno conta na praça que o ladrão era a Lene",
+            "event": {"type": "social", "summary": "Bruno mente na praça", "location": "loc_vila", "importance": 3}})])
+        res = self.play(menu=MENU, narrative=prose, player_input="espero de novo")
+        self.assertNotIn("NAME_UNREGISTERED", {w["code"] for w in res["warnings"]})
+
     def test_portrait_family_refuses_and_chest_office_warns(self):
         """Recado nº 39 B (dante: cicatriz em 10 de 19 fichas; a aréola da curtidora 'como casca de carvalho' e da vendedora de
         cebola 'como casca de cebola roxa'): a ficha nova de famílias acima de 1/4 da mesa é recusada (PORTRAIT_COMMON); a

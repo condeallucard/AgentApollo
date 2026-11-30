@@ -348,6 +348,8 @@ def name_vocab(c: Campaign) -> tuple[set[str], set[str]]:
     said = [fixed] if isinstance(fixed, str) else list(fixed or [])
     said += [r.get("statement") for f, k in (("world/facts.json", "facts"), ("world/rumors.json", "rumors"))
              for r in (c.load(f, {}) or {}).get(k) or [] if isinstance(r, dict) and not r.get("retract")]
+    # e o texto do agendado gravado, que o 📅 do cabeçalho repete (DEV-20261129-01, giraud T000067: a Lene, mentira do Aldric)
+    said += [s.get("description") for s in (c.load("agent_state/world.json", {}) or {}).get("scheduled") or [] if isinstance(s, dict)]
     known |= {w.lower() for t in said for w in NAME.findall(str(t or ""))}
     u_known, u_lower = _universe_words(c.universe)
     known |= u_known
