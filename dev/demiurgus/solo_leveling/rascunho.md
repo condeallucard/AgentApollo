@@ -100,6 +100,100 @@ Manhwa (camada 2b, fan wikis; conferir no capítulo quando for ao universo):
   tem portais próprios, menores que os das guildas. Fontes: sportskeeda.com,
   deltiasgaming.com.
 
+Portais (pesquisa de 29/11; a wiki Fandom recusou o acesso, conferir no capítulo):
+- **Rank e medida:** E a S pela dificuldade dos monstros; a Associação mede o
+  portal e o caçador. O portal cresce com o rank (D do tamanho de uma porta; S
+  "como um furacão"). Aparecem **sem padrão**, um ou vários de uma vez. Portal
+  S = estado de emergência, evacuação se preciso. Fontes: tvtropes.org
+  (Literature/SoloLeveling), fictionhorizon.com, animehunch.com.
+- **Medidor falho:** a novel tem um aparelho de medida defeituoso que fez a
+  Associação cancelar os direitos de todos os portais que ele mediu. Fonte:
+  webnovel.com, novel cap. 57.
+- **Direitos:** a Associação **vende** os direitos a guildas e grupos privados;
+  os portais altos ficam quase todos reservados pelas guildas grandes (novel
+  cap. 57). A guilda grande tem vantagens, mas a Associação a **obriga** a
+  cuidar de certos portais na emergência, com isenção de imposto. Fontes:
+  tvtropes.org; gamerant.com (Guilds); webnovel.com cap. 57. Que caçador só
+  entra em portal do próprio rank ou abaixo é só da gamerant.com (a confirmar).
+- **Preço (rank C):** o grupo do Yoo Jinho compra direitos de portais C (150
+  milhões de won no resumo do cap. 35; 100 milhões cada na novel); o Jinwoo
+  revende três à Tigre Branco (Ahn Sangmin) a 300 milhões cada, fechados por
+  600 milhões no total, e portais iguais no território da guilda saíam 70
+  milhões mais baratos (cap. 37; anime ep. 10). As fontes se contradizem nos
+  números. Fontes: solo-leveling.fandom.com (cap. 35, 37, só o resumo da
+  busca), daddyjim.com (cap. 37).
+- **Ruptura:** 7 dias até o dungeon break; morto o chefe, o portal fecha em
+  cerca de 1 hora (a pedra de essência se coleta antes). Fontes: animehunch.com,
+  fictionhorizon.com. **Bônus da Associação na ruptura: não achado na obra**
+  (é criação do autor, camada 1).
+- **Saque:** a pedra de essência sai do monstro morto (a renda principal); o
+  cristal de mana se minera na mão (eletricidade não funciona na dungeon), por
+  equipe de mineração de rank baixo da guilda. Vende-se no Leilão dos Caçadores
+  (online e presencial, preços altos, mercado negro ao lado). Fonte:
+  daddyjim.com (Mana Crystals, Korean Hunters Auction). Preço em won: não achado.
+- **Portal Vermelho:** parece um portal azul comum (o de Kim Chul parecia B, o
+  da Han Song-yi parecia C) e só se revela ao entrar; a entrada se fecha e
+  ninguém de fora ajuda, nem um S; sai-se só matando o chefe, morrendo todos ou
+  pela ruptura. Corta a mana depois de fechar, então de fora não se mede.
+  Tempo: **1 hora fora = 1 dia dentro** (beebom.com; outras fontes dão a
+  proporção ao contrário: conferir). Gelo, fome, elfos do gelo, chefe Baruka
+  (nível S); 3 de 12 voltaram do grupo do Kim Chul. Anime S2 ep. 1–2. Fontes:
+  beebom.com, fictionhorizon.com.
+- **Portal Duplo:** uma dungeon escondida dentro de outro portal; a de fora é
+  fraca (D), a de dentro muito mais forte (o Templo de Cartenon, S, feito pelo
+  Arquiteto). Aparece duas vezes na obra. Fontes: fictionhorizon.com,
+  sportskeeda.com, idntimes.com.
+- **Mais da obra (2ª rodada, 29/11):** o Vermelho só ocorre em B ou acima
+  (monstros B+), disfarçado de rank menor; dentro o tempo corre **mais rápido**
+  (cerca de uma semana dentro, poucas horas fora: gamerant.com; 1 h fora = 1
+  dia dentro: beebom.com; a proporção exata não está confirmada). Fora, o Ahn
+  Sangmin chamou ajuda e o Baek Yoonho veio, mas ninguém entrou (anime S2 ep. 2,
+  en.wikipedia.org/wiki/Solo_Leveling_season_2). Raridade: só "variante rara",
+  sem número. O Duplo: morto o chefe do primeiro, o portal não fecha e revela a
+  segunda dungeon (anime S1 ep. 1); "raríssimo", rumor entre caçadores; o de
+  Cartenon foi **montado pelo Arquiteto** para achar o vaso do Ashborn
+  (gamerant.com, double dungeon explained). Rupturas na obra: o golem (S1 ep.
+  4, caçadores que chegaram não o feriram); Jeju (S anos antes; a 4ª operação
+  das Associações da Coreia e do Japão, S2 ep. 8); Kamish (o 1º S, costa oeste
+  dos EUA, 8 anos antes: os militares ofereceram **grande recompensa** ao S que
+  viesse, 100+ vieram, quase todos morreram, os sobreviventes viraram Nível
+  Nacional; cbr.com, cap. 135). A Associação completa grupo com sobreviventes e
+  até presos por redução de pena (S1 ep. 8). O Jinho compra os direitos de
+  vários portais C e enche a ficha do grupo com caçadores fracos (S1 ep. 10).
+- **Frequência e distribuição por rank:** nenhuma fonte dá número.
+- **Jeju:** portal S rompido 3 a 4 anos antes da história (formigas, Rei
+  Formiga); a ilha foi fechada. Fonte: fictionhorizon.com.
+
+Economia em won (pesquisa de 29/11; novel em tradução de fã, wuxiaworld.eu
+cap. 1, 2, 24, 25; a webnovel.com recusou o acesso):
+- **Cristal de mana por rank:** E, o menor, "menos de cem mil won" (cap. 1); C,
+  "mais de dez milhões" no topo e "vários milhões" o menor (cap. 1 e 24). D, B, A
+  e S: **não achado**.
+- **Uma raide C inteira:** 49 cristais C avaliados em "pouco mais de 300 milhões"
+  brutos; o Jinwoo vende e fica com ~180 milhões (cap. 24–25). É o mesmo porte do
+  direito de portal C (100–300 milhões, cap. 35–37): **o direito vale perto do
+  saque esperado**.
+- **Imposto na venda:** **40%** para quem vende sozinho, **10%** para guilda,
+  porque a guilda é obrigada a se mobilizar quando a Associação chama (cap. 25).
+- **Diária de caçador fraco:** 2 milhões de won pelo dia de trabalho, em dinheiro,
+  pagos pelo grupo do Hwang Dongsuk, empregador privado (cap. 24). O Jinho paga 2
+  milhões por raide a cada caçador que só espera do lado de fora (fandom, arco do
+  grupo do Jinho, só o resumo da busca).
+- **Divisão:** o tesouro da raide se divide **em partes iguais** entre os que
+  participam; na dungeon dupla, cada um ficou com o que pegou (cap. 2).
+- **Custo de vida:** aluguel de 500 mil por mês (cap. 25); hospital da mãe
+  "milhões de won por mês" (cap. 1; outro resumo diz "centenas de milhares":
+  conflito); café, menos de 10 mil (cap. 25). A Associação dá ajuda médica ao
+  caçador da folha dela, sem número (cap. 1).
+- **Equipamento:** espada Kalion ~700 milhões, escudo ~500 milhões (cap. 24);
+  espada de caçador D, "milhões" no leilão (fandom, cap. 65 da manhwa); artefato
+  bom, "vários bilhões" (novel, só o resumo da busca).
+- **Teto visto:** o Jinho oferece um prédio de **30 bilhões** de won pelas
+  raides (doublesama.com, fictionhorizon.com; um trecho dá 30 trilhões, erro de
+  tradução provável).
+- **Proposta de guilda ao S:** as guildas disputam o Jinwoo (anime S2), mas
+  **nenhum valor de contrato achado**.
+
 ## Sistemas
 
 ### S1 · Rede social em tempo real, com alcance pela fama
@@ -176,6 +270,63 @@ romper, manhwa), passa no teste do PC que não faz nada. Relógio do engine; o
 leilão cabe no `npc_contest`.
 **Destino:** `engine+universo:solo_leveling` (portal como entidade com rank,
 dono e relógio; geração, preços e o bônus de ruptura no universo).
+
+**O autor (29/11):** portal **não é trama**: o PC olha o celular quando quer,
+vê os portais e vai ou não vai. No graça livre, sem punição, nada puxa. O que
+pode puxar é NPC: guilda ou Associação que quer o PC forte num portal (papel
+NPC, S15). A trama pelo portal fica para quem joga o modo canônico com punição.
+**Demiurgus:** de acordo. O risco que sobra não é drama, é **quem decide o fato**:
+a lista tem de existir antes de o PC olhar, então nasce por tabela e dado, com
+a verdade escondida (rank real, Vermelho) gravada na criação (AGENTS §8).
+
+**Decididas (autor, 29/11):**
+- **Q1:** portais nascem no tick por tabela e dado; o celular os lista a
+  qualquer hora.
+- **Q2:** só vira entidade (com relógio) o portal em que alguém com ficha mexe;
+  o resto é fundo estatístico no feed.
+- **Q3:** **dezenas de portais por dia** em Seul.
+- **Q4:** direitos C–S por **leilão**; preço com a âncora da obra (portal C ≈
+  100–300 milhões de won); o PC autônomo pode comprar.
+- **Q5:** sem multa nem cassação. Na ruptura, a Associação e as guildas entram
+  em jogo e mandam caçadores; a Associação paga **bônus em dinheiro**.
+  (Leitura: a ajuda que o autor lembra do Jinwoo é do Portal Vermelho, S2 ep.
+  2, onde ninguém pôde entrar; na ruptura a obra tem a recompensa dos militares
+  no Kamish, cbr.com, que é a âncora do bônus.)
+- **Q6:** tempo do Vermelho **fiel à obra** (dentro corre mais rápido).
+- **Q7:** Vermelho e Duplo **como no cânone** (ver os fatos da obra acima).
+- **Q8:** medida errada **tem que ter**.
+
+- **Q5 (guarda, autor 29/11):** o bônus de dungeon break vai a quem conteve a
+  ruptura **sem ser o dono** dos direitos do portal rompido.
+- **Q7 (autor 29/11):** o Duplo **não** entra na tabela aleatória: é a porta do
+  Sistema (o redespertar "como o Jinwoo" do S14, montado pelo Arquiteto) e, fora
+  dela, só rumor. O Vermelho: B ou acima, disfarçado, selado, tempo mais rápido.
+
+**Régua de tempo (autor, 29/11; medido):** a campanha real dura **semanas, não
+meses**: nada no SL pode depender de um mês, e "1 por ano" é nunca. Medida
+(`world/clock.json`, os dois repositórios): dante_silbern dia 24 (23 dias, 274
+turnos), don_asura dia 22 (297), giraud_ashton dia 4 (66); a maior que o projeto
+guarda é a dante_silverhawk do Grok Bot, dia 56 em 290 turnos (tag
+arquivo/mestre-grokbot). Todas as mesas já jogam `world_pace: instantaneo`
+(`universes/mushoku_tensei/rules/calendar.json#world_pace`: prazos ÷ 12, domínio
+fecha por semana). **O SL nasce com o instantâneo como padrão**, e a régua de
+calibrar é **a campanha de 20–30 dias**: o que é "raro" acontece 1 a 3 vezes nela.
+
+**Números provisórios dos portais (Demiurgus, 29/11; esperam o OK):**
+
+| peça | número | numa campanha de 23 dias |
+|---|---|---|
+| portais em Seul | 20–40 por dia; E 45%, D 30%, C 15%, B 7%, A 3% | ~700; ~20 A, ~50 B |
+| portal S (Coreia) | fora da tabela diária: chance 1/7 por dia, local pela população | ~3 |
+| Vermelho | 1 em 10 dos portais B+ **em que alguém entra** (de fora não se vê) | ~1 a cada 10 raides B+ do PC; notícia de um a cada poucos dias |
+| aparelho falho | chance 1/15 por dia; contamina os portais medidos naquele dia | ~1–2 |
+| ruptura de fundo | ~1 a cada 3 dias em Seul, quase toda E–C | ~7 (cada uma com o bônus em jogo) |
+
+Revisão das anotações (régua de semanas): os prazos acima substituem os "1–2 S
+por ano" e "um Vermelho por ano"; o S4 fecha o domínio pela semana do
+instantâneo, nunca pela estação; o S1 já troca o boato de 1–180 dias pelo "na
+hora"; a conferir no encaixe: `social.json#discovery_days` (30) e
+`rewards.json#defer_max_days` (30), que no SL valem a campanha inteira.
 
 ## Sistemas do RPG antigo (autor, 29/11)
 
@@ -442,3 +593,228 @@ faixa. (2) Sem mesa do SL, os números são palpite até uma simulação
 (`bench_escala`, como no MT) medir. (3) Monarca na faixa 6 vira "narrar como
 fenômeno": o PC Monarca (o Rei Vermelho) também.
 **Destino:** `universo:solo_leveling` (dados), sobre o mecanismo existente.
+
+### S20 · Economia em won (em decisão, 29/11)
+**O que calibra:** o leilão dos portais (S7), a loja e o leilão de itens (S9), a
+guilda (S4) e o que o PC pobre sente. Fatos da obra em "Economia em won" acima.
+**O que o engine já tem:** `_base/rules/economy.json` (regras de preço,
+`anti_inflation`, `anti_misery`, dinheiro de NPC, ordens) e o molde do MT
+(`unit`, `items`, `quest_rewards`, `acquisitions_gold`, `rent`, `business`,
+`soldo`, `income_sources`). O SL é **dado do universo** nesse molde, sem código
+novo. ⚠️ O MT conta aluguel por ano e renda e soldo por mês: na régua de 23 dias
+isso dispara uma vez ou nunca; no SL a conta é por dia ou semana.
+
+**Curva do cristal (medida contra os dois pontos da obra, E e C):**
+
+| curva | E | D | C | B | A | S | raide C (49 cristais) |
+|---|---|---|---|---|---|---|---|
+| ×10 por rank | 50 mil | 500 mil | 5 mi | 50 mi | 500 mi | 5 bi | ~245 mi ✓ (obra: ~300 mi) |
+| ×10 até C, ×5 depois | 50 mil | 500 mil | 5 mi | 25 mi | 125 mi | 625 mi | ~245 mi ✓ |
+| ×5 por rank | 80 mil | 400 mil | 2 mi | — | — | — | ~98 mi ✗ (fora da obra: descartada) |
+
+Acima de C é opinião (a obra não dá número). Na ×10, uma raide A rende ~25 bi
+(perto do prédio de 30 bi do Jinho); na suave, ~6 bi.
+**Direito do portal:** preço de reserva pela fração do saque esperado (a obra:
+direito C 100–300 mi para ~300 mi brutos); a guilda dá lance pelo que espera
+ganhar (papel NPC, `npc_contest`).
+**Imposto 40% / 10%:** cânone e alavanca sem força: empurra o PC autônomo para a
+guilda (S15) sem regra que obrigue.
+
+**Decididas (autor, 29/11):**
+- **Portais, mundo quente:** "faça o mundo mais quente e frenético". O Vermelho
+  fica em 1 em 10 dos B+ (~7 em Seul por campanha). O S sobe (proposta abaixo).
+  Leitura: os ~2–3 S eram só a Coreia, de fundo; o mundo inteiro (D4) e as
+  chaves e dungeons do Sistema (S13) já davam mais S ao PC.
+- **Cristal:** ×10 por rank (E 50 mil, D 500 mil, C 5 mi, B 50 mi, A 500 mi,
+  S 5 bi), `provisional` acima de C.
+- **Imposto:** 40% para quem vende sozinho, 10% para guilda, como na obra. **Guarda
+  do autor:** a mobilização da guilda não pode virar alavanca do Mestre para o PC
+  aceitar o que a Associação quiser (proposta abaixo).
+- **Custo de vida:** preços reais de Seul onde a obra cala, marcados como fonte de
+  fora; a conta por dia ou semana, nunca por mês.
+
+**Propostas do Demiurgus (esperam o OK):**
+- **S quente:** Coreia 1 a cada 2 dias (~11–12 por campanha); fora da Coreia, pela
+  população do país. O que a Associação não consegue lotar rompe pelo dado: a
+  ruptura S é catástrofe de fundo, consequência do mundo, não punição.
+- **Convocação da guilda:** só nasce de evento da tabela (portal S ou ruptura que a
+  Associação não fecha), nunca da escolha do Mestre; chega como pedido no celular,
+  igual a uma oferta de contrato (S15); recusar não tem multa nem cassação (Q5) e
+  não tira o imposto de 10%; o que muda é só o que a Associação, como NPC, acha da
+  guilda.
+
+**Decididas (autor, 29/11, 2ª rodada):**
+- **Portal S na Coreia:** **1 a cada 5–7 dias, com intervalo sorteado** (para não
+  ficar fixo): o próximo S nasce 1d3+4 dias depois do último; o primeiro, em 1d7.
+  Numa campanha de 23 dias: **3 a 4 na Coreia**, mais os de fora (pela população
+  do país) e as chaves do Sistema. Substitui o "1/7 por dia" e a proposta de 1 a
+  cada 2 dias.
+- **Convocação:** vale a proposta (só por evento da tabela, pedido no celular,
+  recusa livre, os 10% ficam). **E na calamidade tipo Jeju** (cânone: a
+  Associação chamou o Jinwoo para a operação de Jeju), a Associação pode tentar
+  **recrutar o PC sem guilda** ou **pedir a ajuda dele**: o mesmo pedido, com a
+  mesma recusa livre.
+
+**Decididas (autor, 29/11, 3ª rodada):**
+- **Autônomo:** como na obra (divisão igual; diária fixa de carregador e minerador,
+  2 mi no E, ×10 por rank). **O PC com o Sistema pode ir solo**, como o Jinwoo:
+  fica com o saque inteiro (menos os 40% de quem vende sozinho).
+- **Leilão:** **lance mínimo de 1/3 do saque esperado.** O teto de 90% sai: era
+  regra para a vontade da guilda, e a vontade é do NPC. **A revenda é negociação
+  livre** com o NPC comprador, sem teto: ele paga pelo que quer (papel NPC).
+  Conferido na obra (cap. 37, anime ep. 10): o Jinwoo pediu 300 mi por portal e
+  fechou **três por 600 mi (200 mi cada)**; os portais C iguais saíam **70 mi mais
+  baratos** no mercado (~130 mi). A Tigre Branco pagou acima do mercado para
+  acertar as contas com um caçador que ela espionava. Com o mínimo de 1/3 (~100 mi
+  num C), comprar por 100 e revender por 200 cabe; a 300 cabe se o comprador
+  quiser tanto.
+- **Contrato de guilda:** a oferta é **do dono da guilda** (NPC), e é criativa:
+  parte da fortuna, ações (percentual da guilda), quantia mensal, parte da raide,
+  luvas, ou uma mistura. O NPC monta a oferta pelo que quer do PC e pelo que tem.
+  **Guarda da régua (Demiurgus):** a quantia mensal se paga por semana, na
+  proporção; numa campanha de 23 dias, o pagamento por mês cairia 0 ou 1 vez.
+
+#### Pesquisa de 29/11 para a economia (agentes; a decidir com o autor)
+**Ouro do Sistema (novel, wuxiaworld.eu):** sai da dungeon instantânea (cap. 24)
+e da **venda de drop na Loja** (três Molares de Cérbero a 150 mil de ouro cada,
+saldo 562.362, cap. 29). Saldo de 112 mil é "pouco para algo útil"; o topo da Loja
+custa **10 bilhões de ouro** (cap. 24), o meio "milhões e milhões" (cap. 29).
+**Nenhum câmbio ouro↔won achado** (caps. 22–31); o cristal vai ao mercado em won.
+Preço de poção e chave: não achado (o "100 de ouro" da poção é de jogo de fã).
+Missão diária (cap. 10): recuperação total, **3 pontos de status**, 1 caixa
+aleatória; a missão de emergência dá 10 pontos (cap. 23). Ouro por abate: não achado.
+
+**Preços reais de Seul** (fonte de fora, 2024–2026; Numbeo é média de usuário;
+1 USD ≈ 1.330–1.350 won):
+| item | won |
+|---|---|
+| refeição barata / jantar a dois / café | 12 mil / 90 mil / 5,4 mil |
+| chope / táxi (bandeirada + km) / metrô | 5 mil / 4,8 mil + 800 / 1.550 |
+| one-room ou officetel, aluguel | 0,7–2 mi por mês, depósito 5–20 mi |
+| apartamento 3 quartos, aluguel | 2–4 mi por mês |
+| apartamento médio de Seul / Gangnam, compra | 1,64 bi / 1,98 bi (KB, 2026) |
+| cobertura Hannam The Hill | 17,5–19 bi (recorde abr/2026) |
+| prédio comercial em Gangnam | 16–40 bi (vendas de 2025–2026) |
+| Avante / Genesis G80 / Mercedes S / Maybach / Lamborghini Revuelto | 24–32 mi / 60–87 mi / 154 mi / 317–407 mi / 883 mi |
+| hotel 5 estrelas / Signiel | ~330 mil / 0,8–1 mi por noite |
+| quarto individual de hospital | 210–320 mil por dia (2021) |
+| room salon / camarote em balada de Gangnam | 150–500 mil por pessoa, a noite cheia passa de 1 mi / 350 mil–1 mi |
+| salário mínimo / médio líquido / Samsung / médico | 2,16 mi por mês / 4,6 mi por mês / 158 mi por ano / 285 mi por ano |
+Fontes: numbeo.com, mbiz.heraldcorp.com (KB), asiae.co.kr, koreatimes.co.kr,
+koreajoongangdaily.com, koreaherald.com, wageindicator.org, biz.newdaily.co.kr;
+vida noturna só de guia de balada (anedótico).
+**Leitura:** a obra e o real fecham: a diária de 2 mi do caçador E é ~1 mês de
+salário mínimo; o prédio de 30 bi do Jinho fica na faixa real dos prédios de
+Gangnam (16–40 bi).
+
+**Mais won na obra (agente, 29/11):** quase nada acima de C. Leilão dos Caçadores:
+o lance mínimo "começa em dezenas de milhões" (novel, wuxiaworld.eu cap. 95, um
+taxista fala). Ahjin × Cavaleiros (Park Jong-soo): "por uma taxa", sem número; um
+review fala em 50/50 do lucro (não confirmado). Hwang Dong-soo nos EUA: pago
+"enormemente", sem número. Recompensa de Jeju e preço do Elixir: não achados.
+
+## Facções e elenco até Jeju (pesquisa de 29/11, fontes de fã, conferir no encaixe)
+- **Associação:** Go Gunhee, presidente e rank S; Woo Jinchul, rank A, da
+  fiscalização. Certifica, mede, monitora portais; a 4ª operação de Jeju com o
+  Japão (en.wikipedia.org/wiki/Solo_Leveling_(TV_series); sportskeeda.com).
+- **Guildas grandes:** Caçadores (Choi Jong-in, S, mago de fogo; vice Cha Hae-in);
+  Tigre Branco (Baek Yoonho, S, forma de fera); Cavaleiros (Park Jong-soo; Kim Chul
+  e Baek Minho, A); Fama (Ma Dongwook, S, tanque de lança e escudo); Lim Taegyu
+  (S) numa guilda que as fontes chamam de Fiend ou Reapers. ⚠️ **A nomenclatura
+  conflita** (beebom.com, oneesports.gg, sportskeeda.com, gamerant.com).
+- **S da Coreia:** Jinwoo (o 10º), Baek, Choi, Cha, Lim, Ma, Go Gunhee, Min
+  Byung-gyu (curandeiro, morre na 4ª Jeju), Lee Eunseok (morre na 3ª; talvez só da
+  novel) (oneesports.gg; en.wikipedia.org; animenewsnetwork.com ep. 25).
+- **Japão:** Goto Ryuji (o mais forte do Japão, Draw Sword, morto de um golpe pelo
+  Rei Formiga); Sugimoto Reiji, Hoshino Minoru; o presidente Matsumoto queria
+  usar Jeju para reivindicar a ilha (en.wikipedia.org).
+- **Nível Nacional:** Thomas Andre (EUA, Scavenger), Christopher Reed (EUA), Liu
+  Zhigang (China), Siddharth Bachchan (Índia) (beebom.com).
+- **Monarcas no fim da S2 (anime):** Sillad (Geada) e Rakan (Presas) passam a
+  investigar o Jinwoo. O Arquiteto: não citado no anime (en.wikipedia.org).
+- **Retratos com fonte:** Cha Hae-in (olhos cinza, cabelo chanel curto, armadura
+  vermelha); Ma Dongwook (corpulento, meia-idade, cabelo preto volumoso, barba por
+  fazer); Yoo Jinho (rank D, cabelo raspado cor de creme, olhos cinza). Woo Jinchul,
+  Go Gunhee, Sung Jinah, Ahn Sangmin, Lim Taegyu e Hwang Dongsoo: retrato não achado.
+
+**Ouro e drop (autor, 29/11, 4ª rodada):** **sem câmbio, como na obra.** Dois tipos de
+drop: o **físico** (cristal de mana, material) se vende por won; o **do Sistema** vai
+ao inventário e se vende à Loja por ouro (Molares de Cérbero, cap. 29). **A ponte da
+obra:** o item do Sistema, materializado, é objeto do mundo e vai ao mercado em won. A
+Knight Killer custou **2,8 milhões de ouro** na Loja e a avaliação do Leilão dos
+Caçadores deu **~100 milhões de won**; o Jinwoo pensou em vender para comprar o
+equipamento contra fogo do Castelo do Demônio (venda não confirmada); a Orbe da
+Avareza ele não vendeu (solo-leveling.fandom.com Chapter_79 e Episode_19, só o
+resumo da busca; gamerant.com, "Jinwoo is underutilizing the shop").
+**Leitura do Demiurgus:** a ponte é cânone e entra. O risco é o laço infinito (comprar
+com ouro, vender por won): o freio é o mercado como NPC (o comprador paga pelo que
+quer; muita peça igual baixa o lance; item sem origem chama a atenção da Associação),
+nunca uma regra que proíba. Se o Sistema compra cristal físico: não achado na obra.
+
+**Decididas (autor, 29/11, 5ª rodada):**
+- **Vermelho por dentro:** **dois relógios, ×24.** O relógio do mundo avança 1 hora
+  por dia dentro; dentro, um relógio de cena só para fome, frio e cansaço; nada do
+  mundo (agenda, entregas, relógios de facção) dispara pelo de dentro.
+- **Monarcas e Governantes:** **como no cânone**, no ritmo da obra: podem levar até
+  um ano e são do jogo de topo, para a campanha de 1 mês a 1 ano (exceção do autor à
+  régua de 23 dias). O Mestre "não fica sem o que fazer": é a carta na manga dele.
+  **Regra do autor (camada 1, vence a obra):** derrotados os Monarcas e os
+  Governantes, **os portais e os poderes continuam**. Na manhwa, o Jinwoo usa a Taça
+  da Reencarnação, volta o tempo e os portais deixam de existir; aqui isso acabaria
+  o RPG, então não acontece.
+  **Guarda do Demiurgus (proposta):** "carta na manga" que o Mestre puxa quando quer
+  é drama por cota (memórias causa-antes-de-drama, historia-sem-regra-que-force). A
+  carta tem de ter data ou relógio fora da mão do Mestre (ver a pergunta).
+- **Início:** **o jogador escolhe o marco** na sessão zero: antes do Portal Duplo,
+  entre o Duplo e Jeju, ou depois de Jeju (onde o anime para; daí pela manhwa).
+- **Loja:** âncora da obra aprovada: a Knight Killer (2,8 mi de ouro ≈ 100 mi de
+  won), ×10 por rank como o cristal, provisional.
+- **Bônus de ruptura:** **maior que 1/3**, porque a ruptura é urgência para a
+  Associação (número na pergunta seguinte).
+
+**Decididas (autor, 29/11, 6ª rodada):**
+- **Bônus de ruptura:** **1× o saque esperado** do portal rompido, mais os cristais
+  do que o PC mata; sem imposto (é pagamento, não venda). Ruptura C ≈ 390 mi, 2,7×
+  a raide solo (~147 mi líquidos). O dono do portal não recebe.
+- **Monarcas: fila da obra + sinais.** Os grandes eventos chegam como notícia nas
+  datas da obra, contadas do marco da sessão zero (o mecanismo da fila do Naruto,
+  `engine/world.py#canon_queue_due`); a obra diz só "vários meses" de Jeju à crise do
+  Japão (gamerant.com), então o intervalo entra `provisional`. Antes deles, os
+  Monarcas agem como facção que investiga, só com motivo e vetor: 1 a 3 sinais por
+  campanha. O Mestre nunca adianta.
+- **Sem o Jinwoo, o mundo resolve pelo dado:** o evento da fila que a obra resolveu
+  pelo Jinwoo acontece com quem está lá, e o desfecho sai do oráculo com a
+  probabilidade fixada antes, pelo poder dos presentes; o PC pode entrar e mudar.
+
+#### Pesquisa de 29/11: patentes das sombras e a fila dos Monarcas (fontes de fã)
+**Patentes, da menor à maior:** Normal → Elite → Cavaleiro → Cavaleiro de Elite →
+Comandante/General → Marechal → Grão-Marechal. Os nomes do meio variam entre as
+fontes ("Commander/General" ou "Marshal/Commander"). Equivalência dita: Normal perto
+de caçador C, Elite ≈ B, Cavaleiro ≈ A, Cavaleiro de Elite ≈ A alto a S baixo
+(Iron, Tank, Kaisel), General ≈ S (Tusk, Greed, Jima), Marechal acima (Igris, Beru),
+Grão-Marechal só um por vez (Bellion). A patente sai do poder do extraído **em
+relação ao extrator** na hora da extração e **sobe conforme os dois crescem**; a
+partir de Comandante a sombra fala. Fontes: sportskeeda.com (shadow grades, snippet),
+sung-jin-woo.in/shadow-army, beebom.com, criticalhits.com.br. ⚠️ Igris aparece como
+Cavaleiro de Elite numa fonte e Marechal noutra (promovido ao longo da obra).
+**Fila:** Rakan sente o poder do Monarca das Sombras em Jeju **vários dias** depois
+de Jeju; os Governantes abrem o portal S de Tóquio **vários meses** depois de Jeju;
+na mesma época os Monarcas caçam os Governantes no mundo e matam o Christopher Reed;
+depois vêm a guerra dos Monarcas e o Antares (solo-leveling.fandom.com, Japan Crisis
+Arc e Monarchs, só os resumos da busca; gamerant.com). **Nenhuma fonte dá dias ou
+meses exatos.** A Taça volta o tempo dez anos (sung-jin-woo.in), e aqui não volta
+(T-039).
+
+**Decididas (autor, 29/11, 7ª rodada):**
+- **Patentes na régua:** Normal e Elite 18–20 (C–B), Cavaleiro 21–23 (A),
+  Cavaleiro de Elite 24–26, General 26–28 (S), Marechal 29–30, **Grão-Marechal 31–35**
+  (só um por vez): a única sombra acima do teto humano, porque o exército é extensão
+  do Jogador. Os Monarcas e os Governantes seguem em 31–40 (P11).
+- **Promoção por feito, nunca acima do Jogador:** a sombra sobe uma patente quando
+  tem um feito do rank da patente seguinte e o Jogador já está acima dela (recompensa
+  por marco; 0 a 2 promoções de General a Marechal numa campanha de 23 dias).
+- **Fila sorteada, provisional, contada do fim de Jeju:** sinal do Rakan em 3–6 dias;
+  portal S de Tóquio em 60–120; Christopher Reed morto até 10 dias perto de Tóquio;
+  guerra dos Monarcas 20–40 depois de Tóquio; Antares 30–60 depois (4 a 7 meses no
+  total). Antes de Jeju: a 4ª operação em 15–30 dias do marco "entre o Duplo e Jeju"
+  e em 60–90 do marco "antes do Duplo".

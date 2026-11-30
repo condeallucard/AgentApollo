@@ -15,7 +15,7 @@ Ao fechar: `retomar --mode dev --persona demiurgus/<mundo> --next "..."`. O
 | subpasta | mundo | origem |
 |---|---|---|
 | `naruto/` | Naruto | projeto do autor `C:\Users\Daniel\OneDrive\Documentos\NARUTO RPG`; as peças, o plano e as pendências do autor em `naruto/triagem.json` (o goal de 28/11 fechou: `git show 422351ce:dev/demiurgus/naruto/GOAL.md`); o universo em `universes/naruto/` |
-| `solo_leveling/` | Solo Leveling | sem projeto de origem: o rascunho do autor é a camada 1 (`source/`), a obra fica abaixo dele (AGENTS §10) |
+| `solo_leveling/` | Solo Leveling | sem projeto de origem: o rascunho do autor é a camada 1 (`source/`), a obra fica abaixo dele (AGENTS §10); as peças em `solo_leveling/triagem.json` e o goal de implementação em `solo_leveling/GOAL.md` (curadoria fechada em 30/11) |
 
 Mundo novo = subpasta nova, com o cursor e a triagem dela.
 
@@ -40,6 +40,12 @@ Mundo novo = subpasta nova, com o cursor e a triagem dela.
   dados das mesas e do cânone, acha as falhas dela e as resolve; só oferece o que
   sabe que faz forma no mundo. A falha conhecida não vai para o autor consertar
   depois; a opção sem medida não vai.
+- **Régua de tempo: a campanha dura semanas** (autor, 29/11; medido nos
+  `world/clock.json`: dante_silbern 23 dias, don_asura 21, a maior guardada 56,
+  a do Grok Bot). Frequência, prazo e relógio se calibram pela campanha de
+  20–30 dias: "raro" acontece 1 a 3 vezes nela; nada depende de um mês, e "por
+  ano" é nunca. Todo número levado ao autor diz quantas vezes dispara em 23
+  dias. Mundo novo nasce com `world_pace: instantaneo` (o das mesas todas).
 - **Risco que quebra o RPG vai no topo:** se algo pode quebrar o estado, o
   engine genérico, a separação dos mundos ou uma mesa ao vivo, diz o risco com
   clareza, o que quebra e como evitar, antes de qualquer outra coisa.
