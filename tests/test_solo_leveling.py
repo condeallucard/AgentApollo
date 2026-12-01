@@ -50,6 +50,13 @@ class RulesTest(unittest.TestCase):
         self.assertGreaterEqual(int(crit["floor"]), 15)  # o teto do autor: crítico em 15–20 no máximo
         self.assertEqual(self.u.rules("calendar")["world_pace"]["default"], "instantaneo")  # T-002
 
+    def test_zero_mana_tires_without_penalty(self):
+        """magic.json#depletion_bands (DEV-20261201-SL-11, klein T000018): no SL a mana a zero cansa, sem penalidade e sem o
+        desmaio do MT."""
+        band = R.depletion_band(self.u, {"stats": {"mana": {"current": 0, "max": 30}}})
+        self.assertEqual((band["name"], band["penalty"]), ("zero", 0))
+        self.assertIsNone(R.depletion_band(self.u, {"stats": {"mana": {"current": 3, "max": 30}}}))
+
     def test_combat_contests_come_from_the_base(self):
         """DEV-20261201-SL-10 (klein T000015): a finta do menu dava CONTEST_UNKNOWN no SL; finta e desarme moram no _base."""
         for uid in ("solo_leveling", "naruto"):

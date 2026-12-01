@@ -45,6 +45,7 @@
     "NAC": "narrativo",
     "never": ["ressuscitar (só o poder de Monarca ou item do Sistema, se a ficha tem)", "devolver membro perdido sem a parte"]
   },
+  "depletion_bands": {"source": "decisão do autor 2026-12-01 (DEV-20261201-SL-11, klein T000018): o cânone não diz o que a mana a zero faz; o caçador fica cansado, sem penalidade (no lugar do desmaio do MT)", "bands": [], "zero": {"penalty": 0, "body": "cansado, sem penalidade nos testes: o corpo pesa, a respiração encurta; sem mana não conjura nem mantém invocação até recuperar (#recovery)"}, "rule": "narrado no corpo, nunca como barra"},
   "summon_contract": {
     "source": "SL-RASCUNHO S11; T-028",
     "disciplines": ["sombras"],

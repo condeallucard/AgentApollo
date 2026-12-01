@@ -52,6 +52,18 @@ class DefenseTest(SandboxCase):
         return combat.run_attack(self.reopen(), attacker, target, rng=scripted(*dice), **kw)
 
     # ── aparar (SM §34) ─────────────────────────────────────────────────────────
+    def test_distracted_attacks_and_reacts_with_disadvantage(self):
+        """combat.json#conditions.distraido (DEV-20261201-SL-11, klein T000017/T000018): o soldadinho ocupa o lobo; o lobo mordia
+        e esquivava como se nada houvesse."""
+        res = self.hit("npc_bruno", "npc_carla", 15, 5, 4, apara=True)
+        self.assertEqual(len(res["rolls"][0]["dice"]), 1)
+        self.patch("npc_bruno", lambda d: d.setdefault("conditions", []).append({"id": "distraido", "source": "teste"}))
+        self.patch("npc_carla", lambda d: d.setdefault("conditions", []).append({"id": "distraido", "source": "teste"}))
+        res = self.hit("npc_bruno", "npc_carla", 15, 15, 5, 4, 4, apara=True)
+        self.assertEqual(len(res["rolls"][0]["dice"]), 2)  # o ataque dele
+        self.assertIn("npc_bruno distraído", res["line"])
+        self.assertIn("npc_carla distraído", res["line"])  # e a aparada dela
+
     def test_parry_is_an_opposed_roll_after_the_hit(self):
         res = self.hit("npc_bruno", "npc_carla", 15, 16, apara=True)  # golpe 15+2 = 17; aparar 16+0+2 = 18
         self.assertTrue(res["defended"])

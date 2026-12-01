@@ -55,6 +55,12 @@
       ]
     },
     {
+      "when": "sem mana, mana zero, seco, esgotou a mana, cansado",
+      "see": [
+        "rules/magic.json#depletion_bands"
+      ]
+    },
+    {
       "when": "cristal de mana, vender cristal, imposto, divisão do saque, diária de carregador",
       "see": [
         "rules/economy.json#crystals",

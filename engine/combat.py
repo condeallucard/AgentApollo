@@ -51,6 +51,11 @@ def _check_engagement(c: Campaign, attacker: str, target: str, weapon: str | Non
                                          + ("; oportunidade só contra quem sai do corpo a corpo" if oportunidade else ""))
 
 
+def _distracted(ch: dict) -> bool:
+    """A condição distraído (rules/combat.json#conditions.distraido): ataca e reage com desvantagem."""
+    return any(isinstance(x, dict) and x.get("id") == "distraido" for x in ch.get("conditions", []) or [])
+
+
 def _feinted(c: Campaign, turn: str | None, attacker: str, target: str) -> bool:
     """O alvo comprou a finta de quem ataca, nesta rodada ou na anterior (o último turno aplicado), e ainda não levou o golpe
     seguinte (rules/checks.json#contests.finta.window: quem finta com a ação principal só golpeia na rodada seguinte)."""
@@ -124,6 +129,9 @@ def _defend(c: Campaign, turn: str | None, rng, *, how: str, attacker: str, att:
     mode = _with_adv(mode) if scale == "advantage" else _with_dis(mode) if scale == "disadvantage" else mode
     if scale != "normal":
         prov.append(f"escala: {drank} vs {att_rank} → {scale} (rules/ranks.json#scale_resolution)")
+    if _distracted(de):
+        mode = _with_dis(mode)
+        prov.append(f"{defender} distraído: desvantagem na reação (rules/combat.json#conditions.distraido)")
     if how == "apara":
         attr = max((u.attribute("FOR"), u.attribute("AGI")), key=lambda a: R.effective_attribute(u, de, a)[0])
         rb = R.attack_bonus(u, drank)
@@ -514,6 +522,9 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             mode = _with_adv(mode)
         elif scale == "disadvantage":
             mode = _with_dis(mode)
+        if _distracted(att):
+            mode = _with_dis(mode)
+            prov.append(f"{attacker} distraído: desvantagem no ataque (rules/combat.json#conditions.distraido)")
         hit = _engine_roll(c, f"1d20{hit_mod:+d}", f"ataque em {target}", turn, attacker, rng, mode)
         natural = hit.pop("_natural")
         from .opt_in import crit_from  # a Sorte do PC alarga o crítico (rules/checks.json#critical_by_attribute; sem ela, 20)

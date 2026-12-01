@@ -18,7 +18,7 @@ Leitura do SM codificada aqui (o que é número fica em rules/):
 - Canto de Amplificação só amplifica quem domina a disciplina EM SILÊNCIO
   (SM §17): nome +10 %, curto +50 %, pleno = sobrecarga ×3 sem pagar a mana
   extra (multiplica com a sobrecarga paga), ritual = +1 rank efetivo;
-- mana a 0 = desmaio (SM §18);
+- mana a 0 = rules/magic.json#depletion ou #depletion_bands do universo (MT: desmaio, SM §18);
 - Herança (SM XI-5): ``release`` usa um poder herdado no estágio pedido, até o
   DESTRAVADO na ficha — custo × ``cost_multiplier``, efeito ×
   ``effect_multiplier``, +``rank_bonus`` (rules/origins.json#heritage); com
@@ -299,8 +299,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         if band:
             warnings.append(f"{label} em {band['name']}: {band['body']}" + (f" ({band['penalty']:+d} nos testes de conjuração)"
                             if band.get("penalty") else "") + " (rules/magic.json#depletion_bands)")
-    elif after == 0:
-        warnings.append("mana a 0 = desmaio imediato, horas inconsciente (SM §18)")
+    elif after == 0 and mr.get("depletion"):  # o texto do universo (MT: o desmaio do SM §18), nunca o de outro mundo
+        warnings.append(f"{label} a 0: {mr['depletion']} (rules/magic.json#depletion)")
     elif after < 0.25 * int(mana.get("max", current) or 1):
         warnings.append("mana abaixo de 25%: condição EXAUSTO (desvantagem em tudo, SM §34)")
     if chant and not can_silent:
