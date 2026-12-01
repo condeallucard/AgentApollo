@@ -20,16 +20,33 @@ from .checks import (BOSS_ROUNDS, DEGREE_PT, MODE_PT, SCALE_PT, _engine_roll, _s
                      actor_rank, attach_roll, floor_rank, is_boss, target_rank)
 
 
-def _check_engagement(c: Campaign, attacker: str, target: str, weapon: str | None, oportunidade: bool) -> None:
+def _check_engagement(c: Campaign, attacker: str, target: str, weapon: str | None, oportunidade: bool, turn: str | None = None) -> None:
     """Golpe corpo a corpo num encontro ativo que marca engajamento exige o alvo em corpo a corpo (rules/combat.json#engagement);
-    o ataque de oportunidade também (o alvo está saindo, e a saída só grava no turno)."""
+    o ataque de oportunidade também (o alvo está saindo, e a saída só grava no turno). A zona que o turno já grava conta:
+    movimento e ação principal cabem na mesma rodada (rules/combat.json#actions; klein T000010)."""
+    from .ops import apply_op
+
     enc = c.load("world/encounter.json", {}) or {}
+    if turn:
+        from .apply import turn_rel
+
+        for o in c.load(turn_rel(c, turn), {}).get("state_changes", []) or []:
+            if o.get("file") != "world/encounter.json":
+                continue
+            if not o.get("path") and isinstance(o.get("value"), dict):
+                enc = o["value"]
+            else:
+                try:
+                    enc = apply_op(enc, o)[0]
+                except EngineError:  # op que o apply vai recusar não move ninguém aqui
+                    pass
     me = next((p for p in enc.get("participants", []) or [] if isinstance(p, dict) and p.get("id") == attacker), None)
     if not enc.get("active") or me is None or "engaged" not in me or weapon in RANGED_WEAPONS:
         return
     if target not in me["engaged"]:
         raise EngineError("NOT_ENGAGED", f"{target} não está em corpo a corpo com {attacker} (world/encounter.json engaged: "
-                                         f"{me['engaged'] or 'ninguém'}): ande uma zona antes (rules/combat.json#engagement)"
+                                         f"{me['engaged'] or 'ninguém'}): grave no turno a zona andada (engaged dos dois) antes do attack "
+                                         f"(rules/combat.json#engagement)"
                                          + ("; oportunidade só contra quem sai do corpo a corpo" if oportunidade else ""))
 
 
@@ -400,7 +417,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         if cut:
             ac -= cut
             prov.append(f"ignora a CA da escola {tschool} de {target}: −{cut} (Xeque Sujo, SM §20)")
-    _check_engagement(c, attacker, target, weapon, oportunidade)
+    _check_engagement(c, attacker, target, weapon, oportunidade, turn)
     if oportunidade:
         prov.append(f"ataque de oportunidade: {target} sai do corpo a corpo; reação de {attacker} gasta (rules/combat.json#engagement)")
     fixed = 0

@@ -51,7 +51,7 @@
     "source": "rpg_adaptation — zonas relativas do 13th Age (engajado / perto / longe) e Disengage do 5e; SM §20: 'o espadachim atravessa a magia e chega no mago'",
     "state": "world/encounter.json: participants[].engaged = ids em corpo a corpo com ele (simétrico); participants[].far = ids longe dele (simétrico); o resto está perto",
     "melee": "golpe corpo a corpo (arma que não é arco) num encontro ativo exige o alvo em engaged (NOT_ENGAGED); ataque de oportunidade é a exceção",
-    "move": "um movimento anda uma zona (longe → perto → engajado); AGI efetiva na faixa de 3× ou mais (attributes.json#speed_by_band) anda duas; 10× ou mais, qualquer distância",
+    "move": "um movimento anda uma zona (longe → perto → engajado); AGI efetiva na faixa de 3× ou mais (attributes.json#speed_by_band) anda duas; 10× ou mais, qualquer distância. Movimento e ação principal cabem na mesma rodada: anda e golpeia (13th Age); a zona gravada no turno antes do attack vale",
     "opportunity": "sair do corpo a corpo andando dá a cada inimigo engajado com ele um ataque de oportunidade (engine attack --oportunidade, gasta a reação)",
     "withdraw": "recuar: ação principal; sai do corpo a corpo sem ataque de oportunidade"
   },

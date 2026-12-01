@@ -203,6 +203,19 @@ class DefenseTest(SandboxCase):
         self.encounter(["npc_carla"], [])
         self.assertIn("ENGAGEMENT", [e["code"] for e in validate_campaign(self.reopen()).errors])
 
+    def test_move_and_strike_fit_in_one_round(self):
+        """klein T000010 (SL-07): o lobo andou uma zona no turno e a mordida deu NOT_ENGAGED, porque o attack lia só o encounter
+        gravado. Movimento e ação principal cabem na rodada (rules/combat.json#actions): a zona que o turno grava antes conta."""
+        self.encounter([], [])
+        moved = [{"id": "npc_bruno", "side": "a", "initiative": 10, "engaged": ["npc_carla"]},
+                 {"id": "npc_carla", "side": "b", "initiative": 9, "engaged": ["npc_bruno"]}]
+        tid = self.propose(intent={"type": "combat.attack"}, state_changes=[
+            {"by": "world", "op": "set", "file": "world/encounter.json", "path": "participants", "value": moved, "reason": "anda uma zona"}])
+        self.assertEqual(combat.run_attack(self.reopen(), "npc_bruno", "npc_carla", turn=tid, rng=scripted(15, 4), weapon="espada")["damage"], 6)
+        with self.assertRaises(EngineError) as e:  # sem o turno, a zona gravada vale
+            self.hit("npc_bruno", "npc_carla", 15)
+        self.assertEqual(e.exception.code, "NOT_ENGAGED")
+
     # ── trava: mecânica sem leitor ──────────────────────────────────────────────
     def test_every_mechanic_key_has_a_reader(self):
         """Achado do Dev (2026-10-12): parry_advantage, counter_on_parry e feint_disarm_bonus estavam na regra e nenhum código
