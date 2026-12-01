@@ -70,7 +70,7 @@ PIECE_KEYS = {
     "state_changes": ("by", "op", "file", "path", "value", "reason", "match"),
 }
 KNOWLEDGE_ITEM_KEYS = ("belief", "about", "source", "confidence", "via", "fact", "event", "limit", "secret", "accurate", "domain",
-                       "sealed", "reach")
+                       "sealed", "reach", "as")
 PIECE_KEY_MEANT = {"facts": {"source": "by"}}  # o nome que o Mestre usou e o que ele quis (klein: o source dos fatos = quem o fixou)
 
 

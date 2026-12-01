@@ -146,9 +146,16 @@
     }
   },
   "interview": {
-    "source": "SL-RASCUNHO S1, correção do autor de 29/11 (T-004)",
-    "rule": "a emissora é facção (canon/ do universo); o convite de entrevista é decisão dela pelo que ela sabe (o _public na faixa dela ou o vínculo com quem postou), com a fama do PC como gatilho: papel NPC (rpg-npc-act), nunca cota nem opção de menu sem o fato que a emissora conhece. Aceitar cria vínculo PC–emissora (aresta em relationships/ nos dois sentidos); recusar não tem custo",
-    "never": "convite por calendário, por turno ou porque a cena está parada; a emissora que não tem o fato na faixa não sabe que o PC existe"
+    "source": "SL-RASCUNHO S1, correção do autor de 29/11 (T-004); autor, 01/12: o feito relevante do caçador, da guilda ou da empresa traz o convite, e o membro da guilda pode dar a entrevista em outro país",
+    "likelihood_by_band": {
+      "cidade": "improvavel",
+      "nacional": "incerto",
+      "global": "provavel"
+    },
+    "likelihood_note": "sem número novo: a faixa do fato escolhe a faixa do oráculo (rules/checks.json#oracle.likelihoods: 30, 50, 70). Na régua de 23 dias, um PC com 3 a 5 feitos públicos, 1 ou 2 nacionais, recebe 1 a 2 convites na campanha (raro); o fato de bairro não chega a canal",
+    "rule": "a emissora é o canal de press.channels com interview; ela sabe do feito que chegou à faixa dela (o fato no portador _public sobre o PC, quem posta ou o 'as' de um nome dele, a guilda). O turn new lista a pendência (🎙️) até o oráculo com --why 'entrevista:<canal>:<K…>' responder se o convite chega: como a tirada de fama (fame.draw), quem aparece é fato do mundo, e o que o produtor e o entrevistador querem na cena é papel NPC (a pergunta é 'chega ao PC um convite do canal?', nunca 'o canal quer?', que o oráculo recusa: ORACLE_IS_CHOICE). Nunca cota nem opção de menu sem o fato. SIM: o convite chega pelo 📱 (feed.phone_screen) e vira agendado com dia, hora, programa e entrevistador com ficha; o PC aceita, recusa ou manda alguém da guilda. Aceitar cria vínculo PC–emissora (aresta em relationships/ nos dois sentidos); recusar não tem custo",
+    "on_air": "a entrevista é cena (narration.json#interview_screen). O que é dito vai ao portador _public pelo engine reach --channel <canal> --origin <o estúdio> --poster <quem fala>: a faixa base é a do canal e o dado ainda viraliza (o 6 sobe). O item leva about = quem fala e o PC, ou 'as' = o nome da guilda (profile.aliases, guild.alias) quando é o membro que fala por ela. A fama sai pelo fame.due da leva 249: o K… no reason, a faixa pelo fame.gain.by_band, na região que o canal cobre (a Globo Internacional: o Brasil)",
+    "never": "convite por calendário, por turno ou porque a cena está parada; a emissora que não tem o fato na faixa não sabe que o PC existe; a entrevista que não grava o que foi dito"
   },
   "contract_offers": {
     "source": "SL-RASCUNHO S15 (T-032, autor 29/11) e S20, 3ª rodada (a oferta criativa do dono da guilda)",

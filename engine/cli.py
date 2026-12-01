@@ -181,6 +181,10 @@ def cmd_turn_new(args) -> int:
         from .opt_in import media_text  # a grade chega quando o jogador liga a TV ou abre o celular (autor, 01/12)
 
         text += "\n" + media_text(c)
+    if not offstage:
+        from .opt_in import interview_due, interview_line
+
+        text += "".join("\n" + interview_line(d) for d in interview_due(c))
     if offstage:  # o 📎 fica: o ajuste pode tocar o material da mesa
         text += "\n🗂️ Turno de mesa (meta.*): sem régua, NPCs, lugar nem dívidas de cena; o próximo turno de jogo os traz"
         return _out(args, True, {"turn": tid, "file": str(path), "header": header, "table_material": material, "offstage": True}, text)
@@ -637,7 +641,7 @@ def cmd_reach(args) -> int:
     from . import opt_in
 
     c = Campaign.open(args.campaign)
-    res = opt_in.reach_band(c, args.poster, args.rank, args.origin, turn=args.turn)
+    res = opt_in.reach_band(c, args.poster, args.rank or "", args.origin, turn=args.turn, channel=args.channel)
     return _out(args, True, res, res["line"])
 
 
@@ -1116,8 +1120,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("reach", cmd_reach, "alcance do post público: faixa pela fama, rank do fato e dado (rules/social.json#public_reach)")
     sp.add_argument("campaign")
     sp.add_argument("--poster", required=True, help="quem posta (o PC pela fama; o NPC pela profile.public_band)")
-    sp.add_argument("--rank", required=True, help="o rank do fato postado")
+    sp.add_argument("--rank", help="o rank do fato postado (sem ele, só com --channel)")
     sp.add_argument("--origin", required=True, help="o local de onde sai o post")
+    sp.add_argument("--channel", help="a entrevista: a faixa base é a do canal (rules/social.json#press.channels)")
     sp.add_argument("--turn")
     sp = add("reroll", cmd_reroll, "o PC rola de novo um dado dele no turno (rules/checks.json#rerolls_by_attribute)")
     sp.add_argument("campaign")

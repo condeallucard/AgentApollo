@@ -20,6 +20,7 @@ from __future__ import annotations
 import hashlib
 import math
 import random
+import re
 from typing import Callable
 
 from . import dice as dice_mod
@@ -351,10 +352,55 @@ def media_text(c: Campaign) -> str:
     return "\n".join(out)
 
 
-def reach_band(c: Campaign, poster: str, rank: str, origin: str, *, turn: str | None = None, rng=None) -> dict:
+ASKED = re.compile(r"entrevista:(\w+):(K\d{4,})")
+
+
+def interview_due(c: Campaign) -> list[dict]:
+    """O feito do PC (about, quem posta ou o 'as' de um nome dele: o grupo) que chegou à faixa de um canal com entrevista e
+    o convite ainda não saiu: o oráculo com --why 'entrevista:<canal>:<K…>' responde se ele chega (fato do mundo, como a tirada de fama), com a faixa
+    da escala do oráculo pela faixa do fato (rules/social.json#interview.likelihood_by_band; leva 251, autor 01/12). O canal
+    sabe do que aconteceu no país dele (local), do nacional do país dele (abroad) ou do global (world)."""
+    from .domain import pc_names
+
+    press = c.universe.rules("social").get("press") or {}
+    by_band = (c.universe.rules("social").get("interview") or {}).get("likelihood_by_band") or {}
+    if not by_band:
+        return []
+    pc, names = c.meta.get("player_character"), pc_names(c)
+    bands = [b["id"] for b in public_rule(c).get("bands") or []]
+    pos = lambda b: bands.index(b) if b in bands else -1  # noqa: E731
+    asked = {m.groups() for rel in c.listdir("turns") if (t := c.load(rel)).get("status") == "applied"
+             for o in t.get("oracle") or [] for m in ASKED.finditer(str(o.get("why") or ""))}
+    out = []
+    for item in c.load(f"knowledge/{PUBLIC}.json", {"items": []}).get("items", []):
+        r = item.get("reach") or {}
+        if item.get("retracted") or r.get("band") not in by_band or not (
+                pc in [*(item.get("about") or []), r.get("poster")] or item.get("as") in names):
+            continue
+        place = c.location_chain(reach_anchor(c, r))
+        for cid, ch in (press.get("channels") or {}).items():
+            scope = ch.get("scope")
+            sees = pos(r.get("band")) >= pos(ch.get("from_band")) and (
+                scope == "world" or ch.get("country") in (c.location_chain(r.get("origin")) if scope == "abroad" else place))
+            if ch.get("interview") and sees and r.get("channel") != cid and (cid, item.get("id")) not in asked:
+                out.append({"channel": cid, "name": ch.get("name", cid), "item": item.get("id"), "band": r.get("band"),
+                            "likelihood": by_band[r["band"]], "as": item.get("as")})
+    return out
+
+
+def interview_line(d: dict) -> str:
+    return (f"🎙️ {d['name']} tem {d['item']} ({d['band']}{', como ' + d['as'] if d.get('as') else ''}) e o convite ainda não saiu: "
+            f"oracle --likelihood {d['likelihood']} --question 'chega ao PC um convite de entrevista do canal?' --why "
+            f"'entrevista:{d['channel']}:{d['item']} …' (fato do mundo, como a tirada de fama; SIM = o convite pelo 📱 e o agendado, e o "
+            f"que o produtor quer é papel NPC; rules/social.json#interview)")
+
+
+def reach_band(c: Campaign, poster: str, rank: str, origin: str, *, turn: str | None = None, rng=None,
+               channel: str | None = None) -> dict:
     """``reach``: a faixa do post pela fama de quem posta (o PC: o maior renome do nome verdadeiro numa região da cadeia da
     origem; o NPC: o rank da ficha em npc_rank_path, pela npc_band_by_rank), o rank do fato e o dado (rules/social.json#public_reach). Rola pelo
-    engine e anexa ao turno, que é obrigatório: o dado sem turno seria escolher o dado."""
+    engine e anexa ao turno, que é obrigatório: o dado sem turno seria escolher o dado. Com ``channel`` (a entrevista, leva
+    251), a base é a faixa do canal (press.channels.<id>.from_band) e o rank não desloca: o dado ainda viraliza."""
     from .checks import _engine_roll, attach_roll
     from .domain import fame_records
 
@@ -369,7 +415,12 @@ def reach_band(c: Campaign, poster: str, rank: str, origin: str, *, turn: str | 
         raise EngineError("BAD_ARGS", "reach exige --turn (o dado vai ao turno)")
     bands = [b["id"] for b in rule["bands"]]
     chain = set(c.location_chain(origin))
-    if poster == c.meta.get("player_character"):  # a fama do PC: o maior renome numa região da cadeia da origem
+    ch = ((c.universe.rules("social").get("press") or {}).get("channels") or {}).get(channel) if channel else None
+    if channel and (ch is None or ch.get("from_band") not in bands):
+        raise EngineError("REF", f"canal sem faixa: {channel} (rules/social.json#press.channels)")
+    if ch:  # a entrevista: o público é o do canal
+        renome, base, rank = None, bands.index(ch["from_band"]), ""
+    elif poster == c.meta.get("player_character"):  # a fama do PC: o maior renome numa região da cadeia da origem
         renome = max([int((r or {}).get("renome", 0) or 0) for name, loc, r in fame_records(c.load("world/fame.json", {}) or {})
                       if name is None and loc in chain] or [0])  # o disfarce e o nome do grupo têm a conta deles (fame.names)
         base = sum(1 for step in rule["fame_steps"] if renome >= step) - 1
@@ -389,10 +440,12 @@ def reach_band(c: Campaign, poster: str, rank: str, origin: str, *, turn: str | 
     rec.pop("_natural", None)
     dshift = int((rule.get("die_shift") or {}).get(str(rec["total"]), 0))
     idx = max(0, min(len(bands) - 1, base + shift + dshift))
-    rec["reach"] = {"band": bands[idx], "poster": poster, "origin": origin, "rank": rank, "renome": renome}
+    rec["reach"] = {"band": bands[idx], "poster": poster, "origin": origin, "rank": rank, "renome": renome,
+                    **({"channel": channel} if ch else {})}
     if turn:
         attach_roll(c, turn, rec)
-    line = (f"📣 alcance de {poster}: {bands[idx]} ({'renome ' + str(renome) if renome is not None else 'rank da ficha'} → {bands[max(0, base)]}, fato {rank} {shift:+d}, "
+    basis = f"canal {ch.get('name', channel)}" if ch else "renome " + str(renome) if renome is not None else "rank da ficha"
+    line = (f"📣 alcance de {poster}: {bands[idx]} ({basis} → {bands[max(0, base)]}, fato {rank or '—'} {shift:+d}, "
             f"🎲 {rec['formula']} = {rec['total']} {dshift:+d})")
     return {"line": line, "roll": rec}
 
@@ -414,6 +467,13 @@ def check_public(c: Campaign, turn: dict, rep: Report) -> None:
                                       f"(rules/social.json#public_reach)")
             continue
         (kc.setdefault("item", {}))["reach"] = {**roll["reach"], "roll": reach["roll"]}
+        name = (kc.get("item") or {}).get("as")
+        if name is not None:  # a conta da fama é de um nome do PC (fame.names): o grupo, o disfarce (leva 251)
+            from .domain import pc_names, pc_true_names
+
+            if name not in pc_names(c) | pc_true_names(c):
+                rep.error("PUBLIC_AS", f"knowledge_changes[{i}]: as '{name}' não é nome do PC (engine domain.pc_names): "
+                                       f"a fama do post vai à conta desse nome (rules/social.json#interview.on_air)")
 
 
 # ---------------------------------------------------------------- T-023: segunda carteira

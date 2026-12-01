@@ -203,6 +203,39 @@ class SlTableTest(SandboxCase):
         from engine.universe import get_universe
         self.assertEqual(get_universe("naruto").rules("narration")["portrait"], get_universe("mushoku_tensei").rules("narration")["portrait"])
 
+    def test_the_deed_on_air_brings_the_interview(self):
+        """Leva 251 (autor, 01/12: o feito relevante do caçador, da guilda ou da empresa traz o convite de entrevista; o membro
+        delegado pode dar a entrevista em outro país). O fato sobre o PC na faixa de um canal com entrevista deixa a decisão
+        da emissora pendente, com a chance da escala do oráculo pela faixa, até o oráculo citar 'entrevista:<canal>:<K…>'. A
+        entrevista grava pelo reach --channel (a faixa base é a do canal), e o 'as' leva a fama ao nome da guilda."""
+        from engine.opt_in import interview_due, reach_band
+        from engine.sm_rules import fame_due
+
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        sheet["guild"]["alias"] = "Guilda Aurora"
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        item = {"id": "K0001", "belief": "O Jin fechou sozinho um portal B", "about": ["pc_jin"], "learned": {"day": 0, "turn": "T000001"},
+                "reach": {"band": "nacional", "poster": "org_associacao", "origin": "loc_seul", "rank": "B", "roll": "r1"}}
+        (self.c.root / "knowledge" / "_public.json").write_text(json.dumps({"holder": "_public", "items": [item]}), encoding="utf-8")
+        due = {(d["channel"], d["item"]): d["likelihood"] for d in interview_due(Campaign.open("sonda"))}
+        self.assertEqual(due, {("telejornal", "K0001"): "incerto", ("canal_cacadores", "K0001"): "incerto"})
+        asked = {"turn": "T000002", "status": "applied", "intent": {"type": "world.npc"}, "clock_after": {"absolute_day": 0},
+                 "oracle": [{"question": "o telejornal convida?", "why": "entrevista:telejornal:K0001", "answer": "SIM"}]}
+        (self.c.root / "turns" / "T000002.json").write_text(json.dumps(asked), encoding="utf-8")
+        self.assertEqual([d["channel"] for d in interview_due(Campaign.open("sonda"))], ["canal_cacadores"])
+        # a entrevista do membro no Brasil, na Globo Internacional: a faixa base é a do canal (nacional), o dado ainda sobe
+        npc = {"id": "npc_lia", "kind": "npc", "status": "alive", "profile": {"name": "Lia"}}
+        (self.c.root / "entities" / "characters" / "npc_lia.json").write_text(json.dumps(npc), encoding="utf-8")
+        tid = self.propose()
+        res = reach_band(Campaign.open("sonda"), "npc_lia", "", "loc_brasil", turn=tid, channel="globo_internacional", rng=lambda n: 3)
+        self.assertEqual(res["roll"]["reach"]["band"], "nacional")
+        guild = {"id": "K0002", "belief": "A Lia, da Guilda Aurora, na Globo Internacional", "about": ["npc_lia"], "as": "Guilda Aurora",
+                 "learned": {"day": 0, "turn": "T000002"}, "reach": dict(res["roll"]["reach"], roll="r1")}
+        (self.c.root / "knowledge" / "_public.json").write_text(json.dumps({"holder": "_public", "items": [guild]}), encoding="utf-8")
+        self.assertEqual([(d["rumor"], d["name"], d["loc"]) for d in fame_due(Campaign.open("sonda"))],
+                         [("K0002", "Guilda Aurora", "loc_brasil")])
+
     def test_the_tv_shows_the_world_by_channel(self):
         """Leva 250 (autor, 01/12: TV, celular e rede numa interface só): o engine midia monta a grade pelo lugar do PC. O canal
         local passa o fato cuja faixa cobre onde ele está; a Globo Internacional, o nacional do Brasil em qualquer lugar; a CNN,

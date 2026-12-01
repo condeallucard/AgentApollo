@@ -1026,7 +1026,7 @@ def fame_due(c: Campaign) -> list[dict]:
     for item in c.load(f"knowledge/{PUBLIC}.json", {"items": []}).get("items", []):
         reach = item.get("reach") or {}
         loc = reach_anchor(c, reach)
-        if item.get("retracted") or not loc or pc not in [*(item.get("about") or []), reach.get("poster")]:
+        if item.get("retracted") or not loc or (pc not in [*(item.get("about") or []), reach.get("poster")] and not item.get("as")):
             continue
         name, day = item.get("as"), int((item.get("learned") or {}).get("day", 0) or 0)
         near = lambda R: R in c.location_chain(loc) or loc in c.location_chain(R)  # noqa: E731
