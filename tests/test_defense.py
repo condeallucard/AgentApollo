@@ -75,6 +75,17 @@ class DefenseTest(SandboxCase):
         self.assertEqual(len(res["rolls"][1]["dice"]), 2)  # a aparada dela, com desvantagem
         self.assertIn("npc_carla distraído", res["line"])
 
+    def test_distracted_removed_in_the_open_turn_stops_counting(self):
+        """DEV-20261201-SL-13, o outro sentido (klein T000028): o Klein dispensa o soldadinho no turno e o alfa morde na mesma rodada;
+        a condição que o turno tira (remove com match) já não vale no attack."""
+        self.patch("npc_bruno", lambda d: d.setdefault("conditions", []).append({"id": "distraido", "source": "teste"}))
+        tira = {"by": "gm", "op": "remove", "file": "entities/characters/npc_bruno.json", "path": "conditions",
+                "match": {"id": "distraido"}, "reason": "o soldadinho some"}
+        tid = self.propose(intent={"type": "combat.attack"}, state_changes=[tira])
+        res = combat.run_attack(self.reopen(), "npc_bruno", "npc_carla", turn=tid, rng=scripted(15, 5, 4), weapon="espada", apara=True)
+        self.assertEqual(len(res["rolls"][0]["dice"]), 1)  # o golpe dele, sem a desvantagem
+        self.assertNotIn("distraído", res["line"])
+
     def test_parry_is_an_opposed_roll_after_the_hit(self):
         res = self.hit("npc_bruno", "npc_carla", 15, 16, apara=True)  # golpe 15+2 = 17; aparar 16+0+2 = 18
         self.assertTrue(res["defended"])
