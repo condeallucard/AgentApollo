@@ -64,6 +64,17 @@ class DefenseTest(SandboxCase):
         self.assertIn("npc_bruno distraído", res["line"])
         self.assertIn("npc_carla distraído", res["line"])  # e a aparada dela
 
+    def test_distracted_written_in_the_open_turn_counts(self):
+        """DEV-20261201-SL-13 (klein T000026): o soldadinho entra no turno aberto e o Kang golpeia na mesma rodada; o attack lia só a
+        ficha em disco e rolou a esquiva do alfa com um dado. A condição gravada no turno vale, como a zona."""
+        distrai = {"by": "gm", "op": "append", "file": "entities/characters/npc_carla.json", "path": "conditions",
+                   "value": {"id": "distraido", "source": "teste"}, "reason": "o soldadinho espeta a Carla"}
+        tid = self.propose(intent={"type": "combat.attack"}, state_changes=[distrai])
+        res = combat.run_attack(self.reopen(), "npc_bruno", "npc_carla", turn=tid, rng=scripted(15, 15, 5, 4), weapon="espada",
+                                apara=True)
+        self.assertEqual(len(res["rolls"][1]["dice"]), 2)  # a aparada dela, com desvantagem
+        self.assertIn("npc_carla distraído", res["line"])
+
     def test_parry_is_an_opposed_roll_after_the_hit(self):
         res = self.hit("npc_bruno", "npc_carla", 15, 16, apara=True)  # golpe 15+2 = 17; aparar 16+0+2 = 18
         self.assertTrue(res["defended"])

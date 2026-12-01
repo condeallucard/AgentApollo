@@ -51,8 +51,20 @@ def _check_engagement(c: Campaign, attacker: str, target: str, weapon: str | Non
                                          + ("; oportunidade só contra quem sai do corpo a corpo" if oportunidade else ""))
 
 
-def _distracted(ch: dict) -> bool:
-    """A condição distraído (rules/combat.json#conditions.distraido): ataca e reage com desvantagem."""
+def _distracted(c: Campaign, turn: str | None, cid: str, ch: dict) -> bool:
+    """A condição distraído (rules/combat.json#conditions.distraido): ataca e reage com desvantagem. A condição que o turno já
+    grava conta, como a zona (_check_engagement; klein T000026: o soldadinho entra e o Kang golpeia na mesma rodada)."""
+    from .ops import apply_op
+
+    if turn:
+        from .apply import turn_rel
+
+        for o in c.load(turn_rel(c, turn), {}).get("state_changes", []) or []:
+            if o.get("file") == f"entities/characters/{cid}.json" and str(o.get("path") or "").startswith("conditions"):
+                try:
+                    ch = apply_op(ch, o)[0]
+                except EngineError:  # op que o apply vai recusar não distrai ninguém aqui
+                    pass
     return any(isinstance(x, dict) and x.get("id") == "distraido" for x in ch.get("conditions", []) or [])
 
 
@@ -129,7 +141,7 @@ def _defend(c: Campaign, turn: str | None, rng, *, how: str, attacker: str, att:
     mode = _with_adv(mode) if scale == "advantage" else _with_dis(mode) if scale == "disadvantage" else mode
     if scale != "normal":
         prov.append(f"escala: {drank} vs {att_rank} → {scale} (rules/ranks.json#scale_resolution)")
-    if _distracted(de):
+    if _distracted(c, turn, defender, de):
         mode = _with_dis(mode)
         prov.append(f"{defender} distraído: desvantagem na reação (rules/combat.json#conditions.distraido)")
     if how == "apara":
@@ -522,7 +534,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             mode = _with_adv(mode)
         elif scale == "disadvantage":
             mode = _with_dis(mode)
-        if _distracted(att):
+        if _distracted(c, turn, attacker, att):
             mode = _with_dis(mode)
             prov.append(f"{attacker} distraído: desvantagem no ataque (rules/combat.json#conditions.distraido)")
         hit = _engine_roll(c, f"1d20{hit_mod:+d}", f"ataque em {target}", turn, attacker, rng, mode)
