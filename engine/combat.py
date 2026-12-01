@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import math
 import re
+from pathlib import PurePosixPath
 from typing import Callable
 
 from . import dice as dice_mod
@@ -51,10 +52,16 @@ def _check_engagement(c: Campaign, attacker: str, target: str, weapon: str | Non
 
 
 def _feinted(c: Campaign, turn: str | None, attacker: str, target: str) -> bool:
-    """O alvo comprou a finta de quem ataca neste turno e ainda não levou o golpe seguinte (rules/checks.json#contests.finta)."""
+    """O alvo comprou a finta de quem ataca, nesta rodada ou na anterior (o último turno aplicado), e ainda não levou o golpe
+    seguinte (rules/checks.json#contests.finta.window: quem finta com a ação principal só golpeia na rodada seguinte)."""
     from .apply import turn_rel
 
-    rolls = (c.load(turn_rel(c, turn), {}) if turn else {}).get("rolls", []) or []
+    if not turn:
+        return False
+    stem = PurePosixPath(turn_rel(c, turn)).stem
+    older = (r for r in reversed(c.listdir("turns")) if PurePosixPath(r).stem < stem)
+    prev = next(([r] for r in older if c.load(r, {}).get("status") == "applied"), [])
+    rolls = [r for rel in [*prev, turn_rel(c, turn)] for r in c.load(rel, {}).get("rolls", []) or []]
     won = [i for i, r in enumerate(rolls) if r.get("contest") == "finta" and r.get("actor") == attacker and r.get("vs") == target
            and r.get("degree") in ("success", "critical_success", "auto_success")]
     return bool(won) and not any(r.get("attack") and r.get("actor") == attacker and r.get("purpose") == f"ataque em {target}"

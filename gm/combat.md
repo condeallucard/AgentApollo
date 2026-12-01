@@ -79,17 +79,17 @@ Para cada ação:
        `--tecnica-alvo <técnica>` (Estilo de quem defende, condição atestada
        pelo GM) ou `--defesa-total` (ele gastou a ação principal em se
        defender). Não acumula.
-     - Sem defesa: 20 natural, golpe 2+ ranks acima, finta vencida neste
-       turno, Golpe da Luz contra rank de espada inferior.
+     - Sem defesa: 20 natural, golpe 2+ ranks acima, finta vencida, Golpe
+       da Luz contra rank de espada inferior.
      - Deus-Água com folga ≥ 10 na aparada: o engine abre o
        **contra-ataque** (outro `attack`, fora do turno).
      - **Proteger:** `--apara --protetor <aliado>` (no mesmo local, gasta a
        reação dele). Tomar o golpe no lugar dele: `--target <protetor>`.
    - **Finta e desarme** (`check --disputa finta|desarme --vs <id>`): o
-     Deus-Norte soma +2 e finta como **ação bônus**; os outros fintam com a
-     ação principal. Finta vencida: o próximo golpe dele no alvo, neste
-     turno, não se apara nem se esquiva. Desarme vencido: a arma cai (grave
-     `inventory.equipped`).
+     Deus-Norte soma +2 e finta como **ação bônus**; os outros, com a ação
+     principal. Finta vencida: o próximo golpe dele no alvo, nesta rodada
+     ou na seguinte, não se apara nem se esquiva. Desarme vencido: a arma
+     cai (grave `inventory.equipped`).
    - **Estilo** (`--tecnica <técnica>`): vantagem quando a condição vale. A
      iniciativa lista a reação e os Estilos de cada um; quando a condição
      de um Estilo do PC vale na cena, a opção do menu leva a etiqueta

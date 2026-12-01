@@ -50,6 +50,13 @@ class RulesTest(unittest.TestCase):
         self.assertGreaterEqual(int(crit["floor"]), 15)  # o teto do autor: crítico em 15–20 no máximo
         self.assertEqual(self.u.rules("calendar")["world_pace"]["default"], "instantaneo")  # T-002
 
+    def test_combat_contests_come_from_the_base(self):
+        """DEV-20261201-SL-10 (klein T000015): a finta do menu dava CONTEST_UNKNOWN no SL; finta e desarme moram no _base."""
+        for uid in ("solo_leveling", "naruto"):
+            contests = Universe(uid, REPO / "universes").rules("checks")["contests"]
+            self.assertTrue({"finta", "desarme"} <= set(contests), uid)
+        self.assertIn("poquer", self.u.rules("checks")["contests"])  # o caso do universo soma, não some
+
     def test_mobilization_comes_only_from_a_table_event(self):
         """T-018: a convocação cita o id do evento de origem, e cada prefixo aceito é de uma regra da tabela (o recorrente do
         S ou da ruptura, a consequência do relógio do lugar), nunca da escolha do Mestre."""

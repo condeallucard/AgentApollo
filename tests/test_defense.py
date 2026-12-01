@@ -16,6 +16,7 @@ from pathlib import Path
 from support import ARMS, CID, PC, SandboxCase
 
 from engine import checks, combat
+from engine.apply import apply_turn
 from engine.errors import EngineError
 from engine.validate import technique_issues, validate_campaign
 
@@ -122,6 +123,19 @@ class DefenseTest(SandboxCase):
         self.assertGreater(res["damage"], 0)
         res = combat.run_attack(self.reopen(), "npc_bruno", "npc_carla", weapon="espada", apara=True, turn=tid, rng=scripted(15, 20))
         self.assertTrue(res["defended"])  # a finta vale só para o golpe seguinte
+
+    def test_feint_with_the_main_action_counts_on_the_next_round(self):
+        """checks.json#contests.finta.window (DEV-20261201-SL-10): quem não é Deus-Norte finta com a ação principal e só golpeia na
+        rodada seguinte, o turno seguinte do engine; a finta vale lá, uma vez, e não passa de uma rodada."""
+        self.sword("npc_bruno", "intermediario")
+        feint = self.propose(intent={"type": "combat.attack"})
+        checks.run_contest(self.reopen(), "npc_bruno", "finta", "npc_carla", turn=feint, rng=scripted(5, 15))
+        apply_turn(self.reopen(), feint)  # a rodada da finta fecha
+        nxt = self.propose(self.reopen(), intent={"type": "combat.attack"})
+        res = combat.run_attack(self.reopen(), "npc_bruno", "npc_carla", weapon="espada", apara=True, turn=nxt, rng=scripted(15, 20, 4))
+        self.assertIn("comprou a finta", res["line"])
+        res = combat.run_attack(self.reopen(), "npc_bruno", "npc_carla", weapon="espada", apara=True, turn=nxt, rng=scripted(15, 20))
+        self.assertTrue(res["defended"])  # gasta no golpe seguinte
 
     def test_improvised_weapon_drops_the_rank_except_for_the_north(self):
         res = combat.run_attack(self.reopen(), "npc_carla", "npc_bruno", weapon="improvisada", rng=scripted(10, 2))
