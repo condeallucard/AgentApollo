@@ -77,6 +77,11 @@
   },
   "fame": {
     "no_mass_media": false,
+    "gain": {
+      "by_band": {"bairro": "dezenas", "cidade": "centenas", "nacional": "regiao", "global": "regiao"},
+      "by_band_source": "autor, 01/12: o viral, a hashtag e a entrevista sobem a fama, coeso com o sistema. A faixa do fato público (public_reach) é o público da regra de fama da base (by_audience): o post paga o renome na região que a faixa cobre (o bairro, a cidade, o país; a global, o mundo, que conta para a faixa base em todo lugar), citando o id do item (K…) no reason, como o rumor (fame.due). O 6 do dado (viralizou) já sobe a faixa, e é esse que fica em alta",
+      "by_band_count": "na régua de 23 dias, um PC que aparece 3 a 5 vezes em público: dois a três nacionais (+15–20 cada) levam o renome da Coreia aos 40, a faixa base nacional (fame_steps); o lenda (90) pede o global"
+    },
     "travel": "o post vai na hora até a faixa dele (public_reach); o boato oral fica na cidade e chega em 1 dia (rumor_propagation); a TV e o portal de notícias pautam pela faixa (press)",
     "mass_media_note": "SL-RASCUNHO S1, S2: o mundo tem rede, TV e imprensa; a fama segue por região em world/fame.json (o renome da região é o que dá a faixa base do PC), e o nome do caçador e o da guilda têm contas separadas (fame.names, o fake rank do D6)"
   },
@@ -105,7 +110,12 @@
       }
     },
     "rule": "a imprensa pauta pelo tamanho do fato, nunca inventa pauta: o fato do portador _public com faixa igual ou acima de from_band do canal está na pauta dele, e o canal diz só o que o fato diz (sem saber o que o fato não diz). A pauta não grava fato novo: é a apresentação do que o _public já tem; o que vem depois (entrevista, convite, oferta) é decisão de NPC (interview, contract_offers)",
-    "count": "na campanha de 23 dias: o Rank S novo e a ruptura de portal S são os fatos que chegam a nacional sem fama; com 3 a 4 portais S na Coreia por campanha (SL-RASCUNHO S20, 2ª rodada), o telejornal fala de portal S 3 a 4 vezes, e do PC só quando o fato dele chega a nacional"
+    "count": "na campanha de 23 dias: o Rank S novo e a ruptura de portal S são os fatos que chegam a nacional sem fama; com 3 a 4 portais S na Coreia por campanha (SL-RASCUNHO S20, 2ª rodada), o telejornal fala de portal S 3 a 4 vezes, e do PC só quando o fato dele chega a nacional",
+    "world_news": {
+      "source": "autor, 01/12 (klein_orleans T000005 e T000006: a TV só falava de Jeju porque o mundo não virava notícia)",
+      "rule": "o fato do mundo que tem público vira notícia na hora em que o World o grava: o portal S na Coreia, a ruptura, a raide de guilda grande, o leilão de direitos, o caçador novo de rank alto. Pelo engine reach --turn, com poster a facção que anuncia (org_associacao, a guilda) e o rank do fato; o item vai ao portador _public com about = quem o fato nomeia (o PC só se ele está no fato). É a pauta da TV e do feed: a grade mostra isto, nunca fato inventado",
+      "count": "na régua de 23 dias: 3 a 4 portais S (S, +2: nacional) e ~7 rupturas em Seul (E–A: bairro ou cidade); o telejornal nacional tem um portal S novo a cada 5–7 dias, e o portal de notícias da cidade uma ruptura a cada ~3"
+    }
   },
   "interview": {
     "source": "SL-RASCUNHO S1, correção do autor de 29/11 (T-004)",

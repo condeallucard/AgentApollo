@@ -203,6 +203,32 @@ class SlTableTest(SandboxCase):
         from engine.universe import get_universe
         self.assertEqual(get_universe("naruto").rules("narration")["portrait"], get_universe("mushoku_tensei").rules("narration")["portrait"])
 
+    def test_the_public_post_pays_fame_like_a_rumor(self):
+        """Leva 249 (autor, 01/12: o viral, a hashtag e a entrevista sobem a fama, coeso com o sistema): o fato público com faixa
+        sobre o PC é fonte de fama na região que a faixa cobre e fica devido até a operação de fama que cita o id dele
+        (social.json#fame.due), como o rumor. O nacional paga na Coreia; o global, no mundo."""
+        from engine.apply_domain import _place_sourced
+        from engine.sm_rules import fame_due
+
+        def post(band):
+            item = {"id": "K0001", "belief": "O Jin fechou sozinho um portal C em Sillim", "about": ["pc_jin"],
+                    "learned": {"day": 0, "turn": "T000001"},
+                    "reach": {"band": band, "poster": "pc_jin", "origin": "loc_seul", "rank": "C", "renome": 0, "roll": "r1"}}
+            (self.c.root / "knowledge" / "_public.json").write_text(json.dumps({"holder": "_public", "items": [item]}), encoding="utf-8")
+            return Campaign.open("sonda")
+        c = post("nacional")
+        self.assertEqual([(d["rumor"], d["loc"]) for d in fame_due(c)], [("K0001", "loc_coreia")])
+        from engine.sm_rules import fame_due_label
+        self.assertIn("faixa nacional = regiao, +15–20", fame_due_label(fame_due(c)[0]))
+        self.assertTrue(_place_sourced(c, {}, "loc_coreia", fame=True))
+        self.assertFalse(_place_sourced(c, {}, "loc_japao", fame=True))  # a faixa nacional não sai do país
+        self.assertEqual([d["loc"] for d in fame_due(post("global"))], ["loc_mundo"])
+        paid = {"turn": "T000002", "status": "applied", "intent": {"type": "social.post"}, "clock_before": {"absolute_day": 0},
+                "clock_after": {"absolute_day": 0}, "state_changes": [{"op": "set", "file": "world/fame.json",
+                "path": "regions.loc_mundo.renome", "value": 15, "reason": "K0001 viralizou no mundo (região)"}]}
+        (self.c.root / "turns" / "T000002.json").write_text(json.dumps(paid), encoding="utf-8")
+        self.assertEqual(fame_due(Campaign.open("sonda")), [])
+
     def test_the_phone_is_a_screen_not_bold_dialogue(self):
         """Leva 248 (DEV-20261130-SL-05, klein_orleans T000005 e T000006; pedido do autor): mensagem e chamada perdida saíam
         como `**Nome (hh:mm):**` na prosa. O SL declara a tela (rules/narration.json#feed.phone_screen) e o padrão errado

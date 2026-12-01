@@ -32,7 +32,7 @@
       "first": "1d7",
       "every": "1d3+4",
       "importance": 8,
-      "on_fire": "o World cria o lugar kind 'portal' com o relógio de ruptura de 7 dias (segments 7, cadence_days 1, filled 0, next_tick_day = amanhã) e os campos de clocked_places rolados agora pelo engine (rules/portals.json#place, #hidden_truth: rank_apparent S); onde: 1d100 na tabela de regiões por população (rules/portals.json#where.korea) e, em Seul, 1d25 nos distritos; a Associação lota a raide ou não pelo oráculo (fato do mundo, rules/portals.json#s_korea): o S que ela não lota rompe quando o relógio do lugar enche (consequência natural, nunca punição); a convocação só nasce daqui ou da ruptura (rules/portals.json#mobilization)",
+      "on_fire": "o World cria o lugar kind 'portal' com o relógio de ruptura de 7 dias (segments 7, cadence_days 1, filled 0, next_tick_day = amanhã) e os campos de clocked_places rolados agora pelo engine (rules/portals.json#place, #hidden_truth: rank_apparent S); onde: 1d100 na tabela de regiões por população (rules/portals.json#where.korea) e, em Seul, 1d25 nos distritos; a Associação lota a raide ou não pelo oráculo (fato do mundo, rules/portals.json#s_korea): o S que ela não lota rompe quando o relógio do lugar enche (consequência natural, nunca punição); a convocação só nasce daqui ou da ruptura (rules/portals.json#mobilization); a notícia (rules/social.json#press.world_news): engine reach --turn com poster org_associacao e rank S, e o item no portador _public",
       "note": "o 1º em 1d7 dias (média 4), cada próximo 1d3+4 depois (5 a 7, média 6): em 23 dias, 3 a 4 na Coreia"
     },
     {
@@ -45,7 +45,7 @@
       "first": "1d3",
       "every": "1d3+1",
       "importance": 6,
-      "on_fire": "o World rola pelo engine o rank (1d100 nos pesos da tabela de Seul: E 1–45, D 46–75, C 76–90, B 91–97, A 98–100) e o distrito (1d25, rules/portals.json#where.seoul_districts), cria o lugar kind 'portal' já rompido (clock cheio, status complete; os campos de clocked_places) se alguém com ficha vai contê-lo, e a Associação e as guildas mandam caçadores (papel NPC); o bônus a quem conteve sem ser dono: rules/portals.json#break_bonus; a convocação, só se ninguém fecha: #mobilization",
+      "on_fire": "o World rola pelo engine o rank (1d100 nos pesos da tabela de Seul: E 1–45, D 46–75, C 76–90, B 91–97, A 98–100) e o distrito (1d25, rules/portals.json#where.seoul_districts), cria o lugar kind 'portal' já rompido (clock cheio, status complete; os campos de clocked_places) se alguém com ficha vai contê-lo, e a Associação e as guildas mandam caçadores (papel NPC); o bônus a quem conteve sem ser dono: rules/portals.json#break_bonus; a convocação, só se ninguém fecha: #mobilization; a notícia (rules/social.json#press.world_news): engine reach --turn com poster org_associacao e o rank rolado, e o item no portador _public",
       "note": "o 1º em 1d3 dias, cada próximo 1d3+1 depois (média 3): em 23 dias, ~7 a 8, nove em dez de rank E a C pelos pesos"
     }
   ]

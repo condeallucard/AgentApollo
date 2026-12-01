@@ -253,9 +253,19 @@ def reach_covers(c: Campaign, reach: dict, where: str | None) -> bool:
         return False
     if band.get("all"):
         return True
-    origin = c.location_chain(reach.get("origin"))
-    anchor = next((x for x in origin if (c.location(x) or {}).get("kind") in (band.get("kinds") or [])), reach.get("origin"))
-    return anchor in c.location_chain(where)
+    return reach_anchor(c, reach) in c.location_chain(where)
+
+
+def reach_anchor(c: Campaign, reach: dict) -> str | None:
+    """O local que a faixa cobre: o primeiro da cadeia da origem com o tipo dela; a faixa de todos, a raiz da cadeia (o mundo).
+    É a região onde o post paga a fama (rules/social.json#fame.gain.by_band)."""
+    band = next((b for b in public_rule(c).get("bands") or [] if b.get("id") == (reach or {}).get("band")), None)
+    origin = c.location_chain((reach or {}).get("origin"))
+    if band is None or not origin:
+        return None
+    if band.get("all"):
+        return origin[-1]
+    return next((x for x in origin if (c.location(x) or {}).get("kind") in (band.get("kinds") or [])), reach.get("origin"))
 
 
 def tied(c: Campaign, a: str, b: str | None) -> bool:

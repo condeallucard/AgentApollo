@@ -270,12 +270,15 @@ def _fame(c: Campaign, rep: Report) -> None:
     # recusa a partir de rules/social.json#fame.due.refuse_turns)
     due = c.universe.rules("social")["fame"].get("due") or {}
     for d in fame_due(c):
+        post = str(d["rumor"]).startswith("K")  # o post público com faixa (leva 249): sem rumors.json, quita pela operação
+        settle = ("ou, se aquele público já tinha ouvido, a mesma operação com o valor de hoje, o id no reason" if post else
+                  f"ou dê por quitado (set rumors '{{\"rumor\": \"{d['rumor']}\", \"fame_settled\": \"<motivo>\"}}' --append). "
+                  f"{due.get('wrong_name', '')}")
         rep.warn("FAME_NOT_RECORDED", f"{d['rumor']} sobre o PC{f' (como {d['name']})' if d['name'] else ''} chegou a {d['loc']} há "
                                       f"{d['turns']} turno(s) sem fama paga ali que o cite (o id {d['rumor']} no reason): registre renome/reputação em "
                                       f"{fame_due_label(d).split(': ', 1)[1]}"
-                                      f"{'' if d['regions'] else ' (a linha não existe: crie a da região)'} ou dê por quitado "
-                                      f"(set rumors '{{\"rumor\": \"{d['rumor']}\", \"fame_settled\": \"<motivo>\"}}' --append). "
-                                      f"{due.get('wrong_name', '')} (rules/social.json#fame.due)", "world/fame.json")
+                                      f"{'' if d['regions'] else ' (a linha não existe: crie a da região)'} {settle} "
+                                      f"(rules/social.json#fame.due)", "world/fame.json")
 
 
 # ---------------------------------------------------------------- instituição do domínio (rules/domain.json#institutions)
@@ -1017,6 +1020,26 @@ def fame_due(c: Campaign) -> list[dict]:
             start = next((t["n"] for t in turns if t["n"] >= born.get(r["id"], 0) and t["day"] >= day), born.get(r["id"], 0))
             out.append({"rumor": r["id"], "name": name, "loc": loc, "regions": regions, "day": day, "elsewhere": elsewhere,
                         "turns": sum(1 for t in turns if t["n"] > start and t["play"])})
+    from .opt_in import PUBLIC, reach_anchor
+
+    # o post com faixa (o viral, a notícia, a entrevista) paga a fama como o rumor, na região que a faixa cobre (leva 249)
+    for item in c.load(f"knowledge/{PUBLIC}.json", {"items": []}).get("items", []):
+        reach = item.get("reach") or {}
+        loc = reach_anchor(c, reach)
+        if item.get("retracted") or not loc or pc not in [*(item.get("about") or []), reach.get("poster")]:
+            continue
+        name, day = item.get("as"), int((item.get("learned") or {}).get("day", 0) or 0)
+        near = lambda R: R in c.location_chain(loc) or loc in c.location_chain(R)  # noqa: E731
+        if any(n == name and d >= day and near(R) for n, R, d in pays.get(item.get("id"), [])):
+            continue
+        start = int(str((item.get("learned") or {}).get("turn") or "T0")[1:] or 0)
+        gain = c.universe.rules("social")["fame"].get("gain") or {}
+        aud = (gain.get("by_band") or {}).get(reach.get("band"))
+        lo, hi = ((gain.get("by_audience") or {}).get(aud) or {}).get("renome") or (None, None)
+        out.append({"rumor": item.get("id"), "name": name, "loc": loc, "day": day, "elsewhere": [],
+                    "gain": f"faixa {reach.get('band')} = {aud}, +{lo}–{hi}" if aud else None,
+                    "regions": [R for n, R, _ in fame_records(data) if n == name and near(R)],
+                    "turns": sum(1 for t in turns if t["n"] > start and t["play"])})
     return out
 
 
@@ -1025,7 +1048,8 @@ def fame_due_label(d: dict) -> str:
     who = f" (como {d['name']})" if d["name"] else ""
     other = (f" (pago só em {', '.join(d['elsewhere'])}: troque a conta do rumor, set rumors '{{\"rumor\": \"{d['rumor']}\", "
              f"\"as\": \"<nome>\", \"as_why\": \"<motivo>\"}}' --append)") if d.get("elsewhere") else ""
-    return f"{d['rumor']}{who} → {d['loc']}, {d['turns']} turno(s): world/fame.json#{line}{other}"
+    gain = f" ({d['gain']}, o id no reason)" if d.get("gain") else ""
+    return f"{d['rumor']}{who} → {d['loc']}, {d['turns']} turno(s): world/fame.json#{line}{gain}{other}"
 
 
 def reward_catalog(rule: dict) -> dict:

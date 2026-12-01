@@ -101,6 +101,8 @@ def _place_sourced(c: Campaign, turn: dict, region: str, public: bool = False, n
     chain = set(c.location_chain(region)) | {region}
     renamed = {r["rumor"]: r.get("as") for r in turn.get("rumors", []) or [] if r.get("rumor")}  # marcados neste turno
     since = _last_fame_day(c).get((name, region), -1) if fame else -1
+    if fame and _public_sourced(c, turn, region, name, since):
+        return True
     cited = {rid for o in turn.get("state_changes") or [] if o.get("file") == "world/fame.json"
              for rid in re.findall(r"(?<!\w)R\d{4}(?!\w)", str(o.get("reason") or ""))} if fame else set()
     pays = rumor_payments(c) if cited else {}
@@ -118,6 +120,23 @@ def _place_sourced(c: Campaign, turn: dict, region: str, public: bool = False, n
                 n == name and _in_place(c, loc, region) for n, loc, _ in pays.get(r["id"], [])):
             return True
     return False
+
+
+def _public_sourced(c: Campaign, turn: dict, region: str, name: str | None, since: int) -> bool:
+    """O post com faixa que cobre a região é a notícia que chegou (leva 249, autor 01/12): o deste turno (a faixa do dado do
+    reach) ou o gravado no dia da última mudança de fama desse nome ali ou depois. Só o do PC (about ou quem posta), ou o
+    do nome em ``as`` (o grupo, o disfarce)."""
+    from .opt_in import PUBLIC, reach_covers
+
+    pc = c.meta.get("player_character")
+    rolls = {r.get("id"): r.get("reach") for r in turn.get("rolls", []) or [] if r.get("reach")}
+    new = [dict(i, reach=rolls.get((i.get("reach") or {}).get("roll")) or i.get("reach"))
+           for i in (kc.get("item") or {} for kc in turn.get("knowledge_changes", []) or []
+                     if kc.get("holder") == PUBLIC and not kc.get("retract"))]
+    old = [i for i in c.load(f"knowledge/{PUBLIC}.json", {"items": []}).get("items", [])
+           if int((i.get("learned") or {}).get("day", 0) or 0) >= since]
+    return any(not i.get("retracted") and i.get("as") == name and (name or pc in [*(i.get("about") or []), (i.get("reach") or {}).get("poster")])
+               and reach_covers(c, i.get("reach") or {}, region) for i in new + old)
 
 
 def _fame_pairs(o: dict) -> list[tuple]:
@@ -144,7 +163,7 @@ def rumor_payments(c: Campaign) -> dict:
         for o in t.get("state_changes") or []:
             if o.get("file") != "world/fame.json":
                 continue
-            for rid in set(re.findall(r"(?<!\w)R\d{4}(?!\w)", str(o.get("reason") or ""))):
+            for rid in set(re.findall(r"(?<!\w)[RK]\d{4}(?!\w)", str(o.get("reason") or ""))):
                 out.setdefault(rid, []).extend((n, loc, day) for n, loc in _fame_pairs(o))
     return out
 
@@ -224,7 +243,7 @@ def _check_fame_due(c: Campaign, turn: dict, rep: Report, originals: dict) -> No
     if not due or itype.startswith(("meta.", "creation.", "world.", *(due.get("exempt") or []))):
         return
     paid = {(rid, n, loc) for o in turn.get("state_changes") or [] if o.get("file") == "world/fame.json"  # só o que cita o rumor
-            for rid in re.findall(r"(?<!\w)R\d{4}(?!\w)", str(o.get("reason") or "")) for n, loc in _fame_pairs(o)}
+            for rid in re.findall(r"(?<!\w)[RK]\d{4}(?!\w)", str(o.get("reason") or "")) for n, loc in _fame_pairs(o)}
     late = [d for d in fame_due(c) if d["turns"] + 1 >= int(due.get("refuse_turns", 2))
             and not any(rid == d["rumor"] and n == d["name"] and _in_place(c, loc, d["loc"]) for rid, n, loc in paid)]
     if late:
