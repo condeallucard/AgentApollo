@@ -64,6 +64,19 @@ class RulesTest(unittest.TestCase):
             self.assertTrue({"finta", "desarme"} <= set(contests), uid)
         self.assertIn("poquer", self.u.rules("checks")["contests"])  # o caso do universo soma, não some
 
+    def test_the_random_box_has_a_table_and_the_potion_an_effect(self):
+        """DEV-20261201-SL-16 (klein T000047): a caixa dizia 'um item do catálogo' sem tabela e a poção 'PV ou mana' sem quanto; o
+        Mestre montou um d6 na hora. A tabela cobre o d20 inteiro, só com itens do catálogo; a poção lê as tabelas do rank."""
+        system = self.u.rules("system")
+        table, items = system["daily_quest"]["reward"]["box_table"], system["shop"]["catalog"]["items"]
+        faces = [n for row in table["rows"] for n in range(row["range"][0], row["range"][1] + 1)]
+        self.assertEqual(sorted(faces), list(range(1, 21)))
+        self.assertTrue(all(row["item"] in items for row in table["rows"]))
+        self.assertIn("nunca o guild.rank", system["daily_quest"]["reward"]["box_rule"])  # o Sistema vê o poder real, não a Associação
+        effect = items["pocao"]["effect"]
+        self.assertIn("healing_table", effect["vida"])
+        self.assertIn("mana_categories", effect["mana"])
+
     def test_the_wisdom_role_is_per_not_int(self):
         """DEV-20261201-SL-14 (klein T000039, autor 01/12): o CON do MT (mana fina + percepção + vontade) ia inteiro para o
         INT pelo alias; a Vontade, a mente que resiste ao controle e a leitura da finta são do PER, o papel da Sabedoria."""

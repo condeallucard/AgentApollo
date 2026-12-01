@@ -88,7 +88,7 @@
     "anchors": {
       "provavel": "coerente com o que já se sabe, e nada aponta contra",
       "incerto": "último recurso: há indício para os dois lados (diga quais no --why)",
-      "improvavel": "contraria o padrão do mundo, o tempo passado ou o que alguém já procurou ali",
+      "improvavel": "contraria o padrão do mundo, o tempo passado ou o que alguém já procurou ali; nunca a cena já narrada nem a gente que a demografia do lugar sustenta (cidade de madrugada tem gente: a hora muda o quanto, não o se; DEV-20261201-SL-15)",
       "quase_impossivel": "exigiria uma exceção que o mundo não sugere"
     },
     "why_min_chars": 12,

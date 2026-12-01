@@ -769,8 +769,10 @@ def oracle_misuse(u: Universe, question: str, why: str | None, names: set[str] =
     folded = " ".join(re.findall(r"[a-z]+", fold(question or "").lower()))
     if hit := next((w for w in rules.get("reaction_words", []) if re.search(rf"\b{re.escape(w)}\b", folded)), None):
         return "ORACLE_IS_REACTION", (f"'{hit}': a reação de alguém ao PC (abordar, puxar conversa, flertar) não é fato do oráculo. "
-                                      f"Ao oráculo vai só se há alguém ali, com a faixa pela gente do lugar e da hora ('há mulher "
-                                      f"acordada na rota da corrida?'); quem vem à cena ganha ficha e o interesse dela sai pelo "
+                                      f"Gente na rua onde a demografia sustenta (cidade, rua de bar, mercado) existe sem dado: a "
+                                      f"hora muda o quanto, não o se, e o porquê não desmente a cena já narrada. Ao oráculo vai só "
+                                      f"o específico, como provavel ('a que passa é uma mulher sozinha?'); quem vem à cena ganha "
+                                      f"ficha e o interesse dela sai pelo "
                                       f"engine com o CAR do PC (o 💞, rules/social.json#npc_interest), ou a decisão pelo papel NPC "
                                       f"(rpg-npc-act) (rules/checks.json#oracle.reaction_note)")
     words, if_verb = set(rules.get("ability_words", [])), set(rules.get("ability_words_if_verb", []))

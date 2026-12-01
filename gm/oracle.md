@@ -15,6 +15,7 @@ escala contra o PC (Justiça Absoluta).
 | "o mercador aceita a proposta?" | decisão do NPC | papel NPC (`rpg-npc-act`) |
 | "a irmã vai junto à corte?" | decisão do NPC | papel NPC (`rpg-npc-act`) |
 | "a irmã está em casa?" | onde o NPC está, rotina fora de cena | oráculo |
+| "alguém puxa conversa com ele?" | reação ao PC | 💞 da ficha ou papel NPC; o oráculo só diz quem está ali |
 | "o dom deixa o PC falar na mente deles?" | poder que a ficha não tem | regra de mesa com o jogador ou marco, nunca dado |
 | "o PC chega antes do anoitecer?" | regra que calcula | `rules/travel.json`, relógio |
 | "há carvão no quarto?", "o guarda longe ouve?" | banal, ou a ficção já diz (distância, tom) | o GM decide pelo óbvio; na dúvida que pesa, `check` de quem ouve |
@@ -29,7 +30,7 @@ escala contra o PC (Justiça Absoluta).
   ou o que dá vantagem ao PC vai como `provavel`.
 - O engine recusa sem gastar dado a escolha de personagem registrado
   (`ORACLE_IS_CHOICE`), a tentativa ou decisão (`ORACLE_IS_CHECK`) e o gosto
-  do PC ou o desejo por ele, que são o 💗 e o 💞 da ficha (`ORACLE_IS_DESIRE`); as
+  do PC ou o desejo por ele, o 💗 e o 💞 da ficha (`ORACLE_IS_DESIRE`, `_REACTION`); as
   listas de `rules/checks.json#oracle` são rede: vale a tabela.
 
 ## 2. Investigação em duas partes
@@ -59,7 +60,7 @@ Formule a pergunta com lugar e momento.
 
 ## 3-A. Fio de mistério: verdade antes, quadro à vista
 
-Regra: `rules/checks.json#mystery` (plano no git: `git show 88334ff:dev/plano_fios_longos.md`).
+Regra: `rules/checks.json#mystery`.
 
 1. **Verdade antes das pistas.** Mistério (quem fez, o que é, por quê) vira,
    no mesmo turno, fio com `mystery` em `threads.json`: `question` e

@@ -21,7 +21,66 @@
       "recovery": "PV e mana cheios",
       "status_points": 3,
       "random_box": 1,
-      "box_rule": "a caixa aleatória é um item do catálogo do rank do Jogador (#shop.catalog), sorteado pelo dado dele; o crítico pela Sorte sobe um rank (rules/checks.json#luck.uses.drop)"
+      "box_rule": "a caixa aleatória sai por dois dados do PC, pelo engine (roll, nunca o oráculo): o item, 1d20 em #daily_quest.reward.box_table; o rank, outro d20, com o crítico (20 ou a faixa da Sorte, rules/checks.json#critical_by_attribute) subindo um rank (rules/checks.json#luck.uses.drop). O rank é o poder real do Jogador, que o Sistema vê: o maior rank da ficha (arte, magia ou espada; o mesmo do piso de PV, rules/attributes.json#derived.hp_max.rank_floor), nunca o guild.rank da Associação, que mede o aparente (decisão do autor 2026-12-01, DEV-20261201-SL-16). O efeito é o do item em #shop.catalog.items",
+      "box_table": {
+        "source": "decisão do autor 2026-12-01 (pop-up, DEV-20261201-SL-16, klein T000047); a obra não dá tabela: uma caixa da missão diária deu ao Jinwoo uma chave de dungeon (novel vol. 3), por isso a chave entra, rara",
+        "provisional": true,
+        "provisional_why": "sem número na obra; medido para 23 dias (23 caixas): ~9 poções, ~5 equipamentos, ~2 melhorias, ~2 habilidades novas, ~3,5 dungeons instantâneas (~35 mil de ouro no E pela #shop.gold_income) e ~1 chave de portal (raro: 1 a 3 numa campanha)",
+        "die": "1d20",
+        "rows": [
+          {
+            "range": [
+              1,
+              4
+            ],
+            "item": "pocao",
+            "kind": "vida"
+          },
+          {
+            "range": [
+              5,
+              8
+            ],
+            "item": "pocao",
+            "kind": "mana"
+          },
+          {
+            "range": [
+              9,
+              12
+            ],
+            "item": "equipamento"
+          },
+          {
+            "range": [
+              13,
+              14
+            ],
+            "item": "melhoria_de_habilidade"
+          },
+          {
+            "range": [
+              15,
+              16
+            ],
+            "item": "habilidade_nova"
+          },
+          {
+            "range": [
+              17,
+              19
+            ],
+            "item": "dungeon_instantanea"
+          },
+          {
+            "range": [
+              20,
+              20
+            ],
+            "item": "chave_de_portal"
+          }
+        ]
+      }
     },
     "points_rule": "os 3 pontos entram em stats.points.extra e stats.points.unspent no mesmo turno, reason 'missao_diaria:<dia>' (rules/progression.json#levels.sheet_shape.extra_rule)",
     "frequency_note": "1 por dia de jogo: numa campanha de 23 dias, até 23 vezes, 69 pontos",
@@ -69,11 +128,16 @@
         },
         "pocao": {
           "price": "equipment_by_rank × 1/100",
-          "note": "PV ou mana; preço não achado na obra (o '100 de ouro' é de jogo de fã)"
+          "note": "PV ou mana; preço não achado na obra (o '100 de ouro' é de jogo de fã)",
+          "effect": {
+            "source": "decisão do autor 2026-12-01 (pop-up, DEV-20261201-SL-16): nenhum número novo, as tabelas do rank que já existem",
+            "vida": "cura como a cura mágica do mesmo rank (rules/magic.json#healing_table, pela regra rules/combat.json#hp_recovery.magic_heal): devolve o PV da ferida que o rank fecha; a PV 0, abaixo de healing_table.stands_up_from só estabiliza; inc com reason pocao:<rank>",
+            "mana": "devolve a reserva do rank (rules/magic.json#mana_categories: E 30, D 80, C 150, B 300, A 500, S 1500), até o máximo da ficha; inc stats.mana.current com reason pocao:<rank>"
+          }
         },
         "caixa_aleatoria": {
           "price": "equipment_by_rank × 1/2",
-          "note": "um item do rank, sorteado pelo dado do PC (#daily_quest.reward.box_rule)"
+          "note": "um item sorteado pela #daily_quest.reward.box_table, o rank pelo dado do PC (#daily_quest.reward.box_rule)"
         },
         "dungeon_instantanea": {
           "price": "equipment_by_rank",
