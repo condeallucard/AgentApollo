@@ -35,7 +35,7 @@
   },
   "healing_table": {
     "source": "rpg_adaptation: o que a cura de cada rank fecha, na escala de rules/ranks.json#impact_scale; a obra mostra curandeiros fechando ferida em raide, sem tabela",
-    "applies_to": ["cura"],
+    "applies_to": ["cura"], "stands_up_from": "B", "stands_up_from_source": "a linha B 'põe de pé quem caiu na raide'; decisão do autor 2026-12-01 (DEV-20261201-SL-12): abaixo dela a cura a PV 0 só estabiliza (rules/combat.json#hp_recovery.magic_heal)",
     "E": "estanca sangramento, fecha corte, tira dor",
     "D": "ferida funda, fratura simples, veneno leve",
     "C": "fratura exposta, hemorragia interna, veneno grave",

@@ -8,11 +8,13 @@ só registro · 5 quem conjura em silêncio encanta por padrão, e encantar o qu
 
 from __future__ import annotations
 
+import json
 import unittest
 
 from support import SandboxCase, character, create
 
 from engine import magic
+from engine import turns as turns_mod
 from engine.apply import ValidationFailed, apply_turn
 from engine.errors import EngineError
 
@@ -197,6 +199,36 @@ class SpeakMagicTest(SandboxCase):
         tid = self.propose(intent={"type": "magic.cast"})  # ninguém com ficha ferido: o guarda sem ficha
         magic.cast_on_turn(self.reopen(), tid, "npc_cura", "cura", "iniciante", forma="mão na coxa do guarda", silent=True)
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+
+    def test_healing_below_the_stand_rank_only_stabilizes_the_dying(self):
+        """healing_table.stands_up_from (DEV-20261201-SL-12, klein T000020): a cura D levantou o Klein a PV 0, e o SL reserva ao B
+        o 'põe de pé quem caiu'. Abaixo do rank a cura só estabiliza; do rank em diante devolve o PV. O MT não tem a chave."""
+        from support import op
+
+        path = self.root / "universes" / "mushoku_tensei" / "rules" / "magic.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        doc["healing_table"]["stands_up_from"] = "avancado"
+        path.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+        bruno = "entities/characters/npc_bruno.json"
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_cura.json", maga({"cura": "santo"}, ["cura"], cid="npc_cura")),
+            op("rules", "inc", bruno, "stats.hp.current", -50, reason="queda"),
+            op("rules", "append", bruno, "conditions", {"id": "morrendo"}, reason="queda")])
+        for rank, refused in (("iniciante", True), ("avancado", False)):
+            tid = self.propose(intent={"type": "magic.cast", "targets": ["npc_bruno"]}, scene={"present": ["npc_cura", "npc_bruno"]})
+            res = magic.cast_on_turn(self.reopen(), tid, "npc_cura", "cura", rank, forma="luz azul", silent=True)
+            self.assertEqual("só estabiliza" in res["provenance"], refused)
+            c = self.reopen()
+            t = c.load_copy(f"turns/{tid}.json")
+            t["state_changes"].append(op("rules", "inc", bruno, "stats.hp.current", 6, reason=f"cura:{res['cast']['id']} fecha"))
+            c.write_now(f"turns/{tid}.json", t)
+            if refused:
+                with self.assertRaises(ValidationFailed) as ctx:
+                    apply_turn(self.reopen(), tid)
+                self.assertIn("HEAL_NO_STAND", ctx.exception.report.codes())
+                turns_mod.discard_turn(self.reopen(), tid)
+            else:
+                self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
 
 
 if __name__ == "__main__":

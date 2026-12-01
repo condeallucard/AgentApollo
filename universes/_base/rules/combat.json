@@ -97,6 +97,6 @@
     "first_aid": {"attribute": "INT", "dc": 10, "effect": "estabiliza quem está 'morrendo' (vira 'estabilizado'); não devolve PV", "check": "--dc rule:combat#hp_recovery.first_aid.dc"},
     "stabilized": "'estabilizado' (3 sucessos no teste de morte ou primeiros socorros): inconsciente a 0 PV; acorda com 1 PV após 1d4 horas",
     "grave_wounds": "ferimento grave (injuries) não fecha com repouso: exige cura do rank da tabela (magic.json#healing_table)",
-    "magic_heal": "a cura mágica devolve o PV da ferida que o rank dela fecha (magic.json#healing_table): o dano daquele golpe, inc com reason cura:<id do cast>; ferida acima do rank fica, e o que não é ferida (cansaço, mana) não volta por ela (costume da dante T000191 e da klein T000013)"
+    "magic_heal": "a cura mágica devolve o PV da ferida que o rank dela fecha (magic.json#healing_table): o dano daquele golpe, inc com reason cura:<id do cast>; ferida acima do rank fica, e o que não é ferida (cansaço, mana) não volta por ela (costume da dante T000191 e da klein T000013); a PV 0 ('morrendo'), a cura abaixo de healing_table.stands_up_from do universo só estabiliza (tira 'morrendo', põe 'estabilizado', sem PV); do rank em diante devolve o PV e põe de pé; sem a chave, toda cura levanta (MT). Decisão do autor 2026-12-01 (DEV-20261201-SL-12, klein T000020)"
   }
 }

@@ -371,6 +371,9 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         rec["healing"] = cure
         prov.append(f"cura {effective_rank}: {cure} (rules/magic.json#healing_table[{effective_rank}]); devolve o PV da ferida que "
                     f"fecha, o dano dela, com reason cura:<id> (rules/combat.json#hp_recovery.magic_heal)")
+        stand = healing.get("stands_up_from")
+        if stand and u.rank_index(effective_rank) < u.rank_index(stand):
+            prov.append(f"a PV 0 ('morrendo') só estabiliza: põe de pé a partir de {stand} (rules/magic.json#healing_table.stands_up_from)")
     line = ("✨ " + (f"{rec['forma']} · " if rec["forma"] else "") + f"{discipline} {spell_rank}" +
             (f" ×{overcharge}" if overcharge > 1 else "") +
             (f" · liberação {release} de {rec['heritage_power']}" if release else "") + (f" · {mode}") +
@@ -580,6 +583,23 @@ def check_casts(c: Campaign, turn: dict, rep) -> None:
             _check_heal_effect(c, turn, rec, where, rep)
 
 
+def _check_heal_stand(c: Campaign, ops: list, rec: dict, where: str, rep) -> None:
+    """A cura abaixo de healing_table.stands_up_from não põe de pé quem está 'morrendo': só estabiliza
+    (rules/combat.json#hp_recovery.magic_heal; DEV-20261201-SL-12, klein T000020: a cura D levantou o Klein a PV 0)."""
+    u = c.universe
+    stand, rank = (u.rules("magic").get("healing_table") or {}).get("stands_up_from"), rec.get("effective_rank")
+    if not stand or not rank or u.rank_index(rank) >= u.rank_index(stand):
+        return
+    for o in ops:
+        if (o.get("op") == "inc" and o.get("path") == "stats.hp.current" and int(o.get("value") or 0) > 0
+                and str(o.get("reason") or "").startswith(f"cura:{rec.get('id')}")
+                and any(isinstance(x, dict) and x.get("id") == "morrendo"
+                        for x in (c.load(o.get("file", ""), {}) or {}).get("conditions", []) or [])):
+            rep.error("HEAL_NO_STAND", f"{where}: a cura {rank} não põe de pé quem está 'morrendo' ({o.get('file')}); só estabiliza: tire "
+                                       f"'morrendo', ponha 'estabilizado' e grave op inc stats.hp.current 0 com reason 'cura:{rec.get('id')} "
+                                       f"estabiliza' (põe de pé a partir de {stand}: rules/magic.json#healing_table.stands_up_from)")
+
+
 def _check_heal_effect(c: Campaign, turn: dict, rec: dict, where: str, rep) -> None:
     """A cura muda o estado de quem ela cura (dante T000130 proposto: Cura avançada em Rolf, 80/300, só com o gasto de mana).
     Alvo = intent.targets e quem está em cena citado pelo nome na forma; conta só quem tem ficha e está ferido (a klein
@@ -589,6 +609,7 @@ def _check_heal_effect(c: Campaign, turn: dict, rec: dict, where: str, rep) -> N
         return
     cid = rec.get("id")
     ops = turn.get("state_changes", []) or []
+    _check_heal_stand(c, ops, rec, where, rep)
     if any(str(o.get("reason") or "").startswith(f"cura:{cid}") for o in ops):
         return
     present = (turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present", [])

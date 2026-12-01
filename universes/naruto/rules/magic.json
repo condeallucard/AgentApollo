@@ -335,6 +335,8 @@
     "applies_to": [
       "iryo"
     ],
+    "stands_up_from": "B",
+    "stands_up_from_source": "a linha B 'reanimação de parada recente'; decisão do autor 2026-12-01 (DEV-20261201-SL-12): abaixo dela a cura a PV 0 só estabiliza (rules/combat.json#hp_recovery.magic_heal)",
     "E": "estancar sangramento, corte, veneno leve, diagnóstico",
     "D": "Shōsen Jutsu (Palma Mística): tecido superficial, sutura, dor",
     "C": "fratura, hemorragia interna, veneno grave, cirurgia de campo",
