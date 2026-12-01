@@ -18,6 +18,7 @@
     "atletismo": {
       "name": "Atletismo",
       "attribute": "FOR",
+      "source": "rules/attributes.json#FOR (golpe, carga); D&D 5e SRD (a perícia sob o atributo equivalente): Força",
       "verbs": "escalar, nadar, saltar, carregar",
       "arts": [],
       "resists_with": "atletismo"
@@ -25,6 +26,7 @@
     "acrobacia": {
       "name": "Acrobacia",
       "attribute": "VEL",
+      "source": "rules/attributes.json#VEL (esquiva); D&D 5e SRD (a perícia sob o atributo equivalente): Destreza",
       "verbs": "equilíbrio, queda, esquiva no terreno",
       "arts": [],
       "resists_with": "acrobacia"
@@ -32,6 +34,7 @@
     "furtividade": {
       "name": "Furtividade",
       "attribute": "VEL",
+      "source": "D&D 5e SRD (a perícia sob o atributo equivalente): Destreza, que no Naruto é VEL",
       "verbs": "esconder-se, andar sem ruído, seguir sem ser visto",
       "arts": [],
       "against": "pessoa",
@@ -40,6 +43,7 @@
     "suprimir_chakra": {
       "name": "Suprimir o chakra",
       "attribute": "CHAKRA",
+      "source": "NSM §9-4 (rules/checks.json#contests.sensing.hide: d20 + CHAKRA)",
       "verbs": "esconder a própria presença de chakra",
       "arts": [
         "ninjutsu"
@@ -50,6 +54,7 @@
     "maos_leves": {
       "name": "Mãos leves",
       "attribute": "VEL",
+      "source": "D&D 5e SRD (a perícia sob o atributo equivalente): Destreza, que no Naruto é VEL",
       "verbs": "furtar, plantar, trocar o selo na mão",
       "arts": [],
       "resists_with": "percepcao"
@@ -57,24 +62,29 @@
     "resistencia": {
       "name": "Resistência",
       "attribute": "VONT",
+      "provisional": true,
+      "provisional_why": "VONT pela tortura (rules/attributes.json#VONT), mas veneno e fome não estão lá, e o alias VIT → FOR do universe.json (provisório) diz outra coisa; o autor decide os dois juntos (pendência da triagem do Naruto)",
       "verbs": "aguentar dor, veneno, fome, tortura",
       "arts": []
     },
     "investigacao": {
       "name": "Investigação",
       "attribute": "INT",
+      "source": "rules/attributes.json#INT (saber, tática); D&D 5e SRD (a perícia sob o atributo equivalente): Inteligência",
       "verbs": "examinar, deduzir, achar pista",
       "arts": []
     },
     "conhecimento": {
       "name": "Conhecimento",
       "attribute": "INT",
+      "source": "rules/attributes.json#INT (saber); D&D 5e SRD (a perícia sob o atributo equivalente): Inteligência",
       "verbs": "história, clãs, técnicas, política",
       "arts": []
     },
     "medicina": {
       "name": "Medicina",
       "attribute": "INT",
+      "source": "rules/attributes.json#INT (anatomia)",
       "verbs": "diagnóstico, anatomia, veneno",
       "arts": [
         "iryo"
@@ -83,6 +93,7 @@
     "percepcao": {
       "name": "Percepção",
       "attribute": "INT",
+      "source": "NSM §9-4 (percepção = INT + sensoriamento; rules/attributes.json#INT)",
       "verbs": "notar, ouvir, ver o escondido",
       "arts": [
         "sensoriamento"
@@ -92,6 +103,8 @@
     "intuicao": {
       "name": "Intuição",
       "attribute": "INT",
+      "provisional": true,
+      "provisional_why": "o NSM não diz; o D&D 5e põe na Sabedoria, que o Naruto não tem; INT por ser a leitura (rules/attributes.json#INT); o autor decide (pendência da triagem do Naruto)",
       "verbs": "ler a pessoa, achar a mentira",
       "arts": [],
       "against": "pessoa",
@@ -100,6 +113,7 @@
     "persuasao": {
       "name": "Persuasão",
       "attribute": "CAR",
+      "source": "NSM §32-2, §57-2 (persuadir = CARISMA)",
       "verbs": "convencer, negociar",
       "arts": [],
       "against": "pessoa",
@@ -109,6 +123,7 @@
     "intimidacao": {
       "name": "Intimidação",
       "attribute": "CAR",
+      "source": "NSM §32-2, §57-2 (intimidar = CARISMA)",
       "verbs": "ameaçar, Killing Intent",
       "arts": [],
       "against": "pessoa",
@@ -118,6 +133,7 @@
     "enganacao": {
       "name": "Enganação",
       "attribute": "CAR",
+      "source": "rules/attributes.json#CAR; D&D 5e SRD (a perícia sob o atributo equivalente): Carisma",
       "verbs": "mentir, disfarçar a intenção",
       "arts": [],
       "against": "pessoa",
@@ -128,6 +144,7 @@
     "vontade": {
       "name": "Vontade",
       "attribute": "VONT",
+      "source": "NSM (source/rules/GENJUTSU.md: resistir = d20 + Vontade); rules/attributes.json#VONT",
       "verbs": "resistir a genjutsu, a Killing Intent, à ordem",
       "arts": [
         "genjutsu"

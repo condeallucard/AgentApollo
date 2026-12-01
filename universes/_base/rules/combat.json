@@ -12,7 +12,7 @@
   "scale_resolution": "ranks.json#scale_resolution — 2+ ranks acima = narrativo, sem dados",
   "elite_duel": {
     "source": "SM §34",
-    "phases": ["leitura (CON/INT oposto)", "abertura", "escalada", "decisão (clash final)"],
+    "phases": ["leitura (Intuição ou INT oposto)", "abertura", "escalada", "decisão (clash final)"],
     "clash_margin_through": 5,
     "clash_below_margin": "anulação mútua e onda de choque (a área paga)",
     "decision_is_final": true
@@ -71,7 +71,7 @@
     "contido": {"source": "decisão do autor 2026-11-06 (recado nº 27; achado dante T000161)", "effect": "um poder de outra obra parado pelo próprio limite (congelado inteiro, preso, a lâmina parada sem ser ferida, os nervos cortados em camadas): o portador não age pela via contida até sair", "enter": "só pelo limite declarado no traço (mechanics.limits[].condition) e mirado por quem SABE aquele limite: op append conditions {id: contido, limit: <traço>:<limite>} com reason limite:<quem age>:<traço>:<limite> (LIMIT_REASON, LIMIT_UNKNOWN; #outside_powers.limits)", "never_by_damage": "dano nunca contém: o Milagre devolve o PV, e o dano não é limite"},
     "controlado": {
       "source": "rpg_adaptation (D&D 5e/BG3: Hold Person testa no fim do turno, Dominate a cada dano; decisão do autor 2026-11-02, recado nº 10, achado dante_silbern T000040–T000042; números em arquivo/playtest:dev/playtest/controle_bench.py)",
-      "enter": "quem controla não rola contra a CA: o alvo resiste, check --actor <alvo> --attr VIT|CON --dc passive:<quem controla>:<ATR do poder>:<arte> --vs <quem controla> (CD = 10 + mod + bônus do rank da arte; poder de traço usa a arte da ficha que o move). Quem resiste soma o bônus de ataque: pessoa, mod + rank (--rank-of); monstro, o da tabela do rank no lugar dos dois (--rank-of monstro, monster_by_rank.attack). A escala dá a vantagem. Atributo do alvo: mente (dominar, encantar, ordenar) CON, a Sabedoria do D&D (a Intuição já resiste com ela, checks.json#forms.social_vs_sheet); corpo (prender, paralisar, mover à força) VIT, a Constituição do D&D. Nunca CAR (correção do autor, 2026-11-02). Na ficha: conditions[id=controlado…, source]",
+      "enter": "quem controla não rola contra a CA: o alvo resiste, check --actor <alvo> --attr VIT (corpo) ou --skill vontade (mente) --dc passive:<quem controla>:<ATR do poder>:<arte> --vs <quem controla> (CD = 10 + mod + bônus do rank da arte; poder de traço usa a arte da ficha que o move). Quem resiste soma o bônus de ataque: pessoa, mod + rank (--rank-of); monstro, o da tabela do rank no lugar dos dois (--rank-of monstro, monster_by_rank.attack). A escala dá a vantagem. Atributo do alvo: mente (dominar, encantar, ordenar) a Vontade, a Sabedoria do D&D: --skill vontade dá o atributo do universo (checks.json#skills.vontade; MT CON, SL PER; DEV-20261201-SL-14); corpo (prender, paralisar, mover à força) VIT, a Constituição do D&D. Nunca CAR (correção do autor, 2026-11-02). Na ficha: conditions[id=controlado…, source]",
       "effect": "faz só o que o controlador permite; não reage",
       "retry": "novo teste no fim de cada turno dele e a cada vez que toma dano; passou, sai (sem teste no turno: CONTROL_NO_SAVE)",
       "turn": "a vez dele existe e é narrada: tenta sair, ou usa a saída que o cânone do poder mostra (Nervos: arrancar a parte tomada, pagando o dano dela)",

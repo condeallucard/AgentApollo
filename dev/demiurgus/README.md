@@ -94,6 +94,11 @@ O **risco** e o **contra-argumento** vêm antes da recomendação. Nada sai de
   nas mesas). Sem erro visto, vai ao universo de origem ou `fica_la`, nunca
   "só texto": regra para erro inexistente ensina o Mestre a errar ali. Vale
   mesmo depois do sim do autor (`revisao`).
+- **Atributo por uso, entrada por entrada** (autor, 01/12, DEV-20261201-SL-14: a Vontade do SL rolava INT): o
+  papel composto do MT (o CON = mana fina + percepção + vontade) se divide pelo uso no mundo novo, nunca vai inteiro
+  para um atributo pelo `attribute_aliases`; cada perícia e cada disputa cita a própria fonte ou nasce `provisional`
+  com a pendência na triagem (o `test_project` recusa a tabela que cita só a fonte do bloco); a regra da base aponta
+  a perícia (`--skill vontade`), nunca a sigla do MT.
 - **Inerte no MT**: mecanismo que só outro universo liga não escreve linha nas
   regras do MT nem aviso nas mesas dele (`inerte_no_mt`).
 

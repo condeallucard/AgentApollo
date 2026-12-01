@@ -3672,6 +3672,14 @@
         "medida": "sim: 🚪 2/19 e 2/16; dispara em ~25% dos menus de dia longo",
         "gosto": "sim: opção de mesa pelo ritmo (leva 222)"
       }
+    },
+    {
+      "id": "P-10",
+      "tema": "Resistência e Intuição do Naruto sem fonte (a auditoria do DEV-20261201-SL-14)",
+      "hoje": "resistencia VONT e intuicao INT, marcadas provisional em universes/naruto/rules/checks.json#skills; o alias VIT → FOR do universe.json (provisório) manda os testes de morte para FOR, e a Resistência vai para VONT",
+      "recomendacao": "decidir os dois juntos: VIT → VONT no alias (aguentar é vontade no Naruto, rules/attributes.json#VONT: tortura, exaustão), Resistência fica VONT; Intuição fica INT (o Naruto não tem Sabedoria; a leitura é INT)",
+      "porque": "o mesmo defeito da Vontade do SL: atributo escolhido pela tabela inteira, sem fonte por perícia; a resistência ao controle da mente já foi corrigida na leva 260 (genjutsu pela VONT, como source/rules/GENJUTSU.md)",
+      "estado": "proposta"
     }
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",

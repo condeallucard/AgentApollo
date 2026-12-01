@@ -15,11 +15,11 @@
     },
     "INT": {
       "name": "Inteligência",
-      "governs": "mana, magia (acerto e dano mágico), análise, aprendizado; vontade contra controle da mente (o papel do CON do engine: universe.json#attribute_aliases)"
+      "governs": "mana, magia (acerto e dano mágico), análise, aprendizado (o papel do CON do engine na magia: universe.json#attribute_aliases)"
     },
     "PER": {
       "name": "Percepção",
-      "governs": "sentidos, notar, sentir mana e presença, ler o golpe vindo, mirar"
+      "governs": "sentidos, notar, sentir mana e presença, ler o golpe vindo, mirar; vontade (medo, pressão, Persuasão, Intimidação e controle da mente: o papel da Sabedoria, decisão do autor 2026-12-01, DEV-20261201-SL-14)"
     },
     "CAR": {
       "name": "Carisma",

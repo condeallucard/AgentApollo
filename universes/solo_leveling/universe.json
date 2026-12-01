@@ -23,7 +23,7 @@
     "CARISMA": "CAR",
     "SORTE": "SOR"
   },
-  "attribute_aliases_note": "o papel do engine → o atributo do SL (o mecanismo de papéis do engine, T-034 da triagem do Naruto): os cinco status do Sistema no anime (Força, Vitalidade, Agilidade, Inteligência, Percepção) mais o Carisma (P9) e a Sorte (P10) do projeto; CON → INT porque a magia do caçador sai da Inteligência (o papel do recurso); Sorte 10 em toda ficha é sorte nenhuma (rules/checks.json#critical_by_attribute começa acima)",
+  "attribute_aliases_note": "o papel do engine → o atributo do SL (o mecanismo de papéis do engine, T-034 da triagem do Naruto): os cinco status do Sistema no anime (Força, Vitalidade, Agilidade, Inteligência, Percepção) mais o Carisma (P9) e a Sorte (P10) do projeto; CON → INT só no papel da magia (o acerto do feitiço: a magia do caçador sai da Inteligência); a parte de Sabedoria do CON do MT (percepção, intuição, vontade, a mente que resiste ao controle) é PER e vai pela perícia (rules/checks.json#skills, DEV-20261201-SL-14); Sorte 10 em toda ficha é sorte nenhuma (rules/checks.json#critical_by_attribute começa acima)",
   "resource": {
     "label": "mana"
   },

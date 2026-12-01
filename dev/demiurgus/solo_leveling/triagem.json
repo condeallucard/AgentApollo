@@ -1042,6 +1042,14 @@
    "estado": "feito",
    "decisao": "autor 30/11 (pop-up): chave opt-in no SL (origins.json#patron) que permite patrono em nativo: com ela, a checagem do patrono (counterpart pelo modo, presença) roda quando config.patron existe, sem exigir reincarnated_with_patron nem vida passada; MT inerte; teste que reprova e passa. A sessão zero segue a P-SL-05",
    "feito": "leva 234: AgentApollo 9c8f0ea7; o porte ao DEV no cursor"
+  },
+  {
+   "id": "P-SL-15",
+   "tema": "Medicina no SL: INT (como o MT) ou PER (a Sabedoria do D&D 5e, onde o autor pôs a Vontade em 01/12)",
+   "hoje": "INT, marcado provisional em universes/solo_leveling/rules/checks.json#skills.medicina; 0 teste de Medicina na klein até o T000039",
+   "recomendacao": "INT fica: o curandeiro do SL é o de mana (a cura sai do INT) e o diagnóstico é estudo; PER só se o autor quer o médico de olho clínico",
+   "porque": "a auditoria do DEV-20261201-SL-14 achou a Medicina como única perícia do SL sem fonte própria (as outras 14 citam o Sistema, o rascunho, o D&D 5e ou a decisão do autor)",
+   "estado": "proposta"
   }
  ]
 }

@@ -389,6 +389,20 @@ class BaseLayerTest(SandboxCase):
             (d / "rules" / f"{name}.json").write_text(json.dumps(body), encoding="utf-8")
         (d / "universe.json").write_text(json.dumps({"id": uid, "name": uid, "attributes": ["FOR"], **manifest}), encoding="utf-8")
 
+    def test_every_attribute_mapping_cites_its_source(self):
+        """DEV-20261201-SL-14: a Vontade do SL lia INT sob uma fonte da tabela inteira, sem decisão do autor. Cada perícia e
+        cada disputa que escolhe atributo cita a própria fonte (cânone, decisão do autor ou o RPG de onde veio) ou se marca
+        provisional, com a pendência na triagem do Demiurgus."""
+        from engine.universe import Universe
+        for d in sorted((REPO / "universes").iterdir()):
+            if d.name.startswith("_") or not (d / "universe.json").exists():
+                continue
+            checks = Universe(d.name, REPO / "universes").rules("checks")
+            for block in ("skills", "contests"):
+                for key, e in (checks.get(block) or {}).items():
+                    if isinstance(e, dict) and ("attribute" in e or "attributes" in e):
+                        self.assertTrue(e.get("source") or e.get("provisional"), f"{d.name} checks.json#{block}.{key}")
+
     def test_mt_reads_the_base_block(self):
         from engine.universe import Universe
         u = Universe("mushoku_tensei", self.root / "universes")

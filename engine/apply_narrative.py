@@ -420,7 +420,7 @@ def _check_combat_round(c: Campaign, turn: dict, rep: Report) -> None:
         held = any(isinstance(x, dict) and str(x.get("id", "")).startswith("controlado") for x in ch.get("conditions") or [])
         if held and not any(r.get("actor") == a and r.get("dc") is not None for r in turn.get("rolls") or []):
             rep.warn("CONTROL_NO_SAVE", f"{a} está controlado e não testou para sair neste turno: no fim da vez dele e a cada "
-                                        f"dano, check --actor {a} --attr VIT|CON --dc passive:<quem controla>:<ATR>:<arte> --vs "
+                                        f"dano, check --actor {a} --attr VIT (corpo) ou --skill vontade (mente) --dc passive:<quem controla>:<ATR>:<arte> --vs "
                                         f"<quem controla> (monstro: --rank-of monstro; rules/combat.json#conditions.controlado)")
     if itype != "combat.round":
         return

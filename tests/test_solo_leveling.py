@@ -64,6 +64,15 @@ class RulesTest(unittest.TestCase):
             self.assertTrue({"finta", "desarme"} <= set(contests), uid)
         self.assertIn("poquer", self.u.rules("checks")["contests"])  # o caso do universo soma, não some
 
+    def test_the_wisdom_role_is_per_not_int(self):
+        """DEV-20261201-SL-14 (klein T000039, autor 01/12): o CON do MT (mana fina + percepção + vontade) ia inteiro para o
+        INT pelo alias; a Vontade, a mente que resiste ao controle e a leitura da finta são do PER, o papel da Sabedoria."""
+        skills = self.u.rules("checks")["skills"]
+        self.assertEqual(skills["vontade"]["attribute"], "PER")
+        self.assertEqual({self.u.attribute(a) for a in self.u.rules("checks")["contests"]["finta"]["attributes"]}, {"AGI", "PER"})
+        self.assertIn("--skill vontade", self.u.rules("combat")["conditions"]["controlado"]["enter"])
+        self.assertNotIn("vontade", self.u.rules("attributes")["attributes"]["INT"]["governs"])
+
     def test_mobilization_comes_only_from_a_table_event(self):
         """T-018: a convocação cita o id do evento de origem, e cada prefixo aceito é de uma regra da tabela (o recorrente do
         S ou da ruptura, a consequência do relógio do lugar), nunca da escolha do Mestre."""
@@ -186,6 +195,15 @@ class SlTableTest(SandboxCase):
         (c.root / "entities" / "characters").mkdir(parents=True, exist_ok=True)
         (c.root / "entities" / "characters" / "pc_jin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
         self.c = Campaign.open("sonda")
+
+    def test_the_will_check_rolls_perception(self):
+        """DEV-20261201-SL-14 (klein T000039): --skill vontade rola com o PER (12 → +1), não com o INT (11 → +0); a resistência
+        ao controle da mente vai pela mesma perícia, com a CD passiva de quem controla."""
+        from engine.checks import run_check
+        res = run_check(self.c, "pc_jin", None, "15", skill="vontade", purpose="não desviar das armas", rng=lambda n: 10)
+        self.assertIn("PER 12", res["provenance"])
+        res = run_check(self.c, "pc_jin", None, "passive:pc_jin:INT", skill="vontade", purpose="controle", rng=lambda n: 10)
+        self.assertIn("PER 12", res["provenance"])
 
     def test_the_sheet_validates_with_level_and_gold(self):
         codes = validate_campaign(self.c).codes()

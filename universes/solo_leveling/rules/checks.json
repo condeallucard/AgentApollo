@@ -172,6 +172,11 @@
       "source": "SL-RASCUNHO S17 (Carisma no blefe, Percepção na leitura); 'tie' rpg_adaptation"
     },
     "finta": {
+      "attributes": [
+        "AGI",
+        "PER"
+      ],
+      "attributes_source": "decisão do autor 2026-12-01 (DEV-20261201-SL-14): ler o golpe vindo é PER no SL (rules/attributes.json#PER); a base lê com INT, o papel do CON",
       "action": "bonus",
       "window": "no SL a finta é ação bônus: quem finta golpeia na mesma rodada, e o golpe seguinte dele no alvo, nesta rodada ou na seguinte, não se apara nem se esquiva",
       "stun_margin": 5,
@@ -184,10 +189,11 @@
     }
   },
   "skills": {
-    "source": "rpg_adaptation: a grade de perícias do engine (check --skill; etiqueta do menu) nos sete atributos do SL; a base não traz perícias. Percepção e Intuição em PER (o status do Sistema, anime); a Vontade em INT (a mente que segura a mana); a Sorte como perícia só nos usos de #luck.uses",
+    "source": "rpg_adaptation: a grade de perícias do engine (check --skill; etiqueta do menu) nos sete atributos do SL; a base não traz perícias. Cada perícia cita a própria fonte (DEV-20261201-SL-14): o CON do MT (mana fina, percepção, vontade) se divide no SL entre INT (a magia) e PER (o papel da Sabedoria do D&D 5e: Percepção, Intuição e Vontade, autor 01/12); a Sorte como perícia só nos usos de #luck.uses",
     "atletismo": {
       "name": "Atletismo",
       "attribute": "FOR",
+      "source": "D&D 5e SRD (a perícia sob o atributo equivalente): Força; o FOR do SL é a Força do Sistema",
       "verbs": "arrombar, erguer, empurrar, agarrar, escalar, nadar",
       "arts": [
         "espada"
@@ -200,6 +206,7 @@
     "acrobacia": {
       "name": "Acrobacia",
       "attribute": "AGI",
+      "source": "D&D 5e SRD (a perícia sob o atributo equivalente): Destreza, que no SL é AGI",
       "verbs": "equilibrar, saltar, rolar, cair sem se ferir, correr",
       "arts": [
         "espada"
@@ -209,6 +216,7 @@
     "furtividade": {
       "name": "Furtividade",
       "attribute": "AGI",
+      "source": "D&D 5e SRD (a perícia sob o atributo equivalente): Destreza, que no SL é AGI",
       "verbs": "esconder-se, andar sem ruído, seguir sem ser visto, apagar a presença",
       "arts": [],
       "against": "pessoa",
@@ -217,6 +225,7 @@
     "maos_leves": {
       "name": "Mãos Leves",
       "attribute": "AGI",
+      "source": "D&D 5e SRD (a perícia sob o atributo equivalente): Destreza, que no SL é AGI (o CON do MT, precisão fina, não existe no SL)",
       "verbs": "furtar, abrir fechadura, truque de mãos, desarmar armadilha",
       "arts": [],
       "resists_with": "percepcao"
@@ -224,12 +233,14 @@
     "resistencia": {
       "name": "Resistência",
       "attribute": "VIT",
+      "source": "rules/system.json#status_window: Vitalidade (PV e resistência); D&D 5e SRD (a perícia sob o atributo equivalente): Constituição",
       "verbs": "aguentar dor, veneno, frio, fome, cansaço, bebida",
       "arts": []
     },
     "investigacao": {
       "name": "Investigação",
       "attribute": "INT",
+      "source": "D&D 5e SRD (a perícia sob o atributo equivalente): Inteligência",
       "verbs": "achar o detalhe, deduzir, examinar documento, aparelho ou corpo",
       "arts": [],
       "hidden_dc": "passive:<quem escondeu>:<ATR do jeito que escondeu>"
@@ -237,6 +248,7 @@
     "conhecimento": {
       "name": "Conhecimento",
       "attribute": "INT",
+      "source": "D&D 5e SRD (a perícia sob o atributo equivalente): Inteligência (Arcanismo, História)",
       "verbs": "lembrar, identificar monstro, portal, habilidade ou artefato",
       "arts": [
         "disciplina"
@@ -245,12 +257,15 @@
     "medicina": {
       "name": "Medicina",
       "attribute": "INT",
+      "provisional": true,
+      "provisional_why": "o MT põe Medicina em INT e o D&D 5e na Sabedoria (PER no SL); sem decisão do autor (P-SL-15 da triagem do Demiurgus)",
       "verbs": "diagnosticar, tratar ferida, reconhecer doença ou veneno",
       "arts": []
     },
     "percepcao": {
       "name": "Percepção",
       "attribute": "PER",
+      "source": "rules/system.json#status_window: Percepção (os sentidos); D&D 5e SRD (a perícia sob o atributo equivalente): Sabedoria, que no SL é PER",
       "verbs": "notar, ouvir, sentir mana, presença ou intenção de matar",
       "arts": [],
       "hidden_dc": "passive:<quem escondeu>:<ATR do jeito que escondeu>",
@@ -259,6 +274,7 @@
     "intuicao": {
       "name": "Intuição",
       "attribute": "PER",
+      "source": "D&D 5e SRD (a perícia sob o atributo equivalente): Sabedoria, que no SL é PER (decisão do autor 2026-12-01, DEV-20261201-SL-14)",
       "verbs": "ler a pessoa, perceber a mentira, medir a intenção",
       "arts": [],
       "against": "pessoa",
@@ -269,6 +285,7 @@
     "persuasao": {
       "name": "Persuasão",
       "attribute": "CAR",
+      "source": "SL-RASCUNHO P9 (o Carisma do projeto); D&D 5e SRD (a perícia sob o atributo equivalente): Carisma",
       "verbs": "convencer, negociar, pedir, explicar para ganhar",
       "arts": [],
       "against": "pessoa",
@@ -278,6 +295,7 @@
     "intimidacao": {
       "name": "Intimidação",
       "attribute": "CAR",
+      "source": "SL-RASCUNHO P9 (o Carisma do projeto); D&D 5e SRD (a perícia sob o atributo equivalente): Carisma",
       "verbs": "assustar, ameaçar, impor presença ou mana",
       "arts": [],
       "against": "pessoa",
@@ -287,6 +305,7 @@
     "enganacao": {
       "name": "Enganação",
       "attribute": "CAR",
+      "source": "SL-RASCUNHO P9 (o Carisma do projeto); D&D 5e SRD (a perícia sob o atributo equivalente): Carisma",
       "verbs": "mentir, blefar, disfarçar a intenção ou o rank",
       "arts": [],
       "against": "pessoa",
@@ -301,13 +320,15 @@
     },
     "vontade": {
       "name": "Vontade",
-      "attribute": "INT",
+      "attribute": "PER",
+      "source": "decisão do autor 2026-12-01 (pop-up, DEV-20261201-SL-14, klein T000039): PER, o papel da Sabedoria do D&D 5e (Percepção, Intuição, Vontade); a obra não diz. Com INT as feras (INT 3–4) caíam a qualquer Intimidação e o gênio de livro virava muralha",
       "verbs": "resistir a medo, pressão de mana, tentação; a passiva resiste à Persuasão e à Intimidação",
       "arts": []
     },
     "sorte": {
       "name": "Sorte",
       "attribute": "SOR",
+      "source": "SL-RASCUNHO S16, P10; triagem T-027",
       "verbs": "escapar por um triz de condição que pega ao acaso, achar a brecha para fugir de uma luta que vai mal",
       "arts": [],
       "note": "só nos usos de #luck.uses (condicao, fuga); nunca no lugar do oráculo nem para mudar o que um NPC decide"
