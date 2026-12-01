@@ -107,6 +107,13 @@ class HeritageTest(SandboxCase):
         self.play(state_changes=[op("rules", "set", PCF, "abilities.traits[id=sorte_a ponte].name", "Sorte de Apeiron: a ponte",
                                     reason="trait:sorte_a ponte")])
         self.assertNotIn("sorte_a ponte", unused())
+        # klein T000010 (SL-09): o traço manda gravar a mana com reason invocacao:<turno>; o prefixo do id marca o uso
+        army = {"id": "invocacao_de_exercito", "name": "Invocação de exército (semente)", "kind": "minor", "narrative_only": True}
+        self.play(intent={"type": "meta.config"}, state_changes=[op("rules", "append", PCF, "abilities.traits", army)])
+        self.assertIn("invocacao_de_exercito", unused())
+        self.play(narrative="O soldadinho cinza corre para o lobo.",
+                  state_changes=[op("rules", "set", PCF, "abilities.traits[id=invocacao_de_exercito].kind", "minor", reason="invocacao:rodada 1")])
+        self.assertNotIn("invocacao_de_exercito", unused())
 
     def test_locked_trait_waits_for_its_milestone(self):
         """traits[].locked_until (a trava num campo que o engine

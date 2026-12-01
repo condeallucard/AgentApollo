@@ -369,7 +369,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     cure = healing.get(effective_rank) if heals and effective_rank else None
     if cure:
         rec["healing"] = cure
-        prov.append(f"cura {effective_rank}: {cure} (rules/magic.json#healing_table[{effective_rank}])")
+        prov.append(f"cura {effective_rank}: {cure} (rules/magic.json#healing_table[{effective_rank}]); devolve o PV da ferida que "
+                    f"fecha, o dano dela, com reason cura:<id> (rules/combat.json#hp_recovery.magic_heal)")
     line = ("✨ " + (f"{rec['forma']} · " if rec["forma"] else "") + f"{discipline} {spell_rank}" +
             (f" ×{overcharge}" if overcharge > 1 else "") +
             (f" · liberação {release} de {rec['heritage_power']}" if release else "") + (f" · {mode}") +
@@ -605,6 +606,7 @@ def _check_heal_effect(c: Campaign, turn: dict, rec: dict, where: str, rep) -> N
             hurt.append(f"{x} (PV {now}/{hp.get('max')})")
     if hurt:
         rep.error("CAST_NO_HEAL", f"{where}: cura sem efeito no estado; ferido: {', '.join(hurt)}. Grave o que ela fecha com reason "
-                                  f"cura:{cid}: op inc <alvo> stats.hp.current +N (rules/magic.json#healing_table) ou a condição "
+                                  f"cura:{cid}: op inc <alvo> stats.hp.current +N, N o dano da ferida que o rank fecha "
+                                  f"(rules/combat.json#hp_recovery.magic_heal), ou a condição "
                                   f"tirada; se de propósito não fecha nada, op inc <alvo> stats.hp.current 0 --reason "
                                   f"'cura:{cid} sem efeito: <porquê>'")

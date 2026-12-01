@@ -580,6 +580,11 @@ def _mark_traits(c: Campaign, turn: dict) -> list[str]:
     names = trait_names(traits)
     hit = {tid for n, tid in names.items() if re.search(rf"(?<!\w){re.escape(n)}(?!\w)", text)}
     hit |= {t["id"] for t in traits if isinstance(t, dict) and f"trait:{t.get('id')}" in cited}
+    # o reason que começa pelo id ou pela 1ª palavra dele também cita (klein T000010: 'invocacao:<turno>', SL-09)
+    prefixes = {str(o.get("reason") or "").split(":")[0].strip().lower() for o in turn.get("state_changes") or [] if ":" in str(o.get("reason") or "")}
+    heads = [t["id"].split("_")[0] for t in traits if isinstance(t, dict) and t.get("id")]
+    hit |= {t["id"] for t in traits if isinstance(t, dict) and t.get("id")
+            and (t["id"] in prefixes or (len(h := t["id"].split("_")[0]) >= 5 and heads.count(h) == 1 and h in prefixes))}
     marked = [t["id"] for t in traits if isinstance(t, dict) and t.get("id") in hit and t.get("last_relevant_turn") != turn.get("turn")]
     for t in traits:
         if isinstance(t, dict) and t.get("id") in marked:

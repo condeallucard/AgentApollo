@@ -167,7 +167,9 @@ class SpeakMagicTest(SandboxCase):
             self.assertEqual((res["cast"]["damage"], res["cast"]["healing"]), (None, table[res["cast"]["effective_rank"]]))
             self.assertNotRegex(res["line"] + res["provenance"], r"dano \d")
             self.assertIn("cura: ", res["line"])
-        fire = magic.plan_cast(c, "npc_cura", "fogo", "avancado", forma="chama")["cast"]
+            self.assertIn("combat.json#hp_recovery.magic_heal", res["provenance"])  # klein T000013 (SL-08): quantos PV
+        self.assertIn("magic_heal", self.u.rules("combat")["hp_recovery"])
+        fire =magic.plan_cast(c, "npc_cura", "fogo", "avancado", forma="chama")["cast"]
         self.assertEqual((fire["damage"], "healing" in fire), ("4d8", False))
 
     def test_healing_cast_needs_the_healing_in_the_state(self):
