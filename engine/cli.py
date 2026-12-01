@@ -95,6 +95,9 @@ def cmd_validate(args) -> int:
     return _out(args, rep.ok, {"errors": len(rep.errors), "warnings": len(rep.warnings)}, text, rep.errors, rep.warnings)
 
 
+MEDIA_WORDS = re.compile(r"\b(tv|televis|telejornal|jornal|not[íi]cia|canal|entrevist|celular|feed|story|rede social|hashtag|em alta|post(ar|ei|o|a)?\b)", re.I)
+
+
 def cmd_turn_new(args) -> int:
     c = Campaign.open(args.campaign)
     turns.refuse_outside_edits(c)
@@ -174,6 +177,10 @@ def cmd_turn_new(args) -> int:
         else:
             text += (f"\n📎 Material desta mesa sobre o assunto (o índice da mesa, campaigns/<c>/gm/index.json): " + see
                      + (f" · {e['note']}" if e.get("note") else "") + " — leia antes de resolver e narrar")
+    if not offstage and (c.universe.rules("social").get("press") or {}).get("channels") and MEDIA_WORDS.search(args.input or ""):
+        from .opt_in import media_text  # a grade chega quando o jogador liga a TV ou abre o celular (autor, 01/12)
+
+        text += "\n" + media_text(c)
     if offstage:  # o 📎 fica: o ajuste pode tocar o material da mesa
         text += "\n🗂️ Turno de mesa (meta.*): sem régua, NPCs, lugar nem dívidas de cena; o próximo turno de jogo os traz"
         return _out(args, True, {"turn": tid, "file": str(path), "header": header, "table_material": material, "offstage": True}, text)
@@ -658,6 +665,18 @@ def cmd_board(args) -> int:
     return _out(args, True, c.load("world/board.json", {}), text)
 
 
+def cmd_media(args) -> int:
+    from . import opt_in
+
+    c = Campaign.open(args.campaign)
+    if not (c.universe.rules("social").get("press") or {}).get("channels"):
+        return _out(args, False, {}, "este universo não tem imprensa (rules/social.json#press.channels)")
+    m = opt_in.media(c)
+    data = {"where": m["where"], "channels": {k: [i.get("id") for i in v] for k, v in m["channels"].items()},
+            "phone": [i.get("id") for i in m["phone"]], "trending": [i.get("id") for i in m["trending"]]}
+    return _out(args, True, data, opt_in.media_text(c))
+
+
 def cmd_crowd(args) -> int:
     c = Campaign.open(args.campaign)
     res = checks.run_crowd(c, args.local, args.pede, incentive=args.incentivo, reach=args.alcance, who=args.quem, turn=args.turn,
@@ -1113,6 +1132,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("board", cmd_board, "o fundo do dia gerado por tabela (rules/world.json#daily_tables)")
     sp.add_argument("campaign")
     sp.add_argument("--table")
+    sp = add("midia", cmd_media, "a TV, o celular e o em alta do PC agora (rules/social.json#press)")
+    sp.add_argument("campaign")
 
     sp = add("crowd", cmd_crowd, "quantos respondem a um chamado público, na escala da população (rules/social.json#recruitment_call)")
     sp.add_argument("campaign")

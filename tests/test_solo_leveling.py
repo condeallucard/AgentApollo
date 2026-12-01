@@ -203,6 +203,45 @@ class SlTableTest(SandboxCase):
         from engine.universe import get_universe
         self.assertEqual(get_universe("naruto").rules("narration")["portrait"], get_universe("mushoku_tensei").rules("narration")["portrait"])
 
+    def test_the_tv_shows_the_world_by_channel(self):
+        """Leva 250 (autor, 01/12: TV, celular e rede numa interface só): o engine midia monta a grade pelo lugar do PC. O canal
+        local passa o fato cuja faixa cobre onde ele está; a Globo Internacional, o nacional do Brasil em qualquer lugar; a CNN,
+        o global; o celular, o do vínculo que nenhum canal passa; o em alta, o da faixa cidade ou maior que chegou a ele."""
+        from engine.opt_in import media
+
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        sheet["location"] = "loc_seul"
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        (self.c.root / "relationships" / "pc_jin.json").write_text(json.dumps({"edges": [{"to": "npc_lia"}]}), encoding="utf-8")
+        posts = [("K0001", "nacional", "loc_seul", "org_associacao"), ("K0002", "nacional", "loc_brasil", "npc_lia"),
+                 ("K0003", "cidade", "loc_seul", "pc_jin"), ("K0004", "global", "loc_eua", "org_associacao"),
+                 ("K0005", "bairro", "loc_brasil", "npc_lia")]
+        items = [{"id": k, "belief": k, "about": [], "learned": {"day": 0, "turn": "T000001"},
+                  "reach": {"band": b, "poster": p, "origin": o, "rank": "C", "roll": "r1"}} for k, b, o, p in posts]
+        (self.c.root / "knowledge" / "_public.json").write_text(json.dumps({"holder": "_public", "items": items}), encoding="utf-8")
+        m = media(Campaign.open("sonda"))
+        got = {ch: {i["id"] for i in v} for ch, v in m["channels"].items()}
+        self.assertEqual(got, {"telejornal": {"K0001", "K0004"}, "canal_cacadores": {"K0001", "K0003", "K0004"},
+                               "portal": {"K0001", "K0003", "K0004"}, "internacional": {"K0004"}, "globo_internacional": {"K0002"}})
+        self.assertEqual([i["id"] for i in m["phone"]], ["K0005"])  # a Lia tem vínculo; o bairro dela no Brasil só pelo celular
+        self.assertEqual([i["id"] for i in m["trending"]][:1], ["K0004"])
+        import contextlib
+        import io
+
+        from engine import cli, narration
+        for said, shown in (("ligo a TV no telejornal", True), ("ataco o goblin", False)):  # a grade chega quando o jogador liga
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                cli.main(["turn", "new", "sonda", "--input", said, "--type", "social.talk"])
+            self.assertEqual("📺 Mídia agora" in buf.getvalue(), shown, said)
+            turns_dir = self.c.root / "turns"
+            for f in turns_dir.glob("T*.json"):
+                f.unlink()
+        tv = 'A voz da apresentadora desce da TV: *"...a Associação confirma a quarta operação de Jeju..."*'
+        checks = narration.audit_turn(Campaign.open("sonda"), {"narrative": tv, "relevant": False})["checks"]
+        self.assertIn("SCREEN", [ch["code"] for ch in checks if not ch["ok"]])
+
     def test_the_public_post_pays_fame_like_a_rumor(self):
         """Leva 249 (autor, 01/12: o viral, a hashtag e a entrevista sobem a fama, coeso com o sistema): o fato público com faixa
         sobre o PC é fonte de fama na região que a faixa cobre e fica devido até a operação de fama que cita o id dele

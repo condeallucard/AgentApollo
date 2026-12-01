@@ -101,6 +101,18 @@
    "confidence": "obra"
   },
   {
+   "id": "loc_brasil",
+   "type": "location",
+   "kind": "territorio",
+   "parent": "loc_mundo",
+   "name": "Brasil",
+   "summary": "O país de origem do caçador estrangeiro brasileiro; o noticiário nacional dele passa no mundo inteiro pela Globo Internacional (rules/social.json#press.channels).",
+   "source": [
+    "SL-RASCUNHO S6 (a Globo Internacional; autor, 2026-12-01: a entrevista de um membro da guilda no Brasil vista por ela)"
+   ],
+   "confidence": "project"
+  },
+  {
    "id": "loc_seul_jongno",
    "type": "location",
    "kind": "distrito",

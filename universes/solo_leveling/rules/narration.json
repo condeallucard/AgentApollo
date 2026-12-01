@@ -29,10 +29,15 @@
     "rule": "a TV mostra o fato do _public que chegou à faixa do canal (social.json#press.channels); diz só o que o fato diz, com o tom de notícia; repórter ou especialista com nome é massa com nome, sem saber o que o fato não diz",
     "never": "pauta sem fato na faixa; notícia que revela o que nenhuma testemunha viu"
   },
+  "trending": {
+    "source": "autor, 01/12 (TV, celular e rede numa interface só)",
+    "screen": "📈 em citação, no app da rede: > 📈 Em alta em <onde> e, por assunto, > #Hashtag · <n> posts, depois o post do topo na tela do #feed.screen (curtidas, comentários, compartilhamentos e 2 a 4 comentários relevantes); só o que o engine midia lista em alta"
+  },
+  "interview_screen": "📺 em citação, como a TV: > 📺 AO VIVO · <canal> · <programa>, a tarja com o nome e o rank de quem fala (> TARJA: …), e a conversa em travessão na prosa, o entrevistador e quem responde; no fim, a repercussão no 📈. Fonte: autor, 01/12",
   "screen_check": {
-    "source": "DEV-20261130-SL-05 (klein_orleans T000005 e T000006): a mensagem e a chamada perdida saíam como **Nome (hh:mm):** na prosa. Medido em 1104 turnos aplicados nas mesas dos dois repositórios: 12 acertos, todos esses, nenhum falso",
-    "patterns": ["\\*\\*[^*\\n]{1,60}\\(\\d{1,2}[:h]\\d{2}\\)[^*\\n]{0,30}\\*\\*", "\\*\\*[^*\\n]{0,60}chamada perdida[^*\\n]*\\*\\*"],
-    "note": "mensagem ou ligação fora da tela: use a tela do app (rules/narration.json#feed.phone_screen; a TV em #tv.screen)"
+    "source": "DEV-20261130-SL-05 (klein_orleans T000005 e T000006): a mensagem e a chamada perdida saíam como **Nome (hh:mm):** na prosa. Medido em 1104 turnos aplicados nas mesas dos dois repositórios: 12 acertos, todos esses, nenhum falso. A TV em itálico na prosa (leva 250): 1 acerto em 1104, o T000005 da klein, nenhum falso",
+    "patterns": ["\\*\\*[^*\\n]{1,60}\\(\\d{1,2}[:h]\\d{2}\\)[^*\\n]{0,30}\\*\\*", "\\*\\*[^*\\n]{0,60}chamada perdida[^*\\n]*\\*\\*", "(\\bTV\\b|televis|telejornal|apresentador|âncora|repórter|locutor)[^\\n]{0,200}\\*[\"“«]"],
+    "note": "mensagem, ligação ou TV fora da tela: use a tela do app (rules/narration.json#feed.phone_screen) e a da TV (#tv.screen; a entrevista em #interview_screen); a pauta sai do engine midia"
   },
   "clean_world": {
     "themes_source": "decisão do autor, pop-up de 30/11 (leva 244): os temas sombrios deste mundo; a mecânica é da base (universes/_base/rules/narration.json#clean_world). Sem escravidão: crime urbano (a cidade de Seul), pobreza e dívida, doença, preconceito de rank e ecchi de situação. Violência e tragédia com o padrão do MT.",

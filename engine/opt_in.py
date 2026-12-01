@@ -293,6 +293,64 @@ def public_items(c: Campaign, character_id: str) -> list[dict]:
     return out
 
 
+def media(c: Campaign) -> dict:
+    """O que o PC vê agora na TV, no celular e no em alta (rules/social.json#press; leva 250, autor 01/12). O canal ``local`` é
+    o do país onde ele está e passa o fato cuja faixa cobre o lugar dele; ``abroad`` passa o nacional do país do canal em
+    qualquer lugar (a Globo Internacional); ``world``, o global. O celular traz o do vínculo que canal nenhum passa."""
+    press = c.universe.rules("social").get("press") or {}
+    pc = c.meta.get("player_character")
+    where = (c.character(pc) or {}).get("location")
+    here = c.location_chain(where)
+    bands = [b["id"] for b in public_rule(c).get("bands") or []]
+    pos = lambda b: bands.index(b) if b in bands else -1  # noqa: E731
+    day = lambda i: int((i.get("learned") or {}).get("day", 0) or 0)  # noqa: E731
+    items = sorted((i for i in c.load(f"knowledge/{PUBLIC}.json", {"items": []}).get("items", []) if not i.get("retracted")),
+                   key=lambda i: (day(i), str(i.get("id"))), reverse=True)
+
+    def airs(ch: dict, r: dict) -> bool:
+        if pos(r.get("band")) < pos(ch.get("from_band")):
+            return False
+        if ch.get("scope") == "world":
+            return True
+        if ch.get("scope") == "abroad":
+            return ch.get("country") in c.location_chain(r.get("origin"))
+        return (not ch.get("country") or ch["country"] in here) and reach_covers(c, r, where)
+    channels = {cid: [i for i in items if airs(ch, i.get("reach") or {})] for cid, ch in (press.get("channels") or {}).items()}
+    shown = {i.get("id") for v in channels.values() for i in v}
+    phone = [i for i in items if i.get("id") not in shown and tied(c, pc, (i.get("reach") or {}).get("poster"))]
+    tr = press.get("trending") or {}
+    seen = {i.get("id") for i in public_items(c, pc)}
+    trending = sorted((i for i in items if i.get("id") in seen and pos((i.get("reach") or {}).get("band")) >= pos(tr.get("from_band"))
+                       and day(i) >= c.today() - int(tr.get("days", 2))), key=lambda i: -pos((i.get("reach") or {}).get("band")))
+    return {"where": where, "channels": channels, "phone": phone, "trending": trending[:int(tr.get("top", 3))]}
+
+
+def media_text(c: Campaign) -> str:
+    """A grade para o narrador: cada canal com até 3 fatos, o mais novo primeiro (a tela em rules/narration.json)."""
+    m = media(c)
+    press = c.universe.rules("social").get("press") or {}
+    likes = (c.universe.rules("narration").get("feed") or {}).get("numbers") or {}
+    line = lambda i: f"{i.get('id')} «{str(i.get('belief'))[:90]}» ({(i.get('reach') or {}).get('band')}, dia {(i.get('learned') or {}).get('day')})"  # noqa: E731
+    out = [f"📺 Mídia agora (o PC em {m['where']}; telas: rules/narration.json#tv.screen, #feed.screen, #trending.screen; a pauta é "
+           f"só isto, nunca fato inventado):"]
+    name = lambda cid: press["channels"][cid].get("name", cid)  # noqa: E731
+    airs: dict = {}  # o fato uma vez, com os canais que o passam (até 3 por canal, o mais novo primeiro)
+    for cid, its in m["channels"].items():
+        for i in its[:3]:
+            airs.setdefault(i.get("id"), (i, []))[1].append(name(cid))
+    out += [f"   📺 {line(i)} — {'; '.join(chs)}" for i, chs in airs.values()]
+    if empty := [name(cid) for cid, its in m["channels"].items() if not its]:
+        out.append(f"   📺 sem pauta ({'; '.join(empty)}): reprise, esporte, novela, fundo sem fato; a notícia do mundo nasce no "
+                   f"World (rules/social.json#press.world_news)")
+    if m["phone"]:
+        out.append("   📱 pelo vínculo (o celular): " + " · ".join(line(i) for i in m["phone"][:3]))
+    for i in m["trending"]:
+        band = (i.get("reach") or {}).get("band")
+        lo, hi = (likes.get(band) or {}).get("curtidas") or ("?", "?")
+        out.append(f"   📈 em alta: {line(i)} → ❤️ {lo}–{hi} curtidas na faixa (#feed.numbers); a hashtag é do assunto")
+    return "\n".join(out)
+
+
 def reach_band(c: Campaign, poster: str, rank: str, origin: str, *, turn: str | None = None, rng=None) -> dict:
     """``reach``: a faixa do post pela fama de quem posta (o PC: o maior renome do nome verdadeiro numa região da cadeia da
     origem; o NPC: o rank da ficha em npc_rank_path, pela npc_band_by_rank), o rank do fato e o dado (rules/social.json#public_reach). Rola pelo

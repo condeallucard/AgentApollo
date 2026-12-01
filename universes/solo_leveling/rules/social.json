@@ -90,30 +90,58 @@
     "channels": {
       "telejornal": {
         "name": "telejornal da TV aberta",
+        "country": "loc_coreia",
+        "scope": "local",
         "from_band": "nacional",
+        "interview": true,
         "seen": "na TV ou pelo celular (S2)",
         "source": "ANIME S2 ep. 7"
       },
+      "canal_cacadores": {
+        "name": "canal a cabo dos caçadores (portais, raides, rankings)",
+        "country": "loc_coreia",
+        "scope": "local",
+        "from_band": "cidade",
+        "interview": true,
+        "seen": "na TV a cabo ou pelo celular",
+        "source": "rpg_adaptation, autor 01/12: o mundo tem entrevista e canal de notícias de caçador",
+        "provisional": true
+      },
       "portal": {
         "name": "portal de notícias e página de mídia na rede",
+        "country": "loc_coreia",
+        "scope": "local",
         "from_band": "cidade",
         "seen": "no feed do celular (narration.json#feed)",
         "source": "rpg_adaptation: a página de mídia do S6 pauta antes da TV",
         "provisional": true
       },
       "internacional": {
-        "name": "imprensa internacional (o exemplo do autor: CNN; no Brasil, a Globo Internacional)",
+        "name": "CNN (o exemplo do autor)",
+        "scope": "world",
         "from_band": "global",
-        "seen": "na TV ou pelo celular",
+        "interview": true,
+        "seen": "na TV a cabo ou pelo celular, em qualquer país",
         "source": "SL-RASCUNHO S6; o limiar global é rpg_adaptation",
         "provisional": true
+      },
+      "globo_internacional": {
+        "name": "Globo Internacional",
+        "country": "loc_brasil",
+        "scope": "abroad",
+        "from_band": "nacional",
+        "interview": true,
+        "seen": "na TV a cabo ou pelo celular, em qualquer país: o noticiário nacional do Brasil para quem está fora",
+        "source": "SL-RASCUNHO S6 e autor, 01/12 (a entrevista no Brasil vista pela Globo Internacional)"
       }
     },
+    "scopes": "local: o canal do país onde o PC está passa o fato cuja faixa cobre o lugar dele; abroad: o noticiário nacional do país do canal (a origem do fato está nele), visto em qualquer lugar; world: o fato global, em qualquer lugar. O que nenhum canal passa e é de quem tem vínculo com o PC chega pelo celular (opt_in.tied)",
     "rule": "a imprensa pauta pelo tamanho do fato, nunca inventa pauta: o fato do portador _public com faixa igual ou acima de from_band do canal está na pauta dele, e o canal diz só o que o fato diz (sem saber o que o fato não diz). A pauta não grava fato novo: é a apresentação do que o _public já tem; o que vem depois (entrevista, convite, oferta) é decisão de NPC (interview, contract_offers)",
     "count": "na campanha de 23 dias: o Rank S novo e a ruptura de portal S são os fatos que chegam a nacional sem fama; com 3 a 4 portais S na Coreia por campanha (SL-RASCUNHO S20, 2ª rodada), o telejornal fala de portal S 3 a 4 vezes, e do PC só quando o fato dele chega a nacional",
+    "trending": {"from_band": "cidade", "days": 2, "top": 3, "source": "autor, 01/12 (a hashtag subindo, comentário, curtida, compartilhamento)", "rule": "em alta é o fato que chegou ao PC com faixa cidade ou maior nos últimos days dias, a maior faixa primeiro: o viral (o 6 do dado) sobe a faixa e por isso sobe aqui. A hashtag é o assunto do fato em poucas palavras; os números saem da faixa (narration.json#feed.numbers). É a mesma faixa que paga a fama (fame.gain.by_band): o em alta não move fama de novo"},
     "world_news": {
       "source": "autor, 01/12 (klein_orleans T000005 e T000006: a TV só falava de Jeju porque o mundo não virava notícia)",
-      "rule": "o fato do mundo que tem público vira notícia na hora em que o World o grava: o portal S na Coreia, a ruptura, a raide de guilda grande, o leilão de direitos, o caçador novo de rank alto. Pelo engine reach --turn, com poster a facção que anuncia (org_associacao, a guilda) e o rank do fato; o item vai ao portador _public com about = quem o fato nomeia (o PC só se ele está no fato). É a pauta da TV e do feed: a grade mostra isto, nunca fato inventado",
+      "rule": "o fato do mundo que tem público vira notícia na hora em que o World o grava: o portal S na Coreia, a ruptura, a raide de guilda grande, o leilão de direitos, o caçador novo de rank alto, e o que a fila do cânone já anuncia (a 4ª operação de Jeju em preparação: a Associação, rank S), nunca o que ela ainda guarda (a morte que ninguém sabe). Pelo engine reach --turn, com poster a facção que anuncia (org_associacao, a guilda) e o rank do fato; o item vai ao portador _public com about = quem o fato nomeia (o PC só se ele está no fato). É a pauta da TV e do feed: a grade mostra isto, nunca fato inventado",
       "count": "na régua de 23 dias: 3 a 4 portais S (S, +2: nacional) e ~7 rupturas em Seul (E–A: bairro ou cidade); o telejornal nacional tem um portal S novo a cada 5–7 dias, e o portal de notícias da cidade uma ruptura a cada ~3"
     }
   },
