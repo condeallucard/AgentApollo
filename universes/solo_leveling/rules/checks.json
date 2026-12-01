@@ -170,6 +170,17 @@
       "tie": "o pote se divide",
       "effect": "quem vence leva o pote; a aposta é operação de dinheiro do turno",
       "source": "SL-RASCUNHO S17 (Carisma no blefe, Percepção na leitura); 'tie' rpg_adaptation"
+    },
+    "finta": {
+      "action": "bonus",
+      "window": "no SL a finta é ação bônus: quem finta golpeia na mesma rodada, e o golpe seguinte dele no alvo, nesta rodada ou na seguinte, não se apara nem se esquiva",
+      "stun_margin": 5,
+      "stun": "vencer por 5 ou mais deixa o alvo atordoado (perde a próxima ação, rules/combat.json#conditions.atordoado); o check --disputa grava a condição no turno; quem perdeu a ação por finta na rodada anterior não perde de novo",
+      "backfire": true,
+      "backfire_effect": "falha crítica de quem finta: o próximo golpe do alvo nele, nesta rodada ou na seguinte, não se apara nem se esquiva",
+      "provisional": true,
+      "provisional_why": "folga 5 (≈38% das fintas entre +4 e +2) é a medida do duelo; medir nas mesas do SL quantas rodadas o chefe perde",
+      "source": "decisão do autor 2026-12-01 (klein T000026–T000028: o Klein (E) fintou duas rodadas contra o alfa (D) sem golpear, foi mordido e o golpe sem defesa deu 6; medida no duelo (40 mil): a finta dava 0,57 de dano por rodada contra 0,95 do golpe simples, e a aparada sob escala parava 1 mordida em 9); PF2e Feint (uma das três ações, falha crítica volta contra quem finta), SWADE Test (raise: Shaken), trava rpg_adaptation"
     }
   },
   "skills": {

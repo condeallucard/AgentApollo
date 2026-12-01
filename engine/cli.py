@@ -455,7 +455,7 @@ def cmd_check(args) -> int:
                                           "ou --disputa <caso> --vs <id>")
         res = checks.run_contest(c, args.actor, args.disputa, args.vs, attr=args.attr, vs_attr=args.vs_attr, rank_of=args.rank_of,
                                  vs_rank_of=args.vs_rank_of, mode=mode, purpose=args.purpose or "", turn=args.turn)
-        return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("tie"), res.get("effect")) if x),
+        return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("tie"), res.get("effect"), res.get("stun")) if x),
                     warnings=_loose(c, args))
     repeat = _repeat(c, args)
     res = checks.run_check(c, args.actor, args.attr, args.dc, rank_of=args.rank_of, mode=mode, vs=args.vs, vs_rank=args.vs_rank,

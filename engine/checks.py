@@ -701,7 +701,43 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
     if turn:
         attach_roll(c, turn, theirs)
         attach_roll(c, turn, mine)
+    if spec.get("stun_margin") is not None and degree in ("success", "critical_success") and margin >= int(spec["stun_margin"]):
+        out["stun"] = _stun(c, turn, actor, case, vs, margin, int(spec["stun_margin"]))
     return out
+
+
+def prev_applied_turn(c: Campaign, turn: str) -> list[str]:
+    """[o último turno aplicado antes de ``turn``] (a rodada anterior), ou []."""
+    from pathlib import PurePosixPath
+
+    from .apply import turn_rel
+
+    stem = PurePosixPath(turn_rel(c, turn)).stem
+    older = (r for r in reversed(c.listdir("turns")) if PurePosixPath(r).stem < stem)
+    return next(([r] for r in older if c.load(r, {}).get("status") == "applied"), [])
+
+
+def _stun(c: Campaign, turn: str | None, actor: str, case: str, vs: str, margin: int, stun: int) -> str:
+    """Disputa vencida com folga ≥ stun_margin: o alvo fica atordoado e perde a próxima ação (rules/checks.json#contests.<caso>.
+    stun_margin; SWADE Test com raise). Trava: quem perdeu a ação por esta disputa na rodada anterior não perde de novo."""
+    from .apply import turn_rel
+
+    where = f"rules/checks.json#contests.{case}.stun_margin"
+    file = f"entities/characters/{vs}.json"
+    if not turn:
+        return f"🌀 margem {margin} ≥ {stun}: {vs} atordoado, perde a próxima ação ({where}); com --turn o engine grava a condição"
+    source = f"{case}:{actor}"
+    if any(o.get("op") == "append" and o.get("file") == file and str(o.get("path")) == "conditions"
+           and isinstance(o.get("value"), dict) and o["value"].get("id") == "atordoado" and str(o["value"].get("source", "")).startswith(f"{case}:")
+           for rel in prev_applied_turn(c, turn) for o in c.load(rel, {}).get("state_changes", []) or []):
+        return f"🌀 margem {margin} ≥ {stun}, mas {vs} já perdeu a ação pela {case} na rodada anterior: não fica atordoado de novo ({where})"
+    rel = turn_rel(c, turn)
+    data = c.load_copy(rel)
+    data.setdefault("state_changes", []).append({"by": "rules", "op": "append", "file": file, "path": "conditions",
+                                                 "value": {"id": "atordoado", "source": source}, "reason": source})
+    c.write_now(rel, data)
+    return (f"🌀 margem {margin} ≥ {stun}: {vs} atordoado, perde a próxima ação; no turno dela, op remove conditions[id=atordoado] "
+            f"({where}; rules/combat.json#conditions.atordoado)")
 
 
 MODE_PT = {"adv": " (vantagem)", "adv3": " (vantagem dupla)", "dis": " (desvantagem)"}

@@ -160,6 +160,62 @@ class DefenseTest(SandboxCase):
         res = combat.run_attack(self.reopen(), "npc_bruno", "npc_carla", weapon="espada", apara=True, turn=nxt, rng=scripted(15, 20))
         self.assertTrue(res["defended"])  # gasta no golpe seguinte
 
+    def sl_combat(self):
+        """As chaves de combate do SL (a finta e a escala da reação) por cima da mesa de teste do MT."""
+        from unittest import mock
+
+        from engine.universe import Universe, merge_rules
+
+        sl = Universe("solo_leveling", REPO / "universes")
+        extra = {"checks": {"contests": {"finta": sl.rules("checks")["contests"]["finta"]}},
+                 "ranks": {"scale_resolution": {"reaction_scale": sl.rules("ranks")["scale_resolution"]["reaction_scale"]}}}
+        real = Universe.rules
+        return mock.patch.object(Universe, "rules", lambda u, name: merge_rules(real(u, name), extra.get(name, {})))
+
+    def test_sl_feint_strikes_the_same_round_and_stuns_without_lock(self):
+        """Autor 2026-12-01 (klein T000026–T000028): no SL a finta é ação bônus; vencer por 5+ atordoa (o golpe do alvo recusa,
+        STUNNED) e o mesmo alvo não perde a ação por finta duas rodadas seguidas."""
+        self.sword("npc_bruno", "intermediario")
+        with self.sl_combat():
+            feint = self.propose(intent={"type": "combat.attack"})
+            out = checks.run_contest(self.reopen(), "npc_bruno", "finta", "npc_carla", turn=feint, rng=scripted(1, 15))
+            self.assertIn("atordoado", out["stun"])
+            res = combat.run_attack(self.reopen(), "npc_bruno", "npc_carla", weapon="espada", apara=True, turn=feint,
+                                    rng=scripted(15, 4))
+            self.assertIn("comprou a finta", res["line"])  # a mesma rodada
+            with self.assertRaises(EngineError) as e:
+                combat.run_attack(self.reopen(), "npc_carla", "npc_bruno", weapon="espada", turn=feint, rng=scripted(15, 4))
+            self.assertEqual(e.exception.code, "STUNNED")
+            self.assertTrue(apply_turn(self.reopen(), feint)["ok"])
+            again = self.propose(self.reopen(), intent={"type": "combat.attack"})
+            out = checks.run_contest(self.reopen(), "npc_bruno", "finta", "npc_carla", turn=again, rng=scripted(1, 15))
+            self.assertIn("não fica atordoado de novo", out["stun"])
+            ops = self.reopen().load(f"turns/{again}.json").get("state_changes") or []
+            self.assertFalse([o for o in ops if o.get("path") == "conditions"])
+        out = checks.run_contest(self.reopen(), "npc_bruno", "finta", "npc_carla", rng=scripted(1, 15))
+        self.assertNotIn("stun", out)  # o MT fica como está
+
+    def test_sl_feint_critical_failure_backfires(self):
+        self.sword("npc_bruno", "intermediario")
+        self.sword("npc_carla", "intermediario")
+        with self.sl_combat():
+            tid = self.propose(intent={"type": "combat.attack"})
+            checks.run_contest(self.reopen(), "npc_carla", "finta", "npc_bruno", turn=tid, rng=scripted(10, 1))
+            res = combat.run_attack(self.reopen(), "npc_bruno", "npc_carla", weapon="espada", apara=True, turn=tid, rng=scripted(15, 4))
+            self.assertIn("saiu pela culatra", res["line"])
+
+    def test_sl_rank_scale_weighs_only_on_the_strike(self):
+        """No SL um rank de diferença pesa no golpe, não na reação (ranks.json#scale_resolution.reaction_scale)."""
+        self.sword("npc_bruno", "avancado")
+        self.sword("npc_carla", "intermediario")
+        res = self.hit("npc_bruno", "npc_carla", 15, 15, 5, 4, apara=True)
+        self.assertEqual(len(res["rolls"][1]["dice"]), 2)  # MT: a aparada um rank abaixo leva desvantagem
+        with self.sl_combat():
+            res = self.hit("npc_bruno", "npc_carla", 15, 15, 5, 4, apara=True)
+        self.assertEqual(len(res["rolls"][0]["dice"]), 2)  # o golpe segue com vantagem
+        self.assertEqual(len(res["rolls"][1]["dice"]), 1)
+        self.assertIn("só no golpe", res["line"])
+
     def test_improvised_weapon_drops_the_rank_except_for_the_north(self):
         res = combat.run_attack(self.reopen(), "npc_carla", "npc_bruno", weapon="improvisada", rng=scripted(10, 2))
         self.assertEqual(res["rolls"][0]["modifier"], 0)

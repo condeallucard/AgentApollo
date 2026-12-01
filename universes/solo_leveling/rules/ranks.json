@@ -55,6 +55,8 @@
     "narrative_miss_if_rank_below_at_least": 3,
     "same_rank": "combate pleno",
     "below": "desvantagem; vencer exige plano, terreno, sacrifício ou milagre",
+    "reaction_scale": false,
+    "reaction_scale_note": "no SL a escala de 1 rank pesa só no golpe (vantagem ou desvantagem no ataque); aparar e esquivar não levam a vantagem nem a desvantagem dela; 2+ ranks segue sem dado. Decisão do autor 2026-12-01 (klein T000026–T000028: o Klein (E) fintou duas rodadas contra o alfa (D) sem golpear, foi mordido e o golpe sem defesa deu 6; medida no duelo (40 mil): a finta dava 0,57 de dano por rodada contra 0,95 do golpe simples, e a aparada sob escala parava 1 mordida em 9): um rank pesava quatro vezes (golpe e reação dos dois lados); Mythras e GURPS: a defesa ativa não perde para o rank do atacante",
     "rule": "a escala decide antes do dado e usa o rank da FICHA, nunca o rank da Associação (D6: o rank público pode estar atrás do poder real)",
     "guild_rank_to_rank": {
       "E": "E",

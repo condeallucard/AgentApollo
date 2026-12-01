@@ -51,9 +51,9 @@ def _check_engagement(c: Campaign, attacker: str, target: str, weapon: str | Non
                                          + ("; oportunidade só contra quem sai do corpo a corpo" if oportunidade else ""))
 
 
-def _distracted(c: Campaign, turn: str | None, cid: str, ch: dict) -> bool:
-    """A condição distraído (rules/combat.json#conditions.distraido): ataca e reage com desvantagem. A condição que o turno já
-    grava conta, como a zona (_check_engagement; klein T000026: o soldadinho entra e o Kang golpeia na mesma rodada)."""
+def _has_condition(c: Campaign, turn: str | None, cid: str, ch: dict, cond: str) -> bool:
+    """A condição da ficha, com a que o turno já grava (append ou remove), como a zona (_check_engagement; klein T000026: o
+    soldadinho entra e o Kang golpeia na mesma rodada)."""
     from .ops import apply_op
 
     if turn:
@@ -65,24 +65,47 @@ def _distracted(c: Campaign, turn: str | None, cid: str, ch: dict) -> bool:
                     ch = apply_op(ch, o)[0]
                 except EngineError:  # op que o apply vai recusar não distrai ninguém aqui
                     pass
-    return any(isinstance(x, dict) and x.get("id") == "distraido" for x in ch.get("conditions", []) or [])
+    return any(isinstance(x, dict) and x.get("id") == cond for x in ch.get("conditions", []) or [])
 
 
-def _feinted(c: Campaign, turn: str | None, attacker: str, target: str) -> bool:
-    """O alvo comprou a finta de quem ataca, nesta rodada ou na anterior (o último turno aplicado), e ainda não levou o golpe
-    seguinte (rules/checks.json#contests.finta.window: quem finta com a ação principal só golpeia na rodada seguinte)."""
+def _distracted(c: Campaign, turn: str | None, cid: str, ch: dict) -> bool:
+    """A condição distraído (rules/combat.json#conditions.distraido): ataca e reage com desvantagem."""
+    return _has_condition(c, turn, cid, ch, "distraido")
+
+
+def _refuse_stunned(c: Campaign, turn: str | None, attacker: str, att: dict) -> None:
+    """Atordoado perde a próxima ação (rules/combat.json#conditions.atordoado): o golpe dele recusa até o Mestre tirar a condição."""
+    if _has_condition(c, turn, attacker, att, "atordoado"):
+        raise EngineError("STUNNED", f"{attacker} está atordoado: perde esta ação. Grave no turno op remove "
+                                     f"entities/characters/{attacker}.json conditions[id=atordoado] (a ação perdida) e siga "
+                                     f"sem o golpe dele (rules/combat.json#conditions.atordoado)")
+
+
+def _feint_open(c: Campaign, turn: str | None, feinter: str, vs: str, degrees: tuple, striker: str, struck: str) -> bool:
+    """A finta de ``feinter`` contra ``vs`` com grau em ``degrees``, nesta rodada ou na anterior (o último turno aplicado), ainda sem
+    o golpe de ``striker`` em ``struck`` depois dela (rules/checks.json#contests.finta.window)."""
     from .apply import turn_rel
+    from .checks import prev_applied_turn
 
     if not turn:
         return False
-    stem = PurePosixPath(turn_rel(c, turn)).stem
-    older = (r for r in reversed(c.listdir("turns")) if PurePosixPath(r).stem < stem)
-    prev = next(([r] for r in older if c.load(r, {}).get("status") == "applied"), [])
-    rolls = [r for rel in [*prev, turn_rel(c, turn)] for r in c.load(rel, {}).get("rolls", []) or []]
-    won = [i for i, r in enumerate(rolls) if r.get("contest") == "finta" and r.get("actor") == attacker and r.get("vs") == target
-           and r.get("degree") in ("success", "critical_success", "auto_success")]
-    return bool(won) and not any(r.get("attack") and r.get("actor") == attacker and r.get("purpose") == f"ataque em {target}"
+    rolls = [r for rel in [*prev_applied_turn(c, turn), turn_rel(c, turn)] for r in c.load(rel, {}).get("rolls", []) or []]
+    won = [i for i, r in enumerate(rolls) if r.get("contest") == "finta" and r.get("actor") == feinter and r.get("vs") == vs
+           and r.get("degree") in degrees]
+    return bool(won) and not any(r.get("attack") and r.get("actor") == striker and r.get("purpose") == f"ataque em {struck}"
                                  for r in rolls[won[-1] + 1:])
+
+
+def _feinted(c: Campaign, turn: str | None, attacker: str, target: str) -> bool:
+    """O alvo comprou a finta de quem ataca e ainda não levou o golpe seguinte."""
+    return _feint_open(c, turn, attacker, target, ("success", "critical_success", "auto_success"), attacker, target)
+
+
+def _feint_backfired(c: Campaign, turn: str | None, attacker: str, target: str) -> bool:
+    """A finta do alvo contra quem ataca saiu em falha crítica e o universo a faz sair pela culatra (#contests.finta.backfire):
+    o próximo golpe de quem a leu não se defende (PF2e Feint)."""
+    spec = (c.universe.rules("checks").get("contests") or {}).get("finta") or {}
+    return bool(spec.get("backfire")) and _feint_open(c, turn, target, attacker, ("critical_failure",), attacker, target)
 
 
 def _defend(c: Campaign, turn: str | None, rng, *, how: str, attacker: str, att: dict, att_rank: str | None, tmech: dict,
@@ -114,6 +137,9 @@ def _defend(c: Campaign, turn: str | None, rng, *, how: str, attacker: str, att:
     if defender == target and _feinted(c, turn, attacker, target):
         return {"defended": False, "record": None, "lines": [f"🎭 {target} comprou a finta de {attacker}: não pode {verb} este golpe "
                                                               f"(rules/checks.json#contests.finta)"]}
+    if defender == target and _feint_backfired(c, turn, attacker, target):
+        return {"defended": False, "record": None, "lines": [f"🎭 a finta de {target} saiu pela culatra: não pode {verb} o golpe de "
+                                                              f"{attacker} (rules/checks.json#contests.finta.backfire)"]}
     if tmech.get("ignores_parry_below") and att_rank and drank and u.rank_index(drank) < u.rank_index(att_rank):
         return {"defended": False, "record": None, "lines": [f"⚡ golpe mais rápido que a reação: {defender} ({drank}) abaixo de "
                                                               f"{att_rank} não pode {verb} (Golpe da Luz, SM §20)"]}
@@ -138,6 +164,9 @@ def _defend(c: Campaign, turn: str | None, rng, *, how: str, attacker: str, att:
     if scale == "auto_success":
         return {"defended": True, "record": None, "lines": [f"🛡️ {defender} ({drank}) 2+ ranks acima de {att_rank}: "
                                                              f"{'aparado' if how == 'apara' else 'esquivado'} sem dado (SM §34)"]}
+    if scale != "normal" and u.rules("ranks")["scale_resolution"].get("reaction_scale") is False:
+        prov.append(f"escala {drank} vs {att_rank} só no golpe, não na reação (rules/ranks.json#scale_resolution.reaction_scale)")
+        scale = "normal"
     mode = _with_adv(mode) if scale == "advantage" else _with_dis(mode) if scale == "disadvantage" else mode
     if scale != "normal":
         prov.append(f"escala: {drank} vs {att_rank} → {scale} (rules/ranks.json#scale_resolution)")
@@ -406,6 +435,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     att, tgt = _who(c, attacker, turn), _who(c, target, turn)
     if att is None or tgt is None:
         raise EngineError("REF", f"ator ou alvo inexistente: {attacker} → {target}")
+    _refuse_stunned(c, turn, attacker, att)
     dome = _dome(c, cupula, target, tgt, turn)
     combat = u.rules("combat")
     ac = int(tgt["stats"]["ac"])
@@ -801,6 +831,7 @@ def run_spell_attack(c: Campaign, attacker: str, target: str, cast: str, *, turn
     att, tgt = _who(c, attacker, turn), _who(c, target, turn)
     if att is None or tgt is None:
         raise EngineError("REF", f"ator ou alvo inexistente: {attacker} → {target}")
+    _refuse_stunned(c, turn, attacker, att)
     data = c.load(turn_rel(c, turn))
     rec = next((x for x in data.get("casts") or [] if x.get("id") == cast), None)
     if rec is None:
