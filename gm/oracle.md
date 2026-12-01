@@ -30,8 +30,9 @@ escala contra o PC (Justiça Absoluta).
   ou o que dá vantagem ao PC vai como `provavel`.
 - O engine recusa sem gastar dado a escolha de personagem registrado
   (`ORACLE_IS_CHOICE`), a tentativa ou decisão (`ORACLE_IS_CHECK`) e o gosto
-  do PC ou o desejo por ele, o 💗 e o 💞 da ficha (`ORACLE_IS_DESIRE`, `_REACTION`); as
-  listas de `rules/checks.json#oracle` são rede: vale a tabela.
+  do PC, o desejo por ele e como alguém goza: a ficha (`ORACLE_IS_DESIRE`,
+  `_REACTION`, `_INTIMATE`); as listas de `rules/checks.json#oracle` são
+  rede: vale a tabela.
 
 ## 2. Investigação em duas partes
 

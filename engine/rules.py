@@ -775,6 +775,14 @@ def oracle_misuse(u: Universe, question: str, why: str | None, names: set[str] =
                                       f"ficha e o interesse dela sai pelo "
                                       f"engine com o CAR do PC (o 💞, rules/social.json#npc_interest), ou a decisão pelo papel NPC "
                                       f"(rpg-npc-act) (rules/checks.json#oracle.reaction_note)")
+    skip = "|".join(map(re.escape, rules.get("intimate_not_before", [])))
+    if hit := next((w for w in rules.get("intimate_words", []) if re.search(
+            rf"\b{re.escape(w)}\b" + (rf"(?!\s+(?:{skip})\b)" if skip else ""), folded)), None):
+        return "ORACLE_IS_INTIMATE", (f"'{hit}': como alguém goza (ritmo, um orgasmo ou vários, sensibilidade) não é fato do "
+                                      f"oráculo. É o profile.intimate da ficha, que você escreve pela libido, pelo temperamento e "
+                                      f"pela vida dela, sem desmentir o que a ficha e as cenas já disseram; sem ficha, crie a "
+                                      f"pessoa antes da cena (rules/social.json#npc_temperament.own_line; "
+                                      f"rules/checks.json#oracle.intimate_note)")
     words, if_verb = set(rules.get("ability_words", [])), set(rules.get("ability_words_if_verb", []))
     articles = set(rules.get("articles", []))
     refl = rules.get("reflexive_not_ability") or {}

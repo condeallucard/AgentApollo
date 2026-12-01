@@ -637,6 +637,17 @@ class OracleTest(SandboxCase):
                   "O guarda puxa a corda do sino ao meio-dia, como todo dia?"):
             self.assertIsNone(R.oracle_misuse(u, q, WHY), q)
 
+    def test_how_someone_comes_is_the_sheet_not_the_oracle(self):
+        """Achado DEV-20261201-SL-17 (klein_orleans T000050, autor 01/12): 'a Sun-hee tem orgasmos múltiplos?' saiu NÃO
+        excepcional e desmentiu a ficha. Como alguém goza é do profile.intimate, escrito pelo Mestre. Nos 285 oráculos das
+        quatro mesas, 2 disparos, os 2 certos; 'goza de prestígio' passa."""
+        u = self.c.universe
+        for q in ("O corpo da Sun-hee goza mais de uma vez na mesma transa (orgasmos múltiplos)?",
+                  "Algum amante já levou Beatriz Whitestag ao orgasmo?", "Ele ejacula rápido?"):
+            self.assertEqual((R.oracle_misuse(u, q, WHY) or ("ok",))[0], "ORACLE_IS_INTIMATE", q)
+        for q in ("O velho mestre goza de prestígio na guilda?", "A casa de banhos está aberta à noite?"):
+            self.assertIsNone(R.oracle_misuse(u, q, WHY), q)
+
     def test_oracle_on_applied_turn_rolls_nothing(self):
         tid = self.play()["turn"]
         before = len(dice_mod.read_log(self.c.root))
