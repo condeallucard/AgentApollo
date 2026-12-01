@@ -253,6 +253,10 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                 rep.error("SCHEMA", f"profile.desire.likes é {{temperaments: [{', '.join(temper.get('temperaments') or {})}], "
                                     f"fetishes: [{', '.join(temper.get('fetishes') or {})}], free: \"o que não está nas listas\"}} "
                                     f"(rules/social.json#npc_temperament.pc_likes)", where)
+        draws = desire.get("draws") if isinstance(desire, dict) else None
+        if draws is not None and not (isinstance(draws, list) and all(isinstance(d, str) and d.strip() for d in draws)):
+            rep.error("SCHEMA", "profile.desire.draws é lista dos traços do PC que atraem, nas palavras do jogador "
+                                "([\"estrangeiro\", \"mais novo\"]; rules/social.json#npc_interest.draws)", where)
         if desire is None and (taste := _taste_words(c)):  # a ficha velha com o rótulo sozinho: o apply recusa só a que o lote toca
             from .portrait import bare_label
 

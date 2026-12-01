@@ -261,7 +261,7 @@ def check_temperament_lines(c: Campaign, turn: dict, rep: Report, originals: dic
                 if prof.get("temperament") and not str(prof.get("desire_line") or "").strip() else []) \
             + (["profile.guard_line (como o temperamento aparece com a guarda: a tímida exibicionista)"]
                if prof.get("guard") not in (None, "nenhuma") and not str(prof.get("guard_line") or "").strip() else []) \
-            + ([f"profile.fetish (o detalhe dela no tipo {prof.get('fetish_kind') or 'do dado'}, nunca o ofício nem o PC)"]
+            + ([f"profile.fetish (o detalhe dela no tipo {prof.get('fetish_kind') or 'do dado'}, nunca o ofício; pode ser o traço do PC do 💞, e ele inteiro só na obcecada)"]
                if "fetiche" in temper_list(prof.get("temperament")) and not str(prof.get("fetish") or "").strip() else [])
 
     intent = turn.get("intent") or {}

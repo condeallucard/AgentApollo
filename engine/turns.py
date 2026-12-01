@@ -706,8 +706,10 @@ def interest_lines(c: Campaign, turn: dict) -> list[str]:
                      f"o vínculo subiu a {r['bond']}, rola de novo (era {r['before']}); ") if r.get("before") else ""
             kept = f" (o dado deu {r['rolled']}; o interesse não desce)" if r.get("rolled", r["reading"]) != r["reading"] else ""
             obs = f"; {rule['obsession']['line']}" if r["reading"] == "quer" and obsession_roll(c, r) and rule.get("obsession") else ""
+            why = (f"; o porquê: {r['draw']}{' (' + r['draw_expr'] + ')' if r.get('draw_expr') else ''}, o traço dele que a acende, "
+                   f"pela personalidade dela, no trajectory.procura; pode ancorar o profile.fetish" if r.get("draw") else "")
             out.append(f"💞 {npc}: interesse pelo PC ({again}CAR {r['car']}, {r['likelihood']} {r['chance']}%{frac}), d100 {r['total']} → "
-                       f"{r['answer']} → {r['reading']}{kept}: {(rule.get('meaning') or {}).get(r['reading'], '')}{obs}"
+                       f"{r['answer']} → {r['reading']}{kept}: {(rule.get('meaning') or {}).get(r['reading'], '')}{obs}{why}"
                        + ("; na ficha antiga, é o que já existia e não se mostrou: revela-se daqui em diante, sem retcon"
                           if o.get("op") != "create" and not r.get("before") else ""))
     return out

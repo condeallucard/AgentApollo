@@ -225,6 +225,34 @@ class InterestTest(SandboxCase):
         self.assertFalse(obsessed(self.reopen(), "npc_lia"))  # a troca do autor vence o dado
 
 
+    def test_the_draw_says_which_trait_of_the_pc_she_wants(self):
+        """DEV-20261130-SL-03 (decisão do autor, 2026-11-30, leva 246): o porquê sai de profile.desire.draws pelo dado no quer e
+        no segura (1dN no dice/log, no 💞 e no 🫂); a obcecada fica nele inteiro; o nota não sorteia; o traço fica no dado seguinte."""
+        self.want(26)  # provável 70%, fração 3: obsessão até 14, quer até 23, segura no 68 (SIM, mas)
+        self.play(intent={"type": "meta.config"}, state_changes=[
+            op("gm", "set", PC_FILE, "profile.desire.draws", ["estrangeiro", "mais novo", "a pele"])])
+        traj = lambda cid: ["op", "create", f"agent_state/{cid}", json.dumps(
+            {"npc": cid, "trajectory": {"procura": "o sotaque dele", "evita": "o pai", "oferece": "chá"}})]
+        lines = {}
+        for cid, value in (("npc_qa", 20), ("npc_ob", 14), ("npc_no", 30), ("npc_se", 68)):
+            lines[cid] = self.born(cid, value, more=[traj(cid)])
+            self.apply_pending()
+        log = {r["npc"]: r for r in dice_mod.read_log(self.reopen().root).values() if r.get("kind") == "interest"}
+        self.assertEqual(log["npc_qa"]["draw"], ["estrangeiro", "mais novo", "a pele"][(20 - 1) % 3])
+        self.assertIn(f"o porquê: {log['npc_qa']['draw']} (1d3 → 2)", lines["npc_qa"])
+        self.assertIn("o porquê: ", lines["npc_se"])
+        self.assertNotIn("draw", log["npc_ob"])  # a obcecada: nele inteiro, entrega maior
+        self.assertIn("nele inteiro", lines["npc_ob"])
+        self.assertNotIn("draw", log["npc_no"])
+        self.assertNotIn("o porquê", lines["npc_no"])
+        from engine.memory import npc_lines
+        hug = "\n".join(npc_lines(self.reopen(), ["npc_qa", "npc_ob", PC]))
+        self.assertIn(f"quer o PC, pelo traço: {log['npc_qa']['draw']}", hug)
+        self.assertNotIn("obcecada, pelo traço", hug)
+        self.assert_refused("SCHEMA", intent={"type": "meta.config"},
+                            state_changes=[op("gm", "set", PC_FILE, "profile.desire.draws", "estrangeiro")])
+
+
 class StanceTest(SandboxCase):
     def test_new_sheet_needs_a_stance(self):
         sheet = character("npc_sem")

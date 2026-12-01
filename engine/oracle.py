@@ -140,9 +140,16 @@ def interest_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | N
     answer = R.oracle_answer(c.universe, chance, value, frac)
     rolled = rule["reading"][answer]
     reading = max(rolled, last["reading"], key=order.index) if last else rolled
+    why, draws = {}, [str(d) for d in desire.get("draws") or [] if str(d).strip()]  # o porquê (#npc_interest.draws, leva 246)
+    if reading in ("quer", "segura") and not obsession_roll(c, {"answer": answer, "total": value, "chance": chance}):
+        if last and last.get("draw"):  # o traço sorteado fica nos dados seguintes
+            why = {"draw": last["draw"]}
+        elif draws:
+            i = (dice_mod.roll(f"1d{len(draws)}", rng=rng)["total"] - 1) % len(draws)
+            why = {"draw": draws[i], "draw_expr": f"1d{len(draws)} → {i + 1}"}
     return dice_mod.append_log(c.root, {"kind": "interest", "npc": npc, "expr": "1d100", "car": car, "likelihood": band["likelihood"],
                                         "chance": chance, "exceptional_fraction": frac, "total": value, "answer": answer,
-                                        "rolled": rolled, "reading": reading, "bond": bond, "rolled_in": next_turn_id(c),
+                                        "rolled": rolled, "reading": reading, "bond": bond, "rolled_in": next_turn_id(c), **why,
                                         **({"before": last["reading"], "by": "vínculo" if bond > int(last.get("bond", 1)) else "atitude"}
                                            if last else {})})
 
