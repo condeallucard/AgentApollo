@@ -183,6 +183,11 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     earth += [m.group(0) for p in et.get("patterns", []) for m in re.finditer(p, dialogue)]
     if dialogue:
         add("NO_EARTH", not earth, f"conceito da Terra em fala: {', '.join(earth)}" if earth else "")
+    if sc := rules.get("screen_check"):  # só o universo com celular e TV declara (o SL); a linha em citação (>) já é a tela
+        outside = "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith(">"))
+        slips = [m.group(0) for p in sc["patterns"] for m in re.finditer(p, outside, re.I)]
+        if slips:
+            add("SCREEN", False, f"{', '.join(slips[:3])}: {sc['note']}")
     named = canon_mod.named_terms(c.universe)  # T-072: só o universo com named_from no cânone
     if named and dialogue:
         from .calendar import from_absolute

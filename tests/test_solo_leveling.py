@@ -203,6 +203,23 @@ class SlTableTest(SandboxCase):
         from engine.universe import get_universe
         self.assertEqual(get_universe("naruto").rules("narration")["portrait"], get_universe("mushoku_tensei").rules("narration")["portrait"])
 
+    def test_the_phone_is_a_screen_not_bold_dialogue(self):
+        """Leva 248 (DEV-20261130-SL-05, klein_orleans T000005 e T000006; pedido do autor): mensagem e chamada perdida saíam
+        como `**Nome (hh:mm):**` na prosa. O SL declara a tela (rules/narration.json#feed.phone_screen) e o padrão errado
+        (#screen_check): o NARRATION avisa SCREEN. Medido em 1104 turnos aplicados: 12 acertos, todos esses, nenhum falso."""
+        from engine import narration
+
+        def screen(text):
+            checks = narration.audit_turn(self.c, {"narrative": text, "relevant": False})["checks"]
+            return [ch for ch in checks if ch["code"] == "SCREEN"]
+        for bad in ("**Kang Dae-sik (06:12):** Garoto, tá confirmado.", "**Seo Mi-rae — chamada perdida (07:41)**"):
+            self.assertEqual([ch["ok"] for ch in screen(bad)], [False], bad)
+        good = ("> 📱 **Park Min-gyu**\n>\n> **Klein** · 12:04 ✓✓\n> 17h na barraca\n\n"
+                "> 📞 Seo Mi-rae · chamada perdida · 07:41\n\nÀs **08:00** ele sai.")
+        self.assertEqual(screen(good), [])
+        from engine.universe import get_universe  # o MT não tem celular: não declara
+        self.assertNotIn("screen_check", get_universe("mushoku_tensei").rules("narration"))
+
     def test_the_body_climbs_with_the_band(self):
         """Leva 245 (DEV-20261130-SL-02; autor 30/11): o corpo do Jogador sobe um degrau quando o maior entre FOR, VIT, AGI
         e CAR cruza a faixa (rules/system.json#glow_up): FOR 14 é 'Rank E–D', e o appearance da faixa abaixo avisa."""

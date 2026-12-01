@@ -20,13 +20,19 @@
       "crowd": "a massa anônima fica ao fundo em uma linha (tom geral, um meme, uma pergunta repetida), sem ficha, sem NPC novo e sem ninguém vir até o PC (como social.json#scene_cast.crowd)"
     },
     "phone": "o celular também traz mensagem e ligação de quem tem vínculo, a oferta de contrato (social.json#contract_offers), o convite da emissora (social.json#interview) e o contato da noite (laws.json#nightlife.contact): cada um só quando o NPC decidiu mandar",
+    "phone_screen": "a tela do app em citação (>), nunca fala em negrito na prosa: 📱 e o nome do contato no topo da conversa (> 📱 **Park Min-gyu**); cada mensagem com o remetente, a hora e ✓✓ na do PC (> **Klein** · 12:03 ✓✓) e o texto na linha de baixo; ligação perdida numa linha (> 📞 Seo Mi-rae · chamada perdida · 07:41). Fonte: pedido do autor na concepção do SL, klein_orleans T000006 (DEV-20261130-SL-05)",
     "never": "feed com fato que o estado não tem; comentário de NPC que não sabe do fato; número fora da faixa; o feed puxando cena sozinho"
   },
   "tv": {
     "source": "SL-RASCUNHO S2 (T-005); ANIME S2 ep. 7 (o boletim nacional do Rank S novo)",
-    "screen": "📺 a manchete na tarja, a frase do âncora e a imagem (o portal, a sede da Associação, a foto do caçador), em poucas linhas; na TV ou pelo celular",
+    "screen": "📺 em citação, como a tela do celular: a manchete na tarja (> 📺 TARJA: …), a frase do âncora e a imagem (o portal, a sede da Associação, a foto do caçador), em poucas linhas; na TV ou pelo celular",
     "rule": "a TV mostra o fato do _public que chegou à faixa do canal (social.json#press.channels); diz só o que o fato diz, com o tom de notícia; repórter ou especialista com nome é massa com nome, sem saber o que o fato não diz",
     "never": "pauta sem fato na faixa; notícia que revela o que nenhuma testemunha viu"
+  },
+  "screen_check": {
+    "source": "DEV-20261130-SL-05 (klein_orleans T000005 e T000006): a mensagem e a chamada perdida saíam como **Nome (hh:mm):** na prosa. Medido em 1104 turnos aplicados nas mesas dos dois repositórios: 12 acertos, todos esses, nenhum falso",
+    "patterns": ["\\*\\*[^*\\n]{1,60}\\(\\d{1,2}[:h]\\d{2}\\)[^*\\n]{0,30}\\*\\*", "\\*\\*[^*\\n]{0,60}chamada perdida[^*\\n]*\\*\\*"],
+    "note": "mensagem ou ligação fora da tela: use a tela do app (rules/narration.json#feed.phone_screen; a TV em #tv.screen)"
   },
   "clean_world": {
     "themes_source": "decisão do autor, pop-up de 30/11 (leva 244): os temas sombrios deste mundo; a mecânica é da base (universes/_base/rules/narration.json#clean_world). Sem escravidão: crime urbano (a cidade de Seul), pobreza e dívida, doença, preconceito de rank e ecchi de situação. Violência e tragédia com o padrão do MT.",
