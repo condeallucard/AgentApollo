@@ -55,7 +55,8 @@ def apparent_age_missing(c: Campaign, ch: dict) -> bool:
     """Sem profile.apparent_age, a raça que não envelhece como a base do portrait (o humano) ou quem já passou do tempo de
     vida da própria raça: nenhuma conta tira a idade que o corpo mostra (a Ithriel, elfa de 120, tem corpo de uns 25; a conta
     linear dava 34; o Gerard e a Pernida da dante, 'humanos' de 1.000.000 de anos; recado nº 33)."""
-    base = (c.universe.rules("narration").get("portrait") or {}).get("apparent_age_base_lifespan")
+    base_race = (c.universe.rules("narration").get("portrait") or {}).get("apparent_age_base_race")  # o humano do mundo: 80 no MT, 85 no SL
+    base = (c.universe.race(base_race or "") or {}).get("lifespan_years")
     race = c.universe.race((ch.get("profile") or {}).get("race") or "") or {}
     if not base or not race or (ch.get("profile") or {}).get("apparent_age") is not None:
         return False

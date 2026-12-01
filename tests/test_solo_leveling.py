@@ -189,6 +189,20 @@ class SlTableTest(SandboxCase):
         self.assertIn("THEME_UNKNOWN", rep.codes())
         self.assertIn('"slavery": null', str(rep.errors))  # a recusa diz como tirar (klein_orleans, 30/11)
 
+    def test_the_portrait_is_every_worlds(self):
+        """Leva 247 (DEV-20261130-SL-04, klein_orleans T000004): o portrait só existia no MT, e o profile.chest certo de toda
+        NPC adulta do SL recusava (SCHEMA, sem campos). O portrait é da base (rules/narration.json#portrait)."""
+        chest = {"shape": "redondos e firmes", "size": "cada um enche uma mão de homem aberta",
+                 "areolae": "uns 4 cm, rosadas como pêssego", "nipples": "pequenos, estufados, endurecem ao frio"}
+        npc = {"id": "npc_seoah", "kind": "npc", "status": "alive", "profile": {"name": "Seo-ah", "chest": chest}}
+        (self.c.root / "entities" / "characters" / "npc_seoah.json").write_text(json.dumps(npc, ensure_ascii=False), encoding="utf-8")
+        rep = validate_campaign(Campaign.open("sonda"))
+        self.assertEqual([e for e in rep.errors if "profile.chest" in e["message"]], [])
+        from engine.validate import apparent_age_missing  # o humano do SL vive 85, o do MT 80: o humano não pede idade aparente
+        self.assertFalse(apparent_age_missing(self.c, {"profile": {"race": "race_humano"}}))
+        from engine.universe import get_universe
+        self.assertEqual(get_universe("naruto").rules("narration")["portrait"], get_universe("mushoku_tensei").rules("narration")["portrait"])
+
     def test_the_body_climbs_with_the_band(self):
         """Leva 245 (DEV-20261130-SL-02; autor 30/11): o corpo do Jogador sobe um degrau quando o maior entre FOR, VIT, AGI
         e CAR cruza a faixa (rules/system.json#glow_up): FOR 14 é 'Rank E–D', e o appearance da faixa abaixo avisa."""
