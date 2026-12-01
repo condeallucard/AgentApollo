@@ -625,6 +625,18 @@ class OracleTest(SandboxCase):
                "source": "pool#0001", "why": WHY}
         self.assert_refused("ORACLE_IS_DESIRE", oracle=[rec])
 
+    def test_someone_reacting_to_the_pc_is_not_an_oracle_fact(self):
+        """Achado DEV-20261201-SL-15 (klein_orleans T000045): 'alguma mulher puxa conversa com ele?' juntou o fato (há alguém
+        ali?) com a reação dela (aborda ou não), que é do 💞 da ficha ou do papel NPC. Nos 284 oráculos das quatro mesas,
+        1 disparo, o certo (klein T000045), nenhum falso."""
+        u = self.c.universe
+        for q in ("Na corrida do Klein pela ladeira, alguma mulher puxa conversa com ele?", "A garçonete dá em cima dele?",
+                  "Alguém se aproxima dele no bar?", "As duas aprendizes flertam com o forasteiro?"):
+            self.assertEqual((R.oracle_misuse(u, q, WHY) or ("ok",))[0], "ORACLE_IS_REACTION", q)
+        for q in ("Há uma mulher acordada na rota da corrida a essa hora?", "A conveniência da esquina está aberta de madrugada?",
+                  "O guarda puxa a corda do sino ao meio-dia, como todo dia?"):
+            self.assertIsNone(R.oracle_misuse(u, q, WHY), q)
+
     def test_oracle_on_applied_turn_rolls_nothing(self):
         tid = self.play()["turn"]
         before = len(dice_mod.read_log(self.c.root))

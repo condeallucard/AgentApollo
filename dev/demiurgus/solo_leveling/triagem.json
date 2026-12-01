@@ -1049,7 +1049,9 @@
    "hoje": "INT, marcado provisional em universes/solo_leveling/rules/checks.json#skills.medicina; 0 teste de Medicina na klein até o T000039",
    "recomendacao": "INT fica: o curandeiro do SL é o de mana (a cura sai do INT) e o diagnóstico é estudo; PER só se o autor quer o médico de olho clínico",
    "porque": "a auditoria do DEV-20261201-SL-14 achou a Medicina como única perícia do SL sem fonte própria (as outras 14 citam o Sistema, o rascunho, o D&D 5e ou a decisão do autor)",
-   "estado": "proposta"
+   "estado": "feito",
+   "decisao": "autor 01/12: Medicina fica INT",
+   "feito": "leva 261"
   }
  ]
 }

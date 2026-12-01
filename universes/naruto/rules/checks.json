@@ -61,10 +61,9 @@
     },
     "resistencia": {
       "name": "Resistência",
-      "attribute": "VONT",
-      "provisional": true,
-      "provisional_why": "VONT pela tortura (rules/attributes.json#VONT), mas veneno e fome não estão lá, e o alias VIT → FOR do universe.json (provisório) diz outra coisa; o autor decide os dois juntos (pendência da triagem do Naruto)",
-      "verbs": "aguentar dor, veneno, fome, tortura",
+      "attribute": "FOR",
+      "source": "NARUTO RPG engine/ficha.py#ACOES.inevitavel (aguentar onda, desabamento e gás é o corpo segurando: 'FORÇA é o atributo de corpo que ficou'); a dor e a tortura são da Vontade (NSM §32-2); decisão P-10, 2026-12-01",
+      "verbs": "aguentar veneno, fome, frio, gás, marcha: o corpo segurando",
       "arts": []
     },
     "investigacao": {
@@ -103,8 +102,7 @@
     "intuicao": {
       "name": "Intuição",
       "attribute": "INT",
-      "provisional": true,
-      "provisional_why": "o NSM não diz; o D&D 5e põe na Sabedoria, que o Naruto não tem; INT por ser a leitura (rules/attributes.json#INT); o autor decide (pendência da triagem do Naruto)",
+      "source": "segue a Percepção (NSM §9-4: INT + sensoriamento), como o PER no SL e o CON no MT: a Intuição lê com o atributo que percebe; a mentira se resiste pela Intuição (triagem T-022, autor 26/11); decisão P-10, 2026-12-01",
       "verbs": "ler a pessoa, achar a mentira",
       "arts": [],
       "against": "pessoa",
@@ -145,7 +143,7 @@
       "name": "Vontade",
       "attribute": "VONT",
       "source": "NSM (source/rules/GENJUTSU.md: resistir = d20 + Vontade); rules/attributes.json#VONT",
-      "verbs": "resistir a genjutsu, a Killing Intent, à ordem",
+      "verbs": "resistir a genjutsu, a Killing Intent, à ordem, à dor e à tortura (NSM §32-2)",
       "arts": [
         "genjutsu"
       ]

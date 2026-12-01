@@ -23,7 +23,7 @@
     "VELOCIDADE": "VEL",
     "INTELIGENCIA": "INT"
   },
-  "attribute_aliases_note": "o papel do engine → o atributo do Naruto (Demiurgus T-034); VIT → FOR é provisório: o Naruto RPG cortou a resistência e não tinha PV (o autor decide)",
+  "attribute_aliases_note": "o papel do engine → o atributo do Naruto (Demiurgus T-034); VIT → FOR: o corpo que aguenta é a FOR (NARUTO RPG engine/ficha.py#ACOES.inevitavel) e o PV sai dela (P-01, P-03, autor 29/11); a Resistência também (P-10, 2026-12-01)",
   "resource": {
     "label": "chakra",
     "axes": [

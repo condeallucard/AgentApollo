@@ -257,8 +257,7 @@
     "medicina": {
       "name": "Medicina",
       "attribute": "INT",
-      "provisional": true,
-      "provisional_why": "o MT põe Medicina em INT e o D&D 5e na Sabedoria (PER no SL); sem decisão do autor (P-SL-15 da triagem do Demiurgus)",
+      "source": "decisão do autor 2026-12-01 (P-SL-15): fica INT, como o MT; o curandeiro do SL é o de mana (a cura sai do INT) e o diagnóstico é estudo; D&D 5e: Inteligência no MT, Sabedoria no SRD",
       "verbs": "diagnosticar, tratar ferida, reconhecer doença ou veneno",
       "arts": []
     },

@@ -52,6 +52,15 @@ class PhysicsTest(unittest.TestCase):
             data = json.loads(f.read_text(encoding="utf-8"))
             self.assertTrue(data.get("source"), f.name)
 
+    def test_body_endures_with_strength_and_will_takes_the_torture(self):
+        """P-10 (01/12): o corpo que aguenta é FOR (NARUTO RPG ficha.py#ACOES.inevitavel), como o PV (alias VIT → FOR); a dor e a
+        tortura são da Vontade (NSM §32-2); a Intuição segue a Percepção (INT, NSM §9-4)."""
+        skills = self.u.rules("checks")["skills"]
+        self.assertEqual((skills["resistencia"]["attribute"], self.u.attribute("VIT")), ("FOR", "FOR"))
+        self.assertIn("tortura", skills["vontade"]["verbs"])
+        self.assertEqual(skills["intuicao"]["attribute"], "INT")
+        self.assertFalse(any(e.get("provisional") for e in skills.values() if isinstance(e, dict)))
+
     def test_order_lead_tiers_are_in_ryo(self):
         """Leva 224 (autor, 29/11): as faixas de prazo da ordem delegada estavam em cobre do MT; no Naruto (1 ryō = 1 unidade,
         preços ×9 a ×37) tudo chegava uma faixa mais devagar. O Naruto põe as faixas ×20; o MT segue com as da base."""
