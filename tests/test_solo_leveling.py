@@ -219,27 +219,30 @@ class SlTableTest(SandboxCase):
                 "reach": {"band": "nacional", "poster": "org_associacao", "origin": "loc_seul", "rank": "B", "roll": "r1"}}
         (self.c.root / "knowledge" / "_public.json").write_text(json.dumps({"holder": "_public", "items": [item]}), encoding="utf-8")
         due = {(d["channel"], d["item"]): d["likelihood"] for d in interview_due(Campaign.open("sonda"))}
-        self.assertEqual(due, {("telejornal", "K0001"): "incerto", ("canal_cacadores", "K0001"): "incerto"})
+        self.assertEqual(due, {("nacional:loc_coreia", "K0001"): "incerto", ("canal_cacadores", "K0001"): "incerto"})
         asked = {"turn": "T000002", "status": "applied", "intent": {"type": "world.npc"}, "clock_after": {"absolute_day": 0},
-                 "oracle": [{"question": "o telejornal convida?", "why": "entrevista:telejornal:K0001", "answer": "SIM"}]}
+                 "oracle": [{"question": "chega o convite?", "why": "entrevista:nacional:loc_coreia:K0001 o vídeo", "answer": "SIM"}]}
         (self.c.root / "turns" / "T000002.json").write_text(json.dumps(asked), encoding="utf-8")
         self.assertEqual([d["channel"] for d in interview_due(Campaign.open("sonda"))], ["canal_cacadores"])
-        # a entrevista do membro no Brasil, na Globo Internacional: a faixa base é a do canal (nacional), o dado ainda sobe
+        # leva 252 (autor: o sistema, não o exemplo): o membro dá entrevista em outro país, no noticiário nacional de lá; a faixa
+        # base é a do canal (nacional), o dado ainda sobe, e a fama vai à guilda no país do canal
         npc = {"id": "npc_lia", "kind": "npc", "status": "alive", "profile": {"name": "Lia"}}
         (self.c.root / "entities" / "characters" / "npc_lia.json").write_text(json.dumps(npc), encoding="utf-8")
         tid = self.propose()
-        res = reach_band(Campaign.open("sonda"), "npc_lia", "", "loc_brasil", turn=tid, channel="globo_internacional", rng=lambda n: 3)
+        res = reach_band(Campaign.open("sonda"), "npc_lia", "", "loc_japao", turn=tid, channel="nacional:loc_japao", rng=lambda n: 3)
         self.assertEqual(res["roll"]["reach"]["band"], "nacional")
-        guild = {"id": "K0002", "belief": "A Lia, da Guilda Aurora, na Globo Internacional", "about": ["npc_lia"], "as": "Guilda Aurora",
+        guild = {"id": "K0002", "belief": "A Lia, da Guilda Aurora, no noticiário do Japão", "about": ["npc_lia"], "as": "Guilda Aurora",
                  "learned": {"day": 0, "turn": "T000002"}, "reach": dict(res["roll"]["reach"], roll="r1")}
         (self.c.root / "knowledge" / "_public.json").write_text(json.dumps({"holder": "_public", "items": [guild]}), encoding="utf-8")
         self.assertEqual([(d["rumor"], d["name"], d["loc"]) for d in fame_due(Campaign.open("sonda"))],
-                         [("K0002", "Guilda Aurora", "loc_brasil")])
+                         [("K0002", "Guilda Aurora", "loc_japao")])
+        # o noticiário do Japão não convida de novo pela entrevista que ele mesmo fez (nem a versão dele para fora)
+        self.assertEqual([d for d in interview_due(Campaign.open("sonda")) if d["item"] == "K0002"], [])
 
     def test_the_tv_shows_the_world_by_channel(self):
         """Leva 250 (autor, 01/12: TV, celular e rede numa interface só): o engine midia monta a grade pelo lugar do PC. O canal
-        local passa o fato cuja faixa cobre onde ele está; a Globo Internacional, o nacional do Brasil em qualquer lugar; a CNN,
-        o global; o celular, o do vínculo que nenhum canal passa; o em alta, o da faixa cidade ou maior que chegou a ele."""
+        local passa o fato cuja faixa cobre onde ele está; a versão internacional do noticiário de um país (leva 252: todo país
+        tem a sua, a Globo Internacional é um caso) passa o nacional de lá em qualquer lugar; a CNN, o global; o celular, o do vínculo que nenhum canal passa; o em alta, o da faixa cidade ou maior que chegou a ele."""
         from engine.opt_in import media
 
         path = self.c.root / "entities" / "characters" / "pc_jin.json"
@@ -247,17 +250,19 @@ class SlTableTest(SandboxCase):
         sheet["location"] = "loc_seul"
         path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
         (self.c.root / "relationships" / "pc_jin.json").write_text(json.dumps({"edges": [{"to": "npc_lia"}]}), encoding="utf-8")
-        posts = [("K0001", "nacional", "loc_seul", "org_associacao"), ("K0002", "nacional", "loc_brasil", "npc_lia"),
+        posts = [("K0001", "nacional", "loc_seul", "org_associacao"), ("K0002", "nacional", "loc_japao", "npc_lia"),
                  ("K0003", "cidade", "loc_seul", "pc_jin"), ("K0004", "global", "loc_eua", "org_associacao"),
-                 ("K0005", "bairro", "loc_brasil", "npc_lia")]
+                 ("K0005", "bairro", "loc_japao", "npc_lia")]
         items = [{"id": k, "belief": k, "about": [], "learned": {"day": 0, "turn": "T000001"},
                   "reach": {"band": b, "poster": p, "origin": o, "rank": "C", "roll": "r1"}} for k, b, o, p in posts]
         (self.c.root / "knowledge" / "_public.json").write_text(json.dumps({"holder": "_public", "items": items}), encoding="utf-8")
         m = media(Campaign.open("sonda"))
         got = {ch: {i["id"] for i in v} for ch, v in m["channels"].items()}
-        self.assertEqual(got, {"telejornal": {"K0001", "K0004"}, "canal_cacadores": {"K0001", "K0003", "K0004"},
-                               "portal": {"K0001", "K0003", "K0004"}, "internacional": {"K0004"}, "globo_internacional": {"K0002"}})
-        self.assertEqual([i["id"] for i in m["phone"]], ["K0005"])  # a Lia tem vínculo; o bairro dela no Brasil só pelo celular
+        self.assertEqual(got, {"nacional:loc_coreia": {"K0001", "K0004"}, "canal_cacadores": {"K0001", "K0003", "K0004"},
+                               "portal": {"K0001", "K0003", "K0004"}, "internacional": {"K0004"},
+                               "internacional:loc_japao": {"K0002"}, "internacional:loc_eua": {"K0004"}})
+        # de Seul não se vê o noticiário nacional do Japão nem a versão da Coreia para fora: só o que chega a quem está aqui
+        self.assertEqual([i["id"] for i in m["phone"]], ["K0005"])  # a Lia tem vínculo; o bairro dela no Japão só pelo celular
         self.assertEqual([i["id"] for i in m["trending"]][:1], ["K0004"])
         import contextlib
         import io

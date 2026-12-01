@@ -106,9 +106,9 @@
    "kind": "territorio",
    "parent": "loc_mundo",
    "name": "Brasil",
-   "summary": "O país de origem do caçador estrangeiro brasileiro; o noticiário nacional dele passa no mundo inteiro pela Globo Internacional (rules/social.json#press.channels).",
+   "summary": "País da América do Sul, no mapa como os outros: o noticiário nacional dele e a versão para fora (rules/social.json#press.national).",
    "source": [
-    "SL-RASCUNHO S6 (a Globo Internacional; autor, 2026-12-01: a entrevista de um membro da guilda no Brasil vista por ela)"
+    "SL-RASCUNHO S6 (a Globo Internacional, exemplo do autor de canal de mídia)"
    ],
    "confidence": "project"
   },

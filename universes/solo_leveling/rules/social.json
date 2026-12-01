@@ -88,15 +88,6 @@
   "press": {
     "source": "SL-RASCUNHO S2 (T-005, autor 29/11); ANIME S2 ep. 7 (a reavaliação do Jinwoo a Rank S vira boletim de TV nacional)",
     "channels": {
-      "telejornal": {
-        "name": "telejornal da TV aberta",
-        "country": "loc_coreia",
-        "scope": "local",
-        "from_band": "nacional",
-        "interview": true,
-        "seen": "na TV ou pelo celular (S2)",
-        "source": "ANIME S2 ep. 7"
-      },
       "canal_cacadores": {
         "name": "canal a cabo dos caçadores (portais, raides, rankings)",
         "country": "loc_coreia",
@@ -124,18 +115,39 @@
         "seen": "na TV a cabo ou pelo celular, em qualquer país",
         "source": "SL-RASCUNHO S6; o limiar global é rpg_adaptation",
         "provisional": true
-      },
-      "globo_internacional": {
-        "name": "Globo Internacional",
-        "country": "loc_brasil",
-        "scope": "abroad",
-        "from_band": "nacional",
-        "interview": true,
-        "seen": "na TV a cabo ou pelo celular, em qualquer país: o noticiário nacional do Brasil para quem está fora",
-        "source": "SL-RASCUNHO S6 e autor, 01/12 (a entrevista no Brasil vista pela Globo Internacional)"
       }
     },
-    "scopes": "local: o canal do país onde o PC está passa o fato cuja faixa cobre o lugar dele; abroad: o noticiário nacional do país do canal (a origem do fato está nele), visto em qualquer lugar; world: o fato global, em qualquer lugar. O que nenhum canal passa e é de quem tem vínculo com o PC chega pelo celular (opt_in.tied)",
+    "national": {
+      "source": "autor, 01/12: o sistema, não o exemplo. Todo país tem o noticiário nacional e a versão dele para quem está fora (a Globo e a Globo Internacional são o caso do Brasil, SL-RASCUNHO S6); a entrevista dada em outro país passa lá e é vista de fora. ANIME S2 ep. 7 (o telejornal da Coreia)",
+      "kinds": [
+        "territorio"
+      ],
+      "channels": {
+        "nacional": {
+          "name": "noticiário nacional: {pais}",
+          "scope": "local",
+          "from_band": "nacional",
+          "interview": true,
+          "seen": "na TV ou pelo celular, no país"
+        },
+        "internacional": {
+          "name": "{pais} internacional (o noticiário nacional para quem está fora)",
+          "scope": "abroad",
+          "from_band": "nacional",
+          "interview": false,
+          "interview_note": "retransmite o noticiário nacional: quem convida é o nacional do país",
+          "seen": "na TV a cabo ou pelo celular, fora do país"
+        }
+      },
+      "names": {
+        "loc_coreia": {
+          "nacional": "telejornal da TV aberta"
+        }
+      },
+      "names_note": "o nome do canal é apresentação: o Mestre dá o de cada país quando ele entra em cena (a Globo no Brasil, por exemplo), sem fato nem laço com o PC; o país que é a origem do PC e se o país o apoia são do Mestre e da história, nunca desta regra",
+      "count": "o PC vê a TV do país onde está e a versão para fora de todo país que tem fato nacional; o canal de país sem pauta não aparece na grade"
+    },
+    "scopes": "local: o canal do país onde o PC está passa o fato cuja faixa cobre o lugar dele; abroad: o noticiário nacional do país do canal (a origem do fato está nele), visto por quem está fora dele; world: o fato global, em qualquer lugar. O que nenhum canal passa e é de quem tem vínculo com o PC chega pelo celular (opt_in.tied)",
     "rule": "a imprensa pauta pelo tamanho do fato, nunca inventa pauta: o fato do portador _public com faixa igual ou acima de from_band do canal está na pauta dele, e o canal diz só o que o fato diz (sem saber o que o fato não diz). A pauta não grava fato novo: é a apresentação do que o _public já tem; o que vem depois (entrevista, convite, oferta) é decisão de NPC (interview, contract_offers)",
     "count": "na campanha de 23 dias: o Rank S novo e a ruptura de portal S são os fatos que chegam a nacional sem fama; com 3 a 4 portais S na Coreia por campanha (SL-RASCUNHO S20, 2ª rodada), o telejornal fala de portal S 3 a 4 vezes, e do PC só quando o fato dele chega a nacional",
     "trending": {"from_band": "cidade", "days": 2, "top": 3, "source": "autor, 01/12 (a hashtag subindo, comentário, curtida, compartilhamento)", "rule": "em alta é o fato que chegou ao PC com faixa cidade ou maior nos últimos days dias, a maior faixa primeiro: o viral (o 6 do dado) sobe a faixa e por isso sobe aqui. A hashtag é o assunto do fato em poucas palavras; os números saem da faixa (narration.json#feed.numbers). É a mesma faixa que paga a fama (fame.gain.by_band): o em alta não move fama de novo"},
@@ -154,7 +166,7 @@
     },
     "likelihood_note": "sem número novo: a faixa do fato escolhe a faixa do oráculo (rules/checks.json#oracle.likelihoods: 30, 50, 70). Na régua de 23 dias, um PC com 3 a 5 feitos públicos, 1 ou 2 nacionais, recebe 1 a 2 convites na campanha (raro); o fato de bairro não chega a canal",
     "rule": "a emissora é o canal de press.channels com interview; ela sabe do feito que chegou à faixa dela (o fato no portador _public sobre o PC, quem posta ou o 'as' de um nome dele, a guilda). O turn new lista a pendência (🎙️) até o oráculo com --why 'entrevista:<canal>:<K…>' responder se o convite chega: como a tirada de fama (fame.draw), quem aparece é fato do mundo, e o que o produtor e o entrevistador querem na cena é papel NPC (a pergunta é 'chega ao PC um convite do canal?', nunca 'o canal quer?', que o oráculo recusa: ORACLE_IS_CHOICE). Nunca cota nem opção de menu sem o fato. SIM: o convite chega pelo 📱 (feed.phone_screen) e vira agendado com dia, hora, programa e entrevistador com ficha; o PC aceita, recusa ou manda alguém da guilda. Aceitar cria vínculo PC–emissora (aresta em relationships/ nos dois sentidos); recusar não tem custo",
-    "on_air": "a entrevista é cena (narration.json#interview_screen). O que é dito vai ao portador _public pelo engine reach --channel <canal> --origin <o estúdio> --poster <quem fala>: a faixa base é a do canal e o dado ainda viraliza (o 6 sobe). O item leva about = quem fala e o PC, ou 'as' = o nome da guilda (profile.aliases, guild.alias) quando é o membro que fala por ela. A fama sai pelo fame.due da leva 249: o K… no reason, a faixa pelo fame.gain.by_band, na região que o canal cobre (a Globo Internacional: o Brasil)",
+    "on_air": "a entrevista é cena (narration.json#interview_screen). O que é dito vai ao portador _public pelo engine reach --channel <canal> --origin <o estúdio> --poster <quem fala>: a faixa base é a do canal e o dado ainda viraliza (o 6 sobe). O item leva about = quem fala e o PC, ou 'as' = o nome da guilda (profile.aliases, guild.alias) quando é o membro que fala por ela. A fama sai pelo fame.due da leva 249: o K… no reason, a faixa pelo fame.gain.by_band, na região que o canal cobre (o noticiário de outro país: o país dele; a entrevista dada lá se vê de fora pela versão internacional, press.national). O canal de outro país é nacional:<país> no --channel",
     "never": "convite por calendário, por turno ou porque a cena está parada; a emissora que não tem o fato na faixa não sabe que o PC existe; a entrevista que não grava o que foi dito"
   },
   "contract_offers": {

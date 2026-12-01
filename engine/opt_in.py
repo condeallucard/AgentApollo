@@ -294,10 +294,32 @@ def public_items(c: Campaign, character_id: str) -> list[dict]:
     return out
 
 
+def country_of(c: Campaign, loc: str | None) -> str | None:
+    """O país do lugar: o primeiro da cadeia com o tipo de press.national.kinds."""
+    kinds = (((c.universe.rules("social").get("press") or {}).get("national") or {}).get("kinds")) or []
+    return next((x for x in c.location_chain(loc) if (c.location(x) or {}).get("kind") in kinds), None)
+
+
+def press_channels(c: Campaign, countries) -> dict:
+    """Os canais fixos (press.channels) e os de cada país dado, do modelo press.national (leva 252, autor 01/12: o sistema, não
+    o exemplo): todo país tem o noticiário nacional, visto de dentro, e a versão dele para fora; o id é <modelo>:<país>, e o
+    nome é apresentação (press.national.names.<país>.<modelo>, ou o do modelo com o nome do país)."""
+    press = c.universe.rules("social").get("press") or {}
+    nat = press.get("national") or {}
+    out = dict(press.get("channels") or {})
+    for loc in sorted(x for x in countries if x):
+        pais = (c.location(loc) or {}).get("name", loc)
+        for key, tpl in (nat.get("channels") or {}).items():
+            own = ((nat.get("names") or {}).get(loc) or {}).get(key)
+            out[f"{key}:{loc}"] = {**tpl, "country": loc, "name": own or str(tpl.get("name", key)).replace("{pais}", pais)}
+    return out
+
+
 def media(c: Campaign) -> dict:
     """O que o PC vê agora na TV, no celular e no em alta (rules/social.json#press; leva 250, autor 01/12). O canal ``local`` é
-    o do país onde ele está e passa o fato cuja faixa cobre o lugar dele; ``abroad`` passa o nacional do país do canal em
-    qualquer lugar (a Globo Internacional); ``world``, o global. O celular traz o do vínculo que canal nenhum passa."""
+    o do país onde ele está e passa o fato cuja faixa cobre o lugar dele; ``abroad`` passa o nacional do país do canal para
+    quem está fora dele; ``world``, o global. O canal de país que fica sem pauta não aparece. O celular traz o do vínculo que
+    canal nenhum passa."""
     press = c.universe.rules("social").get("press") or {}
     pc = c.meta.get("player_character")
     where = (c.character(pc) or {}).get("location")
@@ -308,6 +330,11 @@ def media(c: Campaign) -> dict:
     items = sorted((i for i in c.load(f"knowledge/{PUBLIC}.json", {"items": []}).get("items", []) if not i.get("retracted")),
                    key=lambda i: (day(i), str(i.get("id"))), reverse=True)
 
+    def viewable(ch: dict) -> bool:  # de Seul se vê a TV da Coreia e a versão para fora dos outros países
+        if ch.get("scope") == "abroad":
+            return ch.get("country") not in here
+        return ch.get("scope") == "world" or not ch.get("country") or ch["country"] in here
+
     def airs(ch: dict, r: dict) -> bool:
         if pos(r.get("band")) < pos(ch.get("from_band")):
             return False
@@ -316,14 +343,17 @@ def media(c: Campaign) -> dict:
         if ch.get("scope") == "abroad":
             return ch.get("country") in c.location_chain(r.get("origin"))
         return (not ch.get("country") or ch["country"] in here) and reach_covers(c, r, where)
-    channels = {cid: [i for i in items if airs(ch, i.get("reach") or {})] for cid, ch in (press.get("channels") or {}).items()}
+    every = press_channels(c, {country_of(c, where)} | {country_of(c, (i.get("reach") or {}).get("origin")) for i in items})
+    channels = {cid: [i for i in items if airs(ch, i.get("reach") or {})] for cid, ch in every.items() if viewable(ch)}
+    channels = {cid: its for cid, its in channels.items() if its or ":" not in cid or every[cid].get("country") in here}
     shown = {i.get("id") for v in channels.values() for i in v}
     phone = [i for i in items if i.get("id") not in shown and tied(c, pc, (i.get("reach") or {}).get("poster"))]
     tr = press.get("trending") or {}
     seen = {i.get("id") for i in public_items(c, pc)}
     trending = sorted((i for i in items if i.get("id") in seen and pos((i.get("reach") or {}).get("band")) >= pos(tr.get("from_band"))
                        and day(i) >= c.today() - int(tr.get("days", 2))), key=lambda i: -pos((i.get("reach") or {}).get("band")))
-    return {"where": where, "channels": channels, "phone": phone, "trending": trending[:int(tr.get("top", 3))]}
+    return {"where": where, "channels": channels, "names": {cid: every[cid].get("name", cid) for cid in channels}, "phone": phone,
+            "trending": trending[:int(tr.get("top", 3))]}
 
 
 def media_text(c: Campaign) -> str:
@@ -334,7 +364,7 @@ def media_text(c: Campaign) -> str:
     line = lambda i: f"{i.get('id')} «{str(i.get('belief'))[:90]}» ({(i.get('reach') or {}).get('band')}, dia {(i.get('learned') or {}).get('day')})"  # noqa: E731
     out = [f"📺 Mídia agora (o PC em {m['where']}; telas: rules/narration.json#tv.screen, #feed.screen, #trending.screen; a pauta é "
            f"só isto, nunca fato inventado):"]
-    name = lambda cid: press["channels"][cid].get("name", cid)  # noqa: E731
+    name = lambda cid: m["names"][cid]  # noqa: E731
     airs: dict = {}  # o fato uma vez, com os canais que o passam (até 3 por canal, o mais novo primeiro)
     for cid, its in m["channels"].items():
         for i in its[:3]:
@@ -352,17 +382,17 @@ def media_text(c: Campaign) -> str:
     return "\n".join(out)
 
 
-ASKED = re.compile(r"entrevista:(\w+):(K\d{4,})")
+ASKED = re.compile(r"entrevista:([\w:]+):(K\d{4,})")
 
 
 def interview_due(c: Campaign) -> list[dict]:
     """O feito do PC (about, quem posta ou o 'as' de um nome dele: o grupo) que chegou à faixa de um canal com entrevista e
     o convite ainda não saiu: o oráculo com --why 'entrevista:<canal>:<K…>' responde se ele chega (fato do mundo, como a tirada de fama), com a faixa
     da escala do oráculo pela faixa do fato (rules/social.json#interview.likelihood_by_band; leva 251, autor 01/12). O canal
-    sabe do que aconteceu no país dele (local), do nacional do país dele (abroad) ou do global (world)."""
+    sabe do que aconteceu no país dele (local), do nacional do país dele (abroad) ou do global (world); todo país tem os seus
+    (press.national)."""
     from .domain import pc_names
 
-    press = c.universe.rules("social").get("press") or {}
     by_band = (c.universe.rules("social").get("interview") or {}).get("likelihood_by_band") or {}
     if not by_band:
         return []
@@ -378,11 +408,14 @@ def interview_due(c: Campaign) -> list[dict]:
                 pc in [*(item.get("about") or []), r.get("poster")] or item.get("as") in names):
             continue
         place = c.location_chain(reach_anchor(c, r))
-        for cid, ch in (press.get("channels") or {}).items():
+        done = (press_channels(c, {country_of(c, r.get("origin"))}).get(r.get("channel")) or {}).get("country")
+        for cid, ch in press_channels(c, {country_of(c, r.get("origin"))}).items():
             scope = ch.get("scope")
             sees = pos(r.get("band")) >= pos(ch.get("from_band")) and (
                 scope == "world" or ch.get("country") in (c.location_chain(r.get("origin")) if scope == "abroad" else place))
-            if ch.get("interview") and sees and r.get("channel") != cid and (cid, item.get("id")) not in asked:
+            # o país que já entrevistou não convida de novo pela mesma entrevista (nem a versão dele para fora)
+            if ch.get("interview") and sees and r.get("channel") != cid and not (done and ch.get("country") == done) \
+                    and (cid, item.get("id")) not in asked:
                 out.append({"channel": cid, "name": ch.get("name", cid), "item": item.get("id"), "band": r.get("band"),
                             "likelihood": by_band[r["band"]], "as": item.get("as")})
     return out
@@ -415,7 +448,7 @@ def reach_band(c: Campaign, poster: str, rank: str, origin: str, *, turn: str | 
         raise EngineError("BAD_ARGS", "reach exige --turn (o dado vai ao turno)")
     bands = [b["id"] for b in rule["bands"]]
     chain = set(c.location_chain(origin))
-    ch = ((c.universe.rules("social").get("press") or {}).get("channels") or {}).get(channel) if channel else None
+    ch = press_channels(c, {country_of(c, origin)}).get(channel) if channel else None
     if channel and (ch is None or ch.get("from_band") not in bands):
         raise EngineError("REF", f"canal sem faixa: {channel} (rules/social.json#press.channels)")
     if ch:  # a entrevista: o público é o do canal
