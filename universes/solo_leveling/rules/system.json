@@ -8,7 +8,7 @@
   },
   "status_window": {
     "source": "ANIME S1 (a janela de status do Sistema); SL-RASCUNHO S10, P9, P10",
-    "rule": "o status do Sistema é o atributo do engine (mesmo número): Força (FOR), Vitalidade (VIT), Agilidade (AGI), Inteligência (INT), Percepção (PER), mais o Carisma (CAR) e a Sorte (SOR) do projeto; a janela mostra nível, xp, classe, título, PV, mana e os pontos livres (stats.points.unspent). Ponto se distribui quando o jogador diz, nunca pelo Mestre; mais as Habilidades (com o nível) e o Título ativo (e quantos guardados: 'Título: Quem Superou a Adversidade (1 outro)', fanmtl 94)",
+    "rule": "o status do Sistema é o atributo do engine (mesmo número): Força (FOR), Vitalidade (VIT), Agilidade (AGI), Inteligência (INT), Percepção (PER), mais o Carisma (CAR) e a Sorte (SOR) do projeto; a janela mostra nível, xp, classe, título, PV, mana e os pontos livres (stats.points.unspent). Ponto se distribui quando o jogador diz, nunca pelo Mestre; o pedido sem atributo nomeado ('em todos', 'dividir em todos', '25 em todos') vale para os sete atributos da ficha (FOR, VIT, AGI, INT, PER, CAR e SOR, a SOR quando a mesa a tem), nunca só os cinco da obra (decisão do autor 2026-12-02, achado DEV-20261202-SL-33); se o pedido soma mais que os pontos livres, o Mestre reparte na proporção do pedido e diz a conta; mais as Habilidades (com o nível) e o Título ativo (e quantos guardados: 'Título: Quem Superou a Adversidade (1 outro)', fanmtl 94)",
     "sheet": "a forma da ficha do Jogador está em rules/progression.json#levels.sheet_shape"
   },
   "player_mana": {
@@ -179,7 +179,7 @@
     "hidden_quest": {
       "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): o Jinwoo fez 200 de 100 flexões e 11 de 10 km e a diária virou Missão Oculta: recuperação, todos os atributos +3 e a escolha entre a Caixa Aleatória Abençoada ('o item que o jogador quer') e a Amaldiçoada ('o que o jogador precisa'); a Abençoada deu a Chave do Castelo do Demônio (fanmtl 46); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
       "trigger": "o Jogador faz a diária em dobro (cada tarefa no dobro) no mesmo dia; uma vez por dia",
-      "reward": "recuperação total; +3 em FOR, VIT, AGI, INT, PER e SOR (os cinco do status da obra e a Sorte, decisão do autor 2026-12-02; o CAR não sobe), em points.extra com reason missao_oculta:<dia>, postos pelo Sistema, nunca escolha do Mestre nem do jogador (a janela diz «todos os atributos +3»); os pontos livres que o jogador já tinha ele põe onde disser; e a escolha do jogador entre a Caixa Abençoada (ele diz a linha da #daily_quest.reward.box_table; o rank pelo d20 dele) e a Amaldiçoada (o Mestre escolhe a linha pelo que a ficha e o momento pedem; o rank pelo d20 dele, um acima, até o #daily_quest.reward.rank_cap)",
+      "reward": "recuperação total; +3 em FOR, VIT, AGI, INT, PER, CAR e SOR (os sete atributos da ficha; a Sorte e o Carisma por decisão do autor 2026-12-02, o CAR na leva 272, achado DEV-20261202-SL-33), em points.extra com reason missao_oculta:<dia>, postos pelo Sistema, nunca escolha do Mestre nem do jogador (a janela diz «todos os atributos +3»); os pontos livres que o jogador já tinha ele põe onde disser; e a escolha do jogador entre a Caixa Abençoada (ele diz a linha da #daily_quest.reward.box_table; o rank pelo d20 dele) e a Amaldiçoada (o Mestre escolhe a linha pelo que a ficha e o momento pedem; o rank pelo d20 dele, um acima, até o #daily_quest.reward.rank_cap)",
       "replaces_daily": "true: a Oculta é a diária do dia que virou outra (a janela converte); a recompensa dela vem no lugar da comum (os 3 pontos e a caixa), nunca as duas (decisão do autor 2026-12-02, pop-up da leva 269, DEV-20261202-SL-25; a obra mostra só a janela da Oculta, fanmtl 46)",
       "provisional": true,
       "provisional_why": "a obra não diz se a oculta se repete nem a regra das caixas; 'uma vez por dia' e as duas caixas pela tabela são rpg_adaptation"
@@ -240,6 +240,7 @@
           "note": "T-030: #instant_dungeon"
         }
       },
+      "window": "a janela da Loja lista o catálogo pelo rank real do Jogador (o mesmo do #daily_quest.reward.box_rule): cada item com o preço do rank dele e do rank abaixo, nunca só o que o saldo paga hoje; e aponta a fonte de ouro que ele já tem no inventário (a dungeon instantânea e a chave, com o ouro do #shop.gold_income pelo rank) (achado DEV-20261202-SL-34, klein T000096: a Loja mostrou o D e a Caixa C a um Jogador S com a Dungeon Instantânea S guardada)",
       "rule": "preço fixo do catálogo, nunca pela conta do PC nem inventado na hora; item fora do catálogo não se compra. Compra: op inc money.ouro com o valor negativo com reason 'loja:<item>:<rank>' e o item no inventário"
     },
     "sell_to_shop": {
@@ -566,15 +567,34 @@
   },
   "summon_seed": {
     "source": "achado DEV-20261201-SL-18 (klein T000056: com mais mana ainda saía um soldadinho só); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
-    "rule": "a semente de invocação do Jogador (traço que chama criaturas de mana, criado na sessão zero) cresce pela faixa do INT efetivo (rules/attributes.json#scale_bands): quantos ao mesmo tempo, E–D 1, C–B 3, A 10, S para cima tropa (na escala da multidão); a força de cada um é a da faixa abaixo da do INT; cada um custa o que o traço diz por rodada, e a mana do Jogador (#player_mana) diz quanto duram",
+    "decision": "decisão do autor 2026-12-02 (pop-ups da leva 272, achado DEV-20261202-SL-32, klein T000096: 'ainda fica soldadinho, apenas mais soldadinhos?'; a semente é o caminho que o jogador escolheu até a classe do Jinwoo e precisa crescer de verdade até o Job Change)",
+    "rule": "a semente de invocação do Jogador (traço que chama criaturas de mana, criado na sessão zero) cresce pela faixa do INT efetivo (rules/attributes.json#scale_bands): quantos ao mesmo tempo pelo #summon_seed.by_band (a curva ×3: E–D 1, C–B 3, A 10, S 30, divindade 100, além 300; a massa na escala da multidão, sem ficha); a força de cada um é a da faixa abaixo da do INT, com teto no Rank S (26–30) até o Job Change (a semente não passa da classe a que leva; depois mandam a extração e as patentes de #shadows); a forma e o tamanho seguem a faixa do INT (#summon_seed.form_by_band); a mana paga ao chamar (#summon_seed.cost)",
     "by_band": {
       "Rank E–D (o caçador fraco)": 1,
       "Rank C–B (o grosso das guildas)": 3,
       "Rank A (a elite oficial)": 10,
-      "S para cima": "tropa"
+      "Rank S e Nível Nacional (26–30)": 30,
+      "divindade encarnada (31–40)": 100,
+      "além (41–500)": 300
     },
+    "strength_cap": "Rank S (26–30) até o Job Change: na INT 31 para cima, cada invocado bate como um caçador S, nunca como comandante de Monarca",
+    "cost": {
+      "mana_per_head": "o que o traço diz (a semente da sessão zero: 5), pago uma vez ao chamar: op inc stats.mana.current com o total, reason invocacao:<turno>",
+      "upkeep": "mantido, não custa: o invocado fica até o Jogador dispensá-lo, até ser destruído ou até o Jogador cair inconsciente",
+      "destroyed": "o destruído volta só se o Jogador o chamar de novo, pagando outra vez (como a sombra da obra, que se refaz com a mana dele)",
+      "limit": "quantos de uma vez = o menor entre o #summon_seed.by_band da faixa e a mana atual ÷ o custo por cabeça (INT 54, mana 654: 130)"
+    },
+    "form_by_band": {
+      "Rank E–D (o caçador fraco)": "do tamanho de um gato, elmo liso, lança de palito; bate como um tapa",
+      "Rank C–B (o grosso das guildas)": "do tamanho de uma criança de dez anos, elmo e peitoral de mana, lança de verdade",
+      "Rank A (a elite oficial)": "do tamanho de um homem, armadura de placas de mana, lança e escudo",
+      "Rank S e Nível Nacional (26–30)": "cavaleiro de dois metros, armadura completa com o brilho azul nas juntas, arma de haste ou espada larga",
+      "divindade encarnada (31–40)": "cavaleiros de dois metros em formação, com estandarte e um capitão de elmo de crista que comanda os outros",
+      "além (41–500)": "legião em fileiras que cobre a rua; capitães de crista a cada dez; o chão escurece onde eles pisam"
+    },
+    "prose": "a prosa, o menu e a resposta OOC descrevem a invocação na faixa do INT efetivo de hoje (#summon_seed.form_by_band), nunca na forma da criação; o apelido da sessão zero ('soldadinho') só na boca do Jogador, se o jogador o usar",
     "job_change": "no Job Change a semente é opção natural de classe: o caminho das sombras (#shadows), cuja extração passa a valer",
-    "trait_text": "o effect do traço diz a regra (quantos pela faixa e o custo por cabeça), nunca o número de hoje como teto"
+    "trait_text": "o effect do traço diz a regra (quantos pela faixa, o custo por cabeça ao chamar e a forma pela faixa), nunca o número, o tamanho ou a forma de hoje como teto"
   },
   "reawakening": {
     "source": "SL-RASCUNHO S14 (decisão do autor, 29/11); triagem T-031, T-015",

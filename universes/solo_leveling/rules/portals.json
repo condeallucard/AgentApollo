@@ -54,7 +54,9 @@
   },
   "double": {
     "source": "SL-RASCUNHO S7 Q7 e S14 (T-015, autor 29/11); ANIME S1 ep. 1 (o Duplo: morto o chefe, o portal não fecha e revela a segunda dungeon)",
-    "rule": "o Portal Duplo nunca sai da tabela nem de dado de portal: é a porta do Sistema (o redespertar como o do Jinwoo, montado pelo Arquiteto) e só existe pela escolha da sessão zero (adaptation/, T-031). Fora dela, é rumor entre caçadores: o Mestre nunca cria um lugar Duplo nem o revela num portal comum"
+    "rule": "o Portal Duplo nunca sai da tabela nem de dado de portal: é a porta do Sistema (o redespertar como o do Jinwoo, montado pelo Arquiteto) e só existe pela escolha da sessão zero (adaptation/, T-031). Fora dela, é rumor entre caçadores: o Mestre nunca cria um lugar Duplo nem o revela num portal comum",
+    "close": "morto o chefe, o Duplo não fecha: abre o templo. Fecha ~1 hora depois de cumprida a condição do templo e de a câmara esvaziar (o último sai), como o #place.close: o Mestre grava closed: true no turno em que todos saem, ou agenda o fechamento (schedule com --at e o evento no lugar); o relógio de ruptura para aí",
+    "close_source": "achado DEV-20261202-SL-31 (klein_orleans T000043–T000092: o Duplo SEL0-8 ficou aberto com o relógio de ruptura correndo 3 dias depois da missão do templo, e o T000092 leu a ruptura como verdade); leva 272"
   },
   "where": {
     "source": "rpg_adaptation: 'fora da Coreia, pela população' (SL-RASCUNHO S20, 2ª rodada) aplicado também dentro dela; população real arredondada (KOSIS, registro de 2024, de memória; conferir)",

@@ -435,7 +435,7 @@ class SlTableTest(SandboxCase):
         """Leva 269 (autor 02/12): a Oculta dá +3 também na SOR e vem no lugar da diária (SL-25); a caixa para no S e o degrau
         que sobra vira item (SL-27); a mana do Jogador pela INT não avisa MANA_CATEGORY (SL-25); a renda sem calote (SL-24)."""
         sys_rules = self.c.universe.rules("system")["daily_quest"]
-        self.assertIn("PER e SOR", sys_rules["hidden_quest"]["reward"])
+        self.assertIn("PER, CAR e SOR", sys_rules["hidden_quest"]["reward"])  # leva 272: o CAR entra (SL-33)
         self.assertTrue(sys_rules["hidden_quest"]["replaces_daily"].startswith("true"))
         self.assertEqual(sys_rules["reward"]["rank_cap"], "S")
         self.assertIn("mais um item", sys_rules["reward"]["rank_overflow"])
@@ -723,6 +723,51 @@ class SlTableTest(SandboxCase):
         self.assertIn("rank público", hp["never"])
         found = [e for e in lookup.index_entries("solo_leveling") if lookup.table_score(e, "carregador na raide do Bae") > 0]
         self.assertTrue(any("rules/portals.json#hired_party" in e["see"] for e in found), found)
+
+    def test_the_portal_left_open_warns(self):
+        """Leva 272 (DEV-20261202-SL-31, klein T000043–T000092: o Duplo ficou aberto e o relógio de ruptura correu 3 dias): o PC
+        que sai de um portal aberto, sem closed nem agendado dele no turno, ganha PLACE_LEFT_OPEN; o Duplo tem regra de
+        fechamento."""
+        from engine.errors import Report
+
+        self.assertIn("condição do templo", self.c.universe.rules("portals")["double"]["close"])
+        loc = {"id": "loc_portal_x", "name": "Portal D", "kind": "portal", "parent": None, "closed": False,
+               "clock": {"name": "ruptura", "segments": 7, "filled": 1, "cadence_days": 1, "next_tick_day": 1}}
+        (self.c.root / "world" / "locations").mkdir(parents=True, exist_ok=True)
+        (self.c.root / "world" / "locations" / "loc_portal_x.json").write_text(json.dumps(loc), encoding="utf-8")
+        c = Campaign.open("sonda")
+        rel = c.character_path("pc_jin")
+        start = dict(c.character("pc_jin"), location="loc_portal_x")
+        leave = {"by": "gm", "op": "set", "file": rel, "path": "location", "value": "loc_rua"}
+
+        def codes(*extra):
+            rep = Report()
+            opt_in.check_left_open(c, {"state_changes": [leave, *extra]}, rep, {rel: start})
+            return [w["code"] for w in rep.warnings]
+
+        self.assertIn("PLACE_LEFT_OPEN", codes())
+        self.assertNotIn("PLACE_LEFT_OPEN", codes({"op": "set", "file": "world/locations/loc_portal_x.json", "path": "closed",
+                                                   "value": True}))
+        self.assertNotIn("PLACE_LEFT_OPEN", codes({"op": "append", "file": "agent_state/world.json", "path": "scheduled",
+                                                   "value": {"id": "SCH9", "event": {"location": "loc_portal_x"}}}))
+
+    def test_the_seed_grows_the_shop_shows_the_rank_and_the_crystal_has_a_buyer(self):
+        """Leva 272 (autor 02/12, pop-ups): a semente segue a curva ×3 até o além, paga ao chamar, com teto de força no S até
+        o Job Change e forma pela faixa (SL-32); 'em todos' são os sete atributos (SL-33); a Loja mostra o rank do Jogador e
+        o cristal tem comprador 24 h, sem oráculo (SL-34)."""
+        sysr = self.c.universe.rules("system")
+        seed = sysr["summon_seed"]
+        self.assertEqual(list(seed["by_band"].values()), [1, 3, 10, 30, 100, 300])
+        self.assertEqual(set(seed["form_by_band"]), set(seed["by_band"]))
+        self.assertIn("ao chamar", seed["cost"]["mana_per_head"])
+        self.assertIn("26–30", seed["strength_cap"])
+        self.assertIn("CAR e SOR", sysr["status_window"]["rule"])
+        self.assertIn("rank real", sysr["shop"]["catalog"]["window"])
+        self.assertIn("24 h", self.c.universe.rules("economy")["crystals"]["buyers"]["who"])
+        hit = R.oracle_misuse(self.c.universe, "O posto de compra de cristais atende de madrugada?", "a raide acaba tarde")
+        self.assertEqual(hit[0], "ORACLE_IS_RULE")
+        found = [e for e in lookup.index_entries("solo_leveling") if lookup.table_score(e, "vender cristal de madrugada") > 0]
+        self.assertTrue(any("rules/economy.json#crystals.buyers" in e["see"] for e in found), found)
 
     def test_luck_ten_gives_nothing(self):
         """Sorte 10 em toda ficha é sorte nenhuma: crítico só no 20 e nenhuma rerrolagem."""

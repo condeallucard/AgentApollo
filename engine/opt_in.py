@@ -146,6 +146,31 @@ def advance_place_clocks(c: Campaign, end_abs: int, events: list, report: list, 
             c.stage(rel, loc)
 
 
+def check_left_open(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """apply: o PC sai de um lugar com relógio (o portal) que fica aberto, sem closed nem agendado dele no turno
+    (rules/world.json#clocked_places.left_open; achado DEV-20261202-SL-31, o Duplo da klein correu o relógio 3 dias)."""
+    cp = world_rules(c).get("clocked_places") or {}
+    pc = c.meta.get("player_character")
+    if not cp.get("left_open") or not pc:
+        return
+    rel = c.character_path(pc)
+    ops = turn.get("state_changes", []) or []
+    moves = [o.get("value") for o in ops if o.get("file") == rel and o.get("path") == "location" and o.get("op") == "set"]
+    if not moves:
+        return
+    start = (originals.get(rel) if rel in originals else c.character(pc)) or {}
+    for lid in dict.fromkeys([start.get("location"), *moves[:-1]]):
+        loc = c.location(lid) if lid else None
+        if not loc or loc.get("kind") not in (cp.get("kinds") or []) or lid == moves[-1]:
+            continue
+        mine = [o for o in ops if str(o.get("file", "")).endswith(f"/{lid}.json") or
+                (o.get("path") == "scheduled" and ((o.get("value") or {}).get("event") or {}).get("location") == lid)]
+        if loc.get("closed") or any(o.get("path") in ("closed", "scheduled") for o in mine):
+            continue
+        rep.warn("PLACE_LEFT_OPEN", f"o PC sai de {lid} ({loc.get('name', '')}) e o lugar fica aberto, com o relógio "
+                                    f"'{(loc.get('clock') or {}).get('name', '')}' correndo: {cp['left_open']}")
+
+
 # ---------------------------------------------------------------- T-011: tabela diária
 def daily_tables(c: Campaign, start_abs: int, end_abs: int, report: list) -> None:
     """Cada dia que o turno alcança ganha o fundo da tabela (quantidade e categoria pelo dado da semente), em

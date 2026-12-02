@@ -11,9 +11,10 @@
       ]
     },
     {
-      "when": "entrar no portal, portal vira lugar, rank aparente, rank real, dono dos direitos, ruptura, dungeon break",
+      "when": "entrar no portal, portal vira lugar, rank aparente, rank real, dono dos direitos, ruptura, dungeon break, portal fecha, sair do portal, Portal Duplo",
       "see": [
         "rules/portals.json#place",
+        "rules/portals.json#double",
         "rules/portals.json#hidden_truth",
         "rules/world.json#clocked_places"
       ]
@@ -61,9 +62,10 @@
       ]
     },
     {
-      "when": "cristal de mana, vender cristal, imposto, divisão do saque, diária de carregador",
+      "when": "cristal de mana, vender cristal, comprador de cristal, posto de compra, de madrugada, imposto, divisão do saque, diária de carregador",
       "see": [
         "rules/economy.json#crystals",
+        "rules/economy.json#crystals.buyers",
         "rules/economy.json#sale_tax",
         "rules/economy.json#raid_split"
       ]
@@ -106,7 +108,7 @@
       ]
     },
     {
-      "when": "janela de status, nível, xp, pontos de status, subir de nível",
+      "when": "janela de status, nível, xp, pontos de status, distribuir pontos, dividir em todos, subir de nível",
       "see": [
         "rules/system.json#principle",
         "rules/system.json#status_window",
@@ -247,7 +249,7 @@
       ]
     },
     {
-      "when": "janela do Sistema, pop-up, subiu de nível, habilidade nova, evolução, Mutilação, título, Tenacidade, item caiu, equipamento, drop de chefe, missão oculta, mana do Jogador, soldadinho, semente de invocação",
+      "when": "janela do Sistema, pop-up, subiu de nível, habilidade nova, evolução, Mutilação, título, Tenacidade, item caiu, equipamento, drop de chefe, missão oculta, mana do Jogador, soldadinho, semente de invocação, tropa, invocar exército, Loja, catálogo",
       "see": [
         "rules/system.json#windows",
         "rules/system.json#feat_payment",
