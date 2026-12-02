@@ -710,6 +710,20 @@ class SlTableTest(SandboxCase):
         from engine.universe import get_universe  # o MT não tem a tabela: o rio que rende peixe é do oráculo
         self.assertIsNone(R.oracle_misuse(get_universe("mushoku_tensei"), "O rio rende peixe nesta época?", why))
 
+    def test_the_hiring_party_rolls_its_hidden_truth(self):
+        """Leva 271 (autor 02/12: 'até agora não aconteceu uma vez'): o grupo que contrata caçador fraco rola se é predador
+        (1 em 8; 1d4: contrato do Taeshik ou saque do Dongsuk) ao virar estado, e o Sistema reage pela missão de emergência
+        que já existe; a consulta 'carregador' leva à regra."""
+        hp = self.c.universe.rules("portals")["hired_party"]
+        self.assertIn("1d8", hp["roll"])
+        self.assertIn("1 = predador", hp["roll"])
+        self.assertEqual(set(hp["kinds"]), {"saque", "contrato"})
+        self.assertIn("antes de o PC entrar no portal", hp["when"])
+        self.assertIn("rules/system.json#daily_quest.emergency_quest", hp["system"])
+        self.assertIn("rank público", hp["never"])
+        found = [e for e in lookup.index_entries("solo_leveling") if lookup.table_score(e, "carregador na raide do Bae") > 0]
+        self.assertTrue(any("rules/portals.json#hired_party" in e["see"] for e in found), found)
+
     def test_luck_ten_gives_nothing(self):
         """Sorte 10 em toda ficha é sorte nenhuma: crítico só no 20 e nenhuma rerrolagem."""
         pc = self.c.character("pc_jin")

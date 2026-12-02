@@ -345,5 +345,23 @@
     "to": "as guildas (as que pagam os 10%). Na calamidade tipo Jeju (o S que a Associação não lota, ou a ruptura S), também ao PC sem guilda: recrutar ou pedir ajuda, com a mesma recusa livre",
     "refusal": "livre: sem multa, sem cassação, e os 10% de imposto ficam (rules/economy.json); muda só a opinião da Associação sobre quem recusou, como NPC (atitude e relação gravadas pelo papel NPC)",
     "count_23_days": "~3 a 4 S na Coreia e as rupturas sem quem feche: poucas convocações por campanha"
+  },
+  "hired_party": {
+    "source": "ANIME S1 ep. 5–6 (o grupo do Hwang Dongsuk, portal C: os contratados Jinwoo e Jinho largados como isca no chefe aranha e caçados depois por quem sobrou, pelo saque; sportskeeda.com) e ep. 9 (Kang Taeshik, rank B da fiscalização da Associação, pago por fora para matar os caçadores presos que vigiava dentro do portal, e quem viu; deltiasgaming.com, animecorner.me); NOVEL pela tradução fanmtl 36–39 e 54–55 (as mesmas cenas, já citadas em rules/system.json#daily_quest.emergency_quest); decisão do autor 2026-12-02 (pop-up da leva 271: 1 em 8, o grupo do Bae da klein rola antes do portal; 'até agora não aconteceu uma vez')",
+    "applies_to": "todo grupo que contrata caçador mais fraco por diária (carregador, minerador, isca: rules/economy.json#raid_split) e entra num portal; o PC dentro dele ou não. O grupo que divide igual entre iguais não rola",
+    "when": "no turno em que o grupo vira estado (o líder ganha ficha, a vaga vira fato, o oráculo diz que há grupo): engine roll com --why e o turno, gravado antes de narrar; nunca depois de o PC entrar no portal, nunca pela escolha do Mestre. O grupo já criado sem a rolagem rola antes de o PC entrar no portal",
+    "roll": "1d8 ('grupo que contrata: predador?'); 1 = predador. Predador rola 1d4 ('o que ele é'): 1 = contrato, 2–4 = saque",
+    "kinds": {
+      "saque": "o Dongsuk: o grupo leva os contratados ao chefe e os larga ali de isca (fecha a porta, foge, os põe na frente); quem sobrar é morto pelo saque e pelo silêncio. À Associação diz que morreram no chefe",
+      "contrato": "o Taeshik: alguém do grupo (até o fiscal da Associação, se for junto) foi pago por fora para matar um dos contratados, e mata quem viu. O alvo e quem pagou se gravam com a rolagem, com causa no estado (dívida, vingança, família); sem alvo com causa, vale saque"
+    },
+    "record": "a verdade vai na ficha do líder (hired_party: {truth: limpo|saque|contrato, roll: <id do dado>}); predador: o plano vai ao agent_state do líder e o saber a quem está no plano (knowledge/<membro>.json); o PC não sabe",
+    "signs": "o predador mostra um sinal da obra, rolado com a verdade (1d3: 1 sem curandeiro, como o grupo do Dongsuk; 2 diária acima da tabela; 3 boato na faixa de contratado que não voltou de raide dele). O sinal é fato que o PC vê olhando ou perguntando; ler a intenção é check percepcao vs:<líder> (a enganação dele). O grupo limpo também pode ter um desses traços: sinal não é prova",
+    "system": "intenção de matar voltada ao Jogador dá a janela de aviso (rules/system.json#windows, o Goto); o ataque abre a missão de emergência (rules/system.json#daily_quest.emergency_quest: o Sistema pediu ao Jinwoo matar o Dongsuk e o Taeshik). O Sistema lê o perigo, não o cria",
+    "after": "o crime aplicado segue rules/laws.json#hunter_crime: a Associação sabe pelo registro de entrada e por quem saiu vivo",
+    "never": "nunca escala pelo poder do PC: o predador escolhe pelo rank público (rules/guild.json#public_vs_real) e pelo que viu; o grupo que vê o contratado forte pode desistir (decisão do NPC, rpg-npc-act). O PC que não entra em raide contratada nunca o encontra",
+    "provisional": true,
+    "provisional_why": "a obra tem dois casos e nenhuma frequência; 1 em 8 e o 1d4 são do autor (02/12), o 1d3 dos sinais é rpg_adaptation",
+    "count_23_days": "a klein fez ~3 raides contratadas em 5 dias (~12–15 em 23): 1 em 8 dá ~1,5–2 grupos predadores numa campanha, ~1 de contrato a cada 2–3 campanhas"
   }
 }

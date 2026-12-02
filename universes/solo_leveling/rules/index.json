@@ -195,6 +195,15 @@
       ]
     },
     {
+      "when": "raide contratada, grupo que contrata, carregador, minerador, isca, grupo predador, traição no portal, caçador que mata caçador",
+      "see": [
+        "rules/portals.json#hired_party",
+        "rules/economy.json#raid_split",
+        "rules/system.json#daily_quest.emergency_quest",
+        "rules/laws.json#hunter_crime"
+      ]
+    },
+    {
       "when": "crime de caçador, fiscalização da Associação",
       "see": [
         "rules/laws.json#hunter_crime"

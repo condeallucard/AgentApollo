@@ -91,7 +91,7 @@
       "A": 20000000000,
       "S": 200000000000
     },
-    "hired_daily_note": "diária de carregador e minerador pelo rank de quem é contratado (a obra: caçador E, 2 mi pelo dia, numa raide C); paga por quem contrata, por dia de trabalho: numa campanha de 23 dias, até 23 vezes a quem trabalha todo dia. Quem contrata e por quanto é decisão do NPC",
+    "hired_daily_note": "diária de carregador e minerador pelo rank de quem é contratado (a obra: caçador E, 2 mi pelo dia, numa raide C); paga por quem contrata, por dia de trabalho: numa campanha de 23 dias, até 23 vezes a quem trabalha todo dia. Quem contrata e por quanto é decisão do NPC. O grupo que contrata rola a verdade escondida (rules/portals.json#hired_party)",
     "provisional": true,
     "provisional_note": "E é a obra; D e C pela curva ×10 do autor; B, A e S sem número na obra (×10 por rank, autor)"
   },
