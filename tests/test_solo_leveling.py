@@ -381,6 +381,15 @@ class SlTableTest(SandboxCase):
         self.assertIn("glow:Rank E–D (o caçador fraco):FOR", stale(names[0])[0]["message"])
         self.assertEqual(stale(names[1]), [])
 
+    def test_the_unknown_passive_is_inert_like_the_canon(self):
+        """DEV-20261201-SL-19 (klein depois do T000060, autor 01/12): a primeira janela de status (fanmtl 20) traz a passiva
+        (Desconhecida) Nv. MAX ao lado da Tenacidade; todo Jogador a tem, sem efeito nem mecânica, e a ficha sem ela avisa."""
+        skills = {s["name"]: s for s in self.c.universe.rules("system")["starting_skills"]["skills"]}
+        unknown = skills["(Desconhecida)"]["technique"]
+        self.assertEqual((unknown["level"], unknown["mechanics"]), ("MAX", {}))
+        missing = [w["message"] for w in validate_campaign(self.c).warnings if w["code"] == "PLAYER_SKILL_MISSING"]
+        self.assertTrue(any("(Desconhecida)" in m for m in missing), missing)
+
     def test_the_system_pays_skill_title_gear_and_mana(self):
         """Leva 264 (DEV-20261201-SL-18 e 'o Sistema está raso', autor 01/12): o Jogador começa com a Tenacidade (o dano cai à
         metade abaixo de 30% do PV), a mana sobe 10 por INT acima da base, um título ativo por vez (o da Adversidade soma no
@@ -394,7 +403,7 @@ class SlTableTest(SandboxCase):
         self.assertIn("PLAYER_SKILL_MISSING", warns(validate_campaign(self.c)))
         path = self.c.root / "entities" / "characters" / "pc_jin.json"
         sheet = json.loads(path.read_text(encoding="utf-8"))
-        sheet["abilities"]["techniques"].append(sys_rules["starting_skills"]["skills"][0]["technique"])
+        sheet["abilities"]["techniques"] += [sk["technique"] for sk in sys_rules["starting_skills"]["skills"]]
         sheet["stats"]["mana"] = {"current": 30, "max": 30, "category": "rank_e"}
         sheet["stats"]["attributes"]["INT"] += 2
         sheet["stats"]["points"]["extra"] = 2

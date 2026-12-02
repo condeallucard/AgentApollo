@@ -26,7 +26,7 @@
     "except": "a quest que diz que o nível não cura (a do Job Change da obra) vale o que ela diz"
   },
   "starting_skills": {
-    "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): a Tenacidade está na primeira janela de status (fanmtl 20), passiva, sem mana; decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
+    "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): a Tenacidade e a passiva Desconhecida Nv. MAX estão na primeira janela de status (fanmtl 20), passivas, sem mana; a Desconhecida dispara na obra só com o Coração Negro e a morte do Jinwoo (cbr.com, Solo Leveling system secrets), trama que o projeto não tem para o PC (SL-CAN-09); decisões do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056; pop-up do achado DEV-20261201-SL-19: inerte, todo Jogador)",
     "skills": [
       {
         "name": "Tenacidade",
@@ -40,9 +40,21 @@
           },
           "source": "sistema:jogador"
         }
+      },
+      {
+        "name": "(Desconhecida)",
+        "effect": "nenhum que se veja: a janela não diz o que ela faz",
+        "technique": {
+          "name": "(Desconhecida)",
+          "level": "MAX",
+          "effect": "passiva sem informação: a janela não diz o que ela faz",
+          "mechanics": {},
+          "source": "sistema:jogador"
+        }
       }
     ],
-    "rule": "o Jogador tem a Tenacidade desde o nível 1, desde que o Sistema chegou (no redespertar também); o attack a aplica sozinho pelo PV do alvo no dano que pousa (PLAYER_SKILL_MISSING avisa a ficha sem ela)",
+    "rule": "o Jogador tem a Tenacidade e a (Desconhecida) desde o nível 1, desde que o Sistema chegou (no redespertar também); o attack aplica a Tenacidade sozinho pelo PV do alvo no dano que pousa (PLAYER_SKILL_MISSING avisa a ficha sem uma delas)",
+    "unknown": "a (Desconhecida) não faz nada em jogo e não se revela: o Mestre nunca lhe dá efeito, nome ou gatilho, e o Sistema, perguntado, responde que a informação é insuficiente. Quando ela dispara é decisão do autor, para quando a trama dos Monarcas chegar ao PC",
     "not_starting": "a Corrida não: na obra ela veio da Zona de Penalidade (fanmtl 18)"
   },
   "feat_payment": {
