@@ -73,6 +73,9 @@ class InventoryTest(SandboxCase):
         # FOR 8 → capacidade 56 kg
         self.assertIn("OVERLOADED", [w["code"] for w in res["warnings"]])
         self.assertIn("item_bigorna", self.carried())
+        # a pilha mais pesada vai no aviso, por unidade (DEV-20261202-SL-23, klein T000073: 66 cristais × 6,6 kg)
+        msg = next(w["message"] for w in res["warnings"] if w["code"] == "OVERLOADED")
+        self.assertIn("item_bigorna 1 × 60 kg (weight_kg é por unidade)", msg)
 
     def test_dimensional_storage_does_not_weigh(self):
         """Achado klein_caelwyn T000056: o Bolso do Viajante (SM XI-4, 'inventário dimensional pessoal') não existia no

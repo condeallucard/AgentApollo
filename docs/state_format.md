@@ -408,7 +408,15 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   o `attack` não barra. Armadura: item com `"ac_bonus": N` em `inventory.equipped`.
   Item com `"mechanics": {"FOR": 3}` soma no atributo efetivo só equipado (`inventory.equipped`); a arma
   com `"rank"` (ao lado de `"weapon"`) soma o dado extra do rank dela no `attack` onde o universo liga
-  (`rules/system.json#equipment` do SL). Título: `titles[]` como `{name, effect, active, mechanics}`;
+  (`rules/system.json#equipment` do SL). O universo que declara `equipment.slots` (o SL: arma,
+  segunda_mao, cabeca, armadura, maos, pes, colar, brincos, anel) só aceita esses slots, cada um com o
+  `kind` que cabe nele (o item com `weapon` é `arma`): `SLOT_UNKNOWN`, `SLOT_KIND`, `SLOT_ITEM_MISSING`
+  e `SLOT_TWICE`; sem a chave, o nome do slot é livre. A peça de conjunto leva `"set": "<id>"`
+  (catálogo em `equipment.sets`, ou `set_name` e `set_effects: [{pieces, mechanics}]` na própria peça):
+  vale o maior degrau com N peças diferentes equipadas. Mecânicas de equipamento que o engine lê:
+  `physical_damage_reduction_pct` (o `attack` corta o golpe físico do alvo, nunca o feitiço),
+  `magic_damage_mult` (o `attack --cast` multiplica o dano) e `damage_mod_of: "<ATR>"` com
+  `weapons` (o golpe dessa arma soma o mod do atributo). Título: `titles[]` como `{name, effect, active, mechanics}`;
   só o `active: true` vale (o de `advantage` por `--tecnica "<título>"`), e no SL um por vez
   (`TITLES_ACTIVE`). A habilidade do Sistema do SL é técnica com `level` (1, 2, `"max"`) e, na forma
   final, `evolved_from` (`rules/system.json#skills`).

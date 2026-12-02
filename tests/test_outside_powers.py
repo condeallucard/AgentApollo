@@ -200,6 +200,40 @@ class OutsidePowersTest(SandboxCase):
         self.assertIn("mod INT +4", dmg["why"])
         self.assertNotIn("+", self.reopen().load(f"turns/{tid}.json")["casts"][0]["damage"])
 
+    def equip(self, cid, item, slot):
+        c = self.reopen()
+        ch = c.load_copy(F(cid))
+        inv = ch.setdefault("inventory", {"carried": [], "equipped": {}})
+        inv.setdefault("carried", []).append(item)
+        inv.setdefault("equipped", {})[slot] = item["id"]
+        c.write_now(F(cid), ch)
+
+    def test_the_magic_prop_multiplies_the_spell_and_the_armor_cuts_only_the_blow(self):
+        """Leva 268 (autor 02/12, o equipamento do SL): o objeto mágico equipado multiplica o dano do feitiço (Orbe da
+        Ganância ×2, fanmtl 131: a potência 7/4 vira 7/2, no reason do PV), e a redução de dano físico da armadura (Peitoral
+        B 7%, fanmtl 76) corta o golpe, nunca o feitiço. Item que não está equipado não conta."""
+        from engine.apply import apply_turn
+        orb = {"id": "item_orbe", "name": "Orbe da Ganância", "qty": 1, "kind": "objeto_magico", "mechanics": {"magic_damage_mult": 2}}
+        self.equip(PER, orb, "segunda_mao")
+        self.equip(GOLEM, {"id": "item_couraca", "name": "Couraça", "qty": 1, "kind": "armadura",
+                           "mechanics": {"physical_damage_reduction_pct": 50}}, "armadura")
+        res, tid = self.spell(15)
+        self.assertIn("🔮 Orbe da Ganância: dano mágico ×2", res["line"])
+        self.assertNotIn("redução de dano físico", res["line"])  # o feitiço não é golpe físico
+        self.assertEqual(res["taken"], -(-res["damage"] * 7 // 2))
+        apply_turn(self.reopen(), tid)
+        op_ = [o for o in self.reopen().load(f"turns/{tid}.json")["state_changes"] if o.get("file") == F(GOLEM)]
+        self.assertTrue(op_[0]["reason"].endswith("*7/2"), op_[0]["reason"])
+        hit = combat.run_attack(self.reopen(), GER, GOLEM, weapon="espada", rng=scripted(19, 6, 6, 6, 6, 6, 6))
+        self.assertIn("🛡️ redução de dano físico 50% (Couraça)", hit["line"])
+        self.assertEqual(hit["taken"], -(-hit["damage"] // 2))
+        c = self.reopen()
+        ch = c.load_copy(F(GOLEM))
+        ch["inventory"]["equipped"] = {}
+        c.write_now(F(GOLEM), ch)  # desequipada: o golpe entra inteiro
+        hit = combat.run_attack(self.reopen(), GER, GOLEM, weapon="espada", rng=scripted(19, 6, 6, 6, 6, 6, 6))
+        self.assertEqual(hit["taken"], hit["damage"])
+
     def test_spell_attack_one_target_once_and_the_same_cast_for_another(self):
         res, tid = self.spell(15)
         with self.assertRaises(Exception) as err:

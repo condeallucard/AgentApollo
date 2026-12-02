@@ -74,6 +74,15 @@ class TurnBuilderTest(SandboxCase):
         self.assertEqual(self.char()["money"]["copper"], 995)
         self.assertIn("os lobos descem pelo vau ao anoitecer", json.dumps(self.load("world/facts.json"), ensure_ascii=False))
 
+    def test_the_batch_shows_the_new_state_warning_before_the_prose(self):
+        """DEV-20261202-SL-23 (klein T000073): o lote sem narração parava na falta dela e o aviso do estado novo (o OVERLOADED
+        de 444 kg, 66 cristais × 6,6 kg) só aparecia depois do apply, com o turno passado. O turn add o mostra já."""
+        self.new()
+        res = turns.add_pieces(self.c, ["op append pc_ana inventory.carried "
+                                        """'{"id": "item_pedra", "name": "Pedras", "qty": 66, "weight_kg": 6.6}' --reason 'achado'"""])
+        msg = " ".join(w["message"] for w in res["warnings"] if w["code"] == "OVERLOADED")
+        self.assertIn("item_pedra 66 × 6.6 kg (weight_kg é por unidade)", msg)
+
     def test_defaults_do_not_depend_on_piece_order(self):
         """Achado do replay (arquivo/playtest:dev/playtest/montador_replay.py): o evento escrito antes do `set scene.location` levava o
         local velho da cena. Os padrões saem no fim do lote: local = o da cena do turno, perceived = os eventos dele."""

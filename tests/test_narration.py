@@ -730,6 +730,17 @@ class NarrationAuditTest(SandboxCase):
         res = self.play(menu=MENU, narrative=prose, player_input="espero de novo")
         self.assertNotIn("NAME_UNREGISTERED", {w["code"] for w in res["warnings"]})
 
+    def test_name_inside_a_carried_item_is_not_unregistered(self):
+        """DEV-20261202-SL-23 (klein T000073): 'Jun' (Seo Jun, morto) está no name da licença que o PC carrega; o nome
+        dentro de item que uma ficha carrega é conhecido, como o do fato e do agendado."""
+        prose = "📍 Vila\n\nBruno vira a licença de Jun na mão e a devolve.\n\nA chuva engrossa.\n\n" + MENU_TXT
+        res = self.play(menu=MENU, narrative=prose, player_input="olho")
+        self.assertIn("Jun", " ".join(w["message"] for w in res["warnings"] if w["code"] == "NAME_UNREGISTERED"))
+        self.play(state_changes=[op("rules", "append", f"entities/characters/{PC}.json", "inventory.carried",
+                                    {"id": "item_licenca_jun", "name": "Licença de caçador de Seo Jun, morto", "qty": 1, "weight_kg": 0.01})])
+        res = self.play(menu=MENU, narrative=prose, player_input="olho de novo")
+        self.assertNotIn("NAME_UNREGISTERED", {w["code"] for w in res["warnings"]})
+
     def test_portrait_family_refuses_and_chest_office_warns(self):
         """Recado nº 39 B (dante: cicatriz em 10 de 19 fichas; a aréola da curtidora 'como casca de carvalho' e da vendedora de
         cebola 'como casca de cebola roxa'): a ficha nova de famílias acima de 1/4 da mesa é recusada (PORTRAIT_COMMON); a

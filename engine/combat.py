@@ -558,6 +558,13 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
                 hit_mod += k
                 sdmg += k
                 prov.append(f"{', '.join(by)}: {lost}/{hp_max} de PV perdido → +{k} no acerto e no dano (mechanics.bonus_per_10pct_hp_lost)")
+        for pname, pm in R.powers(u, att):
+            of = pm.get("damage_mod_of")
+            if of and weapon in (pm.get("weapons") or [weapon]):
+                k = R.modifier(u, R.effective_attribute(u, att, u.attribute(of))[0])
+                if k:
+                    sdmg += k
+                    prov.append(f"{pname}: + mod {of} {k:+d} no dano (mechanics.damage_mod_of)")
         dmg_parts, fixed, narrative, more = _weapon_damage(u, combat, weapon, mod, sdmg, rank, art, school, mech, improvised,
                                                            discipline)
         prov += more
@@ -804,7 +811,8 @@ def _refuse_minion_defense(c: Campaign, turn: str | None, attacker: str, att: di
 
 
 def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, damage: int, records: list, n_dmg: int,
-          source: str, lines: list[str], out: dict, *, nonlethal: bool, fixed_reason: str, factor: tuple[int, int] = (1, 1)) -> list[str]:
+          source: str, lines: list[str], out: dict, *, nonlethal: bool, fixed_reason: str, factor: tuple[int, int] = (1, 1),
+          physical: bool = True) -> list[str]:
     """O dano que pousa: O Progresso do alvo (a fonte gravada fere à metade), as rolagens no turno, o PV (para em 0; o
     Milagre volta) e o ☠️. ``factor`` (M, N): a potência do feitiço, ⌈dano × M/N⌉, o mesmo roll:<ids>*M/N do apply.
     Devolve os ids das rolagens de dano."""
@@ -825,7 +833,14 @@ def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, 
     if tenacity:  # Tenacidade: abaixo de 30% do PV, o dano recebido cai à metade (rules/system.json#starting_skills)
         den *= 2
     mul, div = factor[0], factor[1] * den
-    taken = 0 if stage == "anulacao" else -(-damage * mul // div) if mul != 1 else damage // div
+    # redução de dano físico da armadura e do traço (rules/system.json#equipment.physical_damage_reduction; o feitiço não);
+    # o teto 99 só guarda o formato do reason (roll:*0 não existe): pelos slots, a tabela não passa de ~80%
+    pdr, pby = R.mechanic_total(u, tgt, "physical_damage_reduction_pct") if physical and not bare else (0, [])
+    pdr = max(0, min(pdr, 99))
+    rmul, rdiv = (mul * (100 - pdr), div * 100) if pdr else (mul, div)
+    g = math.gcd(rmul, rdiv)
+    rmul, rdiv = rmul // g, rdiv // g
+    taken = 0 if stage == "anulacao" else -(-damage * rmul // rdiv) if rmul != 1 else damage // rdiv
     if mul != 1 and damage:
         lines.append(f"✨ potência ×{mul}/{factor[1]}: {damage} → {-(-damage * mul // factor[1])} (para cima; rules/magic.json#speaking)")
     if halved and damage:
@@ -836,6 +851,9 @@ def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, 
     if tenacity:
         lines.append(f"🛡️ {', '.join(tby)}: {target} com PV {hp_cur}/{hp_max}, abaixo de {below}% → o dano cai à metade, "
                      f"{damage} → {taken} (mechanics.damage_halved_below_pct)")
+    if pdr and damage:
+        lines.append(f"🛡️ redução de dano físico {pdr}% ({', '.join(pby)}): {target} leva {taken} (para cima; "
+                     f"rules/system.json#equipment.physical_damage_reduction)")
     minion = minion_of(c, turn, attacker, target, tgt) if taken else None
     if minion:  # capanga: cai com o golpe que pousa, sem número de dano (rules/combat.json#minions)
         taken = _pool_now(c, turn, target, tgt, "stats.hp.current")
@@ -853,7 +871,7 @@ def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, 
     if not taken:
         return ids
     rel = turn_rel(c, turn)
-    scale_txt = (f"*{mul}" if mul != 1 else "") + (f"/{div}" if div != 1 else "")
+    scale_txt = (f"*{rmul}" if rmul != 1 else "") + (f"/{rdiv}" if rdiv != 1 else "")
     reason = f"capanga:{attacker}" if minion else ("roll:" + "+".join(ids) + scale_txt) if ids else fixed_reason
     hp_now, after = _hp_loss(c, turn, target, tgt, taken, reason, lines, attacker=attacker, nonlethal=nonlethal)
     out["hp_after"] = after
@@ -953,10 +971,17 @@ def run_spell_attack(c: Campaign, attacker: str, target: str, cast: str, *, turn
         damage += max(0, r["total"])
         lines.append(f"🎲 {purpose}: {r['formula']} = [{', '.join(map(str, r['dice']))}]{r['modifier']:+d} = {r['total']}")
     pot = Fraction(str(rec.get("potency_multiplier") or 1)).limit_denominator(100)
+    # o objeto mágico equipado multiplica o dano do feitiço (Orbe da Ganância ×2, fanmtl 131; rules/system.json#equipment.magic)
+    mults = [(n, int(m["magic_damage_mult"])) for n, m in R.powers(u, att) if isinstance(m.get("magic_damage_mult"), int)
+             and not isinstance(m.get("magic_damage_mult"), bool) and m["magic_damage_mult"] > 1]
+    if mults:
+        name_m, k = max(mults, key=lambda x: x[1])
+        pot *= k
+        lines.append(f"🔮 {name_m}: dano mágico ×{k} (mechanics.magic_damage_mult)")
     out["damage"] = damage
     out["rolls"] += records
     _land(c, turn, attacker, target, tgt, damage, records, len(records), f"{attacker}:{disc}", lines, out, nonlethal=nonlethal,
-          fixed_reason=f"cast:{cast}", factor=(pot.numerator, pot.denominator))
+          fixed_reason=f"cast:{cast}", factor=(pot.numerator, pot.denominator), physical=False)
     out["line"] = "\n".join(lines)
     return out
 

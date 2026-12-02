@@ -290,12 +290,178 @@
       "A": 10,
       "S": 20
     },
-    "attribute_rule": "armadura e acessório do Sistema dão +atributo pelo rank (mechanics {<ATR>: n} no item; vale só equipado em inventory.equipped); armadura soma ac_bonus como qualquer armadura",
+    "attribute_rule": "arma e armadura do Sistema dão +atributo pelo rank (um atributo; o Capacete S dá dois, fanmtl 80; o acessório segue #accessory_by_rank) (mechanics {<ATR>: n} no item; vale só equipado em inventory.equipped); armadura soma ac_bonus como qualquer armadura",
     "attribute_provisional": true,
     "attribute_why": "S +20 e A +10 da obra; B, C, D e E são a metade a cada degrau, arredondada (sem número na obra)",
-    "effect": "o efeito do item (paralisia, sangramento, +dano contra blindado) vai em effect e o Mestre o aplica como condição do alvo (rules/combat.json#conditions) quando o golpe pousa; conjunto: o efeito escrito no item só vale com as peças equipadas",
+    "effect": "o efeito do item (paralisia, sangramento, +dano contra blindado) vai em effect e o Mestre o aplica como condição do alvo (rules/combat.json#conditions) quando o golpe pousa; conjunto: #sets",
     "window": "[Item: <nome>] · Rank · Tipo · Ataque (o dado do rank) · atributos · efeito, no turno em que cai ou é comprado",
-    "transfer": "consumível do Sistema some na mão de outro, mas dado na boca funciona (fanmtl 62, 122); item permanente se dá (o Orbe a uma sombra, a Espada Longa ao Igris)"
+    "transfer": "consumível do Sistema some na mão de outro, mas dado na boca funciona (fanmtl 62, 122); item permanente se dá (o Orbe a uma sombra, a Espada Longa ao Igris)",
+    "visibility": {
+      "source": "fanmtl 131 ('o brinco fica escondido como os outros itens'), 210 (a sovela não entra e o assassino pergunta o que ele veste por baixo), 21 e 33 (a caneta e a Presa de Kasaka aparecem na mão quando ele pensa nelas); autor 02/12 (klein T000072: a linha da DNA da mesa vira regra do universo)",
+      "rule": "item do Sistema equipado (armadura, acessório) não aparece no corpo: só o número da janela muda, e a prosa mostra a sensação (o calor, o peso que some), nunca a peça vestida; quem olha o Jogador vê a roupa comum. Aparece só o que ele materializa de propósito: a arma na mão, o item tirado do inventário para usar, mostrar ou vender",
+      "never": "narrar a peça equipada no corpo, ou tirar do inventário o que o jogador não disse"
+    },
+    "inventory": {
+      "source": "fanmtl 19 (a mochila com dezenas de espaços no primeiro nível), 21 (pensa na caneta e ela aparece na mão), 27 (guarda o guarda-chuva da caixa aleatória: qualquer objeto); autor 02/12",
+      "rule": "o inventário do Sistema é o traço jogador_do_sistema (rules/origins.json#traits.sistema, mechanics.dimensional_storage): item com container 'jogador_do_sistema' não pesa (o OVERLOADED não conta) e não está no corpo. Guardar ou tirar = op set inventory.carried[id=…].container ('jogador_do_sistema' ou null). Cabe qualquer objeto, do Sistema ou não (cristal, celular, arma comum); o equipado do Sistema também pode ficar com o container: não pesa nem aparece",
+      "materialize": "sai do inventário só pela ação do jogador, e aparece na mão na hora, sem gesto (as adagas na luta, o item que ele vai vender)"
+    },
+    "slots": {
+      "arma": [
+        "arma"
+      ],
+      "segunda_mao": [
+        "arma",
+        "objeto_magico"
+      ],
+      "cabeca": [
+        "elmo"
+      ],
+      "armadura": [
+        "armadura"
+      ],
+      "maos": [
+        "luvas"
+      ],
+      "pes": [
+        "botas"
+      ],
+      "colar": [
+        "colar"
+      ],
+      "brincos": [
+        "brincos"
+      ],
+      "anel": [
+        "anel"
+      ]
+    },
+    "slots_source": "fanmtl 113 e 237 (o par de adagas), 80 (o Capacete do Cavaleiro Vermelho na cabeça), 76 (o Peitoral do Cavaleiro), 48 (colar), 131 (brincos), 199 (anel); mãos e pés pelo padrão de D&D e Diablo (a obra só mostra bota comum, fanmtl 104); um anel só, como na obra; autor 02/12",
+    "slots_rule": "inventory.equipped = {slot: id do item}; o kind do item diz onde cabe (o item com weapon é 'arma'; o capacete é 'elmo'); o apply recusa slot fora da lista (SLOT_UNKNOWN), item fora do inventário (SLOT_ITEM_MISSING), kind que não cabe (SLOT_KIND) e o mesmo item em dois slots (SLOT_TWICE): o par de adagas são dois itens",
+    "accessory_by_rank": {
+      "E": 2,
+      "D": 3,
+      "C": 5,
+      "B": 10,
+      "A": 20,
+      "S": 20
+    },
+    "accessory_rule": "acessório do Sistema (colar, brincos, anel) dá +n em DOIS atributos pelo rank (mechanics {<ATR>: n, <ATR>: n}); o S empata com o A e ganha pelo conjunto (fanmtl 135: os dois colares 'somam vinte em dois pontos')",
+    "accessory_provisional": true,
+    "accessory_why": "A +20/+20 (Colar do Guardião, fanmtl 48) e S +20/+20 (Brinco e Colar do Rei Demônio, 131, 135) da obra; B, C, D e E são a metade a cada degrau a partir do A, arredondada (sem número na obra); autor 02/12",
+    "physical_damage_reduction": {
+      "source": "fanmtl 76 (Peitoral do Cavaleiro, B: +7%), 80 (Capacete do Cavaleiro Vermelho, S: +15%, FOR +20, VIT +20; a glândula de veneno de Kasaka: +20% fixo), 81 (a janela de status mostra 'Redução de Dano Físico: 46% (+15%)'); autor 02/12",
+      "by_rank": {
+        "E": 2,
+        "D": 3,
+        "C": 5,
+        "B": 7,
+        "A": 10,
+        "S": 15
+      },
+      "provisional": true,
+      "why": "B 7 e S 15 da obra; o resto entre eles e abaixo, sem número na obra",
+      "rule": "armadura do Sistema (cabeça, corpo, mãos, pés) dá mechanics.physical_damage_reduction_pct pelo rank; soma com traço (a glândula) e título; o attack a aplica sozinho no golpe físico (nunca no feitiço), com o dano arredondado para cima, e só equipada. Sem teto: os quatro slots de armadura S somam 60",
+      "note": "2% tira 1 de dano a cada 50: a armadura baixa pesa nos golpes grandes, como na obra"
+    },
+    "magic": {
+      "source": "fanmtl 131 (Orbe da Ganância, A, 'objeto mágico': 'Desejo de Destruir', dano mágico ×2; o status não muda); autor 02/12",
+      "rule": "objeto mágico (kind objeto_magico) equipado na segunda_mao multiplica o dano do feitiço (mechanics.magic_damage_mult, inteiro); o attack --cast o aplica sozinho; vale o maior, sem multiplicar entre si. Ocupa a segunda mão: o orbe ou a segunda adaga",
+      "catalog": [
+        {
+          "name": "Orbe da Ganância",
+          "rank": "A",
+          "kind": "objeto_magico",
+          "mechanics": {
+            "magic_damage_mult": 2
+          },
+          "source": "fanmtl 131"
+        }
+      ]
+    },
+    "sets": {
+      "coroa_monarca_demonios": {
+        "name": "Coroa do Monarca dos Demônios",
+        "source": "fanmtl 131 (o Brinco), 135 (o Colar; efeito 1 'todos os pontos +5'), 199 (o anel cai do Baran); o efeito 2 não aparece no texto da novel: todos +10 pelas wikis, provisional; autor 02/12",
+        "where": "o Castelo do Demônio (chave de portal, #instant_dungeon.chave_de_portal)",
+        "pieces": [
+          "Brinco do Rei Demônio (S, brincos: FOR +20, VIT +20)",
+          "Colar do Rei Demônio (S, colar: AGI +20, INT +20)",
+          "Anel do Rei Demônio (S, anel: PER +20, INT +20, pela wiki)"
+        ],
+        "effects": [
+          {
+            "pieces": 2,
+            "mechanics": {
+              "FOR": 5,
+              "VIT": 5,
+              "AGI": 5,
+              "INT": 5,
+              "PER": 5
+            }
+          },
+          {
+            "pieces": 3,
+            "mechanics": {
+              "FOR": 10,
+              "VIT": 10,
+              "AGI": 10,
+              "INT": 10,
+              "PER": 10
+            },
+            "provisional": true
+          }
+        ]
+      },
+      "adagas_rei_demonio": {
+        "name": "Adagas do Rei Demônio",
+        "source": "fanmtl 199 (duas caem do Baran), 237 ('dois em um': com as duas, cada adaga soma ao ataque a Força); autor 02/12",
+        "pieces": [
+          "Adaga do Rei Demônio (S, adaga, Ataque +220) ×2"
+        ],
+        "effects": [
+          {
+            "pieces": 2,
+            "mechanics": {
+              "damage_mod_of": "FOR",
+              "weapons": [
+                "adaga"
+              ]
+            },
+            "provisional": true,
+            "why": "a obra soma a Força inteira, que no nosso dado sai fora da escala: o golpe da adaga soma o mod de FOR de novo, por cima da AGI que já acerta e fere (finesse)"
+          }
+        ]
+      }
+    },
+    "sets_rule": "a peça leva set: <id>; o engine soma o efeito do maior degrau com N peças diferentes equipadas (o degrau é o total, não soma com o de menos peças) e o mostra no atributo efetivo. Conjunto novo só nasce dentro de chave de portal ou dungeon do Sistema, gravado antes de o PC entrar: cada peça leva set, set_name e set_effects [{pieces, mechanics}] pelo #set_bonus_by_rank. Raro: 0 a 1 por campanha (a obra tem dois, ambos do Castelo do Demônio)",
+    "set_bonus_by_rank": {
+      "E": [
+        1,
+        1
+      ],
+      "D": [
+        1,
+        2
+      ],
+      "C": [
+        1,
+        3
+      ],
+      "B": [
+        3,
+        5
+      ],
+      "A": [
+        5,
+        10
+      ],
+      "S": [
+        5,
+        10
+      ]
+    },
+    "set_bonus_why": "nos cinco atributos (FOR, VIT, AGI, INT, PER): com 2 peças, 1/4 do #accessory_by_rank do rank; com 3, 1/2 (mínimo 1, arredondado), a razão da Coroa (+20 por peça, +5 e +10); autor 02/12"
   },
   "instant_dungeon": {
     "source": "SL-RASCUNHO S13 (o Sistema dá, como no cânone); triagem T-030",

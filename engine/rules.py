@@ -298,8 +298,31 @@ def powers(u: Universe, ch: dict) -> list[tuple[str, dict]]:
     worn = set((inv.get("equipped") or {}).values())
     out += [(i.get("name"), i["mechanics"]) for i in inv.get("carried", []) or []
             if isinstance(i, dict) and i.get("id") in worn and isinstance(i.get("mechanics"), dict)]
+    out += set_bonuses(u, ch)
     out += [(t.get("name"), t["mechanics"]) for t in ch.get("titles") or []
             if isinstance(t, dict) and t.get("active") and isinstance(t.get("mechanics"), dict)]
+    return out
+
+
+def set_bonuses(u: Universe, ch: dict) -> list[tuple[str, dict]]:
+    """O efeito do conjunto (rules/system.json#equipment.sets): com N peças diferentes do mesmo 'set' equipadas, vale o maior
+    efeito de pieces <= N (o valor é o total, não soma com o de menos peças). O conjunto fora do catálogo (o que o Mestre
+    cria em jogo) vem da própria peça: set_name e set_effects."""
+    sets = (u.optional_rules("system").get("equipment") or {}).get("sets") or {}
+    inv = ch.get("inventory") or {}
+    worn = set((inv.get("equipped") or {}).values())
+    have: dict[str, set] = {}
+    defs: dict[str, dict] = {}
+    for i in inv.get("carried", []) or []:
+        if isinstance(i, dict) and i.get("id") in worn and i.get("set") and (i["set"] in sets or isinstance(i.get("set_effects"), list)):
+            have.setdefault(i["set"], set()).add(i["id"])
+            defs.setdefault(i["set"], sets.get(i["set"]) or {"name": i.get("set_name"), "effects": i["set_effects"]})
+    out = []
+    for sid, ids in have.items():
+        tiers = [e for e in defs[sid].get("effects") or [] if isinstance(e, dict) and len(ids) >= int(e.get("pieces") or 99)]
+        if tiers:
+            top = max(tiers, key=lambda e: int(e["pieces"]))
+            out.append((f"{defs[sid].get('name') or sid} ({top['pieces']} peças)", top.get("mechanics") or {}))
     return out
 
 

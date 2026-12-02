@@ -479,8 +479,8 @@ class SlTableTest(SandboxCase):
                            {"name": "Matador de Lobos", "effect": "x", "active": True,
                             "mechanics": {"advantage": {"when": "contra fera", "counter": "o que não é fera"}}}]
         sheet["inventory"] = {"carried": [{"id": "item_presa", "name": "Presa de Kasaka", "weapon": "adaga", "rank": "C", "qty": 1},
-                                          {"id": "item_brinco", "name": "Brinco", "qty": 1, "mechanics": {"FOR": 3}}],
-                              "equipped": {"orelha": "item_brinco"}}
+                                          {"id": "item_brinco", "name": "Brinco", "qty": 1, "kind": "brincos", "mechanics": {"FOR": 3}}],
+                              "equipped": {"brincos": "item_brinco"}}
         sheet["stats"]["hp"]["current"] = 15
         path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
         goblin = {"id": "npc_goblin", "kind": "npc", "status": "alive", "profile": {"name": "Goblin", "race": "race_humano"},
@@ -521,6 +521,73 @@ class SlTableTest(SandboxCase):
         c.write_now(rel, turn)
         warned = str(apply_turn(Campaign.open("sonda"), tid))
         self.assertIn("LEVEL_UP_HEAL", warned)
+
+    def gear(self, carried, equipped, traits=()):
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        sheet["inventory"] = {"carried": carried, "equipped": equipped}
+        sheet["abilities"]["traits"] = list(traits)
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        return Campaign.open("sonda")
+
+    def test_the_slots_take_only_their_kind(self):
+        """Leva 268 (autor 02/12, 'nem os slots de equipamento bem feitos'): o SL declara os slots do cânone mais mãos e pés
+        (rules/system.json#equipment.slots); o apply recusa slot que não existe, item fora do inventário, tipo que não cabe e
+        o mesmo item em dois slots. O par de adagas são dois itens, um em cada mão."""
+        colar = {"id": "item_colar", "name": "Colar", "qty": 1, "kind": "colar"}
+        adaga = lambda i: {"id": f"item_adaga_{i}", "name": "Adaga", "qty": 1, "weapon": "adaga"}  # noqa: E731
+        ok = self.gear([colar, adaga(1), adaga(2)], {"colar": "item_colar", "arma": "item_adaga_1", "segunda_mao": "item_adaga_2"})
+        self.assertFalse({"SLOT_UNKNOWN", "SLOT_KIND", "SLOT_TWICE", "SLOT_ITEM_MISSING"} & set(validate_campaign(ok).codes()))
+        for equipped, code in (({"orelha": "item_colar"}, "SLOT_UNKNOWN"), ({"anel": "item_colar"}, "SLOT_KIND"),
+                               ({"colar": "item_sumido"}, "SLOT_ITEM_MISSING"),
+                               ({"arma": "item_adaga_1", "segunda_mao": "item_adaga_1"}, "SLOT_TWICE")):
+            self.assertIn(code, validate_campaign(self.gear([colar, adaga(1)], equipped)).codes(), equipped)
+        from engine.universe import get_universe  # o MT não declara slots: o nome do slot segue livre
+        self.assertEqual((get_universe("mushoku_tensei").optional_rules("system").get("equipment") or {}).get("slots"), None)
+
+    def test_the_set_pays_its_top_tier_and_the_dagger_pair_adds_strength(self):
+        """Leva 268 (autor 02/12): a Coroa do Monarca dos Demônios (fanmtl 131, 135) com 2 peças dá todos +5, com 3 todos +10
+        (o degrau é o total, não soma); o conjunto que o Mestre cria grava os degraus na peça (set_effects). O par das Adagas
+        do Rei Demônio (fanmtl 237) soma o mod de FOR no golpe da adaga, por cima da AGI (finesse)."""
+        from engine import combat
+        crown = lambda k, a, b: {"id": f"item_{k}", "name": k, "qty": 1, "kind": k, "set": "coroa_monarca_demonios",  # noqa: E731
+                                 "mechanics": {a: 20, b: 20}}
+        pieces = [crown("brincos", "FOR", "VIT"), crown("colar", "AGI", "INT"), crown("anel", "PER", "INT")]
+        u = self.c.universe
+        two = self.gear(pieces, {"brincos": "item_brincos", "colar": "item_colar"}).character("pc_jin")
+        self.assertEqual(R.effective_attribute(u, two, "FOR")[0], 14 + 20 + 5)
+        self.assertEqual(R.effective_attribute(u, two, "PER")[0], 12 + 5)
+        three = self.gear(pieces, {"brincos": "item_brincos", "colar": "item_colar", "anel": "item_anel"}).character("pc_jin")
+        self.assertEqual(R.effective_attribute(u, three, "PER")[0], 12 + 20 + 10)
+        self.assertIn("Coroa do Monarca dos Demônios (3 peças)", " ".join(R.effective_attribute(u, three, "PER")[1]))
+        own = [{"id": f"item_luva_{i}", "name": "Luva", "qty": 1, "kind": k, "set": "set_lobo", "set_name": "Pele do Lobo",
+                "set_effects": [{"pieces": 2, "mechanics": {"AGI": 1}}]} for i, k in ((1, "luvas"), (2, "botas"))]
+        mine = self.gear(own, {"maos": "item_luva_1", "pes": "item_luva_2"}).character("pc_jin")
+        self.assertEqual(R.effective_attribute(u, mine, "AGI")[0], 13 + 1)
+        dagger = lambda i: {"id": f"item_dk_{i}", "name": "Adaga do Rei Demônio", "qty": 1, "weapon": "adaga", "rank": "S",  # noqa: E731
+                            "set": "adagas_rei_demonio"}
+        goblin = {"id": "npc_goblin", "kind": "npc", "status": "alive", "profile": {"name": "Goblin", "race": "race_humano"},
+                  "monster": {"guild_rank": "E"}, "stats": {"attributes": {}, "hp": {"current": 99, "max": 99}, "ac": 5},
+                  "location": None, "conditions": []}
+        (self.c.root / "entities" / "characters" / "npc_goblin.json").write_text(json.dumps(goblin), encoding="utf-8")
+        one = self.gear([dagger(1), dagger(2)], {"arma": "item_dk_1"})
+        self.assertNotIn("damage_mod_of", combat.run_attack(one, "pc_jin", "npc_goblin", weapon="adaga", rng=lambda n: 15)["line"])
+        pair = self.gear([dagger(1), dagger(2)], {"arma": "item_dk_1", "segunda_mao": "item_dk_2"})
+        line = combat.run_attack(pair, "pc_jin", "npc_goblin", weapon="adaga", rng=lambda n: 15)["line"]
+        self.assertIn("Adagas do Rei Demônio (2 peças): + mod FOR +2 no dano", line)
+        self.assertIn("AGI 13", line)  # a finesse segue: a AGI acerta e fere
+
+    def test_the_system_inventory_weighs_nothing(self):
+        """Leva 268 (fanmtl 19, 21, 27; SL-23 da klein: 66 cristais pesavam 444 kg): o traço jogador_do_sistema do catálogo do SL
+        é dimensional; o item com container nele não pesa, e quem não tem o traço não guarda nele."""
+        stack = {"id": "item_cristal", "name": "Cristal de mana E", "qty": 66, "weight_kg": 6.6}
+        trait = {"id": "jogador_do_sistema", "kind": "dadiva", "name": "Jogador do Sistema", "effect": "x", "source": "x"}
+        warns = lambda c: [w["code"] for w in validate_campaign(c).warnings]  # noqa: E731
+        self.assertIn("OVERLOADED", warns(self.gear([stack], {}, [trait])))
+        kept = self.gear([dict(stack, container="jogador_do_sistema")], {}, [trait])
+        self.assertNotIn("OVERLOADED", warns(kept))
+        self.assertNotIn("CONTAINER_UNKNOWN", validate_campaign(kept).codes())  # o catálogo do SL dá o dimensional_storage
+        self.assertIn("CONTAINER_UNKNOWN", validate_campaign(self.gear([dict(stack, container="jogador_do_sistema")], {})).codes())
 
     def test_the_kill_without_xp_warns(self):
         """DEV-20261201-SL-22 (klein T000068): 11 goblins E mortos na luta simulada e o Jogador sem o xp; o apply avisa com o op

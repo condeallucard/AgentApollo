@@ -31,6 +31,29 @@ EVENT_TYPES = ("social", "combat", "encounter", "travel", "trade", "discovery", 
 TURN_STATUS = ("proposed", "applied", "discarded")
 
 
+def slot_issues(u, ch: dict, carried: list, rep, where: str) -> None:
+    """Os slots que o universo declara (rules/system.json#equipment.slots: slot → tipos que cabem); sem a chave, nada
+    (o MT não declara). Recusa slot que não existe, item que não está no inventário, tipo errado e o mesmo item em dois."""
+    slots = (u.optional_rules("system").get("equipment") or {}).get("slots") or {}
+    if not slots:
+        return
+    by_id = {i.get("id"): i for i in carried if isinstance(i, dict)}
+    seen: set = set()
+    for slot, iid in ((ch.get("inventory") or {}).get("equipped") or {}).items():
+        item = by_id.get(iid)
+        kind = (item or {}).get("kind") or ("arma" if (item or {}).get("weapon") else None)
+        if slot not in slots:
+            rep.error("SLOT_UNKNOWN", f"inventory.equipped.{slot}: o slot não existe; slots: {', '.join(slots)} "
+                                      f"(rules/system.json#equipment.slots)", where)
+        elif item is None:
+            rep.error("SLOT_ITEM_MISSING", f"inventory.equipped.{slot} = {iid}, que não está em inventory.carried", where)
+        elif kind not in (slots[slot] or []):
+            rep.error("SLOT_KIND", f"inventory.equipped.{slot} = {iid} (kind {kind!r}); cabe: {', '.join(slots[slot])} "
+                                   f"(rules/system.json#equipment.slots)", where)
+        if iid in seen:
+            rep.error("SLOT_TWICE", f"{iid} equipado em dois slots: cada item ocupa um (o par de adagas são dois itens)", where)
+        seen.add(iid)
+
 def _rank_ok(c: Campaign, rank) -> bool:
     try:
         c.universe.rank_index(rank)
@@ -373,7 +396,11 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             weight = sum(float(i.get("weight_kg", 0)) * int(i.get("qty", 1)) for i in carried if not i.get("container"))
             cap = R.carry_capacity_kg(u, attrs[u.role("FOR")])
             if weight > cap:
-                rep.warn("OVERLOADED", f"carga {weight:.1f} kg > capacidade {cap:.1f} kg (rules/attributes.json)", where)
+                # a pilha mais pesada vai junto: weight_kg é por unidade (DEV-20261202-SL-23, klein T000073: 66 cristais × 6,6 kg)
+                top = max((i for i in carried if not i.get("container")), key=lambda i: float(i.get("weight_kg", 0)) * int(i.get("qty", 1)))
+                rep.warn("OVERLOADED", f"carga {weight:.1f} kg > capacidade {cap:.1f} kg (rules/attributes.json); a maior: {top.get('id')} "
+                                       f"{int(top.get('qty', 1))} × {float(top.get('weight_kg', 0)):g} kg (weight_kg é por unidade)", where)
+        slot_issues(u, ch, carried, rep, where)
         for tech in ab.get("techniques", []) or []:
             bad, missing = technique_issues(c, tech) if isinstance(tech, dict) else (["técnica é objeto com name"], [])
             if bad:

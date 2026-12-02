@@ -426,6 +426,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
         raise _fail(post)
     if not rep.ok:  # só a narração faltava
         c.discard()
+        rep.warnings = fresh  # o aviso do estado novo chega ao turn add, antes da prosa (DEV-20261202-SL-23: o OVERLOADED de 444 kg)
         raise _fail(rep)
     if dry_run:
         c.discard()

@@ -341,6 +341,9 @@ def name_vocab(c: Campaign) -> tuple[set[str], set[str]]:
                                  for k in ("heritage", "techniques", "traits") for x in ab.get(k) or []))
         # nome com maiúscula no effect do traço: a habilidade que ele traz (Réplica Reforçada, don_asura T000291)
         known |= {w.lower() for x in ab.get("traits") or [] if isinstance(x, dict) for w in NAME.findall(str(x.get("effect") or ""))}
+        # e o nome dentro de item que a ficha carrega (DEV-20261202-SL-23, klein T000073: a licença de Seo Jun, morto)
+        known |= {w.lower() for i in (ch.get("inventory") or {}).get("carried") or [] if isinstance(i, dict)
+                  for w in NAME.findall(str(i.get("name") or ""))}
     for rec in list(c.factions().values()) + [c.load(rel) for rel in c.listdir("world/locations")]:  # apelido de corte, nome popular
         known |= _words(" ".join(_record_names(rec)))  # e o nome de um projeto dela (achado dante_silbern T000146: o império a construir)
     for rec in c.universe.canon().values():

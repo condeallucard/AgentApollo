@@ -22,6 +22,20 @@
     },
     "canon_in_sheet": "o poder de outra obra guarda em abilities.traits[].canon (ou heritage[].canon) a remissão à obra; o que a ficha resumiu e a obra mostra, o GM completa em jogo, só o que a obra mostra"
   },
+  "traits": {
+    "sistema": [
+      {
+        "id": "jogador_do_sistema",
+        "name": "Jogador do Sistema",
+        "kind": "dadiva",
+        "effect": "a janela que só ele vê (status, inventário, missões, loja, nível); o inventário é dimensional: não pesa nem aparece (rules/system.json#equipment.inventory)",
+        "mechanics": {
+          "dimensional_storage": true
+        },
+        "source": "fanmtl 19, 21, 27; autor 02/12"
+      }
+    ]
+  },
   "patron": {
     "source": "SL-RASCUNHO D2, D8, P6, P7 (T-035, autor 29/11)",
     "what": "o Sistema: a interface que escolheu o Jogador, lê o personagem e lhe dá missões, recompensas, loja e nível; é o único patrono do mundo (P6)",
