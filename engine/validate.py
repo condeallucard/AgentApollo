@@ -421,6 +421,8 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
 
 
 TECHNIQUE_FLAGS = ("ignores_parry_below", "ignores_school_ac", "parries_spells", "all_reactions")  # swordsmanship.json#technique_mechanics
+# o que o attack lê de técnica, título ativo e item equipado (leva 264; rules/system.json#starting_skills e #titles do SL)
+NUMBER_MECHANICS = ("damage_halved_below_pct", "bonus_per_10pct_hp_lost")
 
 
 def _validate_engagement(c: Campaign, rep: Report) -> None:
@@ -458,7 +460,7 @@ def technique_issues(c: Campaign, tech: dict) -> tuple[list[str], list[str]]:
         elif k == "limit":
             if not str(v or "").strip():
                 bad.append("limit = texto do limite de uso")
-        elif k not in ("initiative", "speed_band") and k not in u.attributes:
+        elif k not in ("initiative", "speed_band", *NUMBER_MECHANICS) and k not in u.attributes:
             bad.append(f"'{k}' fora do vocabulário ({', '.join(tm['vocabulary'])})")
         elif not isinstance(v, int) or isinstance(v, bool):
             bad.append(f"{k} = inteiro")

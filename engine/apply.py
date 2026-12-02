@@ -651,6 +651,16 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                     and amax == (u.rules("magic").get("mana_categories") or {}).get(cat)
                 if u.maturation_age() is not None and (age is None or age >= u.maturation_age()) and not by_trait and not by_table:
                     rep.error("MANA_LOCKED", f"{rel}: mana máxima não cresce após a maturação ({u.maturation_age()} anos) sem traço registrado (SM §18); a tabela revista se acompanha no valor exato da categoria da ficha")
+            # subir de nível enche PV e o recurso do Jogador (rules/system.json#level_up; leva 264, autor 01/12)
+            st_b, st_a = b.get("stats") or {}, after.get("stats") or {}
+            if before is not None and isinstance(st_b.get("level"), int) and isinstance(st_a.get("level"), int) \
+                    and st_a["level"] > st_b["level"] and (u.optional_rules("system").get("level_up") or {}).get("heals"):
+                low = [f"{k} {p['current']}/{p['max']}" for k, p in (("PV", st_a.get("hp") or {}), (u.resource["label"], st_a.get("mana") or {}))
+                       if isinstance(p.get("current"), int) and isinstance(p.get("max"), int) and p["current"] < p["max"]]
+                if low:
+                    rep.warn("LEVEL_UP_HEAL", f"{rel}: nível {st_b['level']} → {st_a['level']} com {', '.join(low)}: o nível enche PV e "
+                                              f"{u.resource['label']} (op set stats.hp.current e stats.mana.current no máximo, reason nivel:{st_a['level']}); "
+                                              f"o dano depois do nível, no mesmo turno, segue valendo (rules/system.json#level_up)")
             # Santo+ sobe por feito de demonstração; tutor é bônus (SM §36, rules/progression.json#tutor);
             # rank inválido fica para o validador (BAD_RANK)
             santo = u.rank_index(u.rules("progression")["tutor"]["from_rank"])  # o rank do feito de demonstração do universo

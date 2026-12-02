@@ -1,18 +1,80 @@
 {
   "source": "SL-RASCUNHO S8–S14 (decisões do autor, 29/11); dev/demiurgus/solo_leveling/triagem.json T-022, T-023, T-028, T-030, T-031. O Sistema do Jogador: o engine não lê este arquivo, o Mestre o lê por ponteiro (rules/index.json)",
   "principle": "o Sistema dá o que a tabela diz e lê o PC; nunca cria trama nem cota. No modo graça livre não há penalidade nenhuma (SL-RASCUNHO D8, S8); o que puxa história é NPC por vontade própria",
+  "windows": {
+    "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): 'Level up!', 'O inimigo foi eliminado', '[Dica] Você encontrou X, quer pegar?', '[Dica] Adquiriu o título', 'A habilidade foi elevada à forma final', 'Mana insuficiente', 'Há gente com intenção de matar por perto' (fanmtl 22, 23, 25, 62, 207, 226, 227); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
+    "rule": "o Sistema fala sem o jogador pedir sempre que algo aplicado no turno é dele: nível que sobe, inimigo eliminado, item que cai, título, habilidade nova, nível de habilidade, evolução, missão que abre (diária à 0h, emergência, oculta, Job Change no nível 40), aviso de intenção de matar, mana insuficiente, extração possível. A janela sai na prosa no ponto em que acontece (no meio da luta, se foi na luta), com o nome e o número aplicados; persistir antes de narrar: janela de coisa não gravada é mudança só narrada",
+    "never": "janela que explica o porquê do Sistema, que dá conselho ou que antecipa o que vem (#principle)"
+  },
   "status_window": {
     "source": "ANIME S1 (a janela de status do Sistema); SL-RASCUNHO S10, P9, P10",
-    "rule": "o status do Sistema é o atributo do engine (mesmo número): Força (FOR), Vitalidade (VIT), Agilidade (AGI), Inteligência (INT), Percepção (PER), mais o Carisma (CAR) e a Sorte (SOR) do projeto; a janela mostra nível, xp, classe, título, PV, mana e os pontos livres (stats.points.unspent). Ponto se distribui quando o jogador diz, nunca pelo Mestre",
+    "rule": "o status do Sistema é o atributo do engine (mesmo número): Força (FOR), Vitalidade (VIT), Agilidade (AGI), Inteligência (INT), Percepção (PER), mais o Carisma (CAR) e a Sorte (SOR) do projeto; a janela mostra nível, xp, classe, título, PV, mana e os pontos livres (stats.points.unspent). Ponto se distribui quando o jogador diz, nunca pelo Mestre; mais as Habilidades (com o nível) e o Título ativo (e quantos guardados: 'Título: Quem Superou a Adversidade (1 outro)', fanmtl 94)",
     "sheet": "a forma da ficha do Jogador está em rules/progression.json#levels.sheet_shape"
+  },
+  "player_mana": {
+    "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): MP 10 com INT 10 (nível 1), 391 com INT 30 (nível 21), 1.677 com INT 109 (nível 61), fanmtl 20, 35, 121: a INT enche a mana; decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
+    "attribute": "INT",
+    "per_point": 10,
+    "rule": "a mana máxima do Jogador é a da categoria do despertar (rules/magic.json#mana_categories, stats.mana.category) + 10 por ponto de INT acima de stats.attributes_base; a categoria não muda pelo nível. Ponto em INT: op set stats.mana.max no turno, reason sistema:INT (MANA_INT_STALE avisa)",
+    "provisional": true,
+    "provisional_why": "a obra não dá fórmula (cerca de 13 a 15 de MP por INT); medido para 23 dias: INT secundário (~+55) ≈ 580 (A), INT principal (~+220) ≈ 2.230 (acima de S, abaixo do Nacional)"
+  },
+  "level_up": {
+    "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): na Zona de Penalidade do Job Change cada nível o curava inteiro (só dentro da quest o nível não cura, fanmtl 75; o resgate em daddyjim.com, cap. 42–43 do webtoon); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
+    "heals": true,
+    "rule": "cada nível que sobe enche PV e mana do Jogador no mesmo turno (op set stats.hp.current e stats.mana.current no máximo, reason nivel:<n>) e abre a janela 'Subiu de nível!'; o dano que vem depois, no mesmo turno, segue valendo (LEVEL_UP_HEAL avisa)",
+    "except": "a quest que diz que o nível não cura (a do Job Change da obra) vale o que ela diz"
+  },
+  "starting_skills": {
+    "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): a Tenacidade está na primeira janela de status (fanmtl 20), passiva, sem mana; decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
+    "skills": [
+      {
+        "name": "Tenacidade",
+        "effect": "abaixo de 30% do PV máximo, o dano recebido cai à metade",
+        "technique": {
+          "name": "Tenacidade",
+          "level": 1,
+          "effect": "passiva: abaixo de 30% do PV máximo, o dano recebido cai à metade",
+          "mechanics": {
+            "damage_halved_below_pct": 30
+          },
+          "source": "sistema:jogador"
+        }
+      }
+    ],
+    "rule": "o Jogador tem a Tenacidade desde o nível 1, desde que o Sistema chegou (no redespertar também); o attack a aplica sozinho pelo PV do alvo no dano que pousa (PLAYER_SKILL_MISSING avisa a ficha sem ela)",
+    "not_starting": "a Corrida não: na obra ela veio da Zona de Penalidade (fanmtl 18)"
+  },
+  "feat_payment": {
+    "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): a Sede de Sangue veio com a missão de emergência do Hwang Dongsuk (+10 pontos e recuperação, fanmtl 39); o título e as habilidades do Job Change vieram como recompensa especial (fanmtl 89); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
+    "rule": "o feito do Jogador (rules/rewards.json, com o feat_rank) é pago pelo Sistema, em janela, no turno do feito ou na data marcada: habilidade nova nascida do que ele fez (bencao_nova; técnica com source sistema:<feito>), +1 nível ou a evolução de uma habilidade dele (bencao_melhoria, #skills), título (#titles), item do Sistema do rank do feito (#equipment) ou ponto de atributo (atributo). O jogador não pede; o Sistema lê o feito",
+    "never": "janela que explica que aquilo é recompensa de quê (rewards.json#delivery); prêmio que não muda a ficha (REWARD_SHEET_UNCHANGED)"
+  },
+  "skills": {
+    "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): as Artes Avançadas de Adaga nasceram de usar a adaga numa raide e o Golpe Fatal veio no abate final dela (fanmtl 62); a Corrida subiu ao nível 2 pelo uso (fanmtl 62); o Golpe Fatal virou Mutilação no meio da luta com o Rei Formiga, depois de dezenas de golpes no ponto fraco: 'O Golpe Fatal foi elevado à forma final: Mutilação' (fanmtl 226; anime T2 ep. 12, gamerant.com); a Corrida virou Mercúrio (screenrant.com); a habilidade do chefe vem em pedra de runa (Furtividade do Kang Taeshik, Autoridade do Governante do Igris); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
+    "shape": "a habilidade do Sistema é técnica da ficha (abilities.techniques) com level (1, 2 ou 'max'), effect, mechanics no vocabulário do engine e source sistema:<feito>; a forma final troca o name e guarda a anterior em evolved_from",
+    "by_use": "pelo uso, julgado no feito: a luta ou raide que vira feito, em que o Jogador usou muito a mesma arte, arma ou habilidade, paga com a habilidade nascida dela (nova, nível 1) ou com +1 nível dela (1 → 2 → max). Sem contador: o ledger do feito mostra o uso",
+    "evolution": "na max, a forma final sai em janela no meio da próxima luta de rank igual ou acima do Jogador em que ele a usa de novo: o Sistema a eleva ali, e o golpe daquele turno já é o da forma final (op set do name, level max, evolved_from e mechanics mais fortes, reason sistema:evolucao:<habilidade>). Uma evolução por habilidade",
+    "rune_stone": "o chefe que tem habilidade pode largar a pedra de runa dela (#shop.system_drop): usar a pedra dá a habilidade"
+  },
+  "titles": {
+    "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): '[Dica] Adquiriu o título Matador de Lobos' ao matar o último lobisomem da matilha, todos os atributos +40% contra feras (fanmtl 23, 47); Quem Superou a Adversidade, recompensa especial do Job Change, +1% para cada 1% de PV perdido (fanmtl 89, 94); 'os títulos não usados ficam guardados e se trocam a qualquer hora' (fanmtl 94); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
+    "shape": "titles[] da ficha: {name, effect, active, mechanics}; um ativo por vez (TITLES_ACTIVE avisa), troca livre fora do golpe (op set titles[name=...].active). Ganho em janela pelo feito (#feat_payment), reason concedido:<id do Sistema na mesa> (TITLE_UNGRANTED)",
+    "mechanics": "o efeito no vocabulário do engine: advantage {when, counter} (vantagem contra o tipo; no attack e no check com --tecnica \"<título>\"), bonus_per_10pct_hp_lost n (acerto e dano), ou atributo n",
+    "canon_translation": {
+      "matador_de_lobos": "+40% contra feras → advantage {when: 'contra fera', counter: 'o que não é fera'}",
+      "quem_superou_a_adversidade": "+1% a cada 1% de PV perdido → bonus_per_10pct_hp_lost 1"
+    },
+    "never": "título sem efeito (rewards.json#not_reward.titulo_sem_poder)"
   },
   "class": {
     "source": "SL-RASCUNHO S10 (a classe que o Sistema gera pelo personagem, com escolhas) e S12 (a quest de Job Change sob medida)",
     "rule": "a classe é o Sistema lendo o PC: o Mestre monta 2 a 4 opções pelo que a ficha e o ledger mostram (estilo de luta, origem, o que o PC já fez) e o jogador escolhe; nenhuma é imposta",
-    "job_change": "a quest de Job Change é sob medida, tirada da história do PC (S12: o inimigo da vida dele pode ser o chefe dela); abre num marco maior do Jogador (rules/progression.json#milestones.maior) e vale como feito",
+    "job_change": "a janela do Job Change abre sozinha quando o Jogador chega ao nível 40, e ele aceita quando quiser; a quest é sob medida, tirada da história do PC (S12: o inimigo da vida dele pode ser o chefe dela), sem poção nem Loja dentro, e vale como feito; o fim dá a classe (recusável), o título Quem Superou a Adversidade e as habilidades da classe",
     "gives": "a classe dá habilidades do catálogo da classe e o título; atributo nunca, salvo ponto em points.extra com o porquê",
-    "no_number": "o nível em que a obra abre o Job Change não foi conferido: nenhum nível fixo aqui",
-    "rule_provisional": "'2 a 4 opções' é rpg_adaptation; a decisão do autor (S10) só diz que o Sistema dá as escolhas"
+    "rule_provisional": "'2 a 4 opções' é rpg_adaptation; a decisão do autor (S10) só diz que o Sistema dá as escolhas",
+    "unlock_level": 40,
+    "unlock_source": "novel: '[O jogador alcançou o nível necessário.] [A missão de mudança de classe chegou.] Aceita? S/N' no nível 40, sem o jogador pedir (fanmtl 71; beebom.com); a classe oculta se recusa com aviso (fanmtl 88)"
   },
   "daily_quest": {
     "source": "NOVEL cap. 10 (recuperação total, 3 pontos de status, 1 caixa aleatória) e cap. 23 (missão de emergência, 10 pontos); SL-RASCUNHO S8, P5",
@@ -87,12 +149,23 @@
     "emergency_quest": {
       "status_points": 10,
       "rule": "nasce só quando o mundo já pôs o Jogador em perigo de vida (o Sistema lê o perigo, não o cria); nunca por cota do Mestre",
-      "frequency_note": "rara: 1 a 3 vezes numa campanha de 23 dias, pelo que o mundo trouxer"
+      "frequency_note": "rara: 1 a 3 vezes numa campanha de 23 dias, pelo que o mundo trouxer",
+      "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): 'Missão urgente: destrua o inimigo! Há quem ameace a sua vida… Se não cumprir, o coração para' (Hwang Dongsuk, fanmtl 36–39: recuperação, +10 pontos e a Sede de Sangue; Kang Taeshik, fanmtl 54–55: +5 pontos); a intenção de matar de quem não ataca só dá aviso (o Goto, fanmtl 207); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
+      "trigger": "quem tem intenção de matar ataca o Jogador e põe a vida dele em perigo (gente ou monstro); só intenção, sem ataque: a janela de aviso (#windows)",
+      "reward": "recuperação total, os 10 pontos e uma habilidade nascida da luta (#feat_payment, #skills)",
+      "penalty": "o coração para na falha só no modo canônico com a penalidade escolhida na sessão zero (#daily_quest.penalty); no graça livre, nenhuma"
     },
     "penalty": {
       "source": "SL-RASCUNHO S8, P5 (opção de mesa, decisão do autor)",
       "rule": "a penalidade do cânone (a Zona de Penalidade) só existe se a sessão zero a escolheu (adaptation/presets/sessao_zero_sl.json#session_zero.choices.penalidade_da_missao_diaria = 'sim') e só no modo canônico; no graça livre, nunca",
       "default": "nao"
+    },
+    "hidden_quest": {
+      "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): o Jinwoo fez 200 de 100 flexões e 11 de 10 km e a diária virou Missão Oculta: recuperação, todos os atributos +3 e a escolha entre a Caixa Aleatória Abençoada ('o item que o jogador quer') e a Amaldiçoada ('o que o jogador precisa'); a Abençoada deu a Chave do Castelo do Demônio (fanmtl 46); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
+      "trigger": "o Jogador faz a diária em dobro (cada tarefa no dobro) no mesmo dia; uma vez por dia",
+      "reward": "recuperação total; +3 em FOR, VIT, AGI, INT e PER (os cinco do status da obra; CAR e SOR são do projeto e não sobem), em points.extra com reason missao_oculta:<dia>; e a escolha do jogador entre a Caixa Abençoada (ele diz a linha da #daily_quest.reward.box_table; o rank pelo d20 dele) e a Amaldiçoada (o Mestre escolhe a linha pelo que a ficha e o momento pedem; o rank pelo d20 dele, um acima)",
+      "provisional": true,
+      "provisional_why": "a obra não diz se a oculta se repete nem a regra das caixas; 'uma vez por dia' e as duas caixas pela tabela são rpg_adaptation"
     }
   },
   "shop": {
@@ -173,10 +246,10 @@
       "brake": "o laço de comprar com ouro e vender por won se freia pelo mercado (muita peça igual baixa o lance; item sem origem chama a atenção da Associação), nunca por regra que proíba"
     },
     "system_drop": {
-      "source": "SL-RASCUNHO S9 ('drop de monstro às vezes'), S16 (a Sorte no drop); a chance é rpg_adaptation",
+      "source": "SL-RASCUNHO S9 ('drop de monstro às vezes'), S16 (a Sorte no drop); a chance é rpg_adaptation; a obra: o chefe SEMPRE larga itens (Kasaka, Cérbero, Igris, Vulcan, Baran; fanmtl 25, 49, 80, 131, 200), mais bolsa de ouro e material para a Loja; o monstro comum larga às vezes; decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
       "provisional": true,
-      "rule": "o chefe ou o monstro nomeado que o Jogador mata rola o drop do Sistema pelo dado do PC (engine roll, nunca o oráculo): d20 15–19 = um item do Sistema do rank do monstro; o crítico (20, ou a faixa da Sorte, rules/checks.json#critical_by_attribute) = o item um rank acima; abaixo de 15, nada. A massa não rola",
-      "frequency_note": "com um chefe por dia, ~7 drops numa campanha de 23 dias sem Sorte; ~10 com a Sorte no teto"
+      "rule": "o chefe que o Jogador mata ou ajuda a matar sempre larga 1 item do Sistema do rank dele (#equipment, a pedra de runa da habilidade dele se tinha, ou consumível), mais material que se vende à Loja (#shop.sell_to_shop); o d20 do PC (engine roll, nunca o oráculo) melhora: 15–19 = dois itens, o crítico (20 ou a faixa da Sorte, rules/checks.json#critical_by_attribute) = um deles um rank acima. O monstro nomeado que não é chefe rola só o d20: 15–19 um item do rank, crítico um rank acima, abaixo de 15 nada. A massa não rola. Janela: '[Dica] Você encontrou <item>. Pegar?'",
+      "frequency_note": "com um chefe por dia, ~23 a 30 itens numa campanha de 23 dias (antes, ~7)"
     },
     "gold_income": {
       "source": "NOVEL cap. 24 e 29: o saldo de ~112 mil de ouro antes da venda dos molares saiu da dungeon instantânea",
@@ -191,6 +264,24 @@
       },
       "rule": "o ouro sai da dungeon instantânea limpa (a tabela, pelo rank) e da venda de drop à Loja; ouro por abate em portal comum não achado na obra: nenhum. D ≈ 100 mil fecha com os ~112 mil da obra se aquela dungeon era D (não conferido)"
     }
+  },
+  "equipment": {
+    "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): a janela [Item] diz nome, Dificuldade (o rank), Tipo, Ataque +N, atributo (+20 Força no Capacete do Cavaleiro Vermelho S; +10 AGI na Adaga de Baruka A), redução de dano e efeitos (Paralisia, Sangramento de 1% por segundo na Presa de Kasaka C) e o efeito de conjunto (fanmtl 25, 80, 85, 131, 388); o status mostra 'Força 128 (+20)'; decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
+    "weapon": "a arma do Sistema tem rank (campo rank no item, ao lado de weapon): soma o dado extra do rank DELA (rules/combat.json#sword_rank_extra_damage: D 1d8, C 2d8, B 3d8, A 7d8, S 11d8) por cima do dado da arma e do rank da arte; o attack lê sozinho (a equipada desse tipo, senão a melhor que carrega)",
+    "attribute_by_rank": {
+      "E": 1,
+      "D": 2,
+      "C": 3,
+      "B": 5,
+      "A": 10,
+      "S": 20
+    },
+    "attribute_rule": "armadura e acessório do Sistema dão +atributo pelo rank (mechanics {<ATR>: n} no item; vale só equipado em inventory.equipped); armadura soma ac_bonus como qualquer armadura",
+    "attribute_provisional": true,
+    "attribute_why": "S +20 e A +10 da obra; B, C, D e E são a metade a cada degrau, arredondada (sem número na obra)",
+    "effect": "o efeito do item (paralisia, sangramento, +dano contra blindado) vai em effect e o Mestre o aplica como condição do alvo (rules/combat.json#conditions) quando o golpe pousa; conjunto: o efeito escrito no item só vale com as peças equipadas",
+    "window": "[Item: <nome>] · Rank · Tipo · Ataque (o dado do rank) · atributos · efeito, no turno em que cai ou é comprado",
+    "transfer": "consumível do Sistema some na mão de outro, mas dado na boca funciona (fanmtl 62, 122); item permanente se dá (o Orbe a uma sombra, a Espada Longa ao Igris)"
   },
   "instant_dungeon": {
     "source": "SL-RASCUNHO S13 (o Sistema dá, como no cânone); triagem T-030",
@@ -289,6 +380,18 @@
       "frequency_note": "0 a 2 promoções de General a Marechal numa campanha de 23 dias (régua do autor)"
     },
     "summon": "a invocação da sombra nomeada usa o summon_contract do engine (rules/magic.json#summon_contract, de outro arquivo): o cast pede a ficha do invocado (--invocado <id>)"
+  },
+  "summon_seed": {
+    "source": "achado DEV-20261201-SL-18 (klein T000056: com mais mana ainda saía um soldadinho só); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
+    "rule": "a semente de invocação do Jogador (traço que chama criaturas de mana, criado na sessão zero) cresce pela faixa do INT efetivo (rules/attributes.json#scale_bands): quantos ao mesmo tempo, E–D 1, C–B 3, A 10, S para cima tropa (na escala da multidão); a força de cada um é a da faixa abaixo da do INT; cada um custa o que o traço diz por rodada, e a mana do Jogador (#player_mana) diz quanto duram",
+    "by_band": {
+      "Rank E–D (o caçador fraco)": 1,
+      "Rank C–B (o grosso das guildas)": 3,
+      "Rank A (a elite oficial)": 10,
+      "S para cima": "tropa"
+    },
+    "job_change": "no Job Change a semente é opção natural de classe: o caminho das sombras (#shadows), cuja extração passa a valer",
+    "trait_text": "o effect do traço diz a regra (quantos pela faixa e o custo por cabeça), nunca o número de hoje como teto"
   },
   "reawakening": {
     "source": "SL-RASCUNHO S14 (decisão do autor, 29/11); triagem T-031, T-015",

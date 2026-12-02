@@ -260,15 +260,33 @@ def effective_attribute(u: Universe, ch: dict, attr: str) -> tuple[int, list[str
         if bonus:
             value += bonus
             notes.append(f"+{bonus} Touki {touki}")
-    ab = ch.get("abilities") or {}
-    powers = [(t.get("id"), trait_mechanics(u, t)) for t in ab.get("traits", []) or [] if isinstance(t, dict)]
-    powers += [(t.get("name"), technique_mechanics(u, t)) for t in ab.get("techniques", []) or [] if isinstance(t, dict)]
-    for name, mech in powers:
+    for name, mech in powers(u, ch):
         bonus = int(mech.get(attr, 0) or 0)
         if bonus:
             value += bonus
             notes.append(f"{bonus:+d} {name}")
     return value, notes
+
+
+def powers(u: Universe, ch: dict) -> list[tuple[str, dict]]:
+    """(nome, mechanics) de tudo que dá número à ficha: traços, técnicas, o item equipado (inventory.equipped) e o título
+    ativo (titles[] com active: true; rules/system.json#equipment e #titles do SL)."""
+    ab = ch.get("abilities") or {}
+    out = [(t.get("id"), trait_mechanics(u, t)) for t in ab.get("traits", []) or [] if isinstance(t, dict)]
+    out += [(t.get("name"), technique_mechanics(u, t)) for t in ab.get("techniques", []) or [] if isinstance(t, dict)]
+    inv = ch.get("inventory") or {}
+    worn = set((inv.get("equipped") or {}).values())
+    out += [(i.get("name"), i["mechanics"]) for i in inv.get("carried", []) or []
+            if isinstance(i, dict) and i.get("id") in worn and isinstance(i.get("mechanics"), dict)]
+    out += [(t.get("name"), t["mechanics"]) for t in ch.get("titles") or []
+            if isinstance(t, dict) and t.get("active") and isinstance(t.get("mechanics"), dict)]
+    return out
+
+
+def mechanic_total(u: Universe, ch: dict, key: str) -> tuple[int, list[str]]:
+    """A soma de um número de mecânica (ex.: bonus_per_10pct_hp_lost) em tudo de ``powers``, com quem o dá."""
+    found = [(name, int(m.get(key) or 0)) for name, m in powers(u, ch) if isinstance(m.get(key), int) and not isinstance(m.get(key), bool)]
+    return sum(v for _, v in found), [str(n) for n, v in found if v]
 
 
 def technique_mechanics(u: Universe, tech: dict) -> dict:

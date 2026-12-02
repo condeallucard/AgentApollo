@@ -406,11 +406,17 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   A maldição escolhida que desliga a barreira sempre ligada declara
   `mechanics.barrier_off_when: ["dormindo", …]` (condições de `combat.json#conditions`): com o portador numa delas,
   o `attack` não barra. Armadura: item com `"ac_bonus": N` em `inventory.equipped`.
+  Item com `"mechanics": {"FOR": 3}` soma no atributo efetivo só equipado (`inventory.equipped`); a arma
+  com `"rank"` (ao lado de `"weapon"`) soma o dado extra do rank dela no `attack` onde o universo liga
+  (`rules/system.json#equipment` do SL). Título: `titles[]` como `{name, effect, active, mechanics}`;
+  só o `active: true` vale (o de `advantage` por `--tecnica "<título>"`), e no SL um por vez
+  (`TITLES_ACTIVE`). A habilidade do Sistema do SL é técnica com `level` (1, 2, `"max"`) e, na forma
+  final, `evolved_from` (`rules/system.json#skills`).
 - **Técnica** (`abilities.techniques[]`, `swordsmanship.json#technique_mechanics`):
   `{name, rank, effect, mechanics, source}`. `mechanics` só no vocabulário
   que o engine lê (`TECHNIQUE_MECHANICS`): `advantage {when, counter}`
   (Estilo, declarado com `--tecnica` no `check` e no `attack`),
-  `initiative n`, `speed_band n` e deltas de atributo; a técnica do catálogo
+  `initiative n`, `speed_band n`, `damage_halved_below_pct n` (o dano recebido cai à metade abaixo de n% do PV), `bonus_per_10pct_hp_lost n` (acerto e dano a cada 10% de PV perdido) e deltas de atributo; a técnica do catálogo
   do SM §20 traz a mecânica pelo nome. `source` = `tutor:<id>` |
   `marco:<feito>` | `treino:<arte>` | `recompensa:R####` | `criada:<projeto>` |
   `grimorio:<nome>` (do Grimório, gasta 1 marco da arte da entrada) | `copia:<id>` |

@@ -381,6 +381,70 @@ class SlTableTest(SandboxCase):
         self.assertIn("glow:Rank E–D (o caçador fraco):FOR", stale(names[0])[0]["message"])
         self.assertEqual(stale(names[1]), [])
 
+    def test_the_system_pays_skill_title_gear_and_mana(self):
+        """Leva 264 (DEV-20261201-SL-18 e 'o Sistema está raso', autor 01/12): o Jogador começa com a Tenacidade (o dano cai à
+        metade abaixo de 30% do PV), a mana sobe 10 por INT acima da base, um título ativo por vez (o da Adversidade soma no
+        acerto e no dano pelo PV perdido; o de vantagem vale por --tecnica), a arma do Sistema soma o dado do rank dela, o item
+        equipado soma atributo e o nível que sobe enche PV e mana."""
+        from engine import combat
+        from engine.apply import apply_turn
+
+        sys_rules = self.c.universe.rules("system")
+        warns = lambda rep: [w["code"] for w in rep.warnings]  # noqa: E731
+        self.assertIn("PLAYER_SKILL_MISSING", warns(validate_campaign(self.c)))
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        sheet["abilities"]["techniques"].append(sys_rules["starting_skills"]["skills"][0]["technique"])
+        sheet["stats"]["mana"] = {"current": 30, "max": 30, "category": "rank_e"}
+        sheet["stats"]["attributes"]["INT"] += 2
+        sheet["stats"]["points"]["extra"] = 2
+        sheet["titles"] = [{"name": "Quem Superou a Adversidade", "effect": "x", "active": True, "mechanics": {"bonus_per_10pct_hp_lost": 1}},
+                           {"name": "Matador de Lobos", "effect": "x", "active": True,
+                            "mechanics": {"advantage": {"when": "contra fera", "counter": "o que não é fera"}}}]
+        sheet["inventory"] = {"carried": [{"id": "item_presa", "name": "Presa de Kasaka", "weapon": "adaga", "rank": "C", "qty": 1},
+                                          {"id": "item_brinco", "name": "Brinco", "qty": 1, "mechanics": {"FOR": 3}}],
+                              "equipped": {"orelha": "item_brinco"}}
+        sheet["stats"]["hp"]["current"] = 15
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        goblin = {"id": "npc_goblin", "kind": "npc", "status": "alive", "profile": {"name": "Goblin", "race": "race_humano"},
+                  "monster": {"guild_rank": "E"}, "stats": {"attributes": {}, "hp": {"current": 10, "max": 10}, "ac": 5},
+                  "location": None, "conditions": []}
+        (self.c.root / "entities" / "characters" / "npc_goblin.json").write_text(json.dumps(goblin), encoding="utf-8")
+        c = Campaign.open("sonda")
+        rep = validate_campaign(c)
+        self.assertNotIn("PLAYER_SKILL_MISSING", warns(rep))
+        self.assertIn("op set stats.mana.max 50", str(rep.warnings))  # E 30 + 10 × 2 de INT
+        self.assertIn("TITLES_ACTIVE", warns(rep))
+        self.assertEqual(R.effective_attribute(c.universe, c.character("pc_jin"), "FOR")[0], 17)  # o brinco equipado
+
+        line = combat.run_attack(c, "pc_jin", "npc_goblin", weapon="adaga", rng=lambda n: 15)["line"]
+        self.assertIn("Presa de Kasaka (item C): +2d8", line)
+        self.assertIn("15/30 de PV perdido → +5", line)  # 50% perdido: +5 no acerto e no dano
+        combat.run_attack(c, "pc_jin", "npc_goblin", weapon="adaga", tecnica="Matador de Lobos", rng=lambda n: 15)
+        sheet["stats"]["hp"]["current"] = 8  # abaixo de 30%: a Tenacidade parte o golpe ao meio
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        out = combat.run_attack(Campaign.open("sonda"), "npc_goblin", "pc_jin", rng=lambda n: 19)
+        self.assertIn("🛡️ Tenacidade", out["line"])
+        self.assertEqual(out["taken"], out["damage"] // 2)
+
+        (self.c.root / "entities" / "characters" / "npc_goblin.json").unlink()  # a sonda do golpe, sem ficha completa
+        sheet["stats"]["hp"] = {"current": 5, "max": 12}  # o PV derivado da VIT 12 (HP_DERIVED)
+        sheet["stats"]["mana"]["max"] = 50
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        c = Campaign.open("sonda")
+        tid, _ = __import__("engine.turns", fromlist=["new_turn"]).new_turn(c, "abate", "")
+        rel = f"turns/{tid}.json"
+        turn = c.load_copy(rel)
+        turn["intent"] = {**turn["intent"], "type": "combat.attack", "summary": "abate"}
+        turn["resolution"], turn["narrative"] = "abate", "Subiu de nível."
+        file = "entities/characters/pc_jin.json"
+        turn["state_changes"] = [{"by": "rules", "op": "set", "file": file, "path": "stats.xp", "value": 200, "reason": "abate:E:20"},
+                                 {"by": "rules", "op": "set", "file": file, "path": "stats.level", "value": 2, "reason": "nivel:2"},
+                                 {"by": "rules", "op": "inc", "file": file, "path": "stats.points.unspent", "value": 5, "reason": "nivel:2"}]
+        c.write_now(rel, turn)
+        warned = str(apply_turn(Campaign.open("sonda"), tid))
+        self.assertIn("LEVEL_UP_HEAL", warned)
+
     def test_luck_ten_gives_nothing(self):
         """Sorte 10 em toda ficha é sorte nenhuma: crítico só no 20 e nenhuma rerrolagem."""
         pc = self.c.character("pc_jin")

@@ -354,6 +354,22 @@ def _weapon_damage(u, combat: dict, weapon: str, mod: int, sdmg: int, rank: str 
     return dmg_parts, fixed, narrative, prov
 
 
+def _item_extra(u, ch: dict, weapon: str) -> tuple[str, str] | None:
+    """O dado extra do rank do item do Sistema empunhado (rules/system.json#equipment.weapon): a do equipado desse tipo, senão
+    a melhor que carrega; a tabela é a mesma do rank da arte (rules/combat.json#sword_rank_extra_damage)."""
+    if not (u.optional_rules("system").get("equipment") or {}).get("weapon"):
+        return None
+    table = u.rules("combat")["sword_rank_extra_damage"]
+    inv = ch.get("inventory") or {}
+    worn = set((inv.get("equipped") or {}).values())
+    items = [i for i in inv.get("carried", []) or [] if isinstance(i, dict) and i.get("weapon") == weapon and i.get("rank") in table]
+    pick = max(items, key=lambda i: (i.get("id") in worn, u.rank_index(i["rank"])), default=None)
+    extra = table.get(pick["rank"]) if pick else None
+    if not extra or extra in ("0", "narrative"):
+        return None
+    return extra, f"{pick.get('name') or pick.get('id')} (item {pick['rank']})"
+
+
 def max_blow(c: Campaign, ch: dict) -> tuple[int, str] | None:
     """O maior dano de um golpe comum de ``ch``, sem crítico: monstro pela tabela, os outros pela melhor arma que carregam ou
     desarmados (rules/combat.json). None = dano narrativo, a escala decide.
@@ -373,6 +389,7 @@ def max_blow(c: Campaign, ch: dict) -> tuple[int, str] | None:
                                                     weapon == "improvisada" and not mech.get("improvised_keeps_rank"), None)
         if narrative:
             return None
+        parts += [x for x in [_item_extra(u, ch, weapon)] if x and weapon != "improvisada"]
         total = fixed + sum(max(0, top(e)) for e, _ in parts)
         best = max(best or (total, weapon), (total, weapon))
     return best
@@ -529,9 +546,22 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         prov.append(f"{attr} {base}{f' {touki:+d} efetivo' if touki else ''} → mod {mod:+d} (ficha {attacker})")
         if rank:
             prov.append(f"{art}={rank} → {rbonus:+d} (rules/ranks.json#attack_bonus)")
+        per, by = R.mechanic_total(u, att, "bonus_per_10pct_hp_lost")
+        hp_max = int(((att.get("stats") or {}).get("hp") or {}).get("max") or 0)
+        if per and hp_max:  # Quem Superou a Adversidade: quanto menos PV, mais forte (rules/system.json#titles)
+            lost = hp_max - _pool_now(c, turn, attacker, att, "stats.hp.current")
+            k = per * max(0, lost) * 10 // hp_max
+            if k:
+                hit_mod += k
+                sdmg += k
+                prov.append(f"{', '.join(by)}: {lost}/{hp_max} de PV perdido → +{k} no acerto e no dano (mechanics.bonus_per_10pct_hp_lost)")
         dmg_parts, fixed, narrative, more = _weapon_damage(u, combat, weapon, mod, sdmg, rank, art, school, mech, improvised,
                                                            discipline)
         prov += more
+        ix = None if narrative or improvised or discipline else _item_extra(u, att, weapon)
+        if ix:
+            dmg_parts.append(ix)
+            prov.append(f"{ix[1]}: +{ix[0]} do rank do item (rules/system.json#equipment.weapon)")
         if nonlethal and weapon not in BLUNT_WEAPONS:
             mode = _with_dis(mode)
             prov.append(f"não letal com {weapon}: desvantagem (de chapa; rules/combat.json#nonlethal)")
@@ -756,6 +786,12 @@ def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, 
     rtype = outside.damage_type(u, source) if res_t else None
     stage = next((r.get("stage") for r in (res_t or {}).get("resisted") or [] if isinstance(r, dict) and r.get("type") == rtype), None)
     den *= int(res_rule.get("factor_den", 2)) if stage == "resistencia" else 1
+    below, tby = R.mechanic_total(u, tgt, "damage_halved_below_pct")
+    hp_max = int(((tgt.get("stats") or {}).get("hp") or {}).get("max") or 0)
+    hp_cur = _pool_now(c, turn, target, tgt, "stats.hp.current") if below and hp_max else 0
+    tenacity = bool(below and hp_max and not bare and damage and hp_cur * 100 < below * hp_max)
+    if tenacity:  # Tenacidade: abaixo de 30% do PV, o dano recebido cai à metade (rules/system.json#starting_skills)
+        den *= 2
     mul, div = factor[0], factor[1] * den
     taken = 0 if stage == "anulacao" else -(-damage * mul // div) if mul != 1 else damage // div
     if mul != 1 and damage:
@@ -765,6 +801,9 @@ def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, 
                      f"(rules/combat.json#outside_powers.adapts_to_sources)")
     if stage and damage:
         lines.append(f"🧠 {res_t.get('name')}: {stage} a {rtype} → {damage} → {taken} (rules/combat.json#outside_powers.learns_resistance)")
+    if tenacity:
+        lines.append(f"🛡️ {', '.join(tby)}: {target} com PV {hp_cur}/{hp_max}, abaixo de {below}% → o dano cai à metade, "
+                     f"{damage} → {taken} (mechanics.damage_halved_below_pct)")
     out["taken"] = taken
     ids: list[str] = []
     if not turn:

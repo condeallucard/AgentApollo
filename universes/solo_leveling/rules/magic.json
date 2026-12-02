@@ -25,7 +25,7 @@
     "why": "a obra não dá número de mana; C 150 é interpolado e 'monarca' 10000 é o degrau acima do Nacional para Monarcas e Governantes (fora da tabela porque o validate lê todo número dela como categoria)"
   },
   "maturation_age": null,
-  "maturation_source": "SL-RASCUNHO S19, S14: a mana é fixada no despertar (em qualquer idade) e só muda pelo redespertar ou, para o Jogador, pelo Sistema; sem trava de idade (o engine não aplica o MANA_LOCKED)",
+  "maturation_source": "SL-RASCUNHO S19, S14: a mana é fixada no despertar (em qualquer idade) e só muda pelo redespertar ou, para o Jogador, pelo Sistema; sem trava de idade (o engine não aplica o MANA_LOCKED); o Jogador: + 10 por ponto de INT acima da base (rules/system.json#player_mana)",
   "recovery": {
     "source": "rpg_adaptation: as frações do engine (a régua do MT; descanso curto de 1 hora do D&D 5e)",
     "full_sleep": 1.0,

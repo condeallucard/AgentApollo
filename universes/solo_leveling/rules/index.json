@@ -224,6 +224,22 @@
       "see": [
         "rules/progression.json#milestones"
       ]
+    },
+    {
+      "when": "janela do Sistema, pop-up, subiu de nível, habilidade nova, evolução, Mutilação, título, Tenacidade, item caiu, equipamento, drop de chefe, missão oculta, mana do Jogador, soldadinho, semente de invocação",
+      "see": [
+        "rules/system.json#windows",
+        "rules/system.json#feat_payment",
+        "rules/system.json#skills",
+        "rules/system.json#titles",
+        "rules/system.json#starting_skills",
+        "rules/system.json#level_up",
+        "rules/system.json#equipment",
+        "rules/system.json#shop",
+        "rules/system.json#daily_quest",
+        "rules/system.json#player_mana",
+        "rules/system.json#summon_seed"
+      ]
     }
   ]
 }

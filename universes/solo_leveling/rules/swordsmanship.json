@@ -44,7 +44,9 @@
       "initiative": "n: soma na iniciativa",
       "speed_band": "n: sobe n faixas de deslocamento (attributes.json#speed_by_band)",
       "FOR|VIT|AGI|INT|PER|CAR|SOR": "n: soma no atributo efetivo",
-      "limit": "texto: limite de uso que o GM controla"
+      "limit": "texto: limite de uso que o GM controla",
+      "damage_halved_below_pct": "n: abaixo de n% do PV máximo, o dano recebido cai à metade (a Tenacidade, rules/system.json#starting_skills)",
+      "bonus_per_10pct_hp_lost": "n: +n no acerto e no dano a cada 10% de PV perdido (Quem Superou a Adversidade, rules/system.json#titles)"
     },
     "origins": ["tutor", "marco", "treino", "recompensa", "criada", "sistema"],
     "origins_note": "source da técnica: tutor:<id> | marco:<feito> | treino:<arte> | recompensa:R#### | criada:<projeto> | sistema:<o que o Sistema deu> (a habilidade dada pelo Sistema ao Jogador, SL-RASCUNHO S10)"

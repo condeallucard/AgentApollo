@@ -762,6 +762,10 @@ def _style(u, ch: dict, actor: str, tecnica: str) -> tuple[str, dict]:
     tech = next((t for t in (ch.get("abilities") or {}).get("techniques", []) or []
                  if isinstance(t, dict) and R.fold(t.get("name") or "") == R.fold(tecnica)), None)
     mech = R.technique_mechanics(u, tech) if tech else {}
+    if not tech:  # o título ativo com vantagem vale como Estilo (Matador de Lobos contra fera; rules/system.json#titles)
+        tech = next((t for t in ch.get("titles") or [] if isinstance(t, dict) and t.get("active")
+                     and R.fold(t.get("name") or "") == R.fold(tecnica)), None)
+        mech = dict((tech or {}).get("mechanics") or {})
     adv = mech.get("advantage")
     if not isinstance(adv, dict):
         raise EngineError("TECHNIQUE", f"{actor}: '{tecnica}' não é técnica da ficha com mechanics.advantage "

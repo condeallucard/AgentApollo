@@ -102,7 +102,7 @@
       "formula": "mod(AGI) + bonus_escola",
       "source": "rpg_adaptation: a do engine"
     },
-    "mana": "por categoria (rules/magic.json#mana_categories), recurso separado",
+    "mana": "por categoria (rules/magic.json#mana_categories), recurso separado; o Jogador soma 10 por ponto de INT acima da base (rules/system.json#player_mana)",
     "carry_capacity_kg": {
       "per_point_of": "FOR",
       "kg_per_point": 7,

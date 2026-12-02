@@ -18,6 +18,7 @@ refazer o apply não rerrola, e quem audita refaz pela semente.
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import random
 import re
@@ -569,7 +570,33 @@ def check_levels(c: Campaign, ch: dict, rep: Report, where: str) -> None:
         if over:
             rep.error("ATTRIBUTE_CEILING", f"{', '.join(over)} acima do teto {top} (rules/attributes.json#ceiling: "
                                            f"{ceiling.get('rule', '')})", where)
-    glow = u.optional_rules("system").get("glow_up") or {}
+    system = u.optional_rules("system")
+    player = bool(levels and "level" in stats and ch.get("kind") == "pc")
+    pm = system.get("player_mana") or {}
+    pool = stats.get("mana") or {}
+    base_attr = (stats.get("attributes_base") or {}).get(pm.get("attribute"))
+    if pm and player and isinstance(base_attr, int) and isinstance(pool.get("max"), int):  # leva 264, autor 01/12
+        cat = (u.rules("magic").get("mana_categories") or {}).get(pool.get("category"))
+        # shortcut: o INT cru da ficha, sem o +INT de item; se o autor quiser o item no recurso, somar R.effective_attribute aqui
+        due = int(cat) + int(pm["per_point"]) * (int(attrs.get(pm["attribute"], base_attr)) - base_attr) if isinstance(cat, int) else None
+        if due is not None and pool["max"] != due:
+            rep.warn("MANA_INT_STALE", f"{u.resource['label']} máxima {pool['max']}, e a do Jogador é {due} ({pool.get('category')} "
+                                       f"{cat} + {pm['per_point']} × {pm['attribute']} acima da base): op set stats.mana.max {due}, "
+                                       f"reason sistema:{pm['attribute']} (rules/system.json#player_mana)", where)
+    if player:
+        from .rules import fold as R_fold  # local, como o glow up abaixo
+
+        have = {R_fold(t.get("name") or "") for t in (ch.get("abilities") or {}).get("techniques", []) or [] if isinstance(t, dict)}
+        for sk in system.get("starting_skills", {}).get("skills", []) or []:
+            if R_fold(sk["name"]) not in have:
+                rep.warn("PLAYER_SKILL_MISSING", f"o Jogador começa com '{sk['name']}' ({sk['effect']}): op append "
+                                                 f"abilities.techniques {json.dumps(sk['technique'], ensure_ascii=False)} "
+                                                 f"(rules/system.json#starting_skills)", where)
+        active = [t.get("name") for t in ch.get("titles") or [] if isinstance(t, dict) and t.get("active")]
+        if len(active) > 1:
+            rep.warn("TITLES_ACTIVE", f"títulos ativos: {', '.join(map(str, active))}; vale um por vez, os outros ficam "
+                                      f"guardados (op set titles[...].active false; rules/system.json#titles)", where)
+    glow = system.get("glow_up") or {}
     if glow and levels and "level" in stats and ch.get("kind") == "pc":  # o glow up do Jogador (leva 245, autor 30/11)
         from . import rules as R
 
