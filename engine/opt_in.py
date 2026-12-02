@@ -164,7 +164,9 @@ def daily_tables(c: Campaign, start_abs: int, end_abs: int, report: list) -> Non
             if day in have:
                 continue
             rng = seeded(c.meta.get("id"), t["id"], day)
-            n = _roll(t["count"], rng)
+            n = max(0, _roll(t["count"], rng))
+            if not n:  # a tabela rara (o IPO: 1d10-9) não lança nada no dia
+                continue
             weights = t["weights"]
             got: dict[str, int] = {}
             for k in range(n):

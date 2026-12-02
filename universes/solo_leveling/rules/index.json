@@ -78,7 +78,7 @@
       ]
     },
     {
-      "when": "investir, render dinheiro, alugar imóvel para inquilino, senhorio, ações, bolsa, emprestar a juros",
+      "when": "investir, render dinheiro, alugar imóvel para inquilino, senhorio, ações, dividendo, fundo, FII, bolsa, financeira, agiota, emprestar a juros, imóvel barato, officetel, IPO, abrir capital, porte da guilda, abrir negócio, bar, loja, empresa própria, financiar, financiamento, comprar a prazo, parcela",
       "see": [
         "rules/economy.json#investments"
       ]

@@ -439,7 +439,6 @@ class SlTableTest(SandboxCase):
         self.assertTrue(sys_rules["hidden_quest"]["replaces_daily"].startswith("true"))
         self.assertEqual(sys_rules["reward"]["rank_cap"], "S")
         self.assertIn("mais um item", sys_rules["reward"]["rank_overflow"])
-        self.assertIn("calote", self.c.universe.rules("economy")["investments"]["pieces"]["emprestimo"]["never"])
         path = self.c.root / "entities" / "characters" / "pc_jin.json"
         sheet = json.loads(path.read_text(encoding="utf-8"))
         sheet["stats"]["mana"] = {"current": 142, "max": 142, "category": "rank_e"}
@@ -685,6 +684,32 @@ class SlTableTest(SandboxCase):
             (self.c.root / "entities" / "characters" / "npc_goblin.json").read_text(encoding="utf-8"), encoding="utf-8")
         self.assertIn("abate:E:1", xp_unpaid(Campaign.open("sonda"), Campaign.open("sonda").load(f"turns/{tid}.json")))
 
+    def test_the_money_runs_on_the_pcs_clock(self):
+        """Leva 270 (DEV-20261202-SL-30, autor 02/12: 'ano é mais de 10 campanhas'): o que o PC aplica rende por semana, cada
+        tabela tem a média que diz, a financeira roda a 20% a cada 3 dias com a perda só em número, e o imóvel começa no
+        officetel do KB; o oráculo não decide dividendo nem rendimento (ORACLE_IS_RULE)."""
+        inv = self.c.universe.rules("economy")["investments"]
+        for name, piece in inv["pieces"].items():
+            rows = piece["weekly_table"]
+            self.assertEqual([r["range"][0] for r in rows][0], 1, name)
+            self.assertEqual(rows[-1]["range"][1], 20, name)
+            mean = sum((r["range"][1] - r["range"][0] + 1) * r["change_pct"] for r in rows) / 20
+            self.assertAlmostEqual(mean, piece["mean_pct"], places=2, msg=name)
+        rows = inv["ipo"]["first_week_table"]  # o IPO: a 1ª semana da cota
+        self.assertAlmostEqual(sum((r["range"][1] - r["range"][0] + 1) * r["change_pct"] for r in rows) / 20,
+                               inv["ipo"]["mean_pct"], places=2)
+        self.assertIn("negocio", inv["pieces"])
+        self.assertIn("40%", inv["financiamento"]["limit"])
+        self.assertIn("20%", inv["financeira"]["rule"])
+        self.assertIn("sem cena", inv["financeira"]["loss"])
+        self.assertIn("taxa anual", inv["never"])
+        self.assertEqual(self.c.universe.rules("economy")["items"]["officetel_seul"]["base"], 308000000)
+        why = "a faixa vem do que se sabe da guilda e da obra"
+        self.assertEqual(R.oracle_misuse(self.c.universe, "As guildas pagam dividendo aos acionistas?", why)[0], "ORACLE_IS_RULE")
+        self.assertIsNone(R.oracle_misuse(self.c.universe, "A Guilda dos Caçadores é listada na bolsa?", why))
+        from engine.universe import get_universe  # o MT não tem a tabela: o rio que rende peixe é do oráculo
+        self.assertIsNone(R.oracle_misuse(get_universe("mushoku_tensei"), "O rio rende peixe nesta época?", why))
+
     def test_luck_ten_gives_nothing(self):
         """Sorte 10 em toda ficha é sorte nenhuma: crítico só no 20 e nenhuma rerrolagem."""
         pc = self.c.character("pc_jin")
@@ -695,9 +720,20 @@ class SlTableTest(SandboxCase):
         """T-011: a lista de portais existe antes de o PC olhar (o board do dia de hoje)."""
         report: list = []
         opt_in.daily_tables(self.c, self.c.today(), self.c.today(), report)
-        self.assertEqual(len(report), 1)
-        n = int(re.search(r": (\d+) novos", report[0]).group(1))
-        self.assertTrue(20 <= n <= 40, report[0])  # Seul: 20–40 por dia (T-011)
+        seoul = [line for line in report if "portais de Seul" in line]
+        self.assertEqual(len(seoul), 1)
+        n = int(re.search(r": (\d+) novos", seoul[0]).group(1))
+        self.assertTrue(20 <= n <= 40, seoul[0])  # Seul: 20–40 por dia (T-011)
+
+    def test_the_rare_table_skips_the_empty_day(self):
+        """Leva 270: o IPO (1d10-9) cai em ~1 dia de 10; o dia sem nada não lança linha nem relatório."""
+        report: list = []
+        today = self.c.today()
+        opt_in.daily_tables(self.c, today - 29, today, report)
+        ipo = [line for line in report if "IPOs" in line]
+        self.assertTrue(1 <= len(ipo) <= 9, report)  # 30 dias: nunca todo dia, quase nunca nenhum (semente fixa)
+        board = self.c.load_copy("world/board.json", {})
+        self.assertEqual(len({r["day"] for r in board.get("ipo_seul", [])}), len(ipo))
 
     def test_the_system_is_a_checked_patron_of_a_native(self):
         """P-SL-14: o Jogador é nativo e tem o Sistema como patrono; o config.patron dele é conferido como o do reencarnado

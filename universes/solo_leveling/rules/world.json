@@ -21,6 +21,16 @@
       "weights": {"E": 45, "D": 30, "C": 15, "B": 7, "A": 3},
       "keep_days": 7,
       "note": "o celular lista a qualquer hora (engine board); a categoria é o rank medido pela Associação (aparente); só vira lugar o portal em que alguém com ficha mexe (rules/portals.json#place). 20–40 por dia: ~690 em 23 dias, ~21 A e ~48 B"
+    },
+    {
+      "source": "decisão do autor 2026-12-02 (pop-up da leva 270: 'cadê o IPO'; a guilda média faz IPO, ~1 a cada 10 dias)",
+      "id": "ipo_seul",
+      "label": "IPOs da bolsa de Seul",
+      "prefix": "IPO",
+      "count": "1d10-9",
+      "weights": {"guilda_media": 3, "empresa": 1},
+      "keep_days": 10,
+      "note": "~1 a cada 10 dias (2 a 3 em 23 dias); o Mestre dá o nome quando a notícia chega ao PC; a regra: rules/economy.json#investments.ipo"
     }
   ],
   "recurring": [

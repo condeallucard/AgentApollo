@@ -312,6 +312,24 @@
       ],
       "base": 12500000,
       "source": "SEUL: o depósito do one-room, 5–20 mi, à vista na entrada e devolvido na saída"
+    },
+    "officetel_seul": {
+      "category": "imovel",
+      "range": [
+        308000000,
+        308000000
+      ],
+      "base": 308000000,
+      "source": "SEUL: KB Real Estate, média de venda do officetel em Seul, junho de 2026 (308,72 mi; asiae.co.kr 28/06/2026, fnnews 26/01/2026)"
+    },
+    "one_room_predio_velho": {
+      "category": "imovel",
+      "range": [
+        120000000,
+        180000000
+      ],
+      "base": 150000000,
+      "source": "rpg_adaptation (provisional): one-room em prédio velho de bairro como Sillim, abaixo do officetel médio do KB; sem fonte de bairro"
     }
   },
   "acquisitions": {
@@ -426,47 +444,122 @@
   },
   "coins_source": "SEUL: numbeo.com e wageindicator.org (as âncoras de preço do UNKNOWN_ITEM; nenhuma é ouro do Sistema); NOVEL cap. 24 (a diária)",
   "investments": {
-    "source": "achado DEV-20261202-SL-24 (klein_orleans T000077: 'esse dinheiro eu posso fazer o que para ganhar mais? ações, imóveis, aluguéis?'); decisão do autor 2026-12-02 (pop-up da leva 269): as três peças, sem calote e sem nada que vire trama ou side quest. Pedido medido: klein 1, don_asura ~4 em 297 turnos, giraud_ashton ~3 em 72",
-    "principle": "renda do dinheiro parado: um número que cai na ficha pela agenda, nunca cena, NPC novo, cobrança nem trama; o Mestre não cria evento para mexer nela",
-    "provisional": true,
-    "provisional_why": "a obra não dá rendimento; o aluguel sai dos preços de #items e o resto é rpg_adaptation medido para 23 dias (3 semanas): o apartamento médio de Seul (1,64 bi) rende 2,07 mi; 100 mi em ações variam ~±15% (desvio de ~9% por semana, média zero)",
-    "pieces": {
-      "senhorio": {
-        "rule": "o PC compra o imóvel (#acquisitions, #orders) e o põe para alugar: o aluguel de cada semana é um agendado de 7 em 7 dias que credita o PC (op inc money.copper, reason renda:senhorio:<imóvel>), a partir da semana seguinte à compra; o inquilino é texto, sem ficha",
-        "weekly": "residencial: o aluguel da tabela (#items aluguel_*; o apartamento de 3 quartos, 690 mil); prédio comercial: 4% do preço por ano ÷ 52 (o de Gangnam de 28 bi: ~21,5 mi por semana)",
-        "weekly_source": "SEUL: o yield de escritório de Seul fica perto de 4% ao ano (CBRE, 2024–2025); residencial pelo #items",
-        "vacancy": "1d20 do PC no dia do agendado: 1–2 (10%), a semana fica sem inquilino e não credita; nada além disso"
+    "source": "achados DEV-20261202-SL-24 e SL-30 (klein_orleans T000077, T000084–T000085: 'o sistema tá raso', 'o mestre não falou em dividendos', 'empréstimo a 20% ao ANO: ano é mais de 10 campanhas'); decisões do autor 2026-12-02 (pop-ups das levas 269 e 270): escala do PC moderada, a financeira a 20% a cada 3 dias com a perda só em número, imóvel barato (officetel, prédio velho, quadra de portal), nada que vire trama",
+    "principle": "o dinheiro do PC roda na escala da campanha (dias e semanas), nunca em taxa anual: ano é mais de 10 campanhas. O mundo segue com a dele (o banco a 3% ao ano, a lei de 20% ao ano, o salário por mês) para os NPCs e como cor; o que o PC aplica rende por esta tabela. Renda é número que cai na ficha pela agenda: nunca cena, NPC novo, cobrança ou trama, e o Mestre não cria evento para mexer nela",
+    "pc_scale": {
+      "source": "decisão do autor 2026-12-02 (pop-up da leva 270, 'Moderada')",
+      "provisional": true,
+      "measured": "em 23 dias (3 semanas): ação de crescimento ~+6% com risco, pagadora ~+4%, fundo de índice ~+3%, FII ~+3%, imóvel o aluguel + ~1%; a financeira ~12 mi com ~20 mi girando. Raide segue o grosso da renda (o saque C de ~300 mi bruto, #raid_haul)"
+    },
+    "procedure": "cada posição é um item no inventário, sem peso: {id, name, qty: 1, weight_kg: 0, value_copper: <valor em won>, tags: ['investimento', '<peça>']} (a peça: acao_crescimento, acao_pagadora, fundo_indice, fii, imovel, negocio). Comprar debita o valor (o imóvel pela #orders); vender credita o value_copper do dia menos o #sale_tax. Toda semana, desde a compra, um agendado: 1d20 do PC (engine roll, --why a peça) por posição, op set value_copper pela tabela da peça e o rendimento da peça por op inc money.copper, reason renda:<peça>:<id>",
+    "class_rule": "a classe do papel e o capital aberto saem do porte (#investments.porte): a grande tem capital aberto e paga dividendo (acao_pagadora); a média e a pequena são fechadas até o IPO (#investments.ipo) e, depois dele, são de crescimento (acao_crescimento). decisão do autor 2026-12-02 (pop-up da leva 270: 'todas elas têm capital aberto? cadê o IPO'; grande aberta, média faz IPO, a guilda do PC por porte); nunca do oráculo (ORACLE_IS_RULE)",
+    "porte": {
+      "source": "decisão do autor 2026-12-02 (pop-up da leva 270: 'todas elas têm capital aberto? cadê o IPO'; grande aberta, média faz IPO, a guilda do PC por porte)",
+      "provisional": true,
+      "provisional_why": "a obra não dá valor de guilda nem critério de porte; números do projeto",
+      "grande": {
+        "rule": "as do topo do cânone (a Guilda dos Caçadores, a Tigre Branco, a Yujin Construção) e quem tem 50+ caçadores e raide A+ toda semana",
+        "value_copper": 500000000000
       },
-      "acoes": {
-        "rule": "o PC compra participação em guilda listada ou empresa (a ordem debita o valor) e a posição fica no inventário como papel, sem peso: {id, name: 'Ações da <guilda>', qty: 1, weight_kg: 0, value_copper: <valor em won>, tags: ['acoes']}; toda semana um agendado rola 1d20 do PC e muda o value_copper pela tabela (op set, reason renda:acoes:<id>); vender devolve o valor do dia, menos a taxa de #sale_tax",
+      "media": {
+        "rule": "10+ caçadores com raide C+ toda semana",
+        "value_copper": 50000000000
+      },
+      "pequena": {
+        "rule": "o resto",
+        "value_copper": 5000000000
+      }
+    },
+    "ipo": {
+      "source": "decisão do autor 2026-12-02 (pop-up da leva 270: 'todas elas têm capital aberto? cadê o IPO'; grande aberta, média faz IPO, a guilda do PC por porte)",
+      "provisional": true,
+      "world": "o tick do mundo lança o IPO de guilda média ou empresa (rules/world.json#daily_tables, ipo_seul: ~1 a cada 10 dias, 2 a 3 numa campanha de 23 dias); o Mestre dá o nome (curto, ficha do mundo) quando a notícia chega ao PC pela mídia. O PC subscreve até 1d6 × 100 mi no preço de lançamento",
+      "first_week": "a 1ª semana da cota rola esta tabela no lugar da do acao_crescimento; depois, a dele",
+      "first_week_table": [
+        {
+          "range": [
+            1,
+            1
+          ],
+          "change_pct": -20
+        },
+        {
+          "range": [
+            2,
+            4
+          ],
+          "change_pct": -10
+        },
+        {
+          "range": [
+            5,
+            8
+          ],
+          "change_pct": 0
+        },
+        {
+          "range": [
+            9,
+            12
+          ],
+          "change_pct": 10
+        },
+        {
+          "range": [
+            13,
+            16
+          ],
+          "change_pct": 25
+        },
+        {
+          "range": [
+            17,
+            19
+          ],
+          "change_pct": 45
+        },
+        {
+          "range": [
+            20,
+            20
+          ],
+          "change_pct": 60
+        }
+      ],
+      "mean_pct": 14.25,
+      "pc_guild": "a guilda que o PC fundou pode abrir capital quando chega ao porte médio (#investments.porte, pelo estado gravado: membros e raides): vende até 30% e recebe essa parte do value_copper do porte por op inc money.copper, reason renda:ipo:<guilda>, sem perder o controle; a parte dele vira posição acao_crescimento no inventário"
+    },
+    "pieces": {
+      "acao_crescimento": {
+        "what": "guilda média ou recém-listada e empresa nova: não paga dividendo e reinveste; a cota sobe mais e arrisca mais",
         "weekly_table": [
           {
             "range": [
               1,
               1
             ],
-            "change_pct": -20
+            "change_pct": -15
           },
           {
             "range": [
               2,
               4
             ],
-            "change_pct": -10
+            "change_pct": -8
           },
           {
             "range": [
               5,
               8
             ],
-            "change_pct": -5
+            "change_pct": -2
           },
           {
             "range": [
               9,
               12
             ],
-            "change_pct": 0
+            "change_pct": 2
           },
           {
             "range": [
@@ -480,23 +573,308 @@
               17,
               19
             ],
-            "change_pct": 10
+            "change_pct": 12
           },
           {
             "range": [
               20,
               20
             ],
-            "change_pct": 20
+            "change_pct": 25
           }
         ],
-        "world": "o que o mundo JÁ fez e está gravado move o papel uma vez, junto com o dado da semana: a ruptura na área da empresa −30%, a raide grande da guilda no noticiário +30%; nunca evento posto para mexer na ação"
+        "mean_pct": 2.1
       },
-      "emprestimo": {
-        "rule": "o PC empresta a um NPC que pede ou aceita (papel NPC); os juros e o prazo saem da conversa (o teto legal da Coreia é 20% ao ano; o agiota cobra mais); cada parcela é um agendado que credita o PC na data. Sem calote, sem atraso e sem cobrança: o NPC paga como combinou",
-        "never": "calote, atraso, fuga do devedor ou cobrança virando cena (decisão do autor 2026-12-02: vira side quest)"
+      "acao_pagadora": {
+        "what": "guilda grande e empresa madura (as do topo do cânone: a Guilda dos Caçadores, a Tigre Branco, a Yujin Construção; e toda guilda ou empresa do mesmo porte na ficha do mundo): paga dividendo toda semana e a cota anda pouco",
+        "dividend_pct_week": 1,
+        "weekly_table": [
+          {
+            "range": [
+              1,
+              1
+            ],
+            "change_pct": -8
+          },
+          {
+            "range": [
+              2,
+              4
+            ],
+            "change_pct": -4
+          },
+          {
+            "range": [
+              5,
+              8
+            ],
+            "change_pct": -1
+          },
+          {
+            "range": [
+              9,
+              12
+            ],
+            "change_pct": 1
+          },
+          {
+            "range": [
+              13,
+              16
+            ],
+            "change_pct": 2
+          },
+          {
+            "range": [
+              17,
+              19
+            ],
+            "change_pct": 4
+          },
+          {
+            "range": [
+              20,
+              20
+            ],
+            "change_pct": 8
+          }
+        ],
+        "mean_pct": 0.4
       },
-      "revenda": "comprar e vender coisas já sai pelos preços de #items e pelo #sale_tax: nenhuma regra a mais"
+      "fundo_indice": {
+        "what": "a cesta da bolsa (guildas e empresas juntas): o risco se dilui",
+        "weekly_table": [
+          {
+            "range": [
+              1,
+              1
+            ],
+            "change_pct": -6
+          },
+          {
+            "range": [
+              2,
+              4
+            ],
+            "change_pct": -3
+          },
+          {
+            "range": [
+              5,
+              8
+            ],
+            "change_pct": 0.5
+          },
+          {
+            "range": [
+              9,
+              12
+            ],
+            "change_pct": 1.5
+          },
+          {
+            "range": [
+              13,
+              16
+            ],
+            "change_pct": 2
+          },
+          {
+            "range": [
+              17,
+              19
+            ],
+            "change_pct": 4
+          },
+          {
+            "range": [
+              20,
+              20
+            ],
+            "change_pct": 6
+          }
+        ],
+        "mean_pct": 0.95
+      },
+      "fii": {
+        "what": "fundo imobiliário: cotas de prédios alugados; paga o rendimento toda semana",
+        "dividend_pct_week": 1,
+        "weekly_table": [
+          {
+            "range": [
+              1,
+              1
+            ],
+            "change_pct": -4
+          },
+          {
+            "range": [
+              2,
+              4
+            ],
+            "change_pct": -2
+          },
+          {
+            "range": [
+              5,
+              16
+            ],
+            "change_pct": 0
+          },
+          {
+            "range": [
+              17,
+              19
+            ],
+            "change_pct": 2
+          },
+          {
+            "range": [
+              20,
+              20
+            ],
+            "change_pct": 4
+          }
+        ],
+        "mean_pct": 0
+      },
+      "imovel": {
+        "what": "o imóvel do PC posto para alugar (#items: officetel_seul, one_room_predio_velho, apartamento_*, predio_comercial_gangnam)",
+        "rent": "o aluguel da semana pela tabela: officetel e one-room novo #items.aluguel_one_room_semana base (310 mil), prédio velho o mínimo dela (160 mil), apartamento #items.aluguel_apartamento_3q_semana, prédio comercial 0,4% do preço por semana",
+        "vacancy": "no mesmo d20: 1–2, a semana fica sem inquilino e não credita",
+        "weekly_table": [
+          {
+            "range": [
+              1,
+              1
+            ],
+            "change_pct": -3
+          },
+          {
+            "range": [
+              2,
+              4
+            ],
+            "change_pct": -1
+          },
+          {
+            "range": [
+              5,
+              12
+            ],
+            "change_pct": 0
+          },
+          {
+            "range": [
+              13,
+              16
+            ],
+            "change_pct": 1
+          },
+          {
+            "range": [
+              17,
+              19
+            ],
+            "change_pct": 2
+          },
+          {
+            "range": [
+              20,
+              20
+            ],
+            "change_pct": 3
+          }
+        ],
+        "mean_pct": 0.35,
+        "portal_block": "imóvel na quadra de uma ruptura gravada vende com 30–50% de desconto (1d3: 30, 40, 50) enquanto o portal está aberto; quando ele é fechado ou limpo, o value_copper volta ao preço da tabela no agendado seguinte"
+      },
+      "negocio": {
+        "source": "varredura do Demiurgus na leva 270 (autor 02/12: 'faz o negócio de verdade, sem deixar o sistema raso'), escala do PC; a margem de pequeno negócio coreano (~10–20% ao ano) não serve ao PC: a régua é o rendimento por semana visível numa campanha de 23 dias",
+        "provisional": true,
+        "what": "o negócio que o PC abre (bar, restaurante, loja de equipamento, transportadora, empresa de serviço a caçadores): o capital é o ponto (comprado pela #orders ou alugado pela #rent) mais a montagem (≥ 50 mi, pelo que o PC declara gastar)",
+        "run": "quem toca: o PC ou um gerente contratado por semana (#income_per_week.salario_medio_liquido, texto, sem ficha, debitado no mesmo agendado). Sem gerente e sem o PC presente na semana, o d20 rola com -4",
+        "pays": "lucro: a tabela dá o % do capital creditado por op inc money.copper, reason renda:negocio:<id>; o value_copper do negócio não muda pela tabela (muda se o ponto mudar: #imovel.portal_block)",
+        "weekly_table": [
+          {
+            "range": [
+              1,
+              1
+            ],
+            "change_pct": -2
+          },
+          {
+            "range": [
+              2,
+              4
+            ],
+            "change_pct": 0
+          },
+          {
+            "range": [
+              5,
+              12
+            ],
+            "change_pct": 1.5
+          },
+          {
+            "range": [
+              13,
+              16
+            ],
+            "change_pct": 2.5
+          },
+          {
+            "range": [
+              17,
+              19
+            ],
+            "change_pct": 3.5
+          },
+          {
+            "range": [
+              20,
+              20
+            ],
+            "change_pct": 5
+          }
+        ],
+        "mean_pct": 1.775,
+        "fame": "o negócio de um caçador de nome atrai cliente: com fama por nome do PC (world/fame.json#names) na faixa de alcance do bairro ou acima, +2 no d20"
+      }
+    },
+    "world_moves": {
+      "rule": "o que o mundo JÁ fez e está gravado (evento, fato, notícia no _public) move o papel ligado a ele uma vez, somado ao d20 da semana seguinte; nunca evento posto para mexer no papel",
+      "moves": {
+        "raide_grande_no_noticiario": "+5 a +15% (1d3 × 5) na guilda",
+        "morte_de_cacador_importante": "−10 a −20% (1d2 × 10) na guilda dele",
+        "ruptura_na_area": "−10 a −30% (1d3 × 10) na guilda responsável e nos imóveis da quadra (o #pieces.imovel.portal_block)",
+        "rank_s_entra": "+20% na guilda que o contrata",
+        "rank_s_sai": "−20% na guilda que ele deixa",
+        "escandalo": "−15% na empresa",
+        "contrato_com_governo_ou_empresa": "+10% na empresa"
+      }
+    },
+    "financeira": {
+      "source": "decisão do autor 2026-12-02 (pop-up da leva 270): 20% a cada 3 dias e a perda só em número",
+      "provisional": true,
+      "rule": "o PC abre a financeira (empréstimo a caçador E/F endividado, à margem da lei de 20% ao ano, que é do mundo e não vira cena). A cada 3 dias um agendado: 1d4 clientes, cada um pede 1d6 mi (o PC empresta até o que tem em caixa); cada empréstimo volta em 3 dias com 20%, op inc money.copper, reason renda:financeira:<dia>. Os clientes são texto, sem ficha",
+      "loss": "1d20 por empréstimo na volta: 1 (5%), o devedor some (morreu num portal, fugiu) e o principal se perde; só o número cai na ficha, sem cena, cobrança nem trama",
+      "measured": "~12 mi em 23 dias com ~20 mi girando (1d4 × 1d6 mi ≈ 8,75 mi por ciclo, 7 ciclos, 5% de perda)"
+    },
+    "revenda": "comprar e vender coisas já sai pelos preços de #items e pelo #sale_tax: nenhuma regra a mais",
+    "never": "taxa anual como rendimento do PC (o juro anual do banco só no que o PC deve: #financiamento); o oráculo decidir se um papel paga ou quanto rende (é desta tabela: ORACLE_IS_RULE); prosa que julga a escolha do PC (o 'cassino com logotipo', a notícia do caçador que morreu pagando agiota posta como aviso): a prosa mostra o número e o mundo",
+    "financiamento": {
+      "source": "varredura do Demiurgus na leva 270 (autor 02/12: 'faz o negócio de verdade, sem deixar o sistema raso'), escala do PC; a entrada e o limite pela renda: LTV e DSR da regulação coreana (DSR 40%, fsc.go.kr); o juro do banco é do mundo",
+      "provisional": true,
+      "rule": "o banco financia imóvel e carro de #items: entrada mínima 30% à vista, o resto em parcelas semanais (o agendado de 7 em 7 dias que debita o PC, como o #rent); a parcela é o principal ÷ 52 semanas × anos do prazo (imóvel 30 anos, carro 5) mais o juro do mundo (4% ao ano ÷ 52) sobre o saldo. Numa campanha de 23 dias, 3 parcelas: o PC compra o bem agora e paga pouco dele",
+      "limit": "a parcela até 40% da renda semanal comprovada: o contrato semanal gravado (#contracts.semanal), a soma das rendas (reason renda:*) dos últimos 7 dias ou, sem nada disso, a diária do rank público × 5 (#coins.diaria_e e #raid_split.hired_daily_by_rank). O banco lê o rank PÚBLICO e o que está no papel, nunca o poder real",
+      "default": "parcela que o PC não paga: o agendado seguinte cobra as duas; na terceira em atraso o banco retoma o bem (op remove do item, a entrada perdida). Só o número, sem cobrador nem trama",
+      "prepay": "quitar a qualquer hora pelo saldo, sem multa"
+    },
+    "closed_shares": {
+      "source": "varredura do Demiurgus na leva 270 (autor 02/12: 'faz o negócio de verdade, sem deixar o sistema raso'), escala do PC",
+      "rule": "ação de guilda fechada (média ou pequena antes do IPO) não tem bolsa: o PC compra direto do dono, que vende pelo que quer (papel NPC, como #contracts.acoes); a posição entra como acao_crescimento no inventário com o value_copper pago e roda a tabela dela desde a semana seguinte. Vender de volta: só a quem queira comprar (papel NPC), ou na bolsa depois do IPO"
     }
   }
 }

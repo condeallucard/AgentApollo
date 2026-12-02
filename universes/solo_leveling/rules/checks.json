@@ -336,5 +336,29 @@
   "social_dc_provisional": {
     "provisional": true,
     "why": "o engine pede a tabela (a categoria 'comum' é o padrão de toda ficha); sem camada de corte, ficam só a gente comum, a mente treinada contra manipulação e o divino; espera o OK do autor"
+  },
+  "oracle": {
+    "ruled_by": [
+      {
+        "source": "achado DEV-20261202-SL-30 (klein_orleans T000085: 'as guildas pagam dividendo?' a 70% saiu NÃO e virou fato, sem procedimento de crédito); decisão do autor 2026-12-02 (leva 270). Medido nos 292 oráculos das mesas: 1 disparo, o certo",
+        "what": "se um papel paga, quanto rende, juros e valorização",
+        "rule": "rules/economy.json#investments",
+        "words": [
+          "dividendo",
+          "dividendos",
+          "rende",
+          "rendem",
+          "rendimento",
+          "rendimentos",
+          "juros",
+          "valoriza",
+          "valorizam",
+          "desvaloriza",
+          "desvalorizam",
+          "cotacao",
+          "rentabilidade"
+        ]
+      }
+    ]
   }
 }
