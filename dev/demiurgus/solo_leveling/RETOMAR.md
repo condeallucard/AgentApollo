@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 272 fechada (RPG 7af11fe2, DEV d765788 + 10a0b2d): SL-31 a SL-34 da klein. Portal: #double.close e o aviso PLACE_LEFT_OPEN (opt_in.check_left_open). Semente: curva ×3 até o além (S 30, divindade 100, além 300), mana paga ao chamar, força com teto no S até o Job Change, forma pela faixa. Carisma: a Oculta e o 'em todos' vão aos sete atributos. Cristal: comprador licenciado 24 h (economy.json#crystals.buyers), ORACLE_IS_RULE para 'cristal'; a Loja pelo rank real. Pendente na mesa (ao vivo, OOC dado ao autor): o Mestre da klein reescreve o effect do traço invocacao_de_exercito pela regra nova. Aberto: DEV-20261202-SL-35 [Design] (a correção do 'tio' gravada pela pessoa, não pelo porquê). Próximo: o SL-35 e os achados SL novos da klein, varrendo o sistema vizinho antes de fechar cada um.
-- **Escrito em:** 2026-12-02 18:02 UTC
+- **Próximo passo:** Levas 272 e 273 fechadas (RPG 7af11fe2 e f5478404; DEV d765788 e a88fa32): SL-31 a SL-35 da klein, nenhum achado SL aberto. 273: a DNA ganhou '## Nunca na boca do PC' e o apply recusa o menu que põe a palavra na fala do PC (PC_WORD_NEVER). Pendente na klein (ao vivo, OOC dado ao autor): o Mestre reescreve o effect do traço invocacao_de_exercito pela regra nova e põe 'tio' e 'tia' na seção nova da DNA. Próximo: os achados SL novos da klein, varrendo o sistema vizinho antes de fechar cada um.
+- **Escrito em:** 2026-12-02 18:13 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
