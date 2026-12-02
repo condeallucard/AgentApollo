@@ -85,7 +85,10 @@ def with_menu(turn: dict) -> str | None:
 def unseen_rolls(turn: dict) -> list:
     """Rolagens do turno cujo total não aparece numa linha 🎲/🔮 da narração; o d100 do oráculo também é rolagem visível
 ."""
-    rolls = [r for r in turn.get("rolls", []) or [] if r.get("total") is not None]
+    # a luta simulada a pedido mostra os dados no rounds; a prosa traz só o decisivo (combat.json#round_narration.simulated; SL-22)
+    simulated = {i for r in turn.get("rounds") or [] if isinstance(r, dict) for t in r.get("turns") or [] if isinstance(t, dict)
+                 for i in t.get("rolls") or []} if str(turn.get("skip_requested") or "").strip() else set()
+    rolls = [r for r in turn.get("rolls", []) or [] if r.get("total") is not None and r.get("id") not in simulated]
     rolls += [{"id": o.get("log_id"), "total": o["roll"]} for o in turn.get("oracle", []) or [] if o.get("roll") is not None]
     lines = [ln for ln in (turn.get("narrative") or "").splitlines() if "🎲" in ln or "🔮" in ln]
     return [r.get("id") for r in rolls if not any(re.search(rf"(?<!\d){r['total']}(?!\d)", ln) for ln in lines)]

@@ -406,6 +406,8 @@ def encounter_sides(c: Campaign, turn: str | None = None) -> dict[str, str]:
                 enc = o["value"]
             elif o.get("file") == "world/encounter.json" and o.get("path") == "participants" and isinstance(o.get("value"), list):
                 enc = {"participants": o["value"]}  # o lote que troca os participantes (reforço) também diz os lados
+            elif o.get("file") == "world/encounter.json" and o.get("op") == "append" and o.get("path") == "participants"                     and isinstance(o.get("value"), dict):  # o reforço que chega um a um (klein T000068: 11 goblins por append)
+                enc = {**enc, "participants": [*(enc.get("participants") or []), o["value"]]}
     return {p.get("id"): p.get("side") for p in enc.get("participants") or [] if isinstance(p, dict) and p.get("id")}
 
 

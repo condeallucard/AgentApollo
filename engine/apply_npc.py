@@ -351,6 +351,8 @@ def _check_event_scene(c: Campaign, turn: dict, rep: Report) -> None:
     # quem entra e sai no meio do turno não é vazamento (DEV-20261123-02): a iniciativa que percebe o evento, ou a saída gravada
     moved = {str(o.get("file"))[len("entities/characters/"):-5] for o in turn.get("state_changes") or []
              if o.get("path") == "location" and str(o.get("file") or "").startswith("entities/characters/")}
+    moved |= {str(o.get("file"))[len("entities/characters/"):-5] for o in turn.get("state_changes") or []  # morto no turno (SL-22)
+              if o.get("path") == "status" and o.get("value") == "dead" and str(o.get("file") or "").startswith("entities/characters/")}
     decisions = turn.get("npc_decisions") or []
     for i, e in enumerate(events):
         who = (e.get("actors") or []) + (e.get("witnesses") or [])

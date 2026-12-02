@@ -322,6 +322,8 @@ def _check_feat_marked(c: Campaign, turn: dict, rep: Report, originals: dict) ->
             rep.warn("FEAT_NO_RUMOR", "feito no lote sem rumor: quem viu conta (rumor --origin <lugar> --about <pc> --event @n), e "
                                       "a fama sobe pelo rumor que chega (rules/social.json#fame.travel)")
         return
+    if any(e.get("feat") is False for e in events):  # 'feat': false é a resposta do Mestre (DEV-20261201-SL-22, klein T000071)
+        return
     why = []
     if "world/encounter.json" in originals:
         before = originals["world/encounter.json"] or {}

@@ -15,7 +15,7 @@
       "provisional": true,
       "by_rank": {"E": 10, "D": 40, "C": 160, "B": 640, "A": 2560, "S": 10240},
       "boss_factor": 10,
-      "rule": "o Sistema dá o xp ao Jogador pelo monstro que ele mata ou ajuda a matar na luta (×4 por rank; o chefe vale boss_factor vezes o do rank dele); op inc stats.xp com reason 'abate:<rank>:<quantos>'. A massa conta pela contagem, sem ficha"
+      "rule": "o Sistema dá o xp ao Jogador pelo monstro que ele mata ou ajuda a matar na luta (×4 por rank; o chefe vale boss_factor vezes o do rank dele); op inc stats.xp com reason 'abate:<rank>:<quantos>'. A massa conta pela contagem, sem ficha. O abate do outro lado do encontro sem o xp no mesmo turno avisa XP_UNPAID com o op pronto (DEV-20261201-SL-22, klein T000068: 11 goblins E sem xp)"
     },
     "campaign_measure": "medida (scratchpad, simulação de 23 dias: uma raide por dia de ~50 monstros e um chefe, no rank que o maior atributo do Jogador encara, A no máximo fora dos 3 portais S do período, 40% dos pontos no atributo principal): dia 1 nível 3, dia 3 ~54, dia 7 ~81, dia 23 ~98, o atributo principal perto de 230. Com metade das raides, ~nível 60–70. O Jogador passa do teto humano (30) na 1ª semana: é o desenho do autor (S19: 'tem de ser desequilibrado mesmo')",
     "sheet_shape": {

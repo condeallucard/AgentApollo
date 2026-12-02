@@ -107,6 +107,9 @@ class RewardTest(SandboxCase):
         self.play(state_changes=[create("world", enc, {"active": True, "round": 1, "participants": [side(PC), side("npc_carla")]})])
         marked = codes(self.play(intent={"type": "combat.end"}, events=[dict(duel, feat=True, feat_rank="C")], state_changes=closing))
         self.assertEqual(("FEAT_UNMARKED" in marked, "FEAT_NO_RUMOR" in marked), (False, True))
+        # 'feat': false é a resposta: não pergunta de novo (DEV-20261201-SL-22, klein T000071: o chefe E morto por quem golpeia como C)
+        self.play(state_changes=[create("world", enc, {"active": True, "round": 1, "participants": [side(PC), side("npc_carla")]})])
+        self.assertNotIn("FEAT_UNMARKED", codes(self.play(events=[dict(duel, feat=False)], state_changes=closing)))
 
     def test_session_review_lists_the_feat_before_its_deadline(self):
         """Achado dante_silbern T000231–T000234: o Silbern (feito S) foi gravado com feat, e nem o apply nem o fechamento

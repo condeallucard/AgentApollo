@@ -3,7 +3,7 @@
   "order": ["E", "D", "C", "B", "A", "S", "NAC"],
   "rank_by_attribute": {
     "source": "decisão do autor 2026-12-01 (pop-up da leva 266, klein T000055–T000065: o Klein de AGI 17 lutava como E pela espada da ficha); a faixa do S19 (rules/attributes.json#scale_bands) dividida: 14–15 E, 16–17 D, 18–19 C, 20 B, 21–25 A, 26–27 S, 28–30 Nível Nacional",
-    "rule": "o rank real de quem tem atributos (o Jogador e o caçador; o monstro luta pelo guild_rank) é o maior entre o rank da arte na ficha e o do maior atributo desta lista. Vale na escala, no bônus de acerto e no dado extra do rank da classe de corpo (abilities.sword), na CA de domínio, no piso de PV e no capanga (rules/combat.json#minions). O rank da Associação (guild.rank) nunca entra: é rótulo público. As disciplinas de mana ficam no rank da ficha",
+    "rule": "o rank real de quem tem atributos (o Jogador e o caçador; o monstro luta pelo guild_rank) é o maior entre o rank da arte na ficha e o do maior atributo desta lista. Vale na escala, no bônus de acerto e no dado extra do rank da classe de corpo (abilities.sword), na CA de domínio, no piso de PV e no capanga (rules/combat.json#minions). O rank da Associação (guild.rank) nunca entra: é rótulo público. A disciplina de mana (abilities.disciplines) que a ficha tem sobe pelo rank de #disciplines (a INT), não pelo maior atributo",
     "attributes": [
       "FOR",
       "VIT",
@@ -11,7 +11,11 @@
       "INT",
       "PER"
     ],
-    "attributes_why": "os cinco status da janela da obra (rules/system.json#status_window); o Carisma e a Sorte do projeto não lutam",
+    "disciplines": [
+   "INT"
+  ],
+  "disciplines_why": "decisão do autor 2026-12-01 (pop-up da leva 267): a magia cresce pela INT como a extração e a invocação (rules/system.json#summon_seed); o rank da disciplina é o maior entre o da ficha (o treino) e o da INT nesta tabela, e só na disciplina que a ficha já tem (sem a arte, nada)",
+  "attributes_why": "os cinco status da janela da obra (rules/system.json#status_window); o Carisma e a Sorte do projeto não lutam",
     "from": [
       [
         14,
@@ -52,7 +56,7 @@
     "S": "Rank S",
     "NAC": "Nível Nacional"
   },
-  "scope": "Por arte (classe de combate em abilities.sword, disciplina de mana em abilities.disciplines): o rank da ficha é o poder aprendido naquela arte; na classe de corpo e na escala vale o rank real (rules/ranks.json#rank_by_attribute: o maior entre a arte da ficha e o maior atributo). O rank da Associação (guild.rank, rules/guild.json) é rótulo público e pode não bater com ele (D6). Nível Nacional é patamar não oficial acima do S (SL-RASCUNHO S19, fatos da obra)",
+  "scope": "Por arte (classe de combate em abilities.sword, disciplina de mana em abilities.disciplines): o rank da ficha é o poder aprendido naquela arte; na classe de corpo e na escala vale o rank real (rules/ranks.json#rank_by_attribute: o maior entre a arte da ficha e o maior atributo); na disciplina de mana, o maior entre a da ficha e o da INT. O rank da Associação (guild.rank, rules/guild.json) é rótulo público e pode não bater com ele (D6). Nível Nacional é patamar não oficial acima do S (SL-RASCUNHO S19, fatos da obra)",
   "attack_bonus": {
     "source": "rpg_adaptation: a escada do MT (iniciante 1, intermediário 2, avançado 4, santo 6, rei 8, imperial 10) pelos ranks do SL; C 3 e B 4 dividem o avançado",
     "provisional": true,

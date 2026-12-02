@@ -178,6 +178,15 @@ class NarrationAuditTest(SandboxCase):
         self.assertFalse(res["ROLLS"])
         self.assertFalse(res["CONSEQUENCE"])
 
+    def test_simulated_rounds_show_their_rolls(self):
+        """DEV-20261201-SL-22 (klein T000068: 11 rodadas, 89 rolagens, 18 linhas 🎲): na luta simulada a pedido, o dado que está
+        em rounds[].turns[].rolls já conta como mostrado; a prosa traz só o decisivo. Sem o pedido, cada um pede a linha."""
+        turn = {"rolls": [{"id": "r1", "total": 17}, {"id": "r2", "total": 9}], "narrative": "🎲 o golpe que fere Ana: 9",
+                "rounds": [{"n": 1, "turns": [{"actor": PC, "did": "golpeia", "rolls": ["r1"]}]}]}
+        self.assertEqual(narration.unseen_rolls(turn), ["r1"])
+        self.assertEqual(narration.unseen_rolls({**turn, "skip_requested": "simula a luta"}), [])
+        self.assertEqual(narration.unseen_rolls({**turn, "skip_requested": "simula", "narrative": ""}), ["r2"])  # fora das rodadas
+
     def test_menu_is_plain_lines_not_a_code_block(self):
         """O menu saiu num bloco de código (o exemplo do
         policies/narration.md §6 estava em bloco); menu é linha numerada simples."""

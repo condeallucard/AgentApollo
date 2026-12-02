@@ -176,29 +176,31 @@ def discipline_rank(u: Universe, ch: dict, discipline: str | None) -> str | None
     """Rank na disciplina. 'heranca' é o poder herdado ancorado num traço: vale o maior rank da ficha, disciplina ou
     espada (rules/origins.json#heritage.anchor)."""
     ab = ch.get("abilities") or {}
-    if discipline != ANCHOR_DISCIPLINE:
-        return (ab.get("disciplines") or {}).get(discipline)
+    if discipline != ANCHOR_DISCIPLINE:  # a disciplina sobe com o atributo dela onde o universo liga (ranks.json#rank_by_attribute.disciplines)
+        own = (ab.get("disciplines") or {}).get(discipline)
+        return real_rank(u, ch, own, "disciplines") if own else own
     if not any(isinstance(p, dict) and p.get("discipline") == ANCHOR_DISCIPLINE for p in ab.get("heritage") or []):
         return None
     ranks = [r for r in [*(ab.get("disciplines") or {}).values(), (ab.get("sword") or {}).get("rank")] if r in u.ranks]
     return max(ranks, key=u.rank_index, default=None)
 
 
-def attribute_rank(u: Universe, ch: dict | None) -> str | None:
+def attribute_rank(u: Universe, ch: dict | None, key: str = "attributes") -> str | None:
     """O rank pelo maior atributo da lista (opt-in do universo, ranks.json#rank_by_attribute; o SL, autor 2026-12-01): o Jogador
     cresce pelo atributo do Sistema, e o rank da arte ou o da Associação ficavam para trás. None sem a regra, no monstro
-    (que luta pelo rank dele) ou abaixo da primeira faixa."""
+    (que luta pelo rank dele) ou abaixo da primeira faixa. key escolhe a lista: 'attributes' (corpo e escala) ou
+    'disciplines' (a magia, pela INT no SL)."""
     rule = (u.rules("ranks") or {}).get("rank_by_attribute")
     attrs = ((ch or {}).get("stats") or {}).get("attributes") or {}
-    if not rule or not attrs or isinstance((ch or {}).get("monster"), dict):
+    if not rule or not rule.get(key) or not attrs or isinstance((ch or {}).get("monster"), dict):
         return None
-    best = max((effective_attribute(u, ch, a)[0] for a in rule["attributes"] if a in attrs), default=None)
+    best = max((effective_attribute(u, ch, a)[0] for a in rule[key] if a in attrs), default=None)
     return next((r for floor, r in reversed(rule["from"]) if best is not None and best >= floor), None)
 
 
-def real_rank(u: Universe, ch: dict | None, art_rank: str | None) -> str | None:
+def real_rank(u: Universe, ch: dict | None, art_rank: str | None, key: str = "attributes") -> str | None:
     """O maior entre o rank da arte na ficha e o do atributo (attribute_rank); sem a regra, o da arte."""
-    ranks = [r for r in (art_rank, attribute_rank(u, ch)) if r in u.ranks]
+    ranks = [r for r in (art_rank, attribute_rank(u, ch, key)) if r in u.ranks]
     return max(ranks, key=u.rank_index, default=art_rank)
 
 

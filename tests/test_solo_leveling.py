@@ -401,6 +401,13 @@ class SlTableTest(SandboxCase):
         for value, rank in ((15, "E"), (19, "C"), (20, "B"), (24, "A"), (27, "S"), (29, "NAC")):
             self.assertEqual(R.attribute_rank(u, {"stats": {"attributes": {"FOR": value}}}), rank)
 
+        # leva 267 (autor 01/12): a disciplina de mana que a ficha tem sobe pela INT (o maior entre a ficha e a INT); sem a arte, nada
+        mage = {"abilities": {"disciplines": {"fogo": "E"}}, "stats": {"attributes": {"INT": 19, "AGI": 26}}}
+        self.assertEqual(R.discipline_rank(u, mage, "fogo"), "C")  # a INT 19 dá C; a AGI 26 (S) não entra na magia
+        self.assertIsNone(R.discipline_rank(u, mage, "gelo"))
+        self.assertEqual(R.discipline_rank(u, {**mage, "abilities": {"disciplines": {"fogo": "A"}}}, "fogo"), "A")  # o treino acima vale
+        self.assertEqual(R.discipline_rank(Universe("mushoku_tensei", REPO / "universes"), mage, "fogo"), "E")  # inerte fora do SL
+
         def monster(cid, rank, boss=False):
             m = {"id": cid, "kind": "npc", "status": "alive", "profile": {"name": cid, "race": "race_humano"},
                  "monster": {"guild_rank": rank, **({"boss": True} if boss else {})},
@@ -436,10 +443,24 @@ class SlTableTest(SandboxCase):
         self.assertEqual((unknown["level"], unknown["mechanics"]), ("MAX", {}))
         missing = [w["message"] for w in validate_campaign(self.c).warnings if w["code"] == "PLAYER_SKILL_MISSING"]
         self.assertTrue(any("(Desconhecida)" in m for m in missing), missing)
+        # DEV-20261201-SL-20 (klein T000065): o apply recusava o op que o PLAYER_SKILL_MISSING manda (TECHNIQUE_INCOMPLETE)
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        sheet["stats"]["hp"] = {"current": 12, "max": 12}  # a ficha da sonda nasce fora do PV derivado do SL
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        self.c = Campaign.open("sonda")
+        out = self.play(intent={"type": "system.window"}, state_changes=[
+            {"by": "rules", "op": "append", "file": "entities/characters/pc_jin.json", "path": "abilities.techniques",
+             "value": unknown, "reason": "sistema:janela"}])
+        self.assertNotIn("TECHNIQUE_INCOMPLETE", str(out))
+        self.assertIn("(Desconhecida)", str(Campaign.open("sonda").character("pc_jin")["abilities"]["techniques"]))
+        self.assert_refused("TECHNIQUE_INCOMPLETE", Campaign.open("sonda"), intent={"type": "system.window"}, state_changes=[
+            {"by": "rules", "op": "append", "file": "entities/characters/pc_jin.json", "path": "abilities.techniques",
+             "value": {**unknown, "name": "Golpe sem regra"}, "reason": "sistema:janela"}])  # fora do catálogo segue recusada
 
     def test_the_system_pays_skill_title_gear_and_mana(self):
         """Leva 264 (DEV-20261201-SL-18 e 'o Sistema está raso', autor 01/12): o Jogador começa com a Tenacidade (o dano cai à
-        metade abaixo de 30% do PV), a mana sobe 10 por INT acima da base, um título ativo por vez (o da Adversidade soma no
+        metade abaixo de 30% do PV), a mana sobe 16 por INT acima da base (leva 267), um título ativo por vez (o da Adversidade soma no
         acerto e no dano pelo PV perdido; o de vantagem vale por --tecnica), a arma do Sistema soma o dado do rank dela, o item
         equipado soma atributo e o nível que sobe enche PV e mana."""
         from engine import combat
@@ -469,7 +490,7 @@ class SlTableTest(SandboxCase):
         c = Campaign.open("sonda")
         rep = validate_campaign(c)
         self.assertNotIn("PLAYER_SKILL_MISSING", warns(rep))
-        self.assertIn("op set stats.mana.max 50", str(rep.warnings))  # E 30 + 10 × 2 de INT
+        self.assertIn("op set stats.mana.max 62", str(rep.warnings))  # E 30 + 16 × 2 de INT (leva 267: 10 dava ~60% do Jinwoo)
         self.assertIn("TITLES_ACTIVE", warns(rep))
         self.assertEqual(R.effective_attribute(c.universe, c.character("pc_jin"), "FOR")[0], 17)  # o brinco equipado
 
@@ -500,6 +521,37 @@ class SlTableTest(SandboxCase):
         c.write_now(rel, turn)
         warned = str(apply_turn(Campaign.open("sonda"), tid))
         self.assertIn("LEVEL_UP_HEAL", warned)
+
+    def test_the_kill_without_xp_warns(self):
+        """DEV-20261201-SL-22 (klein T000068): 11 goblins E mortos na luta simulada e o Jogador sem o xp; o apply avisa com o op
+        pronto (rules/progression.json#levels.xp_by_kill); com o xp pago, nada."""
+        from support import op
+
+        for cid, boss in (("npc_goblin", False), ("npc_goblin_2", False), ("npc_rei", True)):
+            m = {"id": cid, "kind": "npc", "status": "alive", "profile": {"name": cid, "race": "race_humano"},
+                 "monster": {"guild_rank": "E", **({"boss": True} if boss else {})},
+                 "stats": {"attributes": {}, "hp": {"current": 10, "max": 10}, "ac": 5}, "location": None, "conditions": []}
+            (self.c.root / "entities" / "characters" / f"{cid}.json").write_text(json.dumps(m), encoding="utf-8")
+        enc = {"id": "enc_0001", "active": True, "round": 1, "order": [], "log": [],
+               "participants": [{"id": "pc_jin", "side": "jin"}, *({"id": g, "side": "gob"} for g in ("npc_goblin", "npc_goblin_2", "npc_rei"))]}
+        (self.c.root / "world" / "encounter.json").write_text(json.dumps(enc), encoding="utf-8")
+        from engine.apply import xp_unpaid
+
+        c = Campaign.open("sonda")
+        kills = [op("rules", "set", f"entities/characters/{g}.json", "status", "dead") for g in ("npc_goblin", "npc_goblin_2", "npc_rei")]
+        warned = xp_unpaid(c, {"state_changes": kills})
+        self.assertIn("stats.xp 120", warned)  # 2 × 10 + o chefe E × 10
+        self.assertIn("abate:E:2", warned)
+        paid = op("rules", "inc", "entities/characters/pc_jin.json", "stats.xp", 120, reason="abate:E:2, abate:E:1 (chefe)")
+        self.assertIsNone(xp_unpaid(c, {"state_changes": [*kills, paid]}))
+        self.assertIsNone(xp_unpaid(c, {"state_changes": kills[:0]}))
+        # o reforço que entra por append no turno também é do outro lado (klein T000068: 9 dos 11 goblins)
+        tid = self.propose(intent={"type": "combat.attack"}, state_changes=[
+            op("rules", "append", "world/encounter.json", "participants", {"id": "npc_goblin_3", "side": "gob"}),
+            op("rules", "set", "entities/characters/npc_goblin_3.json", "status", "dead")])
+        (self.c.root / "entities" / "characters" / "npc_goblin_3.json").write_text(
+            (self.c.root / "entities" / "characters" / "npc_goblin.json").read_text(encoding="utf-8"), encoding="utf-8")
+        self.assertIn("abate:E:1", xp_unpaid(Campaign.open("sonda"), Campaign.open("sonda").load(f"turns/{tid}.json")))
 
     def test_luck_ten_gives_nothing(self):
         """Sorte 10 em toda ficha é sorte nenhuma: crítico só no 20 e nenhuma rerrolagem."""

@@ -464,7 +464,11 @@ def technique_issues(c: Campaign, tech: dict) -> tuple[list[str], list[str]]:
             bad.append(f"'{k}' fora do vocabulário ({', '.join(tm['vocabulary'])})")
         elif not isinstance(v, int) or isinstance(v, bool):
             bad.append(f"{k} = inteiro")
-    missing = [] if mech else [f"sem mechanics que o engine leia ({', '.join(tm['vocabulary'])})"]
+    # a passiva que o catálogo do universo traz sem mechanics é inerte por regra, não incompleta (DEV-20261201-SL-20)
+    inert = any(isinstance(sk.get("technique"), dict) and not sk["technique"].get("mechanics")
+                and R.fold(sk["technique"].get("name") or "") == R.fold(tech.get("name") or "")
+                for sk in ((u.optional_rules("system") or {}).get("starting_skills") or {}).get("skills", []) or [])
+    missing = [] if mech or inert else [f"sem mechanics que o engine leia ({', '.join(tm['vocabulary'])})"]
     kind, _, rest = str(tech.get("source") or "").partition(":")
     if kind not in tm["origins"] or not rest.strip():
         missing.append("sem source tutor:<id> | marco:<feito> | treino:<arte> | recompensa:R#### | criada:<projeto> | grimorio:<nome> | copia:<id> | sankt_altar:<id>")

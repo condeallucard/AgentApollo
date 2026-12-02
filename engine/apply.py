@@ -74,6 +74,40 @@ KNOWLEDGE_ITEM_KEYS = ("belief", "about", "source", "confidence", "via", "fact",
 PIECE_KEY_MEANT = {"facts": {"source": "by"}}  # o nome que o Mestre usou e o que ele quis (klein: o source dos fatos = quem o fixou)
 
 
+def xp_unpaid(c: Campaign, turn: dict) -> str | None:
+    """O Sistema paga o xp do monstro que o Jogador mata ou ajuda a matar (rules/progression.json#levels.xp_by_kill). Monstro do
+    outro lado do encontro morto no turno, sem op stats.xp de reason abate no PC: o op pronto (klein T000068: 11 goblins E, 0 xp)."""
+    from collections import Counter
+
+    from .checks import target_rank
+    from .combat import encounter_sides
+
+    u, pc = c.universe, c.meta.get("player_character")
+    kill = ((u.rules("progression").get("levels") or {}).get("xp_by_kill") or {})
+    pcf = c.character_path(pc) if pc else None
+    if not kill.get("by_rank") or not pcf or not isinstance(((c.load(pcf, {}) or {}).get("stats") or {}).get("level"), int):
+        return None
+    ops = turn.get("state_changes") or []
+    if any(o.get("file") == pcf and o.get("path") == "stats.xp" and str(o.get("reason") or "").startswith("abate") for o in ops):
+        return None
+    sides = encounter_sides(c, turn.get("turn"))
+    mine, due = sides.get(pc), Counter()
+    for o in ops:
+        f = str(o.get("file") or "")
+        if mine is None or o.get("path") != "status" or o.get("value") != "dead" or not f.startswith("entities/characters/"):
+            continue
+        cid = f[len("entities/characters/"):-5]
+        ch = c.load(f, {}) or {}
+        rank = target_rank(c, ch, None, None) if isinstance(ch.get("monster"), dict) else None  # o rank do monstro (SM §45)
+        if rank and sides.get(cid) not in (None, mine):
+            due[(rank, bool(ch["monster"].get("boss")))] += 1
+    if not due:
+        return None
+    total = sum(kill["by_rank"].get(r, 0) * (kill.get("boss_factor", 1) if boss else 1) * n for (r, boss), n in due.items())
+    why = ", ".join(f"abate:{r}:{n}" + (" (chefe)" if boss else "") for (r, boss), n in due.items())
+    return (f"{sum(due.values())} monstro(s) morto(s) na luta do Jogador sem o xp: op inc {pcf} stats.xp {total}, reason {why} "
+            f"(rules/progression.json#levels.xp_by_kill; o nível que a tabela alcançar sobe junto)")
+
 def near_key(field: str, key: str, keys: tuple) -> str | None:
     """O nome do formato que o Mestre quis dizer: o medido, ou um parecido."""
     from difflib import get_close_matches
@@ -196,6 +230,9 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
         if unseen:
             rep.error("ROLLS_UNSHOWN", f"rolagem sem a linha 🎲/🔮 com o total na narração: {', '.join(map(str, unseen))} (o 🔮 leva o "
                                        f"d100); ponha a linha no ponto da história com set narrative antes do apply")
+
+    if relevant and (note := xp_unpaid(c, turn)):
+        rep.warn("XP_UNPAID", note)
 
     for i, ev in enumerate(turn.get("events") or []):  # achado dante_silbern T000043: texto ali caía em TypeError
         bad = [k for k in ("actors", "witnesses") if isinstance(ev, dict) and ev.get(k) is not None and not isinstance(ev[k], list)]

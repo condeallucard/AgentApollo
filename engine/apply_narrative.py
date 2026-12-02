@@ -429,7 +429,7 @@ def _simulated_rounds(c: Campaign, turn: dict, rep: Report) -> list:
                                        f"turno em que o jogador a pede")
     from .combat import encounter_sides
 
-    sides = encounter_sides(c)
+    sides = encounter_sides(c, turn.get("turn"))  # o chefe que entra por append no turno também (SIMULATED_BOSS)
     mine = sides.get(c.meta.get("player_character"))
 
     def enemy_boss(a: str) -> bool:  # o chefe do outro lado: monster.boss, ou pessoa com ficha contra o lado do PC

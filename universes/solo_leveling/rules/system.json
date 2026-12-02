@@ -14,10 +14,10 @@
   "player_mana": {
     "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): MP 10 com INT 10 (nível 1), 391 com INT 30 (nível 21), 1.677 com INT 109 (nível 61), fanmtl 20, 35, 121: a INT enche a mana; decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
     "attribute": "INT",
-    "per_point": 10,
-    "rule": "a mana máxima do Jogador é a da categoria do despertar (rules/magic.json#mana_categories, stats.mana.category) + 10 por ponto de INT acima de stats.attributes_base; a categoria não muda pelo nível. Ponto em INT: op set stats.mana.max no turno, reason sistema:INT (MANA_INT_STALE avisa)",
+    "per_point": 16,
+    "rule": "a mana máxima do Jogador é a da categoria do despertar (rules/magic.json#mana_categories, stats.mana.category) + 16 por ponto de INT acima de stats.attributes_base; a categoria não muda pelo nível. Ponto em INT: op set stats.mana.max no turno, reason sistema:INT (MANA_INT_STALE avisa)",
     "provisional": true,
-    "provisional_why": "a obra não dá fórmula (cerca de 13 a 15 de MP por INT); medido para 23 dias: INT secundário (~+55) ≈ 580 (A), INT principal (~+220) ≈ 2.230 (acima de S, abaixo do Nacional)"
+    "provisional_why": "a obra não dá fórmula; 16 encaixa nos dois pontos do Jinwoo (base INT 10, categoria E 30): INT 30 → 350 (obra 391), INT 109 → 1.614 (obra 1.677); o 10 da leva 264 dava ~60% da obra (230 e 1.020). A categoria pelo rank real foi medida e recusada: INT 28 daria 4.130, 10× a obra (decisão do autor 2026-12-01, pop-up da leva 267). Medido para 23 dias: INT secundário (~+55) ≈ 910 (entre A e S), INT principal (~+220) ≈ 3.550 (acima de S, abaixo do Nacional)"
   },
   "level_up": {
     "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): na Zona de Penalidade do Job Change cada nível o curava inteiro (só dentro da quest o nível não cura, fanmtl 75; o resgate em daddyjim.com, cap. 42–43 do webtoon); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
@@ -83,7 +83,9 @@
     "source": "SL-RASCUNHO S10 (a classe que o Sistema gera pelo personagem, com escolhas) e S12 (a quest de Job Change sob medida)",
     "rule": "a classe é o Sistema lendo o PC: o Mestre monta 2 a 4 opções pelo que a ficha e o ledger mostram (estilo de luta, origem, o que o PC já fez) e o jogador escolhe; nenhuma é imposta",
     "job_change": "a janela do Job Change abre sozinha quando o Jogador chega ao nível 40, e ele aceita quando quiser; a quest é sob medida, tirada da história do PC (S12: o inimigo da vida dele pode ser o chefe dela), sem poção nem Loja dentro, e vale como feito; o fim dá a classe (recusável), o título Quem Superou a Adversidade e as habilidades da classe",
-    "gives": "a classe dá habilidades do catálogo da classe e o título; atributo nunca, salvo ponto em points.extra com o porquê",
+    "gives": "a classe dá o que ela é, o título e atributo nunca (salvo ponto em points.extra com o porquê). Classe de mana (rules/magic.json#disciplines: mago, cura, suporte, sombras) grava a disciplina em abilities.disciplines no rank E, a arte nova como o Nv.1 da obra, e a INT a sobe (rules/ranks.json#rank_by_attribute.disciplines); classe de corpo troca ou confirma abilities.sword.school (rules/swordsmanship.json); as habilidades da classe entram como técnicas Nv.1 (#skills), e o caminho das sombras dá a Extração (#shadows.extraction) e o Armazenamento",
+    "gives_source": "novel pela tradução fanmtl: antes do Job Change o Jinwoo só tem habilidades de assassino, sem magia (fanmtl 88); no fim, a classe oculta Necromante vira a do Monarca das Sombras ([Shadow King] na tradução), com a Extração Nv.1, sem custo de mana, que falha mais contra alvo de atributo alto, e o Armazenamento, no nível 51 (fanmtl 89); decisão do autor 2026-12-01 (pop-up da leva 267)",
+    "before": "antes do Job Change o Sistema não dá disciplina de mana: a Loja, a caixa e o feito pagam técnica (#skills); a semente de invocação da sessão zero é traço (#summon_seed)",
     "rule_provisional": "'2 a 4 opções' é rpg_adaptation; a decisão do autor (S10) só diz que o Sistema dá as escolhas",
     "unlock_level": 40,
     "unlock_source": "novel: '[O jogador alcançou o nível necessário.] [A missão de mudança de classe chegou.] Aceita? S/N' no nível 40, sem o jogador pedir (fanmtl 71; beebom.com); a classe oculta se recusa com aviso (fanmtl 88)"

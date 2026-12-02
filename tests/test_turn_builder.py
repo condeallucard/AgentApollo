@@ -1232,6 +1232,10 @@ class NpcDriveAndDiceStreakTest(SandboxCase):
                                         "EVENT_OUTSIDE_SCENE")), 1)  # decisão sem iniciativa: presença esquecida (o Konrad da dante)
         left = op("world", "set", "entities/characters/npc_davi.json", "location", "loc_mata")
         self.assertEqual(self.warns(self.play(events=[ev], state_changes=[left]), "EVENT_OUTSIDE_SCENE"), [])
+        # DEV-20261201-SL-22 (klein T000068): quem morre no turno não é testemunha que vazou
+        dead = op("rules", "set", "entities/characters/npc_davi.json", "status", "dead")
+        kill = dict(ev, summary="Ana mata Davi na escada")
+        self.assertEqual(self.warns(self.play(events=[kill], state_changes=[dead]), "EVENT_OUTSIDE_SCENE"), [])
 
     def test_arrival_only_in_knowledge_warns(self):
         """T000181: o criado de Ansgar 'chega em dias' ficou 12 turnos só no saber, sem schedule, e o mundo nunca o trouxe."""
