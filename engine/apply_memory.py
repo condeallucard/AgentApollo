@@ -110,7 +110,7 @@ def _voice_overheard(c: Campaign, summary: str, present: list[str]) -> list[tupl
     for vid, ch in c.characters().items():
         p = ch.get("profile") or {}
         ok = set(p.get("visible_to") or [])
-        if not ok or not any(n and re.search(rf"\b{re.escape(n)}\b", summary) for n in [p.get("name"), *(p.get("aliases") or [])]):
+        if not ok or not any(n and re.search(rf"\b{re.escape(n)}\b", summary, re.I) for n in [p.get("name"), *(p.get("aliases") or [])]):
             continue
         inside = {w: {x.get("inside") for x in (c.character(w) or {}).get("conditions") or [] if isinstance(x, dict)
                       and x.get("id") == "selado"} for w in present}

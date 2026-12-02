@@ -117,6 +117,13 @@ def dress_line(c: Campaign, cid: str) -> str | None:
     return f"      veste: {outfit or 'sem profile.outfit (grave o que veste agora: OUTFIT_MISSING)'}"
 
 
+def pc_terms(c: Campaign, npc: str) -> str | None:
+    """O limite que o jogador disse para o PC com a NPC (relationships edges[to=PC].pc_terms: casual, nao), ou None."""
+    pc = c.meta.get("player_character")
+    terms = next((e.get("pc_terms") for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges") or [] if e.get("to") == pc), None)
+    return terms if terms in ((c.universe.rules("social").get("npc_interest") or {}).get("pc_terms") or {}).get("values", {}) else None
+
+
 def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | None = None) -> list[str]:
     """Os NPCs da cena no turn new, como o PC já vai: humor, o que quer e o que lembra de quem está ali. Com as mesmas
     regras, a dante lia isso a cada decisão e a klein não (rules/social.json#npc_in_scene; pedido do autor, 2026-10-21).
@@ -185,14 +192,18 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
                 stanced = stanced or bool(stance)
             if close := intimate_bit(c, cid, prof):
                 line += f"\n      no íntimo: {close}"
-            if prof.get("pc_interest") in ("quer", "segura"):  # rules/social.json#npc_interest (leva 133: o desejo em cena)
+            terms = pc_terms(c, cid)  # o limite que o jogador disse (rules/social.json#npc_interest.pc_terms; leva 269)
+            if prof.get("pc_interest") in ("quer", "segura") and terms != "nao":  # rules/social.json#npc_interest (leva 133)
                 from .oracle import grammatical_gender
 
                 # linha própria e no imperativo: dentro do «com o PC» virava descrição que o Mestre não aplicava (leva 136)
                 lead = ("age primeiro, sem esperar o PC pedir nem convidar (sem guarda)" if prof.get("pc_interest") == "quer"
                         and prof.get("guard") in (None, "nenhuma") else "na medida da guarda")
-                line += (f"\n      💗 o desejo {'dele' if grammatical_gender(prof) == 'm' else 'dela'} aparece nesta cena, explícito "
-                         f"(gesto, olhar, palavra, corpo); {lead}; o pretexto e o medo saem do que existe (o lugar, a ficha, o que "
+                shows = f"aparece nesta cena, explícito (gesto, olhar, palavra, corpo); {lead}"
+                if terms:  # o limite do jogador troca o 'aparece e age' (rules/social.json#npc_interest.pc_terms)
+                    shows = f"segue no limite que o jogador disse ({terms}): {c.universe.rules('social')['npc_interest']['pc_terms']['values'][terms]}"
+                line += (f"\n      💗 o desejo {'dele' if grammatical_gender(prof) == 'm' else 'dela'} {shows}; "
+                         f"o pretexto e o medo saem do que existe (o lugar, a ficha, o que "
                          f"{'ele' if grammatical_gender(prof) == 'm' else 'ela'} sabe), sem fato novo; "  # achado DON-20261117-02: a porta que não tranca
                          f"a decisão que ele move leva --motive desejo")
         if (ch.get("profile") or {}).get("voice"):  # a fala sai na voz da ficha, não na do narrador (leva 45)

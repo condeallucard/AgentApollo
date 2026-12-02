@@ -433,6 +433,25 @@ class DesireShownTest(SandboxCase):
         self.assertIn("chama o PC para o celeiro", block)
         self.assertNotIn(shows, block)
 
+    def test_the_players_terms_lower_the_desire_line(self):
+        """Leva 269 (DEV-20261202-SL-28, autor 02/12): o pc_terms do laço é o limite que o jogador disse. Casual: o 💗 segue
+        sem 'age primeiro' e sem o DESIRE_UNSHOWN; nao: o 💗 cala. O romance:false não muda nada (a don segue igual)."""
+        from engine.memory import npc_lines
+
+        def terms(value):
+            c = self.reopen()
+            edge = {"to": PC, "bond": 2, "attitude": "friendly", "romance": False, "history": []}
+            c.write_now("relationships/npc_bruno.json", {"from": "npc_bruno", "edges": [dict(edge, pc_terms=value) if value else edge]})
+            return "\n".join(npc_lines(self.reopen(), [PC, "npc_bruno"]))
+
+        self.assertIn("age primeiro", terms(None))
+        casual = terms("casual")
+        self.assertIn("💗", casual)
+        self.assertNotIn("age primeiro", casual)
+        self.assertIn("sem namoro, ciúme nem cobrança", casual)
+        self.assertEqual([self.warns().count("DESIRE_UNSHOWN") for _ in range(2)], [0, 0])
+        self.assertNotIn("💗", terms("nao"))
+
     def test_desire_is_a_motive_and_weights_the_seek(self):
         from engine.world import motive_refs, move_weights
 

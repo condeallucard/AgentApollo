@@ -227,7 +227,16 @@
     "desire_unshown_after": 3,
     "desire_unshown_by_guard": {"nenhuma": 1},
     "desire_unshown_by_guard_note": "decisão do autor, 2026-11-11 (pop-up, leva 136): pela guarda; a sem guarda avisa já na 1ª decisão em cena com o PC sem o desejo (na don_asura, a Mila: 10 de 11 decisões eram reação, «recebe», «obedece», «mostra a casa»); as outras guardas seguem no desire_unshown_after",
-    "desire_note": "decisão do autor, 2026-11-11 (pop-up, leva 133: 'o desejo realmente não aparece, está muito comportado'). Medido na dante, T000113 em diante: das 46 decisões das NPCs com temperamento desde 2026-11-08, 5 traziam o desejo (fetiche 0 de 12, exibicionista 0 de 3). Aviso, não recusa: a NPC que quer o PC (quer, segura) e decide em cena com ele desire_unshown_after vezes seguidas sem --motive desejo"
+    "desire_note": "decisão do autor, 2026-11-11 (pop-up, leva 133: 'o desejo realmente não aparece, está muito comportado'). Medido na dante, T000113 em diante: das 46 decisões das NPCs com temperamento desde 2026-11-08, 5 traziam o desejo (fetiche 0 de 12, exibicionista 0 de 3). Aviso, não recusa: a NPC que quer o PC (quer, segura) e decide em cena com ele desire_unshown_after vezes seguidas sem --motive desejo",
+    "pc_terms": {
+      "source": "decisão do autor, 2026-12-02 (pop-up, leva 269; achado DEV-20261202-SL-28, klein_orleans T000077–T000078: 'eu disse que não era relacionamento. Já está forçado isso'). O romance:false não serve de limite: na don_asura 14 NPCs têm romance:false e 💗 e seguem atrás do PC",
+      "field": "relationships/<npc>.json edges[to=PC].pc_terms",
+      "rule": "o limite que o JOGADOR diz para o PC com uma NPC, gravado no laço dela no turno em que ele o diz (op set … pc_terms, reason a fala dele); sem o campo, nada muda. Só a fala ou o gesto do jogador o grava ou tira; ela sabe dele pelo que viu e ouviu (know)",
+      "values": {
+        "casual": "cama sim, relacionamento não: o desejo dela segue, sem namoro, ciúme nem cobrança; convida na hora e no lugar dela (a noite que marcou, o fim do turno dela), uma vez, e aceita o não sem insistir nem mudar a atitude",
+        "nao": "o PC não quer nada com ela: o 💗 cala com ele e o DESIRE_UNSHOWN não cobra; ela pode querê-lo e guardar isso, sem lance"
+      }
+    }
   },
   "victory_echo": {
     "source": "SM §38-A ('toda vitória gera mudança visível: reações, ofertas, portas, medo, fama — vitória que o mundo ignora = recompensa roubada'); escalas e prazos = rpg_adaptation",

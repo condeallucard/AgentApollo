@@ -600,7 +600,9 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
                                                    f"stats.casual_feats_band.{attr} = '{now}' (rules/attributes.json#casual_feats.band_rule)", where)
     cats = u.rules("magic")["mana_categories"]
     mana = stats.get("mana") or {}
-    if isinstance(mana.get("max"), (int, float)) and mana.get("category"):
+    # o Jogador do Sistema tem o recurso pelo atributo e a categoria fixa (rules/system.json#player_mana; DEV-20261202-SL-25)
+    by_int = "level" in stats and ch.get("kind") == "pc" and bool(u.optional_rules("system").get("player_mana"))
+    if isinstance(mana.get("max"), (int, float)) and mana.get("category") and not by_int:
         fit = [k for k, v in cats.items() if isinstance(v, (int, float)) and v <= mana["max"]]
         best = max(fit, key=lambda k: cats[k]) if fit else min((k for k, v in cats.items() if isinstance(v, (int, float))), key=lambda k: cats[k])
         if mana["category"] != best:

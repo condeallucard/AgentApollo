@@ -633,7 +633,9 @@ PC; o turno que fecha a cena íntima com ele pede a entrada e a linha do víncul
 `INTIMATE_LINE`; o `turn new` a traz pronta; só cresce, `INTIMATE_REWRITE`), e o 🫂 mostra o `profile.intimate` e as últimas (`rules/social.json#intimate_review`).
 `romance: true` e `conjuge` exigem os dois lados adultos (política de
 conteúdo). `romance` é interesse romântico dito ou mostrado em cena; desejo
-ou uma noite sem promessa não é romance (`rules/social.json#romance`). Casamento: `"conjuge": {"costume": "<rules/social.json#marriage_and_family.customs>",
+ou uma noite sem promessa não é romance (`rules/social.json#romance`). `pc_terms` (`casual` | `nao`), no laço da NPC
+com o PC: o limite que o jogador disse (`rules/social.json#npc_interest.pc_terms`); muda o 💗 do 🫂 e cala o
+`DESIRE_UNSHOWN`. Casamento: `"conjuge": {"costume": "<rules/social.json#marriage_and_family.customs>",
 "desde_turn": "T…"}` nos DOIS lados (`MARRIAGE_MUTUAL`, `MARRIAGE_CUSTOM`),
 com evento
 com os dois (`MARRIAGE_UNRECORDED`), reação de cada cônjuge NPC que já está

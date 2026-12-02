@@ -381,6 +381,71 @@ class SlTableTest(SandboxCase):
         self.assertIn("glow:Rank E–D (o caçador fraco):FOR", stale(names[0])[0]["message"])
         self.assertEqual(stale(names[1]), [])
 
+    def test_the_face_climbs_on_its_own_track_with_its_size(self):
+        """Leva 269 (autor 02/12, klein T000077–T000081: 'o glow-up está muito fraco; são duas vias'): o CAR sobe o rosto
+        mesmo quando a AGI é o maior atributo, a mensagem traz o tamanho da faixa (#glow_up.by_band) e o 👀 cresce com o CAR."""
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        names = [b["category"] for b in self.c.universe.rules("attributes")["scale_bands"]]
+        sheet["stats"]["attributes"].update(AGI=24, CAR=20)
+        sheet["profile"]["appearance_band"] = names[3]  # o corpo já na faixa A
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        warns = [w["message"] for w in validate_campaign(Campaign.open("sonda")).warnings if w["code"] == "APPEARANCE_STALE"]
+        self.assertEqual(len(warns), 1)
+        self.assertIn("CAR leva o rosto", warns[0])
+        self.assertIn("bonito que se nota", warns[0])
+        self.assertIn("profile.face_band", warns[0])
+        crowd = R.crowd_line(self.c.universe, json.loads(path.read_text(encoding="utf-8")), None)
+        self.assertIn("olham de novo", crowd)
+        sheet["stats"]["attributes"]["CAR"] = 27
+        self.assertIn("pergunta se ele é ator ou ídolo", R.crowd_line(self.c.universe, sheet, None))
+        common = dict(sheet, stats={"attributes": {"CAR": 27}})  # sem nível (o caçador comum): a linha de antes, sem a faixa
+        self.assertNotIn("nesta faixa", R.crowd_line(self.c.universe, common, None))
+
+    def test_the_system_window_is_the_players_secret(self):
+        """DEV-20261202-SL-29 (klein T000076 e T000078: a Sun-hee aprendeu 'a janela do Sistema' pelo summary): o Sistema sem
+        visible_to avisa SYSTEM_SECRET_OPEN; fechado, o evento que cita a janela com outra testemunha é recusado (GIFT_VOICE_LEAK),
+        em minúscula também, até ganhar o public_summary."""
+        secret = self.c.universe.rules("system")["secret"]
+        meta = json.loads((self.c.root / "campaign.json").read_text(encoding="utf-8"))
+        meta["config"]["patron"] = {"id": "npc_sistema", "name": "O Sistema"}
+        (self.c.root / "campaign.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        sistema = {"id": "npc_sistema", "kind": "npc", "status": "alive", "profile": {"name": "O Sistema"}}
+        path = self.c.root / "entities" / "characters" / "npc_sistema.json"
+        path.write_text(json.dumps(sistema, ensure_ascii=False), encoding="utf-8")
+        codes = lambda: [w["code"] for w in validate_campaign(Campaign.open("sonda")).warnings]  # noqa: E731
+        self.assertIn("SYSTEM_SECRET_OPEN", codes())
+        sistema["profile"].update(visible_to=["pc_jin"], aliases=secret["aliases"])
+        path.write_text(json.dumps(sistema, ensure_ascii=False), encoding="utf-8")
+        self.assertNotIn("SYSTEM_SECRET_OPEN", codes())
+        ana = {"id": "npc_ana", "kind": "npc", "status": "alive", "profile": {"name": "Ana"}, "location": None}
+        (self.c.root / "entities" / "characters" / "npc_ana.json").write_text(json.dumps(ana), encoding="utf-8")
+        event = {"type": "social", "summary": "De manhã o Jin fica na janela da missão diária; a Ana desce para a barraca",
+                 "actors": ["pc_jin"], "witnesses": ["npc_ana"], "importance": 2}
+        self.assert_refused("GIFT_VOICE_LEAK", Campaign.open("sonda"), events=[event])
+        from engine.apply import ValidationFailed, apply_turn
+
+        c = Campaign.open("sonda")
+        tid = self.propose(c, events=[dict(event, public_summary="De manhã o Jin fica parado olhando o nada; a Ana desce")])
+        with self.assertRaises(ValidationFailed) as ctx:  # a ficha magra da sonda falha no estado final: só o vazamento conta
+            apply_turn(c, tid)
+        self.assertNotIn("GIFT_VOICE_LEAK", ctx.exception.report.codes())
+
+    def test_the_hidden_quest_and_the_box_stop_at_s(self):
+        """Leva 269 (autor 02/12): a Oculta dá +3 também na SOR e vem no lugar da diária (SL-25); a caixa para no S e o degrau
+        que sobra vira item (SL-27); a mana do Jogador pela INT não avisa MANA_CATEGORY (SL-25); a renda sem calote (SL-24)."""
+        sys_rules = self.c.universe.rules("system")["daily_quest"]
+        self.assertIn("PER e SOR", sys_rules["hidden_quest"]["reward"])
+        self.assertTrue(sys_rules["hidden_quest"]["replaces_daily"].startswith("true"))
+        self.assertEqual(sys_rules["reward"]["rank_cap"], "S")
+        self.assertIn("mais um item", sys_rules["reward"]["rank_overflow"])
+        self.assertIn("calote", self.c.universe.rules("economy")["investments"]["pieces"]["emprestimo"]["never"])
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        sheet["stats"]["mana"] = {"current": 142, "max": 142, "category": "rank_e"}
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        self.assertNotIn("MANA_CATEGORY", [w["code"] for w in validate_campaign(Campaign.open("sonda")).warnings])
+
     def test_the_real_rank_is_the_attribute_and_common_monsters_are_minions(self):
         """Leva 266 (klein T000055–T000065, autor 01/12): o Klein de AGI 17 lutava como E pela espada da ficha. O rank real é o
         maior entre a arte e o maior atributo (16–17 = D), nunca o guild.rank; o monstro comum de rank até o do lado de quem

@@ -10,7 +10,7 @@ from . import rules as R
 from .campaign import Campaign
 from .errors import Report
 from .knowledge import knowledge_ids, knowledge_of, who_knows
-from .memory import shown_memories
+from .memory import pc_terms, shown_memories
 from .world import forgotten_offstage, initiative_move, motive_refs, next_initiative_day, review_line, unrecorded_ties, wants_review
 from .apply_memory import _resolve_event
 from .apply_narrative import _patron_id
@@ -155,7 +155,7 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
         # pela guarda (decisão do autor, 2026-11-11, leva 136): a sem guarda avisa já na 1ª decisão sem o desejo
         after = int((ni.get("desire_unshown_by_guard") or {}).get(prof.get("guard"), ni.get("desire_unshown_after") or 0))
         if (after and prof.get("pc_interest") in ("quer", "segura") and c.meta.get("player_character") in present
-                and npc in present and "desejo" not in [str(m) for m in d.get("motive") or []]
+                and npc in present and "desejo" not in [str(m) for m in d.get("motive") or []] and not pc_terms(c, npc)
                 and desire_silence(c, npc, after - 1) >= after - 1):
             line = str(prof.get("desire_line") or "").strip() or "sem profile.desire_line: grave como o temperamento aparece nela"
             rep.warn("DESIRE_UNSHOWN", f"{where}: {npc} quer o PC e decidiu em cena com ele sem o desejo ({after} seguida(s), "

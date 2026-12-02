@@ -78,6 +78,12 @@
       ]
     },
     {
+      "when": "investir, render dinheiro, alugar imóvel para inquilino, senhorio, ações, bolsa, emprestar a juros",
+      "see": [
+        "rules/economy.json#investments"
+      ]
+    },
+    {
       "when": "contrato de guilda, oferta de guilda, luvas, ações, fundar guilda",
       "see": [
         "rules/economy.json#contracts",
@@ -123,6 +129,12 @@
       "when": "corpo do Jogador, aparência, glow up, mais alto, não o reconhece",
       "see": [
         "rules/system.json#glow_up"
+      ]
+    },
+    {
+      "when": "segredo do Sistema, quem vê a janela, testemunha da janela, contar do Sistema",
+      "see": [
+        "rules/system.json#secret"
       ]
     },
     {

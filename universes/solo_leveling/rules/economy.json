@@ -424,5 +424,79 @@
       "feel": "a diária de um caçador E"
     }
   },
-  "coins_source": "SEUL: numbeo.com e wageindicator.org (as âncoras de preço do UNKNOWN_ITEM; nenhuma é ouro do Sistema); NOVEL cap. 24 (a diária)"
+  "coins_source": "SEUL: numbeo.com e wageindicator.org (as âncoras de preço do UNKNOWN_ITEM; nenhuma é ouro do Sistema); NOVEL cap. 24 (a diária)",
+  "investments": {
+    "source": "achado DEV-20261202-SL-24 (klein_orleans T000077: 'esse dinheiro eu posso fazer o que para ganhar mais? ações, imóveis, aluguéis?'); decisão do autor 2026-12-02 (pop-up da leva 269): as três peças, sem calote e sem nada que vire trama ou side quest. Pedido medido: klein 1, don_asura ~4 em 297 turnos, giraud_ashton ~3 em 72",
+    "principle": "renda do dinheiro parado: um número que cai na ficha pela agenda, nunca cena, NPC novo, cobrança nem trama; o Mestre não cria evento para mexer nela",
+    "provisional": true,
+    "provisional_why": "a obra não dá rendimento; o aluguel sai dos preços de #items e o resto é rpg_adaptation medido para 23 dias (3 semanas): o apartamento médio de Seul (1,64 bi) rende 2,07 mi; 100 mi em ações variam ~±15% (desvio de ~9% por semana, média zero)",
+    "pieces": {
+      "senhorio": {
+        "rule": "o PC compra o imóvel (#acquisitions, #orders) e o põe para alugar: o aluguel de cada semana é um agendado de 7 em 7 dias que credita o PC (op inc money.copper, reason renda:senhorio:<imóvel>), a partir da semana seguinte à compra; o inquilino é texto, sem ficha",
+        "weekly": "residencial: o aluguel da tabela (#items aluguel_*; o apartamento de 3 quartos, 690 mil); prédio comercial: 4% do preço por ano ÷ 52 (o de Gangnam de 28 bi: ~21,5 mi por semana)",
+        "weekly_source": "SEUL: o yield de escritório de Seul fica perto de 4% ao ano (CBRE, 2024–2025); residencial pelo #items",
+        "vacancy": "1d20 do PC no dia do agendado: 1–2 (10%), a semana fica sem inquilino e não credita; nada além disso"
+      },
+      "acoes": {
+        "rule": "o PC compra participação em guilda listada ou empresa (a ordem debita o valor) e a posição fica no inventário como papel, sem peso: {id, name: 'Ações da <guilda>', qty: 1, weight_kg: 0, value_copper: <valor em won>, tags: ['acoes']}; toda semana um agendado rola 1d20 do PC e muda o value_copper pela tabela (op set, reason renda:acoes:<id>); vender devolve o valor do dia, menos a taxa de #sale_tax",
+        "weekly_table": [
+          {
+            "range": [
+              1,
+              1
+            ],
+            "change_pct": -20
+          },
+          {
+            "range": [
+              2,
+              4
+            ],
+            "change_pct": -10
+          },
+          {
+            "range": [
+              5,
+              8
+            ],
+            "change_pct": -5
+          },
+          {
+            "range": [
+              9,
+              12
+            ],
+            "change_pct": 0
+          },
+          {
+            "range": [
+              13,
+              16
+            ],
+            "change_pct": 5
+          },
+          {
+            "range": [
+              17,
+              19
+            ],
+            "change_pct": 10
+          },
+          {
+            "range": [
+              20,
+              20
+            ],
+            "change_pct": 20
+          }
+        ],
+        "world": "o que o mundo JÁ fez e está gravado move o papel uma vez, junto com o dado da semana: a ruptura na área da empresa −30%, a raide grande da guilda no noticiário +30%; nunca evento posto para mexer na ação"
+      },
+      "emprestimo": {
+        "rule": "o PC empresta a um NPC que pede ou aceita (papel NPC); os juros e o prazo saem da conversa (o teto legal da Coreia é 20% ao ano; o agiota cobra mais); cada parcela é um agendado que credita o PC na data. Sem calote, sem atraso e sem cobrança: o NPC paga como combinou",
+        "never": "calote, atraso, fuga do devedor ou cobrança virando cena (decisão do autor 2026-12-02: vira side quest)"
+      },
+      "revenda": "comprar e vender coisas já sai pelos preços de #items e pelo #sale_tax: nenhuma regra a mais"
+    }
+  }
 }

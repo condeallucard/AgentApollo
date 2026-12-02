@@ -597,18 +597,40 @@ def check_levels(c: Campaign, ch: dict, rep: Report, where: str) -> None:
             rep.warn("TITLES_ACTIVE", f"títulos ativos: {', '.join(map(str, active))}; vale um por vez, os outros ficam "
                                       f"guardados (op set titles[...].active false; rules/system.json#titles)", where)
     glow = system.get("glow_up") or {}
-    if glow and levels and "level" in stats and ch.get("kind") == "pc":  # o glow up do Jogador (leva 245, autor 30/11)
+    if glow and levels and "level" in stats and ch.get("kind") == "pc":  # o glow up do Jogador (leva 245; duas vias, leva 269)
         from . import rules as R
 
         names = [b["category"] for b in u.rules("attributes")["scale_bands"]]
-        idx, attr = max(((R.band_index(u, R.effective_attribute(u, ch, a)[0]), a) for a in glow["attributes"] if a in attrs),
-                        default=(0, None))
-        written = (ch.get("profile") or {}).get("appearance_band")
-        if attr and (written not in names or names.index(written) < idx):
-            rep.warn("APPEARANCE_STALE", f"{attr} leva o corpo a '{names[idx]}', e o profile.appearance é de "
-                                         f"{repr(written) if written else 'faixa não gravada'}: op set profile.appearance com o corpo "
-                                         f"da faixa nova e profile.appearance_band = '{names[idx]}', reason glow:{names[idx]}:{attr}; "
-                                         f"quem o conhecia antes estranha na primeira cena com ele (rules/system.json#glow_up)", where)
+        prof = ch.get("profile") or {}
+        for via, track in glow["tracks"].items():  # corpo (FOR/VIT/AGI) e rosto (CAR): cada via sobe sozinha
+            idx, attr = max(((R.band_index(u, R.effective_attribute(u, ch, a)[0]), a) for a in track["attributes"] if a in attrs),
+                            default=(0, None))
+            written = prof.get(track["band_field"])
+            if attr and (names.index(written) if written in names else 0) < idx:  # sem faixa gravada: a de baixo
+                size = glow_size(u, names[idx], via)
+                rep.warn("APPEARANCE_STALE", f"{attr} leva o {via} a '{names[idx]}', e o profile.{track['band_field']} é "
+                                             f"{repr(written) if written else 'não gravado'}: reescreva o profile.appearance com o "
+                                             f"{via} INTEIRO da faixa nova, nunca um retoque ({size}) e grave profile.{track['band_field']} "
+                                             f"= '{names[idx]}', reason glow:{names[idx]}:{attr}; quem o conhecia antes estranha na "
+                                             f"primeira cena com ele (rules/system.json#glow_up)", where)
+    secret = system.get("secret") or {}
+    patron = (c.meta.get("config") or {}).get("patron")
+    pid = patron.get("id") if isinstance(patron, dict) else None
+    if secret and pid and ch.get("id") == c.meta.get("player_character"):  # DEV-20261202-SL-29: a janela é só do Jogador
+        sp = (c.character(pid) or {}).get("profile") or {}
+        miss = [w for w in secret["aliases"] if w not in (sp.get("aliases") or [])]
+        if ch["id"] not in (sp.get("visible_to") or []) or miss:
+            rep.warn("SYSTEM_SECRET_OPEN", f"o Sistema ({pid}) não está fechado no Jogador: op set "
+                                           f"entities/characters/{pid} profile.visible_to [\"{ch['id']}\"] e profile.aliases "
+                                           f"{json.dumps(sorted(set(sp.get('aliases') or []) | set(secret['aliases'])), ensure_ascii=False)}; "
+                                           f"aí o evento que cita a janela com outra testemunha pede o --public (GIFT_VOICE_LEAK; "
+                                           f"rules/system.json#secret)", where)
+
+
+def glow_size(u, category: str, via: str) -> str:
+    """O tamanho da mudança da faixa na via (rules/system.json#glow_up.by_band, leva 269), ou ''."""
+    row = next((b for b in ((u.optional_rules("system").get("glow_up") or {}).get("by_band") or []) if b["band"] == category), {})
+    return row.get(via, "")
 
 
 # ---------------------------------------------------------------- T-027: crítico e rerrolagem

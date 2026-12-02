@@ -397,7 +397,14 @@ def crowd_line(u: Universe, ch: dict, loc: dict | None) -> str | None:
     if loc is not None and ("private_to" in loc or loc.get("kind") in (cr.get("private_kinds") or [])):
         return None
     value = effective_attribute(u, ch, attr)[0]
-    return f"👀 Em volta ({attr} {value}, lugar público): {cr['line']} (rules/social.json#scene_cast.crowd)"         if value >= int(cr.get("from_value", 18)) else None
+    if value < int(cr.get("from_value", 18)):
+        return None
+    from .opt_in import glow_size  # a régua do rosto do Jogador (rules/system.json#glow_up.by_band, leva 269)
+
+    names = [b["category"] for b in u.rules("attributes")["scale_bands"]]
+    more = glow_size(u, names[band_index(u, value)], "em_volta") if "level" in (ch.get("stats") or {}) else ""
+    return (f"👀 Em volta ({attr} {value}, lugar público): {cr['line']}" + (f"; nesta faixa: {more}" if more else "")
+            + " (rules/social.json#scene_cast.crowd)")
 
 def travel_routes(u: Universe) -> list[dict]:
     """A tabela de rotas do universo (rules/travel.json#routes.list; o Naruto guarda a lista solta, DEM-20261130-01)."""
