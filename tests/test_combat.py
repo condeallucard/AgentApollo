@@ -374,6 +374,23 @@ class RoundAndControlTest(CombatCase):
         self.play(intent={"type": "combat.round"}, menu=self.MENU, round={"n": 2, "turns": both["turns"][:1]},
                   state_changes=[op("rules", "set", "entities/characters/npc_lobo.json", "status", "dead")])  # morto não tem vez
 
+    def test_the_simulated_fight_runs_many_rounds_only_when_asked(self):
+        """Leva 266 (klein T000055–T000065: 9 turnos de rodada num portal E; autor 01/12): a pedido do jogador, várias rodadas
+        num turno (rounds), com o pedido gravado; sem ele, ROUNDS_UNASKED; o chefe só se o pedido o inclui (SIMULATED_BOSS)."""
+        self.open_fight()
+        r1 = {"n": 1, "turns": [{"actor": "npc_lilia", "did": "corta o flanco"}, {"actor": "npc_lobo", "did": "morde o ar"}]}
+        r2 = {"n": 2, "turns": [{"actor": "npc_lilia", "did": "corta de novo"}, {"actor": "npc_lobo", "did": "recua"}]}
+        asked = "simula a luta toda num turno só"
+        self.assert_refused("ROUNDS_UNASKED", intent={"type": "combat.round"}, menu=self.MENU, rounds=[r1, r2])
+        self.play(intent={"type": "combat.round"}, menu=self.MENU, rounds=[r1, r2], player_input=asked, skip_requested=asked)
+        boss = self.char("npc_lobo")
+        boss["monster"]["boss"] = True
+        self.c.write_now("entities/characters/npc_lobo.json", boss)
+        self.assert_refused("SIMULATED_BOSS", intent={"type": "combat.round"}, menu=self.MENU, rounds=[r1, r2],
+                            player_input="simula o resto dessa luta", skip_requested="simula o resto dessa luta")
+        self.play(intent={"type": "combat.round"}, menu=self.MENU, rounds=[r1, r2],
+                  player_input="simula até o fim, chefe junto", skip_requested="simula até o fim, chefe junto")
+
     def test_control_without_the_targets_save_warns(self):
         self.open_fight()
         held = op("gm", "append", "entities/characters/npc_lobo.json", "conditions",

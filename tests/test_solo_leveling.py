@@ -381,6 +381,53 @@ class SlTableTest(SandboxCase):
         self.assertIn("glow:Rank E–D (o caçador fraco):FOR", stale(names[0])[0]["message"])
         self.assertEqual(stale(names[1]), [])
 
+    def test_the_real_rank_is_the_attribute_and_common_monsters_are_minions(self):
+        """Leva 266 (klein T000055–T000065, autor 01/12): o Klein de AGI 17 lutava como E pela espada da ficha. O rank real é o
+        maior entre a arte e o maior atributo (16–17 = D), nunca o guild.rank; o monstro comum de rank até o do lado de quem
+        golpeia é capanga: não defende e cai com o golpe que pousa (reason capanga:<quem>); o chefe tem a ficha cheia."""
+        from engine import checks, combat
+        from engine.errors import EngineError
+
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        sheet["abilities"]["sword"] = {"school": "assassino", "rank": "E"}
+        sheet["stats"]["attributes"]["AGI"] = 17
+        sheet["inventory"]["carried"] = [{"id": "item_adaga", "name": "Adaga", "weapon": "adaga", "qty": 1}]
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        u = self.c.universe
+        pc = Campaign.open("sonda").character("pc_jin")
+        self.assertEqual(checks.actor_rank(pc, "espada", u), "D")  # a espada E sobe ao D da AGI 17; o guild.rank E não entra
+        self.assertEqual(R.attribute_rank(Universe("mushoku_tensei", REPO / "universes"), pc), None)  # inerte fora do SL
+        for value, rank in ((15, "E"), (19, "C"), (20, "B"), (24, "A"), (27, "S"), (29, "NAC")):
+            self.assertEqual(R.attribute_rank(u, {"stats": {"attributes": {"FOR": value}}}), rank)
+
+        def monster(cid, rank, boss=False):
+            m = {"id": cid, "kind": "npc", "status": "alive", "profile": {"name": cid, "race": "race_humano"},
+                 "monster": {"guild_rank": rank, **({"boss": True} if boss else {})},
+                 "stats": {"attributes": {}, "hp": {"current": 40, "max": 40}, "ac": 5}, "location": None, "conditions": []}
+            (self.c.root / "entities" / "characters" / f"{cid}.json").write_text(json.dumps(m), encoding="utf-8")
+        monster("npc_goblin", "E")
+        monster("npc_rei", "E", boss=True)
+        monster("npc_orc", "C")
+        c = Campaign.open("sonda")
+        self.assertIn("esquiva", combat.run_attack(c, "npc_goblin", "pc_jin", esquiva=True, rng=lambda n: 15)["line"])  # o PC defende
+        with self.assertRaises(EngineError) as ctx:
+            combat.run_attack(c, "pc_jin", "npc_goblin", weapon="adaga", esquiva=True, rng=lambda n: 15)
+        self.assertEqual(ctx.exception.code, "MINION_NO_DEFENSE")
+        out = combat.run_attack(c, "pc_jin", "npc_goblin", weapon="adaga", rng=lambda n: 15)
+        self.assertEqual(out["taken"], 40)  # cai com o golpe que pousa
+        self.assertIn("espada=D → +2", out["line"])  # o acerto do rank real
+        self.assertNotIn("capanga", combat.run_attack(c, "pc_jin", "npc_rei", weapon="adaga", rng=lambda n: 15)["line"])
+        self.assertNotIn("capanga", combat.run_attack(c, "pc_jin", "npc_orc", weapon="adaga", rng=lambda n: 15)["line"])
+        ally = {**json.loads(path.read_text(encoding="utf-8")), "id": "npc_aliada", "kind": "npc"}
+        ally["stats"] = {**ally["stats"], "attributes": {**ally["stats"]["attributes"], "FOR": 19}}  # C pela FOR
+        (self.c.root / "entities" / "characters" / "npc_aliada.json").write_text(json.dumps(ally, ensure_ascii=False), encoding="utf-8")
+        enc = {"id": "enc_0001", "active": True, "round": 1, "order": [], "log": [],
+               "participants": [{"id": "pc_jin", "side": "jin"}, {"id": "npc_aliada", "side": "jin"}, {"id": "npc_orc", "side": "orcs"}]}
+        (self.c.root / "world" / "encounter.json").write_text(json.dumps(enc), encoding="utf-8")
+        self.assertIn("rank real C de npc_aliada", combat.run_attack(Campaign.open("sonda"), "pc_jin", "npc_orc", weapon="adaga",
+                                                                      rng=lambda n: 15)["line"])  # o aliado C torna o orc C capanga
+
     def test_the_unknown_passive_is_inert_like_the_canon(self):
         """DEV-20261201-SL-19 (klein depois do T000060, autor 01/12): a primeira janela de status (fanmtl 20) traz a passiva
         (Desconhecida) Nv. MAX ao lado da Tenacidade; todo Jogador a tem, sem efeito nem mecânica, e a ficha sem ela avisa."""

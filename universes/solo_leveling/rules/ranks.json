@@ -1,6 +1,48 @@
 {
   "source": "SL-RASCUNHO D6 (rank público E–S e o patamar acima do S, o Nível Nacional) e S19; os números são a régua do MT que o S19 adota (rpg_adaptation)",
   "order": ["E", "D", "C", "B", "A", "S", "NAC"],
+  "rank_by_attribute": {
+    "source": "decisão do autor 2026-12-01 (pop-up da leva 266, klein T000055–T000065: o Klein de AGI 17 lutava como E pela espada da ficha); a faixa do S19 (rules/attributes.json#scale_bands) dividida: 14–15 E, 16–17 D, 18–19 C, 20 B, 21–25 A, 26–27 S, 28–30 Nível Nacional",
+    "rule": "o rank real de quem tem atributos (o Jogador e o caçador; o monstro luta pelo guild_rank) é o maior entre o rank da arte na ficha e o do maior atributo desta lista. Vale na escala, no bônus de acerto e no dado extra do rank da classe de corpo (abilities.sword), na CA de domínio, no piso de PV e no capanga (rules/combat.json#minions). O rank da Associação (guild.rank) nunca entra: é rótulo público. As disciplinas de mana ficam no rank da ficha",
+    "attributes": [
+      "FOR",
+      "VIT",
+      "AGI",
+      "INT",
+      "PER"
+    ],
+    "attributes_why": "os cinco status da janela da obra (rules/system.json#status_window); o Carisma e a Sorte do projeto não lutam",
+    "from": [
+      [
+        14,
+        "E"
+      ],
+      [
+        16,
+        "D"
+      ],
+      [
+        18,
+        "C"
+      ],
+      [
+        20,
+        "B"
+      ],
+      [
+        21,
+        "A"
+      ],
+      [
+        26,
+        "S"
+      ],
+      [
+        28,
+        "NAC"
+      ]
+    ]
+  },
   "labels": {
     "E": "Rank E",
     "D": "Rank D",
@@ -10,7 +52,7 @@
     "S": "Rank S",
     "NAC": "Nível Nacional"
   },
-  "scope": "Por arte (classe de combate em abilities.sword, disciplina de mana em abilities.disciplines): o rank da ficha é o poder real naquela arte. O rank da Associação (guild.rank, rules/guild.json) é rótulo público e pode não bater com ele (D6). Nível Nacional é patamar não oficial acima do S (SL-RASCUNHO S19, fatos da obra)",
+  "scope": "Por arte (classe de combate em abilities.sword, disciplina de mana em abilities.disciplines): o rank da ficha é o poder aprendido naquela arte; na classe de corpo e na escala vale o rank real (rules/ranks.json#rank_by_attribute: o maior entre a arte da ficha e o maior atributo). O rank da Associação (guild.rank, rules/guild.json) é rótulo público e pode não bater com ele (D6). Nível Nacional é patamar não oficial acima do S (SL-RASCUNHO S19, fatos da obra)",
   "attack_bonus": {
     "source": "rpg_adaptation: a escada do MT (iniciante 1, intermediário 2, avançado 4, santo 6, rei 8, imperial 10) pelos ranks do SL; C 3 e B 4 dividem o avançado",
     "provisional": true,
@@ -57,7 +99,7 @@
     "below": "desvantagem; vencer exige plano, terreno, sacrifício ou milagre",
     "reaction_scale": false,
     "reaction_scale_note": "no SL a escala de 1 rank pesa só no golpe (vantagem ou desvantagem no ataque); aparar e esquivar não levam a vantagem nem a desvantagem dela; 2+ ranks segue sem dado. Decisão do autor 2026-12-01 (klein T000026–T000028: o Klein (E) fintou duas rodadas contra o alfa (D) sem golpear, foi mordido e o golpe sem defesa deu 6; medida no duelo (40 mil): a finta dava 0,57 de dano por rodada contra 0,95 do golpe simples, e a aparada sob escala parava 1 mordida em 9): um rank pesava quatro vezes (golpe e reação dos dois lados); Mythras e GURPS: a defesa ativa não perde para o rank do atacante",
-    "rule": "a escala decide antes do dado e usa o rank da FICHA, nunca o rank da Associação (D6: o rank público pode estar atrás do poder real)",
+    "rule": "a escala decide antes do dado e usa o rank real (rules/ranks.json#rank_by_attribute: o maior entre a arte da ficha e o maior atributo), nunca o rank da Associação (D6: o rank público pode estar atrás do poder real)",
     "guild_rank_to_rank": {
       "E": "E",
       "D": "D",
@@ -77,7 +119,7 @@
     "A": "decide uma raide: um prédio em ruínas",
     "S": "redesenha o campo: um quarteirão; a ruptura contida por um só",
     "NAC": "força de exército: uma cidade em risco; narrar pela escala",
-    "rule": "narrar no rank da ficha, nunca abaixo"
+    "rule": "narrar no rank real (#rank_by_attribute), nunca abaixo"
   },
   "elite_from": "A"
 }

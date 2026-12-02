@@ -944,7 +944,9 @@ e editá-lo à mão continua valendo. Cada pedaço (`events`, `facts`, `rumors`,
 
 Turno `combat.round` grava a rodada: `round: {"n": 1, "turns": [{"actor": "npc_x", "did": "o que tentou e a reação de
 quem recebeu", "rolls": ["r2"], "condition": "controlado"}]}`, um por vivo da ordem do `world/encounter.json`
-(sem ele, `TURN_SKIPPED`), e sempre tem `menu` (`ROUND_WITHOUT_MENU`; `rules/combat.json#round_narration`).
+(sem ele, `TURN_SKIPPED`), e sempre tem `menu` (`ROUND_WITHOUT_MENU`; `rules/combat.json#round_narration`). A luta
+simulada (só a pedido, com `skip_requested`) grava `rounds: [{"n": 1, "turns": [...]}, …]`, uma entrada por rodada; a
+última leva um por vivo da ordem (`ROUNDS_UNASKED`, `SIMULATED_BOSS`; `rules/combat.json#round_narration.simulated`).
 
 Campos opcionais do turno: `time.rest` (repouso num turno composto cujo
 `intent.type` não é `rest.*`, ex. `"full_sleep"`, a chave da regra de

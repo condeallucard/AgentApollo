@@ -408,12 +408,50 @@ def _check_skip_flows(c: Campaign, turn: dict, rep: Report) -> None:
                                f"fluxos (gm/time_and_world.md, Time skip); o que de fato não mudou, diga na prosa")
 
 
+def _simulated_rounds(c: Campaign, turn: dict, rep: Report) -> list:
+    """A luta simulada (rules/combat.json#round_narration.simulated; autor 2026-12-01, klein T000055–T000065): várias rodadas num
+    turno só a pedido do jogador (skip_requested com as palavras dele, deste turno), cada uma com os dados do engine; o chefe
+    inimigo só se o pedido o inclui. Devolve as rodadas (lista vazia sem 'rounds')."""
+    rounds = turn.get("rounds")
+    if rounds is None:
+        return []
+    requested = str(turn.get("skip_requested") or "").strip()
+    if not isinstance(rounds, list) or not rounds or not all(isinstance(r, dict) for r in rounds):
+        rep.error("ROUNDS_FORMAT", "rounds é a lista das rodadas simuladas, cada uma {n, turns: [{actor, did}]} como o round")
+        return []
+    if not requested:
+        rep.error("ROUNDS_UNASKED", "várias rodadas num turno só a pedido do jogador: skip_requested com as palavras dele; sem o "
+                                    "pedido, uma rodada por turno com menu (rules/combat.json#round_narration)")
+        return rounds
+    stale = _stale_skip(c, turn)
+    if stale:
+        rep.error("COMBAT_SKIP_STALE", f"skip_requested traz palavras de um turno anterior («{stale[0]}»): a luta simulada vale no "
+                                       f"turno em que o jogador a pede")
+    from .combat import encounter_sides
+
+    sides = encounter_sides(c)
+    mine = sides.get(c.meta.get("player_character"))
+
+    def enemy_boss(a: str) -> bool:  # o chefe do outro lado: monster.boss, ou pessoa com ficha contra o lado do PC
+        ch = c.load(c.character_path(a), {}) or {}
+        other = mine is None or sides.get(a) not in (None, mine)
+        return other and (bool(ch["monster"].get("boss")) if isinstance(ch.get("monster"), dict)
+                          else mine is not None and ch.get("kind") == "npc")
+    actors = {t.get("actor") for r in rounds for t in r.get("turns") or [] if isinstance(t, dict) and t.get("actor")}
+    bosses = [a for a in actors if enemy_boss(a)]
+    if bosses and not any(w in R.fold(requested) for w in ("chefe", "boss")):
+        rep.error("SIMULATED_BOSS", f"o chefe ({', '.join(sorted(bosses))}) não entra na luta simulada sem o jogador pedir: a "
+                                    f"simulação para na porta dele, que vai em rodadas com menu (rules/combat.json#round_narration.simulated)")
+    return rounds
+
+
 def _check_combat_round(c: Campaign, turn: dict, rep: Report) -> None:
     """Uma rodada por turno, com menu, e a vez de cada um na ordem (rules/combat.json#round_narration); controlado tenta
     sair (#conditions.controlado). Recado nº 10, dante_silbern T000040–T000042: rodadas sem menu, aranha sem vez."""
     itype = str((turn.get("intent") or {}).get("type", ""))
     if not itype.startswith("combat."):
         return
+    rounds = _simulated_rounds(c, turn, rep)  # o combat.end que fecha a simulação também
     order = (c.load("world/encounter.json", {}) or {}).get("order") or []
     sheets = {a: c.load(c.character_path(a), {}) or {} for a in order}
     for a, ch in sheets.items():
@@ -428,7 +466,8 @@ def _check_combat_round(c: Campaign, turn: dict, rep: Report) -> None:
         rep.error("ROUND_WITHOUT_MENU", "rodada sem menu: uma rodada por turno, narrada, e a vez volta ao jogador, mesmo com o PC "
                                         "fora da luta (entrar, ordenar, seguir olhando); nunca resumo de várias "
                                         "(rules/combat.json#round_narration)")
-    done = {t.get("actor") for t in (turn.get("round") or {}).get("turns") or [] if isinstance(t, dict) and t.get("did")}
+    last = rounds[-1] if rounds else turn.get("round") or {}
+    done = {t.get("actor") for t in (last if isinstance(last, dict) else {}).get("turns") or [] if isinstance(t, dict) and t.get("did")}
     alive = [a for a, ch in sheets.items() if ch.get("status") != "dead" and (ch.get("stats", {}).get("hp") or {}).get("current", 1) > 0]
     missing = [a for a in alive if a not in done]
     if missing:

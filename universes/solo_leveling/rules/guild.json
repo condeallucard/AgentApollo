@@ -1,5 +1,5 @@
 {
-  "source": "SL-RASCUNHO D6, 'Fatos da obra' (Associação: certifica, administra portais, investiga crime de caçador) e S19 (ranks fixos no despertar pela mana medida); o rank da ficha é guild.rank",
+  "source": "SL-RASCUNHO D6, 'Fatos da obra' (Associação: certifica, administra portais, investiga crime de caçador) e S19 (ranks fixos no despertar pela mana medida); o rank público fica em guild.rank e nunca entra na luta (o poder é o rank real, rules/ranks.json#rank_by_attribute)",
   "institution": "Associação dos Caçadores (uma por país; a da Coreia mede, certifica e vende os direitos dos portais)",
   "ranks": [
     "E",
@@ -9,7 +9,7 @@
     "A",
     "S"
   ],
-  "meaning": "o rank é a mana medida pela Associação no despertar, fixa depois dele. É o rótulo PÚBLICO: pode não bater com o poder real (o 'fake rank' do Jinwoo, D6), e a escala usa o rank da ficha (rules/ranks.json#scale_resolution). Nível Nacional não é rank da Associação: é patamar não oficial acima do S (rules/ranks.json#order)",
+  "meaning": "o rank é a mana medida pela Associação no despertar, fixa depois dele. É o rótulo PÚBLICO: pode não bater com o poder real (o 'fake rank' do Jinwoo, D6), e a escala usa o rank real (rules/ranks.json#rank_by_attribute: o maior entre a arte da ficha e o maior atributo). Nível Nacional não é rank da Associação: é patamar não oficial acima do S (rules/ranks.json#order)",
   "accept_above": 1,
   "accept_above_source": "rpg_adaptation; a obra: a Associação completa grupo com quem tiver (sobreviventes, presos, ANIME S1 ep. 8) e o grupo do Jinho entra em portal C com caçadores fracos (ANIME S1 ep. 10); 'só no próprio rank ou abaixo' é só de uma fonte de fã (gamerant.com, a confirmar)",
   "provisional": true,

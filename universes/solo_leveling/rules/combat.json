@@ -37,5 +37,10 @@
     "A": "7d8",
     "S": "11d8",
     "NAC": "narrative"
+  },
+  "minions": {
+    "source": "decisão do autor 2026-12-01 (pop-ups da leva 266, klein T000055–T000065); referências: os Extras do Savage Worlds (um ferimento derruba) e os minions do D&D 4e (1 PV); a obra: o Jogador atravessa hordas",
+    "rule": "monstro comum (sem monster.boss) de rank igual ou abaixo do maior rank real do lado de quem golpeia (o lutador ou um aliado vivo do mesmo side no world/encounter.json; rules/ranks.json#rank_by_attribute) é capanga: não apara nem esquiva (MINION_NO_DEFENSE) e cai com o golpe que pousa, sem número de dano (o attack grava o PV a 0, reason capanga:<quem golpeia>). Chefe e nomeado têm a ficha cheia; o monstro de rank acima também. O capanga ataca como sempre, pela tabela do rank",
+    "measure": "20 mil lutas com os números da klein (Klein PV 14, CA 13, adaga +4 1d4+3; goblin E +2 1d6, CA 11, PV 8–20): 3 goblins de 7% a 90% de vitória, 2 de 45% a 99%, 5 de 0% a 36%; contra lobo D comum (Klein D pelo AGI 17, golpe com desvantagem): 1 lobo 81%, 2 lobos 37%"
   }
 }

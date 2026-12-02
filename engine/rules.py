@@ -184,6 +184,24 @@ def discipline_rank(u: Universe, ch: dict, discipline: str | None) -> str | None
     return max(ranks, key=u.rank_index, default=None)
 
 
+def attribute_rank(u: Universe, ch: dict | None) -> str | None:
+    """O rank pelo maior atributo da lista (opt-in do universo, ranks.json#rank_by_attribute; o SL, autor 2026-12-01): o Jogador
+    cresce pelo atributo do Sistema, e o rank da arte ou o da Associação ficavam para trás. None sem a regra, no monstro
+    (que luta pelo rank dele) ou abaixo da primeira faixa."""
+    rule = (u.rules("ranks") or {}).get("rank_by_attribute")
+    attrs = ((ch or {}).get("stats") or {}).get("attributes") or {}
+    if not rule or not attrs or isinstance((ch or {}).get("monster"), dict):
+        return None
+    best = max((effective_attribute(u, ch, a)[0] for a in rule["attributes"] if a in attrs), default=None)
+    return next((r for floor, r in reversed(rule["from"]) if best is not None and best >= floor), None)
+
+
+def real_rank(u: Universe, ch: dict | None, art_rank: str | None) -> str | None:
+    """O maior entre o rank da arte na ficha e o do atributo (attribute_rank); sem a regra, o da arte."""
+    ranks = [r for r in (art_rank, attribute_rank(u, ch)) if r in u.ranks]
+    return max(ranks, key=u.rank_index, default=art_rank)
+
+
 def school_mechanics(u: Universe, ch: dict) -> tuple[str | None, dict]:
     """Escola e mecânica: a do catálogo; escola própria (fora dele) traz a dela na ficha (swordsmanship.json#own_school)."""
     sword = (ch.get("abilities") or {}).get("sword") or {}

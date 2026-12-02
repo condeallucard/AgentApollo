@@ -27,8 +27,9 @@ def actor_rank(ch: dict, rank_of: str | None, u=None) -> str | None:
     if not rank_of or rank_of == "none":
         return None
     ab = ch.get("abilities") or {}
-    if rank_of in ("espada", "sword"):
-        return (ab.get("sword") or {}).get("rank")
+    if rank_of in ("espada", "sword"):  # a arte do corpo sobe com o atributo onde o universo liga (ranks.json#rank_by_attribute)
+        own = (ab.get("sword") or {}).get("rank")
+        return R.real_rank(u, ch, own) if u is not None and own else own  # sem classe não apara; a escala vê o atributo no target_rank
     if u is not None:  # 'heranca' = poder ancorado num traço (rules/origins.json#origins.heritage.anchor)
         return R.discipline_rank(u, ch, rank_of)
     return (ab.get("disciplines") or {}).get(rank_of)
@@ -48,7 +49,7 @@ def target_rank(c: Campaign, target: dict, rank_of: str | None, explicit: str | 
     if same:
         return same
     ab = target.get("abilities") or {}
-    ranks = [r for r in (ab.get("disciplines") or {}).values()] + ([ab["sword"]["rank"]] if (ab.get("sword") or {}).get("rank") else [])
+    ranks = [r for r in [*(ab.get("disciplines") or {}).values(), actor_rank(target, "espada", u), R.attribute_rank(u, target)] if r]
     return max(ranks, key=u.rank_index) if ranks else None
 
 

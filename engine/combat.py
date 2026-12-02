@@ -115,7 +115,7 @@ def _defend(c: Campaign, turn: str | None, rng, *, how: str, attacker: str, att:
     Devolve {defended, lines, record}; record None quando não houve dado."""
     u = c.universe
     verb = "aparar" if how == "apara" else "esquivar"
-    drank = actor_rank(de, "espada") if how == "apara" else target_rank(c, de, None, None)
+    drank = actor_rank(de, "espada", u) if how == "apara" else target_rank(c, de, None, None)
     parry_with = None
     if how == "apara" and not drank:  # apara pela disciplina do traço (rules/combat.json#defense.parry_with)
         ptid, pdisc = _trait_mechanic(u, de, "parry_with")
@@ -256,7 +256,7 @@ def run_initiative(c: Campaign, actors: list[str], *, turn: str | None = None, r
 
 def _kit(u, ch: dict) -> str:
     """Reação e Estilos da ficha (rules/combat.json#defense; swordsmanship.json#technique_mechanics)."""
-    srank = actor_rank(ch, "espada")
+    srank = actor_rank(ch, "espada", u)
     kit = [f"reação: {'--apara (espada ' + srank + ') ou ' if srank else ''}--esquiva"]
     for t in (ch.get("abilities") or {}).get("techniques", []) or []:
         adv = R.technique_mechanics(u, t).get("advantage") if isinstance(t, dict) else None
@@ -385,7 +385,7 @@ def max_blow(c: Campaign, ch: dict) -> tuple[int, str] | None:
         base, touki = _effective_attr(u, ch, u.attribute("AGI" if weapon in LIGHT_WEAPONS else "FOR"))
         school, mech = _school(u, ch)
         parts, fixed, narrative, _ = _weapon_damage(u, combat, weapon, R.modifier(u, base + touki), int(mech.get("damage", 0)),
-                                                    actor_rank(ch, "espada"), "espada", school, mech,
+                                                    actor_rank(ch, "espada", u), "espada", school, mech,
                                                     weapon == "improvisada" and not mech.get("improvised_keeps_rank"), None)
         if narrative:
             return None
@@ -453,6 +453,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     if att is None or tgt is None:
         raise EngineError("REF", f"ator ou alvo inexistente: {attacker} → {target}")
     _refuse_stunned(c, turn, attacker, att)
+    _refuse_minion_defense(c, turn, attacker, att, target, tgt, apara or esquiva)
     dome = _dome(c, cupula, target, tgt, turn)
     combat = u.rules("combat")
     ac = int(tgt["stats"]["ac"])
@@ -516,7 +517,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         attr = u.attribute(attr or ("AGI" if weapon in LIGHT_WEAPONS else "FOR"))
         base, touki = _effective_attr(u, att, attr)
         mod = R.modifier(u, base + touki)
-        rank = actor_rank(att, "espada")
+        rank = actor_rank(att, "espada", u)
         art = "espada"
         if discipline:
             tid_, allowed = _trait_mechanic(u, att, "heritage_strike")
@@ -771,6 +772,35 @@ def _band_dice(combat: dict, degree: str, band: str | None, parts: list) -> tupl
     return parts, extra, why
 
 
+def minion_of(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict) -> str | None:
+    """O monstro comum é capanga quando o rank dele não passa do maior rank real do lado de quem golpeia (o lutador ou um aliado
+    vivo do mesmo side no encontro; rules/combat.json#minions, opt-in do universo). Devolve a linha do porquê, ou None."""
+    u = c.universe
+    monster = tgt.get("monster")
+    trank = target_rank(c, tgt, None, None) if isinstance(monster, dict) else None  # o rank do monstro
+    if not u.rules("combat").get("minions") or trank is None or monster.get("boss"):
+        return None
+    sides = encounter_sides(c, turn)
+    crew = [attacker] + [a for a, s in sides.items() if a != attacker and s is not None and s == sides.get(attacker) and a != target]
+    best = None
+    for cid in crew:
+        ch = _who(c, cid, turn) or {}
+        if ch.get("status") == "dead" or int(((ch.get("stats") or {}).get("hp") or {}).get("current", 1) or 0) <= 0:
+            continue
+        r = target_rank(c, ch, None, None)
+        if r and (best is None or u.rank_index(r) > u.rank_index(best[0])):
+            best = (r, cid)
+    if best is None or u.rank_index(best[0]) < u.rank_index(trank):
+        return None
+    return f"capanga {trank} (rank real {best[0]} de {best[1]})"
+
+
+def _refuse_minion_defense(c: Campaign, turn: str | None, attacker: str, att: dict, target: str, tgt: dict, defends: bool) -> None:
+    if defends and minion_of(c, turn, attacker, target, tgt):
+        raise EngineError("MINION_NO_DEFENSE", f"{target} é capanga ({minion_of(c, turn, attacker, target, tgt)}): não apara nem esquiva, "
+                                               f"cai com o golpe que pousa; tire --apara/--esquiva (rules/combat.json#minions)")
+
+
 def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, damage: int, records: list, n_dmg: int,
           source: str, lines: list[str], out: dict, *, nonlethal: bool, fixed_reason: str, factor: tuple[int, int] = (1, 1)) -> list[str]:
     """O dano que pousa: O Progresso do alvo (a fonte gravada fere à metade), as rolagens no turno, o PV (para em 0; o
@@ -804,6 +834,10 @@ def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, 
     if tenacity:
         lines.append(f"🛡️ {', '.join(tby)}: {target} com PV {hp_cur}/{hp_max}, abaixo de {below}% → o dano cai à metade, "
                      f"{damage} → {taken} (mechanics.damage_halved_below_pct)")
+    minion = minion_of(c, turn, attacker, target, tgt) if taken else None
+    if minion:  # capanga: cai com o golpe que pousa, sem número de dano (rules/combat.json#minions)
+        taken = _pool_now(c, turn, target, tgt, "stats.hp.current")
+        lines.append(f"👥 {minion}: {target} cai com o golpe (rules/combat.json#minions)")
     out["taken"] = taken
     ids: list[str] = []
     if not turn:
@@ -818,7 +852,7 @@ def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, 
         return ids
     rel = turn_rel(c, turn)
     scale_txt = (f"*{mul}" if mul != 1 else "") + (f"/{div}" if div != 1 else "")
-    reason = ("roll:" + "+".join(ids) + scale_txt) if ids else fixed_reason
+    reason = f"capanga:{attacker}" if minion else ("roll:" + "+".join(ids) + scale_txt) if ids else fixed_reason
     hp_now, after = _hp_loss(c, turn, target, tgt, taken, reason, lines, attacker=attacker, nonlethal=nonlethal)
     out["hp_after"] = after
     if adapt_t and not halved:  # a fonte fica gravada no traço: dela em diante fere à metade, para sempre
@@ -871,6 +905,7 @@ def run_spell_attack(c: Campaign, attacker: str, target: str, cast: str, *, turn
     if att is None or tgt is None:
         raise EngineError("REF", f"ator ou alvo inexistente: {attacker} → {target}")
     _refuse_stunned(c, turn, attacker, att)
+    _refuse_minion_defense(c, turn, attacker, att, target, tgt, apara)
     data = c.load(turn_rel(c, turn))
     rec = next((x for x in data.get("casts") or [] if x.get("id") == cast), None)
     if rec is None:
@@ -1004,7 +1039,7 @@ def _own_blow(c: Campaign, ch: dict) -> list[tuple[str, str]]:
     base, touki = _effective_attr(u, ch, u.attribute("AGI" if weapon in LIGHT_WEAPONS else "FOR"))
     school, mech = _school(u, ch)
     parts, fixed, _, _ = _weapon_damage(u, combat, weapon, R.modifier(u, base + touki), int(mech.get("damage", 0)),
-                                        actor_rank(ch, "espada"), "espada", school, mech, weapon == "improvisada", None)
+                                        actor_rank(ch, "espada", u), "espada", school, mech, weapon == "improvisada", None)
     return parts or [(f"{max(1, fixed)}d1", f"{weapon} (fixo)")]
 
 

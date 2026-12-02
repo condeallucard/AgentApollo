@@ -90,7 +90,7 @@
         "S": 300,
         "NAC": 600
       },
-      "rank_floor_note": "rpg_adaptation: o PV mínimo da ameaça do mesmo rank (o piso de PV de rules/checks.json#threat_dc, a régua do MT: A 160, S 300) pelo maior rank da ficha; NAC 600 é provisional (o teto do PV da ameaça S; a obra não dá número)",
+      "rank_floor_note": "rpg_adaptation: o PV mínimo da ameaça do mesmo rank (o piso de PV de rules/checks.json#threat_dc, a régua do MT: A 160, S 300) pelo maior rank da ficha, contando o do atributo (rules/ranks.json#rank_by_attribute); NAC 600 é provisional (o teto do PV da ameaça S; a obra não dá número)",
       "provisional": true,
       "provisional_why": "NAC 600: sem número na obra; os pisos A e S seguem a CD de ameaça de checks.json, que é de outro escritor"
     },

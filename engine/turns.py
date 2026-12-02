@@ -165,7 +165,7 @@ LIST_FIELDS = {"mentions", "consulted", "content_flags", "content_participants",
 TURN_SKELETON = {"player_input", "intent", "relevant", "consulted", "resolution", "npc_decisions", "state_changes",
                  "knowledge_changes", "facts", "rumors", "events", "memory", "time", "scene", "menu", "mentions",
                  "content_flags", "narrative"}
-TURN_OPTIONAL = {"theme_skip", "exposed", "content_participants", "skip_requested", "event_amend", "config", "round",
+TURN_OPTIONAL = {"theme_skip", "exposed", "content_participants", "skip_requested", "event_amend", "config", "round", "rounds",
                  "blessing_deferred", "reward_deferred", "sage_quiet", "adopt", "register", "domain_reports", "domain_seasons"}
 WHERE = re.compile(r"\b(state_changes|npc_decisions|knowledge_changes|facts|rumors)\[(\d+)\]|\bevento (\d+)\b")
 

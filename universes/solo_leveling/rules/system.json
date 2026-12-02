@@ -66,7 +66,7 @@
     "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): as Artes Avançadas de Adaga nasceram de usar a adaga numa raide e o Golpe Fatal veio no abate final dela (fanmtl 62); a Corrida subiu ao nível 2 pelo uso (fanmtl 62); o Golpe Fatal virou Mutilação no meio da luta com o Rei Formiga, depois de dezenas de golpes no ponto fraco: 'O Golpe Fatal foi elevado à forma final: Mutilação' (fanmtl 226; anime T2 ep. 12, gamerant.com); a Corrida virou Mercúrio (screenrant.com); a habilidade do chefe vem em pedra de runa (Furtividade do Kang Taeshik, Autoridade do Governante do Igris); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
     "shape": "a habilidade do Sistema é técnica da ficha (abilities.techniques) com level (1, 2 ou 'max'), effect, mechanics no vocabulário do engine e source sistema:<feito>; a forma final troca o name e guarda a anterior em evolved_from",
     "by_use": "pelo uso, julgado no feito: a luta ou raide que vira feito, em que o Jogador usou muito a mesma arte, arma ou habilidade, paga com a habilidade nascida dela (nova, nível 1) ou com +1 nível dela (1 → 2 → max). Sem contador: o ledger do feito mostra o uso",
-    "evolution": "na max, a forma final sai em janela no meio da próxima luta de rank igual ou acima do Jogador em que ele a usa de novo: o Sistema a eleva ali, e o golpe daquele turno já é o da forma final (op set do name, level max, evolved_from e mechanics mais fortes, reason sistema:evolucao:<habilidade>). Uma evolução por habilidade",
+    "evolution": "na max, a forma final sai em janela no meio da próxima luta de rank igual ou acima do rank real do Jogador (rules/ranks.json#rank_by_attribute) em que ele a usa de novo: o Sistema a eleva ali, e o golpe daquele turno já é o da forma final (op set do name, level max, evolved_from e mechanics mais fortes, reason sistema:evolucao:<habilidade>). Uma evolução por habilidade",
     "rune_stone": "o chefe que tem habilidade pode largar a pedra de runa dela (#shop.system_drop): usar a pedra dá a habilidade"
   },
   "titles": {
@@ -95,7 +95,7 @@
       "recovery": "PV e mana cheios",
       "status_points": 3,
       "random_box": 1,
-      "box_rule": "a caixa aleatória sai por dois dados do PC, pelo engine (roll, nunca o oráculo): o item, 1d20 em #daily_quest.reward.box_table; o rank, outro d20, com o crítico (20 ou a faixa da Sorte, rules/checks.json#critical_by_attribute) subindo um rank (rules/checks.json#luck.uses.drop). O rank é o poder real do Jogador, que o Sistema vê: o maior rank da ficha (arte, magia ou espada; o mesmo do piso de PV, rules/attributes.json#derived.hp_max.rank_floor), nunca o guild.rank da Associação, que mede o aparente (decisão do autor 2026-12-01, DEV-20261201-SL-16). O efeito é o do item em #shop.catalog.items",
+      "box_rule": "a caixa aleatória sai por dois dados do PC, pelo engine (roll, nunca o oráculo): o item, 1d20 em #daily_quest.reward.box_table; o rank, outro d20, com o crítico (20 ou a faixa da Sorte, rules/checks.json#critical_by_attribute) subindo um rank (rules/checks.json#luck.uses.drop). O rank é o poder real do Jogador, que o Sistema vê: o maior rank da ficha (arte, magia ou espada) ou o do atributo (rules/ranks.json#rank_by_attribute; o mesmo do piso de PV, rules/attributes.json#derived.hp_max.rank_floor), nunca o guild.rank da Associação, que mede o aparente (decisão do autor 2026-12-01, DEV-20261201-SL-16). O efeito é o do item em #shop.catalog.items",
       "box_table": {
         "source": "decisão do autor 2026-12-01 (pop-up, DEV-20261201-SL-16, klein T000047); a obra não dá tabela: uma caixa da missão diária deu ao Jinwoo uma chave de dungeon (novel vol. 3), por isso a chave entra, rara",
         "provisional": true,
@@ -308,7 +308,7 @@
       "tries": 3,
       "rule": "3 tentativas por alvo morto; cada tentativa é teste de INT do Jogador (a mana) contra a ameaça do alvo (--dc mundo:<rank do alvo>, chefe se chefe); a escala vale (2+ ranks acima é sucesso sem dado). A terceira falha perde o alvo para sempre",
       "never": [
-        "alvo mais forte que o Jogador",
+        "alvo de rank acima do rank real do Jogador (rules/ranks.json#rank_by_attribute)",
         "ser de nível Monarca (ou Governante)",
         "alvo de mana contaminada (Baran, na obra)"
       ],
@@ -388,7 +388,7 @@
       "provisional_why": "a régua dá as faixas; o desempate no 18–20 e no 26 é rpg_adaptation"
     },
     "promotion": {
-      "rule": "a sombra sobe uma patente quando tem um feito do rank da patente seguinte e o Jogador já está acima dessa patente; nunca acima do Jogador. A ficha sobe ao piso da faixa nova, reason 'patente:<nova>:<feito>'",
+      "rule": "a sombra sobe uma patente quando tem um feito do rank da patente seguinte e o Jogador já está acima dessa patente pelo rank real (rules/ranks.json#rank_by_attribute); nunca acima do Jogador. A ficha sobe ao piso da faixa nova, reason 'patente:<nova>:<feito>'",
       "frequency_note": "0 a 2 promoções de General a Marechal numa campanha de 23 dias (régua do autor)"
     },
     "summon": "a invocação da sombra nomeada usa o summon_contract do engine (rules/magic.json#summon_contract, de outro arquivo): o cast pede a ficha do invocado (--invocado <id>)"

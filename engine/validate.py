@@ -483,7 +483,8 @@ def hp_max(c: Campaign, ch: dict) -> tuple[int, int, int, int]:
     expected = (int(calc.get("base", 10)) + int(calc.get("per_vit_mod", 2)) * R.modifier(u, vit)
                 + int(calc.get("per_milestone", 2)) * int(stats.get("physical_milestones", 0) or 0) + int(reserve))
     sword = (ab.get("sword") or {}).get("rank")
-    top = max((u.rank_index(r) for r in list((ab.get("disciplines") or {}).values()) + [sword] if r and _rank_ok(c, r)), default=0)
+    arts = list((ab.get("disciplines") or {}).values()) + [sword, R.attribute_rank(u, ch)]  # o rank do atributo também (ranks.json#rank_by_attribute)
+    top = max((u.rank_index(r) for r in arts if r and _rank_ok(c, r)), default=0)
     floors = u.rules("attributes")["derived"]["hp_max"].get("rank_floor") or {}
     return expected, max((v for k, v in floors.items() if u.rank_index(k) <= top), default=0), vit, top
 
