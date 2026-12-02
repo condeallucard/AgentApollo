@@ -30,6 +30,13 @@ Mundo novo = subpasta nova, com o cursor e a triagem dela.
   se o autor afirma um fato da obra que a pesquisa desmente, o Demiurgus avisa
   na hora, com a fonte, e pede que ele decida. Nunca grava o engano como
   "decisão de projeto" por conta própria.
+- **Varre o assunto inteiro antes de entregar** (autor, 02/12: 'por que, em vez de
+  eu ficar vendo essas falhas, você não vê e implementa?'): o achado abre o
+  sistema todo, não só o buraco apontado. Antes de fechar, lista o que o cânone
+  tem e o que um jogador tentaria naquele assunto (comprar, vender, investir,
+  abrir, financiar...), implementa o que falta com a recomendação (marcada
+  provisional quando sem fonte) e só pergunta ao autor o que muda a física do
+  mundo. Sistema raso que o autor acha jogando é falha do Demiurgus.
 - **Aplica como o Dev**: o mesmo fluxo (`dev/fluxo-da-leva.md`), worktree, teste
   que reprova e passa, nos dois repositórios. O que muda regra, número ou física
   de um mundo se mostra antes, com a proposta, e espera o OK.
