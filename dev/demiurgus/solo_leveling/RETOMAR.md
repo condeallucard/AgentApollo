@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 271 fechada (RPG 9028e696, DEV ca3310c): portals.json#hired_party, o grupo que contrata rola se é predador (1 em 8; contrato do Taeshik ou saque do Dongsuk) e o Sistema reage pela emergência existente. Klein estava ao vivo: o OOC pediu ao Mestre rolar o grupo do Bae (D SEL3-14) antes das 5h do dia 5; conferir na klein se rolou e se gravou no npc_bae_jun. Próximo: os achados SL novos da klein, varrendo o sistema vizinho antes de fechar cada um.
-- **Escrito em:** 2026-12-02 17:34 UTC
+- **Próximo passo:** Leva 272 fechada (RPG 7af11fe2, DEV d765788 + 10a0b2d): SL-31 a SL-34 da klein. Portal: #double.close e o aviso PLACE_LEFT_OPEN (opt_in.check_left_open). Semente: curva ×3 até o além (S 30, divindade 100, além 300), mana paga ao chamar, força com teto no S até o Job Change, forma pela faixa. Carisma: a Oculta e o 'em todos' vão aos sete atributos. Cristal: comprador licenciado 24 h (economy.json#crystals.buyers), ORACLE_IS_RULE para 'cristal'; a Loja pelo rank real. Pendente na mesa (ao vivo, OOC dado ao autor): o Mestre da klein reescreve o effect do traço invocacao_de_exercito pela regra nova. Aberto: DEV-20261202-SL-35 [Design] (a correção do 'tio' gravada pela pessoa, não pelo porquê). Próximo: o SL-35 e os achados SL novos da klein, varrendo o sistema vizinho antes de fechar cada um.
+- **Escrito em:** 2026-12-02 18:02 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
