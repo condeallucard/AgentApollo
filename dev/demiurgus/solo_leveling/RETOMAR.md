@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 270 fechada (RPG 592e5dfb, DEV e0ee47f, klein T000088 915183a): economia do PC por semana (ações por porte, IPO, fundo, FII, imóvel, negócio, financeira, financiamento) e ORACLE_IS_RULE. Postura desde 02/12: varrer o assunto inteiro (cânone + o que um jogador tentaria) e entregar completo, perguntando ao autor só a física do mundo. Próximo: os achados SL novos da klein; antes de fechar cada um, varrer o sistema vizinho.
-- **Escrito em:** 2026-12-02 15:54 UTC
+- **Próximo passo:** Leva 271 fechada (RPG 9028e696, DEV ca3310c): portals.json#hired_party, o grupo que contrata rola se é predador (1 em 8; contrato do Taeshik ou saque do Dongsuk) e o Sistema reage pela emergência existente. Klein estava ao vivo: o OOC pediu ao Mestre rolar o grupo do Bae (D SEL3-14) antes das 5h do dia 5; conferir na klein se rolou e se gravou no npc_bae_jun. Próximo: os achados SL novos da klein, varrendo o sistema vizinho antes de fechar cada um.
+- **Escrito em:** 2026-12-02 17:34 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
