@@ -1071,7 +1071,7 @@ recap a mostra com a nova embaixo (⚠️), e o turno que resolve a nova avisa (
   `from_turn` e o que cada um mudou, mais o `STATE_EDITED_OUTSIDE`, para o Mestre da mesa revisar e corrigir.
 - `sessions/S<n>.md`: seções **Aconteceu**, **Mudou no mundo**, **Fios
   abertos**, **Onde parou**, **Próximos ganchos**.
-- `narration_dna.md`: o que é só da mesa (vozes, patrono, trilha, muletas, fatos, trechos), em prosa; o estilo de
+- `narration_dna.md`: o que é só da mesa (vozes, patrono, trilha, muletas, palavras que o jogador proibiu na fala do PC, fatos, trechos), em prosa; duas seções viram aviso ou recusa no apply: `## Muletas` (PROSE_TIC) e `## Nunca na boca do PC` (PC_WORD_NEVER, na fala sugerida do menu); o estilo de
   toda mesa é `agents/author_profile.json`, que vence a DNA (o recap mostra os dois inteiros;
   `gm/save_and_resume.md`). Os ponteiros dele para regra (arquivo e seção, arquivo e chave) são conferidos pelo
   `validate` (`POINTER_BROKEN`), como os de `campaigns/<c>/gm/*.md`.

@@ -1227,15 +1227,35 @@ def check_taste_word(c: Campaign, turn: dict, rep: Report, originals: dict) -> N
     check_taste(c, turn, rep, originals, words, desire.get("attracted_to") or [])
 
 
+def dna_list(c: Campaign, title: str) -> list[str]:
+    """Os itens ('- x') de uma seção '## <title>' de memory/narration_dna.md."""
+    dna = c.root / "memory/narration_dna.md"
+    part = re.split(rf"(?im)^##\s*{re.escape(title)}\s*$", dna.read_text(encoding="utf-8"), maxsplit=1) if dna.exists() else []
+    return [m.strip() for m in re.findall(r"(?m)^-\s*(.+)$", re.split(r"(?m)^##\s", part[1], maxsplit=1)[0])] if len(part) == 2 else []
+
+
+PC_NEVER = "Nunca na boca do PC"
+
+
+def check_pc_never(c: Campaign, turn: dict, rep: Report) -> None:
+    """A palavra que o jogador proibiu na fala do PC (DNA, '## Nunca na boca do PC': '- tio — o porquê, o turno') não volta
+    na fala sugerida do menu (o trecho depois do travessão); achado DEV-20261202-SL-35, klein T000095, T000096 e T000101:
+    a DNA guardou 'coroa, nunca tio' presa ao Kang e o menu pôs 'tio' no Gu Man-sik e 'tia' na Sun-hee."""
+    words = [R.fold(w.split(" — ")[0].split(" (")[0]).strip().lower() for w in dna_list(c, PC_NEVER)]
+    for i, option in enumerate((turn.get("menu") or {}).get("options") or [], 1):
+        speech = str(option).split("—", 1)  # a fala sugerida vem depois do travessão (o fold o apaga)
+        said = R.fold(speech[1]).lower() if len(speech) == 2 else ""
+        hit = [w for w in words if w and re.search(rf"\b{re.escape(w)}\b", said)]
+        if hit:
+            rep.error("PC_WORD_NEVER", f"menu {i}: «{hit[0]}» na fala do PC, e o jogador a proibiu (memory/narration_dna.md, "
+                                       f"'## {PC_NEVER}'; o alcance é o do porquê dele, não a pessoa de quando ele corrigiu): "
+                                       f"troque pela palavra que a DNA dá")
+
+
 def tic_phrases(c: Campaign) -> list[str]:
     """As muletas da prosa (rules/narration.json#prose_tics) e as da mesa (memory/narration_dna.md, '## Muletas')."""
     rule = c.universe.rules("narration").get("prose_tics") or {}
-    dna = c.root / "memory/narration_dna.md"
-    own = []
-    if dna.exists():
-        part = re.split(r"(?im)^##\s*muletas\s*$", dna.read_text(encoding="utf-8"), maxsplit=1)
-        if len(part) == 2:
-            own = [m.strip().lower() for m in re.findall(r"(?m)^-\s*(.+)$", re.split(r"(?m)^##\s", part[1], maxsplit=1)[0])]
+    own = [p.lower() for p in dna_list(c, "muletas")]
     return list(dict.fromkeys([str(p).lower() for p in rule.get("phrases") or []] + own))
 
 

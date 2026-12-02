@@ -36,7 +36,7 @@ from .apply_domain import (_check_fame_and_devotion, _check_fame_due, _check_fea
 from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_facts, _apply_knowledge, _apply_memory, _apply_rumors,
                            _check_mystery_means, _fulfill_scheduled, _resolve_truth_refs)
 from .portrait import check_portrait_touched
-from .apply_narrative import (_check_combat_round, _check_mentions_and_content, _check_menu_day, _check_menu_edge, _check_menu_tags, _patron_id, check_consequence_lines,
+from .apply_narrative import (_check_combat_round, check_pc_never, _check_mentions_and_content, _check_menu_day, _check_menu_edge, _check_menu_tags, _patron_id, check_consequence_lines,
                                check_desire, check_desire_body, check_interest, check_prose_tics, check_taste_word, check_temperament, check_temperament_lines)
 from .apply_npc import (_appeared_before, _check_agenda_met, _check_arrivals, _check_schedule_reach, _check_event_scene, _check_npc_decisions, _check_private_scene, _check_ties,
                         _last_unmarked_npc, check_npc_shape,
@@ -376,6 +376,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_place_names(c, rep)
     _check_mentions_and_content(c, turn, rep)
     _check_menu_tags(c, turn, rep)
+    check_pc_never(c, turn, rep)  # a palavra que o jogador proibiu na fala do PC (DNA, achado DEV-20261202-SL-35)
     _check_menu_edge(c, turn, rep)
     _check_menu_day(c, turn, rep)
     _check_combat_round(c, turn, rep)

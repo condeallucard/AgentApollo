@@ -1068,6 +1068,18 @@ class MenuTagTest(SandboxCase):
             turns_mod.discard_turn(self.reopen(), tid)
             return exc.report.codes()
 
+    def test_the_word_the_player_banned_never_comes_back_in_the_pcs_mouth(self):
+        """DEV-20261202-SL-35 (klein T000043, T000095, T000101: 'tio soa paulista', e o menu pôs 'tio' no Gu Man-sik e 'tia'
+        na Sun-hee): a palavra da seção '## Nunca na boca do PC' da DNA recusa o menu que a põe na fala do PC, para
+        qualquer pessoa; a ação sem fala e a palavra dentro de outra passam."""
+        self.assertEqual(self.codes("Baixar a voz: — Esquece o papel de B, tio."), [])
+        (self.c.root / "memory").mkdir(exist_ok=True)
+        (self.c.root / "memory/narration_dna.md").write_text(
+            "# DNA\n\n## Nunca na boca do PC\n- tio — soa paulista, T000043\n- tia (idem)\n\n## Da mesa\n- x\n", encoding="utf-8")
+        self.assertIn("PC_WORD_NEVER", self.codes("Baixar a voz: — Esquece o papel de B, Tio."))
+        self.assertIn("PC_WORD_NEVER", self.codes("Responder: — Guarda dois copos, tia… digo, chefe."))
+        self.assertEqual(self.codes("Ir à casa do tio da Sun-hee", "Sorrir: — Titia nada, coroa."), [])
+
     def test_skill_tag_uses_the_attribute_of_the_table(self):
         self.assertIn("MENU_TAG_ATTRIBUTE", self.codes('[Persuasão · INT] "Fica."'))
         self.assertNotIn("MENU_TAG_ATTRIBUTE", self.codes('[Persuasão · CAR] "Fica."'))
