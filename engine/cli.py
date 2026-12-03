@@ -122,6 +122,10 @@ def cmd_turn_new(args) -> int:
             f"{turns.clock_span(c, {})} (a hora que a prosa diz sai daqui, não do turno anterior: NARRATED_HOUR)")
     if review:
         text += f"\n🔎 {review}"
+    if dirty := turns.rules_edited_outside():
+        text += (f"\n⛔ RULES_EDITED_OUTSIDE: {', '.join(dirty[:5])}{' …' if len(dirty) > 5 else ''} mudou sem commit na árvore da mesa. "
+                 f"O Mestre não edita regra nem engine (AGENTS.md §2): volte o arquivo (git checkout -- <arquivo>) e anote o pedido "
+                 f"em dev/achados.md; se a mudança é do Dev ou do autor, ela vai num commit")
     if (args.type or "").startswith("creation.npc"):  # o 1º lote do elenco caía inteiro nisto (piloto cego 2, PC2-20261112-03)
         text += ("\n👥 NPC adulto nasce com profile.marks (2+, de famílias diferentes), profile.outfit, altura e o corpo "
                  "(rules/narration.json#portrait); money só em quem divide a bolsa do PC (rules/economy.json#npc_money)")
@@ -597,6 +601,15 @@ def cmd_attack(args) -> int:
                            defesa_total=args.defesa_total, oportunidade=args.oportunidade, sem_ferir=args.sem_ferir,
                            cupula=args.cupula, cabecas=args.cabecas, porte=args.porte)
     return _out(args, True, res, res["line"], warnings=_loose(c, args))
+
+
+def cmd_area(args) -> int:
+    from . import area
+
+    c = Campaign.open(args.campaign)
+    res = area.run_area(c, args.attacker, [x.strip() for x in args.alvos.split(",") if x.strip()], turn=args.turn, cast=args.cast,
+                        shape=args.forma, size=args.tamanho)
+    return _out(args, True, res, res["line"])
 
 
 def cmd_troop(args) -> int:
@@ -1114,6 +1127,16 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--porte", choices=["homem", "grande", "enorme", "colossal"], help="tropa: o tamanho do alvo diz quantas cabem "
                     "em volta (padrão homem; rules/combat.json#troops.frontage)")
     sp.add_argument("--turn", help="anexar rolagens e a operação de PV (reason roll:<ids>) ao turno proposto")
+
+    sp = add("area", cmd_area, "golpe em área (rules/combat.json#area): quantos cabem pelo tamanho, um dano para todos, cada alvo "
+                               "resiste com AGI (metade no sucesso; o capanga que falha cai); a tropa resiste um d20 por cabeça")
+    sp.add_argument("campaign")
+    sp.add_argument("--attacker", required=True)
+    sp.add_argument("--alvos", required=True, help="ids separados por vírgula (aliado também, se está na área)")
+    sp.add_argument("--cast", metavar="c<n>", help="o feitiço do turno; sem ele, o monster.area da ficha do monstro")
+    sp.add_argument("--forma", choices=["esfera", "cilindro", "cubo", "cone", "linha"], help="a forma da área (feitiço; o monstro tem a dele)")
+    sp.add_argument("--tamanho", type=float, help="raio, lado ou comprimento em metros")
+    sp.add_argument("--turn", required=True)
 
     sp = add("tropa", cmd_troop, "tropa invocada numa ficha só (rules/combat.json#troops): chamar paga o custo e põe as cabeças no "
                                  "encontro logo depois do dono; dispensar tira (ação bônus); o golpe é o engine attack --attacker <tropa>")

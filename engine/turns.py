@@ -1596,6 +1596,22 @@ def discard_turn(c: Campaign, ref: str) -> str:
     return data.get("turn")
 
 
+def rules_edited_outside(root=None) -> list[str]:
+    """Regra ou engine mudados sem commit na árvore da mesa (leva 279: o Mestre da klein reescreveu a janela da Loja no
+    DEV, sem achado nem commit). O Dev trabalha em worktree; na árvore que joga, mudança em universes/ ou engine/ é de fora.
+    Sem git, nada a dizer."""
+    import subprocess
+
+    from .paths import repo_root
+
+    try:
+        out = subprocess.run(["git", "-C", str(root or repo_root()), "status", "--porcelain", "--", "universes", "engine"],
+                             capture_output=True, text=True, encoding="utf-8", timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    return [line[3:].strip() for line in out.stdout.splitlines() if line.strip()] if out.returncode == 0 else []
+
+
 def refuse_outside_edits(c: Campaign) -> None:
     """O turn new recusa enquanto um arquivo de estado estiver diferente do que o último apply gravou (validate.STATE_SEAL)."""
     from .validate import state_seal_issues

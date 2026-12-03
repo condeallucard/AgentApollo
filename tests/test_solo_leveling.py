@@ -1003,6 +1003,88 @@ class SlTableTest(SandboxCase):
         c.write_now(f"turns/{nxt}.json", data)
         self.assertIn("esquiva", combat.run_attack(c, "npc_rei", "pc_jin", esquiva=True, turn=nxt, rng=d20)["line"])
 
+    def test_area_hits_the_troop_and_the_crowd_both_ways(self):
+        """Leva 279 (autor 03/12: 'feitiço em área tanto meu quanto do inimigo'): a área pegava um alvo por chamada e uma cabeça
+        da tropa. Quantos cabem sai do tamanho (esfera de 6 m: 4 espalhados, a tropa em dobro); o dano rola uma vez; cada alvo
+        resiste com AGI e leva metade no sucesso; o capanga que falha cai e o que resiste sai ileso; a tropa resiste um d20 por
+        cabeça. O monstro só faz área com monster.area na ficha; o feitiço, pelo cast do turno."""
+        from engine import area, magic, troops
+        from engine.apply import apply_turn
+        from engine.errors import EngineError
+
+        self._arena()
+        rei = self.c.root / "entities" / "characters" / "npc_rei.json"
+        sheet = json.loads(rei.read_text(encoding="utf-8"))
+        sheet["monster"]["area"] = {"name": "sopro de cinza", "shape": "esfera", "size": 6}
+        rei.write_text(json.dumps(sheet), encoding="utf-8")
+        c = Campaign.open("sonda")
+        self.assertEqual((area.capacity(c, "esfera", 6), area.capacity(c, "cone", 9), area.capacity(c, "linha", 30)), (4, 3, 3))
+        tid = self.propose(c, intent={"type": "combat.attack"})
+        troops.call(c, "pc_jin", "tropa_jin", 10, turn=tid, trait="invocacao")
+        d20 = lambda n: min(15, n)  # noqa: E731
+
+        def refused(code, *a, **k):
+            with self.assertRaises(EngineError) as ctx:
+                area.run_area(c, *a, turn=tid, rng=d20, **k)
+            self.assertEqual(ctx.exception.code, code, ctx.exception)
+        refused("AREA_SOURCE", "npc_orc", ["pc_jin"])  # o orc não tem golpe em área
+        refused("AREA_TOO_MANY", "npc_rei", ["pc_jin", "npc_orc"], shape="cone", size=3)  # um cone de 3 m pega 1
+
+        out = area.run_area(c, "npc_rei", ["pc_jin", "tropa_jin"], turn=tid, rng=d20)
+        self.assertEqual(out["damage"], 88)  # 8d10+8 com cada d10 no 10, uma vez para todos
+        self.assertEqual(out["targets"]["pc_jin"], {"saved": False, "taken": 88})  # AGI 13 + 15 = 16 contra a CD de chefe S, 30
+        self.assertEqual(out["targets"]["tropa_jin"]["heads"], 6)  # sobraram 3 vagas, a tropa cerrada em dobro
+        self.assertEqual(out["targets"]["tropa_jin"]["fallen"], 6)  # capanga do lado do chefe S: a que falha cai
+        self.assertEqual(troops.heads(c, tid, "tropa_jin", troops._who(c, "tropa_jin", tid)), 4)
+
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        jin = json.loads(path.read_text(encoding="utf-8"))
+        jin["abilities"]["disciplines"] = {"fogo": "E"}
+        path.write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+        c = Campaign.open("sonda")
+        magic.cast_on_turn(c, tid, "pc_jin", "fogo", "C", forma="chuva de brasas", nome="Ember Rain")
+        cast = c.load(f"turns/{tid}.json")["casts"][-1]["id"]
+        mine = area.run_area(c, "pc_jin", ["npc_orc"], cast=cast, shape="esfera", size=6, turn=tid, rng=d20)
+        self.assertEqual(mine["targets"]["npc_orc"]["taken"], 80)  # o orc C é capanga do Jin S: falhou e caiu inteiro
+        data = c.load_copy(f"turns/{tid}.json")
+        data["state_changes"].append({"by": "gm", "op": "set", "file": "entities/characters/npc_orc.json", "path": "status",
+                                      "value": "dead", "reason": "a chuva de brasas"})
+        data["narrative"] = "Jin ergue a mão. — Ember Rain!\n💧 mana 200 → 175\nAs brasas caem sobre o orc."
+        c.write_now(f"turns/{tid}.json", data)
+        apply_turn(c, tid)  # o turno inteiro passa: o dano citado uma vez para dois alvos, a tropa por cabeças
+        self.assertEqual(Campaign.open("sonda").character("pc_jin")["stats"]["hp"]["current"], 212)
+
+    def test_the_shop_lists_every_rank_and_a_rule_edited_outside_is_flagged(self):
+        """Leva 279: o Mestre da klein reescreveu system.json#shop.catalog.window no DEV, sem achado nem commit, a pedido do jogador
+        (T000111, T000112). O texto é adotado (todos os ranks, de E até o real, e o que o ouro compra hoje), e o turn new
+        avisa RULES_EDITED_OUTSIDE quando regra ou engine mudam sem commit na árvore da mesa."""
+        import subprocess
+        import tempfile
+        from pathlib import Path
+
+        from engine import turns
+
+        window = self.c.universe.rules("system")["shop"]["catalog"]["window"]
+        self.assertIn("do E até o rank real", window)
+        self.assertIn("o que o saldo compra hoje", window)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            git = lambda *a: subprocess.run(["git", "-C", tmp, *a], capture_output=True, check=True)  # noqa: E731
+            git("init", "-q")
+            git("config", "user.email", "t@t")
+            git("config", "user.name", "t")
+            (root / "universes").mkdir()
+            (root / "universes" / "r.json").write_text("{}", encoding="utf-8")
+            (root / "campaigns").mkdir()
+            (root / "campaigns" / "s.json").write_text("{}", encoding="utf-8")
+            git("add", "-A")
+            git("commit", "-q", "-m", "x")
+            self.assertEqual(turns.rules_edited_outside(root), [])
+            (root / "campaigns" / "s.json").write_text("{\"a\": 1}", encoding="utf-8")
+            self.assertEqual(turns.rules_edited_outside(root), [])  # o estado da mesa não é regra
+            (root / "universes" / "r.json").write_text("{\"a\": 1}", encoding="utf-8")
+            self.assertEqual(turns.rules_edited_outside(root), ["universes/r.json"])
+
     def test_the_auction_is_anonymous_and_closes_at_midnight(self):
         """Leva 277 (DEV-20261203-SL-39 da klein, T000136 e T000139; autor 03/12): 'alguma guilda cobre o lance?' a 30%
         trouxe o Baek, que soube do lance anônimo por um 'fora:'; o lote não dizia quando fecha. O lance de guilda é papel

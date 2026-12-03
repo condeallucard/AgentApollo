@@ -99,5 +99,18 @@
     "stabilized": "'estabilizado' (3 sucessos no teste de morte ou primeiros socorros): inconsciente a 0 PV; acorda com 1 PV após 1d4 horas",
     "grave_wounds": "ferimento grave (injuries) não fecha com repouso: exige cura do rank da tabela (magic.json#healing_table)",
     "magic_heal": "a cura mágica devolve o PV da ferida que o rank dela fecha (magic.json#healing_table): o dano daquele golpe, inc com reason cura:<id do cast>; ferida acima do rank fica, e o que não é ferida (cansaço, mana) não volta por ela (costume da dante T000191 e da klein T000013); a PV 0 ('morrendo'), a cura abaixo de healing_table.stands_up_from do universo só estabiliza (tira 'morrendo', põe 'estabilizado', sem PV); do rank em diante devolve o PV e põe de pé; sem a chave, toda cura levanta (MT). Decisão do autor 2026-12-01 (DEV-20261201-SL-12, klein T000020)"
+  },
+  "area": {
+    "source": "decisão do autor 2026-12-03 (pop-up da leva 279, klein T000141: 'feitiço em área tanto meu quanto do inimigo'); referências: a tabela de alvos em área do D&D 5e (DMG cap. 8: esfera e cilindro raio/1,5 m, cubo lado/1,5 m, cone comprimento/3 m, linha comprimento/9 m) e a resistência em área do 5e e do MT (rules/magic.json: 'CD de resistência em área')",
+    "rule": "engine area <c> --attacker <id> --alvos a,b,… (--cast c<n> --forma --tamanho | o monster.area da ficha) --turn: quantos cabem sai do tamanho (per_target_m; a tropa cerrada cabe em troop_density ×); o dano é rolado uma vez; cada alvo resiste com AGI contra a CD de quem lança (feitiço: passive:<quem>:CON:<disciplina>; monstro: a CD de ameaça do rank, a de chefe no chefe), com a escala do rank do golpe; o sucesso leva metade; o capanga (#minions) que falha cai e o que resiste não leva nada; a barreira pesa como no golpe. A tropa resiste num registro, um d20 por cabeça: a que falha leva o dano, a que resiste metade, nenhuma mais que o PV dela (capanga: a que falha cai). Recusas: AREA_TOO_MANY, AREA_SOURCE",
+    "per_target_m": {
+      "esfera": 1.5,
+      "cilindro": 1.5,
+      "cubo": 1.5,
+      "cone": 3,
+      "linha": 9
+    },
+    "troop_density": 2,
+    "monster_area": "o monstro que tem golpe em área (o sopro, a onda) o declara na ficha: monster.area {name, shape, size, damage?, dc?}; sem damage, o do rank; sem dc, a CD de ameaça do rank. Quem não tem, golpeia um por vez"
   }
 }

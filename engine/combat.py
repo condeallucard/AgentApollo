@@ -711,7 +711,8 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         return {"line": "\n".join(lines), "degree": "blocked", "damage": 0, "blocked": True, "rolls": records}
     damage = n_dmg = 0  # n_dmg: os últimos registros são os dados de dano, os únicos que o reason do PV cita
     santo = u.rank_index(u.rules("ranks").get("elite_from") or u.ranks[3])  # duelo de elite: o MT a partir de Santo
-    elite = rank and trank and scale != "auto_success" and u.rank_index(rank) >= santo and u.rank_index(trank) >= santo         and not troops.is_troop(tgt)  # a massa não duela
+    elite = rank and trank and scale != "auto_success" and u.rank_index(rank) >= santo and u.rank_index(trank) >= santo \
+        and not troops.is_troop(tgt)  # a massa não duela
     if elite:
         lines.append("⚔️ Santo+ contra Santo+: duelo de elite — fases leitura → abertura → escalada → decisão (rules/combat.json#elite_duel)")
     if narrative and degree in ("success", "critical_success", "auto_success"):
@@ -864,7 +865,7 @@ def _refuse_minion_defense(c: Campaign, turn: str | None, attacker: str, att: di
 
 def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, damage: int, records: list, n_dmg: int,
           source: str, lines: list[str], out: dict, *, nonlethal: bool, fixed_reason: str, factor: tuple[int, int] = (1, 1),
-          physical: bool = True, heads_hit: int = 1) -> list[str]:
+          physical: bool = True, heads_hit: int = 1, dmg_ids: list[str] | None = None) -> list[str]:
     """O dano que pousa: O Progresso do alvo (a fonte gravada fere à metade), as rolagens no turno, o PV (para em 0; o
     Milagre volta) e o ☠️. ``factor`` (M, N): a potência do feitiço, ⌈dano × M/N⌉, o mesmo roll:<ids>*M/N do apply.
     Devolve os ids das rolagens de dano."""
@@ -927,6 +928,8 @@ def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, 
         attach_roll(c, turn, rec)
         ids.append(c.load(turn_rel(c, turn))["rolls"][-1]["id"])
     ids = ids[len(ids) - n_dmg:] if n_dmg else []  # acerto e defesa rolada ficam fora (dante T000127: r6 da aparada)
+    if dmg_ids is not None:  # o dano já anexado (a área: um dado para todos os alvos)
+        ids = list(dmg_ids)
     if not taken:
         return ids
     rel = turn_rel(c, turn)

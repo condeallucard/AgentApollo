@@ -64,7 +64,8 @@ def strength(c: Campaign, owner: dict, kind: str, patente: str | None) -> tuple[
         lo, hi = pat["attribute"]
         value = hi if patente == "elite" else lo  # Elite é o destaque da faixa que divide com Normal (shadows.initial_rank)
         rank = _guild_rank(u, _rank_of_attribute(u, value))
-        return rank, 0, f"patente {pat['name']} ({lo}–{hi}) → {value} → rank {rank} (rules/system.json#shadows.ranks)", value,             R.band_index(u, value)
+        return rank, 0, f"patente {pat['name']} ({lo}–{hi}) → {value} → rank {rank} (rules/system.json#shadows.ranks)", value, \
+            R.band_index(u, value)
     seed = spec["seed"]
     attr = u.attribute(seed["attribute"])
     value = R.effective_attribute(u, owner, attr)[0]

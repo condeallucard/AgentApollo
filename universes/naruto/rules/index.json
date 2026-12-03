@@ -80,6 +80,12 @@
       ]
     },
     {
+      "when": "feitiço em área, golpe em área, bola de fogo, sopro, explosão, cone, linha, esfera, quantos a área pega, resistir à área, metade do dano, área contra tropa ou multidão",
+      "see": [
+        "rules/combat.json#area"
+      ]
+    },
+    {
       "when": "oito portões, hachimon, abrir portão",
       "see": [
         "rules/combat.json#body_price.powers.hachimon"

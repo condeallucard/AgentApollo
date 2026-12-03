@@ -626,6 +626,11 @@ def _validate_monster(c: Campaign, ch: dict, rep: Report, where: str) -> None:
         elif entry.get("guild_rank") and entry["guild_rank"] != rank and not m.get("stats_reason"):
             rep.error("MONSTER_RANK", f"{m['species']} é rank {entry['guild_rank']} no bestiário, não {rank} "
                                       f"(SM §45; variação exige 'monster.stats_reason')", where)
+    ar = m.get("area")
+    per = (u.rules("combat").get("area") or {}).get("per_target_m") or {}
+    if ar is not None and not (isinstance(ar, dict) and ar.get("shape") in per and isinstance(ar.get("size"), (int, float))
+                               and ar["size"] > 0):
+        rep.error("SCHEMA", f"monster.area exige shape ∈ {list(per)} e size em metros (rules/combat.json#area.monster_area)", where)
     tr = ch.get("troop")
     if tr is not None:  # a tropa (rules/combat.json#troops): dono que existe e PV de uma cabeça
         own = c.character(tr.get("owner")) if isinstance(tr, dict) and tr.get("owner") else None

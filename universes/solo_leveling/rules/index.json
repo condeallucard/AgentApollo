@@ -162,6 +162,13 @@
       ]
     },
     {
+      "when": "feitiço em área, golpe em área, bola de fogo, sopro, explosão, cone, linha, esfera, quantos a área pega, resistir à área, metade do dano, área contra tropa ou multidão",
+      "see": [
+        "rules/combat.json#area",
+        "rules/combat.json#minions"
+      ]
+    },
+    {
       "when": "Sorte, crítico, rerrolar, rerrolagem",
       "see": [
         "rules/checks.json#luck",

@@ -241,7 +241,8 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
 - turno: `local_time` (campo do engine) e `rolls[].{crit_from, reroll_of, bet, reach}`.
 - turno, no encontro: `rolls[].round` (a rodada do `world/encounter.json` na hora do dado) e `rolls[].reaction` (a defesa ou o
   ataque de oportunidade gastou a reação; a segunda na rodada recusa, `REACTION_SPENT`); o golpe da tropa leva
-  `rolls[].troop.{heads, hits, crits, mode}` e `kept_each` (um d20 por cabeça; `rules/combat.json#troops.attack`).
+  `rolls[].troop.{heads, hits, crits, mode}` e `kept_each` (um d20 por cabeça; `rules/combat.json#troops.attack`). A tropa
+  que resiste à área grava um registro só, `rolls[].troop.{heads, saves, mode}` com a `dc` (`rules/combat.json#area`).
 
 ## `entities/characters/<id>.json` (WORLD STATE)
 
@@ -578,6 +579,9 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   justificativa registrada. `monster.boss: true` marca chefe ou guardião:
   com 2+ ranks abaixo de quem luta, vai em rodadas com menu
   (`ranks.json#scale_resolution.boss_rounds`); pessoa com ficha já conta.
+  `monster.area: {"name": "sopro de cinza", "shape": "esfera|cilindro|cubo|cone|linha", "size": 6, "damage": "8d10+8",
+  "dc": 22}` dá ao monstro o golpe em área do `engine area` (`damage` e `dc` opcionais: o dano da ficha ou do rank, a CD de
+  ameaça do rank); sem ele, `AREA_SOURCE`; forma fora de `combat.json#area.per_target_m` ou tamanho ≤ 0, `SCHEMA`.
 - **Tropa** (opt-in do universo, `combat.json#troops`; o SL): a massa invocada numa ficha de monstro com
   `"troop": {"owner": "<dono>", "kind": "semente|sombra", "head_hp": 300, "species": "...", "trait": "<traço>",
   "patente": "<patente>", "reserve": 40}` (`trait` na semente, `patente` e `reserve` na sombra). As cabeças em campo são

@@ -240,7 +240,7 @@
           "note": "T-030: #instant_dungeon"
         }
       },
-      "window": "a janela da Loja lista o catálogo pelo rank real do Jogador (o mesmo do #daily_quest.reward.box_rule): cada item com o preço do rank dele e do rank abaixo, nunca só o que o saldo paga hoje; e aponta a fonte de ouro que ele já tem no inventário (a dungeon instantânea e a chave, com o ouro do #shop.gold_income pelo rank) (achado DEV-20261202-SL-34, klein T000096: a Loja mostrou o D e a Caixa C a um Jogador S com a Dungeon Instantânea S guardada)",
+      "window": "a janela da Loja lista cada item com o preço de todos os ranks, do E até o rank real do Jogador (o mesmo do #daily_quest.reward.box_rule), sem cortar os de cima nem os de baixo; fecha com a linha do que o saldo compra hoje (quantos de cada item, no maior rank que cabe) e aponta a fonte de ouro que ele já tem no inventário (a dungeon instantânea e a chave, com o ouro do #shop.gold_income pelo rank) (achado DEV-20261202-SL-34, klein T000096: a Loja mostrou o D e a Caixa C a um Jogador S com a Dungeon Instantânea S guardada); autor 02/12, klein T000111–T000112: a interface com E a S em cada item e o que o ouro compra, não só o rank dele e o de baixo",
       "rule": "preço fixo do catálogo, nunca pela conta do PC nem inventado na hora; item fora do catálogo não se compra. Compra: op inc money.ouro com o valor negativo com reason 'loja:<item>:<rank>' e o item no inventário"
     },
     "sell_to_shop": {
