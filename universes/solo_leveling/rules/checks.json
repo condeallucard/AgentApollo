@@ -367,6 +367,15 @@
           "cristal",
           "cristais"
         ]
+      },
+      {
+        "source": "achado DEV-20261203-SL-39 (klein_orleans T000136 e T000139: 'alguma guilda cobre o lance?' a 30% trouxe o Baek, que soube do lance pelo 'fora:' da gestão; o lote sem hora de fechar; a mesa decidiu a meia-noite); decisão do autor 2026-12-03 (leva 277): papel NPC aberto a quem tem a informação, leilão anônimo, fecha à meia-noite do primeiro lance. A obra não diz como o leilão de direitos fecha (rpg_adaptation). Medido nos 315 oráculos das mesas: 1 disparo, o certo (T000136)",
+        "what": "se alguém cobre ou dá lance no leilão de direitos",
+        "rule": "rules/portals.json#auction.who_wins (papel NPC, com o saber de quem dá o lance)",
+        "words": [
+          "lance",
+          "lances"
+        ]
       }
     ]
   }

@@ -43,7 +43,7 @@
       ]
     },
     {
-      "when": "leilão de direitos, comprar direito de portal, revenda",
+      "when": "leilão de direitos, comprar direito de portal, dar ou cobrir lance, quando o lote fecha, quem deu o lance, revenda",
       "see": [
         "rules/portals.json#auction",
         "rules/economy.json#raid_haul"

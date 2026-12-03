@@ -1089,8 +1089,8 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
     here |= {x for h in here if h for x in _inside(c, h)}  # o PC na ala está no palácio; na cidade, não em todo lugar dela
     fired = False
 
-    def with_pc(s: dict) -> bool:  # o PC é ator: o ledger não grava o que ele não fez
-        return pc in ((s.get("event") or {}).get("actors") or [])
+    def with_pc(s: dict) -> bool:  # o PC é ator: o ledger não grava o que ele não fez; waits_pc false, o mundo faz sem ele
+        return pc in ((s.get("event") or {}).get("actors") or []) and s.get("waits_pc") is not False
 
     def away(s: dict) -> list:  # NPC do agendado com a ficha fora do local do evento (nem dentro dele, nem num local maior)
         ev = s.get("event") or {}
@@ -1113,7 +1113,7 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
                     s.get("at") in periods and minute < periods[s["at"]][0] * 60)):
                 s["status"], fired = "done", True
                 report.append(_deliver(c, s))
-                _offscreen(s, day, events)
+                _offscreen(s, day, events, pc)
             continue
         if s.get("status") == "due" and s.get("contest") and s.get("stake"):
             continue  # espera o PC até a cena que a joga (--fulfills)
@@ -1132,7 +1132,7 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
             report.append(f"📅 passou sem cena (aconteceu sem o PC): {s.get('description')} ({s.get('id')})")
             if s.get("contest"):
                 _contest(c, s, report, pending)
-            _offscreen(s, day, events)
+            _offscreen(s, day, events, pc)
             continue
         if s.get("status") != "pending" or day > end_abs:
             continue
@@ -1175,7 +1175,7 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
         report.append(f"📅 agendado: {s.get('description')}")
         if s.get("contest"):
             _contest(c, s, report, pending)
-        _offscreen(s, day, events)
+        _offscreen(s, day, events, pc)
     return fired
 
 
@@ -1213,8 +1213,10 @@ def _deliver(c: Campaign, s: dict) -> str:
     return f"📦 entregue: {order['qty']}× {order['name']} a {order['to']} ({s.get('id')}; o item já está no inventário)"
 
 
-def _offscreen(s: dict, day: int, events: list) -> None:
+def _offscreen(s: dict, day: int, events: list, pc: str | None = None) -> None:
     ev = dict(s.get("event") or {})
+    if ev and s.get("waits_pc") is False:  # o PC é o assunto, não quem faz (waits_pc false)
+        ev["actors"] = [a for a in ev.get("actors") or [] if a != pc]
     if ev:
         ev.setdefault("type", "world")
         ev.setdefault("summary", s.get("description"))

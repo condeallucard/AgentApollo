@@ -256,6 +256,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   fact <afirmação>                 --about --tags --by --domain --secret
   rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <outro nome do PC, ou o verdadeiro> --as-why <conta do grupo com título> --since <dia|-N|"-4 anos"> (antigo) --peso notavel|extraordinario (prazo ÷2, ÷4)
   schedule <dia|+N|"+2 estações"> <descrição>   --at <período> --agenda (o PC sabe: vai ao 📅) --type --location --actors --importance
+                                    --waits-pc sim|nao (obrigatório com o PC em --actors: espera por ele, ou o mundo faz sem ele)
                                    --contest <caso> (disputa entre os 2 de --actors: o engine rola no prazo; rules/checks.json#contests)
                                    --stake "<o que o PC tem em jogo>" (palavra ou interesse dele: a disputa espera o PC)
   ordem <item> "<o que chega>"    --qty N --pressa <nível> (rules/economy.json#orders.haste) --to <quem recebe> --payer <quem paga> --location <onde chega>
@@ -345,6 +346,7 @@ def piece_parser() -> argparse.ArgumentParser:
         sc.add_argument(flag)
     sc.add_argument("--importance", type=int)
     sc.add_argument("--agenda", action="store_true")
+    sc.add_argument("--waits-pc", choices=["sim", "nao"], dest="waits_pc")
     od = sub.add_parser("ordem", add_help=False)
     od.add_argument("item", help="chave de rules/economy.json ou de world/prices.json")
     od.add_argument("description")
@@ -923,6 +925,15 @@ def _schedule(c: Campaign, turn: dict, a) -> tuple:
         raise EngineError("BAD_PIECE", f"schedule {a.day}: {_when(c.universe.calendar(), c.today(), {'day': day})} já passou; "
                                        f"hoje é o dia {c.clock['day']} (+N = N dias adiante, '+1 estação')")
     s = {"id": _next_sch(c, turn), "day": day, "description": a.description, "status": "pending", "event": ev}
+    if c.meta.get("player_character") in (ev.get("actors") or []):
+        if a.waits_pc is None:
+            raise EngineError("BAD_PIECE", f"schedule: o PC está em --actors; diga se o agendado espera por ele: --waits-pc sim "
+                                           f"(é cena com ele: longe, fica due; o dia virando sem a cena, não aconteceu) ou "
+                                           f"--waits-pc nao (o mundo faz sem ele: anúncio, fechamento, prazo; sai fora de cena e "
+                                           f"o PC fica fora dos atores do evento)")
+        s["waits_pc"] = a.waits_pc == "sim"
+    elif a.waits_pc:
+        raise EngineError("BAD_PIECE", "schedule --waits-pc: só com o PC em --actors")
     if a.at:
         s["at"] = a.at
     if a.agenda:  # o PC sabe: entra no 📅 do cabeçalho (o agendado do mundo fica com o GM)

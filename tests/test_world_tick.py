@@ -1091,7 +1091,7 @@ class ScheduledHourTest(SandboxCase):
                 "actors": [PC]}
         ws["scheduled"] = [x for x in ws["scheduled"] if x["id"] != "SCH0009"]
         self.reopen().write_now("agent_state/world.json", ws)
-        self.schedule(event=oath)  # amanhã, na mata, longe de Ana
+        self.schedule(event=oath, waits_pc=True)  # amanhã, na mata, longe de Ana
         res = self.play(time={"advance_minutes": DAY})
         self.assertEqual((self.sched()["status"], self.council_events()), ("due", []))
         self.assertTrue(any("o PC é parte dele" in r for r in res["world_tick"]["report"]))
@@ -1101,9 +1101,22 @@ class ScheduledHourTest(SandboxCase):
         ws = self.load("agent_state/world.json")
         ws["scheduled"] = [x for x in ws["scheduled"] if x["id"] != "SCH0009"]
         self.reopen().write_now("agent_state/world.json", ws)
-        self.schedule(event=oath)
+        self.schedule(event=oath, waits_pc=True)
         self.play(time={"advance_minutes": 3 * DAY})  # o salto passa por cima do dia
         self.assertEqual((self.sched()["status"], self.sched().get("missed"), self.council_events()), ("done", True, []))
+
+    def test_the_world_does_what_the_pc_is_only_the_subject_of(self):
+        """Achado DEV-20261203-SL-39 (klein T000139): o lote do leilão que fecha à meia-noite e o anúncio do rank, com o PC
+        em event.actors, esperavam o PC e, o dia virando sem cena, não aconteciam. Agendado novo com o PC entre os atores
+        diz se espera por ele (waits_pc); false sai fora de cena, com o PC fora dos atores do evento."""
+        lot = {"type": "world", "summary": "Fecha o lote do conselho da vila", "importance": 5, "actors": [PC]}
+        self.assert_refused("SCHEDULED_PC_ROLE", state_changes=[op("world", "append", "agent_state/world.json", "scheduled",
+            {"id": "SCH0009", "day": self.reopen().today() + 1, "status": "pending", "description": "Conselho da vila", "event": lot})])
+        self.schedule(event=lot, waits_pc=False)
+        self.play(time={"advance_minutes": 2 * DAY})  # o salto passa por cima do dia: acontece mesmo assim
+        self.assertEqual((self.sched()["status"], self.sched().get("missed")), ("done", None))
+        ev = self.council_events()
+        self.assertEqual((len(ev), ev[0].get("offscreen"), ev[0].get("actors")), (1, True, []))
 
     def test_the_scheduled_that_the_road_cannot_bring_in_time_is_refused(self):
         """Achado don_asura AC-20261112-03: a comitiva da rainha marcada para esta noite em Ars, e o mesmo turno deixou a
@@ -1126,7 +1139,7 @@ class ScheduledHourTest(SandboxCase):
         antes do prazo, avisa uma vez (AGENDA_MET); quem fecha é o GM. Fulfills no mesmo turno não avisa."""
         oath = {"type": "social", "summary": "Bruno cobra a volta de Ana", "location": "loc_asura", "importance": 4,
                 "actors": [PC, "npc_bruno"]}
-        self.schedule(day=self.reopen().today() + 5, agenda=True, event=oath)
+        self.schedule(day=self.reopen().today() + 5, agenda=True, event=oath, waits_pc=True)
         meet = [{"type": "social", "summary": "Ana encontra Bruno", "location": "loc_asura", "importance": 3,
                  "actors": [PC], "witnesses": ["npc_bruno"]}]
         alone = [dict(meet[0], summary="Ana anda sozinha", witnesses=[])]

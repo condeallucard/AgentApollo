@@ -828,6 +828,7 @@ def _validate_knowledge(c: Campaign, rep: Report, chars: dict) -> None:
 
 def _validate_agent_state(c: Campaign, rep: Report, chars: dict) -> None:
     cal = c.universe.calendar()
+    pc_id = c.meta.get("player_character")
     for rel in c.listdir("agent_state"):
         stem = PurePosixPath(rel).stem
         if stem == "world":  # evento agendado com tipo inválido só falharia no tick do dia marcado (achado klein_caelwyn T000097)
@@ -838,6 +839,10 @@ def _validate_agent_state(c: Campaign, rep: Report, chars: dict) -> None:
                     rep.error("SCHEMA", f"{s.get('id')}: evento agendado com tipo inválido {s['event'].get('type')} (vale: {', '.join(EVENT_TYPES)})", rel)
                 if s.get("at") is not None and s["at"] not in cal.get("day_periods", {}):
                     rep.error("SCHEMA", f"{s.get('id')}: 'at' {s['at']!r} não é período de calendar.json#day_periods", rel)
+                if pc_id in ((s.get("event") or {}).get("actors") or []) and not isinstance(s.get("waits_pc"), bool):
+                    rep.warn("SCHEDULED_PC_ROLE", f"{s.get('id')}: o PC em event.actors sem waits_pc espera por ele e, o dia "
+                                                  f"virando sem a cena, não acontece: grave waits_pc true (cena com ele) ou "
+                                                  f"false (o mundo faz sem ele: anúncio, fechamento, prazo)", rel)
                 said = cal_mod.period_in(cal, s.get("description"))
                 if said and s.get("at") is None:  # sem hora, vence na virada do dia (achado klein_caelwyn T000125)
                     rep.warn("SCHEDULED_NO_TIME", f"{s.get('id')}: o texto diz '{said}' e o agendado não tem 'at': grave "

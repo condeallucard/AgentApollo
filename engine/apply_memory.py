@@ -311,6 +311,13 @@ def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, 
         via = str(item.get("via") or "")
         if item["source"] == "told" and not (c.entity_exists(via) or (via.startswith("fora:") and via[5:].strip())):
             rep.error("REF", f"{where}: 'told' exige 'via' com quem contou (id com ficha, ou 'fora:<quem>' para quem não tem ficha)")
+        if item["source"] == "told" and via.startswith("fora:") and (pc := c.meta.get("player_character")) \
+                and holder != pc and pc in (item.get("about") or []) and not _told_source(c, turn, item, event_ids, pc) \
+                and not ((turn.get("intent") or {}).get("type") or "").startswith("creation."):  # o passado da criação não tem ledger
+            rep.error("KNOWLEDGE_NO_SOURCE", f"{where}: '{via}' conta do PC sem origem no estado: o 'told' por quem não tem "
+                                             f"ficha aponta de onde veio, o evento com alguém além do PC que viu (know … --event "
+                                             f"E…|@n) ou um fato público (--fact F…|@f<n>); o que só o PC viveu sozinho (o lance "
+                                             f"no app, a janela) ninguém conta (achado DEV-20261203-SL-39)")
         if item["source"] == "told" and c.entity_exists(via):  # T-074: quem tem o selo não consegue contar o assunto
             from .knowledge import own_items
             shut = [k.get("id") for k in own_items(c, via) if k.get("sealed") and (
@@ -351,6 +358,20 @@ def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, 
         if by_index is not None:
             by_index[i] = kid
     return ids
+
+
+def _told_source(c: Campaign, turn: dict, item: dict, event_ids: list[str], pc: str) -> bool:
+    """O 'told' de quem não tem ficha vem de algo no estado: o evento com alguém além do PC (ator ou testemunha) ou um
+    fato que não é segredo (F… gravado ou '@f<n>' do turno)."""
+    ev = _resolve_event(turn, item["event"], event_ids, c) if item.get("event") else None
+    if ev is not None and any(x != pc for x in (ev.get("actors") or []) + (ev.get("witnesses") or [])):
+        return True
+    ref = str(item.get("fact") or "")
+    if m := re.fullmatch(r"@f(\d+)", ref):
+        facts = turn.get("facts") or []
+        return int(m.group(1)) < len(facts) and not facts[int(m.group(1))].get("secret")
+    return bool(ref) and any(f.get("id") == ref and not f.get("secret") and not f.get("retracted")
+                             for f in c.load("world/facts.json", {}).get("facts", []))
 
 
 def _retract_knowledge(c: Campaign, rep: Report, where: str, holder: str, kc: dict, turn: dict) -> None:

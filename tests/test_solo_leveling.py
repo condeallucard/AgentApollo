@@ -876,6 +876,24 @@ class SlTableTest(SandboxCase):
         self.assertIsNone(canon_cast_line(self.c, "ir à Guilda Tigre Branco", "a Guilda Tigre Branco de novo"))
         self.assertIsNone(canon_cast_line(self.c, "comer tteokbokki na barraca", ""))
 
+    def test_the_auction_is_anonymous_and_closes_at_midnight(self):
+        """Leva 277 (DEV-20261203-SL-39 da klein, T000136 e T000139; autor 03/12): 'alguma guilda cobre o lance?' a 30%
+        trouxe o Baek, que soube do lance anônimo por um 'fora:'; o lote não dizia quando fecha. O lance de guilda é papel
+        NPC (o oráculo com 'lance' recusa), o app não mostra quem deu, e o lote fecha à meia-noite do primeiro lance, sem
+        esperar o PC, que paga no fechamento."""
+        auction = self.c.universe.rules("portals")["auction"]
+        self.assertIn("anônimo", auction["bidders"]["rule"])
+        self.assertIn("--at madrugada", auction["close"]["when"])
+        self.assertIn("--waits-pc nao", auction["close"]["when"])
+        self.assertIn("no fechamento", auction["close"]["pay"])
+        self.assertIn("ORACLE_IS_RULE", auction["who_wins"])
+        q = "alguma guilda cobre o lance de 1 bilhão do Klein no SEL0-11 antes do fechamento?"
+        self.assertEqual(R.oracle_misuse(self.c.universe, q, "ninguém deu lance em cinco dias")[0], "ORACLE_IS_RULE")
+        self.assertIsNone(R.oracle_misuse(self.c.universe, "o direito de raide do SEL0-11 já foi vendido em leilão?",
+                                          "portal de dia anterior: os altos quase todos reservados"))
+        found = [e for e in lookup.index_entries("solo_leveling") if lookup.table_score(e, "quando o lote fecha") > 0]
+        self.assertTrue(any("rules/portals.json#auction" in e["see"] for e in found), found)
+
     def test_the_works_people_keep_the_works_look(self):
         """DEV-20261203-SL-38 (klein T000135, T000138): o Choi nasceu de 44 anos e terno azul, e o Baek de olhos amarelos, porque o
         card não tinha retrato ou dava o da fera. O card traz o retrato da obra (com idade e altura onde a fonte as dá), o turn add o

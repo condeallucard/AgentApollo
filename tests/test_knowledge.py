@@ -221,8 +221,10 @@ class KnowledgeTest(SandboxCase):
         """Achado da simulação jogada (2026-10-22, arquivo/playtest:dev/playtest/relacoes_sim.py): quem entra na cena no próprio turno não
         estava no 🫂 do turn new, e o apply cobrava a lembrança dele (NPC_MEMORY_IGNORED) com K que o GM nunca viu. Agora o
         turn add mostra o 🫂 de quem entra, e o aviso vale só para quem o turn new mostrou (o Bruno, no teste acima)."""
-        self.play(knowledge_changes=[{"holder": "npc_davi", "item": {"belief": "Ana salvou o irmão de Davi no rio", "about": [PC],
-                                                                     "source": "told", "via": "fora:o barqueiro"}}])
+        self.play(events=[{"type": "social", "summary": "Ana tira do rio o irmão de Davi", "actors": [PC], "witnesses": ["npc_bruno"],
+                           "location": "loc_vila", "importance": 3}],
+                  knowledge_changes=[{"holder": "npc_davi", "item": {"belief": "Ana salvou o irmão de Davi no rio", "about": [PC],
+                                                                     "source": "told", "via": "fora:o barqueiro", "event": "@0"}}])
         self.play(time={"advance_minutes": 1440})
         tid, _ = turns_mod.new_turn(self.reopen(), "chamo o Davi", "social.talk")
         res = turns_mod.add_pieces(self.reopen(), [f"set scene.present {PC},npc_bruno,npc_carla,npc_davi",
@@ -231,6 +233,25 @@ class KnowledgeTest(SandboxCase):
         self.assertFalse(any("(npc_bruno" in ln for ln in res["npcs_entering"]))  # o Bruno o turn new já mostrou
         warned = [w for w in apply_turn(self.reopen(), tid)["warnings"] if w["code"] == "NPC_MEMORY_IGNORED"]
         self.assertFalse(warned, warned)
+
+    def test_told_about_the_pc_by_someone_without_a_sheet_needs_its_source(self):
+        """Achado DEV-20261203-SL-39 (klein T000136): o Baek soube pelo 'fora:' da gestão que o lance anônimo era do Klein,
+        coisa que só o Klein e o app viram. O 'told' sobre o PC por quem não tem ficha aponta a origem no estado: o evento
+        com alguém além do PC, ou um fato que não é segredo; o que o PC viveu sozinho ninguém conta."""
+        told = lambda **kw: {"holder": "npc_davi", "item": {"belief": "Ana deu lance no lote do moinho", "about": [PC],  # noqa: E731
+                                                              "source": "told", "via": "fora:o leiloeiro", **kw}}
+        alone = {"type": "trade", "summary": "Ana dá lance no lote do moinho pelo papel do leiloeiro", "actors": [PC],
+                 "location": "loc_vila", "importance": 2}
+        self.assert_refused("KNOWLEDGE_NO_SOURCE", knowledge_changes=[told()])
+        self.assert_refused("KNOWLEDGE_NO_SOURCE", events=[alone], knowledge_changes=[told(event="@0")])
+        self.assert_refused("KNOWLEDGE_NO_SOURCE", facts=[{"statement": "Ana deu lance no moinho", "about": [PC], "secret": True}],
+                            knowledge_changes=[told(fact="@f0")])
+        self.play(events=[dict(alone, witnesses=["npc_bruno"])], knowledge_changes=[told(event="@0")])
+        self.play(facts=[{"statement": "Ana deu lance no moinho", "about": [PC]}], knowledge_changes=[told(fact="@f0")])
+        fid = self.load("world/facts.json")["facts"][-1]["id"]
+        self.play(knowledge_changes=[told(fact=fid), {"holder": "npc_davi", "item": {  # sem o PC no about: sem cobrança
+            "belief": "O moinho vai a leilão", "source": "told", "via": "fora:o leiloeiro"}}])
+        self.assertEqual(sum("lance no lote" in k["belief"] for k in self.load("knowledge/npc_davi.json")["items"]), 3)
 
     def test_npc_with_a_plan_entering_and_deciding_in_the_same_batch_is_refused(self):
         """Leva 45 (decisão do autor, 2026-10-27): na simulação, o GM fez o Ulrich esconder o guarda que o plano gravado

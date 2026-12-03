@@ -670,7 +670,10 @@ ouviram: o primeiro saber leva `"group": {"who", "size", "where"?}`, gravado no 
 NPC sabe = próprio ∪ regiões da cadeia de `parent` da localização dele ∪
 facções de `faction_ids`. `source: told` exige `via`: o id de quem contou, ou
 `"fora:<quem>"` para quem não tem ficha (ex.: `fora:barão Goldhart`), que não
-ganha conhecimento próprio.
+ganha conhecimento próprio. O `fora:` que conta do PC (o PC no `about`) aponta a origem no estado: `event` (o evento
+com alguém além do PC, ator ou testemunha; `E…` ou `@n`) ou `fact` (fato que não é segredo; `F…` ou `@f<n>` do
+turno). Sem ela, `KNOWLEDGE_NO_SOURCE`: o que o PC viveu sozinho ninguém conta (DEV-20261203-SL-39); a criação
+(`creation.*`, o passado sem ledger) fica de fora.
 
 Item com `retracted: {"turn", "reason"}` foi anulado por `/retcon`: fica no
 arquivo, mas sai do `knows`, do `who-knows` e das decisões de NPC
@@ -759,8 +762,12 @@ NPC de `event.actors` com a ficha fora do local do evento (nem dentro dele, nem 
 em `due`: o ledger não grava quem não estava lá; se o dia vira com ele longe, não aconteceu (`missed`, sem evento), e o que ele
 queria segue no `agent_state`. Com o **PC** em `event.actors` ele nunca sai fora de cena: longe do PC fica `due` ("o PC é
 parte dele") e, o dia virando ou pulando sem a cena, não aconteceu (`missed`, sem evento; achado DON-20261117-03).
+O agendado novo com o PC em `event.actors` diz se espera por ele: `"waits_pc": true` (cena com ele, como acima) ou
+`false` (o mundo faz sem ele: o anúncio, o lote que fecha, o prazo; sai fora de cena como qualquer agendado e o PC
+fica fora dos atores do evento). Sem o campo, `SCHEDULED_PC_ROLE` recusa o novo e avisa o pendente antigo
+(`turn add schedule … --waits-pc sim|nao`; DEV-20261203-SL-39).
 Condição ("quando Gerard voltar") não é agendado: é intenção do NPC.
-Num salto de dias, o agendado que passou vira evento, como sempre (salvo o que tem o PC entre os atores).
+Num salto de dias, o agendado que passou vira evento, como sempre (salvo o que espera o PC: `waits_pc` true).
 Disputa entre NPCs com prazo leva `"contest": "<caso>"` (`rules/checks.json#contests`) e os dois lados em `event.actors`
 (`turn add schedule … --contest <caso> --actors a,b`; senão `CONTEST_SCHEDULE`). Com o PC no lugar no dia, é cena como
 qualquer agendado (`check --disputa`). Sem ele, o tick rola a disputa com a ficha dos dois, com semente fixa pelo id

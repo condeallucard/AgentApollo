@@ -668,6 +668,12 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
             old = {s.get("id") for s in (before or {}).get("scheduled") or [] if isinstance(s, dict)}
             past = [f"{s.get('id')} (day {s.get('day')})" for s in (after or {}).get("scheduled") or [] if isinstance(s, dict)
                     and s.get("id") not in old and isinstance(s.get("day"), int) and s["day"] < c.today()]
+            pc = c.meta.get("player_character")
+            loose = [str(s.get("id")) for s in (after or {}).get("scheduled") or [] if isinstance(s, dict) and s.get("id") not in old
+                     and pc in ((s.get("event") or {}).get("actors") or []) and not isinstance(s.get("waits_pc"), bool)]
+            if loose:  # DEV-20261203-SL-39: o lote que fecha e o anúncio do rank não esperam o PC
+                rep.error("SCHEDULED_PC_ROLE", f"{rel}: {', '.join(loose)} com o PC em event.actors sem waits_pc: true espera o "
+                                               f"PC (cena com ele), false o mundo faz sem ele (turn add schedule … --waits-pc sim|nao)")
             if past:  # o day é absoluto: o 14 escrito à mão venceu no tick seguinte
                 rep.error("SCHEDULED_PAST", f"{rel}: {', '.join(past)} antes de hoje ({c.today()}): o day é o dia absoluto; "
                                             f"turn add schedule +N|<data> converte")
