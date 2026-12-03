@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from pathlib import PurePosixPath
 
 from . import festival
 from . import rules as R
@@ -635,12 +636,31 @@ def _rank_or_none(u, rank) -> int | None:
         return None
 
 
-def _check_guild_promotion(c: Campaign, rep: Report, rel: str, old: dict, new: dict, reasons: list[str]) -> None:
+def _check_canon_calls(c: Campaign, rep: Report, rel: str, calls: dict, decided: set) -> None:
+    """CANON_CALLED (DEV-20261203-SL-36; autor 03/12): o rank público que a obra faz notar (reevaluation.calls.<rank> da
+    regra do rank) chama os personagens dela: cada um tem ficha pelo canon_ref e decide no turno da promoção (vem, liga,
+    espera o anúncio), pela vontade e pelo que sabe. Replay na klein: 1 recusa, o T000126."""
+    have = {ch.get("canon_ref"): cid for cid, ch in c.characters().items() if isinstance(ch, dict) and ch.get("canon_ref")}
+    for call in calls.get("who") or []:
+        ref = call["ref"]
+        if ref not in have:
+            rep.error("CANON_CALLED", f"{rel}: o rank chama {ref} da obra ({call.get('how')}): crie a ficha com canon_ref "
+                                      f"\"{ref}\" e decida por ele em npc_decisions (engine rules reavaliação: reevaluation.calls)")
+        elif have[ref] not in decided:
+            rep.error("CANON_CALLED", f"{rel}: o rank chama {have[ref]} ({ref}; {call.get('how')}): decida por ele em "
+                                      f"npc_decisions neste turno, pelo que ele sabe (engine rules reavaliação: reevaluation.calls)")
+
+
+def _check_guild_promotion(c: Campaign, rep: Report, rel: str, old: dict, new: dict, reasons: list[str],
+                           decided: set = frozenset()) -> None:
     ranks = c.universe.guild_ranks
     o, n = old.get("rank"), new.get("rank")
     if o not in ranks or n not in ranks or ranks.index(n) <= ranks.index(o):
         return
-    promo = c.universe.rules("guild")["promotion"]
+    table = c.universe.rules("guild")
+    if (c.character(PurePosixPath(rel).stem) or {}).get("kind") == "pc":
+        _check_canon_calls(c, rep, rel, ((table.get("reevaluation") or {}).get("calls") or {}).get(n) or {}, decided)
+    promo = table["promotion"]
     measure = bool(promo.get("by_measure"))  # P-SL-08: quem mede de novo salta rank e não conta quest; pede só o NPC que mediu
     if ranks.index(n) - ranks.index(o) > 1 and not measure:
         rep.error("GUILD_PROMOTION", f"{rel}: guilda {o} → {n} pula rank; a promoção sobe um por vez (rules/guild.json#promotion)")
@@ -695,6 +715,28 @@ def _check_place_names(c: Campaign, rep: Report) -> None:
             rep.warn("LOC_GENERIC_NAME", f"{after.get('id')}: \"{name}\" é só {venue} + o lugar: soa como o único da cidade. "
                                          f"Dê um nome próprio, como o do dono ou uma marca da fachada (Lanterna Vermelha, "
                                          f"Taverna do Candeeiro): set name (rules/narration.json#place_names)", rel)
+
+
+def entity_name(doc: dict) -> str:
+    return (doc.get("profile") or {}).get("name") or doc.get("name") or ""
+
+
+def _check_canon_links(c: Campaign, rep: Report) -> None:
+    """CANON_UNLINKED (DEV-20261203-SL-36; autor 03/12): a ficha ou facção que o lote cria com o nome de um personagem
+    ou organização da obra nasce com o canon_ref dele, para o líder, os membros e o 📎 do turn new a acharem. Replay nas
+    quatro mesas: 1 recusa, a facção da klein no T000090."""
+    from .canon import canon_named
+
+    for rel in c.staged_files():
+        if not rel.startswith(("entities/characters/", "entities/factions/")) or not rel.endswith(".json") or c.path(rel).exists():
+            continue
+        doc = c.load(rel)
+        if not isinstance(doc, dict) or doc.get("canon_ref") or doc.get("kind") == "pc":  # o PC é do jogador
+            continue
+        cid = canon_named(c.universe, entity_name(doc))
+        if cid:
+            rep.error("CANON_UNLINKED", f"{doc.get('id')}: \"{entity_name(doc)}\" é {cid} da obra: crie com canon_ref \"{cid}\" "
+                                        f"(canon get {cid}; o retrato e os números do RPG vão na ficha; gm/canon_and_sources.md)", rel)
 
 
 def _check_race_and_venue(c: Campaign, rep: Report) -> None:

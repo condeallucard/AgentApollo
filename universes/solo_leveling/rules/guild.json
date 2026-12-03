@@ -43,7 +43,17 @@
   "reevaluation": {
     "source": "ANIME S2 ep. 7 ('O 10º Caçador de Rank S'); SL-RASCUNHO S14 (redespertar) e D6",
     "rule": "a Associação mede de novo quando alguém (o próprio caçador ou quem viu o poder dele) pede, com motivo: redespertar ou poder visto acima do rank. A medida dá o rank pelo poder real da ficha (a faixa de atributo do S19 e o rank das artes); o resultado é fato público na faixa de alcance do fato (rules/social.json#public_reach)",
-    "jump_note": "a obra pula ranks (o Jinwoo vai de E a S numa medida): com promotion.by_measure (P-SL-08, autor 30/11) o set em guild.rank pode saltar e não pede quest; pede só o reason 'guilda:<NPC da Associação que mediu>', e o rank novo é fato público na faixa de alcance"
+    "jump_note": "a obra pula ranks (o Jinwoo vai de E a S numa medida): com promotion.by_measure (P-SL-08, autor 30/11) o set em guild.rank pode saltar e não pede quest; pede só o reason 'guilda:<NPC da Associação que mediu>', e o rank novo é fato público na faixa de alcance",
+    "calls": {
+      "source": "ANIME S2 ep. 7 e MANHWA cap. 76–81 (Choi Jong-in vai em pessoa à Associação logo depois da medida do Jinwoo e fala de guilda; Baek Yoonho chega em seguida e vê que a Guilda dos Caçadores também o quer; sportskeeda.com, thereviewgeek.com); DEV-20261203-SL-36 da klein (T000123–T000134), autor 03/12: 'se você está criando personagens diferentes do canon e as guildas canon também isso é um achado'",
+      "rule": "o rank da chave, quando o PC o ganha, chama os personagens da obra da lista: cada um tem ficha pelo canon_ref (o retrato e os números do RPG; gm/canon_and_sources.md) e decide em npc_decisions no turno da promoção, pela vontade e pelo que sabe (o informante da guilda na Associação, o anúncio): vem em pessoa, liga, manda alguém, espera o anúncio. O apply recusa a promoção sem isso (CANON_CALLED). As outras guildas ligam pela vontade delas (papel NPC), e o Mestre só cria nomeado onde a obra não tem quem faça o papel",
+      "S": {
+        "who": [
+          {"ref": "char_choi_jongin", "how": "mestre da Guilda dos Caçadores, a número um: vai em pessoa ver o S novo e falar de guilda"},
+          {"ref": "char_baek_yoonho", "how": "mestre da Guilda Tigre Branco, a número dois: chega em seguida, também em pessoa, e mede a concorrência"}
+        ]
+      }
+    }
   },
   "public_vs_real": {
     "source": "SL-RASCUNHO D6, S3 (fama dupla: o que o mundo acha não é o que é)",

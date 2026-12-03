@@ -41,6 +41,60 @@ def search(u: Universe, term: str, limit: int = 20) -> list[dict]:
     return [h for _rank, _cid, h in sorted(hits, key=lambda x: (x[0], x[1]))][:limit]
 
 
+ORG_TYPES = ("organization", "faction")
+PEOPLE_TYPES = ("character", *ORG_TYPES)
+
+
+def _kind(rec: dict) -> str | None:
+    return rec.get("type") or (rec.get("_defaults") or {}).get("type")
+
+
+def _names(rec: dict) -> list[str]:
+    """O nome sem o parêntese, o de dentro dele (o nome em inglês) e os apelidos, sem acento nem caixa."""
+    from .rules import fold
+
+    raw = rec.get("name") or ""
+    return [n for n in (fold(x).strip() for x in (re.sub(r"\(.*?\)", "", raw), *re.findall(r"\((.*?)\)", raw),
+                                                    *(rec.get("aliases") or []))) if n]
+
+
+def canon_in_text(u: Universe, text, types=PEOPLE_TYPES) -> list[tuple[str, str]]:
+    """(id, nome casado) dos registros cujo nome aparece no texto. O nome mais longo vence onde dois se sobrepõem
+    ('Associação de Caçadores do Japão' não é a da Coreia); nome de uma palavra só casa com o texto inteiro (o 'Hans'
+    criado não é o 'Hans' da obra por acaso)."""
+    from .rules import fold
+
+    t = fold(text or "")
+    hits = []
+    for cid, rec in u.canon().items():
+        if _kind(rec) not in types:
+            continue
+        for cn in _names(rec):
+            spans = [(0, len(t))] if cn == t else [m.span() for m in re.finditer(rf"\b{re.escape(cn)}\b", t)] if " " in cn else []
+            if spans:
+                hits.append((len(cn), cid, cn, spans))
+    out, taken = [], []
+    for _n, cid, cn, spans in sorted(hits, key=lambda h: (-h[0], h[1])):
+        free = [s for s in spans if not any(a <= s[0] and s[1] <= b for a, b in taken)]
+        if free and cid not in (o[0] for o in out):
+            out.append((cid, cn))
+        taken += free
+    return out
+
+
+def canon_named(u: Universe, name) -> str | None:
+    """O id do personagem ou da organização da obra com esse nome: igual, ou contido no nome da campanha
+    ('<nome>, sede'). Achado DEV-20261203-SL-36: a facção da klein (T000090) nasceu sem canon_ref e sem líder."""
+    hits = canon_in_text(u, name)
+    return hits[0][0] if hits else None
+
+
+def canon_members(u: Universe, org_id: str) -> list[dict]:
+    """Os personagens da obra ligados à organização pelo relations.to."""
+    return [rec for _cid, rec in sorted(u.canon().items()) if _kind(rec) == "character"
+            and any(isinstance(r, dict) and r.get("to") == org_id for r in rec.get("relations") or [])]
+
+
 def era_of(rec: dict, year: int | None) -> dict:
     """O registro na era da data (Demiurgus T-109): ``eras`` = [{from_year, to_year, <campos da era>}], a era vigente
     sobrescreve os campos; sem ``eras`` ou sem data, o registro de sempre. O personagem canônico muda com a história."""

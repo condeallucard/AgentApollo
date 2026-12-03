@@ -168,9 +168,10 @@
       ]
     },
     {
-      "when": "rank da Associação, reavaliação, fake rank, rank público",
+      "when": "rank da Associação, reavaliação, fake rank, rank público, rank S novo, guildas que vêm ver, mestre de guilda",
       "see": [
         "rules/guild.json#reevaluation",
+        "rules/guild.json#reevaluation.calls",
         "rules/guild.json#public_vs_real"
       ]
     },
@@ -194,6 +195,14 @@
       "see": [
         "rules/laws.json#nightlife",
         "rules/laws.json#themes"
+      ]
+    },
+    {
+      "when": "entrar em portal C, B, A ou S, direito de portal, como entrar em portal alto, autônomo sem guilda",
+      "see": [
+        "rules/portals.json#entry_routes",
+        "rules/portals.json#auction",
+        "rules/portals.json#hired_party"
       ]
     },
     {

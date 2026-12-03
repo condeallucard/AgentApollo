@@ -9,6 +9,7 @@
    "id": "org_associacao",
    "type": "organization",
    "name": "Associação Coreana de Caçadores",
+   "aliases": ["Associação de Caçadores da Coreia", "Associação de Caçadores"],
    "summary": "Certifica e mede caçadores e portais, administra os portais (vende os direitos C–S, fecha os E e D), tem portais próprios menores que os das guildas e investiga crime de caçador pela fiscalização. Presidente: Go Gunhee (S); Woo Jinchul (A) na fiscalização.",
    "facts": [
     {
@@ -84,6 +85,7 @@
    "id": "org_guilda_fama",
    "type": "organization",
    "name": "Fame Guild",
+   "aliases": ["Guilda Fama"],
    "summary": "Mestre: Ma Dong-wook (S, tanque de gigantismo).",
    "facts": [
     {
@@ -101,6 +103,7 @@
    "id": "org_guilda_fiend",
    "type": "organization",
    "name": "Fiend Guild",
+   "aliases": ["Guilda Fiend"],
    "summary": "Mestre: Lim Tae-gyu (S, arqueiro de magia).",
    "facts": [
     {
@@ -118,6 +121,7 @@
    "id": "org_guilda_reapers",
    "type": "organization",
    "name": "Reapers Guild",
+   "aliases": ["Guilda Reapers"],
    "summary": "A guilda em que entra Lee Min-sung, ator que desperta rank A. O líder não está confirmado.",
    "facts": [],
    "source": [

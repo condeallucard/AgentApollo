@@ -43,7 +43,7 @@ from .apply_npc import (_appeared_before, _check_agenda_met, _check_arrivals, _c
                         _offstage_line)
 from .apply_rolls import _check_roll_refs, _check_rolls
 from .apply_sheet import (_check_absorption, _check_asleep, _check_sealed, _check_blessing_stage, _check_world_voice, _check_attitude_review, _check_attitude_steps, _check_bond_review, _check_intimate_kept, _check_intimate_review, _check_bond_steps, _mark_traits, _check_death_saves, _check_guild_promotion,
-                          _check_heritage_release, _check_marriages, _check_patron_hidden, _check_place_names, _check_promotion,
+                          _check_heritage_release, _check_marriages, _check_patron_hidden, _check_place_names, _check_canon_links, _check_promotion,
                           _check_race_and_venue,
                           _check_release_unlock, _check_training, _rank_or_none)
 
@@ -374,6 +374,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
         wt["report"] += rumor_report
     _check_race_and_venue(c, rep)
     _check_place_names(c, rep)
+    _check_canon_links(c, rep)  # nome da obra nasce com canon_ref (DEV-20261203-SL-36)
     _check_mentions_and_content(c, turn, rep)
     _check_menu_tags(c, turn, rep)
     check_pc_never(c, turn, rep)  # a palavra que o jogador proibiu na fala do PC (DNA, achado DEV-20261202-SL-35)
@@ -719,7 +720,8 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                 outside.check_new_traits(c, rep, rel, before, after)
             # rank de guilda: contagem do SM §22 ou decisão de um NPC da guilda (guild.json#promotion.fast_track)
             if before is not None and not intent_type.startswith(("creation.", "meta.retcon")):
-                _check_guild_promotion(c, rep, rel, b.get("guild") or {}, after.get("guild") or {}, reasons)
+                _check_guild_promotion(c, rep, rel, b.get("guild") or {}, after.get("guild") or {}, reasons,
+                                       {d.get("npc") for d in turn.get("npc_decisions") or [] if isinstance(d, dict)})
             # título é concedido, nunca autoproclamado (SM §29)
             if before is not None and not intent_type.startswith("creation."):
                 old_titles = {json.dumps(t, sort_keys=True, ensure_ascii=False) for t in b.get("titles", []) or []}

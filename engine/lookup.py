@@ -426,6 +426,39 @@ def table_score(entry: dict, text: str) -> int:
     return sum(_phrase_score(ph, text_f, glued) for ph in str(entry.get("when", "")).split(","))
 
 
+def canon_cast(c, text: str) -> dict[str, list[dict]]:
+    """Nome da organização da obra que o texto cita -> os personagens da obra dela ainda sem ficha na mesa (canon_ref).
+    O personagem da obra citado pelo nome entra na própria organização, ou em '' (DEV-20261203-SL-36)."""
+    from .canon import ORG_TYPES, _kind, canon_in_text, canon_members
+
+    u = c.universe
+    have = {ch.get("canon_ref") for ch in c.characters().values() if isinstance(ch, dict)}
+    out: dict[str, list[dict]] = {}
+    for cid, _cn in canon_in_text(u, text):
+        rec = u.canon_get(cid)
+        if _kind(rec) in ORG_TYPES:
+            free = [m for m in canon_members(u, cid) if m["id"] not in have]
+            if free:
+                out[rec.get("name") or cid] = free
+        elif cid not in have:
+            out.setdefault("", []).append(rec)
+    return out
+
+
+def canon_cast_line(c, now: str, prev: str) -> str | None:
+    """A linha 📎 dos da obra que o assunto chama (o que o turno anterior já mostrou não volta)."""
+    shown = {m["id"] for ms in canon_cast(c, prev).values() for m in ms}
+    parts = []
+    for org, members in canon_cast(c, now).items():
+        fresh = [f"{m.get('name')} ({m['id']}: {str(m.get('summary') or '')[:90]})" for m in members if m["id"] not in shown]
+        if fresh:
+            parts.append((f"{org}: " if org else "") + "; ".join(fresh))
+    if not parts:
+        return None
+    return ("📎 Da obra, sem ficha na mesa (quem faz o papel é ele; nomeado criado só onde a obra não tem quem faça; ficha "
+            "pelo canon_ref, gm/canon_and_sources.md): " + " · ".join(parts))
+
+
 def table_hits(c, text: str, n: int = 2) -> list[dict]:
     """O material desta mesa que o assunto toca (`campaigns/<c>/gm/index.json#situations`, a forma do rules/index.json):
     um nome próprio do `when`, ou 2+ frases ou palavras dele, no texto. Só por palavra, "Qual Kreis" (o "qual" é palavra

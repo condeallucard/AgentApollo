@@ -348,6 +348,17 @@
     "refusal": "livre: sem multa, sem cassação, e os 10% de imposto ficam (rules/economy.json); muda só a opinião da Associação sobre quem recusou, como NPC (atitude e relação gravadas pelo papel NPC)",
     "count_23_days": "~3 a 4 S na Coreia e as rupturas sem quem feche: poucas convocações por campanha"
   },
+  "entry_routes": {
+    "source": "DEV-20261203-SL-36 da klein (T000134: a fala do Go Gunhee deu só o leilão; K0684 certo, incompleto); NOVEL cap. 57 (os direitos altos quase todos reservados pelas guildas grandes, não todos); ANIME S1 ep. 5–6 e 10 (o contratado no grupo do Hwang Dongsuk; o Yoo Jinho compra o direito C e monta o grupo)",
+    "rule": "quem fala de como entrar em portal C para cima (NPC que sabe, menu, conhecimento gravado) diz as rotas que existem, pelo que ele sabe, nunca uma só como se fosse a única",
+    "routes": [
+      {"id": "leilao", "how": "comprar o direito no leilão da Associação (#auction); os altos quase todos já reservados pelas guildas grandes, sobra pouco"},
+      {"id": "contratado", "how": "entrar contratado por diária na raide de uma guilda ou de um grupo que tem o direito (#hired_party; rules/economy.json#raid_split)"},
+      {"id": "convite", "how": "o dono do direito chama quem ele quer para o portal dele: o herdeiro que compra o C e monta grupo, a guilda que precisa de um forte a mais"},
+      {"id": "guilda", "how": "entrar numa guilda que compra e fecha os portais dela; o S é escasso nas guildas e vale contrato"},
+      {"id": "convocacao", "how": "a Associação convoca o S para portal alto ou ruptura sem quem feche (#mobilization)"}
+    ]
+  },
   "hired_party": {
     "source": "ANIME S1 ep. 5–6 (o grupo do Hwang Dongsuk, portal C: os contratados Jinwoo e Jinho largados como isca no chefe aranha e caçados depois por quem sobrou, pelo saque; sportskeeda.com) e ep. 9 (Kang Taeshik, rank B da fiscalização da Associação, pago por fora para matar os caçadores presos que vigiava dentro do portal, e quem viu; deltiasgaming.com, animecorner.me); NOVEL pela tradução fanmtl 36–39 e 54–55 (as mesmas cenas, já citadas em rules/system.json#daily_quest.emergency_quest); decisão do autor 2026-12-02 (pop-up da leva 271: 1 em 8, o grupo do Bae da klein rola antes do portal; 'até agora não aconteceu uma vez')",
     "applies_to": "todo grupo que contrata caçador mais fraco por diária (carregador, minerador, isca: rules/economy.json#raid_split) e entra num portal; o PC dentro dele ou não. O grupo que divide igual entre iguais não rola",

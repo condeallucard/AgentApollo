@@ -657,6 +657,15 @@ def _validate_factions(c: Campaign, rep: Report, chars: dict) -> None:
         for clk in fac.get("clocks", []):
             if int(clk.get("filled", 0)) > int(clk.get("segments", 0)):
                 rep.error("CLOCK_OVERFLOW", f"relógio {clk.get('id')} além dos segmentos", where)
+    from .canon import canon_named
+
+    for kind, docs in (("factions", c.factions()), ("characters", chars)):  # DEV-20261203-SL-36: nome da obra sem canon_ref
+        for eid, doc in docs.items():
+            name = (doc.get("profile") or {}).get("name") or doc.get("name") if isinstance(doc, dict) else None
+            cid = None if not name or doc.get("canon_ref") or doc.get("kind") == "pc" else canon_named(c.universe, name)
+            if cid:
+                rep.error("CANON_UNLINKED", f"\"{name}\" é {cid} da obra sem canon_ref: set canon_ref \"{cid}\" (e o líder ou os "
+                                            f"membros pelo canon get {cid})", f"entities/{kind}/{eid}.json")
 
 
 def world_layer_gaps(c: Campaign) -> list[str]:

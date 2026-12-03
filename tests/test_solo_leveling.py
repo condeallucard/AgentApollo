@@ -821,7 +821,60 @@ class SlTableTest(SandboxCase):
         self.assertIn("GUILD_PROMOTION", rep.codes())
         rep = Report()
         _check_guild_promotion(c, rep, "pc_jin", old, new, ["guilda:npc_woo; a reavaliação"])
+        self.assertEqual(rep.codes(), ["CANON_CALLED", "CANON_CALLED"])  # o S chama o Choi e o Baek (o teste abaixo)
+
+    def test_the_new_s_calls_the_works_guild_masters(self):
+        """DEV-20261203-SL-36 (klein T000126; autor 03/12): o S novo chama o Choi Jong-in e o Baek Yoonho (anime S2 ep. 7);
+        sem a ficha pelo canon_ref e a decisão deles no turno, a promoção recusa (rules/guild.json#reevaluation.calls).
+        O rank que a lista não tem (A) não chama ninguém."""
+        from engine.apply_sheet import _check_guild_promotion
+        from engine.errors import Report
+        chars = self.c.root / "entities" / "characters"
+        for cid, ref, name in (("npc_woo", None, "Han"), ("npc_choi", "char_choi_jongin", "Choi Jong-in"),
+                               ("npc_baek", "char_baek_yoonho", "Baek Yoonho")):
+            (chars / f"{cid}.json").write_text(json.dumps({"id": cid, "kind": "npc", "status": "alive", "canon_ref": ref,
+                                                           "profile": {"name": name}}), encoding="utf-8")
+        c, old, reason = Campaign.open("sonda"), {"rank": "E", "completed": {}}, ["guilda:npc_woo"]
+        rep = Report()
+        _check_guild_promotion(c, rep, "entities/characters/pc_jin.json", old, {"rank": "S"}, reason, {"npc_choi"})
+        self.assertEqual(rep.codes(), ["CANON_CALLED"])
+        self.assertIn("npc_baek", str(rep.errors))
+        rep = Report()
+        _check_guild_promotion(c, rep, "entities/characters/pc_jin.json", old, {"rank": "S"}, reason, {"npc_choi", "npc_baek"})
         self.assertEqual(rep.codes(), [])
+        rep = Report()
+        _check_guild_promotion(c, rep, "entities/characters/pc_jin.json", old, {"rank": "A"}, reason, set())
+        self.assertEqual(rep.codes(), [])
+
+    def test_the_works_people_enter_by_canon_ref(self):
+        """DEV-20261203-SL-36 (klein T000090): a 'Guilda Tigre Branco' criada sem canon_ref recusa (CANON_UNLINKED, o
+        apply e o validate); o nome da obra no parêntese e o apelido também casam; o da Associação do Japão não é o da
+        Coreia; e o turn new aponta (📎) os da obra da organização citada que ainda não têm ficha."""
+        from engine.apply_sheet import _check_canon_links
+        from engine.canon import canon_named
+        from engine.errors import Report
+        from engine.lookup import canon_cast_line
+        u = self.c.universe
+        self.assertEqual(canon_named(u, "Guilda Tigre Branco"), "org_guilda_tigre_branco")
+        self.assertEqual(canon_named(u, "White Tiger Guild"), "org_guilda_tigre_branco")
+        self.assertEqual(canon_named(u, "Associação de Caçadores do Japão"), "org_associacao_japao")
+        self.assertEqual(canon_named(u, "Associação de Caçadores da Coreia"), "org_associacao")
+        self.assertIsNone(canon_named(u, "Lâmina Negra"))
+        c = Campaign.open("sonda")
+        c.stage("entities/factions/fac_tb.json", {"id": "fac_tb", "name": "Guilda Tigre Branco", "agenda": "", "clocks": [],
+                                                  "members": [], "canon_ref": None})
+        rep = Report()
+        _check_canon_links(c, rep)
+        self.assertEqual(rep.codes(), ["CANON_UNLINKED"])
+        (c.root / "entities" / "factions").mkdir(parents=True, exist_ok=True)
+        (c.root / "entities" / "factions" / "fac_tb.json").write_text(json.dumps(c.load("entities/factions/fac_tb.json")),
+                                                                     encoding="utf-8")
+        self.assertIn("CANON_UNLINKED", validate_campaign(Campaign.open("sonda")).codes())
+        line = canon_cast_line(self.c, "ir à Guilda Tigre Branco", "")
+        self.assertIn("char_baek_yoonho", line)
+        self.assertIn("char_ahn_sangmin", line)
+        self.assertIsNone(canon_cast_line(self.c, "ir à Guilda Tigre Branco", "a Guilda Tigre Branco de novo"))
+        self.assertIsNone(canon_cast_line(self.c, "comer tteokbokki na barraca", ""))
 
 
 if __name__ == "__main__":

@@ -181,6 +181,12 @@ def cmd_turn_new(args) -> int:
         from .opt_in import media_text  # a grade chega quando o jogador liga a TV ou abre o celular (autor, 01/12)
 
         text += "\n" + media_text(c)
+    if not offstage:  # os da obra que o assunto chama (DEV-20261203-SL-36): a entrada e o lugar; o turno anterior não se repete
+        where = c.load("scene.json", {}).get("location")
+        here = " · ".join((c.location(x) or {}).get("name") or "" for x in c.location_chain(where))
+        before = ((prev or {}).get("player_input") or "") + " " + str((prev or {}).get("narrative") or "").split("\n", 1)[0]
+        if cast := lookup.canon_cast_line(c, f"{args.input or ''} · {here}", before):
+            text += "\n" + cast
     if not offstage:
         from .opt_in import interview_due, interview_line
 
