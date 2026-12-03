@@ -53,8 +53,7 @@ o ocupante é escolha de mesa prevista pelo projeto
 (`adaptation/table_choices.json`) — registre a escolha no mapa político.
 O Deus Dragão não tem nome até a mesa nomeá-lo.
 
-Quem faz o papel é o da obra (o 📎 do `turn new`); nomeado criado só
-onde ela não tem quem faça.
+Papel que a obra preenche é de quem ela tem (📎 do `turn new`).
 
 ## A campanha diverge; o mundo do projeto não
 
