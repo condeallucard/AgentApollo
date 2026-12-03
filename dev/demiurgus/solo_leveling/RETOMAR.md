@@ -5,7 +5,7 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 276 fechada (RPG 7811b0f7; DEV, o commit da leva 276 do RPG): DEV-20261203-SL-38 da klein, o personagem da obra nasce com o retrato da obra (16 dos 20 cards do SL com appearance, age e height; 🪞 no turn add; CANON_NO_LOOK). Sem fonte: Lee Eunseok, Park Jong-soo, Ahn Sangmin, Siddharth Bachchan. Próximo: DEV-20261203-SL-39 da klein (o leilão de direitos não diz quando o lote fecha; o lance de guilda contra o PC), aberto no dev/achados.md do DEV, sem commit.
+- **Próximo passo:** Leva 277 fechada (RPG b29e9698; DEV dfb40c3): DEV-20261203-SL-39 da klein, o leilão é anônimo e fecha à meia-noite do primeiro lance (paga no fechamento), o lance de guilda é papel NPC com o saber dela (o oráculo com 'lance' recusa), KNOWLEDGE_NO_SOURCE no 'told' via 'fora:' sobre o PC e waits_pc no agendado com o PC em actors (SCHEDULED_PC_ROLE). OOC à klein pendente com o autor: SCH0021 e SCH0025 sem waits_pc (false), K0707 do Baek por /retcon se o jogador quiser. Próximo: DEV-20261203-SL-40 (a legião de invocados sem golpe) e SL-41 (a segunda aparada com a reação gasta) da klein, T000141, abertos no dev/achados.md do DEV, sem commit.
 - **Escrito em:** 2026-12-03 18:09 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
