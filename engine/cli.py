@@ -118,7 +118,8 @@ def cmd_turn_new(args) -> int:
     pc = c.character(c.meta.get("player_character") or "") or {}
     ruler = R.scale_ruler(c.universe, pc) if pc.get("stats") and not offstage else []
     header = turns.header_line(c, c.load(f"turns/{tid}.json"))
-    text = f"📝 {tid} criado: {path}\n🧭 Cabeçalho (abre a narração; o turn add o refaz com o tempo do turno): {header}"
+    text = (f"📝 {tid} criado: {path}\n🧭 Cabeçalho (abre a narração; o turn add o refaz com o tempo do turno): {header} · "
+            f"{turns.clock_span(c, {})} (a hora que a prosa diz sai daqui, não do turno anterior: NARRATED_HOUR)")
     if review:
         text += f"\n🔎 {review}"
     if (args.type or "").startswith("creation.npc"):  # o 1º lote do elenco caía inteiro nisto (piloto cego 2, PC2-20261112-03)
@@ -320,7 +321,7 @@ def cmd_turn_add(args) -> int:
     text += [f"   {r}" for r in res["refs"]]  # todos os eventos do turno com o @n, para citar o certo
     text += [f"⏳ pendente (já estava no turno, o retrato da ficha que o dado acabou de rolar, ou o menu que a narração traz): [{e['code']}] {e['message']}"
              for e in res["pending"]] or ["   o turno já passa no apply"]
-    text.append(f"🧭 Cabeçalho: {res['header']}")
+    text.append(f"🧭 Cabeçalho: {res['header']} · {res['clock']}")
     text += res["signatures"]
     text += res["race"]  # a raça do NPC novo: o dado da demografia ou a escolha do Mestre (rules/races.json#demography)
     text += res["desire"]  # o dado do corpo do gosto, antes da prosa (rules/social.json#pc_desire)

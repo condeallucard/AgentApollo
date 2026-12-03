@@ -1308,6 +1308,15 @@ PIECES = {"op": _op, "event": _event, "npc": _npc, "know": _know, "fact": _fact,
           "ordem": _order, "travel": _travel, "thread": _thread, "menu": _menu, "set": _set, "drop": _drop, "why": _why, "feito": _feat, "clone": _clone}
 
 
+def clock_span(c: Campaign, turn: dict) -> str:
+    """O relógio do turno em hh:mm, do início ao fim, só para o Mestre: a hora que a prosa diz sai daqui (NARRATED_HOUR)."""
+    from .opt_in import world_minutes
+
+    end = cal_mod.advance(c.universe.calendar(), c.clock, world_minutes(c, int((turn.get("time") or {}).get("advance_minutes") or 0)))
+    start, stop = cal_mod.hhmm(c.clock), cal_mod.hhmm(end)
+    return f"relógio {start}" + (f"→{stop}" if (stop, end["absolute_day"]) != (start, c.clock["absolute_day"]) else "")
+
+
 def header_line(c: Campaign, turn: dict) -> str:
     """A linha que abre todo turno narrado (decisão do autor, 2026-10-18; policies/narration.md §6 item 1): 📍 lugar · 🕰️ dia e
     período · 📅 até 4 agendados, no fim do turno (relógio + time.advance_minutes), com nomes do mundo e sem id."""
@@ -1500,7 +1509,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
              f"«{words(s['value'].get('description'))}»"
              for s in turn.get("state_changes") or [] if s.get("path") == "scheduled" and isinstance(s.get("value"), dict)]
     return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "summed": summed, "events": events, "refs": refs, "pending": errors, "warnings": warnings,
-            "header": head, "npcs_entering": entering_lines(c, turn), "signatures": signatures,
+            "header": head, "clock": clock_span(c, turn), "npcs_entering": entering_lines(c, turn), "signatures": signatures,
             "desire": desire_lines(c, turn), "interest": interest_lines(c, turn), "temperament": temperament_lines(c, turn),
             "race": race_lines(c, turn),
             "domain": ([x for x in [domain_first_scene(c, moved)] if x] if (moved := (turn.get("scene") or {}).get("location")) else [])

@@ -136,6 +136,34 @@ def label_mismatch(cal: dict, label: str, clock: dict) -> str | None:
     return f"'{name}' pede {lo:g}h–{hi:g}h, relógio às {minute // 60:02d}:{minute % 60:02d}; cabe: {', '.join(fits)}"
 
 
+def hhmm(clock: dict) -> str:
+    minute = int(clock.get("minute", 0))
+    return f"{minute // 60:02d}:{minute % 60:02d}"
+
+
+# a hora que a prosa afirma ("São 17h12." / "Agora são 17h" / "Às 18h30," abrindo a frase); "às 17h" de compromisso, a
+# mensagem citada (>) e o menu não contam (medido: klein T000007 e T000132–T000134, nenhum falso nas seis mesas)
+_SAID_HOUR = (re.compile(r"(?:\bSão|\b[Aa]gora são)\s+(\d{1,2})\s*[h:]\s*(\d{2})?(?!\d)"),
+              re.compile(r"(?:^|[.!?…]\s+)Às\s+(\d{1,2})\s*[h:]\s*(\d{2})?\s*,", re.M))
+_NOT_PROSE = re.compile(r"^\s*(>|\d+\.\s|\*\*Op)")
+
+
+def narrated_hour_off(cal: dict, narrative: str, before: dict, after: dict, slack: int = 10) -> str | None:
+    """A hora que a narração afirma fora do relógio do turno (de ``before`` a ``after``, folga de ``slack`` min)? DEV-20261203-SL-37:
+    a klein narrou 'São 17h12' com o relógio indo de 17:28 a 17:36, e o agendado das 17h30 já vencera no estado."""
+    per_day = int(cal.get("minutes_per_day", 1440))
+    lo = int(before["absolute_day"]) * per_day + int(before.get("minute", 0)) - slack
+    hi = int(after["absolute_day"]) * per_day + int(after.get("minute", 0)) + slack
+    days = range(int(before["absolute_day"]) - 1, int(after["absolute_day"]) + 2)
+    prose = "\n".join(line for line in (narrative or "").split("\n") if not _NOT_PROSE.match(line))
+    for rx in _SAID_HOUR:
+        for m in rx.finditer(prose):
+            h, mins = int(m.group(1)), int(m.group(2) or 0)
+            if h < 24 and mins < 60 and not any(lo <= d * per_day + h * 60 + mins <= hi for d in days):
+                return f"{h}h{mins:02d}"
+    return None
+
+
 def age_years(cal: dict, birth: dict, today_abs: int) -> int:
     born = absolute_day(cal, birth["year"], birth["season"], birth["day"])
     return (today_abs - born) // int(cal["days_per_year"])

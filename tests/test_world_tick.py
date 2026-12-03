@@ -922,6 +922,27 @@ class SceneClockTest(SandboxCase):
         self.assertNotIn("TIME_LABEL_CLOCK", codes(self.play(time={"advance_minutes": to_evening},
                                                              scene={"time_label": f"começo da noite do dia {day}"})))
 
+    def test_narrated_hour_follows_the_clock(self):
+        """DEV-20261203-SL-37 (klein T000132–T000134): 'São 17h12' com o relógio de 17:28 a 17:36; o agendado das 17h30 já vencera."""
+        from engine.calendar import hhmm, narrated_hour_off
+        cal = self.reopen().universe.calendar()
+        at = lambda h, m=0, day=5: {"absolute_day": day, "minute": h * 60 + m}  # noqa: E731
+        self.assertEqual(narrated_hour_off(cal, "O mentol queima. São 17h12. A So-ra fuma.", at(17, 28), at(17, 36)), "17h12")
+        self.assertEqual(narrated_hour_off(cal, "Chove.\n\nÀs 18h30, Klein empurra a lona.", at(11), at(17, 30)), "18h30")
+        for ok in ("São 17h30. A porta abre.", "Agora são 17h20.",  # dentro, e na folga de 10 min
+                   "— Venha às 19h, aqui na sede.",  # compromisso não é a hora da cena
+                   "> **Sun-hee** · 02:10\n> São 2h10, dorme",  # mensagem citada
+                   "1. Responder: — São 16h10, eu tô lá"):  # menu
+            self.assertIsNone(narrated_hour_off(cal, ok, at(17, 28), at(17, 36)), ok)
+        self.assertIsNone(narrated_hour_off(cal, "Às 0h00, a luz azul acende.", at(23, 50), at(23, 58)))  # vira o dia na folga
+        self.assertEqual(hhmm(at(7, 5)), "07:05")
+        hour, minute = divmod(int(self.reopen().clock["minute"]), 60)
+        said = f"Espera. São {(hour + 3) % 24}h15."
+        self.assert_refused("NARRATED_HOUR", narrative=said, time={"advance_minutes": 30})
+        res = self.play(narrative=said, time={"advance_minutes": 3 * 60 + 15 - minute})
+        self.assertNotIn("NARRATED_HOUR", {w["code"] for w in res["warnings"]})
+        self.assertRegex(turns_mod.clock_span(self.reopen(), {"time": {"advance_minutes": 5}}), r"^relógio \d\d:\d\d→\d\d:\d\d$")
+
 
 class SceneLocationTest(SandboxCase):
     """Achado klein_caelwyn T000127: a cena ficou no solar por 6 turnos com a ficha do PC no palácio, e o validate calou.

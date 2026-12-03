@@ -312,6 +312,10 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     if world_min:
         c.stage("world/clock.json", clock_after)
     end_abs = int(clock_after["absolute_day"])
+    if said := cal_mod.narrated_hour_off(cal, turn.get("narrative") or "", clock_before, clock_after):
+        rep.error("NARRATED_HOUR", f"a narração diz {said}, o relógio do turno vai de {cal_mod.hhmm(clock_before)} a "
+                                   f"{cal_mod.hhmm(clock_after)}: a hora da prosa sai do relógio (🧭 do turn new). Narre a do relógio "
+                                   f"ou, se a cena andou mais, aumente time.advance_minutes")
     external.check_turn(c, turn, rep, end_abs > start_abs)  # cena externa aberta: o mundo para (EXTERNAL_SCOPE)
 
     event_ids, auto_k = _apply_events(c, turn, rep, end_abs, clock_after)

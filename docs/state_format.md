@@ -100,7 +100,10 @@ turnos aplicados depois dele, com os meta, o `turn new` mostra o `⏳ checkpoint
 `time_label` é texto livre, mas o período ("começo da noite", "fim da manhã") e o "dia N"
 são lidos pelo `validate`: fora de `rules/calendar.json#day_periods` (folga de 1 h) dá
 `TIME_LABEL_CLOCK`. Turno que consome horas avança o relógio com `time`; o rótulo que o turno
-não regravou e que o relógio desmente o apply refaz como "<período> do dia N". Quem está em
+não regravou e que o relógio desmente o apply refaz como "<período> do dia N". A hora que a
+narração afirma ("São 17h12.", "Às 18h30," abrindo a frase) cai entre o relógio do início e o do
+fim do turno, com folga de 10 min, ou o apply recusa (`NARRATED_HOUR`); o 🧭 do `turn new` traz o
+relógio em hh:mm. Quem está em
 `present` tem a ficha no `location` da cena (`SCENE_LOCATION_MISMATCH`; o patrono fica de fora).
 
 `pending_menu` = menu servido e ainda não escolhido. Na retomada, o GM o
