@@ -341,7 +341,7 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             if pool == "mana" and p["current"] < 0:
                 rep.error("POOL_NEGATIVE", "mana negativa", where)
             down = {x.get("id") for x in ch.get("conditions", []) if isinstance(x, dict)} & {"morrendo", "estabilizado"}
-            if pool == "hp" and p["current"] <= 0 and ch.get("status") == "alive" and not down:
+            if pool == "hp" and p["current"] <= 0 and ch.get("status") == "alive" and not down and "troop" not in ch:  # tropa: 0 = fora de campo
                 rep.warn("HP_ZERO", "PV ≤ 0 sem condição 'morrendo' ou 'estabilizado' (SM §34; combat.json#hp_recovery)", where)
         ds = u.rules("checks").get("death_saves", {})
         for cond in ch.get("conditions", []) or []:
@@ -626,6 +626,14 @@ def _validate_monster(c: Campaign, ch: dict, rep: Report, where: str) -> None:
         elif entry.get("guild_rank") and entry["guild_rank"] != rank and not m.get("stats_reason"):
             rep.error("MONSTER_RANK", f"{m['species']} é rank {entry['guild_rank']} no bestiário, não {rank} "
                                       f"(SM §45; variação exige 'monster.stats_reason')", where)
+    tr = ch.get("troop")
+    if tr is not None:  # a tropa (rules/combat.json#troops): dono que existe e PV de uma cabeça
+        own = c.character(tr.get("owner")) if isinstance(tr, dict) and tr.get("owner") else None
+        if not isinstance(tr, dict) or own is None or not isinstance(tr.get("head_hp"), int) or tr["head_hp"] < 1:
+            rep.error("SCHEMA", "troop exige owner (ficha que existe) e head_hp inteiro ≥ 1 (rules/combat.json#troops)", where)
+        elif int(own["stats"]["hp"]["current"]) <= 0 < int(ch["stats"]["hp"]["current"]):
+            rep.warn("TROOP_OWNER_DOWN", f"{tr['owner']} caído e a tropa ainda em campo: ela some com o dono; engine tropa dispensar "
+                                         f"(rules/combat.json#troops.owner_down)", where)
     if m.get("stats_reason"):
         return
     hp_range = (u.rules("checks")["threat_dc"].get(rank) or {}).get("hp")

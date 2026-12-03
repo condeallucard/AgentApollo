@@ -350,16 +350,16 @@ class OtherUniverseTest(SandboxCase):
 class EngineWorldWordsTest(unittest.TestCase):
     """Demiurgus T-034: o engine roda dois mundos; o nome de mundo (o recurso, a instituição, gente e lugar do MT) vem do
     universo (universe.json#resource, rules/…), nunca do código. A lista guarda o que já estava (compatibilidade): ela só
-    desce. O vocabulário do estado (stats.mana, mana_cost, MANA_*) é do engine e fica de fora."""
+    desce. O vocabulário do estado (stats.mana, mana_cost, MANA_*, o monster.guild_rank) é do engine e fica de fora."""
 
     WORDS = (r"\bmana\b|\bguild|\bguilda|\btouki|mushoku|\basura\b|\bmilis|\branoa|\brudeus|\broxy\b|\beris\b|sylphie|orsted|"
              r"laplace|hitogami|greyrat|raphael|veldora|tensura|bleach|quincy|migurd|superd|deus exterior")
     VOCAB = (r"stats\.mana|\.get\(\"mana\"\)|\[\"mana\"\]|\"mana\":|mana_cost|mana_categories|MANA_|mana_pressure|"
-             r"\bmana\.(current|max|control|stock|category)")
-    COMPAT = {"apply.py": 9, "apply_domain.py": 10, "apply_memory.py": 10, "apply_narrative.py": 3, "apply_npc.py": 1,
-              "apply_sheet.py": 19, "checks.py": 20, "cli.py": 18, "combat.py": 32, "domain.py": 8, "festival.py": 4,
+             r"\bmana\.(current|max|control|stock|category)|\bguild_rank\w*")
+    COMPAT = {"apply.py": 9, "apply_domain.py": 7, "apply_memory.py": 8, "apply_narrative.py": 3, "apply_npc.py": 1,
+              "apply_sheet.py": 18, "checks.py": 7, "cli.py": 18, "combat.py": 26, "domain.py": 8, "festival.py": 4,
               "genealogy.py": 9, "grimoire.py": 7, "magic.py": 23, "memory.py": 3, "narration.py": 4, "newcamp.py": 1,
-              "outside_powers.py": 2, "rules.py": 37, "sm_rules.py": 21, "universe.py": 4, "validate.py": 47, "world.py": 6}
+              "outside_powers.py": 2, "rules.py": 17, "sm_rules.py": 18, "universe.py": 2, "validate.py": 38, "world.py": 6}
 
     @classmethod
     def count(cls, text: str) -> int:

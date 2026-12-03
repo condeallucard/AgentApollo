@@ -239,6 +239,9 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
 - ficha: `money.<carteira>` (`rules/economy.json#extra_currencies`); `stats.level`, `stats.xp`, `stats.attributes_base`,
   `stats.points.{unspent, extra}` (`rules/progression.json#levels`); `stats.ceiling.{max, why}` (`rules/attributes.json#ceiling`).
 - turno: `local_time` (campo do engine) e `rolls[].{crit_from, reroll_of, bet, reach}`.
+- turno, no encontro: `rolls[].round` (a rodada do `world/encounter.json` na hora do dado) e `rolls[].reaction` (a defesa ou o
+  ataque de oportunidade gastou a reação; a segunda na rodada recusa, `REACTION_SPENT`); o golpe da tropa leva
+  `rolls[].troop.{heads, hits, crits, mode}` e `kept_each` (um d20 por cabeça; `rules/combat.json#troops.attack`).
 
 ## `entities/characters/<id>.json` (WORLD STATE)
 
@@ -575,6 +578,12 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   justificativa registrada. `monster.boss: true` marca chefe ou guardião:
   com 2+ ranks abaixo de quem luta, vai em rodadas com menu
   (`ranks.json#scale_resolution.boss_rounds`); pessoa com ficha já conta.
+- **Tropa** (opt-in do universo, `combat.json#troops`; o SL): a massa invocada numa ficha de monstro com
+  `"troop": {"owner": "<dono>", "kind": "semente|sombra", "head_hp": 300, "species": "...", "trait": "<traço>",
+  "patente": "<patente>", "reserve": 40}` (`trait` na semente, `patente` e `reserve` na sombra). As cabeças em campo são
+  ⌈`stats.hp.current` / `head_hp`⌉; PV 0 = fora de campo (sem `HP_ZERO`). Nasce e enche pelo `engine tropa chamar`
+  (a sombra nasce na extração, pelo `turn add create` com `reserve`); o `validate` exige dono e `head_hp`, e avisa
+  `TROOP_OWNER_DOWN` com o dono caído e a tropa em campo. No encontro, o participante leva `troop_of: <dono>`.
 
 ## `entities/factions/<id>.json`
 

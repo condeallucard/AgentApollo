@@ -876,6 +876,133 @@ class SlTableTest(SandboxCase):
         self.assertIsNone(canon_cast_line(self.c, "ir à Guilda Tigre Branco", "a Guilda Tigre Branco de novo"))
         self.assertIsNone(canon_cast_line(self.c, "comer tteokbokki na barraca", ""))
 
+    def _arena(self):
+        """O Jin de INT 27 (faixa S: 30 de uma vez; a força da faixa abaixo, A) com o traço de invocação, um orc C, um chefe S
+        e o encontro na rodada 1."""
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        sheet["stats"]["attributes"]["INT"] = sheet["stats"]["attributes_base"]["INT"] = 27
+        sheet["stats"]["hp"] = {"current": 300, "max": 300}  # o piso de PV do rank S
+        sheet["stats"]["mana"] = {"current": 200, "max": 200}
+        sheet["abilities"]["traits"] = [{"id": "invocacao", "name": "Invocação", "effect": "chama criaturas de mana"}]
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+
+        def monster(cid, rank, hp, ac, boss=False):
+            m = {"id": cid, "kind": "npc", "status": "alive",
+                 "profile": {"name": cid, "race": None, "physically_adult": True, "appearance": "monstro"},
+                 "monster": {"guild_rank": rank, "species": cid, "stats_reason": "teste", **({"boss": True} if boss else {})},
+                 "stats": {"attributes": {a: 20 for a in ("FOR", "VIT", "AGI", "INT", "PER", "CAR", "SOR")}, "hp": {"current": hp, "max": hp},
+                           "mana": {"current": 0, "max": 0}, "ac": ac},
+                 "abilities": {"disciplines": {}, "sword": {"school": None, "rank": None}, "touki": None, "traits": [], "techniques": [],
+                               "silent_casting": [], "languages": []},
+                 "inventory": {"carried": [], "equipped": {}}, "location": None, "conditions": []}
+            (self.c.root / "entities" / "characters" / f"{cid}.json").write_text(json.dumps(m), encoding="utf-8")
+        monster("npc_orc", "C", 80, 15)
+        monster("npc_rei", "S", 600, 22, boss=True)
+        enc = {"id": "enc_0001", "active": True, "round": 1, "order": ["pc_jin", "npc_rei", "npc_orc"], "log": [],
+               "participants": [{"id": "pc_jin", "side": "jin"}, {"id": "npc_orc", "side": "monstros"},
+                                {"id": "npc_rei", "side": "monstros"}]}
+        (self.c.root / "world" / "encounter.json").write_text(json.dumps(enc), encoding="utf-8")
+        self.c = Campaign.open("sonda")
+
+    def test_the_summoned_army_fights_as_a_troop(self):
+        """DEV-20261203-SL-40 (klein T000141, autor 03/12: 'O meu personagem deveria invocar e atacar também'; 'imagine quando eu
+        tiver as sombras'): a legião chamada só distraía. A massa é uma ficha de tropa: engine tropa chamar paga a mana e a põe no
+        encontro logo depois do dono; o golpe rola um d20 por cabeça, cada acerto num capanga derruba um, no resto o dano do rank
+        por acerto; quantas cabem em volta pelo porte; cada cabeça uma vez por rodada; capanga dos dois lados (o golpe que pousa
+        na tropa tira uma cabeça); o abate é do dono (XP)."""
+        from engine import combat, troops
+        from engine.errors import EngineError
+
+        spec = self.c.universe.rules("combat")["troops"]
+        self.assertEqual(spec["seed"]["per_band"][1:], list(self.c.universe.rules("system")["summon_seed"]["by_band"].values()))
+        self._arena()
+        c = self.c
+        tid = self.propose(c, intent={"type": "combat.attack"})
+
+        def refused(code, fn, *a, **k):
+            with self.assertRaises(EngineError) as ctx:
+                fn(*a, **k)
+            self.assertEqual(ctx.exception.code, code, ctx.exception)
+        refused("TROOP_TRAIT", troops.call, c, "pc_jin", "tropa_jin", 5, turn=tid)
+        refused("TROOP_LIMIT", troops.call, c, "pc_jin", "tropa_jin", 31, turn=tid, trait="invocacao")  # INT 27: 30 de uma vez
+        refused("TROOP_RESERVE", troops.call, c, "pc_jin", "sombras_jin", 5, turn=tid, patente="normal")  # sombra nasce na extração
+        res = troops.call(c, "pc_jin", "tropa_jin", 10, turn=tid, trait="invocacao", species="cavaleiro de mana")
+        self.assertEqual((res["rank"], res["heads"], res["cost"]), ("A", 10, 50))  # a faixa abaixo da S (21–25) = A
+        turn = c.load(f"turns/{tid}.json")
+        ops = turn["state_changes"]
+        self.assertIn({"by": "rules", "op": "inc", "file": "entities/characters/pc_jin.json", "path": "stats.mana.current", "value": -50,
+                       "reason": f"invocacao:{tid} (10 × 5, tropa tropa_jin)"}, ops)
+        sheet = next(o["value"] for o in ops if o["op"] == "create")
+        self.assertEqual((sheet["troop"]["head_hp"], sheet["stats"]["hp"]["max"], sheet["stats"]["ac"]), (160, 1600, 19))
+        self.assertEqual(next(o["value"] for o in ops if o.get("path") == "order"), ["pc_jin", "tropa_jin", "npc_rei", "npc_orc"])
+        refused("TROOP_LIMIT", troops.call, c, "pc_jin", "tropa_jin", 21, turn=tid)  # 10 em campo + 21 > 30
+
+        d20 = lambda n: min(15, n)  # noqa: E731 — todo dado no 15 (ou no máximo dele)
+        refused("BAD_ARGS", combat.run_attack, c, "tropa_jin", "npc_orc", weapon="adaga", turn=tid, rng=d20)
+        refused("TROOP_FRONTAGE", combat.run_attack, c, "tropa_jin", "npc_rei", cabecas=9, turn=tid, rng=d20)  # homem: 8 em volta
+        out = combat.run_attack(c, "tropa_jin", "npc_orc", cabecas=1, turn=tid, rng=d20)  # o orc C é capanga do lado do Jin
+        self.assertEqual((out["hits"], out["taken"]), (1, 80))
+        self.assertIn("capanga", out["line"])
+        boss = combat.run_attack(c, "tropa_jin", "npc_rei", cabecas=3, porte="enorme", turn=tid, rng=d20)  # A contra S: desvantagem
+        self.assertEqual((boss["hits"], boss["damage"]), (3, 15 * 10 + 15))  # 3 × 5d10+5, cada d10 no 10
+        refused("TROOP_HEADS_SPENT", combat.run_attack, c, "tropa_jin", "npc_rei", cabecas=7, turn=tid, rng=d20)  # 10 − 4 = 6
+        roll = c.load(f"turns/{tid}.json")["rolls"][-2]
+        self.assertEqual((roll["troop"]["heads"], roll["round"], roll["formula"]), (3, 1, "6d20"))  # o par da desvantagem
+
+        hit = combat.run_attack(c, "npc_rei", "tropa_jin", turn=tid, rng=d20)  # S contra a tropa A: capanga, uma cabeça cai
+        self.assertIn("10 → 9 cabeças", hit["line"])
+        self.assertEqual(troops.heads(c, tid, "tropa_jin", combat._who(c, "tropa_jin", tid)), 9)
+        out = troops.dismiss(c, "tropa_jin", None, turn=tid)
+        self.assertEqual(out["heads"], 0)
+        self.assertIn("distraído", out["line"])
+        from engine.apply import apply_turn
+        data = c.load_copy(f"turns/{tid}.json")
+        data["state_changes"].append({"by": "gm", "op": "set", "file": "entities/characters/npc_orc.json", "path": "status",
+                                      "value": "dead", "reason": "abatido pela tropa"})
+        c.write_now(f"turns/{tid}.json", data)
+        res = apply_turn(c, tid)  # o turno inteiro passa no apply: a ficha criada, o encontro e os registros da tropa
+        self.assertIn("abate:C:1", str(res))  # o orc que a tropa abateu cobra o XP do dono
+        self.assertFalse([w for w in res["warnings"] if w["code"] == "HP_ZERO" and "tropa_jin" in w["where"]])  # fora de campo
+        c = Campaign.open("sonda")
+        troop = c.character("tropa_jin")
+        self.assertEqual((troop["stats"]["hp"]["current"], troop["troop"]["owner"]), (0, "pc_jin"))
+        self.assertIn("cavaleiro de dois metros", troop["profile"]["appearance"])  # a forma da faixa S do INT
+        self.assertEqual(c.character("pc_jin")["stats"]["mana"]["current"], 150)
+
+    def test_one_reaction_per_round(self):
+        """DEV-20261203-SL-41 (klein T000141: a r5, segunda aparada do Klein na rodada 1, passou): o engine só escrevia 'reação
+        gasta'. A defesa e o ataque de oportunidade gravam round e reaction no registro; a segunda reação na mesma rodada
+        recusa (REACTION_SPENT), no mesmo turno ou num turno seguinte; defesa total reage a todos; a rodada nova libera."""
+        from engine import combat
+        from engine.apply import apply_turn
+        from engine.errors import EngineError
+
+        self._arena()
+        c = self.c
+        tid = self.propose(c, intent={"type": "combat.attack"})
+        d20 = lambda n: min(15, n)  # noqa: E731
+        first = combat.run_attack(c, "npc_rei", "pc_jin", esquiva=True, turn=tid, rng=d20)
+        self.assertIn("esquiva", first["line"])
+        with self.assertRaises(EngineError) as ctx:
+            combat.run_attack(c, "npc_rei", "pc_jin", esquiva=True, turn=tid, rng=d20)
+        self.assertEqual(ctx.exception.code, "REACTION_SPENT")
+        combat.run_attack(c, "npc_rei", "pc_jin", esquiva=True, defesa_total=True, turn=tid, rng=d20)  # a defesa total reage a todos
+        turn = c.load_copy(f"turns/{tid}.json")
+        turn["state_changes"] = [o for o in turn.get("state_changes") or [] if o.get("path") != "stats.hp.current"]
+        c.write_now(f"turns/{tid}.json", turn)
+        apply_turn(c, tid)
+        c = Campaign.open("sonda")
+        nxt = self.propose(c, intent={"type": "combat.attack"})
+        with self.assertRaises(EngineError) as ctx:  # o turno seguinte na mesma rodada
+            combat.run_attack(c, "npc_rei", "pc_jin", esquiva=True, turn=nxt, rng=d20)
+        self.assertEqual(ctx.exception.code, "REACTION_SPENT")
+        data = c.load_copy(f"turns/{nxt}.json")
+        data.setdefault("state_changes", []).append({"by": "world", "op": "set", "file": "world/encounter.json", "path": "round",
+                                                     "value": 2, "reason": "fim da rodada 1"})
+        c.write_now(f"turns/{nxt}.json", data)
+        self.assertIn("esquiva", combat.run_attack(c, "npc_rei", "pc_jin", esquiva=True, turn=nxt, rng=d20)["line"])
+
     def test_the_auction_is_anonymous_and_closes_at_midnight(self):
         """Leva 277 (DEV-20261203-SL-39 da klein, T000136 e T000139; autor 03/12): 'alguma guilda cobre o lance?' a 30%
         trouxe o Baek, que soube do lance anônimo por um 'fora:'; o lote não dizia quando fecha. O lance de guilda é papel

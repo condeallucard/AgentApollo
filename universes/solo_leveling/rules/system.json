@@ -579,7 +579,7 @@
     },
     "strength_cap": "Rank S (26–30) até o Job Change: na INT 31 para cima, cada invocado bate como um caçador S, nunca como comandante de Monarca",
     "cost": {
-      "mana_per_head": "o que o traço diz (a semente da sessão zero: 5), pago uma vez ao chamar: op inc stats.mana.current com o total, reason invocacao:<turno>",
+      "mana_per_head": "o que o traço diz (a semente da sessão zero: 5; o número em rules/combat.json#troops.seed.cost_per_head), pago uma vez ao chamar pelo engine tropa chamar (op inc stats.mana.current, reason invocacao:<turno>)",
       "upkeep": "mantido, não custa: o invocado fica até o Jogador dispensá-lo, até ser destruído ou até o Jogador cair inconsciente",
       "destroyed": "o destruído volta só se o Jogador o chamar de novo, pagando outra vez (como a sombra da obra, que se refaz com a mana dele)",
       "limit": "quantos de uma vez = o menor entre o #summon_seed.by_band da faixa e a mana atual ÷ o custo por cabeça (INT 54, mana 654: 130)"
@@ -593,6 +593,7 @@
       "além (41–500)": "legião em fileiras que cobre a rua; capitães de crista a cada dez; o chão escurece onde eles pisam"
     },
     "prose": "a prosa, o menu e a resposta OOC descrevem a invocação na faixa do INT efetivo de hoje (#summon_seed.form_by_band), nunca na forma da criação; o apelido da sessão zero ('soldadinho') só na boca do Jogador, se o jogador o usar",
+    "troop": "a massa chamada luta como tropa: rules/combat.json#troops (engine tropa chamar|dispensar; engine attack --attacker <tropa>)",
     "job_change": "no Job Change a semente é opção natural de classe: o caminho das sombras (#shadows), cuja extração passa a valer",
     "trait_text": "o effect do traço diz a regra (quantos pela faixa, o custo por cabeça ao chamar e a forma pela faixa), nunca o número, o tamanho ou a forma de hoje como teto"
   },

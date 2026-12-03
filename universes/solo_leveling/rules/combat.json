@@ -42,5 +42,48 @@
     "source": "decisão do autor 2026-12-01 (pop-ups da leva 266, klein T000055–T000065); referências: os Extras do Savage Worlds (um ferimento derruba) e os minions do D&D 4e (1 PV); a obra: o Jogador atravessa hordas",
     "rule": "monstro comum (sem monster.boss) de rank igual ou abaixo do maior rank real do lado de quem golpeia (o lutador ou um aliado vivo do mesmo side no world/encounter.json; rules/ranks.json#rank_by_attribute) é capanga: não apara nem esquiva (MINION_NO_DEFENSE) e cai com o golpe que pousa, sem número de dano (o attack grava o PV a 0, reason capanga:<quem golpeia>). Chefe e nomeado têm a ficha cheia; o monstro de rank acima também. O capanga ataca como sempre, pela tabela do rank",
     "measure": "20 mil lutas com os números da klein (Klein PV 14, CA 13, adaga +4 1d4+3; goblin E +2 1d6, CA 11, PV 8–20): 3 goblins de 7% a 90% de vitória, 2 de 45% a 99%, 5 de 0% a 36%; contra lobo D comum (Klein D pelo AGI 17, golpe com desvantagem): 1 lobo 81%, 2 lobos 37%"
+  },
+  "troops": {
+    "source": "decisão do autor 2026-12-03 (pop-ups da leva 278, achado DEV-20261203-SL-40, klein T000141: 'O meu personagem deveria invocar e atacar também', 'imagine quando eu tiver as sombras'); referências: a tropa do Pathfinder 2e (uma ficha, o PV tira gente), o mob do D&D 5e (DMG: o ataque em massa conta acertos), a grade do D&D (quantos cabem em volta pelo tamanho) e a obra (o exército luta junto do Jogador, e o que ele abate sobe o nível dele)",
+    "rule": "a massa invocada (a semente de rules/system.json#summon_seed e a massa de sombras de #shadows.named_vs_mass) é uma ficha de tropa: monstro do rank da força com troop {owner, head_hp, kind, species}; as cabeças em campo são ⌈PV atual / head_hp⌉ (head_hp = o menor PV do rules/checks.json#threat_dc do rank). O engine faz tudo: engine tropa chamar|dispensar e engine attack --attacker <tropa>. Recusas: TROOP_TRAIT (sem o traço), TROOP_LIMIT (acima do de uma vez), NO_MANA (a mana não paga as cabeças), TROOP_RESERVE (sombra sem extração), TROOP_EMPTY, TROOP_FRONTAGE, TROOP_HEADS_SPENT, TROOPS_OFF (universo sem tropa)",
+    "seed": {
+      "attribute": "INT",
+      "per_band": [
+        0,
+        1,
+        3,
+        10,
+        30,
+        100,
+        300
+      ],
+      "cost_per_head": 5,
+      "form": "system.json#summon_seed.form_by_band",
+      "strength": "a faixa abaixo da do INT efetivo (rules/attributes.json#scale_bands), a menor nota dela pela rules/ranks.json#rank_by_attribute, no maior rank de guilda (S) até o Job Change",
+      "per_band_note": "per_band é o rules/system.json#summon_seed.by_band por índice de faixa (0 = não despertado); o teste confere que os dois batem"
+    },
+    "shadow": {
+      "cost_per_head": 5,
+      "provisional": true,
+      "provisional_why": "rpg_adaptation: a obra não dá o custo da sombra em mana; o mesmo da semente até o autor decidir",
+      "strength": "a faixa da patente (rules/system.json#shadows.ranks): a menor nota, a maior na Elite; Grão-Marechal é sombra nomeada, ficha própria",
+      "reserve": "a extração cria a ficha da tropa com troop.reserve (quantas foram extraídas, pelo turn add create); chamar até a reserva; a destruída e a dispensada voltam à reserva (a sombra se refaz com a mana do Jogador)"
+    },
+    "timing": "chamar e dispensar = ação bônus do dono; a tropa age logo depois dele na ordem (o chamar a põe ali), sem iniciativa própria, desde a rodada em que chega",
+    "frontage": {
+      "by_size": {
+        "homem": 8,
+        "grande": 12,
+        "enorme": 16,
+        "colossal": 20
+      },
+      "source": "a grade do D&D: os quadrados de 1,5 m em volta do alvo (médio 8, grande 12, enorme 16, colossal 20)",
+      "rule": "quantas cabeças golpeiam um alvo por rodada: --porte do alvo (padrão homem); TROOP_FRONTAGE recusa mais"
+    },
+    "attack": "um d20 por cabeça num registro só, contra a CA, com o ataque e o dano da tabela do rank (#monster_by_rank) e a escala do rank da tropa contra o alvo; 20 natural é crítico (dados em dobro). No capanga, cada acerto derruba um (um alvo só cai uma vez: reparta com --cabecas); no resto, o dano do rank por acerto. A reação do alvo para um acerto (o maior que não é 20 natural); a barreira pesa uma vez pela volta. Cada cabeça golpeia uma vez por rodada (TROOP_HEADS_SPENT)",
+    "damage": "golpe na tropa tira PV; capanga dos dois lados (#minions): se o rank da tropa não passa do maior rank real do lado de quem golpeia, cada golpe que pousa derruba uma cabeça; PV 0 = a tropa se desfaz (a semente volta só chamada de novo, pagando outra vez)",
+    "xp": "o abate da tropa é do dono: o xp_unpaid cobra o XP no PC como no golpe dele (a obra: o Jogador sobe de nível pelo que as sombras matam)",
+    "owner_down": "dono com PV 0: a tropa some (rules/system.json#summon_seed.cost.upkeep); o validate avisa TROOP_OWNER_DOWN; dispense no turno",
+    "distracted": "a condição distraído que a invocação põe nos alvos (rules/combat.json#conditions.distraido) sai quando a tropa se desfaz"
   }
 }

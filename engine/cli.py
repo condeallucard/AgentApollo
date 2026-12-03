@@ -595,8 +595,22 @@ def cmd_attack(args) -> int:
                            nonlethal=args.nonlethal, discipline=args.discipline, tecnica=args.tecnica, apara=args.apara,
                            esquiva=args.esquiva, tecnica_alvo=args.tecnica_alvo, protetor=args.protetor,
                            defesa_total=args.defesa_total, oportunidade=args.oportunidade, sem_ferir=args.sem_ferir,
-                           cupula=args.cupula)
+                           cupula=args.cupula, cabecas=args.cabecas, porte=args.porte)
     return _out(args, True, res, res["line"], warnings=_loose(c, args))
+
+
+def cmd_troop(args) -> int:
+    from . import troops
+
+    c = Campaign.open(args.campaign)
+    if args.acao == "chamar":
+        if not args.dono or not args.n:
+            raise EngineError("BAD_ARGS", "chamar pede --dono e --n")
+        res = troops.call(c, args.dono, args.tropa, args.n, turn=args.turn, trait=args.traco, species=args.especie,
+                          patente=args.patente, name=args.nome)
+    else:
+        res = troops.dismiss(c, args.tropa, args.n, turn=args.turn)
+    return _out(args, True, res, res["line"])
 
 
 def cmd_train(args) -> int:
@@ -1095,7 +1109,24 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--cast", metavar="c<n>", help="feitiço que ataca a CA: o cast c<n> do turno; o acerto é CON + rank da "
                     "disciplina vs CA (escala, Quebra de Feitiço com --apara) e o dano é o do cast com a folga e a potência; um alvo "
                     "por chamada, o mesmo cast para vários alvos")
+    sp.add_argument("--cabecas", type=int, metavar="N", help="tropa: quantas cabeças golpeiam este alvo (padrão: as livres na "
+                    "rodada até o que cabe em volta dele; rules/combat.json#troops.attack)")
+    sp.add_argument("--porte", choices=["homem", "grande", "enorme", "colossal"], help="tropa: o tamanho do alvo diz quantas cabem "
+                    "em volta (padrão homem; rules/combat.json#troops.frontage)")
     sp.add_argument("--turn", help="anexar rolagens e a operação de PV (reason roll:<ids>) ao turno proposto")
+
+    sp = add("tropa", cmd_troop, "tropa invocada numa ficha só (rules/combat.json#troops): chamar paga o custo e põe as cabeças no "
+                                 "encontro logo depois do dono; dispensar tira (ação bônus); o golpe é o engine attack --attacker <tropa>")
+    sp.add_argument("campaign")
+    sp.add_argument("acao", choices=["chamar", "dispensar"])
+    sp.add_argument("--tropa", required=True, help="id da ficha da tropa (criada no primeiro chamar)")
+    sp.add_argument("--dono", help="quem invoca (chamar)")
+    sp.add_argument("--n", type=int, help="quantas cabeças chegam (chamar) ou saem (dispensar; sem --n, todas)")
+    sp.add_argument("--traco", help="semente: o traço de invocação na ficha do dono (guardado na tropa depois do primeiro chamar)")
+    sp.add_argument("--patente", help="sombra: a patente da tropa (rules/system.json#shadows.ranks); a ficha nasce na extração")
+    sp.add_argument("--especie", help="a espécie das cabeças (ficha nova)")
+    sp.add_argument("--nome", help="o nome da tropa (ficha nova)")
+    sp.add_argument("--turn", required=True, help="turno proposto: o custo, a ficha e o encontro vão nele")
 
     sp = add("train", cmd_train, "relógio de treino: 1 teste por semana contra CD fixa, a folga enche o relógio e fecha marcos "
                                  "(rules/progression.json#training_clock)")

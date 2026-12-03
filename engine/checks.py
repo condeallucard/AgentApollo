@@ -312,12 +312,14 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     --dc ac:<id> apara o feitiço com Quebra de Feitiço (rules/combat.json#defense.spells). ``listener``: o contexto de quem ouve a
     mentira (skills.*.listener); ``declared``: o trecho da fala em que o jogador lê a pessoa (skills.*.pc_declares);
     ``resist``: a perícia que o alvo escolhe (skills.*.resists_choice) — rules/checks.json#forms.social_vs_sheet."""
-    from .combat import _defend  # local: o combate importa checks no topo
+    from .combat import _defend, refuse_spent_reaction  # local: o combate importa checks no topo
 
     u = c.universe
     ch = _who(c, actor, turn)
     if ch is None:
         raise EngineError("REF", f"ator inexistente: {actor}")
+    if apara and str(dc_spec).startswith("ac:") and (de := _who(c, str(dc_spec)[3:], turn)) is not None:
+        refuse_spent_reaction(c, turn, str(dc_spec)[3:], de, tecnica_alvo)  # antes do dado do feitiço
     skill_note, entry = None, None
     if skill:
         skill, entry = R.skill(u, skill)

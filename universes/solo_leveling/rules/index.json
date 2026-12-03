@@ -149,7 +149,16 @@
       "when": "sombra, extração, levante-se, exército de sombras, patente, promoção de sombra",
       "see": [
         "rules/system.json#shadows",
-        "rules/magic.json#summon_contract"
+        "rules/magic.json#summon_contract",
+        "rules/combat.json#troops"
+      ]
+    },
+    {
+      "when": "tropa no combate, invocados atacam, a legião luta, chamar ou dispensar invocados, golpe na tropa, quantos cabem em volta do alvo, cabeças por rodada",
+      "see": [
+        "rules/combat.json#troops",
+        "rules/system.json#summon_seed",
+        "rules/combat.json#minions"
       ]
     },
     {

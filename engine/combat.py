@@ -17,6 +17,7 @@ from .campaign import Campaign
 from .errors import EngineError
 from .magic import heritage_cost_multiplier, heritage_power
 from . import outside_powers as outside
+from . import troops
 from .checks import (BOSS_ROUNDS, DEGREE_PT, MODE_PT, SCALE_PT, _engine_roll, _school, _style, _who, _with_adv, _with_dis,
                      actor_rank, attach_roll, floor_rank, is_boss, target_rank)
 
@@ -25,6 +26,21 @@ def _check_engagement(c: Campaign, attacker: str, target: str, weapon: str | Non
     """Golpe corpo a corpo num encontro ativo que marca engajamento exige o alvo em corpo a corpo (rules/combat.json#engagement);
     o ataque de oportunidade também (o alvo está saindo, e a saída só grava no turno). A zona que o turno já grava conta:
     movimento e ação principal cabem na mesma rodada (rules/combat.json#actions; klein T000010)."""
+    if troops.is_troop(_who(c, target, turn)):  # a massa cerca quem a golpeia: sem zona própria (rules/combat.json#troops.frontage)
+        return
+    enc = _encounter_now(c, turn)
+    me = next((p for p in enc.get("participants", []) or [] if isinstance(p, dict) and p.get("id") == attacker), None)
+    if not enc.get("active") or me is None or "engaged" not in me or weapon in RANGED_WEAPONS:
+        return
+    if target not in me["engaged"]:
+        raise EngineError("NOT_ENGAGED", f"{target} não está em corpo a corpo com {attacker} (world/encounter.json engaged: "
+                                         f"{me['engaged'] or 'ninguém'}): grave no turno a zona andada (engaged dos dois) antes do attack "
+                                         f"(rules/combat.json#engagement)"
+                                         + ("; oportunidade só contra quem sai do corpo a corpo" if oportunidade else ""))
+
+
+def _encounter_now(c: Campaign, turn: str | None) -> dict:
+    """O world/encounter.json com o que o turno proposto já gravou nele (zona, rodada, reforço)."""
     from .ops import apply_op
 
     enc = c.load("world/encounter.json", {}) or {}
@@ -41,14 +57,28 @@ def _check_engagement(c: Campaign, attacker: str, target: str, weapon: str | Non
                     enc = apply_op(enc, o)[0]
                 except EngineError:  # op que o apply vai recusar não move ninguém aqui
                     pass
-    me = next((p for p in enc.get("participants", []) or [] if isinstance(p, dict) and p.get("id") == attacker), None)
-    if not enc.get("active") or me is None or "engaged" not in me or weapon in RANGED_WEAPONS:
+    return enc
+
+
+def _reaction_spent(c: Campaign, turn: str | None, who: str) -> int | None:
+    """A rodada em que ``who`` já gastou a reação (aparar, esquivar, oportunidade; rules/combat.json#defense.reaction), ou None.
+    Conta os registros que gravam round e reaction (leva 278, achado DEV-20261203-SL-41)."""
+    from .troops import round_rolls
+
+    rnd, done = round_rolls(c, turn)
+    return rnd if any(r.get("actor") == who and r.get("reaction") for r in done) else None
+
+
+def refuse_spent_reaction(c: Campaign, turn: str | None, defender: str, de: dict, tecnica_alvo: str | None = None,
+                          defesa_total: bool = False) -> None:
+    """Antes de qualquer dado: quem já reagiu nesta rodada não apara nem esquiva de novo (REACTION_SPENT), salvo a defesa
+    total ou o Estilo com all_reactions (rules/combat.json#defense.reaction)."""
+    if defesa_total or (tecnica_alvo and _style(c.universe, de, defender, tecnica_alvo)[1].get("all_reactions")):
         return
-    if target not in me["engaged"]:
-        raise EngineError("NOT_ENGAGED", f"{target} não está em corpo a corpo com {attacker} (world/encounter.json engaged: "
-                                         f"{me['engaged'] or 'ninguém'}): grave no turno a zona andada (engaged dos dois) antes do attack "
-                                         f"(rules/combat.json#engagement)"
-                                         + ("; oportunidade só contra quem sai do corpo a corpo" if oportunidade else ""))
+    if (rnd := _reaction_spent(c, turn, defender)) is not None:
+        raise EngineError("REACTION_SPENT", f"{defender} já gastou a reação na rodada {rnd}: não apara nem esquiva este golpe; tire "
+                                            f"--apara/--esquiva (uma reação por rodada, rules/combat.json#defense.reaction; defesa "
+                                            f"total ou o Estilo all_reactions reagem a todos)")
 
 
 def _has_condition(c: Campaign, turn: str | None, cid: str, ch: dict, cond: str) -> bool:
@@ -184,6 +214,9 @@ def _defend(c: Campaign, turn: str | None, rng, *, how: str, attacker: str, att:
     prov.insert(0, f"{attr} {value} → {R.modifier(u, value):+d}" + (f" · espada {drank} → {rb:+d}" if rb else "") + f" (ficha {defender})")
     rec = _engine_roll(c, f"1d20{dmod:+d}", f"{verb} golpe de {attacker}", turn, defender, rng, mode)
     rec.pop("_natural")
+    from .troops import round_rolls
+
+    rec.update({"round": round_rolls(c, turn)[0], "reaction": not all_reactions})
     margin = rec["total"] - hit_total
     defended = margin >= 0
     rec.update({"defense": how, "vs_total": hit_total, "margin": margin, "defended": defended, "provenance": " · ".join(prov)})
@@ -416,6 +449,8 @@ def _death_line(c: Campaign, turn: str | None, attacker: str, target: str, befor
     decisão do autor, 2026-10-31: quem avisa que há chance de morte é o Mestre). Uma vez por cruzamento."""
     pc = c.meta.get("player_character")
     sides = encounter_sides(c, turn)
+    if troops.is_troop(_who(c, target, turn)):  # a tropa perde cabeças, não morre de uma vez
+        return None
     if not after or (target != pc and not (sides.get(target) and sides.get(target) == sides.get(pc))):
         return None
     foes = [w for w, s in sides.items() if s != sides.get(target)] if sides.get(target) else [attacker]
@@ -438,7 +473,8 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
                mode: str = "normal", turn: str | None = None, rng: Callable[[int], int] | None = None,
                nonlethal: bool = False, discipline: str | None = None, tecnica: str | None = None, apara: bool = False,
                esquiva: bool = False, tecnica_alvo: str | None = None, protetor: str | None = None, defesa_total: bool = False,
-               oportunidade: bool = False, sem_ferir: str | None = None, cupula: str | None = None) -> dict:
+               oportunidade: bool = False, sem_ferir: str | None = None, cupula: str | None = None, cabecas: int | None = None,
+               porte: str | None = None) -> dict:
     """Ataque físico ou de monstro: acerto vs CA pela ficha e dano pelas tabelas (SM §34; rules/combat.json).
 
     Defesa ativa (rules/combat.json#defense): ``apara`` (rank de espada) ou ``esquiva`` (AGI) depois do acerto, com o Estilo de
@@ -455,6 +491,15 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     if att is None or tgt is None:
         raise EngineError("REF", f"ator ou alvo inexistente: {attacker} → {target}")
     _refuse_stunned(c, turn, attacker, att)
+    if troops.is_troop(att):  # a massa num d20 por cabeça (rules/combat.json#troops.attack)
+        bad = [f for f, v in (("weapon", weapon), ("attr", attr), ("discipline", discipline), ("tecnica", tecnica), ("protetor", protetor),
+                              ("oportunidade", oportunidade), ("sem-ferir", sem_ferir), ("cupula", cupula), ("nonlethal", nonlethal)) if v]
+        if bad:
+            raise EngineError("BAD_ARGS", "a tropa golpeia pela tabela do rank, sem " + ", ".join("--" + b for b in bad))
+        return troops.attack(c, attacker, att, target, tgt, turn=turn, rng=rng, heads_n=cabecas, porte=porte, apara=apara,
+                             esquiva=esquiva, tecnica_alvo=tecnica_alvo, defesa_total=defesa_total, mode=mode)
+    if cabecas is not None or porte:
+        raise EngineError("BAD_ARGS", f"--cabecas e --porte são da tropa (ficha com troop); {attacker} golpeia sozinho")
     _refuse_minion_defense(c, turn, attacker, att, target, tgt, apara or esquiva)
     dome = _dome(c, cupula, target, tgt, turn)
     combat = u.rules("combat")
@@ -479,6 +524,8 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         defender = protetor
     if tecnica_alvo:  # técnica inválida de quem defende recusa antes de qualquer dado
         _style(u, de, defender, tecnica_alvo)
+    if apara or esquiva:
+        refuse_spent_reaction(c, turn, defender, de, tecnica_alvo, defesa_total)
     if tecnica:  # antes de qualquer custo: técnica inválida não deixa mana gasta no turno
         line, tmech = _style(u, att, attacker, tecnica)
         prov.append(line)
@@ -496,6 +543,9 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             prov.append(f"ignora a CA da escola {tschool} de {target}: −{cut} (Xeque Sujo, SM §20)")
     _check_engagement(c, attacker, target, weapon, oportunidade, turn)
     if oportunidade:
+        if (rnd := _reaction_spent(c, turn, attacker)) is not None:
+            raise EngineError("REACTION_SPENT", f"{attacker} já gastou a reação na rodada {rnd}: sem ataque de oportunidade "
+                                                f"(rules/combat.json#defense.reaction)")
         prov.append(f"ataque de oportunidade: {target} sai do corpo a corpo; reação de {attacker} gasta (rules/combat.json#engagement)")
     fixed = 0
     narrative = False
@@ -617,6 +667,8 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             hit["crit_from"] = cf
         hit.update({"dc": ac, "dc_basis": f"CA de {target} (ficha)", "margin": hit["total"] - ac, "degree": degree})
     hit.update({"attack": True, "provenance": " · ".join(prov)})
+    if oportunidade:
+        hit.update({"round": troops.round_rolls(c, turn)[0], "reaction": True})
     records.append(hit)
     lines = [f"🗡️ {attacker} → {target}: " + (f"{hit['formula']} = {hit['total']} vs CA {ac} → {DEGREE_PT[degree]}" if hit["formula"] else DEGREE_PT[degree]),
              "⚙️ " + hit["provenance"]]    # a folga mede a escala no golpe como no check; sem rolagem, a distância de ranks escolhe (rules/checks.json#margin_bands)
@@ -659,7 +711,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         return {"line": "\n".join(lines), "degree": "blocked", "damage": 0, "blocked": True, "rolls": records}
     damage = n_dmg = 0  # n_dmg: os últimos registros são os dados de dano, os únicos que o reason do PV cita
     santo = u.rank_index(u.rules("ranks").get("elite_from") or u.ranks[3])  # duelo de elite: o MT a partir de Santo
-    elite = rank and trank and scale != "auto_success" and u.rank_index(rank) >= santo and u.rank_index(trank) >= santo
+    elite = rank and trank and scale != "auto_success" and u.rank_index(rank) >= santo and u.rank_index(trank) >= santo         and not troops.is_troop(tgt)  # a massa não duela
     if elite:
         lines.append("⚔️ Santo+ contra Santo+: duelo de elite — fases leitura → abertura → escalada → decisão (rules/combat.json#elite_duel)")
     if narrative and degree in ("success", "critical_success", "auto_success"):
@@ -812,7 +864,7 @@ def _refuse_minion_defense(c: Campaign, turn: str | None, attacker: str, att: di
 
 def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, damage: int, records: list, n_dmg: int,
           source: str, lines: list[str], out: dict, *, nonlethal: bool, fixed_reason: str, factor: tuple[int, int] = (1, 1),
-          physical: bool = True) -> list[str]:
+          physical: bool = True, heads_hit: int = 1) -> list[str]:
     """O dano que pousa: O Progresso do alvo (a fonte gravada fere à metade), as rolagens no turno, o PV (para em 0; o
     Milagre volta) e o ☠️. ``factor`` (M, N): a potência do feitiço, ⌈dano × M/N⌉, o mesmo roll:<ids>*M/N do apply.
     Devolve os ids das rolagens de dano."""
@@ -855,9 +907,16 @@ def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, 
         lines.append(f"🛡️ redução de dano físico {pdr}% ({', '.join(pby)}): {target} leva {taken} (para cima; "
                      f"rules/system.json#equipment.physical_damage_reduction)")
     minion = minion_of(c, turn, attacker, target, tgt) if taken else None
-    if minion:  # capanga: cai com o golpe que pousa, sem número de dano (rules/combat.json#minions)
+    if minion and troops.is_troop(tgt):  # tropa de capangas: cada golpe que pousa derruba uma cabeça (rules/combat.json#troops)
+        pool = _pool_now(c, turn, target, tgt, "stats.hp.current")
+        hh = int(tgt["troop"]["head_hp"])
+        left = max(0, math.ceil(pool / hh) - heads_hit)
+        taken = pool - left * hh
+        lines.append(f"👥 {minion}: {heads_hit} cabeça(s) de {target} caem (rules/combat.json#troops.damage)")
+    elif minion:  # capanga: cai com o golpe que pousa, sem número de dano (rules/combat.json#minions)
         taken = _pool_now(c, turn, target, tgt, "stats.hp.current")
-        lines.append(f"👥 {minion}: {target} cai com o golpe (rules/combat.json#minions)")
+        lines.append(f"👥 {minion}: {target} cai com o golpe (rules/combat.json#minions)"
+                     + (f"; {heads_hit - 1} acerto(s) sobraram: reparta as cabeças com --cabecas" if heads_hit > 1 else ""))
     out["taken"] = taken
     ids: list[str] = []
     if not turn:
@@ -875,6 +934,10 @@ def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, 
     reason = f"capanga:{attacker}" if minion else ("roll:" + "+".join(ids) + scale_txt) if ids else fixed_reason
     hp_now, after = _hp_loss(c, turn, target, tgt, taken, reason, lines, attacker=attacker, nonlethal=nonlethal)
     out["hp_after"] = after
+    if troops.is_troop(tgt):
+        hh = int(tgt["troop"]["head_hp"])
+        lines.append(f"🪖 {target}: {math.ceil(hp_now / hh)} → {math.ceil(after / hh)} cabeças"
+                     + (" — a tropa se desfaz; volta só chamada de novo, pagando outra vez (rules/combat.json#troops.damage)" if not after else ""))
     if adapt_t and not halved:  # a fonte fica gravada no traço: dela em diante fere à metade, para sempre
         data = c.load_copy(rel)
         file = f"entities/characters/{target}.json"
@@ -1018,7 +1081,7 @@ def _hp_loss(c: Campaign, turn: str, cid: str, ch: dict, amount: int, reason: st
                                       "value": {"id": "estabilizado", "cause": "nao_letal"}, "reason": "nao_letal:" + str(attacker)})
     c.write_now(rel, data)
     lines.append(f"💥 {cid}: PV {hp_now} → {after}"
-                 + ((" — nocauteado (não letal): 'estabilizado', acorda com 1 PV em 1d4 horas (rules/combat.json#nonlethal)" if nonlethal
+                 + ("" if ch.get("troop") else (" — nocauteado (não letal): 'estabilizado', acorda com 1 PV em 1d4 horas (rules/combat.json#nonlethal)" if nonlethal
                      else " — caído (PV 0): 'morrendo' ou morte, decisão do GM (gm/combat.md §3)") if down else ""))
     return hp_now, after
 
