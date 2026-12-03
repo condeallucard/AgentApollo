@@ -5,7 +5,7 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 277 fechada (RPG b29e9698; DEV dfb40c3): DEV-20261203-SL-39 da klein, o leilão é anônimo e fecha à meia-noite do primeiro lance (paga no fechamento), o lance de guilda é papel NPC com o saber dela (o oráculo com 'lance' recusa), KNOWLEDGE_NO_SOURCE no 'told' via 'fora:' sobre o PC e waits_pc no agendado com o PC em actors (SCHEDULED_PC_ROLE). OOC à klein pendente com o autor: SCH0021 e SCH0025 sem waits_pc (false), K0707 do Baek por /retcon se o jogador quiser. Próximo: DEV-20261203-SL-40 (a legião de invocados sem golpe) e SL-41 (a segunda aparada com a reação gasta) da klein, T000141, abertos no dev/achados.md do DEV, sem commit.
+- **Próximo passo:** Leva 278 fechada (RPG 03c16b05; DEV 7652f5c): DEV-20261203-SL-40 e SL-41 da klein, a massa invocada é tropa (combat.json#troops, engine tropa chamar|dispensar, engine attack --attacker <tropa> com um d20 por cabeça, capanga dos dois lados, frontage pelo porte, ação bônus e age depois do dono) e uma reação por rodada no engine (round e reaction no registro, REACTION_SPENT antes do dado). Abertos com o autor: o custo da sombra (5 por cabeça, provisório) e o OOC à klein (a legião do T000141 vira ficha pelo engine tropa chamar na próxima rodada: os 30 já pagos não se pagam de novo, então a ficha entra por turn add create com 30 × 300 de PV; SCH0021 e SCH0025 waits_pc false; K0707 por /retcon se o jogador quiser). Achado de outra mão no DEV: universes/solo_leveling/rules/system.json#shop.window editado sem commit (a Loja lista todos os ranks) — conferir de quem é. Próximo: o próximo achado SL da klein.
 - **Escrito em:** 2026-12-03 18:09 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
