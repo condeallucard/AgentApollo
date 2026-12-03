@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 275 fechada (RPG 6490ed8e; DEV 52310e6): DEV-20261203-SL-37 da klein, a hora que a prosa diz sai do relógio (NARRATED_HOUR no apply; o 🧭 do turn new e do turn add com o relógio em hh:mm). Próximo: os achados SL novos da klein, varrendo o sistema vizinho antes de fechar cada um.
-- **Escrito em:** 2026-12-03 16:59 UTC
+- **Próximo passo:** Leva 276 fechada (RPG 7811b0f7; DEV, o commit da leva 276 do RPG): DEV-20261203-SL-38 da klein, o personagem da obra nasce com o retrato da obra (16 dos 20 cards do SL com appearance, age e height; 🪞 no turn add; CANON_NO_LOOK). Sem fonte: Lee Eunseok, Park Jong-soo, Ahn Sangmin, Siddharth Bachchan. Próximo: DEV-20261203-SL-39 da klein (o leilão de direitos não diz quando o lote fecha; o lance de guilda contra o PC), aberto no dev/achados.md do DEV, sem commit.
+- **Escrito em:** 2026-12-03 18:09 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
