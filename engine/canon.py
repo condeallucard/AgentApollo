@@ -95,6 +95,15 @@ def canon_members(u: Universe, org_id: str) -> list[dict]:
             and any(isinstance(r, dict) and r.get("to") == org_id for r in rec.get("relations") or [])]
 
 
+def canon_look(u: Universe, cid: str) -> str | None:
+    """O retrato do card da obra (appearance, idade, altura) que a ficha copia; None quando o card não o tem
+    (DEV-20261203-SL-38: o Choi de 44 anos e terno azul saiu da cabeça do Mestre)."""
+    rec = u.canon_get(cid) or {}
+    if not rec.get("appearance"):
+        return None
+    return " · ".join([rec["appearance"]] + [f"{k} {rec[f]}" for f, k in (("age", "idade"), ("height", "altura")) if rec.get(f)])
+
+
 def era_of(rec: dict, year: int | None) -> dict:
     """O registro na era da data (Demiurgus T-109): ``eras`` = [{from_year, to_year, <campos da era>}], a era vigente
     sobrescreve os campos; sem ``eras`` ou sem data, o registro de sempre. O personagem canônico muda com a história."""

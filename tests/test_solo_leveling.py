@@ -876,6 +876,35 @@ class SlTableTest(SandboxCase):
         self.assertIsNone(canon_cast_line(self.c, "ir à Guilda Tigre Branco", "a Guilda Tigre Branco de novo"))
         self.assertIsNone(canon_cast_line(self.c, "comer tteokbokki na barraca", ""))
 
+    def test_the_works_people_keep_the_works_look(self):
+        """DEV-20261203-SL-38 (klein T000135, T000138): o Choi nasceu de 44 anos e terno azul, e o Baek de olhos amarelos, porque o
+        card não tinha retrato ou dava o da fera. O card traz o retrato da obra (com idade e altura onde a fonte as dá), o turn add o
+        mostra (🪞) e a ficha criada de card sem retrato avisa (CANON_NO_LOOK)."""
+        from engine.apply_sheet import _check_canon_links
+        from engine.canon import canon_look
+        from engine.errors import Report
+        from engine.turns import canon_look_lines
+        u = self.c.universe
+        choi, baek = canon_look(u, "char_choi_jongin"), canon_look(u, "char_baek_yoonho")
+        self.assertIn("ruivo", choi)
+        self.assertIn("idade 22–27", choi)
+        self.assertIn("olhos laranja", baek)
+        self.assertLess(baek.index("olhos laranja"), baek.index("transformado"))  # o amarelo é da fera, não o de sempre
+        self.assertIsNone(canon_look(u, "char_park_jongsoo"))
+        sheet = lambda ref: {"id": "npc_x", "kind": "npc", "canon_ref": ref, "profile": {"name": "X"}}  # noqa: E731
+        lines = canon_look_lines(self.c, {"state_changes": [
+            {"op": "create", "file": "entities/characters/npc_choi.json", "value": sheet("char_choi_jongin")},
+            {"op": "create", "file": "entities/characters/npc_park.json", "value": sheet("char_park_jongsoo")}]})
+        self.assertEqual(len(lines), 1)
+        self.assertTrue(lines[0].startswith("🪞 npc_choi: o retrato sai do card char_choi_jongin: jovem alto e magro"))
+        c = Campaign.open("sonda")
+        for ref in ("char_choi_jongin", "char_park_jongsoo"):
+            c.stage(f"entities/characters/npc_{ref}.json", sheet(ref))
+        rep = Report()
+        _check_canon_links(c, rep)
+        self.assertEqual([(w["code"], w["where"]) for w in rep.warnings],
+                         [("CANON_NO_LOOK", "entities/characters/npc_char_park_jongsoo.json")])
+
 
 if __name__ == "__main__":
     unittest.main()

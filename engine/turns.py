@@ -512,6 +512,18 @@ def race_lines(c: Campaign, turn: dict) -> list[str]:
     return out
 
 
+def canon_look_lines(c: Campaign, turn: dict) -> list[str]:
+    """O retrato do card da obra para cada ficha que o turno cria com canon_ref (DEV-20261203-SL-38): a ficha o copia."""
+    from .canon import canon_look
+
+    out = []
+    for o in turn.get("state_changes") or []:
+        rel, v = str(o.get("file") or ""), o.get("value")
+        if o.get("op") == "create" and rel.startswith("entities/characters/") and isinstance(v, dict) and v.get("canon_ref")                 and v.get("kind") != "pc" and (look := canon_look(c.universe, v["canon_ref"])):
+            out.append(f"🪞 {rel.rsplit('/', 1)[-1].removesuffix('.json')}: o retrato sai do card {v['canon_ref']}: {look}")
+    return out
+
+
 def _desire_match(c: Campaign, rel: str, sheet) -> None:
     """A NPC nova chega com o dado do corpo do gosto do PC, antes da prosa (rules/social.json#pc_desire)."""
     from .oracle import desire_roll
@@ -1511,7 +1523,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "summed": summed, "events": events, "refs": refs, "pending": errors, "warnings": warnings,
             "header": head, "clock": clock_span(c, turn), "npcs_entering": entering_lines(c, turn), "signatures": signatures,
             "desire": desire_lines(c, turn), "interest": interest_lines(c, turn), "temperament": temperament_lines(c, turn),
-            "race": race_lines(c, turn),
+            "race": race_lines(c, turn), "look": canon_look_lines(c, turn),
             "domain": ([x for x in [domain_first_scene(c, moved)] if x] if (moved := (turn.get("scene") or {}).get("location")) else [])
             + [treasury_line(o["value"]) + " (vai à prosa: recado nº 39 F)" for o in turn.get("state_changes") or []
                if o.get("op") == "create" and str(o.get("file") or "").startswith("world/domains/") and isinstance(o.get("value"), dict)]}

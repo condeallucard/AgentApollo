@@ -725,13 +725,18 @@ def _check_canon_links(c: Campaign, rep: Report) -> None:
     """CANON_UNLINKED (DEV-20261203-SL-36; autor 03/12): a ficha ou facção que o lote cria com o nome de um personagem
     ou organização da obra nasce com o canon_ref dele, para o líder, os membros e o 📎 do turn new a acharem. Replay nas
     quatro mesas: 1 recusa, a facção da klein no T000090."""
-    from .canon import canon_named
+    from .canon import canon_look, canon_named
 
     for rel in c.staged_files():
         if not rel.startswith(("entities/characters/", "entities/factions/")) or not rel.endswith(".json") or c.path(rel).exists():
             continue
         doc = c.load(rel)
-        if not isinstance(doc, dict) or doc.get("canon_ref") or doc.get("kind") == "pc":  # o PC é do jogador
+        if not isinstance(doc, dict) or doc.get("kind") == "pc":  # o PC é do jogador
+            continue
+        if ref := doc.get("canon_ref"):  # o retrato da obra, não o da cabeça do Mestre (DEV-20261203-SL-38)
+            if rel.startswith("entities/characters/") and not canon_look(c.universe, ref):
+                rep.warn("CANON_NO_LOOK", f"{doc.get('id')}: o card {ref} não traz o retrato da obra; pesquise (cabelo, olhos, rosto, "
+                                          f"corpo, roupa, idade, altura) antes de inventar e grave a fonte num fato (gm/canon_and_sources.md)", rel)
             continue
         cid = canon_named(c.universe, entity_name(doc))
         if cid:

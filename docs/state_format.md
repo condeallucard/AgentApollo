@@ -246,7 +246,7 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
 {
   "id": "pc_rudi",
   "kind": "pc",
-  "canon_ref": null,
+  "canon_ref": null,  // o personagem da obra: o nome dele sem canon_ref recusa (CANON_UNLINKED); o turn add mostra o retrato do card (🪞 appearance, age, height) para o profile copiar, e o card sem retrato avisa (CANON_NO_LOOK: pesquisar antes de inventar)
   "status": "alive",
   "profile": {
     "name": "Rudi",

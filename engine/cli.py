@@ -323,6 +323,7 @@ def cmd_turn_add(args) -> int:
              for e in res["pending"]] or ["   o turno já passa no apply"]
     text.append(f"🧭 Cabeçalho: {res['header']} · {res['clock']}")
     text += res["signatures"]
+    text += res["look"]  # o retrato do card da obra (canon_ref) que a ficha copia
     text += res["race"]  # a raça do NPC novo: o dado da demografia ou a escolha do Mestre (rules/races.json#demography)
     text += res["desire"]  # o dado do corpo do gosto, antes da prosa (rules/social.json#pc_desire)
     text += res["interest"]  # o dado do interesse pelo PC, antes da prosa (rules/social.json#npc_interest)

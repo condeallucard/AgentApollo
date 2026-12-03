@@ -20,16 +20,21 @@
    ],
    "source": [
     "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
-    "NOVEL cap. 111"
+    "NOVEL cap. 111",
+    "OBRA: hero.fandom.com/wiki/Go_Gunhee",
+    "OBRA: techwiser.com (Go Gun-hee)",
+    "OBRA: anibase.net"
    ],
    "confidence": "obra",
-   "appearance": "um homem mais velho (o resto do retrato não foi confirmado)",
+   "appearance": "homem idoso de cabelo grisalho e olhos verde-acinzentados, corpo bem conservado; terno formal (fonte de fã, a conferir no anime)",
    "relations": [
     {
      "to": "org_associacao",
      "kind": "membro"
     }
-   ]
+   ],
+   "age": "a obra não diz; as fontes de fã vão dos 50 e tantos aos 80",
+   "height": "1,82 m (base de fã)"
   },
   {
    "id": "char_woo_jinchul",
@@ -39,7 +44,10 @@
    "summary": "Rank A da fiscalização da Associação; depois, presidente.",
    "facts": [],
    "source": [
-    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters"
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+    "OBRA: hero.fandom.com/wiki/Woo_Jinchul",
+    "OBRA: sportskeeda.com (Who is Woo Jinchul)",
+    "OBRA: fandomwire.com"
    ],
    "confidence": "obra",
    "relations": [
@@ -47,7 +55,8 @@
      "to": "org_associacao",
      "kind": "membro"
     }
-   ]
+   ],
+   "appearance": "cabelo médio penteado para trás, cáqui a alaranjado (as fontes de fã divergem no tom), olhos pretos que brilham roxo no poder ou na raiva; terno preto e óculos escuros (fonte de fã, a conferir no anime)"
   },
   {
    "id": "char_choi_jongin",
@@ -58,7 +67,9 @@
    "facts": [],
    "source": [
     "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
-    "NOVEL cap. 112"
+    "NOVEL cap. 112",
+    "OBRA: fictionhorizon.com (Every Main Character's Age, Height)",
+    "OBRA: mywaifulist.moe/waifu/choi-jong-in-solo-leveling"
    ],
    "confidence": "obra",
    "relations": [
@@ -66,7 +77,10 @@
      "to": "org_guilda_cacadores",
      "kind": "membro"
     }
-   ]
+   ],
+   "appearance": "jovem alto e magro, cabelo ruivo em franja de cortina repartida sobre o olho direito, sorriso amável; terno risca de giz; na raide, traje dourado-castanho e branco, capa vermelha e oito anéis; olhos magenta acesos quando usa o fogo (fonte de fã, a conferir no anime)",
+   "age": "22–27 (tabela de fã; a obra não diz)",
+   "height": "1,88 m (tabela de fã)"
   },
   {
    "id": "char_cha_haein",
@@ -77,16 +91,20 @@
    "facts": [],
    "source": [
     "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
-    "NOVEL cap. 112"
+    "NOVEL cap. 112",
+    "OBRA: epicstream.com (How old is Cha Hae-in)",
+    "OBRA: anibase.net/en/character/4kzae/Cha-Hae-In"
    ],
    "confidence": "obra",
-   "appearance": "olhos cinza, cabelo curto em chanel, armadura vermelha (fonte de fã, a conferir no anime)",
+   "appearance": "jovem de olhos cinza e cabelo loiro curto em chanel; armadura de tema vermelho na luta, olhos amarelos acesos no poder (fonte de fã, a conferir no anime)",
    "relations": [
     {
      "to": "org_guilda_cacadores",
      "kind": "membro"
     }
-   ]
+   ],
+   "age": "23 no começo da obra (epicstream; outras fontes de fã dizem 22)",
+   "height": "1,65 m (base de fã; faixa 1,60–1,70)"
   },
   {
    "id": "char_baek_yoonho",
@@ -97,10 +115,12 @@
    "facts": [],
    "source": [
     "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
-    "NOVEL cap. 111, 112, 117"
+    "NOVEL cap. 111, 112, 117",
+    "OBRA: sportskeeda.com (Everything to know about Baek Yoonho)",
+    "OBRA: criticalhits.com.br/anime/baek-yoonho-solo-leveling"
    ],
    "confidence": "obra",
-   "appearance": "olhos amarelos de fera, de pupila vertical; transformado, pelo branco e garras (NOVEL cap. 111, 112, 117)",
+   "appearance": "jovem alto, robusto e musculoso, cabelo laranja espetado, costeletas aparadas, caninos marcados, olhos laranja; transformado em fera: cabelo branco, pupila em fenda, olhos amarelos, pelo e garras (NOVEL cap. 111, 112, 117; fonte de fã, a conferir no anime)",
    "relations": [
     {
      "to": "org_guilda_tigre_branco",
@@ -117,10 +137,12 @@
    "facts": [],
    "source": [
     "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
-    "NOVEL cap. 111, 112, 117"
+    "NOVEL cap. 111, 112, 117",
+    "OBRA: sportskeeda.com (Who is Ma Dongwook)",
+    "OBRA: animenew.com.br"
    ],
    "confidence": "obra",
-   "appearance": "gigante de meia-idade, porte de lutador de sumô, veste dobok, veias grossas nos braços e no pescoço (NOVEL cap. 111, 112, 117); cabelo preto volumoso e barba por fazer (fonte de fã, a conferir no anime)",
+   "appearance": "gigante de meia-idade, porte de lutador de sumô, veste dobok, veias grossas nos braços e no pescoço (NOVEL cap. 111, 112, 117); cabelo preto volumoso e barba por fazer sobrancelhas grossas e o sorriso sempre no rosto (fonte de fã, a conferir no anime)",
    "relations": [
     {
      "to": "org_guilda_fama",
@@ -137,7 +159,8 @@
    "facts": [],
    "source": [
     "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
-    "NOVEL cap. 112, 117"
+    "NOVEL cap. 112, 117",
+    "OBRA: daddyjim.ai/solo-leveling/character/Lim-Tae-Gyu"
    ],
    "confidence": "obra",
    "relations": [
@@ -145,7 +168,8 @@
      "to": "org_guilda_fiend",
      "kind": "membro"
     }
-   ]
+   ],
+   "appearance": "cabelo preto desgrenhado e cavanhaque curto; de smoking preto na primeira aparição; na raide de Jeju, armadura marrom, chapéu marrom e arco dourado-claro (fonte de fã, a conferir no anime)"
   },
   {
    "id": "char_min_byunggyu",
@@ -155,9 +179,12 @@
    "summary": "Curandeiro rank S com a habilidade Camuflagem (NOVEL cap. 117); vai à 4ª operação de Jeju (na obra, morre lá; aqui, o oráculo, fila_01).",
    "facts": [],
    "source": [
-    "NOVEL cap. 112, 117"
+    "NOVEL cap. 112, 117",
+    "OBRA: deltiasgaming.com (Who is Min Byung-Gyu)",
+    "OBRA: daddyjim.ai/solo-leveling/character/Min-Byung-Gyu"
    ],
-   "confidence": "obra"
+   "confidence": "obra",
+   "appearance": "jovem magro de cabelo preto espetado, pele pálida e olhos pretos (fonte de fã, a conferir no anime)"
   },
   {
    "id": "char_lee_eunseok",
@@ -235,9 +262,12 @@
    "summary": "Caçador rank S coreano baseado nos EUA.",
    "facts": [],
    "source": [
-    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters"
+    "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters",
+    "OBRA: daddyjim.ai/solo-leveling/character/Hwang-Dongsoo",
+    "OBRA: deltiasgaming.com (Who is Hwang Dongsoo)"
    ],
-   "confidence": "obra"
+   "confidence": "obra",
+   "appearance": "homem grande e musculoso de cabelo preto raspado rente, olhos acesos de vermelho no poder ou na raiva; na Coreia, camiseta vermelha, jeans cinza e corrente de ouro no pescoço (fonte de fã, a conferir no anime)"
   },
   {
    "id": "char_goto_ryuji",
@@ -247,7 +277,9 @@
    "summary": "O caçador mais forte do Japão; vai à 4ª operação de Jeju (na obra, morre de um golpe do Rei Formiga; aqui, o oráculo, fila_01).",
    "facts": [],
    "source": [
-    "NOVEL cap. 117"
+    "NOVEL cap. 117",
+    "OBRA: daddyjim.ai/solo-leveling/character/Goto-Ryuji",
+    "OBRA: sportskeeda.com (Who is Goto Ryuji)"
    ],
    "confidence": "obra",
    "relations": [
@@ -255,7 +287,8 @@
      "to": "org_associacao_japao",
      "kind": "membro"
     }
-   ]
+   ],
+   "appearance": "homem de meia-idade, grande e musculoso, cabelo preto desgrenhado e barba preta curta bem aparada (fonte de fã, a conferir no anime)"
   },
   {
    "id": "char_thomas_andre",
@@ -271,9 +304,12 @@
     }
    ],
    "source": [
-    "OBRA: beebom.com"
+    "OBRA: beebom.com",
+    "OBRA: sportskeeda.com (Who is Thomas Andre)",
+    "OBRA: deltiasgaming.com (Who is Thomas Andre)"
    ],
-   "confidence": "obra"
+   "confidence": "obra",
+   "appearance": "o 'Golias': físico enorme, bem mais alto que o Jinwoo (fonte de fã, a conferir no anime; cabelo e rosto não achados nas fontes de fã: pesquise antes de narrar)"
   },
   {
    "id": "char_christopher_reed",
@@ -284,9 +320,12 @@
    "facts": [],
    "source": [
     "OBRA: beebom.com",
-    "MANHWA (gamerant.com)"
+    "MANHWA (gamerant.com)",
+    "OBRA: sportskeeda.com (What are Christopher Reed's powers)",
+    "OBRA: vcgamers.com"
    ],
-   "confidence": "obra"
+   "confidence": "obra",
+   "appearance": "jovem musculoso, cabelo castanho ondulado com as laterais raspadas, olhos azuis acesos de azul-claro no poder, barba rala; na primeira aparição, camisa cinza-clara de manga longa, calça e sandália azul (fonte de fã, a conferir no anime)"
   },
   {
    "id": "char_liu_zhigang",
@@ -296,9 +335,12 @@
    "summary": "Caçador de Nível Nacional da China.",
    "facts": [],
    "source": [
-    "OBRA: beebom.com"
+    "OBRA: beebom.com",
+    "OBRA: sportskeeda.com (Who is Liu Zhigang)",
+    "OBRA: epicdope.com (Liu Zhigang)"
    ],
-   "confidence": "obra"
+   "confidence": "obra",
+   "appearance": "jovem bonito de cabelo preto longo em rabo de cavalo e olhos amarelo-escuros; traje formal (fonte de fã, a conferir no anime)"
   },
   {
    "id": "char_siddharth_bachchan",
@@ -326,9 +368,14 @@
     }
    ],
    "source": [
-    "ANIME S2 ep. 7"
+    "ANIME S2 ep. 7",
+    "OBRA: anibase.net",
+    "OBRA: sportskeeda.com (Why did Sung Jinwoo's appearance change)"
    ],
-   "confidence": "obra"
+   "confidence": "obra",
+   "appearance": "depois do despertar, jovem alto e musculoso de cabelo preto com franja, traços marcados e olhos cinza que se acendem roxos no poder; roupa escura, quase sempre preta; antes, mais baixo e magro, cabelo comprido cobrindo as orelhas (fonte de fã, a conferir no anime)",
+   "age": "24 (anibase)",
+   "height": "1,90 m (anibase)"
   },
   {
    "id": "char_rei_formiga",
@@ -338,9 +385,12 @@
    "summary": "O rei das formigas de Jeju (na obra, mata Goto Ryuji e Min Byung-gyu na 4ª operação). O rank S é o rótulo da obra (D6); o poder real é de chefe de calamidade, 31–35 (rules/attributes.json#ceiling; P-SL-12, autor 30/11).",
    "facts": [],
    "source": [
-    "NOVEL cap. 117"
+    "NOVEL cap. 117",
+    "OBRA: sportskeeda.com (Who is the Ant King)",
+    "OBRA: beebom.com (Beru's powers)"
    ],
-   "confidence": "obra"
+   "confidence": "obra",
+   "appearance": "formiga humanoide grande, de garras afiadas e asas, olhos acesos; o design do anime (S2) difere do da manhwa (fonte de fã, a conferir no anime)"
   }
  ]
 }
