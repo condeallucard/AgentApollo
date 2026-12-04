@@ -708,7 +708,10 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                     and st_a["level"] > st_b["level"] and (u.optional_rules("system").get("level_up") or {}).get("heals"):
                 low = [f"{k} {p['current']}/{p['max']}" for k, p in (("PV", st_a.get("hp") or {}), (u.resource["label"], st_a.get("mana") or {}))
                        if isinstance(p.get("current"), int) and isinstance(p.get("max"), int) and p["current"] < p["max"]]
-                if low:
+                # o lugar que diz que o nível não cura (a missão do Job Change da obra): level_heals false nele ou num pai (DEV-20261204-SL-44)
+                here = [lid for lid in (c.location_chain(after["location"]) if after.get("location") else [])
+                        if (c.location(lid) or {}).get("level_heals") is False]
+                if low and not here:
                     rep.warn("LEVEL_UP_HEAL", f"{rel}: nível {st_b['level']} → {st_a['level']} com {', '.join(low)}: o nível enche PV e "
                                               f"{u.resource['label']} (op set stats.hp.current e stats.mana.current no máximo, reason nivel:{st_a['level']}); "
                                               f"o dano depois do nível, no mesmo turno, segue valendo (rules/system.json#level_up)")

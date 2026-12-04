@@ -80,7 +80,13 @@ class InitiativeIntegrityTest(CombatCase):
             combat.run_initiative(self.reopen(), ["npc_lilia", "npc_fantasma"], turn=tid)
         self.assertFalse(self.reopen().load(f"turns/{tid}.json").get("rolls"))  # nada pela metade
         combat.run_initiative(self.reopen(), ["npc_lilia"], turn=tid, rng=scripted(2))
-        combat.run_initiative(self.reopen(), ["npc_lilia"], turn=tid, rng=scripted(19))
+        with self.assertRaises(EngineError) as ctx:  # a repetida recusa antes do dado (DEV-20261204-SL-44, klein T000145)
+            combat.run_initiative(self.reopen(), ["npc_lilia"], turn=tid, rng=scripted(19))
+        self.assertEqual(ctx.exception.code, "ROLL_DUPLICATE")
+        self.assertEqual(len(self.reopen().load(f"turns/{tid}.json")["rolls"]), 1)
+        data = self.reopen().load_copy(f"turns/{tid}.json")  # a rolagem posta à mão, de novo: o apply ainda recusa
+        data["rolls"].append({**data["rolls"][0], "id": "r2"})
+        self.reopen().write_now(f"turns/{tid}.json", data)
         with self.assertRaises(ValidationFailed) as ctx:
             apply_turn(self.reopen(), tid)
         self.assertIn("ROLL_DUPLICATE", ctx.exception.report.codes())

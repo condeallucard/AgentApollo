@@ -1054,6 +1054,88 @@ class SlTableTest(SandboxCase):
         apply_turn(c, tid)  # o turno inteiro passa: o dano citado uma vez para dois alvos, a tropa por cabeças
         self.assertEqual(Campaign.open("sonda").character("pc_jin")["stats"]["hp"]["current"], 212)
 
+    def test_the_job_change_trial_has_one_form_and_its_horde_is_a_troop(self):
+        """DEV-20261203-SL-43 e SL-44 (klein T000144–T000146; autor 04/12: as duas fases da obra, os pontos viram opções de
+        classe, só a chave de portal guarda o progresso, e 'Regras todas elas são agnósticas'): a missão tinha só 'sob medida' e
+        o Mestre inventou 60 minutos de ondas, cada afogado uma ficha. Agora a forma é da obra (calabouço com chefe S, sala de
+        teste com 5 invocadores A e a horda deles como tropa), a força fixa pela régua do Jogador do nível 40 (nunca pela mesa);
+        o lugar com level_heals false cala o LEVEL_UP_HEAL; a iniciativa repetida recusa antes do dado."""
+        from engine import combat, troops
+        from engine.apply import apply_turn
+        from engine.errors import EngineError
+        from engine.turns import discard_turn, new_turn
+
+        u = self.c.universe
+        sysr, trial = u.rules("system"), u.rules("system")["class"]["trial"]
+        self.assertIn("rank S", trial["enemies"]["boss"])
+        self.assertIn("5 invocadores rank A", trial["enemies"]["summoners"])
+        self.assertIn("4 opções", trial["points"])
+        self.assertIn("level_heals: false", trial["rule"])
+        self.assertIn("fecha", sysr["instant_dungeon"]["exit"])
+        self.assertIn("kind: 'horda'", u.rules("combat")["troops"]["horde"])
+        # a régua da força fixa: 10 em cada e os pontos de 39 níveis nos sete atributos, sem mesa nenhuma
+        avg = (10 * 7 + 39 * u.rules("progression")["levels"]["points_per_level"]) // 7
+        table = u.rules("ranks")["rank_by_attribute"]["from"]
+        self.assertEqual((avg, [r for v, r in table if v <= avg][-1]), (37, "NAC"))
+
+        self._arena()
+        root = self.c.root / "entities" / "characters"
+        orc = json.loads((root / "npc_orc.json").read_text(encoding="utf-8"))
+        mage = {**orc, "id": "npc_mago", "monster": {**orc["monster"], "guild_rank": "A", "species": "mago"},
+                "stats": {**orc["stats"], "hp": {"current": 300, "max": 300}, "ac": 19}}
+        horde = {**orc, "id": "tropa_horda", "monster": {**orc["monster"], "guild_rank": "A", "species": "cavaleiro"},
+                 "troop": {"owner": "npc_mago", "kind": "horda", "head_hp": 160, "species": "cavaleiro"},
+                 "stats": {**orc["stats"], "hp": {"current": 8 * 160, "max": 8 * 160}, "ac": 19}}
+        for ch in (mage, horde):
+            (root / f"{ch['id']}.json").write_text(json.dumps(ch), encoding="utf-8")
+        enc_path = self.c.root / "world" / "encounter.json"
+        enc = json.loads(enc_path.read_text(encoding="utf-8"))
+        enc["order"] += ["npc_mago", "tropa_horda"]
+        enc["participants"] += [{"id": "npc_mago", "side": "monstros"}, {"id": "tropa_horda", "side": "monstros", "troop_of": "npc_mago"}]
+        enc_path.write_text(json.dumps(enc), encoding="utf-8")
+        c = Campaign.open("sonda")
+        self.assertEqual([e for e in validate_campaign(c).errors if "tropa_horda" in str(e) or "npc_mago" in str(e)], [])
+        tid = self.propose(c, intent={"type": "combat.attack"})
+        d20 = lambda n: min(15, n)  # noqa: E731
+
+        combat.run_initiative(c, ["pc_jin", "npc_mago"], turn=tid, rng=d20)
+        with self.assertRaises(EngineError) as ctx:
+            combat.run_initiative(c, ["npc_mago"], turn=tid, rng=d20)  # o mesmo turno: recusa antes do dado
+        self.assertEqual(ctx.exception.code, "ROLL_DUPLICATE")
+        self.assertEqual(sum(1 for r in c.load(f"turns/{tid}.json")["rolls"] if r.get("initiative")), 2)
+
+        out = combat.run_attack(c, "tropa_horda", "pc_jin", cabecas=8, turn=tid, rng=d20)  # a horda golpeia como tropa
+        self.assertEqual([r for r in c.load(f"turns/{tid}.json")["rolls"] if r.get("troop")][-1]["troop"]["heads"], 8)
+        hit = combat.run_attack(c, "pc_jin", "tropa_horda", weapon="desarmado", turn=tid, rng=lambda n: min(19, n))  # A diante do Jin S: capanga, uma cabeça cai
+        self.assertIn("8 → 7 cabeças", hit["line"])
+        self.assertEqual(troops.heads(c, tid, "tropa_horda", combat._who(c, "tropa_horda", tid)), 7)
+        self.assertTrue(out["line"])
+
+        # o nível sobe dentro da missão: o lugar diz que não cura, e o aviso se cala
+        loc = self.c.root / "world" / "locations"
+        loc.mkdir(parents=True, exist_ok=True)
+        (loc / "loc_prova.json").write_text(json.dumps({"id": "loc_prova", "name": "Prova", "parent": None, "level_heals": False}),
+                                            encoding="utf-8")
+        path = root / "pc_jin.json"
+        jin = json.loads(path.read_text(encoding="utf-8"))
+        jin["location"], jin["stats"]["level"], jin["stats"]["xp"] = "loc_prova", 1, 0
+        jin["stats"]["hp"]["current"] = 100
+        path.write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+        enc_path.write_text(json.dumps({**enc, "active": False}), encoding="utf-8")
+        c = Campaign.open("sonda")
+        discard_turn(c, tid)
+        lid, _ = new_turn(c, "abate", "")
+        rel = f"turns/{lid}.json"
+        turn = c.load_copy(rel)
+        turn["intent"] = {**turn["intent"], "type": "combat.attack", "summary": "abate"}
+        turn["resolution"], turn["narrative"] = "abate", "Subiu de nível."
+        file = "entities/characters/pc_jin.json"
+        turn["state_changes"] = [{"by": "rules", "op": "set", "file": file, "path": "stats.xp", "value": 200, "reason": "abate:E:20"},
+                                 {"by": "rules", "op": "set", "file": file, "path": "stats.level", "value": 2, "reason": "nivel:2"},
+                                 {"by": "rules", "op": "inc", "file": file, "path": "stats.points.unspent", "value": 5, "reason": "nivel:2"}]
+        c.write_now(rel, turn)
+        self.assertNotIn("LEVEL_UP_HEAL", str(apply_turn(Campaign.open("sonda"), lid)))
+
     def test_the_shop_lists_every_rank_and_a_rule_edited_outside_is_flagged(self):
         """Leva 279: o Mestre da klein reescreveu system.json#shop.catalog.window no DEV, sem achado nem commit, a pedido do jogador
         (T000111, T000112). O texto é adotado (todos os ranks, de E até o real, e o que o ouro compra hoje), e o turn new

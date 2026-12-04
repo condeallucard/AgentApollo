@@ -172,6 +172,9 @@ e o `last_image`; o meta que traz `menu` o serve de novo.
 {"id": "loc_quarto_ana", "name": "…", "kind": "edificio", "parent": "loc_casa_ana", "private_to": ["npc_bruno"]}
 // assentamento com população: "size" ∈ rules/domain.json#population_floor e "population" acima do piso (SM §24-A)
 {"id": "loc_vila_nova", "name": "…", "kind": "vila", "parent": "loc_fittoa", "size": "aldeia", "population": 320}
+// lugar onde subir de nível não cura (a missão do Job Change, rules/system.json#class.trial no SL): "level_heals": false nele
+// ou num pai cala o LEVEL_UP_HEAL do apply
+{"id": "loc_missao_classe", "name": "…", "kind": "portal", "parent": "loc_seul", "instant": true, "level_heals": false}
 
 // world/fame.json  (SM §28) — por região, 0–100; epítetos escolhidos pelo MUNDO. Renome que sobe ou reputação que muda
 // exige, no mesmo turno, evento na cadeia da região ou rumor nascido/entregue ali (FAME_UNSOURCED; exceção: reason
@@ -583,11 +586,13 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   "dc": 22}` dá ao monstro o golpe em área do `engine area` (`damage` e `dc` opcionais: o dano da ficha ou do rank, a CD de
   ameaça do rank); sem ele, `AREA_SOURCE`; forma fora de `combat.json#area.per_target_m` ou tamanho ≤ 0, `SCHEMA`.
 - **Tropa** (opt-in do universo, `combat.json#troops`; o SL): a massa invocada numa ficha de monstro com
-  `"troop": {"owner": "<dono>", "kind": "semente|sombra", "head_hp": 300, "species": "...", "trait": "<traço>",
+  `"troop": {"owner": "<dono>", "kind": "semente|sombra|horda", "head_hp": 300, "species": "...", "trait": "<traço>",
   "patente": "<patente>", "reserve": 40}` (`trait` na semente, `patente` e `reserve` na sombra). As cabeças em campo são
   ⌈`stats.hp.current` / `head_hp`⌉; PV 0 = fora de campo (sem `HP_ZERO`). Nasce e enche pelo `engine tropa chamar`
   (a sombra nasce na extração, pelo `turn add create` com `reserve`); o `validate` exige dono e `head_hp`, e avisa
-  `TROOP_OWNER_DOWN` com o dono caído e a tropa em campo. No encontro, o participante leva `troop_of: <dono>`.
+  `TROOP_OWNER_DOWN` com o dono caído e a tropa em campo. No encontro, o participante leva `troop_of: <dono>`. A horda que
+  um inimigo invoca (`kind: "horda"`, o dono é o invocador) nasce pelo `turn add create`, sem custo, e enche com `inc
+  stats.hp.current` de reason `reforco:<invocador>` (`combat.json#troops.horde`).
 
 ## `entities/factions/<id>.json`
 

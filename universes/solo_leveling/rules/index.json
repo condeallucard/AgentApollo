@@ -122,9 +122,11 @@
       ]
     },
     {
-      "when": "classe, Job Change, mudança de classe",
+      "when": "classe, Job Change, mudança de classe, missão de classe, sala de teste, ondas, invocadores, Pedra de Retorno, pontos de mudança",
       "see": [
-        "rules/system.json#class"
+        "rules/system.json#class",
+        "rules/system.json#class.trial",
+        "rules/combat.json#troops.horde"
       ]
     },
     {
@@ -140,9 +142,10 @@
       ]
     },
     {
-      "when": "dungeon instantânea, chave de portal",
+      "when": "dungeon instantânea, chave de portal, sair e voltar, fechar o portal por fora, andares abertos",
       "see": [
-        "rules/system.json#instant_dungeon"
+        "rules/system.json#instant_dungeon",
+        "rules/system.json#instant_dungeon.exit"
       ]
     },
     {
@@ -154,7 +157,7 @@
       ]
     },
     {
-      "when": "tropa no combate, invocados atacam, a legião luta, chamar ou dispensar invocados, golpe na tropa, quantos cabem em volta do alvo, cabeças por rodada",
+      "when": "tropa no combate, invocados atacam, a legião luta, chamar ou dispensar invocados, golpe na tropa, quantos cabem em volta do alvo, cabeças por rodada, horda inimiga, onda de monstros",
       "see": [
         "rules/combat.json#troops",
         "rules/system.json#summon_seed",

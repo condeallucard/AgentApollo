@@ -248,6 +248,14 @@ def run_initiative(c: Campaign, actors: list[str], *, turn: str | None = None, r
     missing = [a for a in actors if _who(c, a, turn) is None]
     if missing:  # valida tudo antes de rolar: comando que falha não deixa dado pela metade no turno
         raise EngineError("REF", f"ator inexistente: {', '.join(missing)}")
+    if turn:  # a iniciativa repetida no turno recusa antes do dado (klein T000145: o turno inteiro descartado pelo ROLL_DUPLICATE)
+        from .apply import turn_rel
+
+        done = [a for a in actors if any(r.get("initiative") and r.get("actor") == a
+                                         for r in c.load(turn_rel(c, turn), {}).get("rolls", []) or [])]
+        if done:
+            raise EngineError("ROLL_DUPLICATE", f"iniciativa de {', '.join(done)} já rolada neste turno: vale a que está lá; rode "
+                                                f"--actors só com quem falta")
     for actor in actors:
         ch = _who(c, actor, turn)
         base, touki = _effective_attr(u, ch, "AGI")
