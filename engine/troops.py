@@ -32,7 +32,8 @@ def heads(c: Campaign, turn: str | None, cid: str, ch: dict) -> int:
     """Cabeças em campo agora: ⌈PV (com o que o turno já gravou) / PV de uma cabeça⌉."""
     from .combat import _pool_now
 
-    return math.ceil(max(0, _pool_now(c, turn, cid, ch, "stats.hp.current")) / int(ch["troop"]["head_hp"]))
+    hh = int(_staged_set(c, turn, cid, "troop.head_hp", None) or ch["troop"]["head_hp"])  # a conversão do turno troca o PV de cabeça
+    return math.ceil(max(0, _pool_now(c, turn, cid, ch, "stats.hp.current")) / hh)
 
 
 def _guild_rank(u, rank: str | None) -> str:
@@ -67,8 +68,10 @@ def shadow_band(u, owner: dict, patente: str) -> tuple[int, int, str]:
         return int(lo), int(hi), ""
     f = val / int(sc["ref"])
     top = max(R.effective_attribute(u, owner, a)[0] for a in (owner.get("stats") or {}).get("attributes", {})) - 1
-    lo2, hi2 = min(round(lo * f), top), min(round(hi * f), top)
-    return lo2, hi2, f"; pelo dono: {attr} {val} ÷ {sc['ref']} (rules/system.json#shadows.scale)"
+    # o teto da patente é o do mundo: sem ele o Normal de um Jogador nível 60 chegava a S e o Marechal passava dos Monarcas (leva 282)
+    top = min(top, int((sc.get("ceiling") or {}).get(patente, top)))
+    lo2, hi2 = max(int(lo), min(round(lo * f), top)), max(int(hi), min(round(hi * f), top))
+    return lo2, hi2, f"; pelo dono: {attr} {val} ÷ {sc['ref']}, teto {top} (rules/system.json#shadows.scale)"
 
 
 def patente_for(u, owner: dict, value: int) -> str:
@@ -106,9 +109,13 @@ def strength(c: Campaign, owner: dict, kind: str, patente: str | None) -> tuple[
     per = [int(x) for x in seed["per_band"]]
     limit = per[min(b, len(per) - 1)]
     below = bands[max(0, b - 1)]
-    rank = _guild_rank(u, _rank_of_attribute(u, int(below["min"])))
+    # a semente para no teto humano até o Job Change (system.json#summon_seed.strength_cap): o rank parava em S e a nota ia a 31
+    # (a raiz do DEV-20261203-SL-42; ensaio da leva 282)
+    top = int((u.rules("attributes").get("ceiling") or {}).get("max") or below["min"])
+    force = min(int(below["min"]), top)
+    rank = _guild_rank(u, _rank_of_attribute(u, force))
     return rank, limit, (f"{attr} {value} na faixa '{bands[b]['category'].split(' (')[0]}' → {limit} de uma vez; a força da faixa abaixo "
-                         f"({below['min']}) → rank {rank}, teto no maior rank de monstro (rules/combat.json#troops.seed)"), int(below["min"]), b
+                         f"({below['min']}{f', no teto {top}' if force < int(below['min']) else ''}) → rank {rank} (rules/combat.json#troops.seed)"), force, b
 
 
 def _has_shadow_class(u, owner: dict) -> bool:
@@ -172,8 +179,10 @@ def call(c: Campaign, owner_id: str, troop_id: str, n: int, *, turn: str, trait:
         why += (f" · a legião da semente vira o exército de sombras (força {convert['from_value']} → patente {patente}, reserva {limit}; "
                 f"rules/system.json#shadows.seed_to_army)")
     elif kind == "sombra":
-        limit = int(tr["troop"].get("reserve") or 0)
-        why += f" · reserva {limit} extraídas"
+        alive, broken, lost = _settle(c, turn, troop_id, tr)
+        limit = int(tr["troop"].get("reserve") or 0) - broken - lost
+        why += (f" · reserva {tr['troop'].get('reserve') or 0} extraídas"
+                + (f", {broken + lost} quebradas (engine tropa refazer)" if broken + lost else ""))
     per_head = int(spec[("shadow" if kind == "sombra" else "seed")]["cost_per_head"])
     label, pool = c.universe.resource["label"], _pool_now(c, turn, owner_id, owner, "stats.mana.current")
     out_now = heads(c, turn, troop_id, tr) if tr else 0
@@ -185,10 +194,18 @@ def call(c: Campaign, owner_id: str, troop_id: str, n: int, *, turn: str, trait:
     table = u.rules("combat")["monster_by_rank"][rank]
     head_hp = int((not convert and (tr or {}).get("troop", {}).get("head_hp")) or u.rules("checks")["threat_dc"][R.guild_rank_as_rank(u, rank)]["hp"][0])
     rel = turn_rel(c, turn)
-    _stage_inc(c, turn, owner_id, "stats.mana.current", -n * per_head, f"invocacao:{turn} ({n} × {per_head}, tropa {troop_id})")
+    if per_head:  # a sombra não custa ao chamar (rules/system.json#shadows.cost)
+        _stage_inc(c, turn, owner_id, "stats.mana.current", -n * per_head, f"invocacao:{turn} ({n} × {per_head}, tropa {troop_id})")
     data = c.load_copy(rel)
     ops = data.setdefault("state_changes", [])
     file = f"entities/characters/{troop_id}.json"
+    if kind == "sombra":  # as em campo e as quebradas: a destruída em luta só volta pelo engine tropa refazer
+        if not convert and lost:
+            ops.append({"by": "rules", "op": "set", "file": file, "path": "troop.broken", "value": broken + lost,
+                        "reason": f"quebradas em luta: {lost} (rules/system.json#shadows.cost)"})
+        if tr is not None:
+            ops.append({"by": "rules", "op": "set", "file": file, "path": "troop.out", "value": out_now + n,
+                        "reason": f"invocacao:{owner_id}"})
     hp = (out_now + n) * head_hp
     if tr is None:
         sp = species or "invocado"
@@ -200,7 +217,7 @@ def call(c: Campaign, owner_id: str, troop_id: str, n: int, *, turn: str, trait:
             "monster": {"guild_rank": rank, "species": sp, "stats_reason": why},
             "troop": {"owner": owner_id, "kind": kind, "head_hp": head_hp, "species": sp,
                       **({"trait": trait} if trait else {}), **({"patente": patente} if patente else {}),
-                      **({"reserve": convert["reserve"]} if convert else {})},
+                      **({"reserve": convert["reserve"], "out": n} if convert else {})},
             "stats": {"attributes": {a: value for a in c.universe.attributes}, "hp": {"current": hp, "max": hp},
                       "mana": {"current": 0, "max": 0}, "ac": int(table["ac"]),
                       "physical_milestones": 0},
@@ -225,9 +242,9 @@ def call(c: Campaign, owner_id: str, troop_id: str, n: int, *, turn: str, trait:
             ops.append({"by": "rules", "op": "set", "file": file, "path": "location", "value": owner.get("location"),
                         "reason": f"invocacao:{owner_id}"})
     enc = _encounter_now(c, turn)
-    lines = [f"🪖 {owner_id} chama {n} ({kind}, rank {rank}): {out_now} → {out_now + n} em campo, {n * per_head} de {label} "
-             f"({pool} → {pool - n * per_head}); cada cabeça PV {head_hp}, CA {table['ac']}, ataque {table['attack']:+d}, dano "
-             f"{table['damage']}", f"⚙️ {why}; ação bônus de {owner_id} (rules/combat.json#troops.timing)"]
+    paid = f"{n * per_head} de {label} ({pool} → {pool - n * per_head})" if per_head else "sem custo (rules/system.json#shadows.cost)"
+    lines = [f"🪖 {owner_id} chama {n} ({kind}, rank {rank}): {out_now} → {out_now + n} em campo, {paid}; cada cabeça PV {head_hp}, "
+             f"CA {table['ac']}, ataque {table['attack']:+d}, dano {table['damage']}", f"⚙️ {why}; ação bônus de {owner_id} (rules/combat.json#troops.timing)"]
     if enc.get("active"):
         parts = enc.get("participants") or []
         own = next((p for p in parts if isinstance(p, dict) and p.get("id") == owner_id), None)
@@ -261,8 +278,13 @@ def dismiss(c: Campaign, troop_id: str, n: int | None, *, turn: str) -> dict:
 
     pool = _pool_now(c, turn, troop_id, tr, "stats.hp.current")
     after = (now - k) * int(tr["troop"]["head_hp"])
+    shadow = _staged_set(c, turn, troop_id, "troop.kind", tr["troop"].get("kind")) == "sombra"  # a conversão do mesmo turno conta
+    if shadow:
+        alive, broken, lost = _settle(c, turn, troop_id, tr)
+        _stage_set(c, turn, troop_id, [*([("troop.broken", broken + lost)] if lost else []), ("troop.out", alive - k)],
+                   f"dispensa:{tr['troop']['owner']}")
     _stage_inc(c, turn, troop_id, "stats.hp.current", after - pool, f"dispensa:{tr['troop']['owner']}")
-    back = " (voltam à reserva)" if tr["troop"].get("kind") == "sombra" else ""
+    back = " (voltam à reserva)" if shadow else ""
     line = (f"🪖 {tr['troop']['owner']} dispensa {k} de {troop_id}{back}: {now} → {now - k} em campo; ação bônus "
             f"(rules/combat.json#troops.timing)")
     if now - k == 0:
@@ -418,6 +440,91 @@ def attack(c: Campaign, attacker: str, att: dict, target: str, tgt: dict, *, tur
 
 
 # ── Extração de sombras (rules/system.json#shadows.extraction; decisão do autor 2026-12-04, leva 281) ─────────────────────────
+def _settle(c: Campaign, turn: str | None, tid: str, tr: dict) -> tuple[int, int, int]:
+    """(em campo agora, quebradas gravadas, as que caíram em luta desde o último chamar/dispensar): troop.out conta as que
+    foram a campo; a diferença para as vivas é a destruída, que fica quebrada até o refazer (rules/system.json#shadows.cost)."""
+    alive = heads(c, turn, tid, tr)
+    out = _staged_set(c, turn, tid, "troop.out", None)
+    broken = int(_staged_set(c, turn, tid, "troop.broken", 0) or 0)
+    return alive, broken, max(0, int(out) - alive) if out is not None else 0
+
+
+def _stage_set(c: Campaign, turn: str, cid: str, pairs: list, reason: str) -> None:
+    from .apply import turn_rel
+
+    rel = turn_rel(c, turn)
+    data = c.load_copy(rel)
+    for path, value in pairs:
+        data.setdefault("state_changes", []).append({"by": "rules", "op": "set", "file": f"entities/characters/{cid}.json",
+                                                     "path": path, "value": value, "reason": reason})
+    c.write_now(rel, data)
+
+
+def remake(c: Campaign, owner_id: str, target: str, n: int | None, *, turn: str) -> dict:
+    """Refaz a sombra destruída pagando o recurso (rules/system.json#shadows.cost): a cabeça quebrada da tropa pelo
+    remake_per_head, a nomeada pelo custo do rank dela (rules/ranks.json#mana_cost)."""
+    from .apply import turn_rel
+    from .combat import _pool_now, _stage_inc
+
+    u = c.universe
+    spec = rule(c)
+    if c.load(turn_rel(c, turn), {}).get("status") != "proposed":
+        raise EngineError("TURN_NOT_PROPOSED", f"só se refaz num turno proposto ({turn})")
+    owner, ch = _who(c, owner_id, turn), _who(c, target, turn)
+    if owner is None or ch is None:
+        raise EngineError("REF", f"inexistente: {owner_id if owner is None else target}")
+    label, pool = u.resource["label"], _pool_now(c, turn, owner_id, owner, "stats.mana.current")
+    if is_troop(ch):
+        if ch["troop"].get("kind") != "sombra" or ch["troop"].get("owner") != owner_id:
+            raise EngineError("BAD_ARGS", f"{target} não é tropa de sombra de {owner_id}")
+        alive, broken, lost = _settle(c, turn, target, ch)
+        k = broken + lost if n is None else int(n)
+        if k < 1 or k > broken + lost:
+            raise EngineError("REMAKE_NONE", f"{target}: {broken + lost} quebrada(s), pedidas {k}")
+        per = int(spec["shadow"].get("remake_per_head") or 0)
+        if k * per > pool:
+            raise EngineError("NO_MANA", f"{k} × {per} = {k * per} > {label} {pool} de {owner_id} (chega para {pool // per if per else k})")
+        if per:
+            _stage_inc(c, turn, owner_id, "stats.mana.current", -k * per, f"refazer:{target} ({k} × {per})")
+        _stage_set(c, turn, target, [("troop.broken", broken + lost - k), *([("troop.out", alive)] if lost else [])], f"refazer:{owner_id}")
+        return {"line": f"🌑 {owner_id} refaz {k} de {target}: quebradas {broken + lost} → {broken + lost - k}; {k * per} de {label} "
+                        f"({pool} → {pool - k * per}) (rules/system.json#shadows.cost)", "cost": k * per}
+    sh = ch.get("shadow")
+    if not isinstance(sh, dict) or sh.get("owner") != owner_id:
+        raise EngineError("BAD_ARGS", f"{target} não é sombra nomeada de {owner_id} (shadow.owner)")
+    hp = (ch.get("stats") or {}).get("hp") or {}
+    if ch.get("status") != "dead" and int(_pool_now(c, turn, target, ch, "stats.hp.current")) > 0:
+        raise EngineError("REMAKE_NONE", f"{target} não foi destruída: refazer é para a sombra que caiu")
+    grank = R.guild_rank_as_rank(u, (ch.get("monster") or {}).get("guild_rank") or u.guild_ranks[0])
+    cost = int(u.rules("ranks")["mana_cost"][grank])
+    if cost > pool:
+        raise EngineError("NO_MANA", f"refazer {target} (rank {grank}) custa {cost} > {label} {pool} de {owner_id}")
+    _stage_inc(c, turn, owner_id, "stats.mana.current", -cost, f"refazer:{target} (rank {grank})")
+    _stage_set(c, turn, target, [("stats.hp.current", int(hp.get("max") or 0)), ("status", "alive"), ("conditions", [])],
+               f"refazer:{owner_id}")
+    return {"line": f"🌑 {owner_id} refaz {target}: PV {hp.get('max')}, de pé; {cost} de {label} ({pool} → {pool - cost}), o custo do "
+                    f"rank {grank} (rules/ranks.json#mana_cost; rules/system.json#shadows.cost)", "cost": cost}
+
+
+def capacity(c: Campaign, owner: dict) -> tuple[int, str]:
+    """Quantas sombras de massa o Jogador guarda (rules/system.json#shadows.capacity): o limite da semente pela faixa do INT."""
+    _, limit, why, _, _ = strength(c, owner, "semente", None)
+    return limit, why.split(";")[0]
+
+
+def _mass_reserve(c: Campaign, turn: str | None, owner_id: str) -> int:
+    """A soma de troop.reserve das tropas de sombra do dono, com o que o turno aberto já gravou ou criou."""
+    ids = {cid for cid, ch in c.characters().items() if isinstance(ch.get("troop"), dict)}
+    ids |= {o["file"].rsplit("/", 1)[-1][:-5] for o in _turn_ops(c, turn) if o.get("op") == "create"
+            and isinstance(o.get("value"), dict) and isinstance(o["value"].get("troop"), dict)}
+    total = 0
+    for cid in ids:
+        tr = _who(c, cid, turn) or {}
+        if (tr.get("troop") or {}).get("owner") == owner_id and tr["troop"].get("kind") == "sombra":
+            total += int(_staged_set(c, turn, cid, "troop.reserve", 0) or 0)
+    return total
+
+
 def _turn_ops(c: Campaign, turn: str | None) -> list:
     from .apply import turn_rel
 
@@ -453,7 +560,7 @@ def _staged_set(c: Campaign, turn: str | None, cid: str, path: str, default=None
     sets = [o for o in _turn_ops(c, turn) if o.get("file") == file and o.get("path") == path and o.get("op") == "set"]
     if sets:
         return sets[-1].get("value")
-    node = c.character(cid) or {}
+    node = _who(c, cid, turn) or {}
     for k in path.split("."):
         node = node.get(k) if isinstance(node, dict) else None
     return default if node is None else node
@@ -608,6 +715,8 @@ def extract(c: Campaign, owner_id: str, specs: list[str], *, turn: str, rng=None
     ops = data.setdefault("state_changes", [])
     reason = "extracao:" + owner_id
     short = owner_id.split("_", 1)[-1]
+    cap, cap_why = capacity(c, owner)
+    room = cap - _mass_reserve(c, turn, owner_id)  # o armazenamento do Jogador (rules/system.json#shadows.capacity)
     for p in plan:
         file = f"entities/characters/{p['id']}.json"
         if p["troop"]:
@@ -637,6 +746,14 @@ def extract(c: Campaign, owner_id: str, specs: list[str], *, turn: str, rng=None
             lines.append(f"👤 {nid} «{names[p['id']]}»: sombra nomeada, patente {p['patente']} ({lo}–{hi}), rank {grank}; "
                          f"chama com engine cast --discipline sombras --invocado {nid} --rank <o dela>")
             continue
+        keep = max(0, min(p["ok"], room))
+        if keep < p["ok"]:
+            lines.append(f"🌑 {p['ok'] - keep} sombra(s) de {p['id']} sem lugar: o exército guarda {cap} ({cap_why}; "
+                         f"rules/system.json#shadows.capacity)")
+            p["ok"], p["unstored"] = keep, p["ok"] - keep
+        room -= keep
+        if not keep:
+            continue
         tid = into or f"tropa_sombra_{short}_{p['sp']}_{p['patente']}"
         tr = _who(c, tid, turn)
         if tr is not None:
@@ -664,6 +781,7 @@ def extract(c: Campaign, owner_id: str, specs: list[str], *, turn: str, rng=None
             "training": {}, "titles": [], "faction_ids": []}, "reason": reason})
         lines.append(f"🪖 {tid} nasce na reserva com {p['ok']} (patente {p['patente']}, rank {rank}); "
                      f"engine tropa chamar --tropa {tid} --dono {owner_id} --n N")
+    rec0["extraction"] = [{k: p.get(k, 0) for k in ("id", "n", "dc", "scale", "ok", "lost", "unstored", "patente", "ago")} for p in plan]
     c.write_now(rel, data)
     if records:  # o resultado vai no primeiro registro; os outros só levam os dados que passaram de 100
         records[0].update({k: v for k, v in rec0.items() if k in ("extraction", "provenance", "dc_basis", "degree")})

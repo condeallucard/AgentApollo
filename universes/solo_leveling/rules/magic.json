@@ -49,6 +49,7 @@
   "summon_contract": {
     "source": "SL-RASCUNHO S11; T-028",
     "disciplines": ["sombras"],
-    "rule": "a sombra é invocada do exército do portador: a nomeada é NPC com ficha e lealdade (--invocado <id>), a massa é tropa na escala da multidão. Extração (3 tentativas, sem alvo mais forte nem Monarca, mana contaminada impede, a fala que o jogador escolhe), patentes e promoção por feito: rules/system.json#shadows"
+    "rule": "a sombra é invocada do exército do portador: a nomeada é NPC com ficha e lealdade (--invocado <id>), a massa é tropa na escala da multidão. Extração (3 tentativas, sem alvo mais forte nem Monarca, mana contaminada impede, a fala que o jogador escolhe), patentes e promoção por feito: rules/system.json#shadows. Chamar a sombra não custa mana (rules/system.json#shadows.cost): o cast com --invocado da disciplina sai sem custo",
+    "free": true
   }
 }

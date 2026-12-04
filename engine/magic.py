@@ -271,6 +271,10 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     reducer, reducer_src = heritage_cost_multiplier(c, ch) if heritage_power(ch, discipline) else (1.0, None)
     if reducer_src:
         cost = max(1, math.ceil(cost * reducer))
+    summon_free = bool((mr.get("summon_contract") or {}).get("free") and invocado
+                       and discipline in (mr.get("summon_contract") or {}).get("disciplines", []))
+    if summon_free:  # chamar a sombra não custa; refazer a destruída é que paga (rules/system.json#shadows.cost, leva 282)
+        cost = raw_cost = 0
     failed = mixed is not None and mixed_degree in FAILED
     if failed:  # o feitiço não sai e custa a fração da regra, como a interrupção (SM §17)
         cost = max(1, math.ceil(cost * float(mixed["failure_mana_fraction"])))
@@ -370,7 +374,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
             f"mista {parts[0]}={ranks[0]} + {parts[1]}={ranks[1]} → feitiço até {disc_rank}; {mixed['check']['attribute']} CD "
             f"{mixed['check']['dc']}: {mixed_degree or 'rola ao anexar ao turno'} (rules/magic.json#mixed_magic; SM §14)",
             f"custo {base} (rules/ranks.json#mana_cost[{spell_rank}]) × sobrecarga {overcharge} = {base * int(overcharge)}" +
-            (f" × controle {level} {control['multipliers'][level]:g} → {raw_cost} (rules/magic.json#control)" if control else ""),
+            (f" × controle {level} {control['multipliers'][level]:g} → {raw_cost} (rules/magic.json#control)" if control else "") +
+            (" → 0: chamar o invocado não custa (rules/magic.json#summon_contract.free)" if summon_free else ""),
             f"efeito: sobrecarga efetiva ×{effective_oc} → rank efetivo {effective_rank}, potência ×{round(potency, 2)} (rules/magic.json)" +
             (f"; escala pelo rank da ficha ({disc_rank}), o efetivo só no choque de potência pura: scale --potencia {effective_rank} "
              "(rules/ranks.json#scale_resolution.potency)" if effective_rank and effective_rank != disc_rank else "")]

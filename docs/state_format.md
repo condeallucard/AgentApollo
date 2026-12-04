@@ -587,8 +587,9 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   ameaça do rank); sem ele, `AREA_SOURCE`; forma fora de `combat.json#area.per_target_m` ou tamanho ≤ 0, `SCHEMA`.
 - **Tropa** (opt-in do universo, `combat.json#troops`; o SL): a massa invocada numa ficha de monstro com
   `"troop": {"owner": "<dono>", "kind": "semente|sombra|horda", "head_hp": 300, "species": "...", "trait": "<traço>",
-  "patente": "<patente>", "reserve": 40, "extracted": 3}` (`trait` na semente, `patente` e `reserve` na sombra; `extracted`
-  na horda: as cabeças mortas que já passaram pela extração). As cabeças em campo são
+  "patente": "<patente>", "reserve": 40, "out": 20, "broken": 3, "extracted": 3}` (`trait` na semente; `patente`,
+  `reserve`, `out` e `broken` na sombra: as que foram a campo e as quebradas em luta; `extracted` na horda: as cabeças
+  mortas que já passaram pela extração). As cabeças em campo são
   ⌈`stats.hp.current` / `head_hp`⌉; PV 0 = fora de campo (sem `HP_ZERO`); a faixa de PV do rank (`MONSTER_STATS`) vale por
   cabeça (`head_hp`). Nasce e enche pelo `engine tropa chamar`; com a classe das sombras na ficha (ou gravada no turno),
   o chamar converte a semente em sombra (`system.json#shadows.seed_to_army`). A sombra nasce no `engine tropa extrair
@@ -596,7 +597,14 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   o prazo desde a morte (`#shadows.extraction.window`; `EXTRACT_ALIVE|DONE|STRONGER|TOO_LATE|HEADS|NO_CLASS`); o morto
   com ficha ganha `shadow_extracted: {by, turn, ok}`, a massa vai à `reserve` da tropa da espécie e da patente, e o
   nomeado ganha ficha `npc_sombra_<id>` com `shadow: {"owner", "patente", "from"}` (a faixa pelo dono de hoje,
-  `#shadows.scale`; fora dela, `SHADOW_BAND`). Tropa e sombra do PC com nível têm o teto do dono. O `validate` exige
+  `#shadows.scale`, até o teto do mundo de cada patente em `#shadows.scale.ceiling`; fora dela, `SHADOW_BAND`). Chamar e
+  dispensar a sombra não custam (`#shadows.cost`; o cast da nomeada com `--invocado` sai sem custo pelo
+  `magic.json#summon_contract.free`); a cabeça destruída fica em `broken` até o `engine tropa refazer --dono <pc> --tropa
+  <tropa> [--n <k>]`, que paga `combat.json#troops.shadow.remake_per_head` por cabeça, e a nomeada caída volta pelo
+  `refazer --tropa <npc_sombra_…>` pagando o `ranks.json#mana_cost` do rank (`REMAKE_NONE`, `NO_MANA`). A reserva de massa
+  do dono cabe no limite da semente pela faixa do INT (`#shadows.capacity`): o que a extração passa disso sai como
+  `unstored` no registro, sem ir à reserva. A força da semente para no teto humano (`attributes.json#ceiling.max`).
+  Tropa e sombra do PC com nível têm o teto do dono. O `validate` exige
   dono e `head_hp`, e avisa
   `TROOP_OWNER_DOWN` com o dono caído e a tropa em campo. No encontro, o participante leva `troop_of: <dono>`. A horda que
   um inimigo invoca (`kind: "horda"`, o dono é o invocador) nasce pelo `turn add create`, sem custo, e enche com `inc
@@ -1080,7 +1088,9 @@ Touki Pleno, barreira); divergência é `ROLL_REF`. Dano em turno
 `combat.*` sem `reason` gera o aviso `DAMAGE_UNSOURCED`. `by`: `gm | rules | world | npc:<id>`
 (nunca `narrator`), com permissão em `agents/permissions.json`; arquivo
 gerenciado pelo engine é recusado com o nome do campo do turno que o muda
-(`campaign.json` → `config`). O `apply` mostra só os avisos que o turno
+(`campaign.json` → `config`). O ponto de atributo que sobe a máxima de um recurso (o PV pela VIT, o do universo pela
+INT) sobe a atual o mesmo tanto no mesmo turno (`inc stats.<recurso>.current <ganho> --reason "ganho:<recurso>.max"`);
+sem ele, `POOL_GAIN_MISSING` (`_base/rules/attributes.json#pool_gain`; criação e `/retcon` ficam de fora). O `apply` mostra só os avisos que o turno
 criou; o aviso que já estava de pé aparece no `validate` do início e do fim
 da sessão.
 

@@ -42,7 +42,7 @@ from .apply_npc import (_appeared_before, _check_agenda_met, _check_arrivals, _c
                         _last_unmarked_npc, check_npc_shape,
                         _offstage_line)
 from .apply_rolls import _check_roll_refs, _check_rolls
-from .apply_sheet import (_check_absorption, _check_asleep, _check_sealed, _check_blessing_stage, _check_world_voice, _check_attitude_review, _check_attitude_steps, _check_bond_review, _check_intimate_kept, _check_intimate_review, _check_bond_steps, _mark_traits, _check_death_saves, _check_guild_promotion,
+from .apply_sheet import (_check_absorption, _check_pool_gain, _check_asleep, _check_sealed, _check_blessing_stage, _check_world_voice, _check_attitude_review, _check_attitude_steps, _check_bond_review, _check_intimate_kept, _check_intimate_review, _check_bond_steps, _mark_traits, _check_death_saves, _check_guild_promotion,
                           _check_heritage_release, _check_marriages, _check_patron_hidden, _check_place_names, _check_canon_links, _check_promotion,
                           _check_race_and_venue,
                           _check_release_unlock, _check_training, _rank_or_none)
@@ -299,6 +299,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_roll_refs(c, turn, rep)
     _check_death_saves(c, turn, rep, original_docs)
     _check_asleep(c, turn, rep, original_docs)
+    _check_pool_gain(c, turn, rep, original_docs)  # o ganho da máxima pelo atributo entra na atual (DEV-20261204-SL-46)
     _check_sealed(c, turn, rep, original_docs)
     _check_laws(c, turn, rep, original_docs)
     _check_seal_transfers(c, turn, rep, original_docs)

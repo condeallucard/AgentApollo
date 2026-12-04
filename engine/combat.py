@@ -326,7 +326,8 @@ def _trait_mechanic(u, ch: dict, key: str) -> tuple[str | None, object]:
 
 
 def _pool_now(c: Campaign, turn: str | None, cid: str, ch: dict, path: str) -> int:
-    """Valor da ficha somado aos ``inc`` já anexados ao turno proposto."""
+    """Valor da ficha com o que o turno proposto já gravou nele, em ordem: o ``set`` troca, o ``inc`` soma (só o inc contava, e a
+    conversão da legião, que grava o PV por set, sumia do dispensar seguinte; ensaio da leva 282)."""
     cur = ch
     for k in path.split("."):
         cur = cur[k]
@@ -335,8 +336,11 @@ def _pool_now(c: Campaign, turn: str | None, cid: str, ch: dict, path: str) -> i
     from .apply import turn_rel
 
     file = f"entities/characters/{cid}.json"
-    return int(cur) + sum(int(o.get("value", 0)) for o in c.load(turn_rel(c, turn), {}).get("state_changes", []) or []
-                          if o.get("file") == file and o.get("path") == path and o.get("op") == "inc")
+    val = int(cur)
+    for o in c.load(turn_rel(c, turn), {}).get("state_changes", []) or []:
+        if o.get("file") == file and o.get("path") == path:
+            val = int(o.get("value", 0)) if o.get("op") == "set" else val + int(o.get("value", 0)) if o.get("op") == "inc" else val
+    return val
 
 
 def _stage_inc(c: Campaign, turn: str, cid: str, path: str, value: int, reason: str) -> None:

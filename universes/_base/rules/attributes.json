@@ -1,6 +1,7 @@
 {
   "source": "rpg_adaptation, Demiurgus T-017 (2026-11-28): regra do engine sem mundo, subida das regras do MT; todo universo herda e o universo só troca números e nomes",
   "modifier": {"base": 10, "divisor": 2, "rounding": "floor", "formula": "floor((valor - 10) / 2)"},
+  "pool_gain": {"rule": "o atributo que sobe a máxima de um recurso derivado (o PV pela VIT, a mana pela INT ou pela regra do universo) sobe a atual o mesmo tanto, no mesmo turno: op inc stats.<recurso>.current <ganho> (ou o set da cura do nível). O apply recusa POOL_GAIN_MISSING", "source": "decisão do autor 2026-12-04 (pop-up da leva 282, achado DEV-20261204-SL-46, klein T000147): como na maioria dos RPGs e no D&D 5e quando o CON sobe; vale para todo universo"},
   "generation": {
     "point_buy": {
       "points": 27,

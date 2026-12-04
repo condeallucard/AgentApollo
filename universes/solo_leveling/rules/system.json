@@ -15,7 +15,7 @@
     "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): MP 10 com INT 10 (nível 1), 391 com INT 30 (nível 21), 1.677 com INT 109 (nível 61), fanmtl 20, 35, 121: a INT enche a mana; decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
     "attribute": "INT",
     "per_point": 16,
-    "rule": "a mana máxima do Jogador é a da categoria do despertar (rules/magic.json#mana_categories, stats.mana.category) + 16 por ponto de INT acima de stats.attributes_base; a categoria não muda pelo nível. Ponto em INT: op set stats.mana.max no turno, reason sistema:INT (MANA_INT_STALE avisa)",
+    "rule": "a mana máxima do Jogador é a da categoria do despertar (rules/magic.json#mana_categories, stats.mana.category) + 16 por ponto de INT acima de stats.attributes_base; a categoria não muda pelo nível. Ponto em INT: op set stats.mana.max no turno, reason sistema:INT (MANA_INT_STALE avisa), e a atual sobe o mesmo tanto (op inc stats.mana.current; rules/attributes.json#pool_gain)",
     "provisional": true,
     "provisional_why": "a obra não dá fórmula; 16 encaixa nos dois pontos do Jinwoo (base INT 10, categoria E 30): INT 30 → 350 (obra 391), INT 109 → 1.614 (obra 1.677); o 10 da leva 264 dava ~60% da obra (230 e 1.020). A categoria pelo rank real foi medida e recusada: INT 28 daria 4.130, 10× a obra (decisão do autor 2026-12-01, pop-up da leva 267). Medido para 23 dias: INT secundário (~+55) ≈ 910 (entre A e S), INT principal (~+220) ≈ 3.550 (acima de S, abaixo do Nacional)"
   },
@@ -501,10 +501,11 @@
     "scale": {
       "attribute": "INT",
       "ref": 36,
-      "rule": "a sombra acompanha o dono: a patente diz o lugar dela no exército, e a faixa de #ranks é a do dono de INT efetiva até ref (logo acima do Grão-Marechal). Acima de ref, cada ponta da faixa vezes INT ÷ ref, arredondada, e nunca acima do maior atributo efetivo do dono menos 1. A promoção por feito continua (#promotion); a ficha nomeada que ficou abaixo do piso da patente de hoje sobe a ele (aviso SHADOW_BAND)",
+      "rule": "a sombra acompanha o dono dentro do mundo: a patente diz o lugar dela no exército, e a faixa de #ranks é a do dono de INT efetiva até ref (logo acima do Grão-Marechal). Acima de ref, cada ponta da faixa vezes INT ÷ ref, arredondada, nunca acima do teto da patente (#scale.ceiling) nem do maior atributo efetivo do dono menos 1. A promoção por feito continua (#promotion); a ficha nomeada fora da faixa de hoje avisa SHADOW_BAND",
+      "ceiling": {"normal": 25, "elite": 25, "cavaleiro": 27, "cavaleiro_de_elite": 29, "general": 31, "marechal": 33, "grao_marechal": 35},
+      "ceiling_source": "decisão do autor 2026-12-04 (pop-up da leva 282: 'vamos resolver tudo', 'sendo agnóstico a campanha'; medido com o Jogador montado só pelas regras nos níveis 20, 40, 60 e 100): sem teto, o soldado Normal de um Jogador nível 60 equilibrado chegava a S e o Marechal passava dos Monarcas (31–40) do nível 40 em diante; o teto segue rules/attributes.json#scale_bands (31–35 o comandante de Monarca; 41+ só o Jogador)",
       "source": "obra (fãs): as sombras ficam mais fortes com o Jinwoo e com as lutas, e o Domínio do Monarca as reforça perto dele (sportskeeda, anihk; sem número na obra); a proporção é rpg_adaptation, decisão do autor 2026-12-04 (pop-up da leva 281, a revisão do arco das sombras pedida depois do DEV-20261204-SL-45: 'tá complicado todo turno tem um achado')",
-      "provisional": true,
-      "provisional_why": "ref 36 e a proporção pela INT são rpg_adaptation: medir na klein quando houver sombras em luta"
+      "ref_note": "ref 36 = logo acima do teto do Grão-Marechal; com o teto por patente, a ref só diz desde quando a sombra sobe dentro da faixa dela"
     },
     "ranks": {
       "source": "SL-RASCUNHO 7ª rodada (a régua do autor)",
@@ -580,7 +581,15 @@
       "rule": "a sombra sobe uma patente quando tem um feito do rank da patente seguinte e o Jogador já está acima dessa patente pelo rank real (rules/ranks.json#rank_by_attribute); nunca acima do Jogador. A ficha sobe ao piso da faixa nova pelo dono de hoje (#scale), reason 'patente:<nova>:<feito>'",
       "frequency_note": "0 a 2 promoções de General a Marechal numa campanha de 23 dias (régua do autor)"
     },
-    "summon": "a invocação da sombra nomeada usa o summon_contract do engine (rules/magic.json#summon_contract, de outro arquivo): o cast pede a ficha do invocado (--invocado <id>) e o rank do feitiço é o da sombra (o rank real pelos atributos da ficha dela, rules/ranks.json#rank_by_attribute)",
+    "summon": "a invocação da sombra nomeada usa o summon_contract do engine (rules/magic.json#summon_contract, de outro arquivo): o cast pede a ficha do invocado (--invocado <id>), sai sem custo (#mana) e o rank do feitiço é o da sombra (o rank real pelos atributos da ficha dela, rules/ranks.json#rank_by_attribute)",
+    "cost": {
+      "rule": "chamar e dispensar a sombra não custam mana (massa e nomeada). A cabeça de massa destruída em luta fica quebrada na reserva (troop.broken) e se refaz pelo engine tropa refazer, pagando rules/combat.json#troops.shadow.remake_per_head por cabeça; a nomeada destruída se refaz pelo mesmo comando, pagando o custo do rank dela (rules/ranks.json#mana_cost)",
+      "source": "obra: a sombra fica guardada na sombra do Jinwoo; mana só para curá-la ou refazê-la, não para chamá-la (solo-leveling.fandom.com/wiki/Shadows); decisão do autor 2026-12-04 (pop-up da leva 282: 'vamos resolver tudo', 'sendo agnóstico a campanha'; medido com o Jogador montado só pelas regras nos níveis 20, 40, 60 e 100): refazer a legião inteira a 5 por cabeça custa de 20% a 210% da mana máxima, cerca de um dia de mana"
+    },
+    "capacity": {
+      "rule": "a reserva de massa do Jogador (a soma de troop.reserve das tropas de sombra dele) cabe no limite da semente pela faixa do INT efetivo (#summon_seed.by_band: A 10, S 30, divindade 100, além 300); a sombra levantada além do limite não se guarda (a extração diz quantas ficaram de fora). As nomeadas não contam",
+      "source": "obra: o Jinwoo guardava 20 sombras no começo e o limite cresceu com a mana dele (solo-leveling.fandom.com/wiki/Shadows); a curva é a da semente, decisão do autor 2026-12-04 (pop-up da leva 282: 'vamos resolver tudo', 'sendo agnóstico a campanha'; medido com o Jogador montado só pelas regras nos níveis 20, 40, 60 e 100)"
+    },
     "seed_to_army": "no Job Change pela classe das sombras (disciplina sombras na ficha), a legião da semente vira o exército: o próximo engine tropa chamar da tropa semente a converte (troop.kind sombra, a patente cuja faixa de hoje (#scale) cabe na força que ela já tem, Normal no mínimo, e a reserva igual a quantas a semente chamava de uma vez). Dali em diante cresce por extração e promoção; decisão do autor 2026-12-04 (pop-up da leva 281, a revisão do arco das sombras pedida depois do DEV-20261204-SL-45: 'tá complicado todo turno tem um achado')"
   },
   "summon_seed": {

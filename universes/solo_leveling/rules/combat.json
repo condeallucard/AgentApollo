@@ -63,11 +63,11 @@
       "per_band_note": "per_band é o rules/system.json#summon_seed.by_band por índice de faixa (0 = não despertado); o teste confere que os dois batem"
     },
     "shadow": {
-      "cost_per_head": 5,
-      "provisional": true,
-      "provisional_why": "rpg_adaptation: a obra não dá o custo da sombra em mana; o mesmo da semente até o autor decidir",
+      "cost_per_head": 0,
+      "remake_per_head": 5,
+      "cost_source": "rules/system.json#shadows.cost (chamar não custa; refazer a destruída paga)",
       "strength": "a faixa da patente (rules/system.json#shadows.ranks): a menor nota, a maior na Elite; Grão-Marechal é sombra nomeada, ficha própria",
-      "reserve": "a extração cria a ficha da tropa com troop.reserve (quantas foram extraídas, pelo turn add create); chamar até a reserva; a destruída e a dispensada voltam à reserva (a sombra se refaz com a mana do Jogador)"
+      "reserve": "a extração cria a ficha da tropa com troop.reserve (as extraídas que couberam em rules/system.json#shadows.capacity); chamar até a reserva menos as quebradas; a dispensada volta à reserva; a destruída em luta fica quebrada (troop.broken, troop.out = as em campo) até o engine tropa refazer"
     },
     "timing": "chamar e dispensar = ação bônus do dono; a tropa age logo depois dele na ordem (o chamar a põe ali), sem iniciativa própria, desde a rodada em que chega",
     "frontage": {

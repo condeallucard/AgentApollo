@@ -52,6 +52,36 @@ def _check_death_saves(c: Campaign, turn: dict, rep: Report, originals: dict) ->
                                     f"{expected}, está {got} (checks.json#death_saves)")
 
 
+def _check_pool_gain(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """O ponto de atributo que sobe a máxima de um recurso (o PV pela VIT, o recurso pela INT) sobe a atual o mesmo tanto, em todo
+    universo (decisão do autor 2026-12-04, pop-up da leva 282; DEV-20261204-SL-46, klein T000147: INT 54 → 64, máxima 654 → 814 e a
+    atual parada em 654). Pede um 'inc' de pelo menos o ganho na atual, ou um 'set' dela (a cura do nível)."""
+    if str((turn.get("intent") or {}).get("type") or "").startswith(("creation.", "meta.retcon")):  # a ficha nasce; o retcon reescreve
+        return
+    ops = turn.get("state_changes") or []
+    files = {o.get("file") for o in ops if str(o.get("path") or "").startswith("stats.attributes")
+             and str(o.get("file") or "").startswith("entities/characters/")}
+    for rel in sorted(f for f in files if f):
+        before = originals.get(rel) if rel in originals else None
+        if before is None:
+            continue
+        after = c.load(rel, {})
+        for key, label in {"hp": "PV", "mana": c.universe.resource["label"]}.items():
+            old = int((((before.get("stats") or {}).get(key) or {}).get("max")) or 0)
+            new = int((((after.get("stats") or {}).get(key) or {}).get("max")) or 0)
+            gain = new - old
+            if gain <= 0:
+                continue
+            here = [o for o in ops if o.get("file") == rel and o.get("path") == f"stats.{key}.current"]
+            if any(o.get("op") == "set" for o in here) or sum(int(o.get("value") or 0) for o in here
+                                                            if o.get("op") == "inc" and int(o.get("value") or 0) > 0) >= gain:
+                continue
+            who = rel.rsplit("/", 1)[-1][:-5]
+            rep.error("POOL_GAIN_MISSING", f"{who}: o atributo subiu a {label} máxima {old} → {new} e a atual não acompanhou: "
+                                           f"op inc {who} stats.{key}.current {gain} --reason \"ganho:{key}.max\" no mesmo turno "
+                                           f"(rules/attributes.json#pool_gain)")
+
+
 def _check_asleep(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     """Quem dorme não age, não vê nem decide: o turno que o põe em ação o acorda (rules/combat.json#conditions.dormindo).
     Achado dante_silbern T000089: Gerard e Pernida dormiam desde o T000045 e agiram em 6 turnos; a klein nunca usou a condição."""

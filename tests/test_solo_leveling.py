@@ -1367,7 +1367,13 @@ class SlTableTest(SandboxCase):
         ref = int(u.optional_rules("system")["shadows"]["scale"]["ref"])
         base = troops.shadow_band(u, None, "normal")[:2]
         strong = {"stats": {"attributes": {"INT": ref * 2, "FOR": 90}}}
-        self.assertEqual(troops.shadow_band(u, strong, "normal")[:2], (base[0] * 2, base[1] * 2))
+        mild = {"stats": {"attributes": {"INT": 40, "FOR": 90}}}
+        self.assertEqual(troops.shadow_band(u, mild, "normal")[:2], (round(base[0] * 40 / ref), round(base[1] * 40 / ref)))
+        # leva 282: o teto da patente é o do mundo (medido: sem ele o Normal do Jogador nível 60 chegava a S)
+        ceil = u.optional_rules("system")["shadows"]["scale"]["ceiling"]
+        self.assertEqual(troops.shadow_band(u, strong, "normal")[:2], (ceil["normal"], ceil["normal"]))
+        self.assertEqual(troops.shadow_band(u, strong, "marechal")[1], ceil["marechal"])
+        self.assertLessEqual(max(ceil.values()), 35)  # o comandante de Monarca; 41+ é só o Jogador
         weak_top = {"stats": {"attributes": {"INT": ref * 2, "FOR": 10}}}
         self.assertLessEqual(troops.shadow_band(u, weak_top, "marechal")[1], ref * 2 - 1)
         self.assertIn(("tropa_", "entities/characters"), FOLDERS)
@@ -1504,6 +1510,111 @@ class SlTableTest(SandboxCase):
         with contextlib.redirect_stdout(buf):
             cli.main(["rules", "sonda", "extração", "--json"])
         self.assertIn("shadows", buf.getvalue())
+
+    def test_the_shadow_costs_nothing_to_call_and_mana_to_remake(self):
+        """Leva 282 (autor 04/12, 'Chamar grátis, refazer paga' e 'Pela curva do INT'; a obra: a sombra fica guardada na sombra do
+        Jinwoo, mana só para curá-la; ele guardava 20 no começo e o limite cresceu com a mana): chamar a sombra não custa, a
+        cabeça destruída em luta fica quebrada até o engine tropa refazer (5 por cabeça), a nomeada se chama sem custo e se
+        refaz pelo custo do rank; a reserva de massa cabe no limite da semente pela faixa do INT."""
+        from engine import magic, troops
+        from engine.errors import EngineError
+
+        c, tid = self._class_turn()
+        u = c.universe
+        root = c.root / "entities" / "characters"
+        orc = json.loads((root / "npc_orc.json").read_text(encoding="utf-8"))
+        army = {**orc, "id": "tropa_jin", "monster": {"guild_rank": "A", "species": "cavaleiro"},
+                "troop": {"owner": "pc_jin", "kind": "sombra", "head_hp": 160, "species": "cavaleiro", "patente": "cavaleiro",
+                          "reserve": 10, "out": 0},
+                "stats": {**orc["stats"], "hp": {"current": 0, "max": 1600}, "ac": 19}}
+        (root / "tropa_jin.json").write_text(json.dumps(army), encoding="utf-8")
+        c = Campaign.open("sonda")
+        mana = lambda: [o for o in c.load(f"turns/{tid}.json")["state_changes"]  # noqa: E731
+                        if o.get("path") == "stats.mana.current" and o.get("file", "").endswith("pc_jin.json")]
+        troops.call(c, "pc_jin", "tropa_jin", 6, turn=tid)
+        self.assertEqual(mana(), [])  # chamar não custa
+        data = c.load_copy(f"turns/{tid}.json")  # a luta derruba 2 cabeças
+        data["state_changes"].append({"by": "rules", "op": "inc", "file": "entities/characters/tropa_jin.json",
+                                      "path": "stats.hp.current", "value": -320, "reason": "golpe"})
+        c.write_now(f"turns/{tid}.json", data)
+        out = troops.dismiss(c, "tropa_jin", None, turn=tid)
+        self.assertEqual(out["heads"], 0)
+        sets = {o["path"]: o["value"] for o in c.load(f"turns/{tid}.json")["state_changes"]
+                if o.get("file") == "entities/characters/tropa_jin.json" and o["op"] == "set"}
+        self.assertEqual((sets["troop.broken"], sets["troop.out"]), (2, 0))
+        with self.assertRaises(EngineError) as ctx:
+            troops.call(c, "pc_jin", "tropa_jin", 9, turn=tid)  # 10 − 2 quebradas
+        self.assertEqual(ctx.exception.code, "TROOP_LIMIT")
+        res = troops.remake(c, "pc_jin", "tropa_jin", None, turn=tid)
+        self.assertEqual(res["cost"], 2 * int(u.rules("combat")["troops"]["shadow"]["remake_per_head"]))
+        troops.call(c, "pc_jin", "tropa_jin", 10, turn=tid)
+        with self.assertRaises(EngineError) as ctx:
+            troops.remake(c, "pc_jin", "tropa_jin", None, turn=tid)
+        self.assertEqual(ctx.exception.code, "REMAKE_NONE")
+
+        # a nomeada: chamar sem custo, refazer pelo rank
+        shade = {**orc, "id": "npc_sombra_rei", "monster": {"guild_rank": "S", "species": "rei", "stats_reason": "teste"},
+                 "shadow": {"owner": "pc_jin", "patente": "marechal", "from": "npc_rei"},
+                 "stats": {**orc["stats"], "attributes": {a: 30 for a in orc["stats"]["attributes"]}, "hp": {"current": 0, "max": 600}},
+                 "status": "dead"}
+        (root / "npc_sombra_rei.json").write_text(json.dumps(shade), encoding="utf-8")
+        jin = json.loads((root / "pc_jin.json").read_text(encoding="utf-8"))
+        jin["stats"]["mana"] = {"current": 1000, "max": 1000}
+        (root / "pc_jin.json").write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+        c = Campaign.open("sonda")
+        res = troops.remake(c, "pc_jin", "npc_sombra_rei", None, turn=tid)
+        self.assertEqual(res["cost"], int(u.rules("ranks")["mana_cost"]["S"]))
+        cast = magic.cast_on_turn(c, tid, "pc_jin", "sombras", "E", forma="o rei sobe", nome="Arise", invocado="npc_sombra_rei",
+                                  rng=lambda n: 10)["cast"]
+        self.assertEqual(cast["cost"], 0)
+
+    def test_the_army_has_room_for_what_the_int_allows(self):
+        """Leva 282 (autor 04/12, 'Pela curva do INT'): a extração além do armazenamento (o limite da semente pela faixa do INT,
+        o Jin de INT 27 guarda 30) não guarda a sombra e diz quantas ficaram de fora."""
+        from engine import troops
+
+        c, tid = self._class_turn()
+        root = c.root / "entities" / "characters"
+        orc = json.loads((root / "npc_orc.json").read_text(encoding="utf-8"))
+        horde = {**orc, "id": "tropa_horda", "monster": {**orc["monster"], "guild_rank": "C", "species": "goblin"},
+                 "troop": {"owner": "npc_rei", "kind": "horda", "head_hp": 80, "species": "goblin"},
+                 "stats": {**orc["stats"], "hp": {"current": 0, "max": 40 * 80}}, "status": "dead"}
+        (root / "tropa_horda.json").write_text(json.dumps(horde), encoding="utf-8")
+        c = Campaign.open("sonda")
+        self.assertEqual(troops.capacity(c, c.character("pc_jin"))[0], 30)
+        out = troops.extract(c, "pc_jin", ["tropa_horda:40"], turn=tid, rng=lambda n: 20)
+        rec = out["extraction"][0]
+        self.assertEqual((rec["ok"], rec["unstored"]), (30, 10))
+        self.assertIn("sem lugar", out["line"])
+        made = next(o["value"] for o in c.load(f"turns/{tid}.json")["state_changes"] if o["op"] == "create")
+        self.assertEqual(made["troop"]["reserve"], 30)
+
+    def test_a_point_that_raises_the_max_raises_the_current(self):
+        """DEV-20261204-SL-46 (klein T000147: INT 54 → 64, máxima 654 → 814 e a atual parada; autor 04/12, 'O ganho entra na
+        atual', todo universo): o atributo que sobe a máxima pede o mesmo ganho na atual (POOL_GAIN_MISSING)."""
+        from engine.apply import apply_turn
+        from engine.errors import EngineError
+
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        jin = json.loads(path.read_text(encoding="utf-8"))
+        jin["stats"]["hp"] = {"current": 12, "max": 12}
+        jin["stats"]["level"], jin["stats"]["points"] = 2, {"unspent": 5, "extra": 0}
+        path.write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+        file = "entities/characters/pc_jin.json"
+        base = [{"by": "gm", "op": "set", "file": file, "path": "stats.attributes.INT", "value": 13, "reason": "nivel:pontos"},
+                {"by": "gm", "op": "inc", "file": file, "path": "stats.points.unspent", "value": -2, "reason": "nivel:pontos"},
+                {"by": "gm", "op": "set", "file": file, "path": "stats.mana.max", "value": 52, "reason": "sistema:INT"}]
+        tid = self.propose(Campaign.open("sonda"), state_changes=base)
+        with self.assertRaises(EngineError) as ctx:
+            apply_turn(Campaign.open("sonda"), tid)
+        self.assertIn("POOL_GAIN_MISSING", str(ctx.exception))
+        data = Campaign.open("sonda").load_copy(f"turns/{tid}.json")
+        data["state_changes"].append({"by": "gm", "op": "inc", "file": file, "path": "stats.mana.current", "value": 32,
+                                      "reason": "ganho:mana.max"})
+        Campaign.open("sonda").write_now(f"turns/{tid}.json", data)
+        res = apply_turn(Campaign.open("sonda"), tid)
+        self.assertNotIn("POOL_GAIN_MISSING", str(res))
+        self.assertEqual(Campaign.open("sonda").character("pc_jin")["stats"]["mana"]["current"], 52)
 
 if __name__ == "__main__":
     unittest.main()
