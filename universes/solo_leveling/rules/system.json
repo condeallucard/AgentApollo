@@ -268,7 +268,8 @@
       "source": "SL-RASCUNHO S9 ('drop de monstro às vezes'), S16 (a Sorte no drop); a chance é rpg_adaptation; a obra: o chefe SEMPRE larga itens (Kasaka, Cérbero, Igris, Vulcan, Baran; fanmtl 25, 49, 80, 131, 200), mais bolsa de ouro e material para a Loja; o monstro comum larga às vezes; decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
       "provisional": true,
       "rule": "o chefe que o Jogador mata ou ajuda a matar sempre larga 1 item do Sistema do rank dele (#equipment, a pedra de runa da habilidade dele se tinha, ou consumível), mais material que se vende à Loja (#shop.sell_to_shop); o d20 do PC (engine roll, nunca o oráculo) melhora: 15–19 = dois itens, o crítico (20 ou a faixa da Sorte, rules/checks.json#critical_by_attribute) = um deles um rank acima. O monstro nomeado que não é chefe rola só o d20: 15–19 um item do rank, crítico um rank acima, abaixo de 15 nada. A massa não rola. Janela: '[Dica] Você encontrou <item>. Pegar?'",
-      "frequency_note": "com um chefe por dia, ~23 a 30 itens numa campanha de 23 dias (antes, ~7)"
+      "frequency_note": "com um chefe por dia, ~23 a 30 itens numa campanha de 23 dias (antes, ~7)",
+      "rank_cap": "o item para no #daily_quest.reward.rank_cap (S), como a caixa: o crítico também vale os dois itens, e o degrau que passa do S vira mais um item do S (chefe S com crítico = 3 itens S; nomeado S com crítico = 2 itens S); o chefe NAC larga item S, nunca NAC (#daily_quest.reward.rank_overflow; achado DEV-20261204-SL-48, klein T000153: o d20 19 com a SOR 67 deu dois S e o crítico sumiu)"
     },
     "gold_income": {
       "source": "NOVEL cap. 24 e 29: o saldo de ~112 mil de ouro antes da venda dos molares saiu da dungeon instantânea",

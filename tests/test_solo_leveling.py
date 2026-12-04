@@ -439,6 +439,9 @@ class SlTableTest(SandboxCase):
         self.assertTrue(sys_rules["hidden_quest"]["replaces_daily"].startswith("true"))
         self.assertEqual(sys_rules["reward"]["rank_cap"], "S")
         self.assertIn("mais um item", sys_rules["reward"]["rank_overflow"])
+        drop = self.c.universe.rules("system")["shop"]["system_drop"]  # leva 283: o drop de chefe para no S igual (SL-48)
+        self.assertIn("#daily_quest.reward.rank_cap", drop["rank_cap"])
+        self.assertIn("3 itens S", drop["rank_cap"])
         path = self.c.root / "entities" / "characters" / "pc_jin.json"
         sheet = json.loads(path.read_text(encoding="utf-8"))
         sheet["stats"]["mana"] = {"current": 142, "max": 142, "category": "rank_e"}
