@@ -149,9 +149,12 @@
       ]
     },
     {
-      "when": "sombra, extração, levante-se, exército de sombras, patente, promoção de sombra",
+      "when": "sombra, extração, levante-se, arise, extrair do morto, prazo do cadáver, exército de sombras, patente, promoção de sombra, sombra nomeada, a legião vira exército no Job Change, força da sombra pelo dono",
       "see": [
         "rules/system.json#shadows",
+        "rules/system.json#shadows.extraction",
+        "rules/system.json#shadows.scale",
+        "rules/system.json#shadows.seed_to_army",
         "rules/magic.json#summon_contract",
         "rules/combat.json#troops"
       ]

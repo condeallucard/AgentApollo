@@ -187,7 +187,10 @@ class Campaign:
         return self.load(rel) if self.exists(rel) else None
 
     def characters(self) -> dict[str, dict]:
-        return {PurePosixPath(rel).stem: self.load(rel) for rel in self.listdir("entities/characters")}
+        """As fichas de pé: a de ``retracted`` (criada por turno que um /retcon anulou; DEV-20261204-SL-45) fica de fora da
+        listagem (status, cena, pente fino, busca) e segue legível pelo id (character), para o histórico."""
+        out = {PurePosixPath(rel).stem: self.load(rel) for rel in self.listdir("entities/characters")}
+        return {k: v for k, v in out.items() if not (isinstance(v, dict) and v.get("retracted"))}
 
     def faction(self, fid: str) -> dict | None:
         rel = f"entities/factions/{fid}.json"

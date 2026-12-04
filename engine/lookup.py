@@ -665,7 +665,7 @@ def find(c, term: str, limit: int = 8) -> dict:
     ids = {term} if re.fullmatch(r"[a-z]+_\w+|[A-Z]+\d+", term) else set()
     names = {}
     pool = [*c.characters().items(), *c.factions().items(),
-            *[(r.get("id"), r) for r in (c.load(p) for p in c.listdir("world/locations"))]]
+            *[(r.get("id"), r) for r in (c.load(p) for p in c.listdir("world/locations")) if not r.get("retracted")]]
     for eid, rec in pool:
         prof = rec.get("profile") or rec
         labels = [prof.get("name") or "", *(prof.get("aliases") or [])]

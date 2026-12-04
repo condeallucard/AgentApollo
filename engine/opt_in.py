@@ -165,7 +165,10 @@ def check_left_open(c: Campaign, turn: dict, rep: Report, originals: dict) -> No
             continue
         mine = [o for o in ops if str(o.get("file", "")).endswith(f"/{lid}.json") or
                 (o.get("path") == "scheduled" and ((o.get("value") or {}).get("event") or {}).get("location") == lid)]
-        if loc.get("closed") or any(o.get("path") in ("closed", "scheduled") for o in mine):
+        if loc.get("closed") or loc.get("retracted") or any(o.get("path") in ("closed", "scheduled", "retracted") for o in mine):
+            continue
+        if loc.get("instant") and cp.get("left_open_instant"):  # a instantânea não tem relógio: o aviso do Duplo confundia (ensaio da leva 281)
+            rep.warn("PLACE_LEFT_OPEN", f"o PC sai de {lid} ({loc.get('name', '')}), instantânea ainda aberta: {cp['left_open_instant']}")
             continue
         rep.warn("PLACE_LEFT_OPEN", f"o PC sai de {lid} ({loc.get('name', '')}) e o lugar fica aberto, com o relógio "
                                     f"'{(loc.get('clock') or {}).get('name', '')}' correndo: {cp['left_open']}")
@@ -588,7 +591,12 @@ def check_levels(c: Campaign, ch: dict, rep: Report, where: str) -> None:
     if ceiling:
         exc = stats.get("ceiling") or {}
         leveled = bool("level" in stats and levels and ch.get("kind") == "pc")  # acima do teto humano só o PC com nível
-        top = int(ceiling["leveled_max"]) if leveled else \
+        # a tropa e a sombra do Jogador são extensão dele (rules/system.json#shadows.ranks.note): o teto é o do dono, não o humano;
+        # a ficha que o engine tropa chamar criava acima de 30 e recusava (achado DEV-20261203-SL-42)
+        own = str(((ch.get("troop") if isinstance(ch.get("troop"), dict) else None) or
+                   (ch.get("shadow") if isinstance(ch.get("shadow"), dict) else None) or {}).get("owner") or "")
+        extension = bool(levels and own.startswith("pc_"))
+        top = int(ceiling["leveled_max"]) if leveled or extension else \
             min(int(exc.get("max", 0)), int(ceiling["exception_max"])) if exc.get("why") and exc.get("max") else int(ceiling["max"])
         over = [f"{a} {v}" for a, v in attrs.items() if isinstance(v, int) and v > top]
         if leveled:  # o nível sobe o atributo; a base de quem nasce segue o teto humano

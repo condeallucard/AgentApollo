@@ -45,6 +45,7 @@
       "speed_band": "n: sobe n faixas de deslocamento (attributes.json#speed_by_band)",
       "FOR|VIT|AGI|INT|PER|CAR|SOR": "n: soma no atributo efetivo",
       "limit": "texto: limite de uso que o GM controla",
+      "engine": "texto: o comando do engine que executa a habilidade ('engine tropa extrair' na Extração, 'engine tropa chamar' no Armazenamento); o engine faz a conta",
       "damage_halved_below_pct": "n: abaixo de n% do PV máximo, o dano recebido cai à metade (a Tenacidade, rules/system.json#starting_skills)",
       "bonus_per_10pct_hp_lost": "n: +n no acerto e no dano a cada 10% de PV perdido (Quem Superou a Adversidade, rules/system.json#titles)"
     },

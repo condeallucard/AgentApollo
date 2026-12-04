@@ -140,6 +140,46 @@ class ApplyResult(dict):
     pass
 
 
+def _rewind_clock(c: Campaign, turn: dict, rep: Report, minutes: int) -> dict | None:
+    """``time.rewind_to {turn, annuls?}`` num meta.retcon: o relógio volta ao clock_before do turno anulado, se nenhum evento
+    de turno aplicado depois dele fica de pé (os de 'annuls' e os do tipo retcon não contam). Decisão do autor 2026-12-04
+    (pop-up do DEV-20261204-SL-45, klein T000147: os 13 minutos do turno anulado ficavam como tempo do PC). Também confere
+    que ``retracted`` (o arquivo criado por turno anulado) só se grava em meta.retcon."""
+    meta = ((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon")
+    for op in turn.get("state_changes") or []:
+        if op.get("path") == "retracted" and not meta:
+            rep.error("RETRACT_RETCON_ONLY", f"{op.get('file')}: retracted só em turno meta.retcon (/retcon aprovado)")
+    rew = (turn.get("time") or {}).get("rewind_to")
+    if rew is None:
+        return None
+    if not meta:
+        rep.error("TIME_BACKWARDS", "time.rewind_to só em turno meta.retcon (/retcon aprovado)")
+        return None
+    anchor = rew.get("turn") if isinstance(rew, dict) else rew
+    annuls = set((rew.get("annuls") if isinstance(rew, dict) else None) or []) | {anchor}
+    t0 = c.load(f"turns/{anchor}.json", {}) if anchor else {}
+    if t0.get("status") != "applied" or not isinstance(t0.get("clock_before"), dict):
+        rep.error("REWIND_TURN", f"time.rewind_to: {anchor!r} não é turno aplicado com clock_before")
+        return None
+    if minutes:
+        rep.error("REWIND_TURN", "time.rewind_to com advance_minutes: o retcon volta o relógio, um turno de jogo depois o anda")
+        return None
+    standing = []
+    for rel in c.listdir("turns"):
+        tid = rel.rsplit("/", 1)[-1].removesuffix(".json")
+        t = c.load(rel, {})
+        if tid <= anchor or tid in annuls or t.get("status") != "applied" or tid == turn.get("turn"):
+            continue
+        standing += [f"{tid}:{e.get('summary', '')[:40]}" for e in t.get("events") or [] if e.get("type") != "retcon"]
+    if standing:
+        rep.error("REWIND_BLOCKED", f"o relógio não volta a {anchor}: eventos depois dele ficam de pé ({'; '.join(standing[:5])}); "
+                                    f"anule os turnos deles em time.rewind_to.annuls ou não volte o relógio")
+        return None
+    absday, minute = int(t0["clock_before"]["absolute_day"]), int(t0["clock_before"]["minute"])
+    year, season, day = cal_mod.from_absolute(c.universe.calendar(), absday)
+    return {**c.load_copy("world/clock.json"), "year": year, "season": season, "day": day, "absolute_day": absday, "minute": minute}
+
+
 def apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     """Tudo ou nada: qualquer falha descarta o que estava em staging. ``dry_run`` valida tudo e descarta no fim
     (o montador de turno valida cada lote assim, sem cópia das regras: engine/turns.py#add_pieces)."""
@@ -306,10 +346,11 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     if minutes < 0:
         rep.error("TIME_BACKWARDS", "advance_minutes negativo")
         minutes = 0
+    rewound = _rewind_clock(c, turn, rep, minutes)  # /retcon: o relógio volta ao de antes do turno anulado (DEV-20261204-SL-45)
     world_min = opt_in.turn_world_minutes(turn) if minutes else 0  # no lugar de tempo rápido, o mundo anda menos
     opt_in.stage_local_clock(c, turn)
-    clock_after = cal_mod.advance(cal, clock_before, world_min) if world_min else clock_before
-    if world_min:
+    clock_after = rewound or (cal_mod.advance(cal, clock_before, world_min) if world_min else clock_before)
+    if world_min or rewound:
         c.stage("world/clock.json", clock_after)
     end_abs = int(clock_after["absolute_day"])
     if said := cal_mod.narrated_hour_off(cal, turn.get("narrative") or "", clock_before, clock_after):

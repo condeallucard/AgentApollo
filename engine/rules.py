@@ -658,6 +658,7 @@ def scale_ruler(u: Universe, ch: dict) -> list[str]:
     order = ranks.get("order") or []
     by_rank: dict[str, list[str]] = {}
     for art, rank in arts.items():
+        rank = real_rank(u, ch, rank, "disciplines" if art != "espada" else "attributes")  # o rank que o attack e o cast usam: a régua dizia E com a espada NAC (ensaio da leva 281)
         if rank in scale:
             by_rank.setdefault(rank, []).append(art)
     serious = [f"{rank} ({', '.join(names)}) → {scale[rank]}" for rank, names in sorted(by_rank.items(), key=lambda kv: -order.index(kv[0]) if kv[0] in order else 0)[:2]]

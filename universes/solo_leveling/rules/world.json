@@ -9,6 +9,7 @@
     "source": "SL-RASCUNHO S7 Q2, Q7, Q8 (T-010, T-013: a verdade escondida se grava na criação, AGENTS §8)",
     "kinds": ["portal"],
     "required": ["rank_apparent", "rank_real", "rights_owner", "red", "measure_day", "measure_faulty"],
+    "left_open_instant": "sair da instantânea a fecha e o que ficou dentro se perde (rules/system.json#instant_dungeon.exit): grave closed: true no lugar no turno da saída; a chave de portal fica no inventário e o lugar volta com os andares abertos. A missão do Job Change (instant, level_heals false) só se sai no fim ou pela Pedra de Retorno (#class.trial)",
     "left_open": "se o chefe morreu (no Duplo, cumprida a condição do templo e vazia a câmara), grave closed: true no lugar 1 hora depois (rules/portals.json#place.close e #double.close) ou agende o fechamento com o evento no lugar; se ainda há monstro lá dentro, o portal segue aberto e o aviso não pede nada (achado DEV-20261202-SL-31 (klein_orleans T000043–T000092: o Duplo SEL0-8 ficou aberto com o relógio de ruptura correndo 3 dias depois da missão do templo, e o T000092 leu a ruptura como verdade); leva 272)",
     "note": "portal com relógio sem um destes campos reprova no validate (PLACE_FIELDS). O que cada um quer dizer e como se rola: rules/portals.json#place e #hidden_truth"
   },

@@ -158,7 +158,8 @@ def new_turn(c: Campaign, player_input: str = "", intent_type: str = "") -> tupl
 
 # ---------------------------------------------------------------- montador (turn add)
 FOLDERS = (("pc_", "entities/characters"), ("npc_", "entities/characters"), ("fac_", "entities/factions"),
-           ("quest_", "quests"), ("loc_", "world/locations"))
+           ("quest_", "quests"), ("loc_", "world/locations"),
+           ("tropa_", "entities/characters"))  # a tropa que o engine tropa chamar cria (achado DEV-20261203-SL-42)
 LIST_FIELDS = {"mentions", "consulted", "content_flags", "content_participants", "intent.targets", "scene.present", "scene.recent"}
 # o topo do turno que o Mestre escreve (docs/state_format.md; medido nas mesas): o resto ia solto ao registro e o drop não o
 # tirava (achado giraud_ashton T000010: 'set profile.desire_match' criou 'profile' no turno). Os do blank_turn ficam no drop.
@@ -243,7 +244,7 @@ def piece_usage(piece: str) -> str:
 PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando é JSON, senão texto; lista por vírgula ou flag repetida,
   que soma: --motive desejo --motive G2; flag de valor único repetida recusa):
   op <set|inc|append|merge|remove|create> <alvo> [caminho] [valor]   --reason --by --match JSON --from arq
-      alvo: pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, relationships/npc_x, threads.json)
+      alvo: pc_/npc_/fac_/quest_/loc_/tropa_<id> ou caminho (agent_state/npc_x, relationships/npc_x, threads.json)
   event <tipo> <resumo> --importance 1–10   --actors --witnesses --location --public ["<o que os de fora viram>"; sozinho = o resumo] --offscreen --extra JSON --fulfills SCH…
                                    (actors e witnesses sabem o resumo inteiro: só o que viram e ouviram ali; o antes, outro lugar, a intenção não dita e quem só chega no fim vão em evento à parte)
   npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n)|@<rótulo> --perceived --motive G…|i1|plano|E…|fac_…|npc_…|desejo --keeps "<por que não muda>" --stance admira|nao_suporta|teme (a linha da profile.stance que move a decisão) --agent-state JSON --fulfills SCH… --checked (conferiu o que ele quer com a história)
@@ -290,7 +291,7 @@ def piece_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="piece", required=True, metavar="op|event|npc|know|fact|rumor|schedule|ordem|travel|thread|menu|set|drop|why|clone")
     o = sub.add_parser("op", add_help=False)
     o.add_argument("kind", choices=OPS)
-    o.add_argument("target", help="pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, threads.json)")
+    o.add_argument("target", help="pc_/npc_/fac_/quest_/loc_/tropa_<id> ou caminho (agent_state/npc_x, threads.json)")
     o.add_argument("rest", nargs="*", help="[caminho] [valor JSON ou texto]")
     o.add_argument("--reason")
     o.add_argument("--by", default="gm")

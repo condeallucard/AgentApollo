@@ -84,7 +84,7 @@
     "rule": "a classe é o Sistema lendo o PC: o Mestre monta 2 a 4 opções pelo que a ficha e o ledger mostram (estilo de luta, origem, o que o PC já fez) e o jogador escolhe; nenhuma é imposta",
     "job_change": "a janela do Job Change abre sozinha quando o Jogador chega ao nível 40, e ele aceita quando quiser; a quest é sob medida, tirada da história do PC (S12: o inimigo da vida dele pode ser o chefe dela), sem poção nem Loja dentro (a forma: #class.trial), e vale como feito; o fim dá a classe (recusável), o título Quem Superou a Adversidade e as habilidades da classe",
     "trial": {"source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): 74 (aceitar abre o portal do Sistema), 75 (sem poção nem Loja; o nível não cura; não se sai até o fim), 78–80 (o calabouço e o chefe, o líder dos cavaleiros), 81 (a sala de teste: portais em volta, o relógio que conta para cima, 'o tempo é o número de pontos', a Pedra de Retorno ou aguentar até o fim), 82–86 (cavaleiros sem fim mandados por cinco magos; quase cem cavaleiros em seis minutos), 87 (acaba com todos mortos, em 4 h 30), 88 (a classe oculta, recusável); decisão do autor 2026-12-04 (pop-up da leva 280, achados DEV-20261203-SL-43 e DEV-20261204-SL-44, klein T000144–T000146; a força fixa pela regra, igual em toda campanha: 'Regras todas elas são agnósticas')", "rule": "aceitar abre um portal do Sistema só do Jogador para um espaço sob medida (o tema e o chefe da história do PC, #class.job_change): um lugar kind portal com instant: true e level_heals: false (o nível não cura lá dentro). Duas fases: (1) o calabouço, que acaba com o chefe; (2) a sala de teste: portais em volta trazem a horda dos invocadores, um relógio de jogo conta para cima desde o primeiro portal e a fase acaba quando o último invocador cai", "enemies": {"boss": "um chefe rank S (monster.boss), com os números do S (rules/combat.json#monster_by_rank); luta em rodadas", "summoners": "5 invocadores rank A, atrás da horda; cada um tem a sua", "horde": "a horda de cada invocador é uma tropa rank A (rules/combat.json#troops.horde); a cada rodada, cada invocador vivo a repõe até 8 cabeças em campo (o frontage do homem): sem fim enquanto ele vive"}, "fixed": "a força não sobe nem desce com o PC (AGENTS §13.5) e é a mesma em toda campanha. A régua é o Jogador do nível 40 pelas regras, quem quer que seja: 10 em cada atributo e os 195 pontos de 39 níveis (rules/progression.json#levels, 5 por nível; sem os da missão diária) repartidos nos sete dão 38 de média, rank real NAC (rules/ranks.json#rank_by_attribute): o chefe S é luta de verdade e a horda A cai às dezenas, como na obra. Quem chega fraco aceita depois (a janela espera, #class.job_change) ou sai pela Pedra", "locks": "lá dentro: sem poção nem Loja; o nível não cura (#level_up.except); ninguém sai até o fim, salvo pela Pedra de Retorno", "return_stone": "ao abrir a sala de teste, o Sistema dá a Pedra de Retorno (não vai ao armazém e some no fim da quest): usar tira o Jogador e fecha a quest com os pontos que ele tem", "points": "o relógio da sala de teste conta os pontos de mudança: limpar até o fim (o último invocador morto) dá 4 opções de classe, com a classe oculta entre elas (#class.rule); sair pela Pedra dá 2 opções, mais 1 a cada 2 horas de relógio aguentadas (no máximo 3), sem a oculta"},
-    "gives": "a classe dá o que ela é, o título e atributo nunca (salvo ponto em points.extra com o porquê). Classe de mana (rules/magic.json#disciplines: mago, cura, suporte, sombras) grava a disciplina em abilities.disciplines no rank E, a arte nova como o Nv.1 da obra, e a INT a sobe (rules/ranks.json#rank_by_attribute.disciplines); classe de corpo troca ou confirma abilities.sword.school (rules/swordsmanship.json); as habilidades da classe entram como técnicas Nv.1 (#skills), e o caminho das sombras dá a Extração (#shadows.extraction) e o Armazenamento",
+    "gives": "a classe dá o que ela é, o título e atributo nunca (salvo ponto em points.extra com o porquê). Classe de mana (rules/magic.json#disciplines: mago, cura, suporte, sombras) grava a disciplina em abilities.disciplines no rank E, a arte nova como o Nv.1 da obra, e a INT a sobe (rules/ranks.json#rank_by_attribute.disciplines); classe de corpo troca ou confirma abilities.sword.school (rules/swordsmanship.json); as habilidades da classe entram como técnicas Nv.1 (#skills), e o caminho das sombras dá a Extração (#shadows.extraction) e o Armazenamento, técnicas com mechanics.engine ('engine tropa extrair' e 'engine tropa chamar'; rules/swordsmanship.json#technique_mechanics), e a legião da semente vira o exército (#shadows.seed_to_army)",
     "gives_source": "novel pela tradução fanmtl: antes do Job Change o Jinwoo só tem habilidades de assassino, sem magia (fanmtl 88); no fim, a classe oculta Necromante vira a do Monarca das Sombras ([Shadow King] na tradução), com a Extração Nv.1, sem custo de mana, que falha mais contra alvo de atributo alto, e o Armazenamento, no nível 51 (fanmtl 89); decisão do autor 2026-12-01 (pop-up da leva 267)",
     "before": "antes do Job Change o Sistema não dá disciplina de mana: a Loja, a caixa e o feito pagam técnica (#skills); a semente de invocação da sessão zero é traço (#summon_seed)",
     "rule_provisional": "'2 a 4 opções' é rpg_adaptation; a decisão do autor (S10) só diz que o Sistema dá as escolhas",
@@ -488,10 +488,24 @@
         "alvo de mana contaminada (Baran, na obra)"
       ],
       "words": "a ordem de extração sai com a fala que o jogador escolheu, dita na prosa; o Mestre nunca a escreve por ele",
-      "count_note": "o engine não conta as 3 tentativas: o Mestre grava cada uma como rolagem do turno com o alvo no motivo",
+      "engine": "engine tropa extrair --dono <Jogador> --alvos <id morto>,<tropa morta>:<cabeças> [--nomear <id>=<Nome>] --turn <T>: as 3 tentativas de cada morto num registro só (um d20 por tentativa; a escala vale e 2+ faixas acima é sem dado), o prazo, a patente inicial e a ficha da sombra; a massa vai à tropa de sombra da espécie e da patente (troop.reserve), o nomeado ganha ficha própria",
+      "window": {
+        "normal_minutes": 60,
+        "disadvantage_minutes": 1440,
+        "rule": "o morto há até normal_minutes (a cena da luta) se extrai normal; até disadvantage_minutes, com desvantagem; depois, não dá mais (EXTRACT_TOO_LATE). A hora da morte é a do turno aplicado que zerou o PV ou matou a ficha (o turno aberto conta como agora)",
+        "source": "obra: a falha cresce com os atributos do alvo e com o tempo desde a morte, e o morto há muito tempo não dá sombra (solo-leveling.fandom.com/wiki/Shadow_Extraction; o dragão Kamish, morto há anos); os minutos são rpg_adaptation, decisão do autor 2026-12-04 (pop-up da leva 281, a revisão do arco das sombras pedida depois do DEV-20261204-SL-45: 'tá complicado todo turno tem um achado')"
+      },
       "rule_provisional": "o teste de INT contra mundo:<rank do alvo> por tentativa é rpg_adaptation (a obra e a decisão só dizem 3 tentativas): o autor confere"
     },
-    "named_vs_mass": "sombra nomeada (o jogador lhe dá nome) é NPC com ficha; a massa é tropa: contagem por espécie e patente, sem ficha, na escala da multidão",
+    "named_vs_mass": "sombra nomeada (o jogador lhe dá nome) é NPC com ficha e shadow {owner, patente}; a massa é tropa: uma ficha de tropa por espécie e patente (troop.kind sombra, troop.reserve), na escala da multidão",
+    "scale": {
+      "attribute": "INT",
+      "ref": 36,
+      "rule": "a sombra acompanha o dono: a patente diz o lugar dela no exército, e a faixa de #ranks é a do dono de INT efetiva até ref (logo acima do Grão-Marechal). Acima de ref, cada ponta da faixa vezes INT ÷ ref, arredondada, e nunca acima do maior atributo efetivo do dono menos 1. A promoção por feito continua (#promotion); a ficha nomeada que ficou abaixo do piso da patente de hoje sobe a ele (aviso SHADOW_BAND)",
+      "source": "obra (fãs): as sombras ficam mais fortes com o Jinwoo e com as lutas, e o Domínio do Monarca as reforça perto dele (sportskeeda, anihk; sem número na obra); a proporção é rpg_adaptation, decisão do autor 2026-12-04 (pop-up da leva 281, a revisão do arco das sombras pedida depois do DEV-20261204-SL-45: 'tá complicado todo turno tem um achado')",
+      "provisional": true,
+      "provisional_why": "ref 36 e a proporção pela INT são rpg_adaptation: medir na klein quando houver sombras em luta"
+    },
     "ranks": {
       "source": "SL-RASCUNHO 7ª rodada (a régua do autor)",
       "order": [
@@ -563,10 +577,11 @@
       "provisional_why": "a régua dá as faixas; o desempate no 18–20 e no 26 é rpg_adaptation"
     },
     "promotion": {
-      "rule": "a sombra sobe uma patente quando tem um feito do rank da patente seguinte e o Jogador já está acima dessa patente pelo rank real (rules/ranks.json#rank_by_attribute); nunca acima do Jogador. A ficha sobe ao piso da faixa nova, reason 'patente:<nova>:<feito>'",
+      "rule": "a sombra sobe uma patente quando tem um feito do rank da patente seguinte e o Jogador já está acima dessa patente pelo rank real (rules/ranks.json#rank_by_attribute); nunca acima do Jogador. A ficha sobe ao piso da faixa nova pelo dono de hoje (#scale), reason 'patente:<nova>:<feito>'",
       "frequency_note": "0 a 2 promoções de General a Marechal numa campanha de 23 dias (régua do autor)"
     },
-    "summon": "a invocação da sombra nomeada usa o summon_contract do engine (rules/magic.json#summon_contract, de outro arquivo): o cast pede a ficha do invocado (--invocado <id>)"
+    "summon": "a invocação da sombra nomeada usa o summon_contract do engine (rules/magic.json#summon_contract, de outro arquivo): o cast pede a ficha do invocado (--invocado <id>) e o rank do feitiço é o da sombra (o rank real pelos atributos da ficha dela, rules/ranks.json#rank_by_attribute)",
+    "seed_to_army": "no Job Change pela classe das sombras (disciplina sombras na ficha), a legião da semente vira o exército: o próximo engine tropa chamar da tropa semente a converte (troop.kind sombra, a patente cuja faixa de hoje (#scale) cabe na força que ela já tem, Normal no mínimo, e a reserva igual a quantas a semente chamava de uma vez). Dali em diante cresce por extração e promoção; decisão do autor 2026-12-04 (pop-up da leva 281, a revisão do arco das sombras pedida depois do DEV-20261204-SL-45: 'tá complicado todo turno tem um achado')"
   },
   "summon_seed": {
     "source": "achado DEV-20261201-SL-18 (klein T000056: com mais mana ainda saía um soldadinho só); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
@@ -597,7 +612,7 @@
     },
     "prose": "a prosa, o menu e a resposta OOC descrevem a invocação na faixa do INT efetivo de hoje (#summon_seed.form_by_band), nunca na forma da criação; o apelido da sessão zero ('soldadinho') só na boca do Jogador, se o jogador o usar",
     "troop": "a massa chamada luta como tropa: rules/combat.json#troops (engine tropa chamar|dispensar; engine attack --attacker <tropa>)",
-    "job_change": "no Job Change a semente é opção natural de classe: o caminho das sombras (#shadows), cuja extração passa a valer",
+    "job_change": "no Job Change a semente é opção natural de classe: o caminho das sombras (#shadows), cuja extração passa a valer; escolhida, a legião vira o exército de sombras (#shadows.seed_to_army)",
     "trait_text": "o effect do traço diz a regra (quantos pela faixa, o custo por cabeça ao chamar e a forma pela faixa), nunca o número, o tamanho ou a forma de hoje como teto"
   },
   "reawakening": {

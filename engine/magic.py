@@ -162,17 +162,40 @@ def heritage_cost_multiplier(c: Campaign, ch: dict) -> tuple[float, str | None]:
     return best, source
 
 
+def with_staged_disciplines(c: Campaign, caster: str, ch: dict | None, staged: list | None) -> dict | None:
+    """A ficha com a disciplina que o turno aberto grava (o Job Change dá a classe e o Jogador diz o feitiço no mesmo turno;
+    o cast lia só a ficha aplicada e recusava RANK_TOO_LOW — ensaio da leva 281, como o SL-13 no attack)."""
+    if ch is None or not staged:
+        return ch
+    rel = c.character_path(caster)
+    discs = dict((ch.get("abilities") or {}).get("disciplines") or {})
+    changed = False
+    for op in staged:
+        if not isinstance(op, dict) or op.get("file") != rel or op.get("op") not in ("set", "merge"):
+            continue
+        path = str(op.get("path") or "")
+        if path == "abilities.disciplines" and isinstance(op.get("value"), dict):
+            discs = dict(op["value"]) if op["op"] == "set" else {**discs, **op["value"]}
+            changed = True
+        elif path.startswith("abilities.disciplines.") and op["op"] == "set":
+            discs[path.split(".", 2)[2]] = op.get("value")
+            changed = True
+    if not changed:
+        return ch
+    return {**ch, "abilities": {**(ch.get("abilities") or {}), "disciplines": discs}}
+
+
 def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, overcharge: int = 1,
               chant: str | None = None, silent: bool = False, release: str | None = None, metodo: str | None = None,
               power: str | None = None, forma: str | None = None, velocidade: str | None = None, mixed_degree: str | None = None,
               afford: bool = True, verso: str | None = None, power_required: bool = True, nome: str | None = None,
-              sem_nome: str | None = None, spent: int = 0, invocado: str | None = None) -> dict:
+              sem_nome: str | None = None, spent: int = 0, invocado: str | None = None, staged: list | None = None) -> dict:
     """``mixed_degree``: grau do teste de CON da magia mista (None = ainda não rolado). ``afford=False`` só calcula,
     sem recusar por mana (sondagem do ``route_cast``). ``spent``: a mana dos feitiços já anexados ao mesmo turno por quem
     lança (cast_on_turn), para o antes e o depois de cada um saírem em cadeia (DON-20261118-03)."""
     u = c.universe
     mr = u.rules("magic")
-    ch = c.character(caster)
+    ch = with_staged_disciplines(c, caster, c.character(caster), staged)
     if ch is None:
         raise EngineError("REF", f"conjurador inexistente: {caster}")
     if ch.get("stub"):
@@ -310,7 +333,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         warnings.append(f"canto {chant} escolhido: o tipo é pedido do jogador (sem pedido, vale o {default_chant}); o texto "
                         f"do canto é fala do PC, só o que ele escreveu (policies/narration.md §1)")
     summon = mr.get("summon_contract")
-    if summon and discipline in summon.get("disciplines", []) and (not invocado or c.character(invocado) is None):
+    born = invocado and any(o.get("op") == "create" and o.get("file") == c.character_path(invocado) for o in staged or [])
+    if summon and discipline in summon.get("disciplines", []) and (not invocado or (c.character(invocado) is None and not born)):
         # T-077: o invocado é NPC pleno (ficha, vínculo, recusa, morte real); só o universo com a chave
         warnings.append(f"invocação sem a ficha do invocado ({invocado or '--invocado <id>'}): {summon['rule']} "
                         f"(rules/magic.json#summon_contract)")
@@ -434,7 +458,10 @@ def cast_on_turn(c: Campaign, turn: str, caster: str, discipline: str, spell_ran
     from .apply import turn_rel
     from .checks import run_check
 
-    kw["spent"] = sum(int(x.get("cost") or 0) for x in c.load(turn_rel(c, turn)).get("casts") or [] if x.get("caster") == caster)
+    kw["staged"] = c.load(turn_rel(c, turn)).get("state_changes") or []
+    # o que o turno já tirou do recurso dele (feitiços e o chamar da tropa): sem a tropa, o 💧 do cast partia do valor de antes (ensaio da leva 281)
+    kw["spent"] = -sum(int(o.get("value") or 0) for o in kw["staged"] if o.get("op") == "inc" and o.get("path") == "stats.mana.current"
+                       and o.get("file") == c.character_path(caster))
     plan = plan_cast(c, caster, discipline, spell_rank, **kw)  # recusa antes de rolar
     if verse_missing(plan["cast"]):
         raise EngineError("CAST_NO_VERSE", verse_missing(plan["cast"]))
@@ -564,7 +591,7 @@ def check_casts(c: Campaign, turn: dict, rep) -> None:
             fresh = plan_cast(c, rec["caster"], rec["discipline"], rec["spell_rank"], overcharge=int(rec.get("overcharge", 1)),
                               chant=rec.get("chant"), silent=bool(rec.get("silent")), release=rec.get("release"),
                               metodo=rec.get("metodo"), power=rec.get("heritage_power"), mixed_degree=degree,
-                              power_required=False)["cast"]  # o cast de antes da leva 103 não gravava o poder
+                              power_required=False, staged=turn.get("state_changes") or [])["cast"]  # o cast de antes da leva 103 não gravava o poder
         except EngineError as exc:
             rep.error(exc.code, f"{where}: {exc.message}")
             continue

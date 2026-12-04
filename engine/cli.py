@@ -508,7 +508,8 @@ def cmd_cast(args) -> int:
     if args.escala or args.mana is not None:  # falar a magia: o engine escolhe rank e sobrecarga (rules/magic.json#speaking)
         if args.overcharge is not None:
             raise EngineError("BAD_ARGS", "com --escala ou --mana o engine escolhe a sobrecarga: tire --overcharge")
-        rank, oc = magic.route_cast(c, args.caster, args.discipline, rank=args.rank, escala=args.escala, mana=args.mana, **kw)
+        staged = c.load(f"turns/{args.turn}.json", {}).get("state_changes") or [] if args.turn else None
+        rank, oc = magic.route_cast(c, args.caster, args.discipline, rank=args.rank, escala=args.escala, mana=args.mana, staged=staged, **kw)
     elif args.rank:
         rank, oc = args.rank, args.overcharge or 1
     else:
@@ -616,6 +617,17 @@ def cmd_troop(args) -> int:
     from . import troops
 
     c = Campaign.open(args.campaign)
+    if args.acao == "extrair":
+        if not args.dono or not args.alvos:
+            raise EngineError("BAD_ARGS", "extrair pede --dono e --alvos <id morto>,<tropa morta>:<cabeças>")
+        names = dict(x.split("=", 1) for x in args.nomear or [] if "=" in x)
+        if len(names) != len(args.nomear or []):
+            raise EngineError("BAD_ARGS", "--nomear <id do morto>=<Nome>")
+        res = troops.extract(c, args.dono, [x.strip() for x in args.alvos.split(",") if x.strip()], turn=args.turn, names=names,
+                             into=args.tropa)
+        return _out(args, True, res, res["line"])
+    if not args.tropa:
+        raise EngineError("BAD_ARGS", f"{args.acao} pede --tropa")
     if args.acao == "chamar":
         if not args.dono or not args.n:
             raise EngineError("BAD_ARGS", "chamar pede --dono e --n")
@@ -772,9 +784,20 @@ def cmd_who_knows(args) -> int:
 
 
 def cmd_rules(args) -> int:
-    uid = Campaign.open(args.campaign).meta.get("universe") if args.campaign else args.universe
-    data, text = lookup.show(" ".join(args.target), uid)
-    return _out(args, True, data, text)
+    from .paths import campaigns_dir
+
+    target, camp, note = list(args.target), args.campaign, ""
+    # 'rules klein_orleans sombra' buscava a palavra 'klein_orleans' no MT: o 1º alvo que é mesa vale como --campaign (ensaio da leva 281)
+    if not camp and not args.universe and target and (campaigns_dir() / target[0] / "campaign.json").exists():
+        camp, target = target[0], target[1:]
+    uid = Campaign.open(camp).meta.get("universe") if camp else args.universe
+    if uid is None and target:  # sem mesa nem universo: diz qual leu e as outras, que o Mestre do SL achava 'não existe' no MT
+        others = sorted({Campaign.open(d.name).meta.get("universe") for d in campaigns_dir().iterdir()
+                         if (d / "campaign.json").exists() and not d.name.startswith("_")} - {None})
+        note = (f"📚 sem --campaign: busca no universo padrão; as mesas daqui usam {', '.join(others)} "
+                f"(engine rules --campaign <mesa> <assunto>)" + chr(10)) if len(others) > 1 else ""
+    data, text = lookup.show(" ".join(target), uid or "mushoku_tensei")
+    return _out(args, True, data, note + text)
 
 
 def cmd_find(args) -> int:
@@ -1139,10 +1162,15 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--turn", required=True)
 
     sp = add("tropa", cmd_troop, "tropa invocada numa ficha só (rules/combat.json#troops): chamar paga o custo e põe as cabeças no "
-                                 "encontro logo depois do dono; dispensar tira (ação bônus); o golpe é o engine attack --attacker <tropa>")
+                                 "encontro logo depois do dono; dispensar tira (ação bônus); o golpe é o engine attack --attacker <tropa>; "
+                                 "extrair levanta sombras dos mortos (3 tentativas, prazo, patente; rules/system.json#shadows.extraction)")
     sp.add_argument("campaign")
-    sp.add_argument("acao", choices=["chamar", "dispensar"])
-    sp.add_argument("--tropa", required=True, help="id da ficha da tropa (criada no primeiro chamar)")
+    sp.add_argument("acao", choices=["chamar", "dispensar", "extrair"])
+    sp.add_argument("--tropa", help="id da ficha da tropa (criada no primeiro chamar); no extrair, a tropa de sombra que recebe a "
+                                    "massa (padrão: tropa_sombra_<dono>_<espécie>_<patente>)")
+    sp.add_argument("--alvos", help="extrair: mortos, por vírgula; tropa ou horda morta com :<cabeças> (rules/system.json#shadows.extraction)")
+    sp.add_argument("--nomear", action="append", metavar="ID=NOME", help="extrair: o morto que o jogador nomeia vira sombra com ficha "
+                                                                         "(repete; rules/system.json#shadows.named_vs_mass)")
     sp.add_argument("--dono", help="quem invoca (chamar)")
     sp.add_argument("--n", type=int, help="quantas cabeças chegam (chamar) ou saem (dispensar; sem --n, todas)")
     sp.add_argument("--traco", help="semente: o traço de invocação na ficha do dono (guardado na tropa depois do primeiro chamar)")
@@ -1251,7 +1279,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--limit", type=int, default=8, help="linhas por grupo")
     sp = add("rules", cmd_rules, "achar a regra: arquivo#chave | arquivo.md §N | CÓDIGO | assunto em palavras")
     sp.add_argument("target", nargs="*", help="sem alvo: o índice de situações inteiro")
-    sp.add_argument("--universe", default="mushoku_tensei")
+    sp.add_argument("--universe", help="universo (sem ele nem --campaign: o padrão, e o engine avisa as outras mesas)")
     sp.add_argument("--campaign", help="usa o universo da campanha")
 
     sp = add("session", cmd_session, "sessão: open | review | close | external (cena íntima em outro agente, o mundo para) | return (fecha e lista o que mudou)")

@@ -382,6 +382,9 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                                              f"testemunhado>}}, não {ch['bingo']!r} (rules/social.json#threat_registry)", where)
         if ch.get("location") and c.location(ch["location"]) is None:
             rep.error("REF", f"local inexistente: {ch['location']}", where)
+        elif not ch.get("retracted") and ch.get("location") and (c.location(ch["location"]) or {}).get("retracted"):  # o /retcon anulou o lugar (ensaio da leva 281)
+            rep.error("RETRACTED_IN_USE", f"{ch.get('id')} está em {ch['location']}, lugar que um /retcon anulou: no mesmo turno, "
+                                          f"op set {ch.get('id')} location <onde está de fato> (ou retracted na ficha, se ela também não existiu)", where)
         if "faction_ids" in ch and not isinstance(ch["faction_ids"], list):  # aviso: a mesa segue (giraud_ashton, DEV-20261123-01)
             rep.warn("SCHEMA", f"faction_ids é {ch['faction_ids']!r}, não lista: o engine não o vê na facção; op set "
                                f"{where[:-5]} faction_ids '[\"fac_…\"]'", where)
@@ -487,6 +490,9 @@ def technique_issues(c: Campaign, tech: dict) -> tuple[list[str], list[str]]:
         elif k == "limit":
             if not str(v or "").strip():
                 bad.append("limit = texto do limite de uso")
+        elif k == "engine":  # a habilidade que é um comando do engine (a Extração: engine tropa extrair; ensaio da leva 281)
+            if not str(v or "").strip().startswith("engine "):
+                bad.append("engine = o comando que a executa ('engine tropa extrair', 'engine tropa chamar')")
         elif k not in ("initiative", "speed_band", *NUMBER_MECHANICS) and k not in u.attributes:
             bad.append(f"'{k}' fora do vocabulário ({', '.join(tm['vocabulary'])})")
         elif not isinstance(v, int) or isinstance(v, bool):
@@ -639,12 +645,27 @@ def _validate_monster(c: Campaign, ch: dict, rep: Report, where: str) -> None:
         elif int(own["stats"]["hp"]["current"]) <= 0 < int(ch["stats"]["hp"]["current"]):
             rep.warn("TROOP_OWNER_DOWN", f"{tr['owner']} caído e a tropa ainda em campo: ela some com o dono; engine tropa dispensar "
                                          f"(rules/combat.json#troops.owner_down)", where)
+    sh = ch.get("shadow")
+    bands = ((((u.optional_rules("system") or {}).get("shadows") or {}).get("ranks") or {}).get("bands") or {})
+    if isinstance(sh, dict) and sh.get("patente") in bands and c.character(sh.get("owner") or "") is not None:
+        from .troops import shadow_band  # a sombra nomeada acompanha o dono (rules/system.json#shadows.scale; leva 281)
+
+        lo, hi, _ = shadow_band(u, c.character(sh["owner"]), sh["patente"])
+        top = max((v for v in ((ch.get("stats") or {}).get("attributes") or {}).values() if isinstance(v, int)), default=0)
+        if not lo <= top <= hi:
+            rep.warn("SHADOW_BAND", f"sombra {sh['patente']} com o maior atributo {top}, fora da faixa {lo}–{hi} pelo dono de hoje: "
+                                    f"{'suba ao piso' if top < lo else 'desça ao teto ou promova'} (reason patente:<patente>:<feito>; "
+                                    f"rules/system.json#shadows.scale)", where)
     if m.get("stats_reason"):
         return
     hp_range = (u.rules("checks")["threat_dc"].get(rank) or {}).get("hp")
     hp_max = ((ch.get("stats") or {}).get("hp") or {}).get("max")
+    if isinstance(tr, dict) and isinstance(tr.get("head_hp"), int):  # a tropa: o PV é cabeças × head_hp; a faixa vale por cabeça (DEV-20261204-SL-45 ensaio)
+        hp_max, hp_what = tr["head_hp"], "PV de uma cabeça (troop.head_hp)"
+    else:
+        hp_what = "PV máximo"
     if isinstance(hp_range, list) and isinstance(hp_max, (int, float)) and not hp_range[0] <= hp_max <= hp_range[1]:
-        rep.error("MONSTER_STATS", f"PV máximo {hp_max} fora da faixa {hp_range[0]}–{hp_range[1]} de uma ameaça {rank} "
+        rep.error("MONSTER_STATS", f"{hp_what} {hp_max} fora da faixa {hp_range[0]}–{hp_range[1]} de uma ameaça {rank} "
                                    f"(SM §35; chefe, guardião ou espécime fora do comum vão em 'monster.stats_reason')", where)
     table = u.rules("combat")["monster_by_rank"].get(rank) or {}
     checks = (("CA", (ch.get("stats") or {}).get("ac"), table.get("ac")), ("ataque", m.get("attack"), table.get("attack")),
@@ -1077,6 +1098,9 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
         return
     if scene.get("location") and c.location(scene["location"]) is None:
         rep.error("REF", f"cena em local inexistente: {scene['location']}", "scene.json")
+    elif scene.get("location") and (c.location(scene["location"]) or {}).get("retracted"):
+        rep.error("RETRACTED_IN_USE", f"a cena está em {scene['location']}, lugar que um /retcon anulou: set scene.location <onde a cena está> "
+                                      f"no mesmo turno", "scene.json")
     patron = ((c.meta.get("config") or {}).get("patron") or {})
     for who in scene.get("present", []):
         ch = c.character(who)

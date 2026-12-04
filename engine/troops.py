@@ -49,6 +49,39 @@ def _rank_of_attribute(u, value: int) -> str | None:
     return next((r for floor, r in reversed(rba.get("from") or []) if value >= floor), None)
 
 
+def _shadows(u) -> dict:
+    return (u.optional_rules("system") or {}).get("shadows") or {}
+
+
+def shadow_band(u, owner: dict, patente: str) -> tuple[int, int, str]:
+    """(piso, teto, nota) da patente pelo dono de hoje (rules/system.json#shadows.scale; decisão do autor 2026-12-04, leva 281):
+    a faixa da régua até a INT ref; acima, cada ponta × INT ÷ ref, nunca acima do maior atributo efetivo do dono − 1."""
+    sh = _shadows(u)
+    lo, hi = (sh.get("ranks") or {}).get("bands", {})[patente]["attribute"]
+    sc = sh.get("scale") or {}
+    if not sc or not owner:
+        return int(lo), int(hi), ""
+    attr = u.attribute(sc["attribute"])
+    val = R.effective_attribute(u, owner, attr)[0]
+    if val <= int(sc["ref"]):
+        return int(lo), int(hi), ""
+    f = val / int(sc["ref"])
+    top = max(R.effective_attribute(u, owner, a)[0] for a in (owner.get("stats") or {}).get("attributes", {})) - 1
+    lo2, hi2 = min(round(lo * f), top), min(round(hi * f), top)
+    return lo2, hi2, f"; pelo dono: {attr} {val} ÷ {sc['ref']} (rules/system.json#shadows.scale)"
+
+
+def patente_for(u, owner: dict, value: int) -> str:
+    """A patente cuja faixa de hoje cabe na força ``value`` (a maior com piso ≤ value; Normal no mínimo; a de um por vez fica de fora)."""
+    bands = (_shadows(u).get("ranks") or {}).get("bands") or {}
+    order = (_shadows(u).get("ranks") or {}).get("order") or list(bands)
+    best = order[0]
+    for p in order:
+        if not bands[p].get("one_at_a_time") and shadow_band(u, owner, p)[0] <= value:
+            best = p
+    return best
+
+
 def strength(c: Campaign, owner: dict, kind: str, patente: str | None) -> tuple[str, int, str, int, int]:
     """(rank de monstro de cada cabeça, quantas de uma vez pela faixa, procedência, a nota dos atributos de cada uma, a faixa do
     dono que escolhe a forma). Semente: a faixa abaixo da do atributo do
@@ -61,10 +94,10 @@ def strength(c: Campaign, owner: dict, kind: str, patente: str | None) -> tuple[
             raise EngineError("BAD_ARGS", f"--patente ∈ {sorted(((u.rules('system').get('shadows') or {}).get('ranks') or {}).get('bands') or {})}")
         if pat.get("one_at_a_time"):
             raise EngineError("TROOP_NAMED", f"{pat['name']} é um por vez: sombra nomeada com ficha própria (rules/magic.json#summon_contract)")
-        lo, hi = pat["attribute"]
+        lo, hi, note = shadow_band(u, owner, patente)
         value = hi if patente == "elite" else lo  # Elite é o destaque da faixa que divide com Normal (shadows.initial_rank)
         rank = _guild_rank(u, _rank_of_attribute(u, value))
-        return rank, 0, f"patente {pat['name']} ({lo}–{hi}) → {value} → rank {rank} (rules/system.json#shadows.ranks)", value, \
+        return rank, 0, f"patente {pat['name']} ({lo}–{hi}{note}) → {value} → rank {rank} (rules/system.json#shadows.ranks)", value, \
             R.band_index(u, value)
     seed = spec["seed"]
     attr = u.attribute(seed["attribute"])
@@ -76,6 +109,12 @@ def strength(c: Campaign, owner: dict, kind: str, patente: str | None) -> tuple[
     rank = _guild_rank(u, _rank_of_attribute(u, int(below["min"])))
     return rank, limit, (f"{attr} {value} na faixa '{bands[b]['category'].split(' (')[0]}' → {limit} de uma vez; a força da faixa abaixo "
                          f"({below['min']}) → rank {rank}, teto no maior rank de monstro (rules/combat.json#troops.seed)"), int(below["min"]), b
+
+
+def _has_shadow_class(u, owner: dict) -> bool:
+    """O dono tem a disciplina das sombras (a classe do Job Change; rules/magic.json#summon_contract.disciplines)."""
+    discs = (u.optional_rules("magic").get("summon_contract") or {}).get("disciplines") or []
+    return any(d in ((owner.get("abilities") or {}).get("disciplines") or {}) for d in discs)
 
 
 def _form(c: Campaign, kind: str, band: int) -> str | None:
@@ -111,15 +150,28 @@ def call(c: Campaign, owner_id: str, troop_id: str, n: int, *, turn: str, trait:
         raise EngineError("BAD_ARGS", f"a tropa {troop_id} é de {tr['troop'].get('owner')}, não de {owner_id}")
     kind = (tr or {}).get("troop", {}).get("kind") or ("sombra" if patente else "semente")
     patente = patente or (tr or {}).get("troop", {}).get("patente")
+    convert = None
+    from .apply import turn_rel as _tr
+    from .magic import with_staged_disciplines
+    staged = c.load(_tr(c, turn), {}).get("state_changes") or [] if turn else []
+    if kind == "semente" and _has_shadow_class(u, with_staged_disciplines(c, owner_id, owner, staged)):  # o Job Change das sombras: a legião vira o exército (shadows.seed_to_army)
+        trait = trait or (tr or {}).get("troop", {}).get("trait")
+        s_rank, s_limit, _, s_value, _ = strength(c, owner, "semente", None)
+        kind, patente = "sombra", patente_for(u, owner, s_value)
+        convert = {"reserve": s_limit, "patente": patente, "from_value": s_value}
     if kind == "semente":
         trait = trait or (tr or {}).get("troop", {}).get("trait")
         if not trait or not any(isinstance(t, dict) and t.get("id") == trait for t in (owner.get("abilities") or {}).get("traits", []) or []):
-            raise EngineError("TROOP_TRAIT", f"--traco <id>: o traço de invocação na ficha de {owner_id} (rules/combat.json#troops.seed)")
-    elif tr is None:
+            raise EngineError("TROOP_TRAIT", f"--traco <id>: o traço de invocação na ficha de {owner_id} (rules/combat.json#troops.seed); sombra: --patente, e a ficha nasce no engine tropa extrair")
+    elif tr is None and convert is None:
         raise EngineError("TROOP_RESERVE", f"sombra sem ficha de tropa: a extração cria {troop_id} com troop.reserve (quantas há) "
                                            f"pelo turn add create (rules/combat.json#troops.shadow)")
     rank, limit, why, value, band = strength(c, owner, kind, patente)
-    if kind == "sombra":
+    if convert:
+        limit = int(convert["reserve"])
+        why += (f" · a legião da semente vira o exército de sombras (força {convert['from_value']} → patente {patente}, reserva {limit}; "
+                f"rules/system.json#shadows.seed_to_army)")
+    elif kind == "sombra":
         limit = int(tr["troop"].get("reserve") or 0)
         why += f" · reserva {limit} extraídas"
     per_head = int(spec[("shadow" if kind == "sombra" else "seed")]["cost_per_head"])
@@ -131,7 +183,7 @@ def call(c: Campaign, owner_id: str, troop_id: str, n: int, *, turn: str, trait:
     if n * per_head > pool:
         raise EngineError("NO_MANA", f"{n} × {per_head} = {n * per_head} > {label} {pool} de {owner_id} (chega para {pool // per_head})")
     table = u.rules("combat")["monster_by_rank"][rank]
-    head_hp = int((tr or {}).get("troop", {}).get("head_hp") or u.rules("checks")["threat_dc"][R.guild_rank_as_rank(u, rank)]["hp"][0])
+    head_hp = int((not convert and (tr or {}).get("troop", {}).get("head_hp")) or u.rules("checks")["threat_dc"][R.guild_rank_as_rank(u, rank)]["hp"][0])
     rel = turn_rel(c, turn)
     _stage_inc(c, turn, owner_id, "stats.mana.current", -n * per_head, f"invocacao:{turn} ({n} × {per_head}, tropa {troop_id})")
     data = c.load_copy(rel)
@@ -147,7 +199,8 @@ def call(c: Campaign, owner_id: str, troop_id: str, n: int, *, turn: str, trait:
                         "voice": "", "wants": f"o que {owner_id} mandar"},
             "monster": {"guild_rank": rank, "species": sp, "stats_reason": why},
             "troop": {"owner": owner_id, "kind": kind, "head_hp": head_hp, "species": sp,
-                      **({"trait": trait} if trait else {}), **({"patente": patente} if patente else {})},
+                      **({"trait": trait} if trait else {}), **({"patente": patente} if patente else {}),
+                      **({"reserve": convert["reserve"]} if convert else {})},
             "stats": {"attributes": {a: value for a in c.universe.attributes}, "hp": {"current": hp, "max": hp},
                       "mana": {"current": 0, "max": 0}, "ac": int(table["ac"]),
                       "physical_milestones": 0},
@@ -156,9 +209,17 @@ def call(c: Campaign, owner_id: str, troop_id: str, n: int, *, turn: str, trait:
             "inventory": {"carried": [], "equipped": {}}, "location": owner.get("location"), "conditions": [], "injuries": [],
             "training": {}, "titles": [], "faction_ids": []}, "reason": f"invocacao:{owner_id}"})
     else:
-        ops.append({"by": "rules", "op": "inc", "file": file, "path": "stats.hp.current", "value": n * head_hp,
-                    "reason": f"invocacao:{owner_id}"})
-        if hp > int(tr["stats"]["hp"]["max"]):
+        if convert:  # a ficha da semente vira a da sombra: rank, nota, CA, PV de cabeça e o PV das que ficam em campo
+            for path, val in (("troop.kind", "sombra"), ("troop.patente", patente), ("troop.reserve", convert["reserve"]),
+                              ("troop.head_hp", head_hp), ("monster.guild_rank", rank),
+                              ("stats.attributes", {a: value for a in c.universe.attributes}), ("stats.ac", int(table["ac"])),
+                              ("stats.hp.max", hp), ("stats.hp.current", hp)):
+                ops.append({"by": "rules", "op": "set", "file": file, "path": path, "value": val,
+                            "reason": "classe:sombras (rules/system.json#shadows.seed_to_army)"})
+        else:
+            ops.append({"by": "rules", "op": "inc", "file": file, "path": "stats.hp.current", "value": n * head_hp,
+                        "reason": f"invocacao:{owner_id}"})
+        if not convert and hp > int(tr["stats"]["hp"]["max"]):
             ops.append({"by": "rules", "op": "set", "file": file, "path": "stats.hp.max", "value": hp, "reason": f"invocacao:{owner_id}"})
         if tr.get("location") != owner.get("location"):
             ops.append({"by": "rules", "op": "set", "file": file, "path": "location", "value": owner.get("location"),
@@ -354,3 +415,264 @@ def attack(c: Campaign, attacker: str, att: dict, target: str, tgt: dict, *, tur
           nonlethal=False, fixed_reason=f"tropa:{attacker}", heads_hit=hits)
     out["line"] = "\n".join(lines)
     return out
+
+
+# ── Extração de sombras (rules/system.json#shadows.extraction; decisão do autor 2026-12-04, leva 281) ─────────────────────────
+def _turn_ops(c: Campaign, turn: str | None) -> list:
+    from .apply import turn_rel
+
+    return c.load(turn_rel(c, turn), {}).get("state_changes") or [] if turn else []
+
+
+def _abs(clock: dict) -> int:
+    return int(clock.get("absolute_day", 0)) * 1440 + int(clock.get("minute", 0))
+
+
+def _death_minutes_ago(c: Campaign, turn: str | None, cid: str) -> int:
+    """Minutos desde a morte: o turno aplicado mais novo que mexeu no PV ou no status da ficha (o aberto conta como agora)."""
+    from .apply import turn_rel
+
+    file = f"entities/characters/{cid}.json"
+    if any(o.get("file") == file and o.get("path") in ("stats.hp.current", "status") for o in _turn_ops(c, turn)):
+        return 0
+    cur = turn_rel(c, turn) if turn else None
+    for rel in sorted(c.listdir("turns"), reverse=True)[:300]:  # shortcut: 300 turnos para trás; morto mais velho já passou do prazo
+        if rel == cur:
+            continue
+        t = c.load(rel, {})
+        if t.get("status") == "applied" and any(o.get("file") == file and o.get("path") in ("stats.hp.current", "status")
+                                                for o in t.get("state_changes") or []):
+            return max(0, _abs(c.clock) - _abs(t.get("clock_after") or c.clock))
+    return 0
+
+
+def _staged_set(c: Campaign, turn: str | None, cid: str, path: str, default=None):
+    """O último 'set' do turno aberto no caminho da ficha, ou o valor dela (a extração do mesmo turno conta: sem isso o mesmo morto
+    levantava duas vezes, ensaio da leva 281)."""
+    file = f"entities/characters/{cid}.json"
+    sets = [o for o in _turn_ops(c, turn) if o.get("file") == file and o.get("path") == path and o.get("op") == "set"]
+    if sets:
+        return sets[-1].get("value")
+    node = c.character(cid) or {}
+    for k in path.split("."):
+        node = node.get(k) if isinstance(node, dict) else None
+    return default if node is None else node
+
+
+def _dead_heads(c: Campaign, turn: str | None, cid: str, ch: dict) -> int:
+    """Cabeças mortas de uma tropa ou horda que ainda dão sombra: as que o PV perdeu menos as já extraídas."""
+    hh = int(ch["troop"]["head_hp"])
+    alive = max(0, _pool_now_any(c, turn, cid, ch))
+    return max(0, int(ch["stats"]["hp"]["max"]) // hh - math.ceil(alive / hh) - int(_staged_set(c, turn, cid, "troop.extracted", 0) or 0))
+
+
+def _pool_now_any(c: Campaign, turn: str | None, cid: str, ch: dict) -> int:
+    """O PV agora: o 'set' do turno aberto vence, depois os 'inc' (o _pool_now só soma os inc)."""
+    from .combat import _pool_now
+
+    file = f"entities/characters/{cid}.json"
+    sets = [o for o in _turn_ops(c, turn) if o.get("file") == file and o.get("path") == "stats.hp.current" and o.get("op") == "set"]
+    return int(sets[-1]["value"]) if sets else _pool_now(c, turn, cid, ch, "stats.hp.current")
+
+
+def _is_dead(c: Campaign, turn: str | None, cid: str, ch: dict) -> bool:
+    file = f"entities/characters/{cid}.json"
+    if any(o.get("file") == file and o.get("path") == "status" and o.get("value") == "dead" for o in _turn_ops(c, turn)):
+        return True
+    return ch.get("status") == "dead" or _pool_now_any(c, turn, cid, ch) <= 0
+
+
+def initial_patente(u, value: int, boss: bool) -> str:
+    """A patente na hora da extração pela régua base (rules/system.json#shadows.initial_rank): a faixa do maior atributo do
+    extraído; abaixo de 18, Normal; o chefe na faixa da Normal é Elite; a de um por vez fica de fora (é nomeada)."""
+    ranks = _shadows(u).get("ranks") or {}
+    bands, best = ranks.get("bands") or {}, None
+    for p in ranks.get("order") or list(bands):
+        if not bands[p].get("one_at_a_time") and int(bands[p]["attribute"][0]) <= value and p != "elite":
+            best = p
+    best = best or "normal"
+    return "elite" if best == "normal" and boss else best
+
+
+def extract(c: Campaign, owner_id: str, specs: list[str], *, turn: str, rng=None, names: dict | None = None,
+            into: str | None = None) -> dict:
+    """Extrai sombras de mortos num registro só: 3 tentativas por morto (um d20 cada; a escala vale), o prazo desde a morte, a
+    patente inicial; a massa vai à tropa de sombra da espécie e da patente (troop.reserve) e o nomeado ganha ficha."""
+    from .apply import turn_rel
+    from .magic import with_staged_disciplines
+
+    u, names = c.universe, names or {}
+    rule(c)
+    if c.load(turn_rel(c, turn), {}).get("status") != "proposed":
+        raise EngineError("TURN_NOT_PROPOSED", f"só se extrai num turno proposto ({turn})")
+    ext = _shadows(u).get("extraction") or {}
+    if not ext:
+        raise EngineError("EXTRACT_OFF", f"o universo {u.id} não tem extração (rules/system.json#shadows.extraction)")
+    owner = with_staged_disciplines(c, owner_id, _who(c, owner_id, turn), _turn_ops(c, turn))
+    if owner is None:
+        raise EngineError("REF", f"dono inexistente: {owner_id}")
+    if not _has_shadow_class(u, owner):
+        raise EngineError("EXTRACT_NO_CLASS", f"{owner_id} sem a classe das sombras: a Extração vem no Job Change "
+                                              f"(rules/system.json#class.gives)")
+    win = ext.get("window") or {}
+    tries = int(ext.get("tries", 3))
+    attr = u.attribute((_shadows(u).get("scale") or {}).get("attribute") or "INT")
+    val = R.effective_attribute(u, owner, attr)[0]
+    mod = R.modifier(u, val)
+    own_rank = R.attribute_rank(u, owner) or R.guild_rank_as_rank(u, u.guild_ranks[0])
+    far = int(u.rules("attributes").get("task_bands", {}).get("casual_if_gap_at_least", 2))
+    plan = []
+    ids = [x.partition(":")[0] for x in specs]
+    if len(set(ids)) != len(ids):
+        raise EngineError("BAD_ARGS", f"--alvos repete morto: {', '.join(sorted({i for i in ids if ids.count(i) > 1}))}")
+    for spec in specs:
+        cid, _, k = spec.partition(":")
+        tgt = _who(c, cid, turn)
+        if tgt is None:
+            raise EngineError("REF", f"morto inexistente: {cid}")
+        if is_troop(tgt):
+            n = int(k or _dead_heads(c, turn, cid, tgt))
+            if n < 1 or n > _dead_heads(c, turn, cid, tgt):
+                raise EngineError("EXTRACT_HEADS", f"{cid}: {_dead_heads(c, turn, cid, tgt)} cabeça(s) morta(s) sem extração, pedidas {n}")
+        else:
+            n = 1
+            if not _is_dead(c, turn, cid, tgt):
+                raise EngineError("EXTRACT_ALIVE", f"{cid} não está morto: a extração é do cadáver (rules/system.json#shadows.extraction)")
+            if done := _staged_set(c, turn, cid, "shadow_extracted"):
+                raise EngineError("EXTRACT_DONE", f"{cid} já passou pela extração ({done})")
+        grank = (tgt.get("monster") or {}).get("guild_rank") or _guild_rank(u, target_rank(c, tgt, "espada", None))
+        trank = R.guild_rank_as_rank(u, grank)
+        if u.rank_index(trank) > u.rank_index(own_rank):
+            raise EngineError("EXTRACT_STRONGER", f"{cid} é {trank}, acima do rank real {own_rank} de {owner_id} "
+                                                  f"(rules/system.json#shadows.extraction.never)")
+        ago = _death_minutes_ago(c, turn, cid)
+        if win and ago > int(win["disadvantage_minutes"]):
+            raise EngineError("EXTRACT_TOO_LATE", f"{cid} morto há {ago} min (> {win['disadvantage_minutes']}): não dá mais sombra "
+                                                  f"(rules/system.json#shadows.extraction.window)")
+        mode = "dis" if win and ago > int(win["normal_minutes"]) else "normal"
+        boss = is_boss(tgt)
+        dc = int(u.rules("checks")["threat_dc"][grank]["boss" if boss else "standard"])
+        gap = R.band_index(u, val) - (R.task_band(u, f"mundo:{grank}") or 0)
+        scale = "auto_success" if gap >= far else "auto_failure" if gap <= -far else mode
+        attrs = (tgt.get("stats") or {}).get("attributes") or {}
+        plan.append({"id": cid, "n": n, "troop": is_troop(tgt), "grank": grank, "dc": dc, "ago": ago, "scale": scale,
+                     "patente": initial_patente(u, max(attrs.values(), default=0), boss), "sp": (tgt.get("troop") or {}).get("species")
+                     or (tgt.get("monster") or {}).get("species") or "morto", "tgt": tgt})
+    for cid in names:
+        if not any(p["id"] == cid and not p["troop"] for p in plan):
+            raise EngineError("BAD_ARGS", f"--nomear {cid}: só um morto da lista, com ficha própria (não tropa)")
+    # os dados: 3 tentativas por cabeça, num registro por até 100 dados
+    need = sum(p["n"] * tries * (2 if p["scale"] == "dis" else 1) for p in plan if p["scale"] in ("normal", "dis"))
+    dice, records = [], []
+    while len(dice) < need:
+        k = min(100, need - len(dice))
+        rec = _engine_roll(c, f"{k}d20", f"extração de sombras ({len(plan)} morto(s))", turn, owner_id, rng)
+        rec.pop("_natural")
+        dice += rec["dice"]
+        records.append(rec)
+    it = iter(dice)
+    lines, prov = [], [f"{attr} {val} → mod {mod:+d} (ficha {owner_id}) · {tries} tentativas por morto · rank real {own_rank}"]
+    for p in plan:
+        ok = lost = 0
+        each = []
+        for _ in range(p["n"]):
+            if p["scale"] == "auto_success":
+                ok += 1
+                continue
+            if p["scale"] == "auto_failure":
+                lost += 1
+                continue
+            got = []
+            for _t in range(tries):
+                d = min(next(it), next(it)) if p["scale"] == "dis" else next(it)
+                got.append(d)
+                if d == 20 or (d != 1 and d + mod >= p["dc"]):
+                    break
+            each.append(got)
+            if got[-1] == 20 or (got[-1] != 1 and got[-1] + mod >= p["dc"]):
+                ok += 1
+            else:
+                lost += 1
+        p.update(ok=ok, lost=lost, each=each)
+        how = {"auto_success": "sem dado (escala: 2+ faixas acima)", "auto_failure": "sem dado (escala: 2+ faixas abaixo)",
+               "dis": f"desvantagem (morto há {p['ago']} min)", "normal": "normal"}[p["scale"]]
+        lines.append(f"🌑 {p['id']}{' ×' + str(p['n']) if p['troop'] else ''} (CD {p['dc']}, ameaça {p['grank']}{' chefe' if is_boss(p['tgt']) else ''}, "
+                     f"{how}): {ok} levanta(m), {lost} perdido(s){' · ' + str(each[:12]) if each else ''}")
+    rec0 = {"actor": owner_id, "purpose": "extração de sombras", "source": "engine" if records else "scale", "formula": None,
+            "dice": [], "kept": None, "modifier": mod, "total": None,
+            "degree": ("success" if any(p["ok"] for p in plan) else "failure") if records else "auto_success", "dc_basis": "rules/checks.json#threat_dc pela ameaça do morto",
+            "extraction": [{k: p[k] for k in ("id", "n", "dc", "scale", "ok", "lost", "patente", "ago")} for p in plan],
+            "provenance": " · ".join(prov) + " (rules/system.json#shadows.extraction)"}
+    rel = turn_rel(c, turn)
+    data = c.load_copy(rel)
+    ops = data.setdefault("state_changes", [])
+    reason = "extracao:" + owner_id
+    short = owner_id.split("_", 1)[-1]
+    for p in plan:
+        file = f"entities/characters/{p['id']}.json"
+        if p["troop"]:
+            ops.append({"by": "rules", "op": "set", "file": file, "path": "troop.extracted",
+                        "value": int(_staged_set(c, turn, p["id"], "troop.extracted", 0) or 0) + p["n"], "reason": reason})
+        else:
+            ops.append({"by": "rules", "op": "set", "file": file, "path": "shadow_extracted",
+                        "value": {"by": owner_id, "turn": turn, "ok": bool(p["ok"])}, "reason": reason})
+        if not p["ok"]:
+            continue
+        if p["id"] in names:
+            nid = "npc_sombra_" + p["id"].split("_", 1)[-1]
+            lo, hi, note = shadow_band(u, owner, p["patente"])
+            sheet = json_copy(p["tgt"])
+            attrs = {a: max(lo, min(hi, int(v))) for a, v in (sheet.get("stats") or {}).get("attributes", {}).items()}
+            grank = _guild_rank(u, _rank_of_attribute(u, max(attrs.values())))
+            table = u.rules("combat")["monster_by_rank"][grank]
+            hpr = u.rules("checks")["threat_dc"][grank]["hp"]
+            sheet.update({"id": nid, "status": "alive", "location": owner.get("location"), "conditions": [], "injuries": [],
+                          "shadow": {"owner": owner_id, "patente": p["patente"], "from": p["id"]}})
+            sheet.pop("shadow_extracted", None)
+            sheet["profile"] = {**(sheet.get("profile") or {}), "name": names[p["id"]]}
+            sheet["monster"] = {**(sheet.get("monster") or {}), "guild_rank": grank, "attack": table["attack"], "damage": table["damage"],
+                                "stats_reason": f"sombra nomeada de {p['id']}: patente {p['patente']} ({lo}–{hi}{note})"}
+            sheet["stats"] = {**sheet["stats"], "attributes": attrs, "ac": int(table["ac"]), "hp": {"current": hpr[1], "max": hpr[1]}}
+            ops.append({"by": "rules", "op": "create", "file": f"entities/characters/{nid}.json", "value": sheet, "reason": reason})
+            lines.append(f"👤 {nid} «{names[p['id']]}»: sombra nomeada, patente {p['patente']} ({lo}–{hi}), rank {grank}; "
+                         f"chama com engine cast --discipline sombras --invocado {nid} --rank <o dela>")
+            continue
+        tid = into or f"tropa_sombra_{short}_{p['sp']}_{p['patente']}"
+        tr = _who(c, tid, turn)
+        if tr is not None:
+            was = int(_staged_set(c, turn, tid, "troop.reserve", 0) or tr["troop"].get("reserve") or 0)
+            ops.append({"by": "rules", "op": "set", "file": f"entities/characters/{tid}.json", "path": "troop.reserve",
+                        "value": was + p["ok"], "reason": reason})
+            lines.append(f"🪖 {tid}: reserva {was} → {was + p['ok']}")
+            continue
+        rank, _, why, value, band = strength(c, owner, "sombra", p["patente"])
+        table = u.rules("combat")["monster_by_rank"][rank]
+        head_hp = int(u.rules("checks")["threat_dc"][rank]["hp"][0])
+        ops.append({"by": "rules", "op": "create", "file": f"entities/characters/{tid}.json", "value": {
+            "id": tid, "kind": "npc", "status": "alive",
+            "profile": {"name": f"Sombras de {p['sp']} ({p['patente']})", "race": None, "physically_adult": True,
+                        "appearance": _form(c, "sombra", band) or p["sp"], "personality": f"obedece a {owner_id}", "voice": "",
+                        "wants": f"o que {owner_id} mandar"},
+            "monster": {"guild_rank": rank, "species": p["sp"], "stats_reason": why},
+            "troop": {"owner": owner_id, "kind": "sombra", "head_hp": head_hp, "species": p["sp"], "patente": p["patente"],
+                      "reserve": p["ok"]},
+            "stats": {"attributes": {a: value for a in u.attributes}, "hp": {"current": 0, "max": head_hp * p["ok"]},
+                      "mana": {"current": 0, "max": 0}, "ac": int(table["ac"]), "physical_milestones": 0},
+            "abilities": {"disciplines": {}, "sword": {"school": None, "rank": None}, "traits": [], "techniques": [],
+                          "silent_casting": [], "languages": []},
+            "inventory": {"carried": [], "equipped": {}}, "location": owner.get("location"), "conditions": [], "injuries": [],
+            "training": {}, "titles": [], "faction_ids": []}, "reason": reason})
+        lines.append(f"🪖 {tid} nasce na reserva com {p['ok']} (patente {p['patente']}, rank {rank}); "
+                     f"engine tropa chamar --tropa {tid} --dono {owner_id} --n N")
+    c.write_now(rel, data)
+    if records:  # o resultado vai no primeiro registro; os outros só levam os dados que passaram de 100
+        records[0].update({k: v for k, v in rec0.items() if k in ("extraction", "provenance", "dc_basis", "degree")})
+    for rec in records or [rec0]:
+        attach_roll(c, turn, rec)
+    return {"line": "\n".join(lines + ["⚙️ " + rec0["provenance"]]), "extraction": rec0["extraction"]}
+
+
+def json_copy(d: dict) -> dict:
+    import json
+
+    return json.loads(json.dumps(d))

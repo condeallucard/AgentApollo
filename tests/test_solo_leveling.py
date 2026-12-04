@@ -1215,5 +1215,272 @@ class SlTableTest(SandboxCase):
                          [("CANON_NO_LOOK", "entities/characters/npc_char_park_jongsoo.json")])
 
 
+    def _class_turn(self, kill=()):
+        """A arena com a classe das sombras gravada no turno aberto (o Job Change) e os mortos do turno."""
+        self._arena()
+        c = self.c
+        tid = self.propose(c, intent={"type": "combat.attack"})
+        data = c.load_copy(f"turns/{tid}.json")
+        data.setdefault("state_changes", []).append({"by": "gm", "op": "set", "file": "entities/characters/pc_jin.json",
+                                                     "path": "abilities.disciplines", "value": {"sombras": "E"}, "reason": "classe"})
+        for cid in kill:
+            data["state_changes"] += [{"by": "gm", "op": "set", "file": f"entities/characters/{cid}.json", "path": "stats.hp.current",
+                                       "value": 0, "reason": "morto"},
+                                      {"by": "gm", "op": "set", "file": f"entities/characters/{cid}.json", "path": "status",
+                                       "value": "dead", "reason": "morto"}]
+        c.write_now(f"turns/{tid}.json", data)
+        return c, tid
+
+    def test_the_seed_legion_becomes_the_army_and_the_dead_rise(self):
+        """Leva 281 (revisão do arco das sombras pedida depois do DEV-20261204-SL-45; autor 04/12: 'Vira o exército', 'Comando
+        + prazo'): no Job Change a legião da semente vira tropa de sombra (patente pela força que já tem, reserva = quantas a
+        semente chamava); a extração é um comando: vários mortos num registro, 3 tentativas, a escala (2+ faixas acima levanta
+        sem dado), o nomeado ganha ficha na faixa da patente, a massa vai à reserva da tropa da espécie; o mesmo morto não
+        levanta duas vezes; vivo, mais forte ou velho demais recusa."""
+        from engine import troops
+        from engine.errors import EngineError
+
+        def refused(code, fn, *a, **k):
+            with self.assertRaises(EngineError) as ctx:
+                fn(*a, **k)
+            self.assertEqual(ctx.exception.code, code, ctx.exception)
+
+        self._arena()
+        tid0 = self.propose(self.c, intent={"type": "combat.attack"})
+        refused("EXTRACT_NO_CLASS", troops.extract, self.c, "pc_jin", ["npc_orc"], turn=tid0)
+        from engine.turns import discard_turn
+        discard_turn(self.c, tid0)
+
+        c, tid = self._class_turn()
+        u = c.universe
+        refused("EXTRACT_ALIVE", troops.extract, c, "pc_jin", ["npc_orc"], turn=tid)
+        # a legião da semente (a do jogador antes da classe) converte no próximo chamar
+        root = c.root / "entities" / "characters"
+        orc = json.loads((root / "npc_orc.json").read_text(encoding="utf-8"))
+        seed = {**orc, "id": "tropa_jin", "monster": {**orc["monster"], "guild_rank": "A", "species": "cavaleiro de mana"},
+                "troop": {"owner": "pc_jin", "kind": "semente", "head_hp": 160, "species": "cavaleiro de mana", "trait": "invocacao"},
+                "stats": {**orc["stats"], "hp": {"current": 0, "max": 1600}, "ac": 19}}
+        (root / "tropa_jin.json").write_text(json.dumps(seed), encoding="utf-8")
+        c = Campaign.open("sonda")
+        troops.call(c, "pc_jin", "tropa_jin", 5, turn=tid)
+        ops = c.load(f"turns/{tid}.json")["state_changes"]
+        sets = {o["path"]: o["value"] for o in ops if o.get("file") == "entities/characters/tropa_jin.json" and o["op"] == "set"}
+        owner = c.character("pc_jin")
+        value = troops.strength(c, owner, "semente", None)[3]
+        self.assertEqual((sets["troop.kind"], sets["troop.reserve"], sets["troop.patente"]),
+                         ("sombra", 30, troops.patente_for(u, owner, value)))  # INT 27: a semente chamava 30
+
+        data = c.load_copy(f"turns/{tid}.json")
+        for cid in ("npc_orc", "npc_rei"):
+            data["state_changes"] += [{"by": "gm", "op": "set", "file": f"entities/characters/{cid}.json", "path": "stats.hp.current",
+                                       "value": 0, "reason": "morto"}]
+        c.write_now(f"turns/{tid}.json", data)
+        refused("BAD_ARGS", troops.extract, c, "pc_jin", ["npc_orc", "npc_orc"], turn=tid)
+        out = troops.extract(c, "pc_jin", ["npc_orc", "npc_rei"], turn=tid, names={"npc_rei": "Rei"}, rng=lambda n: 20)
+        by = {e["id"]: e for e in out["extraction"]}
+        self.assertEqual((by["npc_orc"]["scale"], by["npc_orc"]["ok"]), ("auto_success", 1))  # C diante da faixa S: sem dado
+        self.assertEqual((by["npc_rei"]["scale"], by["npc_rei"]["ok"]), ("normal", 1))  # S diante de S: rola, o 20 levanta
+        ops = c.load(f"turns/{tid}.json")["state_changes"]
+        named = next(o["value"] for o in ops if o["op"] == "create" and o["file"].endswith("npc_sombra_rei.json"))
+        lo, hi, _ = troops.shadow_band(u, owner, named["shadow"]["patente"])
+        self.assertEqual((named["profile"]["name"], named["shadow"]["owner"]), ("Rei", "pc_jin"))
+        self.assertTrue(all(lo <= v <= hi for v in named["stats"]["attributes"].values()))
+        mass = next(o["value"] for o in ops if o["op"] == "create" and o["file"].startswith("entities/characters/tropa_sombra_jin_npc_orc"))
+        self.assertEqual((mass["troop"]["reserve"], mass["troop"]["kind"], mass["stats"]["hp"]["current"]), (1, "sombra", 0))
+        refused("EXTRACT_DONE", troops.extract, c, "pc_jin", ["npc_orc"], turn=tid)  # o mesmo morto, o mesmo turno
+        roll = [r for r in c.load(f"turns/{tid}.json")["rolls"] if r.get("extraction")]
+        self.assertEqual(len(roll), 1)  # um comando, um registro
+
+    def test_the_extraction_window_and_the_stronger_dead(self):
+        """Leva 281 (autor 04/12, 'Comando + prazo'; a obra: o morto velho não dá sombra): na mesma cena é normal, depois da
+        hora com desvantagem, depois de um dia recusa; o morto acima do rank real do dono recusa."""
+        from engine import troops
+        from engine.errors import EngineError
+
+        c, tid = self._class_turn()
+        clock = c.clock
+        now = int(clock["absolute_day"]) * 1440 + int(clock["minute"])
+
+        def died(cid, minutes_ago):
+            t = {"turn": "T000000", "status": "applied", "state_changes": [
+                {"by": "gm", "op": "set", "file": f"entities/characters/{cid}.json", "path": "stats.hp.current", "value": 0, "reason": "x"}],
+                "clock_after": {"absolute_day": (now - minutes_ago) // 1440, "minute": (now - minutes_ago) % 1440}}
+            c.write_now("turns/T000000.json", t)
+            path = c.root / "entities" / "characters" / f"{cid}.json"
+            ch = json.loads(path.read_text(encoding="utf-8"))
+            ch["stats"]["hp"]["current"], ch["status"] = 0, "dead"
+            path.write_text(json.dumps(ch), encoding="utf-8")
+
+        died("npc_rei", 2000)
+        with self.assertRaises(EngineError) as ctx:
+            troops.extract(Campaign.open("sonda"), "pc_jin", ["npc_rei"], turn=tid)
+        self.assertEqual(ctx.exception.code, "EXTRACT_TOO_LATE")
+        died("npc_rei", 120)
+        out = troops.extract(Campaign.open("sonda"), "pc_jin", ["npc_rei"], turn=tid, rng=lambda n: 20)
+        self.assertEqual((out["extraction"][0]["ago"], out["extraction"][0]["scale"]), (120, "dis"))  # S diante de S, depois da hora
+        roll = [r for r in Campaign.open("sonda").load(f"turns/{tid}.json")["rolls"] if r.get("extraction")][-1]
+        self.assertEqual(len(roll["dice"]), 2 * 3)  # a desvantagem: dois dados por tentativa, as 3 roladas de uma vez
+        died("npc_orc", 10)
+        path = c.root / "entities" / "characters" / "npc_orc.json"
+        orc = json.loads(path.read_text(encoding="utf-8"))
+        orc["monster"]["guild_rank"] = "S"
+        path.write_text(json.dumps(orc), encoding="utf-8")
+        path = c.root / "entities" / "characters" / "pc_jin.json"
+        jin = json.loads(path.read_text(encoding="utf-8"))
+        jin["stats"]["attributes"]["INT"] = jin["stats"]["attributes_base"]["INT"] = 14  # o dono cai para baixo do morto S
+        path.write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(EngineError) as ctx:
+            troops.extract(Campaign.open("sonda"), "pc_jin", ["npc_orc"], turn=tid)
+        self.assertEqual(ctx.exception.code, "EXTRACT_STRONGER")
+
+    def test_the_shadow_follows_its_owner(self):
+        """Leva 281 (autor 04/12, 'Acompanha o dono'): a patente é o lugar no exército; a faixa cresce com o INT do dono acima da
+        referência, sempre abaixo do maior atributo dele; a sombra nomeada fora da faixa avisa (SHADOW_BAND); a ficha da tropa
+        e da sombra do Jogador tem o teto do dono (DEV-20261203-SL-42) e o prefixo tropa_ vai a entities/characters."""
+        from engine import troops
+        from engine.turns import FOLDERS
+
+        u = self.c.universe
+        ref = int(u.optional_rules("system")["shadows"]["scale"]["ref"])
+        base = troops.shadow_band(u, None, "normal")[:2]
+        strong = {"stats": {"attributes": {"INT": ref * 2, "FOR": 90}}}
+        self.assertEqual(troops.shadow_band(u, strong, "normal")[:2], (base[0] * 2, base[1] * 2))
+        weak_top = {"stats": {"attributes": {"INT": ref * 2, "FOR": 10}}}
+        self.assertLessEqual(troops.shadow_band(u, weak_top, "marechal")[1], ref * 2 - 1)
+        self.assertIn(("tropa_", "entities/characters"), FOLDERS)
+
+        self._arena()
+        root = self.c.root / "entities" / "characters"
+        orc = json.loads((root / "npc_orc.json").read_text(encoding="utf-8"))
+        shade = {**orc, "id": "npc_sombra_x", "shadow": {"owner": "pc_jin", "patente": "normal"},
+                 "stats": {**orc["stats"], "attributes": {a: 60 for a in orc["stats"]["attributes"]}}}
+        (root / "npc_sombra_x.json").write_text(json.dumps(shade), encoding="utf-8")
+        legion = {**orc, "id": "tropa_jin", "monster": {"guild_rank": "S", "species": "cavaleiro"},  # sem stats_reason: o PV vale por cabeça
+                  "troop": {"owner": "pc_jin", "kind": "sombra", "head_hp": 300, "species": "cavaleiro", "patente": "normal"},
+                  "stats": {**orc["stats"], "attributes": {a: 32 for a in orc["stats"]["attributes"]},
+                            "hp": {"current": 3000, "max": 3000}, "ac": 22}}
+        (root / "tropa_jin.json").write_text(json.dumps(legion), encoding="utf-8")
+        rep = validate_campaign(Campaign.open("sonda"))
+        self.assertIn(("SHADOW_BAND", "entities/characters/npc_sombra_x.json"), [(w["code"], w.get("where")) for w in rep.warnings])
+        self.assertNotIn("entities/characters/tropa_jin.json", [e.get("where") for e in rep.errors + rep.warnings
+                                                                if e["code"] in ("ATTRIBUTE_CEILING", "MONSTER_STATS")])
+
+    def test_a_retcon_rewinds_the_clock_and_retracts_what_never_was(self):
+        """DEV-20261204-SL-45 (klein T000147; autor 04/12, 'Marcar e voltar'): o turno anulado deixava os 13 minutos e o lugar
+        criado de pé. O meta.retcon com time.rewind_to volta ao clock_before do turno anulado, se nenhum evento de turno depois
+        dele fica de pé; retracted tira o arquivo da listagem e da busca (o histórico fica); fora do retcon os dois recusam; a
+        ficha ou a cena que ficam no lugar anulado recusam (RETRACTED_IN_USE)."""
+        from engine.apply import apply_turn
+        from engine.errors import EngineError
+        from engine import lookup as lk
+
+        c = self.c
+        loc = c.root / "world" / "locations"
+        loc.mkdir(parents=True, exist_ok=True)
+        (loc / "loc_prova.json").write_text(json.dumps({"id": "loc_prova", "name": "Prova", "parent": None, "instant": True,
+                                                        "kind": "portal"}), encoding="utf-8")
+        path = c.root / "entities" / "characters" / "pc_jin.json"
+        jin = json.loads(path.read_text(encoding="utf-8"))
+        jin["stats"]["hp"] = {"current": 12, "max": 12}  # o PV derivado da ficha da sonda
+        path.write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+        before = c.clock
+
+        def attempt(intent, **fields):
+            tid = self.propose(Campaign.open("sonda"), intent={"type": intent}, **fields)
+            try:
+                return apply_turn(Campaign.open("sonda"), tid)
+            except EngineError as exc:
+                from engine.turns import discard_turn
+                discard_turn(Campaign.open("sonda"), tid)
+                return exc
+
+        def ev(text):
+            return [{"type": "combat", "summary": text, "importance": 3, "actors": ["pc_jin"]}]
+        self.assertNotIsInstance(attempt("combat.attack", time={"advance_minutes": 13}, events=ev("luta na prova")), EngineError)
+        t1 = Campaign.open("sonda").meta["current"]["turn"]
+        attempt("combat.attack", time={"advance_minutes": 5}, events=ev("outra luta"))
+        t2 = Campaign.open("sonda").meta["current"]["turn"]
+        self.assertNotEqual(Campaign.open("sonda").clock["minute"], before["minute"])
+        retcon = {"player_input": "/retcon", "events": [{"type": "retcon", "summary": "não houve", "importance": 2, "actors": ["pc_jin"]}]}
+        self.assertIn("REWIND_BLOCKED", str(attempt("meta.retcon", time={"rewind_to": t1}, **retcon)))  # o t2 fica de pé
+        self.assertIn("TIME_BACKWARDS", str(attempt("combat.attack", time={"rewind_to": t1})))
+        res = attempt("meta.retcon", time={"rewind_to": {"turn": t1, "annuls": [t2]}}, **retcon)
+        self.assertNotIsInstance(res, EngineError, res)
+        c = Campaign.open("sonda")
+        self.assertEqual((c.clock["absolute_day"], c.clock["minute"]), (before["absolute_day"], before["minute"]))
+
+        retract = {"by": "gm", "op": "set", "file": "world/locations/loc_prova.json", "path": "retracted",
+                   "value": {"by": "retcon", "reason": "não houve"}, "reason": "/retcon"}
+        self.assertIn("RETRACT_RETCON_ONLY", str(attempt("explore.search", state_changes=[retract])))
+        path = c.root / "entities" / "characters" / "pc_jin.json"
+        jin = json.loads(path.read_text(encoding="utf-8"))
+        jin["location"] = "loc_prova"
+        path.write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+        self.assertIn("RETRACTED_IN_USE", str(attempt("meta.retcon", state_changes=[retract], **retcon)))  # o PC ficava no lugar anulado
+        move = {"by": "gm", "op": "set", "file": "entities/characters/pc_jin.json", "path": "location", "value": None, "reason": "/retcon"}
+        res = attempt("meta.retcon", state_changes=[retract, move], **retcon)
+        self.assertNotIsInstance(res, EngineError, res)
+        self.assertNotIn("Prova", str(lk.find(Campaign.open("sonda"), "loc_prova")))
+        self.assertEqual(json.loads((loc / "loc_prova.json").read_text(encoding="utf-8"))["name"], "Prova")  # o histórico fica
+
+    def test_the_class_turn_casts_and_reads_what_it_staged(self):
+        """Leva 281 (ensaio do arco das sombras): a disciplina que o turno do Job Change grava vale no cast do mesmo turno (o
+        cast lia só a ficha e recusava), a mana que o chamar da tropa tirou entra no 💧 do cast, a técnica que é um comando do
+        engine (mechanics.engine) não é TECHNIQUE_INCOMPLETE e a régua do 'a sério' diz o rank real que o attack usa."""
+        from engine import magic, troops
+        from engine.validate import technique_issues
+
+        c, tid = self._class_turn()
+        before = int(c.character("pc_jin")["stats"]["mana"]["current"])
+        paid = troops.call(c, "pc_jin", "tropa_jin", 5, turn=tid, trait="invocacao")["cost"]
+        out = magic.cast_on_turn(c, tid, "pc_jin", "sombras", "E", forma="a sombra sobe do chão", nome="Arise", rng=lambda n: 10)
+        cast = out["cast"]
+        self.assertEqual(cast["mana_before"], before - paid)
+        self.assertEqual(technique_issues(c, {"name": "Extração de Sombras", "level": 1, "effect": "extrai a sombra",
+                                              "source": "sistema:job_change", "mechanics": {"engine": "engine tropa extrair"}})[0], [])
+        self.assertTrue(technique_issues(c, {"name": "X", "level": 1, "effect": "x", "source": "x", "mechanics": {"engine": "faz"}})[0])
+        u = c.universe
+        ch = {"stats": {"attributes": {a: 40 for a in u.attributes}}, "abilities": {"sword": {"school": "x", "rank": "E"}, "disciplines": {}}}
+        line = " ".join(R.scale_ruler(u, ch))
+        self.assertIn(R.real_rank(u, ch, "E", "attributes"), line)
+        self.assertNotEqual(R.real_rank(u, ch, "E", "attributes"), "E")
+
+    def test_leaving_an_instant_says_it_closes(self):
+        """Leva 281: o PLACE_LEFT_OPEN da instantânea falava do relógio do Duplo; agora diz que sair a fecha (#instant_dungeon.exit),
+        e o lugar que o /retcon anula não avisa."""
+        from engine.errors import Report
+
+        c = self.c
+        loc = c.root / "world" / "locations"
+        loc.mkdir(parents=True, exist_ok=True)
+        for lid, extra in (("loc_inst", {"instant": True}), ("loc_fora", {})):
+            (loc / f"{lid}.json").write_text(json.dumps({"id": lid, "name": lid, "parent": None, "kind": "portal", **extra}), encoding="utf-8")
+        path = c.root / "entities" / "characters" / "pc_jin.json"
+        jin = json.loads(path.read_text(encoding="utf-8"))
+        jin["location"] = "loc_inst"
+        path.write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+        c = Campaign.open("sonda")
+        move = {"op": "set", "file": "entities/characters/pc_jin.json", "path": "location", "value": "loc_fora"}
+        rep = Report()
+        opt_in.check_left_open(c, {"state_changes": [move]}, rep, {})
+        self.assertIn("fecha", str(rep.warnings))
+        rep = Report()
+        opt_in.check_left_open(c, {"state_changes": [move, {"op": "set", "file": "world/locations/loc_inst.json", "path": "retracted",
+                                                             "value": {}}]}, rep, {})
+        self.assertEqual(rep.warnings, [])
+
+    def test_rules_reads_the_tables_world(self):
+        """Leva 281: 'engine rules klein_orleans sombra' buscava a palavra 'klein_orleans' no MT e o Mestre do SL concluía que a
+        regra não existia; a mesa no 1º alvo vale como --campaign."""
+        import contextlib
+        import io
+
+        from engine import cli
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            cli.main(["rules", "sonda", "extração", "--json"])
+        self.assertIn("shadows", buf.getvalue())
+
 if __name__ == "__main__":
     unittest.main()

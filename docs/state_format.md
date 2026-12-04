@@ -587,9 +587,17 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   ameaça do rank); sem ele, `AREA_SOURCE`; forma fora de `combat.json#area.per_target_m` ou tamanho ≤ 0, `SCHEMA`.
 - **Tropa** (opt-in do universo, `combat.json#troops`; o SL): a massa invocada numa ficha de monstro com
   `"troop": {"owner": "<dono>", "kind": "semente|sombra|horda", "head_hp": 300, "species": "...", "trait": "<traço>",
-  "patente": "<patente>", "reserve": 40}` (`trait` na semente, `patente` e `reserve` na sombra). As cabeças em campo são
-  ⌈`stats.hp.current` / `head_hp`⌉; PV 0 = fora de campo (sem `HP_ZERO`). Nasce e enche pelo `engine tropa chamar`
-  (a sombra nasce na extração, pelo `turn add create` com `reserve`); o `validate` exige dono e `head_hp`, e avisa
+  "patente": "<patente>", "reserve": 40, "extracted": 3}` (`trait` na semente, `patente` e `reserve` na sombra; `extracted`
+  na horda: as cabeças mortas que já passaram pela extração). As cabeças em campo são
+  ⌈`stats.hp.current` / `head_hp`⌉; PV 0 = fora de campo (sem `HP_ZERO`); a faixa de PV do rank (`MONSTER_STATS`) vale por
+  cabeça (`head_hp`). Nasce e enche pelo `engine tropa chamar`; com a classe das sombras na ficha (ou gravada no turno),
+  o chamar converte a semente em sombra (`system.json#shadows.seed_to_army`). A sombra nasce no `engine tropa extrair
+  --dono <pc> --alvos <morto>[,<horda>:<n>] [--nomear <morto>=<nome>]`: um registro, 3 tentativas por morto, a escala e
+  o prazo desde a morte (`#shadows.extraction.window`; `EXTRACT_ALIVE|DONE|STRONGER|TOO_LATE|HEADS|NO_CLASS`); o morto
+  com ficha ganha `shadow_extracted: {by, turn, ok}`, a massa vai à `reserve` da tropa da espécie e da patente, e o
+  nomeado ganha ficha `npc_sombra_<id>` com `shadow: {"owner", "patente", "from"}` (a faixa pelo dono de hoje,
+  `#shadows.scale`; fora dela, `SHADOW_BAND`). Tropa e sombra do PC com nível têm o teto do dono. O `validate` exige
+  dono e `head_hp`, e avisa
   `TROOP_OWNER_DOWN` com o dono caído e a tropa em campo. No encontro, o participante leva `troop_of: <dono>`. A horda que
   um inimigo invoca (`kind: "horda"`, o dono é o invocador) nasce pelo `turn add create`, sem custo, e enche com `inc
   stats.hp.current` de reason `reforco:<invocador>` (`combat.json#troops.horde`).
@@ -705,6 +713,12 @@ de se espalhar no tick, deixa de ser fonte de fama, e o conhecimento que já
 espalhou nas regiões (`via` ele) é retirado junto. Fato errado também:
 `facts: [{"retract": "F0062", "reason": "retcon:<motivo>"}]` no `meta.retcon`.
 Ele fica em `world/facts.json` com `retracted` e sai da consulta do oráculo.
+Arquivo que um turno anulado criou (lugar, ficha) leva `retracted: {"by", "reason"}` por `op set <arquivo> retracted
+'{…}'` no `meta.retcon` (fora dele, `RETRACT_RETCON_ONLY`): sai do status, da cena, do pente fino e do `find`, e segue
+legível pelo id. Ficha ou cena que fica no lugar anulado recusa (`RETRACTED_IN_USE`: mude `location` ou `scene.location`
+no mesmo turno). O relógio volta com `set time.rewind_to '{"turn": "T…", "annuls": ["T…"]}'` (ou só o id): o
+`clock_before` do turno anulado, se nenhum evento de turno aplicado depois dele fica de pé fora de `annuls`
+(`REWIND_BLOCKED`); só em `meta.retcon` e sem `advance_minutes` (`REWIND_TURN`; DEV-20261204-SL-45).
 A resposta do oráculo vira fato no `apply` pelo registro `oracle` do turno; a
 que ficou sem fato (`ORACLE_FACT_MISSING`) se grava com `facts: [{"oracle_of": "T…"}]`.
 
