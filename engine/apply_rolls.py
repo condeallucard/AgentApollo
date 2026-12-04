@@ -40,7 +40,8 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
         mod = roll.get("modifier", 0)
         if roll.get("total") is not None and int(roll["total"]) != int(kept) + int(mod):
             rep.error("ROLL_MATH", f"{where}: total {roll['total']} ≠ {kept} + {mod}")
-        if roll.get("dc") is not None and roll.get("degree"):
+        # a tropa rola um d20 por cabeça: o total é a soma, sem grau; o engine attack já conferiu cada cabeça (DEV-20261204-SL-47)
+        if roll.get("dc") is not None and roll.get("degree") and not roll.get("troop"):
             natural = kept if roll.get("formula", "").lower().startswith(("1d20", "d20")) else None
             cf = int(roll.get("crit_from", 20))
             if cf != 20:  # o crítico alargado é o da ficha do PC, pela regra do universo (rules/checks.json#critical_by_attribute)

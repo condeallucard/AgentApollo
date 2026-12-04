@@ -970,6 +970,29 @@ class SlTableTest(SandboxCase):
         self.assertIn("cavaleiro de dois metros", troop["profile"]["appearance"])  # a forma da faixa S do INT
         self.assertEqual(c.character("pc_jin")["stats"]["mana"]["current"], 150)
 
+    def test_troop_roll_below_the_ac_in_sum_still_applies(self):
+        """DEV-20261204-SL-47 (klein T000148: 3d20 = [9, 8, 3], 2 acertos com +17 contra CA 22): o ROLL_DEGREE conferia a soma
+        dos d20 da tropa contra a CA e recusava o apply. Cada cabeça já é conferida no engine attack; o registro da tropa passa."""
+        from engine import combat, troops
+        from engine.apply import apply_turn
+
+        self._arena()
+        c = self.c
+        tid = self.propose(c, intent={"type": "combat.attack"})
+        troops.call(c, "pc_jin", "tropa_jin", 10, turn=tid, trait="invocacao", species="cavaleiro de mana")
+        orc = c.load_copy("entities/characters/npc_orc.json")
+        orc["monster"]["guild_rank"] = "A"  # o mesmo rank da tropa: sem escala, um d20 por cabeça
+        c.write_now("entities/characters/npc_orc.json", orc)
+        out = combat.run_attack(c, "tropa_jin", "npc_orc", cabecas=2, turn=tid, rng=lambda n: min(6, n))
+        roll = c.load(f"turns/{tid}.json")["rolls"][-1]
+        self.assertGreater(out["hits"], 0)
+        self.assertLess(roll["total"], roll["dc"])  # a soma (12) fica abaixo da CA; o acerto é por cabeça
+        data = c.load_copy(f"turns/{tid}.json")
+        data["state_changes"].append({"by": "gm", "op": "set", "file": "entities/characters/npc_orc.json", "path": "status",
+                                      "value": "dead", "reason": "abatido pela tropa"})
+        c.write_now(f"turns/{tid}.json", data)
+        apply_turn(c, tid)  # antes: ROLL_DEGREE 'success' ≠ 'failure'
+
     def test_one_reaction_per_round(self):
         """DEV-20261203-SL-41 (klein T000141: a r5, segunda aparada do Klein na rodada 1, passou): o engine só escrevia 'reação
         gasta'. A defesa e o ataque de oportunidade gravam round e reaction no registro; a segunda reação na mesma rodada
