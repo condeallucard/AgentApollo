@@ -532,6 +532,27 @@ def hp_max(c: Campaign, ch: dict) -> tuple[int, int, int, int]:
     return expected, max((v for k, v in floors.items() if u.rank_index(k) <= top), default=0), vit, top
 
 
+def ac_derived(u, ch: dict) -> tuple[int, str]:
+    """A CA pela conta de rules/attributes.json#derived.ac (o teto da ficha; com enforced, também o piso) e a conta por extenso."""
+    agi, _ = R.effective_attribute(u, ch, "AGI")
+    school, smech = R.school_mechanics(u, ch)
+    school_ac = int(smech.get("ac", 0) or 0)
+    equipped = set((ch.get("inventory") or {}).get("equipped", {}).values())
+    armor = sum(int(i.get("ac_bonus", 0) or 0) for i in (ch.get("inventory") or {}).get("carried", []) if i.get("id") in equipped)
+    mechs = [R.trait_mechanics(u, t) for t in (ch.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)]
+    # ac soma; ac_max (ver o golpe vindo) não soma entre traços: vale o maior (rules/attributes.json#derived.ac.traits)
+    traits_ac = sum(int(m.get("ac", 0) or 0) for m in mechs) + max((int(m.get("ac_max", 0) or 0) for m in mechs if "ac" not in m), default=0)
+    art = u.rules("attributes")["derived"]["ac"].get("rank_bonus_of")  # o domínio que defende (Naruto: o taijutsu, NSM §57-3)
+    if art:
+        from .checks import actor_rank  # local: checks importa o validate
+    rank_ac = R.attack_bonus(u, actor_rank(ch, art, u)) if art else 0
+    rank_ac = 0 if rank_ac == "narrative" else int(rank_ac)
+    ceiling = 10 + R.modifier(u, agi) + rank_ac + school_ac + armor + traits_ac
+    how = (f"10 + mod(AGI efetiva {agi})" + (f" + domínio {art} {rank_ac:+d}" if art else "") + f" + escola {school_ac:+d} + armadura "
+           f"equipada (ac_bonus) {armor:+d} + traços {traits_ac:+d} (SM §6; rules/attributes.json#derived.ac)")
+    return ceiling, how
+
+
 def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
     """Números derivados da ficha (SM §6, rules/attributes.json#derived): PV pela fórmula, CA com fonte, disciplinas,
     Touki e categoria de mana coerentes. Personagem forte é forte pela ficha, não por número solto."""
@@ -562,29 +583,17 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
     elif stats["hp"]["max"] < floor:
         rep.warn("PV_BELOW_RANK_FLOOR", f"PV máximo {stats['hp']['max']} < piso {floor} do rank {u.ranks[top - 1]}: Santo+ não cai com poucos golpes "
                                         f"de quem está abaixo (SM §34; rules/attributes.json#derived.hp_max.rank_floor)", where)
-    agi, _ = R.effective_attribute(u, ch, "AGI")
-    school, smech = R.school_mechanics(u, ch)
-    school_ac = int(smech.get("ac", 0) or 0)
     for issue in R.own_school_issues(u, ch):
         rep.error("SCHOOL_MECHANICS", f"abilities.sword.mechanics: {issue} (rules/swordsmanship.json#own_school)", where)
-    equipped = set((ch.get("inventory") or {}).get("equipped", {}).values())
-    armor = sum(int(i.get("ac_bonus", 0) or 0) for i in (ch.get("inventory") or {}).get("carried", []) if i.get("id") in equipped)
-    mechs = [R.trait_mechanics(u, t) for t in ab.get("traits", []) or [] if isinstance(t, dict)]
-    # ac soma; ac_max (ver o golpe vindo) não soma entre traços: vale o maior (rules/attributes.json#derived.ac.traits)
-    traits_ac = sum(int(m.get("ac", 0) or 0) for m in mechs) + max((int(m.get("ac_max", 0) or 0) for m in mechs if "ac" not in m), default=0)
-    art = u.rules("attributes")["derived"]["ac"].get("rank_bonus_of")  # o domínio que defende (Naruto: o taijutsu, NSM §57-3)
-    if art:
-        from .checks import actor_rank  # local: checks importa o validate
-    rank_ac = R.attack_bonus(u, actor_rank(ch, art, u)) if art else 0
-    rank_ac = 0 if rank_ac == "narrative" else int(rank_ac)
-    ceiling = 10 + R.modifier(u, agi) + rank_ac + school_ac + armor + traits_ac
-    how = (f"10 + mod(AGI efetiva {agi})" + (f" + domínio {art} {rank_ac:+d}" if art else "") + f" + escola {school_ac:+d} + armadura "
-           f"equipada (ac_bonus) {armor:+d} + traços {traits_ac:+d} (SM §6; rules/attributes.json#derived.ac)")
+    ceiling, how = ac_derived(u, ch)
     if isinstance(stats.get("ac"), int) and stats["ac"] > ceiling:
         rep.warn("AC_UNSOURCED", f"CA {stats['ac']} > {ceiling} = {how}", where)
-    elif isinstance(stats.get("ac"), int) and stats["ac"] < ceiling and u.rules("attributes")["derived"]["ac"].get("enforced"):
-        rep.error("AC_DERIVED", f"CA {stats['ac']} < {ceiling} = {how}: grave stats.ac {ceiling} (no turno que muda a AGI, a "
-                                f"armadura, a escola ou o traço)", where)
+    elif isinstance(stats.get("ac"), int) and stats["ac"] < ceiling and (enforced := u.rules("attributes")["derived"]["ac"].get("enforced")):
+        if enforced == "new":  # só a ficha nova nasce na conta (o apply recusa); a antiga avisa (MT, leva 287)
+            rep.warn("AC_BELOW", f"CA {stats['ac']} < {ceiling} = {how}: grave stats.ac {ceiling}", where)
+        else:
+            rep.error("AC_DERIVED", f"CA {stats['ac']} < {ceiling} = {how}: grave stats.ac {ceiling} (no turno que muda a AGI, a "
+                                    f"armadura, a escola ou o traço)", where)
     cf = u.rules("attributes").get("casual_feats")
     if cf:  # sobre-humano narrado no piso da faixa: a ficha guarda as imagens que o check mostra (SM §6)
         lo, hi = cf["images"]

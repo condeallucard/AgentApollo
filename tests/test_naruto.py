@@ -146,7 +146,7 @@ class NarutoSheetCase(SandboxCase):
                              "background": ""},
                  "stats": {"attributes": {"CHAKRA": 14, "INT": 12, "FOR": 11, "VEL": 13, "VONT": 12, "CAR": 10},
                            "hp": {"current": 111, "max": 111}, "mana": {"current": 120, "max": 120, "category": "media", "control": "bom"},
-                           "ac": 10, "physical_milestones": 0},
+                           "ac": 24, "physical_milestones": 0},
                  "abilities": {"disciplines": {"katon": "C"}, "silent_casting": [], "sword": {"school": "goken", "rank": "D"},
                                "touki": None, "techniques": [], "traits": [], "languages": ["lingua_comum"]},
                  "training": {}, "inventory": {"carried": [], "equipped": {}}, "money": {"copper": 50000}, "location": None,
@@ -178,6 +178,16 @@ class NarutoTableTest(NarutoSheetCase):
         self.assertIn("selos", cast["line"])
         self.assertEqual(validate_campaign(self.c).errors, [])
 
+    def test_the_ac_follows_speed_and_taijutsu(self):
+        """Leva 287 (autor 05/12, depois do DEV-20261205-SL-52, 'Igual ao SL'): a CA do Naruto é 10 + VEL + o taijutsu + escola,
+        e os dois sobem no treino; a CA abaixo da conta recusa (AC_DERIVED), com o valor."""
+        path = self.c.root / "entities" / "characters" / "pc_shin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        sheet["stats"]["attributes"]["VEL"] = 16
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        rep = validate_campaign(Campaign.open("sonda"))
+        self.assertIn("AC_DERIVED", rep.codes())
+        self.assertIn(f"CA {sheet['stats']['ac']} < {sheet['stats']['ac'] + 3}", str(rep.errors))
 
     def test_a_cast_turn_applies(self):
         """A sandbox achou quatro acessos do engine a máquinas que só o MT tem (herança, dádiva do patrono, poderes de fora) e a

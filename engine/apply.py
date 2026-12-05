@@ -463,7 +463,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
 
     post = validate_campaign(c)  # o aviso que já existia antes do turno não se repete aqui: fica no validate do início e do fim da sessão
     born = {rel for rel, before in original_docs.items() if before is None and rel.startswith("entities/characters/")}
-    for w in [w for w in post.warnings if w["code"] == "AC_UNSOURCED" and w.get("where") in born]:
+    for w in [w for w in post.warnings if w["code"] in ("AC_UNSOURCED", "AC_BELOW") and w.get("where") in born]:
         # ficha nova nasce no teto derivado: a copiada de molde trazia a CA dele
         post.error("AC_DERIVED", f"ficha nova: {w['message']}", w["where"])
     fresh = rep.warnings + [w for w in post.warnings if _warning_key(w) not in standing]

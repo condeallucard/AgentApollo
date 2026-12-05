@@ -33,7 +33,7 @@ class LearnsTest(SandboxCase):
     def setUp(self) -> None:
         super().setUp()
         rim = character(RIM, name="Rimuru", hp=400, attrs={"AGI": 10}, traits=[json.loads(json.dumps(SABIO))])
-        rim["stats"]["ac"] = 5
+        rim["stats"]["ac"] = 10  # a conta da AGI 10 (a ficha nova do MT nasce nela, leva 287)
         rui = character(RUI, name="Rui", hp=200, attrs={"FOR": 18}, sword_rank="rei",
                         carried=[{"id": "item_espada_rui", "name": "espada", "qty": 1, "weight_kg": 1, "value_copper": 100,
                                   "tags": ["arma"], "weapon": "espada"}])

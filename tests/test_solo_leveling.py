@@ -236,8 +236,8 @@ class SlTableTest(SandboxCase):
         rep = validate_campaign(Campaign.open("sonda"))
         self.assertIn("AC_DERIVED", rep.codes())
         self.assertIn("CA 11 < 20", str(rep.errors))
-        for other in ("mushoku_tensei", "naruto"):
-            self.assertFalse(get_universe(other).rules("attributes")["derived"]["ac"].get("enforced"), other)
+        enforced = {u: get_universe(u).rules("attributes")["derived"]["ac"].get("enforced") for u in ("mushoku_tensei", "naruto")}
+        self.assertEqual(enforced, {"mushoku_tensei": "new", "naruto": True})  # leva 287: o MT só na ficha nova
 
     def test_a_theme_the_world_lacks_is_refused(self):
         """Leva 244: o preset do SL nasce sem a escravidão; a chave de um tema que o mundo não tem é THEME_UNKNOWN."""

@@ -69,6 +69,9 @@ def character(cid: str, kind: str = "npc", *, name: str | None = None, race: str
     cats = json.loads((REPO / "universes/mushoku_tensei/rules/magic.json").read_text(encoding="utf-8"))["mana_categories"]
     fit = [k for k, v in cats.items() if isinstance(v, int) and v <= mana[1]] or ["pequena"]
     sheet["stats"]["mana"]["category"] = max(fit, key=lambda k: cats.get(k, 0))  # coerente com o máximo
+    from engine.universe import get_universe
+    from engine.validate import ac_derived
+    sheet["stats"]["ac"] = ac_derived(get_universe("mushoku_tensei"), sheet)[0]  # a ficha nova do MT nasce na conta (leva 287)
     return sheet
 
 

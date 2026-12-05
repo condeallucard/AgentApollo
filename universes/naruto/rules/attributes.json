@@ -101,6 +101,8 @@
     "ac": {
       "formula": "10 + VEL + bônus do domínio em taijutsu (abilities.sword) + escola + traço com ac",
       "rank_bonus_of": "espada",
+      "enforced": true,
+      "enforced_source": "decisão do autor 2026-12-05 (pop-up da leva 287, depois do DEV-20261205-SL-52): a CA abaixo da conta recusa (AC_DERIVED), a que nasce e a que fica para trás quando a VEL ou o taijutsu sobem no treino; na sandbox antiga (tag arquivo/sandbox-naruto, anterior à calibração da leva 215) o Kakashi tinha CA 10 contra 33",
       "source": "rpg_adaptation — calibrado no bench da escala (Demiurgus, 2026-11-29: 27 âncoras do databook ×4, 7 critérios, a régua do autor P-03 ~6 golpes limpos no mesmo rank, defesa 10 + eixo NSM §57-3, teto por distância §32-4); decisão do autor de 2026-11-29 (dev/demiurgus/naruto/triagem.json#pendencias_do_goal P-01, P-03); a defesa é VEL + taijutsu (NSM §57-2, a ação golpe); a defesa de assinatura (Escudo de Areia, Baika) é traço com ac na ficha, nunca número solto"
     },
     "initiative": {

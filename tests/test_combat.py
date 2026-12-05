@@ -39,6 +39,7 @@ class CombatCase(SandboxCase):
         super().setUp()
         lilia = character("npc_lilia", name="Lilia", attrs={"FOR": 15, "AGI": 15}, hp=12, sword_rank="intermediario", carried=ARMS)
         lilia["abilities"]["sword"]["school"] = "deus_espada"
+        lilia["stats"]["ac"] = 11  # a conta: 10 + mod(AGI 15) +2, Deus da Espada −1 (a ficha nova do MT nasce nela, leva 287)
         self.play(intent={"type": "creation.npc"}, state_changes=[
             create("rules", "entities/characters/npc_lilia.json", lilia),
             create("world", "entities/characters/npc_lobo.json", wolf())])

@@ -209,6 +209,8 @@ class TurnBuilderTest(SandboxCase):
         """Cada recusa medida na klein_caelwyn sai no lote que a causou, com nada gravado."""
         wrong_hp = character("npc_eva", location="loc_vila")
         wrong_hp["stats"]["hp"] = {"current": 30, "max": 30}
+        low_ac = character("npc_eva", attrs={"AGI": 16}, location="loc_vila")  # leva 287: a ficha nova do MT nasce na conta (13)
+        low_ac["stats"]["ac"] = 10
         cases = [
             ("SCHEMA", ['event magic "Ana conjura uma bolha" --importance 3'], "social"),  # tipo inventado; a mensagem lista os válidos
             ("REF", ['event social "Ana fala" --witnesses npc_bruno --importance 3', 'npc npc_bruno "olha" --perceived "cabelo branco"'], "@n"),
@@ -217,6 +219,7 @@ class TurnBuilderTest(SandboxCase):
             ("REF", ['know npc_carla "Bruno contou do moleiro" --source told'], "via"),
             ("PERMISSION", ["op set world/facts.json facts []"], "facts"),
             ("HP_DERIVED", [["op", "create", "npc_eva", json.dumps(wrong_hp)]], "linha 1"),
+            ("AC_DERIVED", [["op", "create", "npc_eva", json.dumps(low_ac)]], "grave stats.ac 13"),
             ("TITLE_UNGRANTED", ['op append pc_ana titles "Guardiã da Vila"'], "concedido"),
         ]
         for code, lines, hint in cases:
