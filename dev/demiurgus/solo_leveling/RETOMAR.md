@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 283 no main dos dois repositórios: SL-48 fechado sem decisão nova (o drop do chefe para no S como a caixa da leva 269: chefe S com crítico = 3 itens S, chefe NAC larga S). A klein deve um 3º item S do drop do T000153 (OOC do autor ao Mestre). Ainda provisórios: o teste de extração (rpg_adaptation), o desempate da patente inicial no 18–20 e no 26, a tabela ranks.json#mana_cost e os 16 de mana por ponto de INT. Próximo: o achado que a klein trouxer; ensaiar na sandbox o arco pós-Job Change (promoção de sombra, refazer em luta, extração no limite).
-- **Escrito em:** 2026-12-04 22:50 UTC
+- **Próximo passo:** Leva 284 no main dos dois repositórios (RPG 224b671f, DEV b71a1c1): SL-50 (o NAC a menos de 2 ranks rola near_rank 15d8 arma / 16d8 feitiço, provisional, só no SL; MT e Naruto intocados) e SL-49 (taste_words_by_band; a klein já tem o grau pelo fix T000160). Falta o Mestre ao vivo: /retcon T000159 e rejogar a luta com o Contramestre em rodadas com dano (escolha do autor 05/12: 'Retcon depois da leva'). Lição do autor: Demiurgus do SL resolve só no SL. Ainda provisórios: o teste de extração, o desempate da patente no 18–20 e no 26, ranks.json#mana_cost, os 16 de mana por INT. Fora do escopo: feitiço em área NAC segue narrativo (area.py). Próximo: o achado que a klein trouxer.
+- **Escrito em:** 2026-12-05 05:59 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
