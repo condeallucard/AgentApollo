@@ -1433,17 +1433,22 @@ def _play_turn(turn: dict) -> bool:
 def check_desire_body(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     """O corpo escrito segue o 💗 (achado dante T000249; recado nº 39 I): a palavra do gosto (profile.desire.taste_words) no
     build ou no chest em todo SIM, nenhuma no NÃO (rules/social.json#pc_desire). Recusa na ficha nova ou tocada, aviso na
-    que está em cena no turno de jogo. A distância entre SIM e SIM (excepcional) fica com a prosa."""
+    que está em cena no turno de jogo. O grau da faixa, quando o PC o tem (profile.desire.taste_words_by_band), também se
+    confere: o SIM (excepcional) com «extremamente grandes» (achado klein T000158, DEV-20261205-SL-49)."""
     from .oracle import pc_desire
 
-    words = [R.fold(w) for w in (pc_desire(c) or {}).get("taste_words") or [] if str(w).strip()]
+    desire = pc_desire(c) or {}
+    words = [R.fold(w) for w in desire.get("taste_words") or [] if str(w).strip()]
     if not words:
         return
+    by_band = {b: [R.fold(w) for w in ws if str(w).strip()] for b, ws in (desire.get("taste_words_by_band") or {}).items()}
 
     def wrong(prof: dict) -> str | None:
         band, hit = str(prof.get("desire_match") or ""), [w for w in words if w in _body_text(prof)]
         if band.startswith("SIM") and not hit:
             return f"o 💗 deu {band}, e o corpo não tem a palavra do gosto («{words[0]}»), ao lado da forma"
+        if (need := by_band.get(band)) and not any(w in _body_text(prof) for w in need):
+            return f"o 💗 deu {band}, e o corpo não tem a palavra do grau («{need[0]}», profile.desire.taste_words_by_band)"
         if band.startswith("NÃO") and hit:
             return f"o 💗 deu {band}, e o corpo tem «{hit[0]}»: o NÃO tira o grau do gosto"
         return None

@@ -80,6 +80,8 @@
     "A": "8d8",
     "S": "12d8",
     "NAC": "narrative",
+    "near_rank": {"NAC": "16d8"},
+    "near_rank_note": "decisão do autor 2026-12-05 (DEV-20261205-SL-50 da klein T000159: o golpe NAC sem dado matou o chefe S num acerto): o NAC a menos de 2 ranks do alvo (o S, o NAC) tem dado; o narrativo é só a 2+ ranks (#scale_resolution). 16d8 é o degrau seguinte da escada, +4d8 como do A para o S; provisional, a obra não dá número. Só no SL",
     "plus": "mod(INT) do conjurador, uma vez por feitiço (o crítico dobra os dados, não o mod)"
   },
   "mana_cost": {

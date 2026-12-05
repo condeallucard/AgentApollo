@@ -396,6 +396,40 @@ class DesireTest(SandboxCase):
         self.play(intent={"type": "meta.config"}, resolution="mesa", scene={"present": [PC, "npc_anke"]})  # turno meta não cobra
         self.assert_refused("DESIRE_LINE_UNSHOWN", scene={"present": [PC, "npc_anke"]}, narrative="Anke passa.")
 
+    def test_the_exceptional_band_needs_the_word_of_its_grade(self):
+        """DEV-20261205-SL-49 (klein T000158): a Han Yeri, SIM (excepcional), saiu com 17 cm e a Nam Bora, SIM, com 18: «grandes»
+        cabe em «extremamente grandes» e nada pedia o grau. Com taste_words_by_band, o excepcional sem a palavra dele é recusado."""
+        import json
+
+        from engine import dice as dice_mod
+        from engine import turns as turns_mod
+        from engine.apply import ValidationFailed, apply_turn
+
+        self.play(intent={"type": "meta.config"}, resolution="mesa", scene={"present": [PC]}, state_changes=[op(
+            "gm", "set", f"entities/characters/{PC}.json", "profile.desire",
+            {"attracted_to": ["f"], "taste": "seios grandes; no excepcional, extremamente grandes", "taste_words": ["grandes"],
+             "taste_words_by_band": {"SIM (excepcional)": ["extremamente grandes"]}})])
+
+        def born(cid: str, value: int, body: str):
+            old = dice_mod.default_rng
+            dice_mod.default_rng = lambda sides, it=iter([value]): next(it, 99)
+            tid, _ = turns_mod.new_turn(self.reopen(), "", "")
+            try:
+                sheet = character(cid, name=cid[4:].title(), birth=(425, "verao", 3), body=body)
+                turns_mod.add_pieces(self.reopen(), [["op", "create", cid, json.dumps(sheet)], ["set", "intent.type", "creation.npc"]])
+                apply_turn(self.reopen(), tid)
+            except ValidationFailed as exc:
+                turns_mod.discard_turn(self.reopen(), tid)
+                return exc.report.codes()
+            finally:
+                dice_mod.default_rng = old
+            return []
+
+        big = "seios grandes, uns 18 cm de base cada, redondos e altos"
+        self.assertIn("DESIRE_BODY_MISMATCH", born("npc_yeri", 3, big))  # excepcional com o corpo do SIM
+        self.assertEqual(born("npc_yeri", 3, "seios extremamente grandes, uns 23 cm de base cada, que passam do tronco"), [])
+        self.assertEqual(born("npc_bora", 20, big), [])  # o SIM segue só com a palavra do gosto
+
     def test_the_line_shows_the_sheet_after_the_author_change(self):
         """Achado don_asura T000056: a Dora, NÃO no dado e SIM pela troca do autor (meta.retcon), entrava em cena e a recusa
         pedia ao Mestre o «NÃO» velho do log; ele passava a narrar contra a ficha."""

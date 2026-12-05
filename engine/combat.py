@@ -630,6 +630,13 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         dmg_parts, fixed, narrative, more = _weapon_damage(u, combat, weapon, mod, sdmg, rank, art, school, mech, improvised,
                                                            discipline)
         prov += more
+        near = (combat["sword_rank_extra_damage"].get("near_rank") or {}).get(rank) if narrative else None
+        if near and R.attack_scale(u, rank, floor_rank(c, tgt, target_rank(c, tgt, "espada", None))) != "auto_success":
+            # o rank de topo a menos de 2 ranks do alvo tem dado; o narrativo é só a 2+ (rules/ranks.json#scale_resolution)
+            narrative = False
+            dmg_parts.append((near, f"extra {art} {rank} a menos de 2 ranks"))
+            prov[:] = [x for x in prov if "dano narrativo" not in x]
+            prov.append(f"{art}={rank} a menos de 2 ranks do alvo: +{near} (rules/combat.json#sword_rank_extra_damage.near_rank)")
         ix = None if narrative or improvised or discipline else _item_extra(u, att, weapon)
         if ix:
             dmg_parts.append(ix)
@@ -1013,9 +1020,14 @@ def run_spell_attack(c: Campaign, attacker: str, target: str, cast: str, *, turn
     dome = _dome(c, cupula, target, tgt, turn)
     if rec.get("failed"):
         raise EngineError("CAST_FAILED", f"{cast} falhou no teste da magia mista: não sai (rules/magic.json#mixed_magic)")
-    if not rec.get("damage") or rec.get("damage") == "narrative":
+    dmg = rec.get("damage")
+    near = (u.rules("ranks")["spell_damage"].get("near_rank") or {}).get(rec.get("effective_rank"))
+    if dmg == "narrative" and near and not rec.get("narrative_event") and R.attack_scale(
+            u, rec.get("effective_rank"), floor_rank(c, tgt, target_rank(c, tgt, str(rec.get("discipline") or "").split("+")[0], None))) != "auto_success":
+        dmg = near  # o feitiço do rank de topo a menos de 2 ranks do alvo tem dado (rules/ranks.json#spell_damage.near_rank)
+    if not dmg or dmg == "narrative":
         raise EngineError("CAST_NO_DAMAGE", f"{cast} sem dano numérico (" + ("evento narrativo: a consequência é do GM, rules/ranks.json#impact_scale"
-                                            if rec.get("damage") == "narrative" else "feitiço sem dano na tabela") + ")")
+                                            if dmg == "narrative" else "feitiço sem dano na tabela") + ")")
     mark = f"(cast:{cast})"
     if any(r.get("vs") == target and mark in (r.get("purpose") or "") for r in data.get("rolls") or []):
         raise EngineError("CAST_TARGET_REPEAT", f"{cast} já atacou {target} neste turno: cada alvo uma vez por conjuração")
@@ -1036,13 +1048,14 @@ def run_spell_attack(c: Campaign, attacker: str, target: str, cast: str, *, turn
         return out
     # o INT entra no ataque: o cast guarda só o dado da tabela, que o check_casts do apply compara (rules/ranks.json#spell_damage.plus)
     imod = R.modifier(u, R.effective_attribute(u, att, "INT")[0]) if u.rules("combat").get("attribute_in_damage", True) else 0
-    expr = f"{rec['damage']}{imod:+d}" if imod else rec["damage"]
+    expr = f"{dmg}{imod:+d}" if imod else dmg
     parts, _, _ = _band_dice(u.rules("combat"), degree, hit.get("band"), [(expr, f"dano de {cast} ({name})")])
     records, damage = [], 0
     for expr, purpose in parts:
         r = _engine_roll(c, expr, purpose, turn, attacker, rng)
         r.pop("_natural")
-        r["why"] = (f"{cast}: {disc} {rec.get('spell_rank')} → rank efetivo {rank}, {rec['damage']}"
+        r["why"] = (f"{cast}: {disc} {rec.get('spell_rank')} → rank efetivo {rank}, {dmg}"
+                    + (" a menos de 2 ranks do alvo (near_rank)" if dmg != rec.get("damage") else "")
                     + (f" + mod INT {imod:+d}" if imod else "") + " (rules/ranks.json#spell_damage); "
                     f"folga do acerto {hit.get('band') or degree} (rules/combat.json#critical)")
         records.append(r)

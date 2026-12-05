@@ -267,6 +267,12 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
         elif isinstance(desire, dict) and desire.get("taste_words") is not None and not (
                 isinstance(desire["taste_words"], list) and all(isinstance(w, str) and w.strip() for w in desire["taste_words"])):
             rep.error("SCHEMA", "profile.desire.taste_words é lista de palavras (rules/social.json#pc_desire)", where)
+        if isinstance(desire, dict) and (tb := desire.get("taste_words_by_band")) is not None:
+            bands = c.universe.rules("social")["pc_desire"]["bands"]
+            if not isinstance(tb, dict) or any(b not in bands or not isinstance(ws, list) or not all(isinstance(w, str) and w.strip()
+                                                                                                    for w in ws) for b, ws in tb.items()):
+                rep.error("SCHEMA", f"profile.desire.taste_words_by_band é {{faixa: [palavras]}}, faixa ∈ {list(bands)} "
+                                    f"(rules/social.json#pc_desire.taste_words_by_band)", where)
         likes = desire.get("likes") if isinstance(desire, dict) else None
         if likes is not None:  # leva 243: o que o PC gosta numa NPC (rules/social.json#npc_temperament.pc_likes)
             temper = u.rules("social").get("npc_temperament") or {}

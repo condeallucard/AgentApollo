@@ -502,6 +502,50 @@ class SlTableTest(SandboxCase):
         self.assertIn("rank real C de npc_aliada", combat.run_attack(Campaign.open("sonda"), "pc_jin", "npc_orc", weapon="adaga",
                                                                       rng=lambda n: 15)["line"])  # o aliado C torna o orc C capanga
 
+    def test_the_national_blow_has_dice_one_rank_away(self):
+        """DEV-20261205-SL-50 (klein T000159, T000153): o Klein NAC acertou o chefe S sem crítico e o golpe 'narrativo' o matou.
+        NAC contra S é 1 rank (vantagem, combate pleno): o golpe e o feitiço têm dado (near_rank); só a 2+ ranks segue narrativo.
+        O MT não tem near_rank: o imperial segue como era (só o SL decidiu)."""
+        from engine import combat
+        from engine.universe import get_universe
+
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        pc = json.loads(path.read_text(encoding="utf-8"))
+        pc["abilities"]["sword"] = {"school": "assassino", "rank": "E"}
+        pc["stats"]["attributes"] = {**pc["stats"]["attributes"], "AGI": 30}  # a espada sobe ao NAC da AGI (rules/ranks.json#rank_by_attribute)
+        pc["inventory"]["carried"] = [{"id": "item_adaga", "name": "adaga", "weapon": "adaga"}]
+        path.write_text(json.dumps(pc, ensure_ascii=False), encoding="utf-8")
+        for cid, rank in (("npc_chefe_s", "S"), ("npc_chefe_a", "A")):
+            m = {"id": cid, "kind": "npc", "status": "alive", "profile": {"name": cid, "race": "race_humano"},
+                 "monster": {"guild_rank": rank, "boss": True}, "stats": {"attributes": {}, "hp": {"current": 600, "max": 600}, "ac": 5},
+                 "location": None, "conditions": []}
+            (self.c.root / "entities" / "characters" / f"{cid}.json").write_text(json.dumps(m), encoding="utf-8")
+        c = Campaign.open("sonda")
+        out = combat.run_attack(c, "pc_jin", "npc_chefe_s", weapon="adaga", rng=lambda n: 10)
+        self.assertNotIn("narrative_event", out)
+        self.assertIn("15d8", out["line"])
+        self.assertGreater(out["damage"], 0)
+        self.assertLess(out["damage"], 600)  # um acerto comum não mata o chefe S
+        far = combat.run_attack(Campaign.open("sonda"), "pc_jin", "npc_chefe_a", weapon="adaga", rng=lambda n: 10)
+        self.assertTrue(far.get("narrative_event"))  # 2 ranks: a escala decide, sem número
+        # o feitiço NAC no chefe S: 16d8 (ranks.json#spell_damage.near_rank), não o CAST_NO_DAMAGE do narrativo
+        from engine import magic
+        pc = json.loads(path.read_text(encoding="utf-8"))
+        pc["abilities"]["disciplines"] = {"fogo": "E"}
+        pc["stats"]["attributes"]["INT"] = 30
+        pc["stats"]["mana"] = {"current": 99999, "max": 99999}
+        path.write_text(json.dumps(pc, ensure_ascii=False), encoding="utf-8")
+        tid = self.propose(Campaign.open("sonda"), player_input="Jin lança fogo no chefe",
+                           scene={"location": None, "time_label": "noite", "present": ["pc_jin", "npc_chefe_s"], "situation": "portal"},
+                           mentions=["pc_jin"], menu={"options": ["a", "b", "c"], "free": "4. Outra ação (descreva)"})
+        rec = magic.cast_on_turn(Campaign.open("sonda"), tid, "pc_jin", "fogo", "NAC", forma="Lança de Fogo", nome="Lança de Fogo!")
+        self.assertEqual(rec["cast"]["damage"], "narrative")
+        hit = combat.run_spell_attack(Campaign.open("sonda"), "pc_jin", "npc_chefe_s", rec["cast"]["id"], turn=tid, rng=lambda n: 10)
+        self.assertIn("16d8 a menos de 2 ranks", hit["rolls"][-1]["why"])
+        self.assertLess(hit["damage"], 600)
+        self.assertNotIn("near_rank", get_universe("mushoku_tensei").rules("combat")["sword_rank_extra_damage"])
+        self.assertNotIn("near_rank", get_universe("mushoku_tensei").rules("ranks")["spell_damage"])
+
     def test_the_unknown_passive_is_inert_like_the_canon(self):
         """DEV-20261201-SL-19 (klein depois do T000060, autor 01/12): a primeira janela de status (fanmtl 20) traz a passiva
         (Desconhecida) Nv. MAX ao lado da Tenacidade; todo Jogador a tem, sem efeito nem mecânica, e a ficha sem ela avisa."""

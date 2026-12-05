@@ -259,7 +259,7 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
     "name": "Rudi",
     "race": "race_humano",  // povo concreto de rules/races.json (RACE_NOT_CONCRETE); no NPC novo, sem raça ou só o filtro ("nao_humana", "adulta"), o turn add rola pela demografia do lugar (rules/races.json#demography) e a prosa que o apresenta diz a raça (RACE_NOT_NARRATED), salvo a mais comum do lugar; o lugar pode ser criado no mesmo lote, e o appearance pode vir no lote seguinte, depois do 🎲
     "sex": "m",  // m ou f; outro (andrógino, sem sexo) pede "grammatical_gender": "m"|"f", o gênero da prosa (o 🫂 o mostra; SEX_TREATMENT_UNSET)
-    "desire": {"attracted_to": ["f"], "taste": "as palavras do jogador", "taste_words": ["extremamente grande"], "draws": ["estrangeiro", "mais novo"]},  // só no PC: rules/social.json#pc_desire (draws: #npc_interest.draws); a NPC nova ganha profile.desire_match do dado do engine no turn add; taste_words na ficha de outro só ao lado da forma e na prosa uma vez por pessoa no trecho (TASTE_WORD_BARE, TASTE_WORD_REPEAT); a ficha de outro nem na prosa (TASTE_WORD)
+    "desire": {"attracted_to": ["f"], "taste": "as palavras do jogador", "taste_words": ["extremamente grande"], "taste_words_by_band": {"SIM (excepcional)": ["extremamente grande"]}, "draws": ["estrangeiro", "mais novo"]},  // só no PC: rules/social.json#pc_desire (draws: #npc_interest.draws); a NPC nova ganha profile.desire_match do dado do engine no turn add; taste_words na ficha de outro só ao lado da forma e na prosa uma vez por pessoa no trecho (TASTE_WORD_BARE, TASTE_WORD_REPEAT); a ficha de outro nem na prosa (TASTE_WORD)
     "birth": {"year": 433, "season": "inverno", "day": 3},
     "physically_adult": null,
     "origin": "native",
