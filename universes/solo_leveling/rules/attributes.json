@@ -96,7 +96,9 @@
     },
     "ac": {
       "formula": "10 + mod(AGI) + armadura + bonus_escola",
-      "source": "rpg_adaptation: a do engine (a régua do MT)"
+      "source": "rpg_adaptation: a do engine (a régua do MT)",
+      "enforced": true,
+      "enforced_source": "decisão do autor 2026-12-05 (pop-up da leva 286, DEV-20261205-SL-52, klein T000165: a CA ficou em 13 com a AGI em 103, enquanto o ataque e a aparada já usavam o +46): a CA abaixo da fórmula recusa (AC_DERIVED); o turno que muda a AGI, a armadura, a escola ou o traço grava a CA nova. Na régua do teste de classe (rules/system.json#class.trial.fixed, média 38) dá CA 24, e o S com desvantagem acerta ~49% quando a reação está gasta"
     },
     "initiative": {
       "formula": "mod(AGI) + bonus_escola",

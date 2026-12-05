@@ -578,10 +578,13 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
     rank_ac = R.attack_bonus(u, actor_rank(ch, art, u)) if art else 0
     rank_ac = 0 if rank_ac == "narrative" else int(rank_ac)
     ceiling = 10 + R.modifier(u, agi) + rank_ac + school_ac + armor + traits_ac
+    how = (f"10 + mod(AGI efetiva {agi})" + (f" + domínio {art} {rank_ac:+d}" if art else "") + f" + escola {school_ac:+d} + armadura "
+           f"equipada (ac_bonus) {armor:+d} + traços {traits_ac:+d} (SM §6; rules/attributes.json#derived.ac)")
     if isinstance(stats.get("ac"), int) and stats["ac"] > ceiling:
-        rep.warn("AC_UNSOURCED", f"CA {stats['ac']} > {ceiling} = 10 + mod(AGI efetiva {agi})"
-                                 + (f" + domínio {art} {rank_ac:+d}" if art else "") + f" + escola {school_ac:+d} + armadura equipada "
-                                 f"(ac_bonus) {armor:+d} + traços {traits_ac:+d} (SM §6; rules/attributes.json#derived.ac)", where)
+        rep.warn("AC_UNSOURCED", f"CA {stats['ac']} > {ceiling} = {how}", where)
+    elif isinstance(stats.get("ac"), int) and stats["ac"] < ceiling and u.rules("attributes")["derived"]["ac"].get("enforced"):
+        rep.error("AC_DERIVED", f"CA {stats['ac']} < {ceiling} = {how}: grave stats.ac {ceiling} (no turno que muda a AGI, a "
+                                f"armadura, a escola ou o traço)", where)
     cf = u.rules("attributes").get("casual_feats")
     if cf:  # sobre-humano narrado no piso da faixa: a ficha guarda as imagens que o check mostra (SM §6)
         lo, hi = cf["images"]

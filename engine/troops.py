@@ -304,12 +304,15 @@ def round_rolls(c: Campaign, turn: str | None) -> tuple[int | None, list[dict]]:
         return None, []
     cur = turn_rel(c, turn) if turn else None
     out = [r for r in (c.load(cur, {}).get("rolls") or [] if cur else []) if r.get("round") == rnd]
+    annulled: set[str] = set()  # o turno anulado por um /retcon (time.rewind_to) não aconteceu (DEV-20261205-SL-51)
     for rel in sorted(c.listdir("turns"), reverse=True)[:40]:  # shortcut: 40 turnos para trás bastam numa rodada; mais, ler o índice
         if rel == cur:
             continue
         t = c.load(rel, {})
-        if t.get("status") != "applied":
+        if t.get("status") != "applied" or t.get("turn") in annulled:
             continue
+        if rew := (t.get("time") or {}).get("rewind_to"):
+            annulled |= {rew.get("turn"), *(rew.get("annuls") or [])} if isinstance(rew, dict) else {rew}
         out += [r for r in t.get("rolls") or [] if r.get("round") == rnd]
         if any(o.get("file") == "world/encounter.json" and (not o.get("path") or o.get("path") == "round")
                for o in t.get("state_changes") or []):

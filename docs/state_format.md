@@ -387,7 +387,8 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   `PV_BELOW_RANK_FLOOR`); `stats.ac` ≤ 10 + mod(AGI efetiva) + o bônus do
   domínio de `derived.ac.rank_bonus_of`, se o universo o der (Naruto: o taijutsu) + escola + `ac_bonus`
   dos itens equipados + bônus de CA dos traços (`AC_UNSOURCED`, aviso; na
-  ficha criada no turno, recusa `AC_DERIVED`);
+  ficha criada no turno, recusa `AC_DERIVED`; com `derived.ac.enforced`, a CA abaixo
+  da conta também recusa `AC_DERIVED`: só o Solo Leveling liga);
   `stats.mana.category` = maior categoria de `magic.json#mana_categories`
   que cabe no máximo (`MANA_CATEGORY`, aviso). `stats.mana` é o campo do recurso
   em todo universo; o nome que o Mestre lê vem de `universe.json#resource.label`.

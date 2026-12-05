@@ -199,7 +199,7 @@ class SlTableTest(SandboxCase):
                              "physically_adult": True, "origin": "native", "appearance": "x", "personality": "", "voice": "",
                              "background": ""},
                  "stats": {"attributes": dict(attrs), "attributes_base": dict(attrs), "level": 1, "points": {"unspent": 0, "extra": 0},
-                           "hp": {"current": 30, "max": 30}, "mana": {"current": 20, "max": 20}, "ac": 10, "physical_milestones": 0},
+                           "hp": {"current": 30, "max": 30}, "mana": {"current": 20, "max": 20}, "ac": 11, "physical_milestones": 0},
                  "abilities": {"disciplines": {}, "silent_casting": [], "sword": {"school": None, "rank": None},
                                "touki": None, "techniques": [], "traits": [], "languages": []},
                  "training": {}, "inventory": {"carried": [], "equipped": {}}, "money": {"copper": 500000, "ouro": 0},
@@ -222,6 +222,22 @@ class SlTableTest(SandboxCase):
         codes = validate_campaign(self.c).codes()
         for code in ("MONEY_KEY", "LEVEL_UNDECLARED", "LEVEL_POINTS", "ATTRIBUTE_CEILING"):
             self.assertNotIn(code, codes)
+
+    def test_the_ac_follows_the_agility(self):
+        """DEV-20261205-SL-52 (klein T000165; autor 05/12, pop-up da leva 286, 'Fórmula, só no SL'): a CA do Klein ficou em 13
+        com a AGI em 103 (o ataque e a aparada já usavam o +46). No SL a CA abaixo da fórmula recusa (AC_DERIVED) e a recusa
+        diz o valor; o MT e o Naruto não ligam a conferência."""
+        from engine.universe import get_universe
+        self.assertNotIn("AC_DERIVED", validate_campaign(self.c).codes())  # AGI 13 → CA 11
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        sheet["stats"]["attributes"]["AGI"] = 30
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        rep = validate_campaign(Campaign.open("sonda"))
+        self.assertIn("AC_DERIVED", rep.codes())
+        self.assertIn("CA 11 < 20", str(rep.errors))
+        for other in ("mushoku_tensei", "naruto"):
+            self.assertFalse(get_universe(other).rules("attributes")["derived"]["ac"].get("enforced"), other)
 
     def test_a_theme_the_world_lacks_is_refused(self):
         """Leva 244: o preset do SL nasce sem a escravidão; a chave de um tema que o mundo não tem é THEME_UNKNOWN."""
@@ -1071,6 +1087,28 @@ class SlTableTest(SandboxCase):
         data.setdefault("state_changes", []).append({"by": "world", "op": "set", "file": "world/encounter.json", "path": "round",
                                                      "value": 2, "reason": "fim da rodada 1"})
         c.write_now(f"turns/{nxt}.json", data)
+        self.assertIn("esquiva", combat.run_attack(c, "npc_rei", "pc_jin", esquiva=True, turn=nxt, rng=d20)["line"])
+
+    def test_a_reaction_annulled_by_a_retcon_is_not_spent(self):
+        """DEV-20261205-SL-51 (klein T000163): a esquiva do turno anulado pelo /retcon (time.rewind_to) ainda contava na rodada
+        (REACTION_SPENT). O round_rolls pula a âncora e os annuls de um retcon aplicado."""
+        from engine import combat
+        from engine.apply import apply_turn
+
+        self._arena()
+        d20 = lambda n: min(15, n)  # noqa: E731
+        tid = self.propose(self.c, intent={"type": "combat.attack"})
+        combat.run_attack(self.c, "npc_rei", "pc_jin", esquiva=True, turn=tid, rng=d20)
+        turn = self.c.load_copy(f"turns/{tid}.json")
+        turn["state_changes"] = [o for o in turn.get("state_changes") or [] if o.get("path") != "stats.hp.current"]
+        self.c.write_now(f"turns/{tid}.json", turn)
+        apply_turn(self.c, tid)
+        retcon = self.propose(Campaign.open("sonda"), intent={"type": "meta.retcon"}, player_input="/retcon",
+                              time={"rewind_to": {"turn": tid}},
+                              events=[{"type": "retcon", "summary": "a esquiva não houve", "importance": 2, "actors": ["pc_jin"]}])
+        apply_turn(Campaign.open("sonda"), retcon)
+        c = Campaign.open("sonda")
+        nxt = self.propose(c, intent={"type": "combat.attack"})
         self.assertIn("esquiva", combat.run_attack(c, "npc_rei", "pc_jin", esquiva=True, turn=nxt, rng=d20)["line"])
 
     def test_area_hits_the_troop_and_the_crowd_both_ways(self):
