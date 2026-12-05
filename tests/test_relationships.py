@@ -408,7 +408,7 @@ class DesireTest(SandboxCase):
         self.play(intent={"type": "meta.config"}, resolution="mesa", scene={"present": [PC]}, state_changes=[op(
             "gm", "set", f"entities/characters/{PC}.json", "profile.desire",
             {"attracted_to": ["f"], "taste": "seios grandes; no excepcional, extremamente grandes", "taste_words": ["grandes"],
-             "taste_words_by_band": {"SIM (excepcional)": ["extremamente grandes"]}})])
+             "taste_words_by_band": {"SIM (excepcional)": ["extremamente grand", "enorme", "imens", "descomuna"]}})])
 
         def born(cid: str, value: int, body: str):
             old = dice_mod.default_rng
@@ -428,6 +428,7 @@ class DesireTest(SandboxCase):
         big = "seios grandes, uns 18 cm de base cada, redondos e altos"
         self.assertIn("DESIRE_BODY_MISMATCH", born("npc_yeri", 3, big))  # excepcional com o corpo do SIM
         self.assertEqual(born("npc_yeri", 3, "seios extremamente grandes, uns 23 cm de base cada, que passam do tronco"), [])
+        self.assertEqual(born("npc_suji", 3, "seios imensos e pesados, uns 24 cm de base, que esticam qualquer blusa"), [])  # não é literal
         self.assertEqual(born("npc_bora", 20, big), [])  # o SIM segue só com a palavra do gosto
 
     def test_the_line_shows_the_sheet_after_the_author_change(self):

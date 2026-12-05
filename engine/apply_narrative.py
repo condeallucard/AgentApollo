@@ -1434,7 +1434,8 @@ def check_desire_body(c: Campaign, turn: dict, rep: Report, originals: dict) -> 
     """O corpo escrito segue o 💗 (achado dante T000249; recado nº 39 I): a palavra do gosto (profile.desire.taste_words) no
     build ou no chest em todo SIM, nenhuma no NÃO (rules/social.json#pc_desire). Recusa na ficha nova ou tocada, aviso na
     que está em cena no turno de jogo. O grau da faixa, quando o PC o tem (profile.desire.taste_words_by_band), também se
-    confere: o SIM (excepcional) com «extremamente grandes» (achado klein T000158, DEV-20261205-SL-49)."""
+    confere: o SIM (excepcional) com UMA das palavras do grau, que o Mestre varia (achado klein T000158, DEV-20261205-SL-49;
+    autor: 'Não precisa ser literal, interprete')."""
     from .oracle import pc_desire
 
     desire = pc_desire(c) or {}
@@ -1445,10 +1446,12 @@ def check_desire_body(c: Campaign, turn: dict, rep: Report, originals: dict) -> 
 
     def wrong(prof: dict) -> str | None:
         band, hit = str(prof.get("desire_match") or ""), [w for w in words if w in _body_text(prof)]
-        if band.startswith("SIM") and not hit:
+        need = by_band.get(band)  # o vocabulário do grau substitui a palavra do gosto nesta faixa
+        if band.startswith("SIM") and not hit and not need:
             return f"o 💗 deu {band}, e o corpo não tem a palavra do gosto («{words[0]}»), ao lado da forma"
-        if (need := by_band.get(band)) and not any(w in _body_text(prof) for w in need):
-            return f"o 💗 deu {band}, e o corpo não tem a palavra do grau («{need[0]}», profile.desire.taste_words_by_band)"
+        if need and not any(w in _body_text(prof) for w in need):
+            return (f"o 💗 deu {band}, e o corpo não diz o grau: uma das palavras de profile.desire.taste_words_by_band "
+                    f"({', '.join('«' + w + '»' for w in need[:4])}...), variando de uma NPC para outra")
         if band.startswith("NÃO") and hit:
             return f"o 💗 deu {band}, e o corpo tem «{hit[0]}»: o NÃO tira o grau do gosto"
         return None
