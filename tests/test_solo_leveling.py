@@ -239,6 +239,37 @@ class SlTableTest(SandboxCase):
         enforced = {u: get_universe(u).rules("attributes")["derived"]["ac"].get("enforced") for u in ("mushoku_tensei", "naruto")}
         self.assertEqual(enforced, {"mushoku_tensei": "new", "naruto": True})  # leva 287: o MT só na ficha nova
 
+    def test_the_system_pays_the_feat_from_its_catalog(self):
+        """DEV-20261208-SL-53 (klein T000172; autor 08/12, 'Job Change = 1 feito S'): o catálogo do SL era só o atributo da base,
+        e o Job Change (classe, habilidades, título) não cabia; os pontos de nível do mesmo turno saíam lidos como atributo da
+        recompensa. O catálogo é o do system.json#feat_payment; com nível, o ponto de recompensa é o que sobe em points.extra."""
+        from engine.errors import Report
+        from engine.sm_rules import check_rewards, reward_catalog
+        cats = reward_catalog(self.c.universe.rules("rewards"))
+        self.assertEqual(set(cats), {"atributo", "bencao_nova", "bencao_melhoria", "titulo", "item"})
+        self.assertFalse(any(v.get("requires_patron") for v in cats.values()))  # quem paga é o Sistema
+        pcf = "entities/characters/pc_jin.json"
+        feat = {"type": "quest", "summary": "o Jin fecha a missão da classe", "feat": True, "feat_rank": "S"}
+
+        def turn(category, ops, **extra):
+            reward = {"category": category, "rank": "S", "item": "a classe Necromante", "uso_hoje": "extrai a sombra do chefe", **extra}
+            return {"intent": {"type": "quest.complete"}, "state_changes": ops,
+                    "events": [feat, {"type": "quest", "summary": "o Sistema dá a classe", "reward_of": "@0", "reward": reward}]}
+
+        def codes(t):
+            rep = Report()
+            check_rewards(self.c, t, rep)
+            return [e["code"] for e in rep.errors]
+        level_points = [{"by": "rules", "op": "set", "file": pcf, "path": "stats.attributes.VIT", "value": 22, "reason": "sistema:VIT"},
+                        {"by": "rules", "op": "set", "file": pcf, "path": "stats.points.unspent", "value": 0, "reason": "sistema:pontos"},
+                        {"by": "rules", "op": "append", "file": pcf, "path": "abilities.techniques",
+                         "value": {"name": "Extração de Sombras", "level": 1, "source": "sistema:@0"}, "reason": "sistema:classe"}]
+        self.assertEqual(codes(turn("bencao_nova", level_points)), [])  # os 10 pontos do nível não são a recompensa
+        extra = lambda n: [{"by": "rules", "op": "inc", "file": pcf, "path": "stats.points.extra", "value": n, "reason": "sistema:recompensa"}]  # noqa: E731
+        why = {"attribute": "+2 VIT: a missão foi aguentar a horda"}
+        self.assertIn("REWARD_ATTRIBUTE", codes(turn("atributo", extra(3), **why)))  # +3 passa do +2 do S
+        self.assertEqual(codes(turn("atributo", extra(2), **why)), [])
+
     def test_a_theme_the_world_lacks_is_refused(self):
         """Leva 244: o preset do SL nasce sem a escravidão; a chave de um tema que o mundo não tem é THEME_UNKNOWN."""
         self.assertNotIn("THEME_UNKNOWN", validate_campaign(self.c).codes())

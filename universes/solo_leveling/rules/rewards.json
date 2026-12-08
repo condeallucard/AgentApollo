@@ -3,6 +3,13 @@
   "defer_max_days": 10,
   "defer": "o feito não precisa ser pago no turno dele: a entrega pode ser marcada numa data (agent_state/world.json#scheduled com 'reward_of': <feito>), até 10 dias depois do feito (o teto de espera do mundo dos caçadores, S5), e o alarme espera; chegando a data sem a recompensa, REWARD_DUE volta",
   "defer_note": "régua de 23 dias: os 30 da base passam da campanha inteira (um feito do dia 1 pago no dia 31 cai fora dela); com 10, o feito até o dia 13 é pago dentro da campanha, e o prazo duro da base (overdue: 14 dias ou 20 turnos) fica depois da data marcada",
+  "categories_source": "rules/system.json#feat_payment (decisão do autor 2026-12-01, pop-ups da leva 264; novel fanmtl 39, 62, 89: o Sistema paga com habilidade, título, item e ponto); gravado na leva 288 (DEV-20261208-SL-53, klein T000172: sem o catálogo, o Job Change não cabia e o Mestre marcou 'não foi feito' nos três momentos do teste de classe). Quem paga é o Sistema, sem patrono; o atributo vem da base (#attribute.category) e, com nível, entra em stats.points.extra",
+  "categories": {
+    "bencao_nova": {"name": "Habilidade nova", "what": "habilidade do Sistema nascida do que o Jogador fez: técnica Nv.1 em abilities.techniques com source sistema:<feito> (rules/system.json#skills), ou a classe do Job Change com as habilidades dela (#class.gives)"},
+    "bencao_melhoria": {"name": "Habilidade que sobe", "what": "+1 nível ou a evolução de uma habilidade que o Jogador já tem (rules/system.json#skills: o nível sobe pelo uso, a forma final pelo feito)"},
+    "titulo": {"name": "Título", "what": "título do Sistema com efeito na ficha (titles, rules/system.json#titles), concedido:npc_sistema"},
+    "item": {"name": "Item do Sistema", "what": "equipamento, pedra de runa ou caixa do rank do feito (rules/system.json#equipment), no inventário"}
+  },
   "provisional": true,
   "provisional_why": "10, do teto de 10 dias do S5/T-008; a triagem (T-002) pede conferir os 30 da base, que valem a campanha inteira: o autor decide o número"
 }

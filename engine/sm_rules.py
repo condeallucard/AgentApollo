@@ -1113,10 +1113,12 @@ def _rewards(c: Campaign, rep: Report) -> None:
 def _check_reward_attribute(c: Campaign, att: dict, r: dict, raised: list[dict], where: str, rep: Report) -> None:
     """Atributo por recompensa (rules/rewards.json#attribute): categoria comum, no tamanho do rank e com o porquê declarado
     (decisão do autor, 2026-11-29, Demiurgus P-08: saíram a trava 'raro' e o espaçamento entre recompensas)."""
-    pc = c.character(c.meta.get("player_character") or "") or {}
-    current = (pc.get("stats") or {}).get("attributes") or {}
-    points = sum(int(op.get("value") or 0) if op.get("op") == "inc" else int(op.get("value") or 0) - int(current.get(op["path"].split(".")[-1], 0))
-                 for op in raised)
+    stats = (c.character(c.meta.get("player_character") or "") or {}).get("stats") or {}
+
+    def now(path: str) -> int:  # stats.attributes.CAR ou stats.points.extra (com nível)
+        head, _, leaf = path.rpartition(".")
+        return int((stats.get(head.split(".")[-1]) or {}).get(leaf) or 0)
+    points = sum(int(op.get("value") or 0) if op.get("op") == "inc" else int(op.get("value") or 0) - now(op["path"]) for op in raised)
     cap = int((att.get("max_points") or {}).get(r.get("rank"), (att.get("max_points") or {}).get("default", 1)))
     problems = []
     if r.get("category") not in (att.get("categories") or []):
@@ -1136,8 +1138,12 @@ def check_rewards(c: Campaign, turn: dict, rep: Report) -> None:
     rule = c.universe.rules("rewards")
     pc = c.meta.get("player_character") or ""
     files = {op.get("file") for op in turn.get("state_changes") or []}
+    # com nível (o Jogador do SL) o ponto de recompensa entra em points.extra e o do nível sai de points.unspent: só o extra é
+    # da recompensa (rules/progression.json#levels; DEV-20261208-SL-53, klein T000172: os 10 pontos do nível liam como recompensa)
+    leveled = "level" in ((c.character(pc) or {}).get("stats") or {})
+    key = "stats.points.extra" if leveled else "stats.attributes"
     raised = [op for op in turn.get("state_changes") or []
-              if op.get("file") == f"entities/characters/{pc}.json" and str(op.get("path") or "").startswith("stats.attributes")]
+              if op.get("file") == f"entities/characters/{pc}.json" and str(op.get("path") or "").startswith(key)]
     itype = str((turn.get("intent") or {}).get("type") or "")
     later = json.dumps([o.get("value") for o in turn.get("state_changes") or [] if o.get("file") == "agent_state/world.json"
                         and str(o.get("path") or "").startswith("scheduled")], ensure_ascii=False)
