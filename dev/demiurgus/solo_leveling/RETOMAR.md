@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 286 e 287 no main dos dois repositórios (RPG 51977a5a, DEV 399e8f8). 286: SL-51 (o round_rolls pula a âncora e os annuls de um time.rewind_to aplicado) e SL-52 (CA pela conta no SL, AC_DERIVED; a klein já gravou pc_klein 56 e choi 17 no T000166). 287 (autor 05/12, 'veja se os outros mundos estão com problema de CA'): MT derived.ac.enforced 'new' (a ficha nova nasce na conta, a antiga avisa AC_BELOW; as 11 antigas corrigidas pelo fix: dante T000275, giraud T000073), Naruto enforced true; a conta em validate.ac_derived. Ainda provisórios: o teste de extração, o desempate da patente no 18–20 e no 26, ranks.json#mana_cost, os 16 de mana por INT, near_rank 15d8/16d8. Fora do escopo: feitiço em área NAC segue narrativo. Próximo: o achado que a klein trouxer.
-- **Escrito em:** 2026-12-05 08:38 UTC
+- **Próximo passo:** Levas 286-290 no main dos dois repos (SL-51 a SL-55 fechados; dev/achados.md do DEV sem achado SL). Pendente com o autor: o OOC da klein para o retcon do Job Change (leva 288: E000276 feat true rank S, reward bencao_nova 'a classe Necromante e suas habilidades', source sistema:E000276 nas técnicas de sombra) e o aviso da 🪟 na iniciativa (leva 289). Próximo: o achado SL novo que a klein gravar.
+- **Escrito em:** 2026-12-08 04:10 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
