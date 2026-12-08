@@ -1327,7 +1327,9 @@ def check_pc_speech(c: Campaign, turn: dict, rep: Report) -> None:
     # o nome do próprio PC é a 3ª pessoa do jogador («No meio do caminho, Giraud compra»), nunca vocativo (DEV-20261122-07)
     # e falar com a dádiva viva é pensamento, não fala (SAGE_ALOUD)
     names = set().union(*[w for cid, w in words.items() if cid not in (pid, pc)])
-    vocative = any(_vocative(said_text, n) for n in names)
+    # a tropa (rules/combat.json#troops, só no SL) tem nome comum: «os cinco redeiros, mortos…» não é vocativo (DEV-20261208-SL-55)
+    people = set().union(*[w for cid, w in words.items() if cid not in (pid, pc) and not isinstance(c.character(cid).get("troop"), dict)])
+    vocative = any(_vocative(said_text, n) for n in people)
     if not (vocative or re.search(r"[«»\"“”]|^\s*—", said_text, re.M)):
         check_said_by_verb(c, turn, rep, names | words.get(pc, set()) | (words.get(pid, set()) if pid else set()))
         return

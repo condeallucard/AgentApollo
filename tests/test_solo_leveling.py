@@ -1501,6 +1501,27 @@ class SlTableTest(SandboxCase):
         self.assertIn("nome da ficha", out["line"])
         self.assertFalse([o for o in ops if o["op"] == "create" and o["file"].endswith("npc_sombra_orc.json")])  # o comum vai à massa
 
+    def test_the_troop_name_is_not_a_vocative(self):
+        """DEV-20261208-SL-55 (klein T000176): a ficha da massa 'Os redeiros do armazém 7' tornava vocativo «extrair os cinco
+        redeiros, mortos há poucos minutos» e a entrada inteira era cobrada como fala em travessão. O nome da tropa é comum;
+        o nome de uma pessoa da mesa continua vocativo."""
+        from engine.apply_narrative import check_pc_speech
+        from engine.errors import Report
+
+        chars = self.c.root / "entities" / "characters"
+        (chars / "tropa_redeiros.json").write_text(json.dumps({"id": "tropa_redeiros", "kind": "npc", "profile": {
+            "name": "Os redeiros do armazém 7"}, "troop": {"owner": "npc_sistema", "kind": "horda", "head_hp": 160}},
+            ensure_ascii=False), encoding="utf-8")
+        (chars / "npc_bento.json").write_text(json.dumps({"id": "npc_bento", "kind": "npc", "profile": {"name": "Bento"}},
+                                                         ensure_ascii=False), encoding="utf-8")
+        c = Campaign.open("sonda")
+        prose = "O Jin ergue a mão sobre os corpos.\n\n— Levantem-se."
+        for said, code in (("extrair os cinco redeiros, mortos há poucos minutos", []),
+                           ("Bento, traga as redes do armazém agora", ["PC_SPEECH_INDIRECT"])):
+            rep = Report()
+            check_pc_speech(c, {"player_input": said, "narrative": prose, "intent": {"type": "acao.magia"}}, rep)
+            self.assertEqual([e["code"] for e in rep.errors], code, said)
+
     def test_the_shadow_follows_its_owner(self):
         """Leva 281 (autor 04/12, 'Acompanha o dono'): a patente é o lugar no exército; a faixa cresce com o INT do dono acima da
         referência, sempre abaixo do maior atributo dele; a sombra nomeada fora da faixa avisa (SHADOW_BAND); a ficha da tropa
