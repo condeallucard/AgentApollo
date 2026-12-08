@@ -730,7 +730,11 @@ def extract(c: Campaign, owner_id: str, specs: list[str], *, turn: str, rng=None
                         "value": {"by": owner_id, "turn": turn, "ok": bool(p["ok"])}, "reason": reason})
         if not p["ok"]:
             continue
-        if p["id"] in names:
+        # o chefe e a pessoa levantam com o nome da ficha, o que o Sistema mostrou na luta; --nomear dá outro (só no universo com
+        # #windows.enemy_name, o SL: DEV-20261208-SL-54); o monstro comum vai à massa, salvo o --nomear
+        true_name = bool(((u.optional_rules("system") or {}).get("windows") or {}).get("enemy_name")) and is_boss(p["tgt"])
+        if p["id"] in names or (not p["troop"] and true_name):
+            name = names.get(p["id"]) or (p["tgt"].get("profile") or {}).get("name") or p["id"]
             nid = "npc_sombra_" + p["id"].split("_", 1)[-1]
             lo, hi, note = shadow_band(u, owner, p["patente"])
             sheet = json_copy(p["tgt"])
@@ -741,12 +745,13 @@ def extract(c: Campaign, owner_id: str, specs: list[str], *, turn: str, rng=None
             sheet.update({"id": nid, "status": "alive", "location": owner.get("location"), "conditions": [], "injuries": [],
                           "shadow": {"owner": owner_id, "patente": p["patente"], "from": p["id"]}})
             sheet.pop("shadow_extracted", None)
-            sheet["profile"] = {**(sheet.get("profile") or {}), "name": names[p["id"]]}
+            sheet["profile"] = {**(sheet.get("profile") or {}), "name": name}
             sheet["monster"] = {**(sheet.get("monster") or {}), "guild_rank": grank, "attack": table["attack"], "damage": table["damage"],
                                 "stats_reason": f"sombra nomeada de {p['id']}: patente {p['patente']} ({lo}–{hi}{note})"}
             sheet["stats"] = {**sheet["stats"], "attributes": attrs, "ac": int(table["ac"]), "hp": {"current": hpr[1], "max": hpr[1]}}
             ops.append({"by": "rules", "op": "create", "file": f"entities/characters/{nid}.json", "value": sheet, "reason": reason})
-            lines.append(f"👤 {nid} «{names[p['id']]}»: sombra nomeada, patente {p['patente']} ({lo}–{hi}), rank {grank}; "
+            lines.append(f"👤 {nid} «{name}» ({'o nome do jogador' if p['id'] in names else 'o nome da ficha, o que o Sistema mostrou'}): "
+                         f"sombra nomeada, patente {p['patente']} ({lo}–{hi}), rank {grank}; "
                          f"chama com engine cast --discipline sombras --invocado {nid} --rank <o dela>")
             continue
         keep = max(0, min(p["ok"], room))

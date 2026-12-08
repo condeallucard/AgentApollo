@@ -4,7 +4,12 @@
   "windows": {
     "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): 'Level up!', 'O inimigo foi eliminado', '[Dica] Você encontrou X, quer pegar?', '[Dica] Adquiriu o título', 'A habilidade foi elevada à forma final', 'Mana insuficiente', 'Há gente com intenção de matar por perto' (fanmtl 22, 23, 25, 62, 207, 226, 227); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
     "rule": "o Sistema fala sem o jogador pedir sempre que algo aplicado no turno é dele: nível que sobe, inimigo eliminado, item que cai, título, habilidade nova, nível de habilidade, evolução, missão que abre (diária à 0h, emergência, oculta, Job Change no nível 40), aviso de intenção de matar, mana insuficiente, extração possível. A janela sai na prosa no ponto em que acontece (no meio da luta, se foi na luta), com o nome e o número aplicados; persistir antes de narrar: janela de coisa não gravada é mudança só narrada",
-    "never": "janela que explica o porquê do Sistema, que dá conselho ou que antecipa o que vem (#principle)"
+    "never": "janela que explica o porquê do Sistema, que dá conselho ou que antecipa o que vem (#principle)",
+    "enemy_name": {
+      "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): o nome do lobisomem aparece sobre a cabeça no meio da luta, branco, e não vermelho como na área de punição (fanmtl 22); o nome vermelho do chefe Jagrit quando ele barra o caminho (fanmtl 78); a cor é relativa ao Jinwoo, branco mais fraco ou parelho, laranja mais forte, vermelho muito mais forte (doublesama.com, análise do episódio 11 do anime); decisão do autor 2026-12-08 (pop-up da leva 289, DEV-20261208-SL-54, klein T000174: 'deveria mostrar desde o início do combate')",
+      "rule": "no começo do combate (engine initiative) o Sistema mostra ao Jogador o nome verdadeiro de cada inimigo, o da ficha, com a cor pela diferença de rank real (rules/ranks.json#rank_by_attribute) do inimigo para o Jogador; o nome entra no saber do Jogador (knowledge_changes, source sistema). A cor fecha com a escala (rules/ranks.json#scale_resolution): o laranja é a luta com desvantagem, o vermelho a que não se vence no dado",
+      "colors": [[0, "branco", "igual ou mais fraco"], [1, "laranja", "mais forte"], [2, "vermelho", "muito mais forte"]]
+    }
   },
   "status_window": {
     "source": "ANIME S1 (a janela de status do Sistema); SL-RASCUNHO S10, P9, P10",
@@ -498,7 +503,8 @@
       },
       "rule_provisional": "o teste de INT contra mundo:<rank do alvo> por tentativa é rpg_adaptation (a obra e a decisão só dizem 3 tentativas): o autor confere"
     },
-    "named_vs_mass": "sombra nomeada (o jogador lhe dá nome) é NPC com ficha e shadow {owner, patente}; a massa é tropa: uma ficha de tropa por espécie e patente (troop.kind sombra, troop.reserve), na escala da multidão",
+    "named_vs_mass": "sombra nomeada é NPC com ficha e shadow {owner, patente}: o chefe e a pessoa (o caçador, o NPC com ficha) levantam nomeados com o nome verdadeiro da ficha, o que o Sistema mostrou na luta (#windows.enemy_name), e o jogador pode dar outro (engine tropa extrair --nomear); o monstro comum vai à massa, salvo o --nomear. A massa é tropa: uma ficha de tropa por espécie e patente (troop.kind sombra, troop.reserve), na escala da multidão",
+      "named_vs_mass_source": "o Igris levantou com o nome dele; o Beru e o Tank ganharam nome do Jinwoo; decisão do autor 2026-12-08 (pop-up da leva 289, DEV-20261208-SL-54, klein T000174: a sombra do Bento nasceu 'Contramestre', o nome que o Mestre deu)",
     "scale": {
       "attribute": "INT",
       "ref": 36,

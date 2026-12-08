@@ -1472,6 +1472,35 @@ class SlTableTest(SandboxCase):
             troops.extract(Campaign.open("sonda"), "pc_jin", ["npc_orc"], turn=tid)
         self.assertEqual(ctx.exception.code, "EXTRACT_STRONGER")
 
+    def test_the_system_shows_the_true_name_from_the_first_round(self):
+        """DEV-20261208-SL-54 (klein T000174; autor 08/12, 'deveria mostrar desde o início do combate'): a sombra do Bento nasceu
+        'Contramestre', o nome que o Mestre deu. Na iniciativa o Sistema mostra o nome da ficha de cada inimigo, com a cor pela
+        diferença de rank (branco, laranja, vermelho); na extração o chefe e a pessoa levantam com esse nome, sem --nomear."""
+        from engine import combat, troops
+
+        self._arena()
+        rei = self.c.root / "entities" / "characters" / "npc_rei.json"
+        sheet = json.loads(rei.read_text(encoding="utf-8"))
+        sheet["profile"]["name"] = "Bento, o Contramestre"
+        rei.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        jin = json.loads(path.read_text(encoding="utf-8"))
+        for value, color in ((27, "branco"), (22, "laranja"), (18, "vermelho")):  # S, A e C diante do chefe S
+            jin["stats"]["attributes"]["INT"] = jin["stats"]["attributes_base"]["INT"] = value
+            path.write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+            line = combat.run_initiative(Campaign.open("sonda"), ["pc_jin", "npc_rei", "npc_orc"], rng=lambda n: 10)["line"]
+            self.assertIn(f"🪟 [Bento, o Contramestre] {color}", line, line)
+            self.assertIn("🪟 [npc_orc] branco", line)
+        c, tid = self._class_turn(kill=("npc_orc", "npc_rei"))  # refaz a arena: o Jin volta ao INT 27
+        rei.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        c = Campaign.open("sonda")
+        out = troops.extract(c, "pc_jin", ["npc_orc", "npc_rei"], turn=tid, rng=lambda n: 20)
+        ops = c.load(f"turns/{tid}.json")["state_changes"]
+        named = next(o["value"] for o in ops if o["op"] == "create" and o["file"].endswith("npc_sombra_rei.json"))
+        self.assertEqual(named["profile"]["name"], "Bento, o Contramestre")  # o chefe, sem --nomear
+        self.assertIn("nome da ficha", out["line"])
+        self.assertFalse([o for o in ops if o["op"] == "create" and o["file"].endswith("npc_sombra_orc.json")])  # o comum vai à massa
+
     def test_the_shadow_follows_its_owner(self):
         """Leva 281 (autor 04/12, 'Acompanha o dono'): a patente é o lugar no exército; a faixa cresce com o INT do dono acima da
         referência, sempre abaixo do maior atributo dele; a sombra nomeada fora da faixa avisa (SHADOW_BAND); a ficha da tropa

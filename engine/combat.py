@@ -292,6 +292,14 @@ def run_initiative(c: Campaign, actors: list[str], *, turn: str | None = None, r
         if even:
             lines.append(f"☠️ luta pela escala plena: {pc} ({mine or '—'}) vs {', '.join(even)}; morte possível, diga ao jogador no "
                          f"OOC antes da decisão")
+        win = ((u.optional_rules("system") or {}).get("windows") or {}).get("enemy_name")  # só o SL (DEV-20261208-SL-54)
+        for foe in [a for a in actors if win and sides.get(a) and sides[a] != sides[pc]]:
+            theirs = target_rank(c, _who(c, foe, turn), None, None)
+            gap = u.rank_index(theirs) - u.rank_index(mine) if theirs and mine else 0
+            color = [x for x in win["colors"] if gap >= x[0]][-1] if gap > 0 else win["colors"][0]
+            lines.append(f"🪟 [{(_who(c, foe, turn).get('profile') or {}).get('name') or foe}] {color[1]} ({color[2]}; {theirs or '—'} "
+                         f"diante de {mine or '—'}): o Sistema mostra a {pc} o nome da ficha; grave o saber (know {pc} … --source "
+                         f"sistema) (rules/system.json#windows.enemy_name)")
     return {"line": "\n".join(lines), "order": order, "rolls": results}
 
 
