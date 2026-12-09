@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 286-293 no main dos dois repos (SL-51 a SL-60 fechados; a forja de habilidade e a classe oculta para qualquer Jogador, #skills.forge e #class.options). Pendente com o autor: a max da arte de mana (o alvo extra sem tabela de área). Pendente com a klein: o OOC do retroativo dos feitos (validate lista T000022, T000030, T000076, T000144, T000146, T000153) e das regras novas (diária sozinha, Loja só item, sombra longe, forja). Medida da forja em scratchpad forja_medida.md (some no reboot). Próximo: o achado SL novo que a klein gravar.
-- **Escrito em:** 2026-12-09 01:13 UTC
+- **Próximo passo:** Levas 286-294 no main dos dois repos (SL-51 a SL-61 fechados; a 294: o by_use conta a legião e atravessa o retcon, a Caixa comprada sai no rank pago). Pendente com o autor: a max da arte de mana (o alvo extra sem tabela de área). Pendente com a klein: o OOC das regras novas (Caixa comprada no rank pago). Próximo: o achado SL novo que a klein gravar.
+- **Escrito em:** 2026-12-09 02:06 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
