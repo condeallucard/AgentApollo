@@ -886,14 +886,26 @@ def skill_use_line(c: Campaign, e: dict) -> str:
              if isinstance(t, dict) and t.get("name") and not str(t["name"]).startswith("(")]
     if not (c.universe.optional_rules("system").get("skills") or {}).get("by_use") or not techs             or not str(e.get("turn") or "").startswith("T"):
         return ""
+    from .troops import serves
+
     used, n = Counter(), int(str(e["turn"])[1:])
     for i in range(n, max(0, n - 40), -1):
         rel = turn_rel(c, f"T{i:06d}")
         t = c.load(rel, {}) if c.exists(rel) else {}
-        if i != n and not str((t.get("intent") or {}).get("type") or "").startswith(("combat.", "explore.")):
+        itype = str((t.get("intent") or {}).get("type") or "")
+        if i != n and itype.startswith(("meta.", "system.")):
+            continue  # o retcon e a janela no meio da luta não a encerram (DEV-20261208-SL-61, klein T000142–T000149)
+        if i != n and not itype.startswith(("combat.", "explore.")):
             break
-        text = (str(t.get("narrative") or "") + json.dumps(t.get("rolls") or [], ensure_ascii=False)).lower()
-        used.update(x for x in techs if x.lower() in text)
+        text = R.fold(str(t.get("narrative") or "") + json.dumps(t.get("rolls") or [], ensure_ascii=False))
+        seen = {x for x in techs if R.fold(x) in text}
+        for r in t.get("rolls") or []:  # a prosa diz "a adaga", "a legião": o ataque rolado diz quem bateu
+            a = r.get("actor") if r.get("attack") else None
+            if a == pc:
+                seen.add("os golpes do Jogador")
+            elif isinstance(a, str) and serves(ch := c.character(a), pc):
+                seen.add(str((ch.get("profile") or {}).get("name") or a))
+        used.update(seen)
     if not used:
         return ""
     top = ", ".join(f"{k} em {v} turno(s)" for k, v in used.most_common(4))

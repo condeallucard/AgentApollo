@@ -1554,6 +1554,19 @@ class SlTableTest(SandboxCase):
         self.assertIn("Furtividade em 2 turno(s), Golpe Fatal em 1 turno(s)", line)
         (c.root / "events" / "S9999.json").write_text(json.dumps({"events": [{**event, "feat": False}]}), encoding="utf-8")
         self.assertEqual(sm_rules.system_feats_unanswered(Campaign.open("sonda")), [])  # respondida
+        # DEV-20261208-SL-61 (klein T000140–T000153): o retcon no meio da luta a cortava, e a prosa diz "a legião" e "a adaga",
+        # nunca o nome da técnica: o ataque rolado da tropa e do Jogador conta
+        troop = {"attack": True, "actor": "tropa_sombra", "total": 20}
+        for n, itype, text, rolls in ((1, "combat.start", "A legião sai da sombra dele.", [troop]),
+                                      (2, "meta.retcon", "", []),
+                                      (3, "combat.round", "A adaga entra no pescoço.", [{"attack": True, "actor": "pc_jin"}, troop]),
+                                      (4, "combat.round", "Ele some na furtividade.", [troop])):
+            (c.root / "turns" / f"T00000{n}.json").write_text(json.dumps({
+                "turn": f"T00000{n}", "status": "applied", "intent": {"type": itype}, "narrative": text, "rolls": rolls},
+                ensure_ascii=False), encoding="utf-8")
+        line = sm_rules.skill_use_line(Campaign.open("sonda"), event)
+        self.assertIn("Sombras em 3 turno(s), Furtividade em 2 turno(s), ", line)
+        self.assertIn("os golpes do Jogador em 1 turno(s)", line)
 
     def test_the_shadow_away_pays_the_player(self):
         """DEV-20261208-SL-60 (autor 08/12, 'Vale como o Jogador'): a sombra que limpa um portal longe do Jogador paga o xp a ele."""
