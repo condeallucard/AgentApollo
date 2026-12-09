@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 286-290 no main dos dois repos (SL-51 a SL-55 fechados; dev/achados.md do DEV sem achado SL). Pendente com o autor: o OOC da klein para o retcon do Job Change (leva 288: E000276 feat true rank S, reward bencao_nova 'a classe Necromante e suas habilidades', source sistema:E000276 nas técnicas de sombra) e o aviso da 🪟 na iniciativa (leva 289). Próximo: o achado SL novo que a klein gravar.
-- **Escrito em:** 2026-12-08 04:10 UTC
+- **Próximo passo:** Levas 286-293 no main dos dois repos (SL-51 a SL-60 fechados; a forja de habilidade e a classe oculta para qualquer Jogador, #skills.forge e #class.options). Pendente com o autor: a max da arte de mana (o alvo extra sem tabela de área). Pendente com a klein: o OOC do retroativo dos feitos (validate lista T000022, T000030, T000076, T000144, T000146, T000153) e das regras novas (diária sozinha, Loja só item, sombra longe, forja). Medida da forja em scratchpad forja_medida.md (some no reboot). Próximo: o achado SL novo que a klein gravar.
+- **Escrito em:** 2026-12-09 01:13 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
