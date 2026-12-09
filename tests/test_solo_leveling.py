@@ -1522,6 +1522,81 @@ class SlTableTest(SandboxCase):
             check_pc_speech(c, {"player_input": said, "narrative": prose, "intent": {"type": "acao.magia"}}, rep)
             self.assertEqual([e["code"] for e in rep.errors], code, said)
 
+    def test_the_system_is_the_feat_witness(self):
+        """DEV-20261208-SL-56/57 (klein T000181; autor 08/12, 'Sistema é a testemunha' e o retroativo): 1 feito em 291 eventos, a
+        Dungeon Instantânea S limpa a sós sem feito e nenhuma habilidade subiu pelo uso. A luta do Jogador (ou da sombra dele) pede
+        o feito sem plateia, o validate lista as antigas sem resposta e o pagamento mostra o uso das técnicas."""
+        from engine import sm_rules
+
+        self._arena()
+        chars = self.c.root / "entities" / "characters"
+        (chars / "tropa_sombra.json").write_text(json.dumps({"id": "tropa_sombra", "kind": "npc", "profile": {"name": "Sombras"},
+                                                             "troop": {"owner": "pc_jin", "kind": "sombra", "head_hp": 20}}), encoding="utf-8")
+        jin = json.loads((chars / "pc_jin.json").read_text(encoding="utf-8"))
+        jin["abilities"]["techniques"] = [{"name": "Furtividade", "level": 1}, {"name": "Golpe Fatal", "level": 1}]
+        (chars / "pc_jin.json").write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+        c = Campaign.open("sonda")
+        self.assertTrue(sm_rules.system_witness(c, [{"id": "pc_jin"}, {"id": "npc_orc"}]))
+        self.assertTrue(sm_rules.system_witness(c, [{"id": "tropa_sombra"}, {"id": "npc_orc"}]))  # a sombra longe dele
+        self.assertFalse(sm_rules.system_witness(c, [{"id": "npc_orc"}]))
+        close = {"by": "rules", "op": "set", "file": "world/encounter.json", "path": "active", "value": False}
+        for n, itype, text, ops in ((4, "combat.round", "Ele some na Furtividade.", []),
+                                    (5, "combat.end", "Da Furtividade, o Golpe Fatal abre o orc.", [close])):
+            (c.root / "turns" / f"T00000{n}.json").write_text(json.dumps({
+                "turn": f"T00000{n}", "status": "applied", "intent": {"type": itype}, "narrative": text, "rolls": [],
+                "state_changes": ops}, ensure_ascii=False), encoding="utf-8")
+        event = {"id": "E000009", "turn": "T000005", "type": "combat", "summary": "O Jin mata o orc", "actors": ["pc_jin"],
+                 "witnesses": [], "importance": 6}
+        (c.root / "events" / "S9999.json").write_text(json.dumps({"events": [event]}, ensure_ascii=False), encoding="utf-8")
+        c = Campaign.open("sonda")
+        self.assertEqual([x[:7] for x in sm_rules.system_feats_unanswered(c)], ["T000005"])  # o retroativo
+        line = sm_rules.skill_use_line(c, event)
+        self.assertIn("Furtividade em 2 turno(s), Golpe Fatal em 1 turno(s)", line)
+        (c.root / "events" / "S9999.json").write_text(json.dumps({"events": [{**event, "feat": False}]}), encoding="utf-8")
+        self.assertEqual(sm_rules.system_feats_unanswered(Campaign.open("sonda")), [])  # respondida
+
+    def test_the_shadow_away_pays_the_player(self):
+        """DEV-20261208-SL-60 (autor 08/12, 'Vale como o Jogador'): a sombra que limpa um portal longe do Jogador paga o xp a ele."""
+        from engine.apply import xp_unpaid
+
+        self._arena()
+        chars = self.c.root / "entities" / "characters"
+        (chars / "tropa_sombra.json").write_text(json.dumps({"id": "tropa_sombra", "kind": "npc", "profile": {"name": "Sombras"},
+                                                             "troop": {"owner": "pc_jin", "kind": "sombra", "head_hp": 20}}), encoding="utf-8")
+        enc = {"id": "enc_0002", "active": True, "round": 1, "order": ["tropa_sombra", "npc_orc"], "log": [],
+               "participants": [{"id": "tropa_sombra", "side": "jin"}, {"id": "npc_orc", "side": "monstros"}]}
+        (self.c.root / "world" / "encounter.json").write_text(json.dumps(enc), encoding="utf-8")
+        turn = {"turn": "T000009", "state_changes": [{"by": "rules", "op": "set", "file": "entities/characters/npc_orc.json",
+                                                      "path": "status", "value": "dead"}]}
+        self.assertIn("stats.xp 160, reason abate:C:1", xp_unpaid(Campaign.open("sonda"), turn) or "")
+
+    def test_the_daily_quest_comes_back(self):
+        """DEV-20261208-SL-58 (klein: só o dia 2 agendado, os dias 4 a 6 sem janela; autor 08/12, 'Engine agenda sozinho'): o turno
+        que vira o dia agenda a diária do dia novo, uma vez."""
+        from engine import turns as turns_mod
+
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        jin = json.loads(path.read_text(encoding="utf-8"))
+        jin["stats"]["hp"] = {"current": 12, "max": 12}  # a conta da VIT 12 (o validate do apply confere)
+        path.write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+        self.c = Campaign.open("sonda")
+        day = self.c.today()
+        turns_mod.advance_time(self.c, 1440)
+        daily = [s for s in Campaign.open("sonda").load("agent_state/world.json", {}).get("scheduled") or [] if s.get("daily_quest")]
+        self.assertEqual([(s["day"], s["waits_pc"], s["agenda"]) for s in daily], [(day + 1, True, True)])
+        self.assertIn("Missão diária", daily[0]["description"])
+
+    def test_the_shop_sells_only_items(self):
+        """DEV-20261208-SL-59 (autor 08/12, 'Tem que ser como a obra'): a Loja do Sistema não vende habilidade."""
+        from engine.errors import Report
+        from engine.sm_rules import check_shop
+
+        for item, codes in (("habilidade_nova", ["SHOP_NOT_SOLD"]), ("melhoria_de_habilidade", ["SHOP_NOT_SOLD"]), ("pocao", [])):
+            rep = Report()
+            check_shop(self.c, {"state_changes": [{"op": "inc", "file": "entities/characters/pc_jin.json", "path": "money.ouro",
+                                                   "value": -1, "reason": f"loja:{item}:S"}]}, rep)
+            self.assertEqual([e["code"] for e in rep.errors], codes, item)
+
     def test_the_shadow_follows_its_owner(self):
         """Leva 281 (autor 04/12, 'Acompanha o dono'): a patente é o lugar no exército; a faixa cresce com o INT do dono acima da
         referência, sempre abaixo do maior atributo dele; a sombra nomeada fora da faixa avisa (SHADOW_BAND); a ficha da tropa

@@ -28,6 +28,12 @@ def is_troop(ch: dict | None) -> bool:
     return isinstance((ch or {}).get("troop"), dict)
 
 
+def serves(ch: dict | None, owner: str | None) -> bool:
+    """A sombra nomeada ou a tropa do dono: luta por ele, perto ou longe (rules/system.json#shadows.away)."""
+    ch = ch or {}
+    return bool(owner) and owner in ((ch.get("shadow") or {}).get("owner"), (ch.get("troop") or {}).get("owner") if is_troop(ch) else None)
+
+
 def heads(c: Campaign, turn: str | None, cid: str, ch: dict) -> int:
     """Cabeças em campo agora: ⌈PV (com o que o turno já gravou) / PV de uma cabeça⌉."""
     from .combat import _pool_now

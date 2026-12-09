@@ -862,6 +862,71 @@ def feat_undecided(c: Campaign, e: dict) -> bool:
             and int(e.get("importance", 0) or 0) >= int(rule.get("unmarked_min_importance", 7)))
 
 
+def system_witness(c: Campaign, participants) -> bool:
+    """No SL o Sistema vê o feito sem plateia (rules/system.json#feat_payment.witness; DEV-20261208-SL-57, klein: a Dungeon
+    Instantânea S limpa a sós, 1 feito em 291 eventos): o encontro com o Jogador ou com a sombra dele. Inerte fora do SL."""
+    if not (c.universe.optional_rules("system").get("feat_payment") or {}).get("witness"):
+        return False
+    from .troops import serves
+
+    pc = c.meta.get("player_character")
+    ids = [p.get("id") if isinstance(p, dict) else p for p in participants or []]
+    return any(i == pc or serves(c.character(i), pc) for i in ids if isinstance(i, str))
+
+
+def skill_use_line(c: Campaign, e: dict) -> str:
+    """O ledger do uso que o feito paga (rules/system.json#skills.by_use; DEV-20261208-SL-57: sete habilidades no Nv. 1 em 181
+    turnos): as técnicas do Jogador na narração e nas rolagens do turno do feito e da luta ou raide antes dele."""
+    from collections import Counter
+
+    from .apply_base import turn_rel
+
+    pc = c.meta.get("player_character")
+    techs = [str(t["name"]) for t in (((c.character(pc or "") or {}).get("abilities") or {}).get("techniques") or [])
+             if isinstance(t, dict) and t.get("name") and not str(t["name"]).startswith("(")]
+    if not (c.universe.optional_rules("system").get("skills") or {}).get("by_use") or not techs             or not str(e.get("turn") or "").startswith("T"):
+        return ""
+    used, n = Counter(), int(str(e["turn"])[1:])
+    for i in range(n, max(0, n - 40), -1):
+        rel = turn_rel(c, f"T{i:06d}")
+        t = c.load(rel, {}) if c.exists(rel) else {}
+        if i != n and not str((t.get("intent") or {}).get("type") or "").startswith(("combat.", "explore.")):
+            break
+        text = (str(t.get("narrative") or "") + json.dumps(t.get("rolls") or [], ensure_ascii=False)).lower()
+        used.update(x for x in techs if x.lower() in text)
+    if not used:
+        return ""
+    top = ", ".join(f"{k} em {v} turno(s)" for k, v in used.most_common(4))
+    return (f" · o uso na luta (rules/system.json#skills.by_use): {top}; a mais usada sobe +1 nível (bencao_melhoria) "
+            f"ou dá a habilidade nascida dela (bencao_nova)")
+
+
+def system_feats_unanswered(c: Campaign) -> list[str]:
+    """As lutas do Jogador que fecharam sem a resposta do feito (true ou false), para o retroativo (DEV-20261208-SL-57; o autor
+    08/12: 'o Mestre teria que me dar um retroativo'). Só no SL; o turno desfeito por retcon e o ajuste de mesa ficam de fora."""
+    if not (c.universe.optional_rules("system").get("feat_payment") or {}).get("witness"):
+        return []
+    from .apply_base import turn_rel
+
+    pc, by_turn = c.meta.get("player_character"), {}
+    for rel in c.listdir("events"):
+        for e in c.load(rel).get("events", []):
+            by_turn.setdefault(e.get("turn"), []).append(e)
+    out = []
+    for rel in sorted(c.listdir("turns")):
+        t = c.load(rel, {})
+        tid, evs = t.get("turn"), by_turn.get(t.get("turn"), [])
+        if t.get("status") != "applied" or str((t.get("intent") or {}).get("type") or "").startswith("meta.") or not evs                 or all(str(e.get("summary") or "").startswith("[DESFEITO") for e in evs)                 or not any(pc in (e.get("actors") or []) + (e.get("witnesses") or []) for e in evs):
+            continue
+        closes = any(o.get("file") == "world/encounter.json" and ((o.get("path") == "active" and o.get("value") is False)
+                     or (isinstance(o.get("value"), dict) and o["value"].get("active") is False)) for o in t.get("state_changes") or [])
+        n = int(str(tid)[1:])
+        near = [e for i in range(n, n + 4) for e in by_turn.get(f"T{i:06d}", [])]  # a resposta pode vir no turno seguinte
+        if closes and not any(isinstance(e.get("feat"), bool) for e in near):
+            out.append(f"{tid} ({', '.join(e['id'] for e in evs if e.get('id'))[:60]})")
+    return out
+
+
 def feat_rank(c: Campaign, e: dict) -> str | None:
     """Rank do feito: o declarado, ou (feito antigo) o da importância (rules/rewards.json#rank_by_importance)."""
     return e.get("feat_rank") or c.universe.rules("rewards").get("rank_by_importance", {}).get(str(e.get("importance")))
@@ -1097,7 +1162,12 @@ def _rewards(c: Campaign, rep: Report) -> None:
                                               f"rank do feito (rules/rewards.json#weight)", rel)
     for d in rewards_due(c):
         rep.warn("REWARD_DUE", f"{d['event']} (feito {d['rank']}, há {d['days']} dias e {d['turns']} turnos) sem recompensa do catálogo no rank: o mundo paga "
-                               f"com algo que muda a ficha, não com eco; {reward_due_label(c, d).split('; ', 1)[1][:-1]}", "events")
+                               f"com algo que muda a ficha, não com eco; {reward_due_label(c, d).split('; ', 1)[1][:-1]}"
+                               f"{skill_use_line(c, by_id.get(d['event']) or {})}", "events")
+    if open_fights := system_feats_unanswered(c):
+        rep.warn("FEAT_UNMARKED", f"luta do Jogador fechada sem a resposta do feito (o Sistema é a testemunha, "
+                                  f"rules/system.json#feat_payment.witness): {'; '.join(open_fights)}; num meta.retcon, event_amend "
+                                  f"feat true + feat_rank (e a recompensa) ou feat false no evento da luta", "events")
     for rel in c.listdir("events"):
         for e in c.load(rel).get("events", []):
             if feat_undecided(c, e):
@@ -1131,6 +1201,17 @@ def _check_reward_attribute(c: Campaign, att: dict, r: dict, raised: list[dict],
         rep.error("REWARD_ATTRIBUTE", f"{where}: atributo por recompensa (rules/rewards.json#attribute): " + "; ".join(problems))
 
 
+def check_shop(c: Campaign, turn: dict, rep: Report) -> None:
+    """A Loja do Sistema vende item, como na obra: o item do catálogo com sold false não se compra (rules/system.json#shop.catalog.
+    not_sold; DEV-20261208-SL-59, autor 08/12: 'Tem que ser como a obra'). Inerte sem a Loja."""
+    items = ((c.universe.optional_rules("system").get("shop") or {}).get("catalog") or {}).get("items") or {}
+    for i, o in enumerate(turn.get("state_changes") or []):
+        item = str(o.get("reason") or "").split(":")[1] if str(o.get("reason") or "").startswith("loja:") else None
+        if item and (items.get(item) or {}).get("sold") is False:
+            rep.error("SHOP_NOT_SOLD", f"state_changes[{i}]: a Loja não vende {item} (rules/system.json#shop.catalog.not_sold): a "
+                                       f"habilidade vem do feito, da missão, do Job Change, da pedra de runa do chefe e da caixa")
+
+
 def check_rewards(c: Campaign, turn: dict, rep: Report) -> None:
     """No turno: feito novo declara feat_rank; a recompensa entra na ficha no turno da entrega (teste 2 de rules/rewards.json)."""
     from fnmatch import fnmatch
@@ -1154,7 +1235,8 @@ def check_rewards(c: Campaign, turn: dict, rep: Report) -> None:
         if e.get("feat") is True and not paid and not itype.startswith(("meta.", "creation.", "world.", "combat.")):
             rep.error("FEAT_REWARD_MISSING", f"events[{i}]: feito {e.get('feat_rank') or ''} sem recompensa no turno: entregue (event … "
                                              f"--extra '{{\"reward_of\": \"@{i}\", \"reward\": {{…}}}}' com a ficha mudada) ou marque a "
-                                             f"data (scheduled com \"reward_of\": \"@{i}\") (policies/gm_conduct.md §9; recado nº 39 E)")
+                                             f"data (scheduled com \"reward_of\": \"@{i}\") (policies/gm_conduct.md §9; recado nº 39 E)"
+                                             f"{skill_use_line(c, {**e, 'turn': turn.get('turn')})}")
         r = e.get("reward")
         if not isinstance(r, dict):
             continue

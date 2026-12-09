@@ -310,7 +310,7 @@ def _check_feat_marked(c: Campaign, turn: dict, rep: Report, originals: dict) ->
     quem lutou) ou conclui quest A+, sem feito no lote. Medido em 2026-11-05: 2 disparos nas três mesas (dante T000128, klein
     T000019, o duelo de honra), os dois feitos; o pulo de dia que só fecha a ficha do encontro (klein T000200) fica de fora.
     FEAT_NO_RUMOR: feito sem rumor nascido no lote (o rumor anda em horas numa cidade grande, social.json#fame.travel)."""
-    from .sm_rules import feat_undecided, house_of_pc
+    from .sm_rules import feat_undecided, house_of_pc, system_witness
 
     itype = str((turn.get("intent") or {}).get("type") or "")
     if itype.startswith(("creation.", "meta.", "skip.", "world.")):
@@ -332,6 +332,8 @@ def _check_feat_marked(c: Campaign, turn: dict, rep: Report, originals: dict) ->
             outside = sorted({w for e in events for w in e.get("witnesses") or []} - inside - {None})
             if outside:
                 why.append(f"o encontro fecha diante de {', '.join(outside[:4])}")
+            elif system_witness(c, before.get("participants")):
+                why.append("o encontro do Jogador fecha, e o Sistema é a testemunha (rules/system.json#feat_payment.witness)")
     ranks = c.universe.guild_ranks
     for rel, before in originals.items():
         q = c.load(rel, {}) if rel.startswith("quests/") else {}

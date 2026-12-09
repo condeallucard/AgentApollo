@@ -65,12 +65,13 @@
   "feat_payment": {
     "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): a Sede de Sangue veio com a missão de emergência do Hwang Dongsuk (+10 pontos e recuperação, fanmtl 39); o título e as habilidades do Job Change vieram como recompensa especial (fanmtl 89); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
     "rule": "o feito do Jogador (rules/rewards.json, com o feat_rank) é pago pelo Sistema, em janela, no turno do feito ou na data marcada: habilidade nova nascida do que ele fez (bencao_nova; técnica com source sistema:<feito>), +1 nível ou a evolução de uma habilidade dele (bencao_melhoria, #skills), título (#titles), item do Sistema do rank do feito (#equipment) ou ponto de atributo (atributo). O jogador não pede; o Sistema lê o feito",
+    "witness": "o Sistema é a testemunha: a luta ou a dungeon do Jogador (ou da sombra dele, #shadows.away) que fecha pede a resposta do feito mesmo sem plateia (FEAT_UNMARKED; 'feat': false se não foi); o validate lista as lutas antigas sem resposta para o retroativo. Achado DEV-20261208-SL-57 (klein: 1 feito em 291 eventos, a Dungeon Instantânea S limpa a sós sem feito); decisão do autor 2026-12-08 (pop-ups da leva 291): 'Sistema é a testemunha' e o retroativo pedido pelo autor",
     "never": "janela que explica que aquilo é recompensa de quê (rewards.json#delivery); prêmio que não muda a ficha (REWARD_SHEET_UNCHANGED)"
   },
   "skills": {
     "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): as Artes Avançadas de Adaga nasceram de usar a adaga numa raide e o Golpe Fatal veio no abate final dela (fanmtl 62); a Corrida subiu ao nível 2 pelo uso (fanmtl 62); o Golpe Fatal virou Mutilação no meio da luta com o Rei Formiga, depois de dezenas de golpes no ponto fraco: 'O Golpe Fatal foi elevado à forma final: Mutilação' (fanmtl 226; anime T2 ep. 12, gamerant.com); a Corrida virou Mercúrio (screenrant.com); a habilidade do chefe vem em pedra de runa (Furtividade do Kang Taeshik, Autoridade do Governante do Igris); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
     "shape": "a habilidade do Sistema é técnica da ficha (abilities.techniques) com level (1, 2 ou 'max'), effect, mechanics no vocabulário do engine e source sistema:<feito>; a forma final troca o name e guarda a anterior em evolved_from",
-    "by_use": "pelo uso, julgado no feito: a luta ou raide que vira feito, em que o Jogador usou muito a mesma arte, arma ou habilidade, paga com a habilidade nascida dela (nova, nível 1) ou com +1 nível dela (1 → 2 → max). Sem contador: o ledger do feito mostra o uso",
+    "by_use": "pelo uso, julgado no feito: a luta ou raide que vira feito, em que o Jogador usou muito a mesma arte, arma ou habilidade, paga com a habilidade nascida dela (nova, nível 1) ou com +1 nível dela (1 → 2 → max). Sem contador: o ledger do feito mostra o uso, e o engine o lê no aviso do pagamento (FEAT_REWARD_MISSING, REWARD_DUE: as técnicas do Jogador na narração e nas rolagens do turno do feito e da luta ou raide antes dele)",
     "evolution": "na max, a forma final sai em janela no meio da próxima luta de rank igual ou acima do rank real do Jogador (rules/ranks.json#rank_by_attribute) em que ele a usa de novo: o Sistema a eleva ali, e o golpe daquele turno já é o da forma final (op set do name, level max, evolved_from e mechanics mais fortes, reason sistema:evolucao:<habilidade>). Uma evolução por habilidade",
     "rune_stone": "o chefe que tem habilidade pode largar a pedra de runa dela (#shop.system_drop): usar a pedra dá a habilidade"
   },
@@ -91,13 +92,18 @@
     "trial": {"source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): 74 (aceitar abre o portal do Sistema), 75 (sem poção nem Loja; o nível não cura; não se sai até o fim), 78–80 (o calabouço e o chefe, o líder dos cavaleiros), 81 (a sala de teste: portais em volta, o relógio que conta para cima, 'o tempo é o número de pontos', a Pedra de Retorno ou aguentar até o fim), 82–86 (cavaleiros sem fim mandados por cinco magos; quase cem cavaleiros em seis minutos), 87 (acaba com todos mortos, em 4 h 30), 88 (a classe oculta, recusável); decisão do autor 2026-12-04 (pop-up da leva 280, achados DEV-20261203-SL-43 e DEV-20261204-SL-44, klein T000144–T000146; a força fixa pela regra, igual em toda campanha: 'Regras todas elas são agnósticas')", "rule": "aceitar abre um portal do Sistema só do Jogador para um espaço sob medida (o tema e o chefe da história do PC, #class.job_change): um lugar kind portal com instant: true e level_heals: false (o nível não cura lá dentro). Duas fases: (1) o calabouço, que acaba com o chefe; (2) a sala de teste: portais em volta trazem a horda dos invocadores, um relógio de jogo conta para cima desde o primeiro portal e a fase acaba quando o último invocador cai", "enemies": {"boss": "um chefe rank S (monster.boss), com os números do S (rules/combat.json#monster_by_rank); luta em rodadas", "summoners": "5 invocadores rank A, atrás da horda; cada um tem a sua", "horde": "a horda de cada invocador é uma tropa rank A (rules/combat.json#troops.horde); a cada rodada, cada invocador vivo a repõe até 8 cabeças em campo (o frontage do homem): sem fim enquanto ele vive"}, "fixed": "a força não sobe nem desce com o PC (AGENTS §13.5) e é a mesma em toda campanha. A régua é o Jogador do nível 40 pelas regras, quem quer que seja: 10 em cada atributo e os 195 pontos de 39 níveis (rules/progression.json#levels, 5 por nível; sem os da missão diária) repartidos nos sete dão 38 de média, rank real NAC (rules/ranks.json#rank_by_attribute): o chefe S é luta de verdade e a horda A cai às dezenas, como na obra. Quem chega fraco aceita depois (a janela espera, #class.job_change) ou sai pela Pedra", "locks": "lá dentro: sem poção nem Loja; o nível não cura (#level_up.except); ninguém sai até o fim, salvo pela Pedra de Retorno", "return_stone": "ao abrir a sala de teste, o Sistema dá a Pedra de Retorno (não vai ao armazém e some no fim da quest): usar tira o Jogador e fecha a quest com os pontos que ele tem", "points": "o relógio da sala de teste conta os pontos de mudança: limpar até o fim (o último invocador morto) dá 4 opções de classe, com a classe oculta entre elas (#class.rule); sair pela Pedra dá 2 opções, mais 1 a cada 2 horas de relógio aguentadas (no máximo 3), sem a oculta"},
     "gives": "a classe dá o que ela é, o título e atributo nunca (salvo ponto em points.extra com o porquê). Classe de mana (rules/magic.json#disciplines: mago, cura, suporte, sombras) grava a disciplina em abilities.disciplines no rank E, a arte nova como o Nv.1 da obra, e a INT a sobe (rules/ranks.json#rank_by_attribute.disciplines); classe de corpo troca ou confirma abilities.sword.school (rules/swordsmanship.json); as habilidades da classe entram como técnicas Nv.1 (#skills), e o caminho das sombras dá a Extração (#shadows.extraction) e o Armazenamento, técnicas com mechanics.engine ('engine tropa extrair' e 'engine tropa chamar'; rules/swordsmanship.json#technique_mechanics), e a legião da semente vira o exército (#shadows.seed_to_army)",
     "gives_source": "novel pela tradução fanmtl: antes do Job Change o Jinwoo só tem habilidades de assassino, sem magia (fanmtl 88); no fim, a classe oculta Necromante vira a do Monarca das Sombras ([Shadow King] na tradução), com a Extração Nv.1, sem custo de mana, que falha mais contra alvo de atributo alto, e o Armazenamento, no nível 51 (fanmtl 89); decisão do autor 2026-12-01 (pop-up da leva 267)",
-    "before": "antes do Job Change o Sistema não dá disciplina de mana: a Loja, a caixa e o feito pagam técnica (#skills); a semente de invocação da sessão zero é traço (#summon_seed)",
+    "before": "antes do Job Change o Sistema não dá disciplina de mana: a caixa, a pedra de runa e o feito pagam técnica (a Loja vende só item, #shop.catalog.not_sold) (#skills); a semente de invocação da sessão zero é traço (#summon_seed)",
     "rule_provisional": "'2 a 4 opções' é rpg_adaptation; a decisão do autor (S10) só diz que o Sistema dá as escolhas",
     "unlock_level": 40,
     "unlock_source": "novel: '[O jogador alcançou o nível necessário.] [A missão de mudança de classe chegou.] Aceita? S/N' no nível 40, sem o jogador pedir (fanmtl 71; beebom.com); a classe oculta se recusa com aviso (fanmtl 88)"
   },
   "daily_quest": {
     "source": "NOVEL cap. 10 (recuperação total, 3 pontos de status, 1 caixa aleatória) e cap. 23 (missão de emergência, 10 pontos); SL-RASCUNHO S8, P5",
+    "schedule": {
+      "description": "Missão diária do Sistema: o treino do dia (flexões, abdominais, agachamentos e corrida)",
+      "at": "madrugada",
+      "rule": "o turno que vira o dia agenda sozinho a diária do dia novo (agenda, waits_pc true, daily_quest <dia>); o dia que vira sem a cena não teve diária. Achado DEV-20261208-SL-58 (klein: só o dia 2 agendado, os dias 4 a 6 sem janela); decisão do autor 2026-12-08 (pop-ups da leva 291): 'Engine agenda sozinho'"
+    },
     "task": "o treino diário do Sistema (flexões, abdominais, agachamentos e corrida, como no cânone); cumprir é rotina, não cena: um turno basta",
     "reward": {
       "recovery": "PV e mana cheios",
@@ -215,12 +221,12 @@
           "note": "arma, armadura, acessório"
         },
         "habilidade_nova": {
-          "price": "equipment_by_rank",
-          "note": "pedra ou livro de habilidade do rank"
+          "sold": false,
+          "note": "habilidade nova do rank: só da caixa aleatória (#daily_quest.reward.box_table) e do feito, nunca da Loja (#shop.catalog.not_sold)"
         },
         "melhoria_de_habilidade": {
-          "price": "equipment_by_rank × 1/2",
-          "note": "a habilidade da ficha sobe um nível"
+          "sold": false,
+          "note": "a habilidade da ficha sobe um nível: só da caixa aleatória e do feito, nunca da Loja (#shop.catalog.not_sold)"
         },
         "pocao": {
           "price": "equipment_by_rank × 1/100",
@@ -246,6 +252,7 @@
           "note": "T-030: #instant_dungeon"
         }
       },
+      "not_sold": "a Loja vende item (poção, arma, armadura, acessório, consumível, caixa, dungeon, chave), como na obra: habilidade não se compra (o item com sold false não entra na janela nem se compra). A habilidade vem do feito (#feat_payment, #skills.by_use), da missão (#daily_quest.emergency_quest), do Job Change (#class), da pedra de runa do chefe (#skills.rune_stone) e da caixa aleatória. Fontes: cbr.com (Sung Jinwoo's Major Abilities), readsololevelingmanga.us (a Loja vende poção, roupa, comida e arma; a Furtividade da pedra do Kang Taeshik, o Medo do Dragão da pedra do Kamish); achado DEV-20261208-SL-59; decisão do autor 2026-12-08 (pop-ups da leva 291): 'Tem que ser como a obra', a caixa fica",
       "window": "a janela da Loja lista cada item com o preço de todos os ranks, do E até o rank real do Jogador (o mesmo do #daily_quest.reward.box_rule), sem cortar os de cima nem os de baixo; fecha com a linha do que o saldo compra hoje (quantos de cada item, no maior rank que cabe) e aponta a fonte de ouro que ele já tem no inventário (a dungeon instantânea e a chave, com o ouro do #shop.gold_income pelo rank) (achado DEV-20261202-SL-34, klein T000096: a Loja mostrou o D e a Caixa C a um Jogador S com a Dungeon Instantânea S guardada); autor 02/12, klein T000111–T000112: a interface com E a S em cada item e o que o ouro compra, não só o rank dele e o de baixo",
       "rule": "preço fixo do catálogo, nunca pela conta do PC nem inventado na hora; item fora do catálogo não se compra. Compra: op inc money.ouro com o valor negativo com reason 'loja:<item>:<rank>' e o item no inventário"
     },
@@ -587,6 +594,10 @@
     "promotion": {
       "rule": "a sombra sobe uma patente quando tem um feito do rank da patente seguinte e o Jogador já está acima dessa patente pelo rank real (rules/ranks.json#rank_by_attribute); nunca acima do Jogador. A ficha sobe ao piso da faixa nova pelo dono de hoje (#scale), reason 'patente:<nova>:<feito>'",
       "frequency_note": "0 a 2 promoções de General a Marechal numa campanha de 23 dias (régua do autor)"
+    },
+    "away": {
+      "rule": "a sombra (nomeada ou tropa) age longe do Jogador pela ordem dele: a luta dela é um encontro em que ela é o lado do Jogador, com os números da ficha dela, e vale como dele: o direito do portal comprado, o xp do abate (XP_UNPAID conta o lado da sombra), o drop do Sistema e o feito (#feat_payment.witness). O Jogador sente o que elas sentem (o Mestre narra o que a sombra vê e passa a saber, know com --source sistema). O cristal e o material vêm com as sombras; extrair o morto pede o Jogador lá (ou a Troca de Sombras, se a tiver) dentro de #extraction.window. O fiscal e o totem da Associação veem o portal fechado sem caçador: o mundo reage (rumor, papel NPC), nunca regra que proíba",
+      "source": "obra: as sombras agem longe do Jinwoo, ele sente o que elas sentem e a Troca de Sombras o põe no lugar de uma delas (gamerant.com, Shadow Exchange explained); o xp do abate da sombra é leitura de fãs (gamerant.com, 'Does Jinwoo's Shadow Army Actually Hinder His Growth'), o romance não conferido; achado DEV-20261208-SL-60; decisão do autor 2026-12-08 (pop-ups da leva 291): 'Vale como o Jogador'"
     },
     "summon": "a invocação da sombra nomeada usa o summon_contract do engine (rules/magic.json#summon_contract, de outro arquivo): o cast pede a ficha do invocado (--invocado <id>), sai sem custo (#mana) e o rank do feitiço é o da sombra (o rank real pelos atributos da ficha dela, rules/ranks.json#rank_by_attribute)",
     "cost": {

@@ -18,7 +18,7 @@ from . import calendar as cal_mod
 from .campaign import Campaign, safe_rel
 from .errors import EngineError, Report
 from .domain import check_seasons
-from .sm_rules import check_reward_overdue, check_rewards
+from .sm_rules import check_reward_overdue, check_rewards, check_shop
 from .magic import check_casts
 from . import grimoire
 from . import festival, genealogy
@@ -90,8 +90,12 @@ def xp_unpaid(c: Campaign, turn: dict) -> str | None:
     ops = turn.get("state_changes") or []
     if any(o.get("file") == pcf and o.get("path") == "stats.xp" and str(o.get("reason") or "").startswith("abate") for o in ops):
         return None
+    from .troops import serves
+
     sides = encounter_sides(c, turn.get("turn"))
-    mine, due = sides.get(pc), Counter()
+    # a sombra que limpa longe do Jogador também paga o xp a ele (rules/system.json#shadows.away, DEV-20261208-SL-60)
+    mine = sides.get(pc) or next((s for cid, s in sides.items() if serves(c.character(cid), pc)), None)
+    due = Counter()
     for o in ops:
         f = str(o.get("file") or "")
         if mine is None or o.get("path") != "status" or o.get("value") != "dead" or not f.startswith("entities/characters/"):
@@ -291,8 +295,10 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     check_interest(c, turn, rep)
     check_temperament(c, turn, rep)  # o temperamento e a guarda do dado (recado nº 38 D)
     check_rewards(c, turn, rep)
+    check_shop(c, turn, rep)
     _apply_config(c, turn, rep)
     _routine_training(c, turn, rep)
+    _daily_quest(c, turn)
     _check_scene_training(c, turn, rep)
     original_docs = _apply_ops(c, turn, rep, perms)
     opt_in.decide_local_time(c, turn, original_docs)  # pelo lugar do PC no começo do turno (rules/world.json#local_time)
@@ -919,6 +925,30 @@ def _check_scene_training(c: Campaign, turn: dict, rep: Report) -> None:
                                           "training.<arte>.hours <h> --reason treino:<arte> (20 h de cena = 1 semana do relógio) e, "
                                           "para quem ensina, metade corrigindo ou inteiro praticando junto, --reason ensino:<aluno> "
                                           "(rules/progression.json#training_clock.hours_rule, #tutor.teaching_hours)")
+
+
+def _daily_quest(c: Campaign, turn: dict) -> None:
+    """A missão diária do Jogador do Sistema volta sozinha (rules/system.json#daily_quest.schedule; DEV-20261208-SL-58, klein:
+    só o dia 2 agendado, os dias 4 a 6 sem janela). O turno que vira o dia agenda a do dia novo, uma vez por dia; o dia
+    pulado inteiro não tem a dele (o dia virou sem a cena). Inerte sem o daily_quest e sem stats.level."""
+    rule = (c.universe.optional_rules("system").get("daily_quest") or {}).get("schedule")
+    pc = c.meta.get("player_character")
+    minutes = max(0, int((turn.get("time") or {}).get("advance_minutes", 0) or 0))
+    if not rule or not minutes or not isinstance(((c.character(pc or "") or {}).get("stats") or {}).get("level"), int):
+        return
+    from .opt_in import world_minutes
+    from .turns import _next_sch
+
+    clock = c.load("world/clock.json")
+    day = int(cal_mod.advance(c.universe.calendar(), clock, world_minutes(c, minutes))["absolute_day"])
+    ops = turn.setdefault("state_changes", [])
+    known = json.dumps(c.load("agent_state/world.json", {}).get("scheduled") or []) + json.dumps(ops)
+    if day == int(clock["absolute_day"]) or f'"daily_quest": {day}' in known:
+        return
+    ops.append({"by": "world", "op": "append", "file": "agent_state/world.json", "path": "scheduled", "reason": "sistema:missao_diaria",
+                "value": {"id": _next_sch(c, turn), "day": day, "daily_quest": day, "description": rule["description"],
+                          "status": "pending", "event": {"type": "training", "actors": [pc], "importance": 5},
+                          "waits_pc": True, "at": rule.get("at", "madrugada"), "agenda": True}})
 
 
 def _routine_training(c: Campaign, turn: dict, rep: Report) -> None:
