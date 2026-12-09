@@ -74,10 +74,7 @@
     "by_use": "pelo uso, julgado no feito: a luta ou raide que vira feito, em que o Jogador usou muito a mesma arte, arma ou habilidade, paga com a habilidade nascida dela (nova, nível 1) ou com +1 nível dela (1 → 2 → max). Sem contador: o ledger do feito mostra o uso, e o engine o lê no aviso do pagamento (FEAT_REWARD_MISSING, REWARD_DUE: as técnicas do Jogador na narração e nas rolagens do turno do feito e da luta ou raide antes dele)",
     "evolution": "na max, a forma final sai em janela no meio da próxima luta de rank igual ou acima do rank real do Jogador (rules/ranks.json#rank_by_attribute) em que ele a usa de novo: o Sistema a eleva ali, e o golpe daquele turno já é o da forma final (op set do name, level max, evolved_from e mechanics mais fortes, reason sistema:evolucao:<habilidade>). Uma evolução por habilidade",
     "rune_stone": "o chefe que tem habilidade pode largar a pedra de runa dela (#shop.system_drop): usar a pedra dá a habilidade",
-    "rune_stone_discipline": {
-      "pending_author": true,
-      "question": "a pedra de runa de um chefe cuja técnica é de disciplina (suporte, cura) dá a disciplina antes do Job Change? Até o autor decidir vale o #class.before (não dá)"
-    },
+    "rune_stone_discipline": "a pedra de runa de um chefe cuja técnica é de disciplina (suporte, cura, mago) dá só a técnica, como habilidade forjada no rank do chefe (molde sustentada ou guarda, #skills.forge), nunca a disciplina: ela vem só da classe (#class.before); decisão do autor 2026-12-08 (pop-ups da leva 293): 'Dá só a técnica'",
     "forge": {
       "source": "rpg_adaptation: stunts do Fate (molde + limite de uso: fate-srd.com/fate-accelerated/stunts, fate-srd.com/fate-codex/stunts-are-cool) e trappings do Savage Worlds (a mesma mecânica com a cor do personagem: en.wikipedia.org/wiki/Savage_Worlds, gamingronin.blogspot.com/2015_04_19_archive.html); cada número é de tabela que já existe (rules/ranks.json#attack_bonus, #mana_cost, rules/combat.json#sword_rank_extra_damage, #equipment.attribute_by_rank, a Tenacidade e o título da obra); decisão do autor 2026-12-08 (pop-ups da leva 292): opção A (molde + trapping), molde de corpo paga com limite de uso e o de mana com o mana_cost, teto S como o item, a Caixa Abençoada deixa o jogador dizer o molde",
       "provisional": true,
@@ -94,10 +91,7 @@
       },
       "reading": "o Sistema lê o verbo que o Jogador mais repetiu no que dá a habilidade: o feito (os eventos dele), a luta da missão de emergência, ou, na caixa, o ledger desde a caixa anterior; o reason cita os E#### (sistema:<feito>:E0001,E0007). Empate: engine roll 1d<n> entre os empatados; sem verbo claro: #skills.forge.mold_roll. Nunca o molde pelo gosto do Mestre, nem habilidade da obra que o PC não viveu",
       "blessed_box": "a Caixa Abençoada (#daily_quest.hidden_quest) que cai em habilidade_nova: o jogador diz o molde; o rank é o do d20 dele. A Amaldiçoada e a comum leem o ledger (#skills.forge.reading)",
-      "box_upgrade_all_max": {
-        "pending_author": true,
-        "question": "a linha 13–14 da caixa com toda habilidade da forja na max: vira outro 1d20 na tabela (como o rank_overflow)? A obra não diz"
-      },
+      "box_upgrade_all_max": "a linha 13–14 da caixa com toda habilidade da forja na max vira outro 1d20 na #daily_quest.reward.box_table, no mesmo rank (como o #daily_quest.reward.rank_overflow); decisão do autor 2026-12-08 (pop-ups da leva 293): 'Rola de novo na tabela'",
       "pay": {
         "body": "molde de corpo (estilo, golpe_de_assinatura, golpe_sem_guarda, guarda, quebra_feitico, corrida, reforco, tenacidade): sem mana; o limite de uso da linha ('1x por rodada', '1x por cena') é o preço",
         "mana": "molde de mana (arte_de_mana, sustentada): o rules/ranks.json#mana_cost do rank por uso (arte_de_mana: o do feitiço, que o cast já cobra) ou por minuto (sustentada, no limit)",
@@ -171,7 +165,7 @@
             "2": {"damage_halved_below_pct": 30, "bonus_per_10pct_hp_lost": 1},
             "max": {"damage_halved_below_pct": 30, "bonus_per_10pct_hp_lost": 1, "VIT": {"$table": "system.json#equipment.attribute_by_rank", "$rank": 0}}
           },
-          "numbers": "30 = a Tenacidade da obra (#starting_skills); 1 = Quem Superou a Adversidade (#titles); o VIT da max = o reforco (#equipment.attribute_by_rank) no lugar do 50 da proposta, que não tem tabela. O engine soma o damage_halved_below_pct de todas as fontes (a Tenacidade de todo Jogador + a forjada = 60%)"
+          "numbers": "30 = a Tenacidade da obra (#starting_skills); 1 = Quem Superou a Adversidade (#titles); o VIT da max = o reforco (#equipment.attribute_by_rank) no lugar do 50 da proposta, que não tem tabela. O engine soma o damage_halved_below_pct de todas as fontes (a Tenacidade de todo Jogador + a forjada = 60%); a soma (60% com a Tenacidade de todo Jogador, ~+23% de vida efetiva, medido na leva 292) fica: decisão do autor 2026-12-08 (pop-ups da leva 293), 'Soma, 60%'"
         },
         "arte_de_mana": {
           "for": "o feitiço da disciplina que a ficha já tem, repetido",
@@ -229,7 +223,7 @@
           "elemento": {"canon_example": "Gelo (Hochwan), Chamas Brancas (Baran), Destruição (Antares)", "engine": "a disciplina mago do elemento (rules/magic.json#disciplines.mago) + a arte_de_mana", "from": "o elemento que o PC usou ou sofreu"},
           "transfiguracao": {"canon_example": "Monarca da Transfiguração (Yogumunt)", "engine": "o golpe_sem_guarda + a vantagem em enganar (check --tecnica)", "from": "mentira, disfarce, ilusão"},
           "vida": {"canon_example": "nenhum Monarca; o topo da rules/magic.json#healing_table", "engine": "a disciplina cura + a arte_de_mana", "from": "trazer gente do PV 0",
-                   "resurrect": {"pending_author": true, "question": "o eixo vida abre o 'ressuscitar' que a healing_table guarda para o poder de Monarca (rules/magic.json#healing_table.never)? Até o autor decidir, não abre"}}
+                   "resurrect": "a oculta da vida não ressuscita: cura no topo da tabela e tira do PV 0, morto segue morto; ressuscitar é só do poder de Monarca (rules/magic.json#healing_table.never), como na obra; decisão do autor 2026-12-08 (pop-ups da leva 293): 'Não abre, mas com poder de Monarca, sim'"}
         },
         "never": "eixo que o PC não viveu; o mesmo eixo para dois PCs da mesma mesa sem a assinatura dos dois"
       }
