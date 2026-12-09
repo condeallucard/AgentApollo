@@ -749,6 +749,8 @@ MODE_RULE = {"advantage": "vantagem", "disadvantage": "desvantagem", "normal": "
 
 def _with_adv(mode: str, mech: dict | None = None) -> str:
     """Soma uma vantagem: não acumula, anula a desvantagem; advantage.dice 3 = vantagem dupla (3d20, o maior)."""
+    if mech is not None and not mech.get("advantage"):  # a técnica de golpe sem vantagem (_style) não muda o dado
+        return mode
     if mode == "dis":
         return "normal"
     double = mode == "adv3" or int(((mech or {}).get("advantage") or {}).get("dice", 2)) == 3
@@ -770,6 +772,11 @@ def _style(u, ch: dict, actor: str, tecnica: str) -> tuple[str, dict]:
                      and R.fold(t.get("name") or "") == R.fold(tecnica)), None)
         mech = dict((tech or {}).get("mechanics") or {})
     adv = mech.get("advantage")
+    forge = ((u.optional_rules("system").get("skills") or {}).get("forge"))  # só o universo da forja (SL); o MT segue igual
+    blow = [k for k in ("extra_damage_rank", "ignores_parry_below", "ignores_school_ac") if forge and mech.get(k)]
+    if not isinstance(adv, dict) and tech and blow:  # o golpe sem vantagem: o dano ou a guarda que ele fura (rules/system.json#skills.forge)
+        return (f"técnica {tech['name']}: {', '.join(f'{k} {mech[k]}' for k in blow)}"
+                + (f"; limite: {mech['limit']}" if mech.get("limit") else "") + " (rules/swordsmanship.json#technique_mechanics)"), mech
     if not isinstance(adv, dict):
         raise EngineError("TECHNIQUE", f"{actor}: '{tecnica}' não é técnica da ficha com mechanics.advantage "
                                        f"(Estilo; rules/swordsmanship.json#technique_mechanics)")

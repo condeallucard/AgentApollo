@@ -431,7 +431,10 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   `weapons` (o golpe dessa arma soma o mod do atributo). Título: `titles[]` como `{name, effect, active, mechanics}`;
   só o `active: true` vale (o de `advantage` por `--tecnica "<título>"`), e no SL um por vez
   (`TITLES_ACTIVE`). A habilidade do Sistema do SL é técnica com `level` (1, 2, `"max"`) e, na forma
-  final, `evolved_from` (`rules/system.json#skills`).
+  final, `evolved_from` (`rules/system.json#skills`). A forjada leva `mold` (o id em `#skills.forge.molds`;
+  na forma final, a lista `[o da max, o segundo no Nv.1]`) e `rank` (até o teto S): a `mechanics` é a linha do
+  molde nesse `level` e `rank` (`SKILL_MOLD`: o apply recusa a nova ou mudada; o validate avisa a antiga). No SL
+  o vocabulário soma `extra_damage_rank` (`attack --tecnica`: o dado do rank) e `discipline_rank_bonus {discipline, n}`.
 - **Técnica** (`abilities.techniques[]`, `swordsmanship.json#technique_mechanics`):
   `{name, rank, effect, mechanics, source}`. `mechanics` só no vocabulário
   que o engine lê (`TECHNIQUE_MECHANICS`): `advantage {when, counter}`

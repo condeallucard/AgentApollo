@@ -47,7 +47,9 @@
       "limit": "texto: limite de uso que o GM controla",
       "engine": "texto: o comando do engine que executa a habilidade ('engine tropa extrair' na Extração, 'engine tropa chamar' no Armazenamento); o engine faz a conta",
       "damage_halved_below_pct": "n: abaixo de n% do PV máximo, o dano recebido cai à metade (a Tenacidade, rules/system.json#starting_skills)",
-      "bonus_per_10pct_hp_lost": "n: +n no acerto e no dano a cada 10% de PV perdido (Quem Superou a Adversidade, rules/system.json#titles)"
+      "bonus_per_10pct_hp_lost": "n: +n no acerto e no dano a cada 10% de PV perdido (Quem Superou a Adversidade, rules/system.json#titles)",
+      "extra_damage_rank": "<rank>: o golpe declarado com attack --tecnica soma o dado de rules/combat.json#sword_rank_extra_damage desse rank, a conta da arma do Sistema (rules/system.json#equipment.weapon); a forja (rules/system.json#skills.forge, leva 292)",
+      "discipline_rank_bonus": "{discipline, n}: o cast dessa disciplina sai n ranks acima do da ficha, até o teto de rules/system.json#skills.forge.rank_cap, pagando o rules/ranks.json#mana_cost do rank do feitiço e lendo #spell_damage e rules/magic.json#healing_table dele (a forja, leva 292)"
     },
     "origins": ["tutor", "marco", "treino", "recompensa", "criada", "sistema"],
     "origins_note": "source da técnica: tutor:<id> | marco:<feito> | treino:<arte> | recompensa:R#### | criada:<projeto> | sistema:<o que o Sistema deu> (a habilidade dada pelo Sistema ao Jogador, SL-RASCUNHO S10)"

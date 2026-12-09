@@ -73,7 +73,128 @@
     "shape": "a habilidade do Sistema é técnica da ficha (abilities.techniques) com level (1, 2 ou 'max'), effect, mechanics no vocabulário do engine e source sistema:<feito>; a forma final troca o name e guarda a anterior em evolved_from",
     "by_use": "pelo uso, julgado no feito: a luta ou raide que vira feito, em que o Jogador usou muito a mesma arte, arma ou habilidade, paga com a habilidade nascida dela (nova, nível 1) ou com +1 nível dela (1 → 2 → max). Sem contador: o ledger do feito mostra o uso, e o engine o lê no aviso do pagamento (FEAT_REWARD_MISSING, REWARD_DUE: as técnicas do Jogador na narração e nas rolagens do turno do feito e da luta ou raide antes dele)",
     "evolution": "na max, a forma final sai em janela no meio da próxima luta de rank igual ou acima do rank real do Jogador (rules/ranks.json#rank_by_attribute) em que ele a usa de novo: o Sistema a eleva ali, e o golpe daquele turno já é o da forma final (op set do name, level max, evolved_from e mechanics mais fortes, reason sistema:evolucao:<habilidade>). Uma evolução por habilidade",
-    "rune_stone": "o chefe que tem habilidade pode largar a pedra de runa dela (#shop.system_drop): usar a pedra dá a habilidade"
+    "rune_stone": "o chefe que tem habilidade pode largar a pedra de runa dela (#shop.system_drop): usar a pedra dá a habilidade",
+    "rune_stone_discipline": {
+      "pending_author": true,
+      "question": "a pedra de runa de um chefe cuja técnica é de disciplina (suporte, cura) dá a disciplina antes do Job Change? Até o autor decidir vale o #class.before (não dá)"
+    },
+    "forge": {
+      "source": "rpg_adaptation: stunts do Fate (molde + limite de uso: fate-srd.com/fate-accelerated/stunts, fate-srd.com/fate-codex/stunts-are-cool) e trappings do Savage Worlds (a mesma mecânica com a cor do personagem: en.wikipedia.org/wiki/Savage_Worlds, gamingronin.blogspot.com/2015_04_19_archive.html); cada número é de tabela que já existe (rules/ranks.json#attack_bonus, #mana_cost, rules/combat.json#sword_rank_extra_damage, #equipment.attribute_by_rank, a Tenacidade e o título da obra); decisão do autor 2026-12-08 (pop-ups da leva 292): opção A (molde + trapping), molde de corpo paga com limite de uso e o de mana com o mana_cost, teto S como o item, a Caixa Abençoada deixa o jogador dizer o molde",
+      "provisional": true,
+      "provisional_why": "os degraus Nv.1, Nv.2 e max são rpg_adaptation; medidos na klein_orleans (leva 292) contra os chefes que o Klein enfrentou",
+      "rule": "habilidade nova do Sistema = um molde de #skills.forge.molds no rank de #skills.forge.rank_of, com name, effect e o 'when' tirados do verbo lido (#skills.forge.reading). A técnica grava mold (o id do molde), level (1, 2, 'max') e rank; a mechanics é a linha do molde nesse level e rank, número nenhum do Mestre (SKILL_MOLD: o apply recusa a técnica nova ou mudada fora da linha; a antiga só avisa). Na linha: \"*\" = o texto do feito (when, counter, a disciplina); {\"$rank\": k} = o rank da habilidade + k (até o teto); {\"$table\": …} = o valor da tabela nesse rank; <ATR> = um atributo da ficha (<ATR2>, outro)",
+      "rank_cap": "S",
+      "rank_cap_rule": "a habilidade para no S como o item (#daily_quest.reward.rank_cap): o degrau acima do S vira o Nv.2 ou a max, e a evolução nunca passa do S; nunca habilidade NAC",
+      "rank_of": {
+        "feito": "o feat_rank do feito (rules/rewards.json)",
+        "missao_emergencia": "o rank de quem atacou (o inimigo que abriu a missão)",
+        "caixa": "o d20 de rank da caixa (#daily_quest.reward.box_rule), com o crítico e o teto",
+        "pedra_de_runa": "o rank do chefe que largou",
+        "classe": "o rank real do Jogador no Job Change (rules/ranks.json#rank_by_attribute), até o teto"
+      },
+      "reading": "o Sistema lê o verbo que o Jogador mais repetiu no que dá a habilidade: o feito (os eventos dele), a luta da missão de emergência, ou, na caixa, o ledger desde a caixa anterior; o reason cita os E#### (sistema:<feito>:E0001,E0007). Empate: engine roll 1d<n> entre os empatados; sem verbo claro: #skills.forge.mold_roll. Nunca o molde pelo gosto do Mestre, nem habilidade da obra que o PC não viveu",
+      "blessed_box": "a Caixa Abençoada (#daily_quest.hidden_quest) que cai em habilidade_nova: o jogador diz o molde; o rank é o do d20 dele. A Amaldiçoada e a comum leem o ledger (#skills.forge.reading)",
+      "box_upgrade_all_max": {
+        "pending_author": true,
+        "question": "a linha 13–14 da caixa com toda habilidade da forja na max: vira outro 1d20 na tabela (como o rank_overflow)? A obra não diz"
+      },
+      "pay": {
+        "body": "molde de corpo (estilo, golpe_de_assinatura, golpe_sem_guarda, guarda, quebra_feitico, corrida, reforco, tenacidade): sem mana; o limite de uso da linha ('1x por rodada', '1x por cena') é o preço",
+        "mana": "molde de mana (arte_de_mana, sustentada): o rules/ranks.json#mana_cost do rank por uso (arte_de_mana: o do feitiço, que o cast já cobra) ou por minuto (sustentada, no limit)",
+        "from_a_work": "a habilidade que veio da obra (a Furtividade, o Golpe Fatal da klein) fica com o número da obra e sem mold (rules/swordsmanship.json#technique_mechanics.from_a_work do MT)"
+      },
+      "molds": {
+        "estilo": {
+          "for": "arma ou jeito de lutar repetido (a adaga em dupla, o agarrão, o arco de cima do telhado)",
+          "levels": {
+            "1": {"advantage": {"when": "*", "counter": "*"}},
+            "2": {"advantage": {"when": "*", "counter": "*"}, "initiative": {"$table": "ranks.json#attack_bonus", "$rank": 0}},
+            "max": {"advantage": {"when": "*", "counter": "*", "dice": 3}, "initiative": {"$table": "ranks.json#attack_bonus", "$rank": 0}}
+          }
+        },
+        "golpe_de_assinatura": {
+          "for": "o golpe que encerrou lutas (o soco no queixo, a estocada no vão da armadura); attack --tecnica",
+          "levels": {
+            "1": {"extra_damage_rank": {"$rank": 0}, "limit": "1x por rodada"},
+            "2": {"extra_damage_rank": {"$rank": 1}, "limit": "1x por rodada"},
+            "max": {"extra_damage_rank": {"$rank": 1}, "limit": "1x por rodada", "ignores_parry_below": true}
+          }
+        },
+        "golpe_sem_guarda": {
+          "for": "atacar quem não viu (emboscada, furtividade, o primeiro golpe); attack --tecnica",
+          "levels": {
+            "1": {"ignores_parry_below": true, "limit": "1x por cena"},
+            "2": {"ignores_parry_below": true, "limit": "1x por rodada"},
+            "max": {"ignores_parry_below": true, "limit": "1x por rodada", "advantage": {"when": "*", "counter": "*"}}
+          },
+          "max_when": "o primeiro golpe da cena"
+        },
+        "guarda": {
+          "for": "aparar e segurar a linha (o escudo, o braço na frente do aliado); na reação, --tecnica-alvo",
+          "levels": {
+            "1": {"advantage": {"when": "*", "counter": "*"}},
+            "2": {"advantage": {"when": "*", "counter": "*"}, "all_reactions": true, "limit": "1x por cena"},
+            "max": {"advantage": {"when": "*", "counter": "*"}, "all_reactions": true, "limit": "1x por rodada"}
+          },
+          "when": "protegendo alguém engajado"
+        },
+        "quebra_feitico": {
+          "for": "aparar ou cortar a magia que veio contra ele",
+          "levels": {
+            "1": {"parries_spells": true},
+            "2": {"parries_spells": true, "advantage": {"when": "*", "counter": "*"}},
+            "max": {"parries_spells": true, "advantage": {"when": "*", "counter": "*"}, "all_reactions": true, "limit": "1x por cena"}
+          },
+          "when": "projétil mágico"
+        },
+        "corrida": {
+          "for": "chegar antes: correr, fugir, alcançar o caído",
+          "levels": {
+            "1": {"speed_band": 1},
+            "2": {"speed_band": 2},
+            "max": {"speed_band": 3, "initiative": {"$table": "ranks.json#attack_bonus", "$rank": 0}}
+          }
+        },
+        "reforco": {
+          "for": "o corpo empurrado ao limite num atributo (FOR no peso, VIT na pancada, PER no escuro)",
+          "levels": {
+            "1": {"<ATR>": {"$table": "system.json#equipment.attribute_by_rank", "$rank": 0}},
+            "2": {"<ATR>": {"$table": "system.json#equipment.attribute_by_rank", "$rank": 1}},
+            "max": {"<ATR>": {"$table": "system.json#equipment.attribute_by_rank", "$rank": 1},
+                    "<ATR2>": {"$table": "system.json#equipment.attribute_by_rank", "$rank": 0}}
+          }
+        },
+        "tenacidade": {
+          "for": "ficar de pé ferido",
+          "levels": {
+            "1": {"damage_halved_below_pct": 30},
+            "2": {"damage_halved_below_pct": 30, "bonus_per_10pct_hp_lost": 1},
+            "max": {"damage_halved_below_pct": 30, "bonus_per_10pct_hp_lost": 1, "VIT": {"$table": "system.json#equipment.attribute_by_rank", "$rank": 0}}
+          },
+          "numbers": "30 = a Tenacidade da obra (#starting_skills); 1 = Quem Superou a Adversidade (#titles); o VIT da max = o reforco (#equipment.attribute_by_rank) no lugar do 50 da proposta, que não tem tabela. O engine soma o damage_halved_below_pct de todas as fontes (a Tenacidade de todo Jogador + a forjada = 60%)"
+        },
+        "arte_de_mana": {
+          "for": "o feitiço da disciplina que a ficha já tem, repetido",
+          "levels": {
+            "1": {"discipline_rank_bonus": {"discipline": "*", "n": 1}},
+            "2": {"discipline_rank_bonus": {"discipline": "*", "n": 2}},
+            "max": {"discipline_rank_bonus": {"discipline": "*", "n": 2}}
+          },
+          "max_pending": {"pending_author": true, "question": "o alvo extra da max (1 alvo a mais pelo mesmo custo) não tem tabela de área no SL: até o autor decidir, a max é a Nv.2"}
+        },
+        "sustentada": {
+          "for": "um estado mantido (sumir, endurecer a pele, o sentido aguçado)",
+          "levels": {
+            "1": {"advantage": {"when": "*", "counter": "*"}, "limit": {"$table": "ranks.json#mana_cost", "$rank": 0, "$text": "mana {} por minuto"}},
+            "2": {"advantage": {"when": "*", "counter": "*"}, "limit": {"$table": "ranks.json#mana_cost", "$rank": -1, "$text": "mana {} por minuto"}},
+            "max": {"advantage": {"when": "*", "counter": "*"}, "limit": {"$table": "ranks.json#mana_cost", "$rank": -2, "$text": "mana {} por minuto"}}
+          }
+        }
+      },
+      "mold_roll": "sem verbo claro: engine roll 1d10 na ordem de #skills.forge.molds (1 estilo … 10 sustentada)",
+      "evolution": "a forma final (#skills.evolution) = o molde na max + um segundo molde Nv.1 do mesmo verbo: mold vira a lista [primeiro, segundo] e a mechanics é a das duas linhas (a da max vale onde as duas têm a chave); o name muda, o evolved_from guarda o anterior, o rank fica (nunca acima do teto)",
+      "naming": "o nome é do Sistema, curto, com a cor do feito ('Punho de Fundição', 'Mãos de Aurora'); nunca o nome de habilidade da obra que o PC não viveu"
+    }
   },
   "titles": {
     "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): '[Dica] Adquiriu o título Matador de Lobos' ao matar o último lobisomem da matilha, todos os atributos +40% contra feras (fanmtl 23, 47); Quem Superou a Adversidade, recompensa especial do Job Change, +1% para cada 1% de PV perdido (fanmtl 89, 94); 'os títulos não usados ficam guardados e se trocam a qualquer hora' (fanmtl 94); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
@@ -87,11 +208,32 @@
   },
   "class": {
     "source": "SL-RASCUNHO S10 (a classe que o Sistema gera pelo personagem, com escolhas) e S12 (a quest de Job Change sob medida)",
-    "rule": "a classe é o Sistema lendo o PC: o Mestre monta 2 a 4 opções pelo que a ficha e o ledger mostram (estilo de luta, origem, o que o PC já fez) e o jogador escolhe; nenhuma é imposta",
+    "rule": "a classe é o Sistema lendo o PC: o Mestre monta 2 a 4 opções pelo que a ficha e o ledger mostram (estilo de luta, origem, o que o PC já fez), na ordem de #class.options, e o jogador escolhe; nenhuma é imposta",
     "job_change": "a janela do Job Change abre sozinha quando o Jogador chega ao nível 40, e ele aceita quando quiser; a quest é sob medida, tirada da história do PC (S12: o inimigo da vida dele pode ser o chefe dela), sem poção nem Loja dentro (a forma: #class.trial), e vale como feito; o fim dá a classe (recusável), o título Quem Superou a Adversidade e as habilidades da classe",
     "trial": {"source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): 74 (aceitar abre o portal do Sistema), 75 (sem poção nem Loja; o nível não cura; não se sai até o fim), 78–80 (o calabouço e o chefe, o líder dos cavaleiros), 81 (a sala de teste: portais em volta, o relógio que conta para cima, 'o tempo é o número de pontos', a Pedra de Retorno ou aguentar até o fim), 82–86 (cavaleiros sem fim mandados por cinco magos; quase cem cavaleiros em seis minutos), 87 (acaba com todos mortos, em 4 h 30), 88 (a classe oculta, recusável); decisão do autor 2026-12-04 (pop-up da leva 280, achados DEV-20261203-SL-43 e DEV-20261204-SL-44, klein T000144–T000146; a força fixa pela regra, igual em toda campanha: 'Regras todas elas são agnósticas')", "rule": "aceitar abre um portal do Sistema só do Jogador para um espaço sob medida (o tema e o chefe da história do PC, #class.job_change): um lugar kind portal com instant: true e level_heals: false (o nível não cura lá dentro). Duas fases: (1) o calabouço, que acaba com o chefe; (2) a sala de teste: portais em volta trazem a horda dos invocadores, um relógio de jogo conta para cima desde o primeiro portal e a fase acaba quando o último invocador cai", "enemies": {"boss": "um chefe rank S (monster.boss), com os números do S (rules/combat.json#monster_by_rank); luta em rodadas", "summoners": "5 invocadores rank A, atrás da horda; cada um tem a sua", "horde": "a horda de cada invocador é uma tropa rank A (rules/combat.json#troops.horde); a cada rodada, cada invocador vivo a repõe até 8 cabeças em campo (o frontage do homem): sem fim enquanto ele vive"}, "fixed": "a força não sobe nem desce com o PC (AGENTS §13.5) e é a mesma em toda campanha. A régua é o Jogador do nível 40 pelas regras, quem quer que seja: 10 em cada atributo e os 195 pontos de 39 níveis (rules/progression.json#levels, 5 por nível; sem os da missão diária) repartidos nos sete dão 38 de média, rank real NAC (rules/ranks.json#rank_by_attribute): o chefe S é luta de verdade e a horda A cai às dezenas, como na obra. Quem chega fraco aceita depois (a janela espera, #class.job_change) ou sai pela Pedra", "locks": "lá dentro: sem poção nem Loja; o nível não cura (#level_up.except); ninguém sai até o fim, salvo pela Pedra de Retorno", "return_stone": "ao abrir a sala de teste, o Sistema dá a Pedra de Retorno (não vai ao armazém e some no fim da quest): usar tira o Jogador e fecha a quest com os pontos que ele tem", "points": "o relógio da sala de teste conta os pontos de mudança: limpar até o fim (o último invocador morto) dá 4 opções de classe, com a classe oculta entre elas (#class.rule); sair pela Pedra dá 2 opções, mais 1 a cada 2 horas de relógio aguentadas (no máximo 3), sem a oculta"},
-    "gives": "a classe dá o que ela é, o título e atributo nunca (salvo ponto em points.extra com o porquê). Classe de mana (rules/magic.json#disciplines: mago, cura, suporte, sombras) grava a disciplina em abilities.disciplines no rank E, a arte nova como o Nv.1 da obra, e a INT a sobe (rules/ranks.json#rank_by_attribute.disciplines); classe de corpo troca ou confirma abilities.sword.school (rules/swordsmanship.json); as habilidades da classe entram como técnicas Nv.1 (#skills), e o caminho das sombras dá a Extração (#shadows.extraction) e o Armazenamento, técnicas com mechanics.engine ('engine tropa extrair' e 'engine tropa chamar'; rules/swordsmanship.json#technique_mechanics), e a legião da semente vira o exército (#shadows.seed_to_army)",
+    "gives": "a classe dá o que ela é, o título e atributo nunca (salvo ponto em points.extra com o porquê). Classe de mana (rules/magic.json#disciplines: mago, cura, suporte, sombras) grava a disciplina em abilities.disciplines no rank E, a arte nova como o Nv.1 da obra, e a INT a sobe (rules/ranks.json#rank_by_attribute.disciplines); classe de corpo troca ou confirma abilities.sword.school (rules/swordsmanship.json); as habilidades da classe entram como técnicas Nv.1 da forja (#class.options.gives), e o caminho das sombras dá a Extração (#shadows.extraction) e o Armazenamento, técnicas com mechanics.engine ('engine tropa extrair' e 'engine tropa chamar'; rules/swordsmanship.json#technique_mechanics), e a legião da semente vira o exército (#shadows.seed_to_army)",
     "gives_source": "novel pela tradução fanmtl: antes do Job Change o Jinwoo só tem habilidades de assassino, sem magia (fanmtl 88); no fim, a classe oculta Necromante vira a do Monarca das Sombras ([Shadow King] na tradução), com a Extração Nv.1, sem custo de mana, que falha mais contra alvo de atributo alto, e o Armazenamento, no nível 51 (fanmtl 89); decisão do autor 2026-12-01 (pop-up da leva 267)",
+    "options": {
+      "source": "rpg_adaptation: Pathfinder 2e e D&D 5e (a subclasse escolhida muda o caminho: dnd.wizards.com/resources/systems-reference-document), The Wandering Inn (a classe vem do que a pessoa faz: wiki.wanderinginn.com/Class), The Primal Hunter (a origem abre ou fecha a opção rara); as 6 classes de caçador da obra (criticalhits.com.br/anime/solo-leveling-todas-as-classes-de-cacadores) e o Necromante como classe oculta (deltiasgaming.com/?p=126083); os eixos dos Monarcas (beebom.com/solo-leveling-monarchs, fandomwire.com/the-strongest-monarch-abilities-in-solo-leveling-ranked); decisão do autor 2026-12-08 (pop-ups da leva 292): classe = escola ou disciplina + 2 habilidades da forja; a oculta = a classe (1) + um eixo da assinatura, o Necromante um caso entre sete",
+      "provisional": true,
+      "provisional_why": "a obra só mostra o Necromante; as opções, a híbrida e os eixos são rpg_adaptation",
+      "rule": "as opções do Job Change (#class.trial.points) se montam em ordem: (1) a classe de caçador que mais bate com o ledger (escola de rules/swordsmanship.json#schools ou disciplina de rules/magic.json#disciplines); (2) a segunda; (3) a híbrida das duas (a escola ou disciplina da primeira + uma habilidade da forja no verbo da segunda); (4) a oculta, só na limpeza total",
+      "gives": "a escola ou a disciplina (#class.gives) + 2 habilidades da forja no Nv.1, no rank de #skills.forge.rank_of.classe, no verbo do ledger (o Necromante da obra tem 2: a Extração e o Armazenamento, fanmtl 89) + o título Quem Superou a Adversidade",
+      "hidden": {
+        "rule": "a classe oculta = a classe (1) + um eixo de #class.options.hidden.axes pela assinatura do PC, nesta ordem: o traço kind 'dom' da sessão zero; senão o molde que mais aparece nas habilidades do Sistema dele; senão a origem. O eixo dá o poder que o engine já roda (engine) e as 2 habilidades da forja saem no verbo dele (from)",
+        "axes": {
+          "legiao": {"canon_example": "Monarca das Sombras (Ashborn)", "engine": "#shadows (a extração, a tropa)", "from": "a semente de invocação, ou comandar muitos"},
+          "enxame": {"canon_example": "Monarca das Pragas (Querehsha)", "engine": "a tropa (rules/combat.json#troops), a mesma da legião", "from": "veneno, insetos, emboscada em grupo"},
+          "fera": {"canon_example": "Monarca das Presas (Rakan); a forma de fera do Baek Yoonho (guia do jogo Arise, sportskeeda.com: conferir no novel)", "engine": "o molde sustentada com o reforco de FOR, AGI e VIT no rank (#skills.forge.molds)", "from": "luta desarmada, instinto, caça"},
+          "corpo_de_ferro": {"canon_example": "Monarca do Corpo de Ferro (Tarnak)", "engine": "a tenacidade na max e o reforco de VIT (#skills.forge.molds)", "from": "apanhar e ficar de pé, a guarda"},
+          "elemento": {"canon_example": "Gelo (Hochwan), Chamas Brancas (Baran), Destruição (Antares)", "engine": "a disciplina mago do elemento (rules/magic.json#disciplines.mago) + a arte_de_mana", "from": "o elemento que o PC usou ou sofreu"},
+          "transfiguracao": {"canon_example": "Monarca da Transfiguração (Yogumunt)", "engine": "o golpe_sem_guarda + a vantagem em enganar (check --tecnica)", "from": "mentira, disfarce, ilusão"},
+          "vida": {"canon_example": "nenhum Monarca; o topo da rules/magic.json#healing_table", "engine": "a disciplina cura + a arte_de_mana", "from": "trazer gente do PV 0",
+                   "resurrect": {"pending_author": true, "question": "o eixo vida abre o 'ressuscitar' que a healing_table guarda para o poder de Monarca (rules/magic.json#healing_table.never)? Até o autor decidir, não abre"}}
+        },
+        "never": "eixo que o PC não viveu; o mesmo eixo para dois PCs da mesma mesa sem a assinatura dos dois"
+      }
+    },
     "before": "antes do Job Change o Sistema não dá disciplina de mana: a caixa, a pedra de runa e o feito pagam técnica (a Loja vende só item, #shop.catalog.not_sold) (#skills); a semente de invocação da sessão zero é traço (#summon_seed)",
     "rule_provisional": "'2 a 4 opções' é rpg_adaptation; a decisão do autor (S10) só diz que o Sistema dá as escolhas",
     "unlock_level": 40,
@@ -109,7 +251,7 @@
       "recovery": "PV e mana cheios",
       "status_points": 3,
       "random_box": 1,
-      "box_rule": "a caixa aleatória sai por dois dados do PC, pelo engine (roll, nunca o oráculo): o item, 1d20 em #daily_quest.reward.box_table; o rank, outro d20, com o crítico (20 ou a faixa da Sorte, rules/checks.json#critical_by_attribute) subindo um rank (rules/checks.json#luck.uses.drop). O rank é o poder real do Jogador, que o Sistema vê: o maior rank da ficha (arte, magia ou espada) ou o do atributo (rules/ranks.json#rank_by_attribute; o mesmo do piso de PV, rules/attributes.json#derived.hp_max.rank_floor), nunca o guild.rank da Associação, que mede o aparente (decisão do autor 2026-12-01, DEV-20261201-SL-16). O rank para no #daily_quest.reward.rank_cap; cada degrau que não cabe acima dele (o crítico, a Amaldiçoada) vira mais um item (#daily_quest.reward.rank_overflow). O efeito é o do item em #shop.catalog.items",
+      "box_rule": "a caixa aleatória sai por dois dados do PC, pelo engine (roll, nunca o oráculo): o item, 1d20 em #daily_quest.reward.box_table; o rank, outro d20, com o crítico (20 ou a faixa da Sorte, rules/checks.json#critical_by_attribute) subindo um rank (rules/checks.json#luck.uses.drop). O rank é o poder real do Jogador, que o Sistema vê: o maior rank da ficha (arte, magia ou espada) ou o do atributo (rules/ranks.json#rank_by_attribute; o mesmo do piso de PV, rules/attributes.json#derived.hp_max.rank_floor), nunca o guild.rank da Associação, que mede o aparente (decisão do autor 2026-12-01, DEV-20261201-SL-16). O rank para no #daily_quest.reward.rank_cap; cada degrau que não cabe acima dele (o crítico, a Amaldiçoada) vira mais um item (#daily_quest.reward.rank_overflow). O efeito é o do item em #shop.catalog.items; a habilidade (linhas 13–16) sai da forja (#skills.forge)",
       "rank_cap": "S",
       "rank_overflow": "cada degrau acima do teto vira mais um item: outro 1d20 na #daily_quest.reward.box_table, no rank do teto (a Amaldiçoada com crítico de quem é S = 3 itens S); nunca rank NAC em item, habilidade de caixa ou tabela (decisão do autor 2026-12-02, pop-up da leva 269, DEV-20261202-SL-27: na obra os itens param no S; klein T000078 deu Furtividade NAC)",
       "box_table": {
@@ -146,14 +288,16 @@
               13,
               14
             ],
-            "item": "melhoria_de_habilidade"
+            "item": "melhoria_de_habilidade",
+            "effect": "#skills.forge: a habilidade da forja mais usada desde a caixa anterior sobe um level (1 → 2 → max)"
           },
           {
             "range": [
               15,
               16
             ],
-            "item": "habilidade_nova"
+            "item": "habilidade_nova",
+            "effect": "#skills.forge: um molde no rank do d20 da caixa, pela leitura do ledger (#skills.forge.reading); na Abençoada o jogador diz o molde (#skills.forge.blessed_box)"
           },
           {
             "range": [
@@ -191,7 +335,7 @@
     "hidden_quest": {
       "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): o Jinwoo fez 200 de 100 flexões e 11 de 10 km e a diária virou Missão Oculta: recuperação, todos os atributos +3 e a escolha entre a Caixa Aleatória Abençoada ('o item que o jogador quer') e a Amaldiçoada ('o que o jogador precisa'); a Abençoada deu a Chave do Castelo do Demônio (fanmtl 46); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
       "trigger": "o Jogador faz a diária em dobro (cada tarefa no dobro) no mesmo dia; uma vez por dia",
-      "reward": "recuperação total; +3 em FOR, VIT, AGI, INT, PER, CAR e SOR (os sete atributos da ficha; a Sorte e o Carisma por decisão do autor 2026-12-02, o CAR na leva 272, achado DEV-20261202-SL-33), em points.extra com reason missao_oculta:<dia>, postos pelo Sistema, nunca escolha do Mestre nem do jogador (a janela diz «todos os atributos +3»); os pontos livres que o jogador já tinha ele põe onde disser; e a escolha do jogador entre a Caixa Abençoada (ele diz a linha da #daily_quest.reward.box_table; o rank pelo d20 dele) e a Amaldiçoada (o Mestre escolhe a linha pelo que a ficha e o momento pedem; o rank pelo d20 dele, um acima, até o #daily_quest.reward.rank_cap)",
+      "reward": "recuperação total; +3 em FOR, VIT, AGI, INT, PER, CAR e SOR (os sete atributos da ficha; a Sorte e o Carisma por decisão do autor 2026-12-02, o CAR na leva 272, achado DEV-20261202-SL-33), em points.extra com reason missao_oculta:<dia>, postos pelo Sistema, nunca escolha do Mestre nem do jogador (a janela diz «todos os atributos +3»); os pontos livres que o jogador já tinha ele põe onde disser; e a escolha do jogador entre a Caixa Abençoada (ele diz a linha da #daily_quest.reward.box_table, e na habilidade_nova o molde, #skills.forge.blessed_box; o rank pelo d20 dele) e a Amaldiçoada (o Mestre escolhe a linha pelo que a ficha e o momento pedem; o rank pelo d20 dele, um acima, até o #daily_quest.reward.rank_cap)",
       "replaces_daily": "true: a Oculta é a diária do dia que virou outra (a janela converte); a recompensa dela vem no lugar da comum (os 3 pontos e a caixa), nunca as duas (decisão do autor 2026-12-02, pop-up da leva 269, DEV-20261202-SL-25; a obra mostra só a janela da Oculta, fanmtl 46)",
       "provisional": true,
       "provisional_why": "a obra não diz se a oculta se repete nem a regra das caixas; 'uma vez por dia' e as duas caixas pela tabela são rpg_adaptation"
@@ -222,11 +366,11 @@
         },
         "habilidade_nova": {
           "sold": false,
-          "note": "habilidade nova do rank: só da caixa aleatória (#daily_quest.reward.box_table) e do feito, nunca da Loja (#shop.catalog.not_sold)"
+          "note": "habilidade nova do rank: só da caixa aleatória (#daily_quest.reward.box_table) e do feito, nunca da Loja (#shop.catalog.not_sold); o efeito é o da forja (#skills.forge)"
         },
         "melhoria_de_habilidade": {
           "sold": false,
-          "note": "a habilidade da ficha sobe um nível: só da caixa aleatória e do feito, nunca da Loja (#shop.catalog.not_sold)"
+          "note": "a habilidade da ficha sobe um nível: só da caixa aleatória e do feito, nunca da Loja (#shop.catalog.not_sold); o efeito é o da forja (#skills.forge)"
         },
         "pocao": {
           "price": "equipment_by_rank × 1/100",

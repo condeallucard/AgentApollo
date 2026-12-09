@@ -649,6 +649,11 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         if ix:
             dmg_parts.append(ix)
             prov.append(f"{ix[1]}: +{ix[0]} do rank do item (rules/system.json#equipment.weapon)")
+        tx = None if narrative or improvised else combat["sword_rank_extra_damage"].get(tmech.get("extra_damage_rank") or "")
+        if tx and tx not in ("0", "narrative"):  # o golpe da forja: o dado do rank dele, a conta da arma do Sistema (leva 292)
+            dmg_parts.append((tx, f"técnica {tecnica} {tmech['extra_damage_rank']}"))
+            prov.append(f"técnica {tecnica}: +{tx} do rank {tmech['extra_damage_rank']} (mechanics.extra_damage_rank; "
+                        f"rules/combat.json#sword_rank_extra_damage)")
         if nonlethal and weapon not in BLUNT_WEAPONS:
             mode = _with_dis(mode)
             prov.append(f"não letal com {weapon}: desvantagem (de chapa; rules/combat.json#nonlethal)")

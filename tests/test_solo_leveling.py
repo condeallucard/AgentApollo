@@ -1857,5 +1857,78 @@ class SlTableTest(SandboxCase):
         self.assertNotIn("POOL_GAIN_MISSING", str(res))
         self.assertEqual(Campaign.open("sonda").character("pc_jin")["stats"]["mana"]["current"], 52)
 
+    def _forged(self, tech: dict, **sheet_kw) -> None:
+        """A técnica forjada na ficha do Jin (rules/system.json#skills.forge), e o que mais o teste pedir na ficha."""
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        sheet["abilities"]["techniques"] = [tech]
+        for key, val in sheet_kw.items():
+            sheet["abilities" if key == "disciplines" else "stats"][key] = val
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        self.c = Campaign.open("sonda")
+
+    def test_the_forge_molds_read_existing_tables(self):
+        """Leva 292 (autor 08/12, pop-ups: opção A, molde + trapping): as linhas 13–16 da caixa apontam para a forja, não para a
+        Loja; cada degrau de cada molde, em cada rank até o teto S, sai de tabela que existe (nenhum número do Mestre)."""
+        from engine.validate import mold_issues
+
+        system = self.c.universe.rules("system")
+        rows = {r["item"]: r for r in system["daily_quest"]["reward"]["box_table"]["rows"]}
+        for item in ("habilidade_nova", "melhoria_de_habilidade"):
+            self.assertIn("#skills.forge", rows[item]["effect"])
+        forge = system["skills"]["forge"]
+        self.assertEqual((forge["rank_cap"], len(forge["molds"])), ("S", 10))
+        tech = {"name": "x", "mold": "reforco", "level": 1, "rank": "A", "mechanics": {"FOR": 10}}
+        self.assertEqual(mold_issues(self.c.universe, tech), [])
+        self.assertTrue(mold_issues(self.c.universe, {**tech, "rank": "NAC"}))  # o teto S, como o item
+        from engine.universe import get_universe
+        self.assertEqual(mold_issues(get_universe("mushoku_tensei"), {**tech, "mechanics": {"FOR": 99}}), [])  # o MT não tem forja
+
+    def test_the_forged_blow_adds_the_die_of_its_rank(self):
+        """Leva 292 (autor 08/12, 'molde de corpo paga com limite, sem mana'): o golpe_de_assinatura sem vantagem vale no
+        attack --tecnica e soma o dado do rank dele (rules/combat.json#sword_rank_extra_damage, a conta da arma do Sistema)."""
+        from engine import combat
+
+        self._arena()
+        self._forged({"name": "Punho de Fundição", "level": 1, "rank": "B", "mold": "golpe_de_assinatura", "source": "sistema:feito",
+                      "effect": "o soco que fecha a luta", "mechanics": {"extra_damage_rank": "B", "limit": "1x por rodada"}})
+        res = combat.run_attack(self.c, "pc_jin", "npc_orc", weapon="desarmado", tecnica="Punho de Fundição", rng=lambda n: min(n, 15))
+        self.assertIn("técnica Punho de Fundição: +3d8 do rank B", res["line"])
+        self.assertIn(("3d8", "técnica Punho de Fundição B"), [(r["formula"], r["purpose"]) for r in res["rolls"]])
+
+    def test_the_mana_art_casts_one_rank_above(self):
+        """Leva 292 (autor 08/12, 'o molde de mana paga o mana_cost do rank'): a arte_de_mana Nv.1 de cura E conjura a cura D,
+        pagando o rules/ranks.json#mana_cost do D; sem ela, RANK_TOO_LOW."""
+        from engine import magic
+        from engine.errors import EngineError
+
+        with self.assertRaises(EngineError):
+            magic.plan_cast(self.c, "pc_jin", "cura", "D", power_required=False)
+        self._forged({"name": "Mãos de Aurora", "level": 1, "rank": "C", "mold": "arte_de_mana", "source": "sistema:feito",
+                      "effect": "a cura sai um rank acima", "mechanics": {"discipline_rank_bonus": {"discipline": "cura", "n": 1}}},
+                     disciplines={"cura": "E"})
+        rec = magic.plan_cast(self.c, "pc_jin", "cura", "D", power_required=False)
+        self.assertEqual((rec["cast"]["caster_rank"], rec["cast"]["cost"]), ("D", self.c.universe.rules("ranks")["mana_cost"]["D"]))
+        self.assertIn("Mãos de Aurora: cura E → D", rec["provenance"])
+
+    def test_the_forged_skill_follows_its_mold(self):
+        """Leva 292 (autor 08/12: o Mestre não escreve número): a técnica com mold fora da linha do molde no level e no rank
+        dela avisa no validate (a antiga) e recusa no apply (a nova ou mudada, SKILL_MOLD); dentro da linha passa."""
+        ok = {"name": "Couro de Bigorna", "level": 2, "rank": "C", "mold": "tenacidade", "source": "sistema:caixa",
+              "effect": "apanha e fica de pé", "mechanics": {"damage_halved_below_pct": 30, "bonus_per_10pct_hp_lost": 1}}
+        bad = {**ok, "mechanics": {"damage_halved_below_pct": 50}}
+        self._forged(bad, hp={"current": 12, "max": 12})
+        self.assertIn("SKILL_MOLD", [w["code"] for w in validate_campaign(self.c).warnings])
+        self._forged(ok, hp={"current": 12, "max": 12})
+        self.assertNotIn("SKILL_MOLD", [w["code"] for w in validate_campaign(self.c).warnings])
+        file = "entities/characters/pc_jin.json"
+        self.assert_refused("SKILL_MOLD", Campaign.open("sonda"), intent={"type": "system.window"}, state_changes=[
+            {"by": "rules", "op": "append", "file": file, "path": "abilities.techniques",
+             "value": {**bad, "name": "Pele de Ferro"}, "reason": "sistema:caixa"}])
+        out = self.play(Campaign.open("sonda"), intent={"type": "system.window"}, state_changes=[
+            {"by": "rules", "op": "append", "file": file, "path": "abilities.techniques",
+             "value": {**ok, "name": "Pele de Ferro", "mold": "reforco", "level": 1, "mechanics": {"PER": 3}}, "reason": "sistema:caixa"}])
+        self.assertNotIn("SKILL_MOLD", str(out))
+
 if __name__ == "__main__":
     unittest.main()

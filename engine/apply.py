@@ -27,7 +27,7 @@ from .narration import _prose, free_line, soundtrack_line_warning, unseen_rolls
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from . import external
-from .validate import seal_issue, stage_state_seal, technique_issues, turn_seal, validate_campaign
+from .validate import mold_issues, seal_issue, stage_state_seal, technique_issues, turn_seal, validate_campaign
 from . import opt_in
 from .world import compute_tick, contest_issue, recovery_due, rested, scene_city, scheduled_tick, theme_canon, theme_carriers, theme_fact_echo, theme_holders
 from .apply_base import DEFAULT_SCENE, _reasons_for, turn_rel
@@ -809,6 +809,11 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                     if missing:
                         rep.error("TECHNIQUE_INCOMPLETE", f"{rel}: técnica nova '{t.get('name')}': {'; '.join(missing)} "
                                                           f"(rules/swordsmanship.json#technique_mechanics)")
+                # a habilidade forjada nova ou mudada (o Nv.2) recusa fora da linha do molde; a antiga só avisa (rules/system.json#skills.forge)
+                old = {json.dumps(t, sort_keys=True) for t in (b.get("abilities") or {}).get("techniques", []) or []}
+                for t in (after.get("abilities") or {}).get("techniques", []) or []:
+                    for msg in mold_issues(c.universe, t) if isinstance(t, dict) and json.dumps(t, sort_keys=True) not in old else []:
+                        rep.error("SKILL_MOLD", f"{rel}: técnica '{t.get('name')}': {msg} (rules/system.json#skills.forge)")
             # Grimório da Alma: o que viu, o que aprende e o controle entendido (rules/origins.json#grimoire; recado nº 32)
             if before is not None and not intent_type.startswith(("creation.", "meta.retcon")):
                 grimoire.check_sheet(c, rep, rel, b, after, [o for o in turn.get("state_changes", []) or [] if o.get("file") == rel], turn)

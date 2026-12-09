@@ -122,7 +122,7 @@
       ]
     },
     {
-      "when": "classe, Job Change, mudança de classe, missão de classe, sala de teste, ondas, invocadores, Pedra de Retorno, pontos de mudança",
+      "when": "classe, classe oculta, opções de classe, eixo, Job Change, mudança de classe, missão de classe, sala de teste, ondas, invocadores, Pedra de Retorno, pontos de mudança",
       "see": [
         "rules/system.json#class",
         "rules/system.json#class.trial",
@@ -282,7 +282,7 @@
       ]
     },
     {
-      "when": "janela do Sistema, pop-up, subiu de nível, habilidade nova, evolução, Mutilação, título, Tenacidade, item caiu, equipamento, drop de chefe, missão oculta, mana do Jogador, soldadinho, semente de invocação, tropa, invocar exército, Loja, catálogo",
+      "when": "janela do Sistema, pop-up, subiu de nível, habilidade nova, forja, molde da habilidade, nível da habilidade, evolução, Mutilação, título, Tenacidade, item caiu, equipamento, drop de chefe, missão oculta, mana do Jogador, soldadinho, semente de invocação, tropa, invocar exército, Loja, catálogo",
       "see": [
         "rules/system.json#windows",
         "rules/system.json#feat_payment",

@@ -221,6 +221,17 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         disc_rank = min(ranks, key=u.rank_index)
     else:
         disc_rank = R.discipline_rank(u, ch, discipline)
+    # a arte da forja: o cast da disciplina sobe n ranks até o teto, pagando o mana_cost do rank novo (rules/system.json#skills.forge)
+    cap = ((u.optional_rules("system").get("skills") or {}).get("forge") or {}).get("rank_cap")
+    art = next(((t.get("name"), m["discipline_rank_bonus"]) for t in (ch.get("abilities") or {}).get("techniques") or []
+                if isinstance(t, dict) and isinstance((m := R.technique_mechanics(u, t)).get("discipline_rank_bonus"), dict)
+                and m["discipline_rank_bonus"].get("discipline") == discipline), None) if cap and mixed is None and disc_rank else None
+    if art and u.rank_index(disc_rank) < u.rank_index(cap):
+        boosted = u.ranks[min(u.rank_index(cap), u.rank_index(disc_rank) + int(art[1].get("n") or 0)) - 1]  # rank_index é 1..n
+        art_note = f"{art[0]}: {discipline} {disc_rank} → {boosted} (mechanics.discipline_rank_bonus, teto {cap})"
+        disc_rank = boosted
+    else:
+        art_note = None
     if disc_rank is None or u.rank_index(disc_rank) < u.rank_index(spell_rank):
         raise EngineError("RANK_TOO_LOW", f"{caster} tem {discipline}={disc_rank or '—'}; não conjura feitiço {spell_rank} (SM §15)")
 
@@ -383,6 +394,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         prov.insert(1, f"liberação {release} de {rec['heritage_power']}: custo ×{stage.get('cost_multiplier', 1)}, "
                        f"efeito ×{stage.get('effect_multiplier', 1)}, +{stage.get('rank_bonus', 0)} rank "
                        f"(rules/origins.json#heritage.release_stages.{release})")
+    if art_note:
+        prov.insert(1, art_note)
     if metodo is not None:
         prov.append(f"Física Aplicada: '{rec['metodo']}' → +1 rank efetivo (SM 5-A, o método; 1×/cena)")
     if defaulted:
