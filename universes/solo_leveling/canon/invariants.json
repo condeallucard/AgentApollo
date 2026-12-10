@@ -120,7 +120,7 @@
    "id": "SL-CAN-11",
    "type": "invariant",
    "name": "A ASSOCIAÇÃO MEDE E ADMINISTRA",
-   "summary": "A Associação de Caçadores certifica e mede caçadores e portais, vende os direitos dos portais C–S e fecha os E e D com independentes e contratados, e investiga crime de caçador; a guilda paga 10% de imposto na venda porque se mobiliza quando ela chama. PROTEGE: rules/portals.json#auction, rules/portals.json#mobilization.",
+   "summary": "A Associação de Caçadores certifica e mede caçadores e portais, vende os direitos dos portais C–A, monta a raide do S em coalizão (o direito do S é dela; decisão do autor 2026-12-10) e fecha os E e D com independentes e contratados, e investiga crime de caçador; a guilda paga 10% de imposto na venda porque se mobiliza quando ela chama. PROTEGE: rules/portals.json#auction, rules/portals.json#mobilization.",
    "facts": [],
    "confidence": "obra",
    "source": [

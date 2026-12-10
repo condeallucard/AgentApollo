@@ -34,7 +34,7 @@
       ]
     },
     {
-      "when": "portal rank S, Coreia, Associação lota, convocação, calamidade, Jeju",
+      "when": "portal rank S, Coreia, Associação lota, convocação, calamidade, Jeju, coalizão, ajuda de outro país, saque do S",
       "see": [
         "rules/portals.json#s_korea",
         "rules/portals.json#s_outside_korea",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "when": "leilão de direitos, comprar direito de portal, dar ou cobrir lance, quando o lote fecha, quem deu o lance, revenda",
+      "when": "leilão de direitos, comprar direito de portal, dar ou cobrir lance, quando o lote fecha, quem deu o lance, revenda, comprar de quem tem o direito, alerta do app, portal do dia, dono do lote",
       "see": [
         "rules/portals.json#auction",
         "rules/economy.json#raid_haul"

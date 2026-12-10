@@ -202,7 +202,7 @@ def daily_tables(c: Campaign, start_abs: int, end_abs: int, report: list) -> Non
                 cat = next(cat for cat, w in weights.items() if (acc := acc + w) >= pick)
                 rows.append({"id": f"{t.get('prefix', t['id'])}{day}-{k + 1}", "day": day, "category": cat})
                 got[cat] = got.get(cat, 0) + 1
-            report.append(f"🗂️ {t.get('label', t['id'])}, dia {day}: {n} novos ("
+            report.append(f"🗂️ {t.get('label', t['id'])}, {_age(end_abs, day)} (dia absoluto {day}): {n} novos ("
                           + ", ".join(f"{cat} {got[cat]}" for cat in weights if cat in got) + ")")
         if rows != board.get(t["id"]):
             board[t["id"]] = rows
@@ -211,19 +211,25 @@ def daily_tables(c: Campaign, start_abs: int, end_abs: int, report: list) -> Non
         c.stage("world/board.json", board)
 
 
+def _age(today: int, day: int) -> str:
+    n = today - day
+    return "hoje" if n == 0 else "ontem" if n == 1 else f"há {n} dias"
+
+
 def board_text(c: Campaign, table: str | None = None) -> str:
     tables = world_rules(c).get("daily_tables") or []
     if not tables:
         raise EngineError("BOARD_UNDECLARED", "este universo não tem tabela diária (rules/world.json#daily_tables)")
     board = c.load("world/board.json", {})
+    today = c.today()
     out = []
     for t in tables:
         if table and t["id"] != table:
             continue
         rows = board.get(t["id"], [])
         by = {}
-        for r in rows:
-            by.setdefault(r["category"], []).append(r["id"])
+        for r in rows:  # o id leva o dia absoluto, não o do calendário: a idade dita evita a leitura errada (klein T000192)
+            by.setdefault(r["category"], []).append(f"{r['id']} ({_age(today, int(r['day']))})")
         out.append(f"🗂️ {t.get('label', t['id'])}: {len(rows)} abertos (" + ", ".join(f"{k} {len(by.get(k, []))}" for k in t["weights"]) + ")"
                    + (f" · {t['note']}" if t.get("note") else ""))
         for k in t["weights"]:

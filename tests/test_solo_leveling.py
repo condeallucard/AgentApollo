@@ -878,6 +878,31 @@ class SlTableTest(SandboxCase):
         n = int(re.search(r": (\d+) novos", seoul[0]).group(1))
         self.assertTrue(20 <= n <= 40, seoul[0])  # Seul: 20–40 por dia (T-011)
 
+    def test_the_board_says_today_not_the_absolute_day(self):
+        """DEV-20261210-SL-64 (klein T000192): o id SEL7-6 é do dia absoluto 7, o relógio mostrava 'dia 8' e o Mestre leu
+        'dia anterior' (provavel 70%) no portal do dia (incerto 50%). O quadro e o relatório dizem a idade de cada portal."""
+        report: list = []
+        today = self.c.today()
+        opt_in.daily_tables(self.c, today - 3, today, report)  # o turno começa no dia seguinte ao start
+        self.assertTrue(any(f"portais de Seul, hoje (dia absoluto {today})" in line for line in report), report)
+        self.assertTrue(any("portais de Seul, há 2 dias" in line for line in report), report)
+        text = opt_in.board_text(self.c, "portais_seul")
+        self.assertIn(f"SEL{today}-", text)
+        self.assertRegex(text, rf"SEL{today}-\d+ \(hoje\)")
+        self.assertRegex(text, rf"SEL{today - 1}-\d+ \(ontem\)")
+
+    def test_the_s_is_the_associations_and_the_b_has_a_way_in(self):
+        """DEV-20261210-SL-64 (autor 10/12): o S sai do leilão (coalizão da Associação, o saque de quem entra); o lote C–A
+        tem alerta no dia, dono visível e revenda como rota."""
+        portals = json.loads((REPO / "universes/solo_leveling/rules/portals.json").read_text(encoding="utf-8"))
+        self.assertEqual(portals["auction"]["ranks"], ["C", "B", "A"])
+        self.assertIn("aberto por regra", portals["auction"]["alert"]["rule"])  # o lote fecha à meia-noite do 1º lance (#close)
+        self.assertNotIn("do dia: incerto", portals["auction"]["owner_at_creation"])
+        self.assertIn("steps", portals["mobilization"]["coalition"])
+        self.assertIn("raid_split", portals["mobilization"]["coalition"]["haul"])
+        routes = {r["id"] for r in portals["entry_routes"]["routes"]}
+        self.assertTrue({"revenda", "alerta", "convocacao"} <= routes, routes)
+
     def test_the_rare_table_skips_the_empty_day(self):
         """Leva 270: o IPO (1d10-9) cai em ~1 dia de 10; o dia sem nada não lança linha nem relatório."""
         report: list = []
