@@ -142,10 +142,11 @@
       ]
     },
     {
-      "when": "dungeon instantânea, chave de portal, sair e voltar, fechar o portal por fora, andares abertos",
+      "when": "dungeon instantânea, chave de portal, sair e voltar, fechar o portal por fora, andares abertos, ouro da chave, cristal ou won dentro da dungeon do Sistema",
       "see": [
         "rules/system.json#instant_dungeon",
-        "rules/system.json#instant_dungeon.exit"
+        "rules/system.json#instant_dungeon.exit",
+        "rules/system.json#instant_dungeon.no_crystal"
       ]
     },
     {

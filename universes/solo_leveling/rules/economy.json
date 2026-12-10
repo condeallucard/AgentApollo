@@ -53,7 +53,7 @@
       "decision": "decisão do autor 2026-12-02 (pop-ups da leva 272, achado DEV-20261202-SL-34, klein T000096: um oráculo de 50% sobre o horário do posto barrou a venda de 94 cristais B)",
       "who": "todo distrito de Seul com portal tem comprador de cristal licenciado pela Associação, aberto 24 h (a raide acaba a qualquer hora). Ele existe sem dado: grava-se como lugar ou NPC na primeira venda, se o estado ainda não tem um",
       "price": "paga a tabela (#crystals.by_rank) e retém o imposto na hora (#sale_tax: 40% de quem vende sozinho, 10% de guilda): op inc money.copper com o líquido, reason venda_cristal:<turno>",
-      "payment": "até C, em dinheiro na hora; do B para cima, por transferência no mesmo turno, com relatório à Associação",
+      "payment": "por transferência à conta do caçador no mesmo turno, em todo rank; em espécie só se o PC pedir; do B para cima, com relatório à Associação. Decisão do autor 2026-12-10 (pop-up da leva 296, DEV-20261210-SL-62, klein T000189: 1001 cristais C, 3 bilhões em 600 maços de notas pela regra antiga 'até C, em dinheiro'): 'Transferência sempre'",
       "above_rank": "cristal de rank acima do rank público de quem vende (guild.rank): a venda sai sempre, pela tabela; o comprador informa a Associação (knowledge_changes ao holder da Associação: quem vendeu, quanto e de que rank). O que ela faz é do papel NPC (pergunta, convite para remedir o rank, o olho das guildas), nunca trava a venda",
       "never": "o horário, a existência do comprador ou se ele paga nunca vão ao oráculo: a venda é a ação do PC e sai pela regra (rules/checks.json#oracle.ruled_by)"
     }

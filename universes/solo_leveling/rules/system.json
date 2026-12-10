@@ -432,7 +432,7 @@
         "A": 100000000,
         "S": 1000000000
       },
-      "rule": "o ouro sai da dungeon instantânea limpa (a tabela, pelo rank) e da venda de drop à Loja; ouro por abate em portal comum não achado na obra: nenhum. D ≈ 100 mil fecha com os ~112 mil da obra se aquela dungeon era D (não conferido)"
+      "rule": "o ouro sai da dungeon instantânea limpa (a tabela, pelo rank), do chefe do topo da chave de portal (uma vez, #instant_dungeon.chave_de_portal) e da venda de drop à Loja; ouro por abate em portal comum não achado na obra: nenhum. D ≈ 100 mil fecha com os ~112 mil da obra se aquela dungeon era D (não conferido)"
     }
   },
   "equipment": {
@@ -623,7 +623,8 @@
     "source": "SL-RASCUNHO S13 (o Sistema dá, como no cânone); triagem T-030",
     "rule": "a dungeon instantânea e a chave de portal são itens do catálogo (#shop.catalog.items) ou recompensa do Sistema; usar abre um portal (o tipo de lugar 'portal', relógio do world.json#clocked_places) do rank do item, que só o Jogador e quem ele leva entram",
     "dungeon_instantanea": "portal só do Jogador, sem relógio de ruptura (não rompe para fora); dá o ouro de #shop.gold_income e o xp dos abates",
-    "chave_de_portal": "abre o lugar que a chave nomeia (como o Castelo do Demônio da obra), com andares e chefe; o que há dentro se grava na criação, antes de o PC entrar",
+    "chave_de_portal": "abre o lugar que a chave nomeia (como o Castelo do Demônio da obra), com andares e chefe; o que há dentro se grava na criação, antes de o PC entrar. O ouro de limpeza (#shop.gold_income, o do rank da chave) sai uma vez, quando o chefe do topo cai; nos andares, só o drop (#shop.system_drop), que se vende à Loja (#shop.sell_to_shop), como os molares do Cérbero e os chifres do Castelo (novel caps. 29 e 70). Decisão do autor 2026-12-10 (pop-up da leva 296, DEV-20261210-SL-63): 'Só no topo, uma vez'; o ouro por andar daria 50 bi na torre de 50 andares S, cinco vezes o topo da Loja",
+      "no_crystal": "o monstro da dungeon do Sistema (a instantânea e a da chave) não larga cristal de mana nem material que se vende por won: larga só item do Sistema (#shop.system_drop), que vai à Loja por ouro ou, materializado, ao mercado (#shop.materialized_bridge). Fonte: ANIME S1 ep. 4 (a Instance Dungeon de Hapjeong: 'the slain beasts inside the Instance Dungeon aren't dropping any mana or essence stones', recap da Film Fugitives, fugitives.com); DEV-20261210-SL-63",
     "exit": "sair da dungeon instantânea a fecha: o item foi gasto e o que ficou dentro se perde. A chave de portal fica no inventário e o lugar dela volta com os andares abertos (o círculo de andares da obra), até o chefe do topo cair",
     "exit_source": "novel fanmtl 117 (a chave, dificuldade de acesso A), 125 (o passe de andar), 133 (na volta, '1º ao 74º andar abertos'); da instantânea comum a obra não diz: decisão do autor 2026-12-04 (pop-up da leva 280, DEV-20261203-SL-43; na klein, o oráculo do T000144 vira /retcon)",
     "loop_note": "comprar a chave, limpar e comprar de novo é escolha do PC: o freio é o tempo (cada raide se joga) e o rank que ele aguenta, nunca regra"
