@@ -1350,6 +1350,7 @@ SPEECH_VERB = re.compile(r"(?<!sem )(?<!antes de )\b(?:avis(?:ar|o)|agradec(?:er
                          re.I)
 OOC_PART = re.compile(r"\[[^\]]*OOC[^\]]*\]|\([^)]*OOC[^)]*\)|OOC:?.*", re.I | re.S)
 MSG_SKIP = {"para", "pela", "pelo", "onde", "como", "dela", "dele", "quem", "quando"}
+ACTION_AFTER = re.compile(r"\s+e\s+(?=[^\W\d_]*(?:ar|er|ir|or)\b)", re.I)
 
 
 def speech_intent(player_input: str) -> re.Match | None:
@@ -1373,7 +1374,9 @@ def check_said_by_verb(c: Campaign, turn: dict, rep: Report, names: set[str]) ->
     pc_words = _sheet_words(c, c.meta.get("player_character") or "")
     spoken = any(b.startswith(("—", ">")) or (re.search(r"\*[^*\n]{3,}\*", b) and any(w in b for w in pc_words)) for b in blocks)
     words = lambda s: {w.lower() for w in re.findall(r"[^\W_]{4,}", s)}  # noqa: E731
-    msg = words(m.group("msg")) - MSG_SKIP - {n.lower() for n in names}
+    # o recado acaba no «e <infinitivo>»: «responder à Ji-na e ir ao posto assinar» é fala e ação (DEV-20261210-NR-01)
+    # shortcut: substantivo em -ar/-er/-ir/-or logo depois do «e» («e amor») corta o recado; troque por lista de verbos se morder
+    msg = words(ACTION_AFTER.split(m.group("msg"), 1)[0]) - MSG_SKIP - {n.lower() for n in names}
     prose = [re.sub(r"\*[^*]+\*", "", b) for b in blocks if not b.startswith(("—", ">")) and not PROCEDURE.match(b)]
     told = next((b for b in prose if len(msg) >= 3 and len(msg & words(b)) >= 0.6 * len(msg)), None)
     if not spoken or told:

@@ -836,6 +836,11 @@ class NarrationAuditTest(SandboxCase):
         head = "📍 Vila · 🕰️ Dia 1, tarde · 📅 Bruno leva o rastro que segue até o vau velho da cerca (hoje)\n\n"
         self.play(narrative=head + "— Bruno. O rastro segue até o vau velho, depois da cerca.\n\nBruno assente.\n\n" + MENU_TXT, **kw)
         self.play(player_input="Sigo o rastro sem dizer nada a Bruno", menu=MENU, mentions=[PC, "npc_bruno"], narrative=GOOD)
+        # DEV-20261210-NR-01 (klein T000188): «responder … e ir ao posto assinar o relatório» é fala e ação; a cena da ação
+        # com as palavras dela não é o recado contado
+        self.play(player_input="Responder ao Bruno e ir ao posto da guarda assinar o relatório da cerca", menu=MENU,
+                  mentions=[PC, "npc_bruno"],
+                  narrative="— Já vou, Bruno.\n\nNo posto da guarda, Bruno estende o relatório da cerca para assinar.\n\n" + MENU_TXT)
         self.play(player_input="Agradecer (OOC: e avisar o autor do placar)", menu=MENU, mentions=[PC, "npc_bruno"],
                   narrative="— Obrigada, Bruno.\n\nBruno ri.\n\n" + MENU_TXT)
         quiet = "Bruno para na cerca.\n\n— Vai querer seguir ou voltar? A chuva vem.\n\n" + MENU_TXT
