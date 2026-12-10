@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 286-294 no main dos dois repos (SL-51 a SL-61 fechados; a 294: o by_use conta a legião e atravessa o retcon, a Caixa comprada sai no rank pago). Pendente com o autor: a max da arte de mana (o alvo extra sem tabela de área). Pendente com a klein: o OOC das regras novas (Caixa comprada no rank pago). Próximo: o achado SL novo que a klein gravar.
-- **Escrito em:** 2026-12-09 02:06 UTC
+- **Próximo passo:** Levas 286-296 no main dos dois repos (SL-51 a SL-63 e NR-01 fechados; 295: o recado da fala acaba no 'e <infinitivo>'; 296: cristal por transferência, a dungeon do Sistema sem cristal, a chave paga o ouro no topo). Pendente com o autor: a max da arte de mana (o alvo extra sem tabela de área). Pendente com a klein: o OOC das levas 294 e 296 (Caixa comprada no rank pago; cristal por transferência; ouro da chave no topo). Próximo: o achado novo que a klein gravar.
+- **Escrito em:** 2026-12-10 22:10 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
