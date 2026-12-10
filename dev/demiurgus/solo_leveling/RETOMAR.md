@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 286-296 no main dos dois repos (SL-51 a SL-63 e NR-01 fechados; 295: o recado da fala acaba no 'e <infinitivo>'; 296: cristal por transferência, a dungeon do Sistema sem cristal, a chave paga o ouro no topo). Pendente com o autor: a max da arte de mana (o alvo extra sem tabela de área). Pendente com a klein: o OOC das levas 294 e 296 (Caixa comprada no rank pago; cristal por transferência; ouro da chave no topo). Próximo: o achado novo que a klein gravar.
-- **Escrito em:** 2026-12-10 22:10 UTC
+- **Próximo passo:** Levas 286-297 no main dos dois repos (SL-51 a SL-64 e NR-01 fechados; 297: o board diz 'hoje/ontem/há N dias'; o lote do dia aberto por regra com alerta, dono visível e revenda; o S fora do leilão, coalizão da Associação, saque de quem entra). Pendente com o autor: a max da arte de mana (o alvo extra sem tabela de área). Pendente com a klein: o OOC das levas 294, 296 e 297. Não feito (pedido do Mestre da klein no SL-64): recusa no oráculo para 'SEL<hoje> já vendido?' (a idade no board cobre; recusa precisaria de dado do SL no engine geral). Próximo: o achado novo que a klein gravar.
+- **Escrito em:** 2026-12-10 23:03 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
