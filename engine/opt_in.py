@@ -694,6 +694,29 @@ def crit_from(c: Campaign, ch: dict | None) -> int:
     return 20 if got is None else max(int(rule["floor"]), int(got))  # o teto do crítico é dado do universo, obrigatório
 
 
+def pc_roll_purpose(c: Campaign, purpose: str) -> bool:
+    """O dado que é do PC pela natureza (rules/checks.json#rerolls_by_attribute.pc_purposes, no SL o drop e a caixa do
+    Sistema): o ``roll`` o grava com o PC de dono e a Sorte o rerrola (DEV-20261210-SL-67, klein T000198)."""
+    words = (c.universe.rules("checks").get("rerolls_by_attribute") or {}).get("pc_purposes") or []
+    return bool(purpose) and any(str(w).lower() in purpose.lower() for w in words)
+
+
+def reroll_hint(c: Campaign, turn: str | None, rid: str | None) -> str:
+    """A cota que sobra hoje, na saída do dado do PC: a Sorte alta não aparecia porque ninguém a oferecia (SL-67)."""
+    from .apply import turn_rel
+
+    pc = c.meta.get("player_character")
+    per_day = rerolls_per_day(c, c.character(pc)) if pc else 0
+    if not per_day:
+        return ""
+    rolls = (c.load(turn_rel(c, turn), {}) or {}).get("rolls") if turn else []
+    left = per_day - rerolls_used(c, turn, rolls or [])
+    if left <= 0:
+        return f"🍀 a Sorte do PC: as {per_day} rerrolagens de hoje já foram usadas"
+    how = f": engine reroll {c.meta.get('id')} --turn {turn} --roll {rid}" if turn and rid else ""
+    return f"🍀 a Sorte do PC: {left} de {per_day} rerrolagens hoje; ofereça ao jogador se o dado não o serve{how}"
+
+
 def rerolls_per_day(c: Campaign, ch: dict | None) -> int:
     got, _ = _by_attr(c, "rerolls_by_attribute", ch, "per_day")
     return int(got or 0)
@@ -711,19 +734,20 @@ def run_reroll(c: Campaign, turn: str, rid: str, rng=None) -> dict:
     pc = c.meta.get("player_character")
     if old is None:
         raise EngineError("REF", f"rolagem inexistente no turno: {rid}")
-    if old.get("actor") != pc or not old.get("formula"):
+    if (old.get("actor") or (pc if pc_roll_purpose(c, str(old.get("purpose") or "")) else None)) != pc or not old.get("formula"):
         raise EngineError("REROLL_NOT_PC", f"{rid} não é dado do PC (a sorte mexe só no que é dele)")
     if any(r.get("reroll_of") == rid for r in rolls):
         raise EngineError("REROLL_TWICE", f"{rid} já foi rerrolada")
-    if not (old.get("bet") or (old.get("dc") is not None and old.get("degree"))) or any(old.get(k) for k in REROLL_NEVER):
-        raise EngineError("REROLL_KIND", f"{rid} não se rerrola: só o teste do PC com CD e a aposta (nunca {', '.join(REROLL_NEVER)}: "
+    if not (old.get("bet") or (old.get("dc") is not None and old.get("degree")) or pc_roll_purpose(c, str(old.get("purpose") or ""))) \
+            or any(old.get(k) for k in REROLL_NEVER):
+        raise EngineError("REROLL_KIND", f"{rid} não se rerrola: só o teste do PC com CD, a aposta e o dado de #rerolls_by_attribute.pc_purposes (nunca {', '.join(REROLL_NEVER)}: "
                                          f"o dado que já mexeu na ficha, no dano ou no que os outros sabem)")
     per_day, used = rerolls_per_day(c, c.character(pc)), rerolls_used(c, turn, rolls)
     if used + 1 > per_day:  # antes do dado: o apply recusaria o turno inteiro depois
         raise EngineError("REROLL_LIMIT", f"rerrolagem {used + 1} do dia, e a cota é {per_day} (rules/checks.json#rerolls_by_attribute)")
     res = dice_mod.roll(old["formula"], mode=old.get("mode", "normal"), rng=rng)
     rec = {k: v for k, v in old.items() if k not in ("id", "log_id", "dice", "kept", "total", "margin", "degree", "band")}
-    rec.update({"dice": res["dice"], "kept": res["kept"], "total": res["total"], "reroll_of": rid, "source": "engine"})
+    rec.update({"dice": res["dice"], "kept": res["kept"], "total": res["total"], "reroll_of": rid, "source": "engine", "actor": pc})
     if old.get("dc") is not None:
         rec["margin"] = res["total"] - int(old["dc"])
         rec["degree"] = R.degree(c.universe, res["total"], int(old["dc"]), res["natural"], int(old.get("crit_from", 20)))

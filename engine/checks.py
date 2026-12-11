@@ -886,7 +886,7 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
     return {"line": line, "clock": new, "gained": gained, "rolls": records}
 
 
-def attach_roll(c: Campaign, turn: str, record: dict) -> None:
+def attach_roll(c: Campaign, turn: str, record: dict) -> str:
     from .apply import turn_rel
 
     rel = turn_rel(c, turn)
@@ -898,6 +898,7 @@ def attach_roll(c: Campaign, turn: str, record: dict) -> None:
     record.setdefault("id", f"r{len(rolls) + 1}")
     rolls.append(record)
     c.write_now(rel, data)
+    return record["id"]
 
 
 def place_adults(c: Campaign, lid: str) -> tuple[int, int] | None:
@@ -985,6 +986,11 @@ def run_roll(c: Campaign | None, expr: str, *, mode: str = "normal", purpose: st
               "total": res["total"], "source": source, "purpose": purpose}
     if why:  # a base da faixa: o que está gravado e por que esse tamanho de dado (ROLL_RANGE_UNSOURCED)
         record["why"] = why
+    from . import opt_in
+
+    mine = c is not None and opt_in.pc_roll_purpose(c, purpose)
+    if mine:  # o drop do Sistema é dado do PC (rules/checks.json#luck.uses.drop): a Sorte o rerrola
+        record["actor"] = c.meta.get("player_character")
     if c is not None and source == "engine":
         log = dice_mod.append_log(c.root, {**{k: record[k] for k in ("mode", "dice", "kept", "modifier", "total", "source", "purpose")},
                                            "expr": res["expr"], "turn": turn})
@@ -994,6 +1000,7 @@ def run_roll(c: Campaign | None, expr: str, *, mode: str = "normal", purpose: st
     if why:
         line += f"\n⚙️ faixa: {why}"
     out = {"line": line, "roll": record}
-    if turn and c is not None:
-        attach_roll(c, turn, record)
+    rid = attach_roll(c, turn, record) if turn and c is not None else None
+    if mine and (hint := opt_in.reroll_hint(c, turn, rid)):
+        out["line"] += "\n" + hint
     return out

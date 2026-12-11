@@ -5,7 +5,7 @@
     "rule": "a Sorte (SOR) mexe só no que é do PC: a rolagem dele e o que ele recebe. Nunca no fato do mundo: oráculo, encontro, portal que surge, decisão ou reação de NPC (isso é Carisma)",
     "option": "a Sorte é opção da sessão zero (adaptation/presets/sessao_zero_sl.json#session_zero.choices.sorte) e recompensa do Sistema (o ponto entra em progression.json#levels.sheet_shape.extra_rule); SOR 10, o valor de toda ficha, é sorte nenhuma",
     "uses": {
-      "drop": "o drop do Sistema e a raridade dele são rolagem do PC (rules/system.json#shop.system_drop): o crítico pela Sorte sobe a raridade; caixa do Sistema inclusive",
+      "drop": "o drop do Sistema e a raridade dele são rolagem do PC (rules/system.json#shop.system_drop): o crítico pela Sorte sobe a raridade; caixa do Sistema inclusive; e a rerrolagem do dia vale nele: o engine roll com drop ou caixa no --purpose o grava como dado do PC e mostra a cota (#rerolls_by_attribute.pc_purposes)",
       "critico": "o crítico ampliado em todo teste do PC, Carisma inclusive (#critical_by_attribute)",
       "rerrolagem": "N vezes por dia o PC rola de novo um dado dele, pelo engine (#rerolls_by_attribute; engine reroll)",
       "condicao": "resistir a condição que pega ao acaso (veneno, maldição, paralisia, medo): o PC pode rolar a perícia #skills.sorte no lugar de Resistência ou Vontade (fonte: Shin Megami Tensei e Persona)",
@@ -76,7 +76,9 @@
     ],
     "provisional": true,
     "provisional_why": "o D&D dá 3 por descanso longo ao talento; aqui o 3 fica no teto humano (26–30, o S), e só o Jogador passa disso, até 5 no teto do crítico. Numa campanha de 23 dias: 23 a 115 rerrolagens, conforme a faixa",
-    "note": "a rerrolagem é do dado do PC, nunca do dado que já mexeu na ficha, no dano ou no que os outros sabem (engine REROLL_KIND); a cota zera por dia de jogo"
+    "note": "a rerrolagem é do dado do PC, nunca do dado que já mexeu na ficha, no dano ou no que os outros sabem (engine REROLL_KIND); a cota zera por dia de jogo",
+    "pc_purposes": ["drop", "caixa"],
+    "pc_purposes_why": "o drop e a caixa do Sistema são rolagem do PC (#luck.uses.drop): o engine roll com essas palavras no --purpose grava o PC de dono, mostra a cota do dia e o engine reroll aceita (achado DEV-20261210-SL-67, klein T000198: o d20 12 do drop do 20º andar com SOR 87 e 4 rerrolagens sem uso recusou REROLL_NOT_PC)"
   },
   "threat_dc": {
     "source": "rpg_adaptation: CD fixa pelo rank da ameaça na régua da base (a mesma escala de atributo 8–30, SL-RASCUNHO S19); rules/combat.json#monster_by_rank tira o ataque (CD padrão − 8) e o PV daqui",

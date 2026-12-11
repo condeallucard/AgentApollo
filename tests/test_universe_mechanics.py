@@ -419,7 +419,8 @@ class OptInTest(UniverseMechanicsCase):
         self._merge(rules / "economy.json", {"extra_currencies": {"ouro": {"label": "ouro"}},
                                              "house_games": {"roleta": {"name": "Roleta", "win_pct": 47, "payout": 1}}})
         self._merge(rules / "checks.json", {"critical_by_attribute": {"attribute": "CAR", "bands": [{"min": 10, "natural": 15}], "floor": 15},
-                                            "rerolls_by_attribute": {"attribute": "CAR", "bands": [{"min": 10, "per_day": 1}]}})
+                                            "rerolls_by_attribute": {"attribute": "CAR", "bands": [{"min": 10, "per_day": 1}],
+                                                                     "pc_purposes": ["drop"]}})
         clear_cache()
         self.c = self.reopen()
 
@@ -573,6 +574,28 @@ class OptInTest(UniverseMechanicsCase):
         with self.assertRaises(ValidationFailed) as ctx:
             apply_turn(self.reopen(), tid)
         self.assertIn("REROLL_LIMIT", ctx.exception.report.codes())
+
+    def test_the_drop_is_the_pcs_and_luck_rerolls_it(self):
+        """DEV-20261210-SL-67 (klein T000198): o drop do Sistema é dado do PC (#rerolls_by_attribute.pc_purposes); o roll o
+        grava com o PC de dono e oferece a cota do dia, e o reroll aceita. O dado de outro propósito segue fora."""
+        from engine import opt_in
+        from engine.apply import apply_turn
+        from engine.checks import run_roll
+        tid = self.propose()
+        r = run_roll(self.c, "1d20", purpose="drop do guardião do 20º andar", turn=tid, rng=lambda s: 12)
+        self.assertEqual(r["roll"]["actor"], PC)
+        self.assertIn("🍀", r["line"])
+        self.assertIn(f"--turn {tid} --roll r1", r["line"])
+        run_roll(self.c, "2d6", purpose="dano da armadilha", turn=tid, rng=lambda s: 3)
+        with self.assertRaises(EngineError) as ctx:
+            opt_in.run_reroll(self.c, tid, "r2", rng=lambda s: 6)
+        self.assertEqual(ctx.exception.code, "REROLL_NOT_PC")
+        res = opt_in.run_reroll(self.c, tid, "r1", rng=lambda s: 19)
+        self.assertEqual((res["roll"]["total"], res["roll"]["actor"]), (19, PC))
+        apply_turn(self.reopen(), tid)  # o check_rerolls do apply aceita a rerrolagem do drop
+        tid = self.propose()
+        r = run_roll(self.reopen(), "1d20", purpose="drop", turn=tid, rng=lambda s: 4)
+        self.assertIn("já foram usadas", r["line"])  # a cota de 1 do dia acabou: o aviso diz, sem o comando
 
     def test_house_game_pays_the_net(self):
         """T-033: d100 ≤ 47 ganha o valor apostado; a operação do dinheiro é a do líquido, com aposta:<r>."""
