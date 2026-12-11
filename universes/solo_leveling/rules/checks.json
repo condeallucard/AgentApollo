@@ -363,11 +363,13 @@
       },
       {
         "source": "achado DEV-20261202-SL-34 (klein_orleans T000096: 'o posto de compra de cristais atende de madrugada?' a 50% saiu NÃO e barrou a venda do PC); decisão do autor 2026-12-02 (leva 272). Medido nos 296 oráculos das mesas: 1 disparo, o certo",
-        "what": "quem compra cristal de mana, a que horas e por quanto",
+        "what": "quem compra cristal de mana, pedra de essência e material do corpo, a que horas e por quanto",
         "rule": "rules/economy.json#crystals.buyers",
         "words": [
           "cristal",
-          "cristais"
+          "cristais",
+          "pedra de essência",
+          "pedras de essência"
         ]
       },
       {

@@ -890,6 +890,15 @@ class SlTableTest(SandboxCase):
         self.assertIn(f"SEL{today}-", text)
         self.assertRegex(text, rf"SEL{today}-\d+ \(hoje\)")
         self.assertRegex(text, rf"SEL{today - 1}-\d+ \(ontem\)")
+        # DEV-20261210-SL-68 (klein, dia 9: SEL3-1, SEL7-6 e SEL7-14 fechados na lista dos B abertos): o lugar fechado sai,
+        # o vendido diz o dono
+        closed, sold = f"SEL{today}-1", f"SEL{today}-2"
+        for rid, extra in ((closed, {"closed": True, "rights_owner": "pc_jin"}), (sold, {"rights_owner": "fac_tigre"})):
+            self.c.write_now(f"world/locations/loc_portal_{rid.lower().replace('-', '_')}.json",
+                             {"id": f"loc_portal_{rid.lower().replace('-', '_')}", "name": rid, "kind": "portal", **extra})
+        text = opt_in.board_text(self.c, "portais_seul")
+        self.assertNotRegex(text, rf"{closed} \(")
+        self.assertIn(f"{sold} (hoje, dono: fac_tigre)", text)
 
     def test_the_s_is_the_associations_and_the_b_has_a_way_in(self):
         """DEV-20261210-SL-64 (autor 10/12): o S sai do leilão (coalizão da Associação, o saque de quem entra); o lote C–A
@@ -902,6 +911,23 @@ class SlTableTest(SandboxCase):
         self.assertIn("raid_split", portals["mobilization"]["coalition"]["haul"])
         routes = {r["id"] for r in portals["entry_routes"]["routes"]}
         self.assertTrue({"revenda", "alerta", "convocacao"} <= routes, routes)
+
+    def test_the_body_pays_the_stone_and_the_guild_can_be_founded(self):
+        """DEV-20261210-SL-68 (autor 10/12): a pedra de essência por corpo é a renda (a tabela ×10 que era do cristal), o
+        chefe 10×; o cristal minerado vira o extra a 1/5; o material a 1/5 da pedra; a guilda se registra com mestre + 1."""
+        rules = REPO / "universes/solo_leveling/rules"
+        eco = json.loads((rules / "economy.json").read_text(encoding="utf-8"))
+        stone, crystal = eco["essence_stones"]["by_rank"], eco["crystals"]["by_rank"]
+        self.assertEqual((stone["C"], stone["B"]), (5_000_000, 50_000_000))
+        self.assertEqual({r: v * 5 for r, v in crystal.items()}, stone)
+        self.assertEqual(eco["essence_stones"]["boss_multiplier"], 10)
+        self.assertIn("1/5", eco["body_material"]["rule"])
+        self.assertEqual(eco["raid_haul"]["by_rank"]["B"], 3_000_000_000)  # a régua do lance não mudou
+        guild = json.loads((rules / "guild.json").read_text(encoding="utf-8"))
+        self.assertIn("mais 1 caçador", guild["founding"]["requires"])
+        self.assertIn("10%", guild["founding"]["after"])
+        portals = json.loads((rules / "portals.json").read_text(encoding="utf-8"))
+        self.assertIn("2d10+39", portals["place"]["fields"]["population"])
 
     def test_the_rare_table_skips_the_empty_day(self):
         """Leva 270: o IPO (1d10-9) cai em ~1 dia de 10; o dia sem nada não lança linha nem relatório."""

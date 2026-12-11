@@ -226,10 +226,17 @@ def board_text(c: Campaign, table: str | None = None) -> str:
     for t in tables:
         if table and t["id"] != table:
             continue
-        rows = board.get(t["id"], [])
-        by = {}
-        for r in rows:  # o id leva o dia absoluto, não o do calendário: a idade dita evita a leitura errada (klein T000192)
-            by.setdefault(r["category"], []).append(f"{r['id']} ({_age(today, int(r['day']))})")
+        rows, by = [], {}
+        for r in board.get(t["id"], []):  # o id leva o dia absoluto, não o do calendário: a idade dita evita a leitura errada (klein T000192)
+            tag = _age(today, int(r["day"]))
+            # a linha que virou lugar (place_prefix + id): o fechado sai da lista e o vendido diz o dono (DEV-20261210-SL-68)
+            place = c.location(t["place_prefix"] + r["id"].lower().replace("-", "_")) if t.get("place_prefix") else None
+            if place and place.get("closed"):
+                continue
+            if place and place.get("rights_owner") not in (None, "", "associacao"):
+                tag += f", dono: {place['rights_owner']}"
+            rows.append(r)
+            by.setdefault(r["category"], []).append(f"{r['id']} ({tag})")
         out.append(f"🗂️ {t.get('label', t['id'])}: {len(rows)} abertos (" + ", ".join(f"{k} {len(by.get(k, []))}" for k in t["weights"]) + ")"
                    + (f" · {t['note']}" if t.get("note") else ""))
         for k in t["weights"]:

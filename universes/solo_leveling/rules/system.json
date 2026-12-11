@@ -398,7 +398,7 @@
       "source": "NOVEL cap. 29 e 70 (150 mil e 200 mil de ouro por peça de chefe do Castelo do Demônio)",
       "provisional": true,
       "rule": "o drop do Sistema vende à Loja por ouro a 1/20 do equipamento do mesmo rank: um material B sai a 140 mil (fecha com os 150–200 mil da obra se o Cérbero e o demônio forem B; o rank deles não foi conferido)",
-      "physical_drop": "o drop físico (cristal de mana, material do corpo) não vai à Loja: vende-se por won no mercado (rules/economy.json#crystals)"
+      "physical_drop": "o drop físico (pedra de essência, cristal de mana, material do corpo) não vai à Loja: vende-se por won ao comprador licenciado (rules/economy.json#essence_stones, #body_material, #crystals)"
     },
     "materialized_bridge": {
       "source": "solo-leveling.fandom.com Chapter_79 (resumo da busca): a Knight Killer, 2,8 mi de ouro, avaliada em ~100 mi de won",

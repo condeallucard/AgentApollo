@@ -62,8 +62,10 @@
       ]
     },
     {
-      "when": "cristal de mana, vender cristal, comprador de cristal, posto de compra, de madrugada, imposto, divisão do saque, diária de carregador",
+      "when": "cristal de mana, vender cristal, comprador de cristal, posto de compra, de madrugada, imposto, divisão do saque, diária de carregador, pedra de essência, núcleo, corpo do monstro, material, couro, presa, quanto rende o portal",
       "see": [
+        "rules/economy.json#essence_stones",
+        "rules/economy.json#body_material",
         "rules/economy.json#crystals",
         "rules/economy.json#crystals.buyers",
         "rules/economy.json#sale_tax",
@@ -86,11 +88,12 @@
       ]
     },
     {
-      "when": "contrato de guilda, oferta de guilda, luvas, ações, fundar guilda",
+      "when": "contrato de guilda, oferta de guilda, luvas, ações, fundar guilda, registrar guilda, abrir guilda, imposto de guilda, empresa",
       "see": [
         "rules/economy.json#contracts",
         "rules/social.json#contract_offers",
-        "rules/guild.json#institution"
+        "rules/guild.json#institution",
+        "rules/guild.json#founding"
       ]
     },
     {

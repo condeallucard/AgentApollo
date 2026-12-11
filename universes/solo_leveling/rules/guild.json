@@ -1,6 +1,15 @@
 {
   "source": "SL-RASCUNHO D6, 'Fatos da obra' (Associação: certifica, administra portais, investiga crime de caçador) e S19 (ranks fixos no despertar pela mana medida); o rank público fica em guild.rank e nunca entra na luta (o poder é o rank real, rules/ranks.json#rank_by_attribute)",
   "institution": "Associação dos Caçadores (uma por país; a da Coreia mede, certifica e vende os direitos dos portais)",
+  "founding": {
+    "source": "achado DEV-20261210-SL-68 (klein_orleans T000201); decisão do autor 2026-12-10 (pop-ups da leva 300): 'Registro simples'; a Guilda Ahjin nasce com o Jinwoo (S) de mestre e o Yoo Jinho (D) de vice, depois a Yoo Soohyun (A): três membros (beebom.com, solo-leveling.fandom.com Ahjin Guild); o processo de registro e a taxa não estão na obra (rpg_adaptation)",
+    "requires": "um caçador certificado como mestre (qualquer rank) e mais 1 caçador certificado como membro; uma sede com endereço (alugada ou própria, rules/economy.json#rent); a empresa é opcional",
+    "how": "o mestre pede o registro no posto da Associação (ação do PC, sem oráculo nem teste): paga a taxa e a guilda vale a partir do dia seguinte (turn add schedule +1 'Registro da guilda <nome> na Associação'). O turno que vê o 📅 grava a facção (entities/factions/fac_<nome>.json, com o PC de líder e os membros) e o guild.affiliation do PC",
+    "fee": 100000000,
+    "fee_provisional": true,
+    "after": "desde o registro, o que a guilda vende paga o imposto de guilda, 10% (rules/economy.json#sale_tax), e a guilda deve a mobilização quando a Associação chama (rules/portals.json#mobilization), com a recusa livre de lá. O leilão, a revenda e a convocação passam a falar com a guilda",
+    "count_23_days": "uma vez por campanha, quando o PC quer; os 10% contra os 40% de autônomo: no B, ~3,7 bi líquidos contra ~2,5 bi"
+  },
   "ranks": [
     "E",
     "D",

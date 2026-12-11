@@ -18,7 +18,8 @@
       "measure_faulty": "true ou false: o aparelho daquele dia era o falho (hidden_truth.faulty_device)",
       "time_ratio": "só no Vermelho: 24 (red)",
       "clock": "{name: 'ruptura', segments: 7, filled: <hoje − measure_day>, cadence_days: 1, next_tick_day: <amanhã>, on_complete: 'o portal rompe e os monstros saem'}: enche no dia measure_day + 7, quer o PC jogue ou não",
-      "closed": "true quando o portal fecha (abaixo)"
+      "closed": "true quando o portal fecha (abaixo)",
+    "population": "quantos monstros da massa há dentro, rolado pelo engine na criação do lugar (engine roll 2d10+39 --purpose 'população do <id>', a mesma média ~50 do veio), mais o chefe: a conta das pedras de essência e do material (rules/economy.json#essence_stones, #body_material). achado DEV-20261210-SL-68 (klein_orleans T000201); decisão do autor 2026-12-10 (pop-ups da leva 300); rpg_adaptation: a obra não conta os monstros de um portal"
     },
     "close": "morto o chefe, o portal fica aberto ~1 hora e fecha: o Mestre agenda 1 hora (schedule com --at, o evento do fechamento) e, no evento, grava closed: true (o relógio para). A pedra de essência e o cristal se colhem antes do fechamento (MANHWA, fan wiki)",
     "break": "relógio cheio = ruptura: o tick grava o evento e a consequência devida (CONSEQ_<lugar>_<dia>); o World diz quem vai conter (Associação e guildas, papel NPC) e o vetor da notícia; consequência natural, nunca punição; sem multa nem cassação a ninguém (SL-RASCUNHO S7 Q5)"
@@ -345,8 +346,8 @@
     "source": "SL-RASCUNHO S7 Q5 e a guarda (T-017, autor 29/11: bônus em dinheiro, 1× o saque esperado, só a quem conteve sem ser dono); âncora: a recompensa dos militares no Kamish (cbr.com, MANHWA cap. 135); bônus da Associação não achado na obra (criação do autor)",
     "who_pays": "a Associação",
     "who_gets": "quem conteve a ruptura sem ser o dono dos direitos do portal rompido; o dono não recebe",
-    "amount": "1× rules/economy.json#raid_haul.by_rank.<rank_real do portal rompido> + os cristais do que o PC mata (rules/economy.json#crystals.by_rank), sem imposto",
-    "split": "o 1× é o bônus da ruptura inteira, dividido em partes iguais entre os que a contiveram sem ser donos; os cristais são de quem matou",
+    "amount": "1× rules/economy.json#raid_haul.by_rank.<rank_real do portal rompido> + as pedras de essência do que o PC mata (rules/economy.json#essence_stones), sem imposto",
+    "split": "o 1× é o bônus da ruptura inteira, dividido em partes iguais entre os que a contiveram sem ser donos; as pedras são de quem matou",
     "split_provisional": true,
     "split_why": "a peça não diz se o 1× é por cabeça ou do grupo; por cabeça, cem caçadores levariam 100× o saque. A divisão igual é a da obra para o tesouro da raide (NOVEL cap. 2)",
     "no_penalty": "sem multa nem cassação a ninguém, nem ao dono que deixou romper (Q5)",

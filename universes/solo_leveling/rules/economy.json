@@ -36,8 +36,8 @@
     },
     "note": "o prazo sai do custo sem a pressa (unidade × quantidade), nunca da conta do PC (AGENTS §13.5). Instantâneo: o item entra no inventário de quem recebe no próprio turno, sem agendado. Normal e urgente vêm da base. A entrega chega no fluxo, jogando o que for: nada de skip até ela"
   },
-  "crystals": {
-    "source": "NOVEL cap. 1 e 24 (E: 'menos de cem mil won'; C: de 'vários milhões' a 'mais de dez milhões'); curva ×10 por rank: SL-RASCUNHO S20 (autor 29/11); triagem T-019",
+  "essence_stones": {
+    "source": "achado DEV-20261210-SL-68 (klein_orleans T000201: 'eu só tou vendendo cristal de mana? Cadê os negócios dos monstros?'); decisão do autor 2026-12-10 (pop-ups da leva 300): 'Pedra por corpo + cristal extra'; SL-RASCUNHO (Saque: a pedra de essência sai do monstro morto, a renda principal; o cristal se minera à parte); a pedra vale mais que o cristal e tem o rank do monstro (cbr.com, fictionhorizon.com); os preços são a curva ×10 do autor (S20) que antes era do cristal",
     "by_rank": {
       "E": 50000,
       "D": 500000,
@@ -47,16 +47,38 @@
       "S": 5000000000
     },
     "provisional": true,
-    "provisional_note": "B, A e S: a obra não dá número; saem da curva ×10 decidida pelo autor. E e C fecham com a obra; D é o meio da curva",
-    "rule": "won por cristal de mana na venda, pelo rank do monstro; o preço é da tabela e do mercado, nunca da conta de quem vende. O imposto (#sale_tax) sai na venda",
+    "provisional_note": "a obra não dá preço da pedra; E e C fecham com a novel (cap. 1 e 24: 'menos de cem mil won' no E, de 'vários milhões' a 'mais de dez milhões' no C), B, A e S pela curva ×10",
+    "rule": "uma pedra por monstro morto, do rank real dele, colhida do corpo antes de o portal fechar (~1 hora depois do chefe, rules/portals.json#place.close); a pedra do chefe vale 10× a do rank. Quem mata é dono (a sombra do Jogador mata para ele). A contagem é a população do portal (rules/portals.json#place.fields.population) e os mortos fora dela; vende-se ao comprador licenciado (#crystals.buyers) pela tabela, com o #sale_tax",
+    "boss_multiplier": 10,
+    "instant_dungeon": "o monstro da dungeon do Sistema não tem pedra (rules/system.json#instant_dungeon.no_crystal)",
+    "count_b": "portal B com ~50 monstros: 50 × 50 mi + o chefe 500 mi = ~3 bi em pedras, mais o cristal (~0,6 bi) e o material (~0,5 bi): ~4,1 bi brutos, contra os ~3,05 bi de antes (só cristal)"
+  },
+  "crystals": {
+    "source": "achado DEV-20261210-SL-68 (klein_orleans T000201: 'eu só tou vendendo cristal de mana? Cadê os negócios dos monstros?'); decisão do autor 2026-12-10 (pop-ups da leva 300): o cristal minerado vira o extra, a 1/5 do preço da pedra (tem menos mana que ela: cbr.com, fictionhorizon.com). Antes: NOVEL cap. 1 e 24 (E: 'menos de cem mil won'; C: de 'vários milhões' a 'mais de dez milhões'); curva ×10 por rank: SL-RASCUNHO S20 (autor 29/11); triagem T-019",
+    "by_rank": {
+      "E": 10000,
+      "D": 100000,
+      "C": 1000000,
+      "B": 10000000,
+      "A": 100000000,
+      "S": 1000000000
+    },
+    "provisional": true,
+    "provisional_note": "1/5 da pedra (#essence_stones.by_rank), decisão do autor 2026-12-10; a obra não dá número",
+    "rule": "won por cristal de mana minerado do veio do portal (#raid_haul.roll), pelo rank do portal: 1/5 da pedra de essência do mesmo rank. O preço é da tabela e do mercado, nunca da conta de quem vende. O imposto (#sale_tax) sai na venda",
     "buyers": {
       "decision": "decisão do autor 2026-12-02 (pop-ups da leva 272, achado DEV-20261202-SL-34, klein T000096: um oráculo de 50% sobre o horário do posto barrou a venda de 94 cristais B)",
-      "who": "todo distrito de Seul com portal tem comprador de cristal licenciado pela Associação, aberto 24 h (a raide acaba a qualquer hora). Ele existe sem dado: grava-se como lugar ou NPC na primeira venda, se o estado ainda não tem um",
+      "who": "todo distrito de Seul com portal tem comprador de cristal licenciado pela Associação, aberto 24 h (a raide acaba a qualquer hora). Ele existe sem dado: grava-se como lugar ou NPC na primeira venda, se o estado ainda não tem um. Compra também a pedra de essência (#essence_stones) e o material do corpo (#body_material), pela tabela de cada um",
       "price": "paga a tabela (#crystals.by_rank) e retém o imposto na hora (#sale_tax: 40% de quem vende sozinho, 10% de guilda): op inc money.copper com o líquido, reason venda_cristal:<turno>",
       "payment": "por transferência à conta do caçador no mesmo turno, em todo rank; em espécie só se o PC pedir; do B para cima, com relatório à Associação. Decisão do autor 2026-12-10 (pop-up da leva 296, DEV-20261210-SL-62, klein T000189: 1001 cristais C, 3 bilhões em 600 maços de notas pela regra antiga 'até C, em dinheiro'): 'Transferência sempre'",
       "above_rank": "cristal de rank acima do rank público de quem vende (guild.rank): a venda sai sempre, pela tabela; o comprador informa a Associação (knowledge_changes ao holder da Associação: quem vendeu, quanto e de que rank). O que ela faz é do papel NPC (pergunta, convite para remedir o rank, o olho das guildas), nunca trava a venda",
       "never": "o horário, a existência do comprador ou se ele paga nunca vão ao oráculo: a venda é a ação do PC e sai pela regra (rules/checks.json#oracle.ruled_by)"
     }
+  },
+  "body_material": {
+    "source": "achado DEV-20261210-SL-68 (klein_orleans T000201: 'eu só tou vendendo cristal de mana? Cadê os negócios dos monstros?'); decisão do autor 2026-12-10 (pop-ups da leva 300): '1/5 da pedra por corpo'; a nota do #raid_haul (o resto do C da novel é material e drop, ~18%); rules/system.json#shop.physical_drop",
+    "rule": "couro, presa, glândula, carapaça: o corpo do monstro morto vende a 1/5 da pedra do rank dele (#essence_stones.by_rank; o do chefe, 1/5 da pedra dele), se quem matou o leva ao comprador licenciado (#crystals.buyers) antes de o portal fechar. Venda opcional, com o #sale_tax",
+    "provisional": true
   },
   "raid_haul": {
     "source": "NOVEL cap. 24–25 (uma raide C: 49 cristais C avaliados em 'pouco mais de 300 milhões' brutos); curva ×10 por rank: SL-RASCUNHO S20; triagem T-019",
@@ -70,13 +92,13 @@
     },
     "provisional": true,
     "provisional_note": "C é a obra (300 mi brutos; os 49 cristais pela tabela dão 245 mi, o resto é material e drop); E e D descem e B, A e S sobem pela curva ×10 do cristal, sem número na obra. A raide A a 30 bi fica perto do prédio de 30 bi do Jinho (S20)",
-    "rule": "o saque esperado de uma raide inteira do portal daquele rank, bruto, em won. É a régua do leilão do direito (lance mínimo 1/3) e do bônus de ruptura (1×) em portals.json; o saque que sai de fato vem do que se mata e se colhe, rolado",
+    "rule": "o saque esperado de uma raide inteira do portal daquele rank, bruto, em won. É a régua do leilão do direito (lance mínimo 1/3) e do bônus de ruptura (1×) em portals.json, e não mudou com a pedra (decisão do autor 2026-12-10). O saque que sai de fato vem do que se mata e se colhe, rolado: as pedras pela população (#essence_stones), o material (#body_material) e o cristal do veio (#raid_haul.roll)",
     "roll": {
       "source": "P-SL-10 (autor 30/11, pop-up): o cristal se minera do veio do portal (SL-RASCUNHO S20, daddyjim.com); a base 2d10+39 dá a média ~49 do C da novel (cap. 24–25: 49 cristais C); o autor: portal com mais cristais é cânone e a fórmula não pode matar a emoção dele",
       "provisional": true,
       "provisional_note": "medir na primeira mesa de verdade do SL",
       "dice": "2d10+39",
-      "unit": "cristais do rank do portal; o valor sai do #crystals.by_rank (a curva ×10 fica no preço, não na contagem)",
+      "unit": "cristais do rank do portal; o valor sai do #crystals.by_rank (1/5 da pedra desde 2026-12-10). A pedra de cada corpo é à parte (#essence_stones)",
       "vein": "cada 10 natural num d10 abre outro veio: rola mais 2d10+39 e soma; o 10 dessa rolagem abre outro, sem teto",
       "odds": "19% dos portais rendem o dobro ou mais, ~4% o triplo ou mais; média ~61",
       "how": "uma rolagem pelo engine (roll 2d10+39 --purpose saque), que mostra cada d10; o saque é do grupo que limpou e minerou, antes do #sale_tax e da #raid_split"
@@ -86,7 +108,7 @@
     "source": "NOVEL cap. 25 (40% para quem vende sozinho, 10% para guilda, porque a guilda se mobiliza quando a Associação chama; o Jinwoo vende ~300 mi e fica com ~180 mi); SL-RASCUNHO S20 (autor 29/11); triagem T-019",
     "solo": 0.4,
     "guild": 0.1,
-    "rule": "o imposto sai na venda do que a raide traz (cristal, material, drop físico): 40% de quem vende sozinho (autônomo, Jogador solo), 10% da guilda. Recusar um pedido da Associação não tira os 10% (S20)"
+    "rule": "o imposto sai na venda do que a raide traz (pedra de essência, cristal, material, drop físico): 40% de quem vende sozinho (autônomo, Jogador solo), 10% da guilda. Recusar um pedido da Associação não tira os 10% (S20)"
   },
   "raid_split": {
     "source": "NOVEL cap. 2 e 24 (divisão igual; diária de 2 mi em dinheiro ao caçador fraco do grupo do Hwang Dongsuk); SL-RASCUNHO S20, 3ª rodada (autor 29/11: diária ×10 por rank; o Jogador solo fica com tudo); triagem T-019",
