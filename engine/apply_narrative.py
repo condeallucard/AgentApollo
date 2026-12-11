@@ -1169,6 +1169,25 @@ def sheet_changes(c: Campaign, originals: dict) -> list[tuple[str, str]]:
     return out
 
 
+def fame_changes(c: Campaign, originals: dict) -> list[tuple[str, str]]:
+    """As regiões cuja fama mudou no lote (rules/social.json#fame_line): (a palavra que a linha traz, a linha 📈 pronta)."""
+    if "world/fame.json" not in originals:
+        return []
+    from .domain import fame_records
+
+    mark = (c.universe.rules("social").get("fame_line") or {}).get("mark") or "📈"
+    before = {(n, loc): r or {} for n, loc, r in fame_records(originals["world/fame.json"] or {})}
+    out = []
+    for name, loc, rec in fame_records(c.load("world/fame.json", {}) or {}):
+        old, rec = before.get((name, loc), {}), rec or {}
+        parts = [f"{k} {old.get(k, '—')} → {rec[k]}" for k in ("renome", "reputacao") if rec.get(k) is not None and rec[k] != old.get(k)]
+        parts += [f"epíteto «{e}»" for e in rec.get("epithets") or [] if e not in (old.get("epithets") or [])]
+        if parts:
+            word = str((c.location(loc) or {}).get("name") or loc).split()[0]
+            out.append((word, f"{mark} {word}{f' (como {name})' if name else ''} · {' · '.join(parts)}: <o que o mundo ouviu, numa frase>"))
+    return out
+
+
 def check_consequence_lines(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     """A consequência mecânica numa linha no ponto da prosa (policies/narration.md §6.3), conferida para o vínculo que muda e o
     feitiço do PC com custo (recado nº 37 A, decisão do autor de 2026-11-08). Medido: klein 6 subidas de vínculo em turno de
@@ -1180,8 +1199,9 @@ def check_consequence_lines(c: Campaign, turn: dict, rep: Report, originals: dic
         return
     bonds = bond_changes(c, originals)
     sheets = sheet_changes(c, originals)
+    fames = fame_changes(c, originals)
     if itype.startswith("meta."):
-        for _, line in bonds + sheets:
+        for _, line in bonds + sheets + fames:
             rep.warn("BOND_CHANGED", f"{line}: o jogador não viu; mostre-a no fechamento (rpg-end-session, passo 6)")
         return
     text = turn.get("narrative") or ""
@@ -1190,6 +1210,10 @@ def check_consequence_lines(c: Campaign, turn: dict, rep: Report, originals: dic
         if not _has_line(text, mark, first):
             rep.error("CONSEQUENCE_LINE", f"a ficha da NPC mudou e a narração não mostra: ponha «{line}» no ponto da prosa em que "
                                           f"ela muda, para o jogador acompanhar (rules/social.json#sheet_change_line)")
+    for word, line in fames if text else []:  # DEV-20261210-SL-70: a fama subia calada e o jogador tinha de pedir
+        if not _has_line(text, (c.universe.rules("social").get("fame_line") or {}).get("mark") or "📈", word):
+            rep.error("FAME_LINE", f"a fama mudou e a narração não mostra: ponha «{line}» no ponto da prosa em que a notícia chega "
+                                   f"(rules/social.json#fame_line)")
     from .domain import treasury_line  # a 🏛️ do domínio que nasce ou fecha a estação (recado nº 39 F)
 
     doms = {str(o.get("file")).rsplit("/", 1)[-1].removesuffix(".json") for o in turn.get("state_changes") or []

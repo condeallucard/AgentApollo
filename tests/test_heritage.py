@@ -47,7 +47,8 @@ class HeritageTest(SandboxCase):
                   state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("contida"))])
 
     def cast_turn(self, release: str | None, rank: str = "intermediario", extra=(), events=(), **kw) -> str:
-        tid = self.propose(events=list(events), narrative="— Maré do Fim! — e a maré sobe.\n\n💧 mana")  # a linha do custo (recado nº 37 A)
+        fame = "\n📈 Vila" if any(o.get("file") == "world/fame.json" for o in extra) else ""  # a fama que muda pede a linha (SL-70)
+        tid = self.propose(events=list(events), narrative="— Maré do Fim! — e a maré sobe.\n\n💧 mana" + fame)  # a do custo (nº 37 A)
         c = self.reopen()
         magic.attach_cast(c, tid, magic.plan_cast(c, PC, "agua", rank, release=release, forma="a maré sobe", **kw)["cast"])
         if extra:

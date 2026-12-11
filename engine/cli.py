@@ -193,9 +193,11 @@ def cmd_turn_new(args) -> int:
         if cast := lookup.canon_cast_line(c, f"{args.input or ''} · {here}", before):
             text += "\n" + cast
     if not offstage:
-        from .opt_in import interview_due, interview_line
+        from .opt_in import daily_post_line, interview_due, interview_line
 
         text += "".join("\n" + interview_line(d) for d in interview_due(c))
+        if post := daily_post_line(c):
+            text += "\n" + post
     if offstage:  # o 📎 fica: o ajuste pode tocar o material da mesa
         text += "\n🗂️ Turno de mesa (meta.*): sem régua, NPCs, lugar nem dívidas de cena; o próximo turno de jogo os traz"
         return _out(args, True, {"turn": tid, "file": str(path), "header": header, "table_material": material, "offstage": True}, text)

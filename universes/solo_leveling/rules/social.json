@@ -44,6 +44,13 @@
       "NAC": 3
     },
     "rank_shift_note": "o rank do fato (o portal, o monstro, o caçador de que o post fala; E…S, e NAC para o Nível Nacional) desloca a faixa. Conferido na obra: o Rank S novo posto pela Associação (sem rank na ficha, linha default = bairro) chega a nacional (0 + 2), que é o boletim de TV do anime S2 ep. 7 (press abaixo); um fato de Nível Nacional sai do país",
+    "daily_post": {
+      "source": "autor, 11/12 (DEV-20261210-SL-70, pop-up «1 post por dia em público»): o PC famoso é filmado e postado sem o jogador pedir; na klein, 8 turnos com câmera ou vídeo na prosa e 1 alcance rolado (T000204, a pedido do jogador). O 1 por dia é rpg_adaptation",
+      "from_renome": 15,
+      "private_kinds": ["moradia", "portal"],
+      "rule": "com renome 15+ numa região da cadeia do lugar (a faixa cidade de fame_steps), a primeira cena do dia em lugar público (o tipo do lugar fora de private_kinds) gera o post de quem filmou o PC: engine reach --poster <o PC> --rank <o rank do que ele fez na cena; sem feito, E> --origin <o lugar> --turn T; o item vai ao _public com a faixa e quem filmou no texto, e a fama paga pela faixa (fame.gain.by_band) com a linha 📈. O turn new lembra (📱) até o _public ter um item do dia sobre o PC. Um por dia: o resto do dia é o mesmo vídeo",
+      "count": "na régua de 23 dias, ~20 posts: com renome 15–39 e sem feito, a base cidade cai a bairro pelo E (o 6 do dado volta a cidade), e o bairro paga o renome no distrito, não no país; o feito de rank sobe pela tabela (S: +2)"
+    },
     "die": "1d6",
     "die_shift": {
       "1": -1,

@@ -14,6 +14,7 @@ import copy
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -306,6 +307,10 @@ class SandboxCase(unittest.TestCase):
             turn["narrative"] = "Ação de teste."  # turno de jogo sem narração é NARRATIVE_MISSING; o teste que o quer passa narrative=""
         for key, value in fields.items():
             turn[key] = copy.deepcopy(value)
+        fame = json.dumps([o for o in turn.get("state_changes") or [] if o.get("file") == "world/fame.json"])
+        if turn.get("narrative") == "Ação de teste." and "narrative" not in fields and fame != "[]":  # a fama pede a 📈 (FAME_LINE)
+            regions = sorted(set(re.findall(r"loc_\w+", fame)))
+            turn["narrative"] += "\n\n📈 " + " ".join(str((c.location(r) or {}).get("name") or r).split()[0] for r in regions)
         c.write_now(rel, turn)
         return tid
 

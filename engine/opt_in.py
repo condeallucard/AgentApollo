@@ -426,6 +426,30 @@ def media_text(c: Campaign) -> str:
     return "\n".join(out)
 
 
+def daily_post_line(c: Campaign) -> str | None:
+    """📱 o PC famoso em lugar público é filmado e postado sem o jogador pedir (rules/social.json#public_reach.daily_post;
+    DEV-20261210-SL-70, autor 11/12): renome no piso numa região da cadeia do lugar e nenhum item do dia sobre ele no _public."""
+    from .domain import fame_records
+
+    rule = public_rule(c).get("daily_post") or {}
+    pc = c.meta.get("player_character")
+    where = (c.character(pc) or {}).get("location")
+    if not rule or not where or (c.location(where) or {}).get("kind") in (rule.get("private_kinds") or []):
+        return None
+    chain = set(c.location_chain(where))
+    renome = max([int((r or {}).get("renome", 0) or 0) for name, loc, r in fame_records(c.load("world/fame.json", {}) or {})
+                  if name is None and loc in chain] or [0])
+    if renome < int(rule.get("from_renome", 0)):
+        return None
+    today = c.today()
+    if any((i.get("learned") or {}).get("day") == today and (pc in (i.get("about") or []) or (i.get("reach") or {}).get("poster") == pc)
+           for i in c.load(f"knowledge/{PUBLIC}.json", {"items": []}).get("items", []) if not i.get("retracted")):
+        return None
+    return (f"📱 Quem filma posta (rules/social.json#public_reach.daily_post): {pc} em público ({where}) com renome {renome}, e nada "
+            f"dele no _public hoje. A 1ª cena pública do dia gera o post de quem o filmou: engine reach {c.root.name} --poster {pc} --rank "
+            f"<o rank do que ele fez; sem feito, E> --origin {where} --turn <T>, o item ao _public e a fama pela faixa, com o 📱 e o 📈 na página")
+
+
 ASKED = re.compile(r"entrevista:([\w:]+):(K\d{4,})")
 
 

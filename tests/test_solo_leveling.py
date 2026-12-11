@@ -372,6 +372,40 @@ class SlTableTest(SandboxCase):
         checks = narration.audit_turn(Campaign.open("sonda"), {"narrative": tv, "relevant": False})["checks"]
         self.assertIn("SCREEN", [ch["code"] for ch in checks if not ch["ok"]])
 
+    def test_the_famous_pc_in_public_is_filmed_once_a_day(self):
+        """DEV-20261210-SL-70 (klein T000202: o vídeo da diária nunca passou pelo reach; autor 11/12, «1 post por dia em
+        público»): com renome 15+ na cadeia do lugar e nada dele no _public hoje, o turn new lembra o post de quem filmou;
+        em casa ou no portal, abaixo do piso ou com o item do dia, não."""
+        from engine.opt_in import daily_post_line
+
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        sheet["location"] = "loc_seul"
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        fame = self.c.root / "world" / "fame.json"
+        fame.write_text(json.dumps({"regions": {"loc_coreia": {"renome": 14, "reputacao": 50}}}), encoding="utf-8")
+        self.assertIsNone(daily_post_line(Campaign.open("sonda")))
+        fame.write_text(json.dumps({"regions": {"loc_coreia": {"renome": 35, "reputacao": 50}}}), encoding="utf-8")
+        line = daily_post_line(Campaign.open("sonda"))
+        self.assertIn("engine reach sonda --poster pc_jin --rank", line)
+        self.assertIn("renome 35", line)
+        (self.c.root / "world" / "locations" / "loc_casa_jin.json").write_text(json.dumps(
+            {"id": "loc_casa_jin", "name": "Casa do Jin", "kind": "moradia", "parent": "loc_seul"}), encoding="utf-8")
+        sheet["location"] = "loc_casa_jin"
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        self.assertIsNone(daily_post_line(Campaign.open("sonda")))
+        sheet["location"] = "loc_seul"
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        today = Campaign.open("sonda").today()
+        item = {"id": "K0001", "belief": "Um estudante filma o Jin no metrô", "about": ["pc_jin"],
+                "learned": {"day": today, "turn": "T000001"},
+                "reach": {"band": "bairro", "poster": "pc_jin", "origin": "loc_seul", "rank": "E", "renome": 35, "roll": "r1"}}
+        (self.c.root / "knowledge" / "_public.json").write_text(json.dumps({"holder": "_public", "items": [item]}), encoding="utf-8")
+        self.assertIsNone(daily_post_line(Campaign.open("sonda")))
+        item["learned"]["day"] = today - 1
+        (self.c.root / "knowledge" / "_public.json").write_text(json.dumps({"holder": "_public", "items": [item]}), encoding="utf-8")
+        self.assertIsNotNone(daily_post_line(Campaign.open("sonda")))
+
     def test_the_public_post_pays_fame_like_a_rumor(self):
         """Leva 249 (autor, 01/12: o viral, a hashtag e a entrevista sobem a fama, coeso com o sistema): o fato público com faixa
         sobre o PC é fonte de fama na região que a faixa cobre e fica devido até a operação de fama que cita o id dele

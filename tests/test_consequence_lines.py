@@ -40,6 +40,26 @@ class Recado39Test(SandboxCase):
         self.assertTrue(said)
 
 
+class FameLineTest(SandboxCase):
+    def test_fame_change_needs_the_line(self):
+        """DEV-20261210-SL-70 (klein T000189: o anúncio do rank S pagou o renome sem nada na página; nas cinco mesas, 8 de 17
+        turnos com fama calados): a fama que muda pede a linha 📈 com a região; a recusa traz a linha pronta; o meta avisa."""
+        fame = lambda v: [op("world", "set", "world/fame.json", "regions.loc_roa", v, reason="sete_potencias:assento 7")]  # noqa: E731
+        tid = self.propose(narrative="O arauto lê o nome dela na praça.", state_changes=fame({"renome": 20, "reputacao": 60}))
+        with self.assertRaises(Exception) as ctx:
+            apply_turn(self.reopen(), tid)
+        self.assertIn("FAME_LINE", str(ctx.exception))
+        self.assertIn("· renome — → 20 · reputacao — → 60", str(ctx.exception))
+        roa = str((self.reopen().location("loc_roa") or {}).get("name")).split()[0]
+        self.play(narrative=f"O arauto lê o nome dela.\n\n📈 {roa} · renome — → 20: a praça inteira ouviu",
+                  state_changes=fame({"renome": 20, "reputacao": 60}))
+        self.play(narrative="Ninguém fala dela.", state_changes=[op("world", "set", "world/fame.json", "regions.loc_roa.renome", 20)])
+        res = self.play(intent={"type": "meta.session"}, resolution="revisão",
+                        state_changes=fame({"renome": 25, "reputacao": 60, "epithets": ["a do rio"]}))
+        said = " ".join(w["message"] for w in res["warnings"] if w["code"] == "BOND_CHANGED")
+        self.assertIn("renome 20 → 25 · epíteto «a do rio»", said)
+
+
 class ConsequenceLineTest(SandboxCase):
     def _bond(self, bond: int) -> None:
         self.play(state_changes=[create("rules", CARLA, {"from": "npc_carla", "edges": [
