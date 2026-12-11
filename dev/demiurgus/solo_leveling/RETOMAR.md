@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 286-299 no main dos dois repos (SL-51 a SL-64, SL-67, NR-01 e NR-02 fechados; 298: 'como' no NAME_PREP; 299: o drop e a caixa são dado do PC, o roll mostra a cota da Sorte e o reroll aceita). Abertos na klein: SL-65 [DEV] (a chave de portal sem população por andar: tabela de massa e nomeados gravada na criação, e ficha dos guardiões) e SL-66 [Design] (o exército trava em 300 na faixa 'além': decisão do autor). Pendente com o autor: a max da arte de mana. Pendente com a klein: o OOC das levas 294 e 296–299. Não feito: recusa no oráculo para 'SEL<hoje> já vendido?'.
-- **Escrito em:** 2026-12-11 01:08 UTC
+- **Próximo passo:** Levas 286-300 no main dos dois repos (SL-51 a SL-64, SL-67, SL-68, NR-01 e NR-02 fechados; 300: pedra de essência por corpo, cristal a 1/5, material a 1/5, população do portal, fundação de guilda, board sem portal fechado). Abertos na klein: SL-65 [DEV] (a chave sem população por andar e guardiões sem ficha), SL-66 [Design] (exército trava em 300: decisão do autor), SL-69 [DEV] (consequência devida de fio resolvido que o estado já desmentiu: ler). Pendente com a klein: o OOC das levas 294 e 296-300, com o retroativo do SL-68 (~11-12 bi líquidos estimados). Pendente com o autor: a max da arte de mana.
+- **Escrito em:** 2026-12-11 01:48 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
