@@ -59,6 +59,21 @@ class TickTest(SandboxCase):
         self.assertTrue(any("th_lobos" in p for p in pending))
         self.assertTrue(any("Prazo vencido: quest quest_ratos" in p for p in pending))
 
+    def test_thread_clock_stops_when_its_place_closed(self):
+        """DEV-20261210-SL-69 (klein): o portal fechou na história, o fio dele seguiu ativo e o relógio do fio deu a
+        ruptura dias depois. O lugar do related fechado (ou rompido pelo relógio dele) para o relógio do fio e avisa."""
+        c = self.reopen()
+        c.write_now("world/locations/loc_toca.json", {"id": "loc_toca", "type": "location", "name": "Toca", "closed": True})
+        threads = c.load_copy("threads.json")
+        next(t for t in threads["threads"] if t["id"] == "th_lobos")["related"] = ["npc_bruno", "loc_toca"]
+        c.write_now("threads.json", threads)
+        res = self.advance(9)
+        c = self.reopen()
+        wolves = next(t for t in c.load("threads.json")["threads"] if t["id"] == "th_lobos")
+        self.assertEqual((wolves["status"], wolves["clock"]["filled"]), ("active", 0))
+        self.assertFalse(any(s.get("consequence_of") == "th_lobos" for s in c.load("agent_state/world.json")["scheduled"]))
+        self.assertTrue(any("th_lobos" in p and "loc_toca" in p for p in res["world_tick"]["pending"]))
+
     def test_thread_clock_consequence_survives_until_fulfilled(self):
         """AM-20261111-02: consequência de fio cheio fica devida no recap, sem expirar, até fulfills."""
         from engine import memory

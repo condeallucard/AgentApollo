@@ -1330,6 +1330,14 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
         clk = t.get("clock") or {}
         if t.get("status") != "active" or not clk.get("cadence_days") or clk.get("next_tick_day") is None:
             continue
+        # o lugar do fio já fechou ou rompeu pelo relógio dele: o do fio, que conta o mesmo, para (DEV-20261210-SL-69, klein:
+        # o portal D de Gwanak fechou no dia 2, o fio seguiu ativo e o relógio dele deu a ruptura no dia 7)
+        shut = [r for r in t.get("related") or [] if (loc := c.location(str(r))) and loc.get("type", "location") == "location"
+                and (loc.get("closed") or (loc.get("clock") or {}).get("status") == "complete")]
+        if shut:
+            pending.append(f"Fio {t.get('id')} ('{t.get('title')}'): o lugar {', '.join(shut)} já fechou ou rompeu e o relógio do "
+                           f"fio parou; resolva o fio (status) ou tire o lugar de related")
+            continue
         for n in _advance(clk, end_abs):
             tchanged = True
             report.append(f"🧵 fio '{t.get('title')}' {n}/{clk['segments']}")
