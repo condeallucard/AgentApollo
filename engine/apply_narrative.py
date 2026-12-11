@@ -1181,9 +1181,9 @@ def fame_changes(c: Campaign, originals: dict) -> list[tuple[str, str]]:
     for name, loc, rec in fame_records(c.load("world/fame.json", {}) or {}):
         old, rec = before.get((name, loc), {}), rec or {}
         parts = [f"{k} {old.get(k, '—')} → {rec[k]}" for k in ("renome", "reputacao") if rec.get(k) is not None and rec[k] != old.get(k)]
-        parts += [f"epíteto «{e}»" for e in rec.get("epithets") or [] if e not in (old.get("epithets") or [])]
+        parts += [f"epíteto *{e}*" for e in rec.get("epithets") or [] if e not in (old.get("epithets") or [])]  # sem «»: ANGLE_QUOTES (SL-71)
         if parts:
-            word = str((c.location(loc) or {}).get("name") or loc).split()[0]
+            word = str((c.location(loc) or {}).get("name") or loc)  # o nome inteiro: «O mundo» virava «O» (SL-71)
             out.append((word, f"{mark} {word}{f' (como {name})' if name else ''} · {' · '.join(parts)}: <o que o mundo ouviu, numa frase>"))
     return out
 

@@ -69,7 +69,7 @@
   "fame_line": {
     "source": "DEV-20261210-SL-70 (klein T000189, T000202, T000204; autor 11/12: «não vi o efeito da fama subindo […] Eu tive que pedir. Deve mostrar»); medido: nas cinco mesas, 8 dos 17 turnos que mudaram world/fame.json não mostravam a fama na página",
     "mark": "📈",
-    "rule": "Turno de jogo, de mundo ou de skip que muda world/fame.json (renome, reputação ou epíteto de uma região, no nome verdadeiro ou noutro) pede na prosa a linha «📈 <região> · renome A → B · reputação X → Y · epíteto «…»: <o que o mundo ouviu, numa frase>» no ponto em que a notícia chega (FAME_LINE, recusa), como o 🤝 do vínculo; no turno meta, aviso para o fechamento mostrar. Onde há celular (rules/narration.json#feed), o 📱 do post vem junto, antes da linha"
+    "rule": "Turno de jogo, de mundo ou de skip que muda world/fame.json (renome, reputação ou epíteto de uma região, no nome verdadeiro ou noutro) pede na prosa a linha «📈 <o nome da região> · renome A → B · reputação X → Y · epíteto *…*: <o que o mundo ouviu, numa frase>», com o epíteto em itálico (aspas angulares na prosa são ANGLE_QUOTES; DEV-20261211-SL-71) no ponto em que a notícia chega (FAME_LINE, recusa), como o 🤝 do vínculo; no turno meta, aviso para o fechamento mostrar. Onde há celular (rules/narration.json#feed), o 📱 do post vem junto, antes da linha"
   },
   "sheet_change_line": {
     "source": "Demiurgus T-024 (decisões do autor, 2026-11-27: o íntimo descoberto vai à ficha; o caráter anda pela trajetória em período e skip; «isso deve mostrar na narração quando mudar para o player poder ir acompanhando»); de NARUTO RPG dm/MUNDO-VIVO.md 45-C-4 ①-B; régua: Monsterhearts (toda cena de sexo mexe na ficha)",

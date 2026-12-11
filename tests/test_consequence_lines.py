@@ -4,6 +4,7 @@ uma vez por pessoa no trecho da prosa (TASTE_WORD_REPEAT; recado nº 38 A)."""
 
 from __future__ import annotations
 
+import re
 import unittest
 from unittest import mock
 
@@ -50,14 +51,21 @@ class FameLineTest(SandboxCase):
             apply_turn(self.reopen(), tid)
         self.assertIn("FAME_LINE", str(ctx.exception))
         self.assertIn("· renome — → 20 · reputacao — → 60", str(ctx.exception))
-        roa = str((self.reopen().location("loc_roa") or {}).get("name")).split()[0]
+        roa = str((self.reopen().location("loc_roa") or {}).get("name"))
         self.play(narrative=f"O arauto lê o nome dela.\n\n📈 {roa} · renome — → 20: a praça inteira ouviu",
                   state_changes=fame({"renome": 20, "reputacao": 60}))
         self.play(narrative="Ninguém fala dela.", state_changes=[op("world", "set", "world/fame.json", "regions.loc_roa.renome", 20)])
         res = self.play(intent={"type": "meta.session"}, resolution="revisão",
                         state_changes=fame({"renome": 25, "reputacao": 60, "epithets": ["a do rio"]}))
         said = " ".join(w["message"] for w in res["warnings"] if w["code"] == "BOND_CHANGED")
-        self.assertIn("renome 20 → 25 · epíteto «a do rio»", said)
+        self.assertIn("renome 20 → 25 · epíteto *a do rio*", said)
+        # DEV-20261211-SL-71 (klein T000206): a linha ditada passa no ANGLE_QUOTES, com o epíteto em itálico e a região inteira
+        tid = self.propose(narrative="A praça repete o apelido.", state_changes=fame({"renome": 30, "reputacao": 60, "epithets": ["a do rio", "a da maré"]}))
+        with self.assertRaises(Exception) as ctx:
+            apply_turn(self.reopen(), tid)
+        line = re.search(r"«(📈 [^»]*)»", str(ctx.exception)).group(1).replace("<o que o mundo ouviu, numa frase>", "a praça repete")
+        self.assertIn(f"📈 {roa} · renome 25 → 30 · epíteto *a da maré*", line)
+        self.play(narrative=f"A praça repete o apelido.\n\n{line}", state_changes=fame({"renome": 30, "reputacao": 60, "epithets": ["a do rio", "a da maré"]}))
 
 
 class ConsequenceLineTest(SandboxCase):

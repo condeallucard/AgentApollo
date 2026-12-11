@@ -310,7 +310,7 @@ class SandboxCase(unittest.TestCase):
         fame = json.dumps([o for o in turn.get("state_changes") or [] if o.get("file") == "world/fame.json"])
         if turn.get("narrative") == "Ação de teste." and "narrative" not in fields and fame != "[]":  # a fama pede a 📈 (FAME_LINE)
             regions = sorted(set(re.findall(r"loc_\w+", fame)))
-            turn["narrative"] += "\n\n📈 " + " ".join(str((c.location(r) or {}).get("name") or r).split()[0] for r in regions)
+            turn["narrative"] += "\n\n📈 " + " · ".join(str((c.location(r) or {}).get("name") or r) for r in regions)
         c.write_now(rel, turn)
         return tid
 
