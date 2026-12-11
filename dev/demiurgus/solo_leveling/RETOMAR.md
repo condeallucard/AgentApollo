@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 286-297 no main dos dois repos (SL-51 a SL-64 e NR-01 fechados; 297: o board diz 'hoje/ontem/há N dias'; o lote do dia aberto por regra com alerta, dono visível e revenda; o S fora do leilão, coalizão da Associação, saque de quem entra). Pendente com o autor: a max da arte de mana (o alvo extra sem tabela de área). Pendente com a klein: o OOC das levas 294, 296 e 297. Não feito (pedido do Mestre da klein no SL-64): recusa no oráculo para 'SEL<hoje> já vendido?' (a idade no board cobre; recusa precisaria de dado do SL no engine geral). Próximo: o achado novo que a klein gravar.
-- **Escrito em:** 2026-12-10 23:03 UTC
+- **Próximo passo:** Levas 286-299 no main dos dois repos (SL-51 a SL-64, SL-67, NR-01 e NR-02 fechados; 298: 'como' no NAME_PREP; 299: o drop e a caixa são dado do PC, o roll mostra a cota da Sorte e o reroll aceita). Abertos na klein: SL-65 [DEV] (a chave de portal sem população por andar: tabela de massa e nomeados gravada na criação, e ficha dos guardiões) e SL-66 [Design] (o exército trava em 300 na faixa 'além': decisão do autor). Pendente com o autor: a max da arte de mana. Pendente com a klein: o OOC das levas 294 e 296–299. Não feito: recusa no oráculo para 'SEL<hoje> já vendido?'.
+- **Escrito em:** 2026-12-11 01:08 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
