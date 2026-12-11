@@ -814,7 +814,8 @@ class NarrationAuditTest(SandboxCase):
         self.play(player_input=said, menu=MENU, mentions=[PC, "npc_bruno"],
                   narrative="— Bom dia, Bruno. Me mostra esse rastro?\n\nBruno aponta a cerca.\n\n" + MENU_TXT)
         self.play(player_input="sigo o rastro até a cerca", menu=MENU, mentions=[PC, "npc_bruno"], narrative=GOOD)
-        for act in ("Instalo a cópia no baú de Bruno, alinhando o eixo com cuidado", "Avanço até Bruno, seguro-o com um braço"):
+        for act in ("Instalo a cópia no baú de Bruno, alinhando o eixo com cuidado", "Avanço até Bruno, seguro-o com um braço",
+                    "Extraio o lobo como nomeado, como Bruno, o Lobo, e volto ao andar"):  # DEV-20261210-NR-02: o nome dado
             self.play(player_input=act, menu=MENU, mentions=[PC, "npc_bruno"], narrative=GOOD)  # leva E LE-01: complemento
         # DEV-20261122-07 (giraud T000027, «No meio do caminho, Giraud compra»): o nome do PC é 3ª pessoa, não vocativo
         self.play(player_input="No meio do caminho, Ana compra pão e queijo para levar à vila", menu=MENU,

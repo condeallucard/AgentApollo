@@ -1297,8 +1297,9 @@ def _in_scene(c: Campaign, turn: dict) -> set[str]:
 
 
 SPEECH_WORD = re.compile(r"[^\W\d_]{4,}")
-# nome depois de preposição é complemento, não vocativo («o baú de Erik, alinhando», «avanço até Erik, seguro-o»; leva E LE-01)
-NAME_PREP = {"a", "à", "ao", "até", "com", "contra", "da", "de", "do", "em", "entre", "na", "no", "o", "para", "pela", "pelo",
+# nome depois de preposição é complemento, não vocativo («o baú de Erik, alinhando», «avanço até Erik, seguro-o»; leva E LE-01);
+# «como» é o nome dado («extrair o Sineiro como Badalo, o Sineiro», DEV-20261210-NR-02: nas 5 mesas, só essa entrada muda)
+NAME_PREP = {"a", "à", "ao", "até", "com", "como", "contra", "da", "de", "do", "em", "entre", "na", "no", "o", "para", "pela", "pelo",
              "por", "pra", "sem", "sobre"}
 
 
