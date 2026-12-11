@@ -117,6 +117,41 @@ def check_locations(c: Campaign, rep: Report) -> None:
                                           f"(rules/world.json#clocked_places.required; AGENTS §8)", rel)
 
 
+def check_floors(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """apply: o lugar de andares (rules/system.json#instant_dungeon.floors; DEV-20261210-SL-65, autor 11/12) nasce com a população
+    de cada andar de massa rolada no turno, e passar do andar de um guardião pede a ficha dele em floors.guardian_ids."""
+    rule = (c.universe.optional_rules("system").get("instant_dungeon") or {}).get("floors") or {}
+    if not rule:
+        return
+    gone = superseded(turn)
+    purposes = {str(r.get("purpose") or "") for r in turn.get("rolls", []) or [] if r.get("id") not in gone}
+    for rel in dict.fromkeys(str(o.get("file", "")) for o in turn.get("state_changes", []) or []):
+        if not rel.startswith("world/locations/"):
+            continue
+        loc = c.load(rel, {}) or {}
+        fl, before = loc.get("floors") or {}, (originals.get(rel) or {}).get("floors")
+        if not fl:
+            continue
+        guards = [int(g) for g in fl.get("guardians") or []] + ([int(fl["boss_floor"])] if fl.get("boss_floor") else [])
+        if before is None:
+            pop = fl.get("population") or {}
+            mass = [n for n in range(1, int(fl.get("total") or 0) + 1) if n not in guards]
+            bad = [n for n in mass if str(n) not in pop or f"população do {loc.get('id')} andar {n}" not in purposes]
+            if bad:
+                rep.error("FLOORS_POPULATION", f"{loc.get('id')}: {len(bad)} andar(es) de massa sem a população rolada no turno "
+                                               f"(andares {bad[0]}…{bad[-1]}): para cada um, engine roll {rule.get('population_roll')} "
+                                               f"--purpose 'população do {loc.get('id')} andar <n>' --turn T, e o total em floors.population."
+                                               f"<n> (rules/system.json#instant_dungeon.floors)", rel)
+            continue
+        old, new = int(before.get("cleared") or 0), int(fl.get("cleared") or 0)
+        for g in guards:
+            gid = (fl.get("guardian_ids") or {}).get(str(g))
+            if old < g <= new and not (gid and c.character(gid)):
+                rep.error("FLOORS_GUARDIAN", f"{loc.get('id')}: o andar {g} tem guardião e passou sem a ficha dele: crie o NPC de monstro "
+                                             f"no turno em que o Jogador entra no andar e grave floors.guardian_ids.{g} "
+                                             f"(rules/system.json#instant_dungeon.floors)", rel)
+
+
 # ---------------------------------------------------------------- T-010: relógio de lugar
 def advance_place_clocks(c: Campaign, end_abs: int, events: list, report: list, pending: list, consequences: list, advance) -> None:
     """O relógio do lugar enche pela cadência, como o do fio; cheio, vira evento e consequência devida (a ruptura)."""

@@ -145,15 +145,16 @@
       ]
     },
     {
-      "when": "dungeon instantânea, chave de portal, sair e voltar, fechar o portal por fora, andares abertos, ouro da chave, cristal ou won dentro da dungeon do Sistema",
+      "when": "dungeon instantânea, chave de portal, sair e voltar, fechar o portal por fora, andares abertos, ouro da chave, cristal ou won dentro da dungeon do Sistema, andar da torre, quantos monstros no andar, população do andar, guardião do andar, ficha do guardião",
       "see": [
         "rules/system.json#instant_dungeon",
         "rules/system.json#instant_dungeon.exit",
-        "rules/system.json#instant_dungeon.no_crystal"
+        "rules/system.json#instant_dungeon.no_crystal",
+        "rules/system.json#instant_dungeon.floors"
       ]
     },
     {
-      "when": "sombra, extração, levante-se, arise, extrair do morto, prazo do cadáver, exército de sombras, patente, promoção de sombra, sombra nomeada, a legião vira exército no Job Change, força da sombra pelo dono, teto da patente, chamar a sombra é grátis, refazer a sombra destruída, sombra quebrada, quantas sombras cabem, limite do exército",
+      "when": "sombra, extração, levante-se, arise, extrair do morto, prazo do cadáver, exército de sombras, patente, promoção de sombra, sombra nomeada, a legião vira exército no Job Change, força da sombra pelo dono, teto da patente, chamar a sombra é grátis, refazer a sombra destruída, sombra quebrada, quantas sombras cabem, limite do exército, exército cheio, reserva de sombras, mana máxima e o exército",
       "see": [
         "rules/system.json#shadows",
         "rules/system.json#shadows.extraction",

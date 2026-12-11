@@ -879,6 +879,55 @@ class SlTableTest(SandboxCase):
         self.assertNotIn("PLACE_LEFT_OPEN", codes({"op": "append", "file": "agent_state/world.json", "path": "scheduled",
                                                    "value": {"id": "SCH9", "event": {"location": "loc_portal_x"}}}))
 
+    def test_the_tower_rolls_each_floor_and_its_guardians_have_a_sheet(self):
+        """DEV-20261210-SL-65 (klein T000195–T000196; autor 11/12, '2d10+39, como o portal' e 'Quando o PC chega ao andar'): o
+        lugar de andares nasce com a população de cada andar de massa rolada no turno; passar do andar do guardião pede a
+        ficha dele em floors.guardian_ids."""
+        from engine.errors import Report
+
+        rel = "world/locations/loc_torre.json"
+        fl = {"total": 5, "cleared": 0, "guardians": [3], "boss_floor": 5, "population": {"1": 44, "2": 51, "4": 39}}
+        tower = {"id": "loc_torre", "name": "Torre", "kind": "portal", "parent": None, "floors": fl}
+        rolls = [{"id": f"r{n}", "purpose": f"população do loc_torre andar {n}"} for n in (1, 2, 4)]
+        create = {"by": "gm", "op": "create", "file": rel, "value": tower}
+
+        def codes(turn, before, now):
+            c = Campaign.open("sonda")
+            (c.root / "world" / "locations").mkdir(parents=True, exist_ok=True)
+            (c.root / rel).write_text(json.dumps(now), encoding="utf-8")
+            rep = Report()
+            opt_in.check_floors(Campaign.open("sonda"), turn, rep, {rel: before})
+            return [e["code"] for e in rep.errors]
+
+        self.assertEqual(codes({"state_changes": [create], "rolls": rolls}, None, tower), [])
+        self.assertEqual(codes({"state_changes": [create], "rolls": rolls[:2]}, None, tower), ["FLOORS_POPULATION"])
+        no_pop = dict(tower, floors=dict(fl, population={"1": 44}))
+        self.assertEqual(codes({"state_changes": [create], "rolls": rolls}, None, no_pop), ["FLOORS_POPULATION"])
+        climb = {"state_changes": [{"by": "gm", "op": "set", "file": rel, "path": "floors.cleared", "value": 3}]}
+        up = dict(tower, floors=dict(fl, cleared=3))
+        self.assertEqual(codes(climb, tower, up), ["FLOORS_GUARDIAN"])
+        self.assertEqual(codes(climb, tower, dict(up, floors=dict(up["floors"], guardian_ids={"3": "pc_jin"}))), [])
+        self.assertEqual(codes(climb, tower, dict(tower, floors=dict(fl, cleared=2))), [])
+
+    def test_beyond_the_army_is_the_max_mana(self):
+        """DEV-20261210-SL-66 (klein T000196: INT 96, os 122 afogados se desfizeram nas 300 vagas; autor 11/12, 'A mana
+        máxima'): da faixa além para cima a reserva é a mana máxima, com piso no limite da semente."""
+        from engine import troops
+
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        jin = json.loads(path.read_text(encoding="utf-8"))
+
+        def cap(intel, mana):
+            jin["stats"]["attributes"]["INT"] = jin["stats"]["attributes_base"]["INT"] = intel
+            jin["stats"]["mana"] = {"current": mana, "max": mana}
+            path.write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+            c = Campaign.open("sonda")
+            return troops.capacity(c, c.character("pc_jin"))
+        self.assertEqual(cap(101, 1406)[0], 1406)
+        self.assertIn("stats.mana.max, 1406", cap(101, 1406)[1])
+        self.assertEqual(cap(50, 200)[0], 300)
+        self.assertEqual(cap(35, 900)[0], 100)
+
     def test_the_seed_grows_the_shop_shows_the_rank_and_the_crystal_has_a_buyer(self):
         """Leva 272 (autor 02/12, pop-ups): a semente segue a curva ×3 até o além, paga ao chamar, com teto de força no S até
         o Job Change e forma pela faixa (SL-32); 'em todos' são os sete atributos (SL-33); a Loja mostra o rank do Jogador e

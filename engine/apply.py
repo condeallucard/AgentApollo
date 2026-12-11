@@ -343,6 +343,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     opt_in.check_rerolls(c, turn, rep)  # a Sorte: rerrolagem só do PC e na cota do dia (rules/checks.json#rerolls_by_attribute)
     opt_in.check_bets(c, turn, rep)  # o jogo da casa paga ou cobra o líquido (rules/economy.json#house_games)
     opt_in.check_public(c, turn, rep)  # o post público leva a faixa do dado (rules/social.json#public_reach)
+    opt_in.check_floors(c, turn, rep, original_docs)  # a população e o guardião de cada andar (rules/system.json#instant_dungeon.floors)
     opt_in.check_left_open(c, turn, rep, original_docs)  # o portal que o PC deixa aberto (rules/world.json#clocked_places.left_open)
 
     # tempo (o relógio do fim do turno data eventos e conhecimento)

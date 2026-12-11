@@ -516,9 +516,17 @@ def remake(c: Campaign, owner_id: str, target: str, n: int | None, *, turn: str)
 
 
 def capacity(c: Campaign, owner: dict) -> tuple[int, str]:
-    """Quantas sombras de massa o Jogador guarda (rules/system.json#shadows.capacity): o limite da semente pela faixa do INT."""
-    _, limit, why, _, _ = strength(c, owner, "semente", None)
-    return limit, why.split(";")[0]
+    """Quantas sombras de massa o Jogador guarda (rules/system.json#shadows.capacity): o limite da semente pela faixa do INT; da
+    faixa mana_max_from para cima, o stats.mana.max, com piso no limite (DEV-20261210-SL-66, autor 11/12)."""
+    _, limit, why, _, b = strength(c, owner, "semente", None)
+    why = why.split(";")[0]
+    start = ((c.universe.rules("system").get("shadows") or {}).get("capacity") or {}).get("mana_max_from")
+    bands = c.universe.rules("attributes")["scale_bands"]
+    first = next((i for i, x in enumerate(bands) if start and x["category"].startswith(start)), None)
+    top = int((((owner.get("stats") or {}).get("mana") or {}).get("max")) or 0)
+    if first is not None and b >= first and top > limit:
+        return top, f"{why}; da faixa '{start}' a reserva é o stats.mana.max, {top} (rules/system.json#shadows.capacity)"
+    return limit, why
 
 
 def _mass_reserve(c: Campaign, turn: str | None, owner_id: str) -> int:
