@@ -487,6 +487,13 @@ class DesireTest(SandboxCase):
         # a troca do autor (achado dante T000255): só no meta.retcon, com retcon:autor:<motivo> e valor da tabela
         swap = op("gm", "set", "entities/characters/npc_b.json", "profile.desire_match", "SIM", reason="retcon:autor:narrada com o gosto")
         self.assert_refused("DESIRE_ROLL_OVERRIDE", intent={"type": "meta.retcon"}, state_changes=[dict(swap, reason="retcon:mesa")])
+        # DEV-20261212-SL-75 (klein T000214): a recusa diz o caminho da troca a pedido, para o Mestre não negar o /retcon
+        from engine.apply import ValidationFailed, apply_turn
+        tid = self.propose(intent={"type": "meta.retcon"}, state_changes=[dict(swap, reason="retcon:pedido do jogador")])
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), tid)
+        self.assertIn("op set profile.desire_match <valor da tabela> --reason 'retcon:autor:", str(ctx.exception))
+        turns_mod.discard_turn(self.reopen(), tid)
         self.assert_refused("DESIRE_ROLL_OVERRIDE", intent={"type": "meta.ledger"}, state_changes=[swap])
         self.assert_refused("AUTHOR_OVERRIDE_VALUE", intent={"type": "meta.retcon"}, state_changes=[dict(swap, value="talvez")])
         self.play(intent={"type": "meta.retcon"}, state_changes=[swap])

@@ -633,6 +633,21 @@ class OrderTest(SandboxCase):
         self.assertEqual([i["qty"] for i in self.char()["inventory"]["carried"] if i["id"] == "espada_boa"], [1])
         self.assertTrue(any(r.startswith("📦 entregue") for r in c.load(f"turns/{tid}.json")["world_tick"]["report"]))
 
+    def test_order_reads_the_practiced_price_of_the_same_batch(self):
+        """DEV-20261211-SL-73 (klein T000209): o prédio sem item na tabela ganhou o praticado no lote, e a ordem no mesmo
+        turn add o ignorava (lia só o disco); a compra saiu à mão, sem o contrato."""
+        price = '{"item": "casa_do_moleiro", "region": "loc_roa", "price_copper": 1200, "turn": "T000002", "basis": "o moleiro pediu"}'
+        self.order(f"op append world/prices.json practiced '{price}' --reason 'a casa do moleiro'",
+                   'ordem casa_do_moleiro "A casa do moleiro" --location loc_vila')
+        self.assertEqual(self.char()["money"]["copper"], 5000 - 1200)
+        self.assertEqual(self.load("agent_state/world.json")["scheduled"][-1]["order"]["paid_copper"], 1200)
+
+    def test_agenda_copied_from_the_header_with_the_clock_is_not_drift(self):
+        """DEV-20261211-SL-72 (klein T000208): o 📅 copiado do 🧭 com o 'relógio 10:30→11:00' contava 3 contra 2."""
+        head = "📍 Gwanak · 🕰️ Dia 9, meio-dia · 📅 Entrevista, no estúdio 3, às 20h (amanhã, noite) · Fecha o lote (amanhã, madrugada)"
+        self.assertIsNone(turns.agenda_drift(head + " · relógio 10:30→11:00\n\nO Klein sai.", head))
+        self.assertIn("3 compromisso(s)", turns.agenda_drift(head + " · O jantar com a Isabela\n\nO Klein sai.", head))
+
     def test_haste_cuts_lead_raises_price_and_instant_is_inert_in_mt(self):
         unit = self.c.universe.rules("economy")["items"]["espada_boa"]["base"]
         self.order('ordem espada_boa "Espada boa" --pressa urgente')

@@ -988,7 +988,11 @@ def _order(c: Campaign, turn: dict, a) -> tuple:
             raise EngineError("BAD_PIECE", f"ordem: {who} sem ficha")
     place = a.location or c.load("scene.json", {}).get("location") or (c.character(to) or {}).get("location")
     chain = c.location_chain(place) if place else []
-    practiced = next((p for lid in chain for p in reversed(sm_rules.practiced_prices(c, a.item, lid))), None)
+    # o praticado que o mesmo lote grava vale (DEV-20261211-SL-73, klein T000209: o append e a ordem no mesmo turn add)
+    known = sm_rules.practiced_prices(c, a.item) + [o["value"] for o in turn.get("state_changes") or [] if o.get("op") == "append"
+                                                    and o.get("file") == "world/prices.json" and o.get("path") == "practiced"
+                                                    and isinstance(o.get("value"), dict) and o["value"].get("item") == a.item]
+    practiced = next((p for lid in chain for p in reversed(known) if p.get("region") == lid), None)
     if practiced:
         unit, basis = int(practiced["price_copper"]), f"praticado em {practiced['region']}"
     else:
@@ -1375,7 +1379,8 @@ def agenda_drift(narrative: str, head: str) -> str | None:
     said = re.search(r"📅([^\n]*)", narrative)
     if not said:
         return None
-    count = lambda s: len([x for x in s.split(" · ") if x.strip(" *`_")])  # noqa: E731
+    # o 'relógio hh:mm→hh:mm' do 🧭 é do Mestre e não é compromisso (DEV-20261211-SL-72: o 📅 copiado inteiro dava 3 contra 2)
+    count = lambda s: len([x for x in s.split(" · ") if x.strip(" *`_") and not x.strip(" *`_").startswith("relógio ")])  # noqa: E731
     n, m = count(said.group(1)), count(head.split("📅", 1)[1]) if "📅" in head else 0
     if n > m and m < 4:
         return (f"o 📅 narrado tem {n} compromisso(s) e o estado tem {m}: o que o PC sabe com dia vira schedule --agenda (ou op set "

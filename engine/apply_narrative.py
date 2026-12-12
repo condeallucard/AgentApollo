@@ -42,6 +42,13 @@ def _check_offscreen_violence(c: Campaign, turn: dict, rep: Report, flags: set) 
 AUTHOR_RETCON = re.compile(r"^retcon:autor:\s*\S")
 
 
+def author_way(path: str) -> str:
+    """O caminho da troca a pedido, dito na recusa (DEV-20261212-SL-75, klein T000214: o Mestre não sabia que o /retcon do
+    autor troca o dado e o jogador ficou sem resposta)."""
+    return (f". A pedido do autor (o jogador da mesa), a troca existe: turno meta.retcon com op set {path} <valor da tabela> "
+            f"--reason 'retcon:autor:<o pedido, nas palavras dele>'; o dado fica no log (rules/social.json#pc_desire.author_override)")
+
+
 def author_override(c: Campaign, turn: dict, o: dict, rep: Report, paths: tuple) -> bool:
     """A troca do autor no campo do dado (achado dante T000255: Greta narrada com o gosto contra o NÃO excepcional): só num
     meta.retcon, com op set no caminho exato e reason 'retcon:autor:<motivo>'. O dado fica no dice/log, a troca no ledger
@@ -136,7 +143,7 @@ def check_desire(c: Campaign, turn: dict, rep: Report) -> None:
                                                   f"{(roll or {}).get('answer')!r}: o turn add rola o esboço que sai (op set stub false)")
         elif "desire_match" in str(o.get("path") or "") or (isinstance(value, dict) and "desire_match" in value):
             rep.error("DESIRE_ROLL_OVERRIDE", f"{npc}: profile.desire_match é do dado do engine na criação da ficha; o Mestre não o "
-                                              f"troca nem o grava depois (rules/social.json#pc_desire)")
+                                              f"troca nem o grava depois (rules/social.json#pc_desire)" + author_way("profile.desire_match"))
 
 
 def check_interest(c: Campaign, turn: dict, rep: Report) -> None:
@@ -169,7 +176,7 @@ def check_interest(c: Campaign, turn: dict, rep: Report) -> None:
             touched.add(npc)
             if o.get("path") != "profile.pc_interest" or (log.get(npc) or {}).get("reading") != value:
                 rep.error("INTEREST_ROLL_OVERRIDE", f"{npc}: profile.pc_interest é do dado do engine ({(log.get(npc) or {}).get('reading')!r}); "
-                                                    f"o Mestre não o troca nem o grava")
+                                                    f"o Mestre não o troca nem o grava" + author_way("profile.pc_interest"))
     pc = c.meta.get("player_character")
     present = set(c.load("scene.json", {}).get("present") or []) | set((turn.get("scene") or {}).get("present") or [])
     mine = author_overrides(c) if pc in present else set()
@@ -229,7 +236,7 @@ def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
             if temper_list((r or {}).get("fetish_kind")) != temper_list(value) and not shown:  # a que já teve cena íntima: pelo que a mesa mostrou
                 rep.error("FETISH_ROLL_OVERRIDE", f"{npc}: profile.fetish_kind é do dado do engine ({(r or {}).get('fetish_kind')!r}), "
                                                   f"que o turn new ou o turn add rolam na cena com o PC; o detalhe dela vai em "
-                                                  f"profile.fetish (rules/social.json#npc_temperament.fetishes)")
+                                                  f"profile.fetish (rules/social.json#npc_temperament.fetishes)" + author_way("profile.fetish_kind"))
         elif o.get("path") in TEMPER_PATHS or str(o.get("path") or "").startswith(("profile.temperament.", "profile.guard.")) or (
                 o.get("path") in ("profile", None, "") and isinstance(value, dict) and ({"temperament", "guard"} & set(value))):
             if not temperament_applies(c, completed.get(npc) or c.character(npc) or {}):  # achado dante_silbern T000241 (decisão do autor, 2026-11-09)
@@ -249,7 +256,7 @@ def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
                 continue  # a que já teve cena íntima: pelo que a mesa mostrou, sem dado (recado nº 38 D9)
             rep.error("TEMPERAMENT_ROLL_OVERRIDE", f"{npc}: profile.{key or 'temperament'} é do dado do engine "
                                                    f"({(r or {}).get(key)!r}); o Mestre só o grava, pelo que a mesa mostrou, na NPC que "
-                                                   f"já teve cena íntima e nunca rolou")
+                                                   f"já teve cena íntima e nunca rolou" + author_way(f"profile.{key or 'temperament'}"))
 
 
 def check_temperament_lines(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
