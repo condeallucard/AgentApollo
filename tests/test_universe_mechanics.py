@@ -593,6 +593,9 @@ class OptInTest(UniverseMechanicsCase):
         res = opt_in.run_reroll(self.c, tid, "r1", rng=lambda s: 19)
         self.assertEqual((res["roll"]["total"], res["roll"]["actor"]), (19, PC))
         apply_turn(self.reopen(), tid)  # o check_rerolls do apply aceita a rerrolagem do drop
+        with self.assertRaises(EngineError) as ctx:  # DEV-20261212-SL-76: o turno aplicado é passado, e a recusa diz isso
+            opt_in.run_reroll(self.reopen(), tid, "r1", rng=lambda s: 20)
+        self.assertEqual(ctx.exception.code, "REROLL_APPLIED")
         tid = self.propose()
         r = run_roll(self.reopen(), "1d20", purpose="drop", turn=tid, rng=lambda s: 4)
         self.assertIn("já foram usadas", r["line"])  # a cota de 1 do dia acabou: o aviso diz, sem o comando

@@ -795,6 +795,9 @@ def run_reroll(c: Campaign, turn: str, rid: str, rng=None) -> dict:
     from .checks import attach_roll
 
     data = c.load(turn_rel(c, turn))
+    if data.get("status") != "proposed":  # antes da cota, que contava a de hoje e enganava (DEV-20261212-SL-76, klein T000198)
+        raise EngineError("REROLL_APPLIED", f"{turn} já foi aplicado: a Sorte rerrola na hora, no turno aberto, e o dado de turno "
+                                            f"aplicado é passado (AGENTS §4); mudá-lo só por /retcon aprovado pelo autor")
     rolls = data.get("rolls") or []
     old = next((r for r in rolls if r.get("id") == rid), None)
     pc = c.meta.get("player_character")
