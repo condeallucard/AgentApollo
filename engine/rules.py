@@ -853,7 +853,8 @@ def oracle_misuse(u: Universe, question: str, why: str | None, names: set[str] =
                                       f"pessoa antes da cena (rules/social.json#npc_temperament.own_line; "
                                       f"rules/checks.json#oracle.intimate_note)")
     for rb in rules.get("ruled_by", []):  # o que o universo responde por tabela (leva 270, DEV-20261202-SL-30)
-        if hit := next((w for w in rb["words"] if re.search(rf"\b{re.escape(w)}\b", folded)), None):
+        # a pergunta perde o acento no fold; a palavra também (a 'pedra de essência' da leva 300 nunca casava; leva 305)
+        if hit := next((w for w in rb["words"] if re.search(rf"\b{re.escape(fold(w))}\b", folded)), None):
             return "ORACLE_IS_RULE", (f"'{hit}': {rb['what']} não é fato do oráculo: sai da tabela ({rb['rule']}). Ao oráculo vai "
                                       f"só o que a tabela não diz (a empresa existe? é listada?)")
     words, if_verb = set(rules.get("ability_words", [])), set(rules.get("ability_words_if_verb", []))

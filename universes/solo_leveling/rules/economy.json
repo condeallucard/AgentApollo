@@ -906,5 +906,47 @@
       "source": "varredura do Demiurgus na leva 270 (autor 02/12: 'faz o negócio de verdade, sem deixar o sistema raso'), escala do PC",
       "rule": "ação de guilda fechada (média ou pequena antes do IPO) não tem bolsa: o PC compra direto do dono, que vende pelo que quer (papel NPC, como #contracts.acoes); a posição entra como acao_crescimento no inventário com o value_copper pago e roda a tabela dela desde a semana seguinte. Vender de volta: só a quem queira comprar (papel NPC), ou na bolsa depois do IPO"
     }
+  },
+  "hiring": {
+    "source": "achado DEV-20261212-SL-74 (klein_orleans T000211: o Mestre perguntou ao oráculo se havia candidato de primeira linha numa vaga divulgada à Coreia por um S de fama global, NÃO excepcional e NÃO, mas; retcon no T000212, os finalistas e os testes no T000213); decisão do autor 2026-12-12 (pop-ups da leva 305: 'Pela faixa, 3 finalistas', 'Perícia da função, CD pelo cargo', a recusa 'Sempre'). rpg_adaptation: a obra não mostra processo seletivo",
+    "post": "a vaga que o PC, a empresa ou a guilda dele divulga é um post: engine reach --poster <quem posta> --rank E --origin <o lugar> --turn T (sem feito, o E da tabela; a fama de quem posta dá a base, rules/social.json#public_reach). O item vai ao _public com a faixa",
+    "pool": "quem se candidata existe sem oráculo (checks.json#oracle.ruled_by recusa a pergunta): a faixa do post dá o nível dos finalistas, e eles chegam no mesmo dia (o post vai na hora)",
+    "by_band": {
+      "bairro": {
+        "level": "competente",
+        "attribute": 14
+      },
+      "cidade": {
+        "level": "bom",
+        "attribute": 16
+      },
+      "nacional": {
+        "level": "primeira linha",
+        "attribute": [
+          18,
+          19
+        ]
+      },
+      "global": {
+        "level": "primeira linha",
+        "attribute": [
+          18,
+          19
+        ]
+      }
+    },
+    "by_band_note": "o atributo da função de cada finalista (o CAR do marketing, o INT da direção): a Lim Da-in (CAR 19) e o Kwon Tae-jun (CAR 18) da klein são primeira linha. Gente comum, não desperta: a régua é a de rules/attributes.json#scale_bands",
+    "finalists": 3,
+    "finalists_rule": "o Mestre cria os 3 finalistas com ficha (adultos, com o retrato de rules/narration.json#portrait e o atributo da função pela faixa); quem quer a vaga e por quê é do papel NPC",
+    "test": "cada finalista rola engine check <c> --actor <finalista> --skill <a perícia da função> --dc rule:economy#hiring.dc.<nível do cargo> --purpose 'seleção: <cargo>' --turn T; passa quem atinge a CD. A regra do PC ('só os melhores') é a CD do cargo. Ninguém passa: a vaga segue aberta, e o post de outro dia traz outros 3",
+    "dc": {
+      "operacional": 12,
+      "gerencia": 15,
+      "direcao": 18
+    },
+    "skills": "a perícia que a função usa: marketing, imprensa e vendas, persuasao; direção, gestão e finanças, conhecimento; recrutamento e segurança, intuicao; auditoria, investigacao",
+    "count": "3 finalistas: primeira linha (+4) contra direção 18 passa em 35% cada, ~73% de ao menos um apto; bom (+3) contra gerência 15, 45% cada, ~83%; competente (+2) contra operacional 12, 55% cada, ~91%",
+    "provisional": true,
+    "provisional_why": "os níveis por faixa e as CDs por cargo não têm fonte na obra: números do Demiurgus aprovados pelo autor, para rever depois de uma mesa"
   }
 }

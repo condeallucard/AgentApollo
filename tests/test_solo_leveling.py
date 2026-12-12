@@ -879,6 +879,22 @@ class SlTableTest(SandboxCase):
         self.assertNotIn("PLACE_LEFT_OPEN", codes({"op": "append", "file": "agent_state/world.json", "path": "scheduled",
                                                    "value": {"id": "SCH9", "event": {"location": "loc_portal_x"}}}))
 
+    def test_a_public_job_post_has_candidates_by_its_band(self):
+        """DEV-20261212-SL-74 (klein T000211: 'há candidatura de primeira linha?' ao oráculo numa vaga divulgada à Coreia por um
+        S de fama global; autor 12/12, 'Pela faixa, 3 finalistas', 'Perícia da função, CD pelo cargo', a recusa 'Sempre'): quem se
+        candidata sai da faixa do post, o oráculo recusa a pergunta e o teste lê a CD do cargo na regra."""
+        from engine.checks import resolve_dc
+
+        why = "a vaga saiu de um perfil com fama global"
+        for q in ("Entre as candidaturas à vaga de marketing há alguém de primeira linha?",
+                  "Chega um currículo bom para o Diretor Geral até as 13h?"):
+            self.assertEqual(R.oracle_misuse(self.c.universe, q, why)[0], "ORACLE_IS_RULE", q)
+        hiring = self.c.universe.rules("economy")["hiring"]
+        self.assertEqual((hiring["finalists"], hiring["by_band"]["nacional"]["attribute"]), (3, [18, 19]))
+        self.assertEqual(resolve_dc(self.c, "rule:economy#hiring.dc.direcao")[0], 18)
+        found = [e for e in lookup.index_entries("solo_leveling") if lookup.table_score(e, "abrir vaga e testar candidato") > 0]
+        self.assertTrue(any("rules/economy.json#hiring" in e["see"] for e in found), found)
+
     def test_the_tower_rolls_each_floor_and_its_guardians_have_a_sheet(self):
         """DEV-20261210-SL-65 (klein T000195–T000196; autor 11/12, '2d10+39, como o portal' e 'Quando o PC chega ao andar'): o
         lugar de andares nasce com a população de cada andar de massa rolada no turno; passar do andar do guardião pede a
@@ -943,6 +959,9 @@ class SlTableTest(SandboxCase):
         self.assertIn("24 h", self.c.universe.rules("economy")["crystals"]["buyers"]["who"])
         hit = R.oracle_misuse(self.c.universe, "O posto de compra de cristais atende de madrugada?", "a raide acaba tarde")
         self.assertEqual(hit[0], "ORACLE_IS_RULE")
+        # leva 305: a palavra com acento casa com a pergunta dobrada (a 'pedra de essência' da leva 300 nunca casava)
+        self.assertEqual(R.oracle_misuse(self.c.universe, "O posto compra pedra de essência à noite?", "a raide acaba tarde")[0],
+                         "ORACLE_IS_RULE")
         found = [e for e in lookup.index_entries("solo_leveling") if lookup.table_score(e, "vender cristal de madrugada") > 0]
         self.assertTrue(any("rules/economy.json#crystals.buyers" in e["see"] for e in found), found)
 

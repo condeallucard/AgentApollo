@@ -373,6 +373,21 @@
         ]
       },
       {
+        "source": "achado DEV-20261212-SL-74 (klein_orleans T000211: 'há candidatura de primeira linha à vaga?' a 70% e a 50% saiu NÃO numa vaga divulgada à Coreia por um S de fama global; retcon no T000212); decisão do autor 2026-12-12 (pop-up da leva 305, 'Sempre'). Medido nos 185 oráculos das mesas: 2 disparos, os dois do T000211",
+        "what": "quem se candidata a uma vaga que o PC divulga e o nível de quem vem",
+        "rule": "rules/economy.json#hiring",
+        "words": [
+          "candidato",
+          "candidatos",
+          "candidata",
+          "candidatas",
+          "candidatura",
+          "candidaturas",
+          "currículo",
+          "currículos"
+        ]
+      },
+      {
         "source": "achado DEV-20261203-SL-39 (klein_orleans T000136 e T000139: 'alguma guilda cobre o lance?' a 30% trouxe o Baek, que soube do lance pelo 'fora:' da gestão; o lote sem hora de fechar; a mesa decidiu a meia-noite); decisão do autor 2026-12-03 (leva 277): papel NPC aberto a quem tem a informação, leilão anônimo, fecha à meia-noite do primeiro lance. A obra não diz como o leilão de direitos fecha (rpg_adaptation). Medido nos 315 oráculos das mesas: 1 disparo, o certo (T000136)",
         "what": "se alguém cobre ou dá lance no leilão de direitos",
         "rule": "rules/portals.json#auction.who_wins (papel NPC, com o saber de quem dá o lance)",

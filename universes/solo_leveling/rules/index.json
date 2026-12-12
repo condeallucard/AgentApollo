@@ -301,6 +301,13 @@
         "rules/system.json#player_mana",
         "rules/system.json#summon_seed"
       ]
+    },
+    {
+      "when": "contratar, vaga, abrir vaga, divulgar vaga, candidato, candidatura, currículo, processo seletivo, entrevista de emprego, testar candidato, funcionário, diretor, gerente, marketing, só os melhores",
+      "see": [
+        "rules/economy.json#hiring",
+        "rules/social.json#public_reach"
+      ]
     }
   ]
 }
