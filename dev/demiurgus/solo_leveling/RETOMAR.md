@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 286-307 no main dos dois repos (SL-51 a SL-76, NR-01 e NR-02 fechados; 307: a rerrolagem de turno aplicado recusa REROLL_APPLIED). Nenhum achado do SL aberto. Pendente com a klein: o OOC das levas 294 e 296-307. Pendente com o autor: a max da arte de mana; se quiser rerrolagem retroativa, é decisão nova.
-- **Escrito em:** 2026-12-12 19:02 UTC
+- **Próximo passo:** Levas 286-308 no main dos dois repos (SL-51 a SL-77, NR-01 e NR-02 fechados; 308: reroll --de no meta.retcon pela cota do dia do dado; causa_antes_de_drama no perfil do autor). Nenhum achado do SL aberto. Pendente com a klein: o OOC das levas 294 e 296-308. Pendente com o autor: a max da arte de mana.
+- **Escrito em:** 2026-12-13 03:23 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
