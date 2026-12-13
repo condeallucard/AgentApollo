@@ -600,6 +600,43 @@ class OptInTest(UniverseMechanicsCase):
         r = run_roll(self.reopen(), "1d20", purpose="drop", turn=tid, rng=lambda s: 4)
         self.assertIn("já foram usadas", r["line"])  # a cota de 1 do dia acabou: o aviso diz, sem o comando
 
+    def test_the_authors_retcon_rerolls_a_past_die_on_that_days_quota(self):
+        """DEV-20261212-SL-77 (klein T000221): o autor aprovou o retcon da Sorte no drop do T000218, e não havia caminho; o
+        Mestre rolou um d20 novo e depois rerrolou esse. Agora: reroll --de no meta.retcon, pela cota do dia do dado."""
+        from engine import opt_in
+        from engine import turns as turns_mod
+        from engine.apply import apply_turn
+        from engine.checks import run_roll
+        old = self.propose()
+        for v in (10, 7):
+            run_roll(self.c, "1d20", purpose="drop da Matriarca", turn=old, rng=lambda s, v=v: v)
+        apply_turn(self.reopen(), old)
+        day = self.load("world/clock.json")["absolute_day"]
+        turns_mod.advance_time(self.reopen(), 1440)  # o dado fica de ontem
+        today = self.propose()  # a cota de hoje (1) acaba antes
+        run_roll(self.reopen(), "1d20", purpose="drop", turn=today, rng=lambda s: 3)
+        opt_in.run_reroll(self.reopen(), today, "r1", rng=lambda s: 5)
+        apply_turn(self.reopen(), today)
+        with self.assertRaises(EngineError) as ctx:
+            opt_in.run_reroll(self.reopen(), old, "r1")
+        self.assertIn(f"--de {old} --roll r1", str(ctx.exception))
+        plain = self.propose()
+        with self.assertRaises(EngineError) as ctx:
+            opt_in.run_reroll(self.reopen(), plain, "r1", de=old)
+        self.assertEqual(ctx.exception.code, "REROLL_RETCON")
+        turns_mod.discard_turn(self.reopen(), plain)
+        fix = self.propose(intent={"type": "meta.retcon"})
+        res = opt_in.run_reroll(self.reopen(), fix, "r1", rng=lambda s: 17, de=old)
+        self.assertEqual((res["roll"]["total"], res["roll"]["reroll_from"], res["roll"]["day"]), (17, old, day))
+        with self.assertRaises(EngineError) as ctx:
+            opt_in.run_reroll(self.reopen(), fix, "r1", de=old)
+        self.assertEqual(ctx.exception.code, "REROLL_TWICE")
+        apply_turn(self.reopen(), fix)  # o check_rerolls conta no dia do dado, não no de hoje
+        again = self.propose(intent={"type": "meta.retcon"})
+        with self.assertRaises(EngineError) as ctx:  # a cota de ontem (1) foi para o r1
+            opt_in.run_reroll(self.reopen(), again, "r2", de=old)
+        self.assertEqual(ctx.exception.code, "REROLL_LIMIT")
+
     def test_house_game_pays_the_net(self):
         """T-033: d100 ≤ 47 ganha o valor apostado; a operação do dinheiro é a do líquido, com aposta:<r>."""
         from engine import opt_in

@@ -788,8 +788,10 @@ def rerolls_per_day(c: Campaign, ch: dict | None) -> int:
     return int(got or 0)
 
 
-def run_reroll(c: Campaign, turn: str, rid: str, rng=None) -> dict:
-    """``reroll``: o PC rola de novo um dado dele no turno (a mesma fórmula, modo e CD); o primeiro fica no registro."""
+def run_reroll(c: Campaign, turn: str, rid: str, rng=None, de: str | None = None) -> dict:
+    """``reroll``: o PC rola de novo um dado dele no turno (a mesma fórmula, modo e CD); o primeiro fica no registro. Com
+    ``de``, o dado de um turno aplicado, por /retcon do autor: vai no turno meta.retcon aberto como errata (reroll_from) e
+    desconta a cota do dia em que o dado saiu (DEV-20261212-SL-77, autor 13/12)."""
     from . import rules as R
     from .apply import turn_rel
     from .checks import attach_roll
@@ -797,26 +799,39 @@ def run_reroll(c: Campaign, turn: str, rid: str, rng=None) -> dict:
     data = c.load(turn_rel(c, turn))
     if data.get("status") != "proposed":  # antes da cota, que contava a de hoje e enganava (DEV-20261212-SL-76, klein T000198)
         raise EngineError("REROLL_APPLIED", f"{turn} já foi aplicado: a Sorte rerrola na hora, no turno aberto, e o dado de turno "
-                                            f"aplicado é passado (AGENTS §4); mudá-lo só por /retcon aprovado pelo autor")
-    rolls = data.get("rolls") or []
+                                            f"aplicado é passado (AGENTS §4); mudá-lo só por /retcon aprovado pelo autor: num turno "
+                                            f"meta.retcon aberto, engine reroll <c> --turn <o retcon> --de {turn} --roll {rid}")
+    src, day = data, None
+    if de:
+        if not str((data.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
+            raise EngineError("REROLL_RETCON", f"--de {de}: a rerrolagem do passado vai num turno meta.retcon aberto, pelo /retcon do autor")
+        src = c.load(turn_rel(c, de))
+        if src.get("status") != "applied":
+            raise EngineError("REROLL_RETCON", f"{de} não está aplicado: rerrole nele mesmo (--turn {de}, sem --de)")
+        day = int((src.get("clock_before") or {}).get("absolute_day", -1))
+    rolls = src.get("rolls") or []
     old = next((r for r in rolls if r.get("id") == rid), None)
     pc = c.meta.get("player_character")
     if old is None:
         raise EngineError("REF", f"rolagem inexistente no turno: {rid}")
     if (old.get("actor") or (pc if pc_roll_purpose(c, str(old.get("purpose") or "")) else None)) != pc or not old.get("formula"):
         raise EngineError("REROLL_NOT_PC", f"{rid} não é dado do PC (a sorte mexe só no que é dele)")
-    if any(r.get("reroll_of") == rid for r in rolls):
+    if any(r.get("reroll_of") == rid and not r.get("reroll_from") for r in rolls) or (de and any(
+            r.get("reroll_from") == de and r.get("reroll_of") == rid for rel in c.listdir("turns")
+            if (t := c.load(rel, {})).get("status") in ("applied", "proposed") for r in t.get("rolls") or [])):
         raise EngineError("REROLL_TWICE", f"{rid} já foi rerrolada")
     if not (old.get("bet") or (old.get("dc") is not None and old.get("degree")) or pc_roll_purpose(c, str(old.get("purpose") or ""))) \
             or any(old.get(k) for k in REROLL_NEVER):
         raise EngineError("REROLL_KIND", f"{rid} não se rerrola: só o teste do PC com CD, a aposta e o dado de #rerolls_by_attribute.pc_purposes (nunca {', '.join(REROLL_NEVER)}: "
                                          f"o dado que já mexeu na ficha, no dano ou no que os outros sabem)")
-    per_day, used = rerolls_per_day(c, c.character(pc)), rerolls_used(c, turn, rolls)
+    per_day, used = rerolls_per_day(c, c.character(pc)), rerolls_used(c, turn, data.get("rolls") or [], day)
     if used + 1 > per_day:  # antes do dado: o apply recusaria o turno inteiro depois
         raise EngineError("REROLL_LIMIT", f"rerrolagem {used + 1} do dia, e a cota é {per_day} (rules/checks.json#rerolls_by_attribute)")
     res = dice_mod.roll(old["formula"], mode=old.get("mode", "normal"), rng=rng)
     rec = {k: v for k, v in old.items() if k not in ("id", "log_id", "dice", "kept", "total", "margin", "degree", "band")}
     rec.update({"dice": res["dice"], "kept": res["kept"], "total": res["total"], "reroll_of": rid, "source": "engine", "actor": pc})
+    if de:
+        rec.update(reroll_from=de, day=day)
     if old.get("dc") is not None:
         rec["margin"] = res["total"] - int(old["dc"])
         rec["degree"] = R.degree(c.universe, res["total"], int(old["dc"]), res["natural"], int(old.get("crit_from", 20)))
@@ -824,29 +839,32 @@ def run_reroll(c: Campaign, turn: str, rid: str, rng=None) -> dict:
         rec["bet"] = bet_result(c, old["bet"]["game"], int(old["bet"]["stake"]), res["kept"])
     log = dice_mod.append_log(c.root, {"expr": old["formula"], "mode": rec.get("mode", "normal"), "dice": res["dice"], "kept": res["kept"],
                                        "modifier": rec.get("modifier", 0), "total": res["total"], "source": "engine",
-                                       "purpose": f"rerrolagem de {rid}", "turn": turn, "actor": pc})
+                                       "purpose": f"rerrolagem de {(de + ' ') if de else ''}{rid}", "turn": turn, "actor": pc})
     rec["log_id"] = log["id"]
     attach_roll(c, turn, rec)
-    line = f"🍀 rerrolagem de {rid}: {old['formula']} = {res['dice']} → {res['total']}" + (f" · {rec['degree']}" if rec.get("degree") else "")
+    line = f"🍀 rerrolagem de {(de + ' ') if de else ''}{rid}: {old['formula']} = {res['dice']} → {res['total']}" + (f" · {rec['degree']}" if rec.get("degree") else "")
     return {"line": line, "roll": rec}
 
 
 REROLL_NEVER = ("death_save", "training", "initiative", "reach", "attack")
 
 
-def rerolls_used(c: Campaign, turn_id: str | None, rolls: list) -> int:
-    """As rerrolagens do dia: as dos turnos aplicados que começaram hoje e as deste turno."""
-    day = int(c.load("world/clock.json")["absolute_day"])
-    used = sum(1 for r in rolls or [] if r.get("reroll_of"))
+def rerolls_used(c: Campaign, turn_id: str | None, rolls: list, day: int | None = None) -> int:
+    """As rerrolagens do dia (hoje, sem ``day``): as dos turnos aplicados e as deste turno; a do retcon conta no dia do dado
+    (o campo day da errata)."""
+    today = int(c.load("world/clock.json")["absolute_day"])
+    day = today if day is None else day
+    used = sum(1 for r in rolls or [] if r.get("reroll_of") and r.get("day", today) == day)
     for rel in c.listdir("turns"):
         t = c.load(rel, {})
-        if t.get("status") == "applied" and t.get("turn") != turn_id                 and int((t.get("clock_before") or {}).get("absolute_day", -1)) == day:
-            used += sum(1 for r in t.get("rolls", []) or [] if r.get("reroll_of"))
+        if t.get("status") == "applied" and t.get("turn") != turn_id:
+            start = int((t.get("clock_before") or {}).get("absolute_day", -1))
+            used += sum(1 for r in t.get("rolls", []) or [] if r.get("reroll_of") and r.get("day", start) == day)
     return used
 
 
 def superseded(turn: dict) -> set[str]:
-    return {r.get("reroll_of") for r in turn.get("rolls", []) or [] if r.get("reroll_of")}
+    return {r.get("reroll_of") for r in turn.get("rolls", []) or [] if r.get("reroll_of") and not r.get("reroll_from")}
 
 
 def check_rerolls(c: Campaign, turn: dict, rep: Report) -> None:
@@ -856,13 +874,14 @@ def check_rerolls(c: Campaign, turn: dict, rep: Report) -> None:
         return
     pc_id = c.meta.get("player_character")
     per_day = rerolls_per_day(c, c.character(pc_id))
-    used = rerolls_used(c, turn.get("turn"), [])
+    used, today = {}, int(c.load("world/clock.json")["absolute_day"])
     for r in mine:
-        used += 1
+        d = r.get("day", today)
+        used[d] = used.get(d, rerolls_used(c, turn.get("turn"), [], d)) + 1
         if r.get("actor") != pc_id or any(r.get(k) for k in REROLL_NEVER):
             rep.error("REROLL_NOT_PC", f"rerrolagem de {r.get('reroll_of')} de quem não é o PC")
-        elif used > per_day:
-            rep.error("REROLL_LIMIT", f"rerrolagem {used} do dia, e a cota é {per_day} (rules/checks.json#rerolls_by_attribute)")
+        elif used[d] > per_day:
+            rep.error("REROLL_LIMIT", f"rerrolagem {used[d]} do dia, e a cota é {per_day} (rules/checks.json#rerolls_by_attribute)")
 
 
 # ---------------------------------------------------------------- T-033: jogo da casa

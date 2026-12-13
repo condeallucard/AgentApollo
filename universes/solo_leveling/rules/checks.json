@@ -78,6 +78,7 @@
     "provisional_why": "o D&D dá 3 por descanso longo ao talento; aqui o 3 fica no teto humano (26–30, o S), e só o Jogador passa disso, até 5 no teto do crítico. Numa campanha de 23 dias: 23 a 115 rerrolagens, conforme a faixa",
     "note": "a rerrolagem é do dado do PC, nunca do dado que já mexeu na ficha, no dano ou no que os outros sabem (engine REROLL_KIND); a cota zera por dia de jogo",
     "pc_purposes": ["drop", "caixa"],
+    "retcon": "o dado de um turno aplicado se rerrola só pelo /retcon do autor (DEV-20261212-SL-77, autor 2026-12-13): num turno meta.retcon aberto, engine reroll <c> --turn <o retcon> --de <turno do dado> --roll rN; desconta a cota do dia em que o dado saiu, uma vez por dado, e o novo valor fica no retcon como errata (reroll_from); o turno antigo não muda. Nunca um dado novo rolado no retcon no lugar dele",
     "pc_purposes_why": "o drop e a caixa do Sistema são rolagem do PC (#luck.uses.drop): o engine roll com essas palavras no --purpose grava o PC de dono, mostra a cota do dia e o engine reroll aceita (achado DEV-20261210-SL-67, klein T000198: o d20 12 do drop do 20º andar com SOR 87 e 4 rerrolagens sem uso recusou REROLL_NOT_PC)"
   },
   "threat_dc": {

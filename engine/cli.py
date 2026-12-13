@@ -703,7 +703,7 @@ def cmd_reroll(args) -> int:
     from . import opt_in
 
     c = Campaign.open(args.campaign)
-    res = opt_in.run_reroll(c, args.turn, args.roll)
+    res = opt_in.run_reroll(c, args.turn, args.roll, de=args.de)
     return _out(args, True, res, res["line"])
 
 
@@ -1226,6 +1226,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("campaign")
     sp.add_argument("--turn", required=True)
     sp.add_argument("--roll", required=True, help="o id da rolagem (r<n>)")
+    sp.add_argument("--de", help="o turno aplicado do dado, por /retcon do autor (--turn é o meta.retcon aberto; cota do dia do dado)")
     sp = add("bet", cmd_bet, "aposta contra a casa (rules/economy.json#house_games)")
     sp.add_argument("campaign")
     sp.add_argument("--actor", required=True)
