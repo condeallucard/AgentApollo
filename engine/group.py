@@ -1,0 +1,399 @@
+"""O grupo empresarial (só o universo com rules/company.json#group; achado DEV-20261216-SL-79): quem é dono de quanto, para a
+casa do PC e os rivais na mesma ficha (``capital`` da facção), as frentes fora da casa e a economia de cada país.
+
+O negócio grava em ``group_moves`` o que foi pedido, e o apply refaz a conta sobre o estado anterior. O ciclo da empresa
+(``company.plan``) chama ``cycle`` para o valor, o lucro e a jogada de cada rival.
+"""
+
+from __future__ import annotations
+
+import copy
+
+from .campaign import Campaign
+from .errors import EngineError, Report
+
+ECONOMY = "world/economy.json"
+PUBLIC, PARTNERS = "publico", "socios"
+
+
+def cfg(c: Campaign) -> dict:
+    return c.universe.optional_rules("company").get("group") or {}
+
+
+def _br(n) -> str:
+    return f"{int(n):,}".replace(",", ".")
+
+
+def _pct(x) -> str:
+    return f"{x:g}".replace(".", ",") + "%"
+
+
+def groups(c: Campaign) -> dict:
+    return {fid: f for fid, f in c.factions().items() if isinstance(f.get("capital"), dict)} if cfg(c) else {}
+
+
+def house(c: Campaign) -> str:
+    """A casa do PC: a facção que ele lidera com o bloco company."""
+    from .company import mine
+
+    found = list(mine(c))
+    if not found:
+        raise EngineError("GROUP", f"o PC não tem empresa gravada: {c.universe.optional_rules('company').get('record', 'sem rules/company.json')}")
+    return found[0]
+
+
+def mood_of(c: Campaign, country: str, day: int | None = None) -> str:
+    """Como anda a economia do país: o último momento gravado, enquanto dura; depois, o padrão."""
+    rule = cfg(c)["macro"]
+    rec = ((c.load(ECONOMY, {}) or {}).get("countries") or {}).get(country) or {}
+    today = c.today() if day is None else day
+    return rec["mood"] if rec and today < int(rec["since"]) + int(rule["days"]) else rule["default"]
+
+
+def levers(fac: dict, rule: dict) -> dict:
+    """O que as frentes da casa mudam no resto dela (rules/company.json#group.fronts.kinds.*.lever)."""
+    out: dict = {}
+    for k in (fac.get("company") or {}).get("fronts") or {}:
+        out.update(((rule.get("fronts") or {}).get("kinds") or {}).get(k, {}).get("lever") or {})
+    return out
+
+
+def stake_cost(value: int, old: float, new: float, premium: float) -> int:
+    """O preço de ir de old% a new%: o prêmio é da fatia inteira, e comprar aos poucos não o contorna."""
+    def full(p):
+        return value * p / 100 * (1 + premium * p / 100)
+    return round(full(new) - full(old))
+
+
+def _size(c: Campaign, fac: dict) -> str:
+    """O porte da casa do PC pela gente que está gravada."""
+    n = len(fac.get("members") or []) + sum(int(x) for x in ((fac.get("company") or {}).get("hunters") or {}).values())
+    return next(k for k, least in cfg(c)["size_by_people"].items() if n >= least)
+
+
+def _owners(c: Campaign, cap: dict) -> str:
+    def name(k):
+        return ((c.character(k) or {}).get("profile") or {}).get("name", k)
+    return ", ".join(f"{name(k)} {_pct(v)}" for k, v in sorted(cap["owners"].items(), key=lambda x: -x[1]))
+
+
+def _capital(c: Campaign, fid: str) -> dict:
+    fac = c.faction(fid)
+    if fac is None or not isinstance(fac.get("capital"), dict):
+        raise EngineError("GROUP", f"{fid} sem a ficha de capital: engine group {c.id} --abrir {fid} --porte <grande|media|pequena> --pais <loc>")
+    return copy.deepcopy(fac["capital"])
+
+
+class _Deal:
+    """As operações de um negócio, com a mesma razão, para o apply refazer e comparar."""
+
+    def __init__(self, c: Campaign, move: str, fid: str):
+        self.c, self.pc, self.why = c, c.meta.get("player_character"), f"grupo:{move}:{fid}"
+        self.ops, self.lines, self.asks = [], [], []
+
+    def op(self, kind, file, path, value) -> None:
+        self.ops.append({"by": "gm", "op": kind, "file": file, **({"path": path} if path else {}), "value": value, "reason": self.why})
+
+    def money(self, n: int) -> None:
+        have = int(((self.c.character(self.pc) or {}).get("money") or {}).get("copper", 0) or 0)
+        if have + n < 0:
+            raise EngineError("GROUP_FUNDS", f"custa {_br(-n)} e a bolsa tem {_br(have)}")
+        self.op("inc", self.c.character_path(self.pc), "money.copper", n)
+
+    def capital(self, fid: str, cap: dict) -> None:
+        cap["owners"] = {k: round(v, 4) for k, v in cap["owners"].items() if v > 0}
+        self.op("set", f"entities/factions/{fid}.json", "capital", cap)
+
+    def trumps(self, recs: list[dict]) -> None:
+        from .company import LEVERAGE
+
+        known = {x.get("id") for x in (self.c.load(LEVERAGE, {}) or {}).get("leverage") or []}
+        recs = [r for r in recs if r["id"] not in known]
+        if recs and not self.c.exists(LEVERAGE):
+            self.op("create", LEVERAGE, None, {"leverage": recs})
+        elif recs:
+            for r in recs:
+                self.op("append", LEVERAGE, "leverage", r)
+
+
+def _abrir(d: _Deal, fid: str, size: str | None = None, country: str | None = None, **_) -> None:
+    c, rule, fac = d.c, cfg(d.c), d.c.faction(fid)
+    if fac is None or fac.get("capital"):
+        raise EngineError("GROUP", f"{fid}: " + ("já tem a ficha de capital" if fac else "facção inexistente"))
+    own = fac.get("leader") == d.pc
+    size = _size(c, fac) if own else size
+    country = country or (fac.get("company") or {}).get("country")
+    if size not in rule["open_owners"] or not c.location(country or ""):
+        raise EngineError("GROUP", f"{fid}: porte {'|'.join(rule['open_owners'])} e --pais <loc> existente ({rule['record']})")
+    cap = {"value": int(c.universe.rules("economy")["investments"]["porte"][size]["value_copper"]), "listed": False, "country": country}
+    if own:  # a casa nasce inteira do PC, e o que ele já pôs nas frentes conta
+        cap["owners"] = {d.pc: 100}
+        cap["value"] += sum(int(f["capital"]) for f in ((fac.get("company") or {}).get("fronts") or {}).values())
+    else:
+        cap["owners"], cap["listed"] = {}, PUBLIC in rule["open_owners"][size]
+        for k, v in rule["open_owners"][size].items():
+            who = (fac.get("leader") or PARTNERS) if k == "leader" else k
+            cap["owners"][who] = cap["owners"].get(who, 0) + v
+    d.capital(fid, cap)
+    d.lines.append(f"🏛️ {fac.get('name', fid)}: vale {_br(cap['value'])}; donos: {_owners(c, cap)}")
+
+
+def _comprar(d: _Deal, fid: str, pct: float = 0, seller: str | None = None, **_) -> None:
+    c, rule, cap = d.c, cfg(d.c), _capital(d.c, fid)
+    seller = seller or (PUBLIC if cap["listed"] else PARTNERS)
+    have, old = cap["owners"].get(seller, 0), cap["owners"].get(d.pc, 0)
+    if pct <= 0 or pct > have or seller == d.pc:
+        raise EngineError("GROUP", f"{fid}: {seller} tem {_pct(have)}; donos: {_owners(c, cap)} (--de <dono>)")
+    premium = float(rule["premium"]) * float(levers(c.faction(house(c)), rule).get("premium", 1))
+    cost, name, won = stake_cost(cap["value"], old, old + pct, premium), c.faction(fid).get("name", fid), []
+    d.money(-cost)
+    cap["owners"][seller], cap["owners"][d.pc] = have - pct, old + pct
+    d.capital(fid, cap)
+    d.lines.append(f"🏛️ {name}: +{_pct(pct)} por {_br(cost)} (agora {_pct(old + pct)})")
+    if seller not in (PUBLIC, PARTNERS):
+        d.asks.append(seller)
+    for s in rule["steps"]:
+        if old < s["pct"] <= old + pct:
+            d.lines.append(f"   {_pct(s['pct'])}, {s['name']}: {s['gives']}")
+            if s.get("trump"):
+                won.append({"id": f"trunfo_{s['id']}_{fid}", "scale": s["trump"], "country": cap["country"], "source": f"{name} ({s['name']})",
+                            "gives": f"{name}: {s['favor']}", "since": c.today(), "status": "open"})
+    d.trumps(won)
+
+
+def _vender(d: _Deal, fid: str, pct: float = 0, buyer: str | None = None, **_) -> None:
+    c, cap = d.c, _capital(d.c, fid)
+    have, buyer = cap["owners"].get(d.pc, 0), buyer or PUBLIC
+    if pct <= 0 or pct > have or buyer == d.pc or (not cap["listed"] if buyer == PUBLIC else not c.character(buyer)):
+        raise EngineError("GROUP", f"{fid}: o PC tem {_pct(have)}; capital fechado só se vende a quem tem ficha (--para npc_x)")
+    got = round(cap["value"] * pct / 100)
+    d.money(got)
+    cap["owners"][d.pc], cap["owners"][buyer] = have - pct, cap["owners"].get(buyer, 0) + pct
+    d.capital(fid, cap)
+    d.lines.append(f"🏛️ vendeu {_pct(pct)} por {_br(got)} (fica com {_pct(have - pct)})")
+    if buyer != PUBLIC:
+        d.asks.append(buyer)
+
+
+def _ipo(d: _Deal, fid: str, pct: float = 0, **_) -> None:
+    c, rule, cap = d.c, cfg(d.c)["ipo"], _capital(d.c, fid)
+    if cap["listed"] or not 0 < pct <= rule["max_pct"] or cap["value"] < rule["min_value"] or cap["owners"].get(d.pc, 0) <= pct:
+        raise EngineError("GROUP", f"o IPO é da casa fechada que vale {_br(rule['min_value'])} ou mais (vale {_br(cap['value'])}), até "
+                                   f"{_pct(rule['max_pct'])}, uma vez")
+    got = round(cap["value"] * pct / 100)
+    d.money(got)
+    cap["owners"][d.pc] -= pct
+    cap["owners"][PUBLIC] = pct
+    cap.update(listed=True, ipo_day=c.today())
+    d.capital(fid, cap)
+    d.lines.append(f"🔔 {c.faction(fid).get('name', fid)} na bolsa: {_pct(pct)} por {_br(got)}; o PC fica com {_pct(cap['owners'][d.pc])}")
+
+
+def _investidor(d: _Deal, fid: str, pct: float = 0, investor: str | None = None, demand: str | None = None, **_) -> None:
+    c, rule, cap = d.c, cfg(d.c)["investor"], _capital(d.c, fid)
+    left = cap["owners"].get(d.pc, 0) - pct
+    if not c.character(investor or "") or investor == d.pc or pct <= 0 or left < rule["keep_pct"] or len((demand or "").split()) < 4:
+        raise EngineError("GROUP", f"--investidor npc_x --pct N --exige \"<o que ele quer em troca>\", e o PC fica com ao menos "
+                                   f"{_pct(rule['keep_pct'])} ({rule['rule']})")
+    got = round(cap["value"] * pct / 100)
+    d.money(got)
+    cap["owners"][d.pc], cap["owners"][investor] = left, cap["owners"].get(investor, 0) + pct
+    cap.setdefault("demands", []).append({"npc": investor, "wants": demand, "since": c.today(), "status": "open"})
+    d.capital(fid, cap)
+    d.asks.append(investor)
+    d.lines.append(f"🤝 {investor} põe {_br(got)} por {_pct(pct)} e exige: {demand}")
+
+
+def _frente(d: _Deal, fid: str, kind: str | None = None, amount: int = 0, country: str | None = None, **_) -> None:
+    c, rule, fac = d.c, cfg(d.c)["fronts"], d.c.faction(fid)
+    fronts = copy.deepcopy(fac["company"].get("fronts") or {})
+    if kind not in rule["kinds"] or amount < (1 if kind in fronts else rule["min_capital"]):
+        raise EngineError("GROUP", f"frente: {'|'.join(rule['kinds'])}, com ao menos {_br(rule['min_capital'])} para abrir (--capital)")
+    where = country or (fronts.get(kind) or {}).get("country") or fac["company"]["country"]
+    if not c.location(where):
+        raise EngineError("GROUP", f"--pais {where} não existe no mundo")
+    d.money(-amount)
+    fronts[kind] = {"capital": int((fronts.get(kind) or {}).get("capital", 0)) + amount, "country": where}
+    d.op("set", f"entities/factions/{fid}.json", "company.fronts", fronts)
+    if fac.get("capital"):
+        cap = _capital(c, fid)
+        cap["value"] += amount
+        d.capital(fid, cap)
+    d.lines.append(f"🏗️ {kind} em {c.location(where).get('name', where)}: capital {_br(fronts[kind]['capital'])}. {rule['kinds'][kind]['what']}. "
+                   f"Dê um responsável: a tarefa {rule['form']}")
+
+
+def _economia(d: _Deal, fid: str, mood: str | None = None, cause: str | None = None, **_) -> None:
+    c, rule = d.c, cfg(d.c)["macro"]
+    known = {f.get("id") for f in (c.load("world/facts.json", {}) or {}).get("facts") or []}
+    known |= {e.get("id") for rel in c.listdir("events") for e in c.load(rel).get("events") or []}
+    if not c.location(fid) or mood not in rule["moods"] or cause not in known:
+        raise EngineError("GROUP", f"--economia <loc do país> --momento {'|'.join(rule['moods'])} --causa <E#### ou F#### gravado> ({rule['rule']})")
+    rec = {"mood": mood, "since": c.today(), "cause": cause}
+    if c.exists(ECONOMY):
+        d.op("set", ECONOMY, f"countries.{fid}", rec)
+    else:
+        d.op("create", ECONOMY, None, {"countries": {fid: rec}})
+    d.lines.append(f"🌐 {c.location(fid).get('name', fid)}: {mood} por {rule['days']} dias ({cause})")
+
+
+MOVES = {"abrir": _abrir, "comprar": _comprar, "vender": _vender, "ipo": _ipo, "investidor": _investidor, "frente": _frente, "economia": _economia}
+
+
+def deal(c: Campaign, move: str, args: dict) -> _Deal:
+    d = _Deal(c, move, args["fid"])
+    MOVES[move](d, **args)
+    return d
+
+
+def run(c: Campaign, move: str, args: dict, tid: str) -> dict:
+    """``engine group … --turn``: calcula, anexa o registro e as operações ao turno proposto."""
+    from .apply_base import turn_rel
+
+    rel = turn_rel(c, tid)
+    turn = c.load_copy(rel)
+    if turn.get("status") != "proposed" or not cfg(c):
+        raise EngineError("GROUP", f"{tid} não é turno proposto, ou este universo não tem rules/company.json#group")
+    args = {k: v for k, v in args.items() if v is not None}
+    d = deal(c, move, args)
+    turn.setdefault("group_moves", []).append({"move": move, **args})
+    turn.setdefault("state_changes", []).extend(d.ops)
+    c.write_now(rel, turn)
+    if d.asks:
+        d.lines.append(f"   pede a decisão de {', '.join(d.asks)} neste turno (npc_decisions), pelo que essa pessoa quer e sabe")
+    return {"lines": d.lines}
+
+
+def check(c: Campaign, turn: dict, rep: Report) -> None:
+    """apply, antes das operações: refaz cada negócio, recusa capital mexido à mão e o dono que vendeu sem decidir."""
+    if not cfg(c):
+        return
+    want, seen, deciders = [], set(), {x.get("npc") for x in turn.get("npc_decisions") or [] if isinstance(x, dict)}
+    for rec in turn.get("group_moves") or []:
+        args = {k: v for k, v in rec.items() if k != "move"}
+        if args.get("fid") in seen or turn.get("company_cycles"):
+            rep.error("GROUP_MOVE", f"{args.get('fid')}: um negócio por empresa no turno, e nunca no turno que fecha o ciclo: aplique um e abra outro")
+        seen.add(args.get("fid"))
+        try:
+            d = deal(c, rec.get("move"), args)
+        except (EngineError, KeyError, TypeError) as exc:
+            rep.error("GROUP_MOVE", f"{rec}: {getattr(exc, 'message', exc)}")
+            continue
+        want += d.ops
+        for who in set(d.asks) - deciders:
+            rep.error("GROUP_DECISION", f"{who} vende, compra ou investe por decisão própria: grave a npc_decision (o que quer, o que sabe) neste turno")
+
+    def key(o):
+        return str([o.get(k) for k in ("op", "file", "path", "value", "reason")])
+    ops = turn.get("state_changes") or []
+    if sorted(key(o) for o in ops if str(o.get("reason") or "").startswith("grupo:")) != sorted(map(key, want)):
+        rep.error("GROUP_MOVE", "operação com reason grupo:… só sai do engine group, sem mudança à mão")
+    for o in ops:
+        path, file = str(o.get("path") or ""), str(o.get("file") or "")
+        hand = file == ECONOMY or (file.startswith("entities/factions/") and (path.split(".")[0] == "capital" or path.startswith("company.fronts")))
+        demand = path.startswith("capital.demands[") and path.endswith(".status")  # cumprir ou romper a exigência é da mesa
+        if hand and not demand and not str(o.get("reason") or "").startswith(("grupo:", "empresa:", "retcon:")):
+            rep.error("GROUP_HAND", f"{file} {path}: dono, valor, frente e economia só mudam pelo engine group (rules/company.json#group)")
+
+
+def problems(c: Campaign, fac: dict) -> list[str]:
+    cap = fac.get("capital")
+    if not cfg(c) or cap is None:
+        return []
+    owners = cap.get("owners") if isinstance(cap, dict) else None
+    if not isinstance(owners, dict) or abs(sum(owners.values()) - 100) > 0.01 or not isinstance(cap.get("value"), int) or cap["value"] <= 0 \
+            or not c.location(cap.get("country") or ""):
+        return [f"capital pede value, country e owners que somem 100: {cfg(c)['record']}"]
+    return []
+
+
+def front_work(b, s: dict, degree: str, day: int) -> str:
+    """A tarefa 'frente' do ciclo: o lucro sobre o capital, com a economia do país dela."""
+    rule, kind = b.rule["group"], s["task"]["id"]
+    front = b.comp["fronts"][kind]
+    mood = mood_of(b.c, front["country"], day)
+    pct = rule["fronts"]["by_degree"][degree] + rule["macro"]["moods"][mood]["front_pct"]
+    pct = max(0, pct) if b.levers.get("floor") else pct
+    gain = round(front["capital"] * pct / 100)
+    b.net += gain
+    b.front_gain += gain
+    return f"frente {kind}: {'+' if gain >= 0 else '−'}{_br(abs(gain))} ({pct:+d}% do capital; economia: {mood})"
+
+
+def _rival(b, fid: str, rng, day: int, called: bool) -> tuple[int, str, bool]:
+    """A jogada do rival no ciclo, pelo dado: (o que muda no valor, a frase, se procurou o PC)."""
+    table, c = b.rule["group"]["rivals"]["table"], b.c
+    face = rng(6)
+    move = next(x for x in table if face in x["faces"])
+    if move["id"] == "compra":
+        target = next((k for k, v in sorted(b.capital.items()) if k not in (fid, b.fid) and v["owners"].get(PUBLIC, 0) >= move["pct"]), None)
+        if not target:
+            return 0, "", called
+        own = b.capital[target]["owners"]
+        own[PUBLIC], own[fid] = own[PUBLIC] - move["pct"], own.get(fid, 0) + move["pct"]
+        return move["value_pct"], f"; comprou {_pct(move['pct'])} de {c.faction(target).get('name', target)}", called
+    if move["id"] == "procura":
+        if called:
+            return 0, "", called
+        b.due.append((day, f"{c.faction(fid).get('name', fid)}: {move['says']}"))
+        return 0, "; quer conversar com o PC", True
+    return move["value_pct"], f"; {move['says']}", called
+
+
+def cycle(b, day: int) -> None:
+    """O fim do ciclo: o valor de cada empresa, o que o PC recebe como dono e a jogada de cada rival."""
+    c, rule, pc, called = b.c, b.rule.get("group") or {}, b.c.meta.get("player_character"), False
+    for fid in sorted(b.capital):
+        cap, rng, name = b.capital[fid], b.seed(day, "grupo", fid), c.faction(fid).get("name", fid)
+        mine, note = cap["owners"].get(pc, 0), ""
+        pct = rule["macro"]["moods"][mood_of(c, cap["country"], day)]["value_pct"] + rule["drift"][rng(len(rule["drift"])) - 1]
+        if "ipo_day" in cap:  # o primeiro ciclo na bolsa tem a tabela dele
+            face, table = rng(20), c.universe.rules("economy")["investments"]["ipo"]["first_week_table"]
+            pct = next(x["change_pct"] for x in table if x["range"][0] <= face <= x["range"][1])
+            del cap["ipo_day"]
+            note = " na estreia"
+        if fid == b.fid:
+            cap["value"] += int(rule["fronts"]["value_mult"]) * b.front_gain
+        elif mine < rule["control_pct"]:  # a controlada segue o PC; o rival com dono próprio joga
+            extra, note, called = _rival(b, fid, rng, day, called)
+            pct += extra
+        cap["value"] = max(1, round(cap["value"] * (1 + pct / 100)))
+        line = f"   📈 {name}: {pct:+d}%{note} (vale {_br(cap['value'])})"
+        if fid != b.fid and mine >= rule["steps"][0]["pct"]:
+            gain = round(cap["value"] * mine / 100 * rule["dividend_pct"]["control" if mine >= rule["control_pct"] else "holder"] / 100)
+            b.net += gain
+            line += f"; o PC recebe {_br(gain)} pelos {_pct(mine)}"
+            if mine >= rule["control_pct"]:
+                b.reopen.append(f"trunfo_controle_{fid}")
+        b.lines.append(line)
+        b.lines += [f"   🤝 {x['npc']} ainda espera: {x['wants']}" for x in cap.get("demands") or []
+                    if x.get("status") == "open" and day - int(x["since"]) >= int(rule["investor"]["patience_days"])]
+    b.front_gain = 0
+
+
+def news(c: Campaign, since: int) -> list[str]:
+    """Os acontecimentos grandes desde o último ciclo podem mudar a economia de um país, e quem diz é o Mestre."""
+    rule = cfg(c)["macro"]
+    used = {x.get("cause") for x in ((c.load(ECONOMY, {}) or {}).get("countries") or {}).values()}
+    big = [e for rel in c.listdir("events") for e in c.load(rel).get("events") or []
+           if int(e.get("day") or 0) >= since and int(e.get("importance") or 0) >= rule["importance"] and e.get("id") not in used]
+    return [f"   🌐 mexeu na economia de algum país? {e['id']}: {str(e.get('summary'))[:90]} (engine group {c.id} --economia)" for e in big[-2:]]
+
+
+def text(c: Campaign) -> str:
+    rule, pc, out = cfg(c), c.meta.get("player_character"), []
+    if not rule:
+        return "este universo não tem rules/company.json#group"
+    for fid, f in groups(c).items():
+        cap = f["capital"]
+        mine = cap["owners"].get(pc, 0)
+        step = next((s for s in rule["steps"] if s["pct"] > mine), None)
+        out.append(f"🏛️ {f.get('name', fid)} ({fid}) · vale {_br(cap['value'])} · {'na bolsa' if cap['listed'] else 'capital fechado'} · "
+                   f"{c.location(cap['country']).get('name')}, economia: {mood_of(c, cap['country'])} · donos: {_owners(c, cap)}")
+        if step and f.get("leader") != pc:
+            out.append(f"   {_pct(step['pct'])} ({step['name']}: {step['gives']}) custa {_br(stake_cost(cap['value'], mine, step['pct'], rule['premium']))}")
+    closed = [fid for fid, f in c.factions().items() if not f.get("capital") and f.get("kind") in rule["kinds"]]
+    if closed:
+        out.append(f"   sem ficha de capital: {', '.join(closed)} (--abrir <fac> --porte grande|media|pequena --pais <loc>)")
+    out.append("   frentes: " + " · ".join(f"{k} ({v['what']})" for k, v in rule["fronts"]["kinds"].items()))
+    return "\n".join(out)

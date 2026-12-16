@@ -693,6 +693,25 @@ def cmd_company(args) -> int:
     return _out(args, True, got, "\n".join(got["lines"]))
 
 
+def cmd_group(args) -> int:
+    from . import group
+
+    c = Campaign.open(args.campaign)
+    given = {"abrir": args.abrir, "comprar": args.comprar, "vender": args.vender, "ipo": args.ipo, "investidor": args.investidor,
+             "frente": args.frente, "economia": args.economia}
+    moves = [k for k, v in given.items() if v]
+    if not moves:
+        return _out(args, True, {fid: f["capital"] for fid, f in group.groups(c).items()}, group.text(c))
+    if len(moves) > 1 or not args.turn:
+        raise EngineError("BAD_ARGS", "um negócio por vez, com --turn T")
+    move = moves[0]
+    fid = given[move] if move in ("abrir", "comprar", "vender", "economia") else group.house(c)
+    got = group.run(c, move, {"fid": fid, "pct": args.pct, "size": args.porte, "country": args.pais, "seller": args.de, "buyer": args.para,
+                              "investor": args.investidor, "demand": args.exige, "kind": args.frente, "amount": args.capital,
+                              "mood": args.momento, "cause": args.causa}, args.turn)
+    return _out(args, True, got, "\n".join(got["lines"]))
+
+
 def cmd_fame(args) -> int:
     from . import domain
 
@@ -1248,6 +1267,20 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("faction", nargs="?")
     sp.add_argument("--cycle", action="store_true", help="rola a equipe, paga a folha e grava o que cada um entregou")
     sp.add_argument("--turn", help="com --cycle: o turno proposto que leva o registro e as operações")
+    sp = add("group", cmd_group, "donos, frentes e a economia dos países; cada opção grava um negócio (rules/company.json#group)")
+    sp.add_argument("campaign")
+    sp.add_argument("--abrir", metavar="FAC", help="cria a ficha de capital (--porte, --pais)")
+    sp.add_argument("--porte", choices=["grande", "media", "pequena"])
+    sp.add_argument("--comprar", metavar="FAC", help="compra --pct da empresa (--de o dono; padrão: a bolsa ou os sócios)")
+    sp.add_argument("--vender", metavar="FAC", help="vende --pct (--para npc_x; padrão: a bolsa)")
+    sp.add_argument("--ipo", action="store_true", help="a casa do PC vai à bolsa com --pct")
+    sp.add_argument("--investidor", metavar="NPC", help="quem entra com dinheiro por --pct, e o que --exige")
+    sp.add_argument("--frente", help="abre ou aumenta uma frente com --capital")
+    sp.add_argument("--economia", metavar="LOC", help="o momento de um país: --momento e --causa")
+    for opt in ("--de", "--para", "--exige", "--pais", "--momento", "--causa", "--turn"):
+        sp.add_argument(opt)
+    sp.add_argument("--pct", type=float)
+    sp.add_argument("--capital", type=int)
     sp = add("fame", cmd_fame, "fama por região (SM §28)")
     sp.add_argument("campaign")
 

@@ -155,8 +155,8 @@
    "risco": "virar o rpg-domain inteiro com estação",
    "contra": "o domínio do MT fecha por estação; no instantaneo, por semana",
    "condicao": "tipo de domínio 'empresa' declarado pelo universo; ciclo pelo world_pace (semana); decisões pelo T-001",
-   "estado": "proposta",
-   "decisao": null,
+   "estado": "feito",
+   "decisao": "autor 2026-12-16 (pop-ups da leva 310): ciclo de 3 dias em rules/company.json, no lugar do domínio por estação; feito nas levas 310 a 314",
    "inerte_no_mt": "nenhuma linha nas regras do MT nem do Naruto e nenhum aviso nas mesas deles; só liga com os dados de universes/solo_leveling",
    "testes": {
     "dois_mundos": "o domínio é genérico; o tipo novo só nasce se o universo o declara",
@@ -986,7 +986,9 @@
   {
    "id": "P-SL-07",
    "tema": "Domínio de empresa (T-007)",
-   "recomendacao": "esperar a medida do T-003 do Naruto (domínio em ciclo curto)"
+   "recomendacao": "esperar a medida do T-003 do Naruto (domínio em ciclo curto)",
+   "estado": "feito",
+   "decisao": "autor 2026-12-16: rules/company.json (levas 310 a 314)"
   },
   {
    "id": "P-SL-08",

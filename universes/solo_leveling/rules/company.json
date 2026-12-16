@@ -55,6 +55,7 @@
       "losses": "1d3",
       "losses_rule": "a falha crítica fere ou mata caçadores da guilda: saem da conta, e a família espera notícia"
     },
+    "frente": {"form": "{\"kind\": \"frente\", \"id\": \"<construtora|emissora|energia|equipamento|banco>\"}", "what": "toca uma frente do grupo (#group.fronts): o lucro do ciclo sobre o capital dela"},
     "projeto": {"form": "{\"kind\": \"projeto\", \"id\": \"<id do projeto>\"}", "what": "toca um projeto (#projects)", "parts": {"critical_failure": 0, "failure": 1, "success": 2, "critical_success": 3}}
   },
   "projects": {
@@ -86,6 +87,68 @@
       "mundo": "um órgão internacional ou dois países se mexem juntos por ele"
     },
     "spend": "o jogador cobra: op set world/leverage.json leverage[id=<id>].status spent, com reason 'trunfo: <o que mudou no mundo>', e no mesmo turno o que mudou entra no estado (fato, lei, licença, agendado). Quem deve cumpre: o trunfo não rola. O mundo reage depois"
+  },
+  "group": {
+    "source": "decisões do autor 2026-12-16 (pop-ups da leva 310: 'guildas que são empresas… IPO', 'investidores', 'Economia Macro', 'expandir minha empresa para além da guilda', 'o mestre às vezes coloca só para fazer pirraça'). Na obra as guildas grandes são empresas, e não há número de ação nem de fatia",
+    "provisional": true,
+    "provisional_why": "os degraus de dono seguem o comum das sociedades abertas (um terço trava, metade manda); prêmio, lucro e jogadas contados em 7 ciclos (23 dias), para rever depois de uma mesa",
+    "record": "a mesma ficha para a casa do PC e para os rivais, em qualquer país: entities/factions/<fac>.json capital {value, listed, country, owners: {<id>: pct}}. Nasce por engine group <c> --abrir <fac> --porte <grande|media|pequena> --pais <loc> --turn T (o porte: rules/economy.json#investments.porte; o da casa do PC sai da gente que ela tem). Menos de 5% de uma empresa é carteira (rules/economy.json#investments.pieces), não dono",
+    "kinds": ["guilda", "empresa"],
+    "size_by_people": {"grande": 50, "media": 10, "pequena": 0},
+    "open_owners": {"grande": {"leader": 35, "socios": 20, "publico": 45}, "media": {"leader": 70, "socios": 30}, "pequena": {"leader": 100}},
+    "premium": 0.6,
+    "premium_rule": "a fatia de p% custa valor × p% × (1 + p% × 0,6), contada sobre a fatia inteira: 5% sai quase pelo preço, 51% sai 31% mais caro. Da bolsa e dos sócios compra-se na hora; do dono com nome, só se ele decidir vender (npc_decisions)",
+    "control_pct": 51,
+    "steps": [
+      {"id": "dividendo", "pct": 5, "name": "dividendo", "gives": "recebe a cada ciclo"},
+      {"id": "conselho", "pct": 20, "name": "conselho", "gives": "uma cadeira: vê as contas e os planos, e a diretoria lhe deve um favor", "trump": "cidade", "favor": "a diretoria faz por ele algo do tamanho de uma cidade"},
+      {"id": "veto", "pct": 34, "name": "veto", "gives": "nada grande passa sem ele, e isso vale um favor do tamanho do país", "trump": "pais", "favor": "para ter o voto dele, a empresa move o que for preciso no país"},
+      {"id": "controle", "pct": 51, "name": "controle", "gives": "a empresa é dele: recebe o triplo, e o trunfo dela volta a cada ciclo", "trump": "pais", "favor": "as equipes, os contatos e o nome dela trabalham para ele uma vez por ciclo"}
+    ],
+    "dividend_pct": {"holder": 0.5, "control": 1.5},
+    "drift": [-2, -1, 0, 0, 1, 2],
+    "ipo": {"max_pct": 30, "min_value": 50000000000, "rule": "engine group <c> --ipo --pct N --turn T: a casa do PC que vale o porte médio vende até 30% na bolsa e recebe na hora; o primeiro ciclo rola a rules/economy.json#investments.ipo.first_week_table"},
+    "investor": {"keep_pct": 51, "patience_days": 6, "rule": "investidor é NPC com ficha, dinheiro que se explique, motivo e uma exigência gravada. O dinheiro entra na hora; a exigência esquecida volta no ciclo, e a cumprida fecha por op set capital.demands[npc=npc_x].status done"},
+    "fronts": {
+      "how": "engine group <c> --frente <qual> --capital <won> --pais <loc> --turn T abre ou aumenta; um funcionário a toca (#tasks.frente). Sem responsável, não rende nem perde",
+      "form": "{\"kind\": \"frente\", \"id\": \"<qual>\"}",
+      "min_capital": 10000000000,
+      "by_degree": {"critical_failure": -2, "failure": 1, "success": 3, "critical_success": 5},
+      "value_mult": 2,
+      "value_rule": "o capital posto entra no valor da casa, e o lucro de frente sobe o valor em dobro",
+      "kinds": {
+        "construtora": {"what": "ergue o que a casa projeta: projeto custa 20% menos por ciclo", "lever": {"project_cost": 0.8}},
+        "emissora": {"what": "TV e portal próprios: campanha pela metade do preço", "lever": {"campaign_cost": 0.5}},
+        "energia": {"what": "conta de luz todo mundo paga: frente nenhuma da casa fecha ciclo no prejuízo", "lever": {"floor": true}},
+        "equipamento": {"what": "arma e armadura para a casa: a raide sem o PC sai com um quarto a menos de gente", "lever": {"team": 0.75}},
+        "banco": {"what": "crédito próprio: o prêmio para comprar empresa cai pela metade", "lever": {"premium": 0.5}}
+      }
+    },
+    "macro": {
+      "rule": "a economia de cada país tem um momento, e ele só muda por acontecimento gravado (E#### ou F####): ruptura grande, guerra, eleição, o fim de uma ameaça, obra do próprio PC. Sem causa, fica estável; passados os dias, volta ao estável sozinha. O PC pode perder dinheiro com isso, e a página diz por quê. engine group <c> --economia <loc> --momento <qual> --causa <id> --turn T",
+      "default": "estavel",
+      "days": 12,
+      "importance": 8,
+      "moods": {
+        "alta": {"value_pct": 3, "front_pct": 1},
+        "estavel": {"value_pct": 1, "front_pct": 0},
+        "aperto": {"value_pct": -3, "front_pct": -1},
+        "crise": {"value_pct": -8, "front_pct": -3}
+      },
+      "wallet": "a carteira (rules/economy.json#investments.pieces) daquele país soma no d20 da semana: alta +2, aperto −2, crise −4",
+      "never": "pedra de essência, cristal de mana, material, preço de lote ou qualquer coisa que sai de portal: a economia não mexe neles, nunca (autor 2026-12-16)"
+    },
+    "rivals": {
+      "rule": "cada rival com ficha de capital faz uma jogada por ciclo, pelo dado, sem o PC precisar provocar",
+      "never": "jogada que tira do PC: lote, caçador, funcionário, contrato, cliente ou ação da casa dele. Rival que se mexe contra ele só com motivo gravado, e é cena, nunca esta tabela",
+      "table": [
+        {"id": "tropeco", "faces": [1], "value_pct": -4, "says": "tropeçou, e está mais barata"},
+        {"id": "cresce", "faces": [2, 3], "value_pct": 2, "says": "fechou um contrato bom"},
+        {"id": "frente", "faces": [4], "value_pct": 3, "says": "abriu um negócio novo"},
+        {"id": "compra", "faces": [5], "value_pct": 1, "pct": 3},
+        {"id": "procura", "faces": [6], "says": "quer conversar com o PC: sociedade, parceria ou vender um pedaço pelo preço cheio. É proposta, nunca cobrança nem ameaça"}
+      ]
+    }
   },
   "arrivals": {"what": "quem chega por fama ou crítico fica no recap como devido até a cena ou a linha que o recebe (--fulfills). Chega à mesa do funcionário do cargo, nunca interrompe a cena do PC"}
 }

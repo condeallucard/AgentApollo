@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 import math
 
+from . import group
 from .campaign import Campaign
 from .errors import EngineError, Report
 from .opt_in import _roll, seeded
@@ -57,7 +58,7 @@ def task_problem(c: Campaign, comp: dict, task) -> str | None:
     rule = rules(c)["tasks"]
     if task is None:
         return None
-    kinds = ("campanha", "recrutar", "raide", "projeto")
+    kinds = ("campanha", "recrutar", "raide", "projeto", "frente")
     kind = task.get("kind") if isinstance(task, dict) else None
     if kind not in kinds:
         return f"a tarefa é uma destas: {' · '.join(rule[k]['form'] for k in kinds)}"
@@ -65,6 +66,8 @@ def task_problem(c: Campaign, comp: dict, task) -> str | None:
         return f"campanha sem o país: {rule['campanha']['form']}"
     if kind == "raide" and task.get("rank") not in rule["raide"]["min_team"]:
         return f"raide de rank {'|'.join(rule['raide']['min_team'])}: {rule['raide']['form']}"
+    if kind == "frente" and task.get("id") not in (comp.get("fronts") or {}):
+        return f"a frente '{task.get('id')}' não está aberta (rules/company.json#group.fronts.how)"
     if kind == "projeto" and not any(p.get("id") == task.get("id") for p in comp.get("projects") or []):
         return f"o projeto '{task.get('id')}' não está em company.projects"
     return None
@@ -94,7 +97,7 @@ def problems(c: Campaign, fac: dict) -> list[str]:
         if note := task_problem(c, comp, s.get("task")):
             out.append(f"{who}: {note}")
         elif (pid := (s.get("task") or {}).get("id")) in taken:
-            out.append(f"{pid}: um responsável por projeto")
+            out.append(f"{pid}: um responsável por projeto ou frente")
         elif pid:
             taken.add(pid)
     kinds, scales = rule["projects"]["returns"], rule["projects"]["scales"]
@@ -113,6 +116,11 @@ def cycles_due(c: Campaign, fac: dict, day: int | None = None) -> int:
         return 0
     today = int(c.today() if day is None else day)
     return max(0, (today - int((comp.get("cycle") or {}).get("last", today))) // int(rules(c)["cycle"]["days"]))
+
+
+def team_need(c: Campaign, comp: dict, rank: str) -> int:
+    """Quantos a raide da casa pede (a frente de equipamento corta um quarto)."""
+    return math.ceil(int(rules(c)["tasks"]["raide"]["min_team"][rank]) * float(group.levers({"company": comp}, group.cfg(c)).get("team", 1)))
 
 
 def team_for(c: Campaign, fac: dict, hunters: dict, rank: str) -> tuple[int, bool]:
@@ -157,6 +165,8 @@ class _Books:
         self.regions = (c.load("world/fame.json", {}) or {}).get("regions") or {}
         self.fame: dict = {}
         self.net, self.lines, self.due, self.trumps = 0, [], [], []
+        self.capital = {k: copy.deepcopy(f["capital"]) for k, f in group.groups(c).items()}
+        self.levers, self.front_gain, self.reopen = group.levers(fac, group.cfg(c)), 0, []
 
     def region(self, loc: str) -> dict:
         return self.fame.setdefault(loc, copy.deepcopy(self.regions.get(loc) or {"renome": 0, "reputacao": 50}))
@@ -176,14 +186,15 @@ class _Books:
 def _campanha(b: _Books, s: dict, degree: str, day: int) -> str:
     t, where = b.rule["tasks"]["campanha"], s["task"]["where"]
     g = t["by_degree"][degree]
-    b.net -= int(t["cost"])
+    cost = round(int(t["cost"]) * float(b.levers.get("campaign_cost", 1)))
+    b.net -= cost
     full = int(b.region(where).get("renome", 0) or 0) >= int(t["full_from"])
     what = b.raise_fame(where, g)
     if g.get("arrival") or (full and degree == "success"):
         b.due.append((day, f"a campanha em {_place(b.c, where)} trouxe alguém que procura a {b.name} pelo que ouviu: um aliado, um "
                            f"investidor ou um candidato a cargo"))
         what += "; alguém vem procurar"
-    return f"campanha: {what}; custo −{_br(t['cost'])}"
+    return f"campanha: {what}; custo −{_br(cost)}"
 
 
 def _recrutar(b: _Books, s: dict, degree: str, day: int) -> str:
@@ -223,7 +234,7 @@ def _raide(b: _Books, s: dict, degree: str, day: int) -> str:
 def _projeto(b: _Books, s: dict, degree: str, day: int) -> str:
     p = b.projects[s["task"]["id"]]
     scale, rush = b.rule["projects"]["scales"][p["scale"]], b.rule["projects"]["rush"] if p.get("rush") else None
-    cost = int(scale["cost_cycle"]) * (int(rush["cost_mult"]) if rush else 1)
+    cost = round(int(scale["cost_cycle"]) * (int(rush["cost_mult"]) if rush else 1) * float(b.levers.get("project_cost", 1)))
     parts = int(b.rule["tasks"]["projeto"]["parts"][degree])
     parts += int(rush["extra_parts"]) if rush and parts else 0
     b.net -= cost
@@ -261,7 +272,7 @@ def _finish(b: _Books, p: dict, day: int) -> str:
     return "; ".join(said)
 
 
-WORK = {"campanha": _campanha, "recrutar": _recrutar, "raide": _raide, "projeto": _projeto}
+WORK = {"campanha": _campanha, "recrutar": _recrutar, "raide": _raide, "projeto": _projeto, "frente": group.front_work}
 
 
 def plan(c: Campaign, fid: str, roll_for) -> dict:
@@ -293,7 +304,7 @@ def plan(c: Campaign, fid: str, roll_for) -> dict:
                 continue
             if task["kind"] == "raide":
                 able, lead = team_for(c, fac, b.hunters, task["rank"])
-                need = rule["tasks"]["raide"]["min_team"][task["rank"]]
+                need = team_need(c, b.comp, task["rank"])
                 if able < need or not lead:
                     b.lines.append(f"{label}: sem equipe para o {task['rank']} ({able} de {need}{'' if lead else ', nenhum ' + task['rank']}); não saiu")
                     continue
@@ -304,6 +315,8 @@ def plan(c: Campaign, fid: str, roll_for) -> dict:
             if s["grade"] == "raspando" and degree == "failure":
                 degree = "critical_failure"
             b.lines.append(f"{label}: 🎲 {roll['total']} contra {roll['dc']}, {DEGREE[degree]}. {WORK[task['kind']](b, s, degree, day)}")
+        group.cycle(b, day)
+    b.lines += group.news(c, start) if b.capital else []
     b.comp["cycle"]["last"] = start + every * n
     purse = int(((c.character(pc) or {}).get("money") or {}).get("copper", 0) or 0)
     if purse + b.net < 0:
@@ -323,6 +336,9 @@ def _ops(c: Campaign, b: _Books, pc: str) -> list[dict]:
     ops += [op("append", "agent_state/world.json", "scheduled", {"id": f"EMPRESA_{b.fid}_{day}_{i}", "day": c.today(), "status": "due", "reminder": True,
                                                                  "consequence_of": b.fid, "description": text})
             for i, (day, text) in enumerate(b.due, 1)]
+    ops += [op("set", f"entities/factions/{fid}.json", "capital", cap) for fid, cap in sorted(b.capital.items()) if cap != c.faction(fid)["capital"]]
+    ops += [op("set", LEVERAGE, f"leverage[id={x['id']}].status", "open") for x in (c.load(LEVERAGE, {}) or {}).get("leverage") or []
+            if x.get("id") in b.reopen and x.get("status") == "spent"]
     if b.trumps and c.exists(LEVERAGE):
         ops += [op("append", LEVERAGE, "leverage", x) for x in b.trumps]
     elif b.trumps:
@@ -392,7 +408,7 @@ def check_sheets(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     for rel, before in originals.items():
         if rel.startswith("entities/factions/"):
             fac = c.load(rel) or {}
-            for p in problems(c, fac):
+            for p in problems(c, fac) + group.problems(c, fac):
                 rep.error("COMPANY", f"{rel}: {p}")
             old, new = (before or {}).get("company") or {}, fac.get("company") or {}
             was = {p.get("id"): p for p in old.get("projects") or []}
@@ -420,7 +436,7 @@ def _task_text(c: Campaign, comp: dict, task: dict | None) -> str:
     if task["kind"] == "projeto":
         return "projeto " + next((p.get("name") or p["id"] for p in comp.get("projects") or [] if p.get("id") == task["id"]), task["id"])
     return {"campanha": f"campanha em {_place(c, task.get('where') or '')}", "recrutar": "recruta caçadores",
-            "raide": f"raide {task.get('rank')} da casa"}[task["kind"]]
+            "raide": f"raide {task.get('rank')} da casa", "frente": f"toca a frente {task.get('id')}"}[task["kind"]]
 
 
 def text(c: Campaign, fid: str | None = None) -> str:
@@ -437,6 +453,7 @@ def text(c: Campaign, fid: str | None = None) -> str:
                 + f" · {_br(s.get('salary_week', 0))}/semana · {_task_text(c, comp, s.get('task'))}" for s in comp.get("staff") or []]
         out += [f"   {p['id']} «{p['name']}» {p.get('filled', 0)}/{rule['projects']['scales'][p['scale']]['segments']} · {p['scale']} · "
                 f"{_place(c, p['country'])} · devolve {', '.join(p['returns'])} · {p.get('status', 'active')}" for p in comp.get("projects") or []]
+        out += [f"   frente {k}: capital {_br(v['capital'])} em {_place(c, v['country'])}" for k, v in (comp.get("fronts") or {}).items()]
         if any((comp.get("hunters") or {}).values()):
             out.append(f"   caçadores sem ficha: {_ranks(comp['hunters'])}")
     out += [f"   🃏 {x['id']} ({_place(c, x['country'])}, {x['scale']}): {x['gives']}" for x in open_leverage(c)]

@@ -313,6 +313,13 @@
       ]
     },
     {
+      "when": "comprar empresa, comprar guilda, ações, dono, sócio, IPO, bolsa, investidor, economia, crise, mercado, construtora, emissora, banco, energia, rival, negócio fora da guilda, grupo empresarial",
+      "see": [
+        "rules/company.json#group",
+        "rules/economy.json#investments"
+      ]
+    },
+    {
       "when": "minha empresa, minha guilda, equipe, tarefa do funcionário, folha de salário, campanha de marketing, recrutar caçador, raide da guilda sem mim, projeto, hospital, escola, caridade, obra, trunfo, cobrar favor, favor político, poder político",
       "see": [
         "rules/company.json#tasks",

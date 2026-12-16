@@ -415,6 +415,82 @@ class SlTableTest(SandboxCase):
         self.assertIn("distância nunca barra", text)
         self.assertRegex(portals.abroad(c, "loc_brasil"), r"o PC chega em 85 min|o PC chega em 1,4 h")
 
+    def test_the_group_owns_lists_and_the_economy_moves_it(self):
+        """Autor, 2026-12-16 ('guildas que são empresas… IPO', 'investidores', 'economia macro', 'expandir minha empresa para além
+        da guilda'): a mesma ficha para o PC e os rivais, o preço pela fatia, a frente com alavanca, e o rival que nunca tira dele."""
+        from engine import company, group
+        from engine import turns as turns_mod
+        from engine.errors import EngineError, Report
+
+        c, fid = self._house(), "fac_casa"
+        rel = c.character_path("pc_jin")
+        sheet = c.load_copy(rel)
+        sheet["money"]["copper"] = 10**12
+        c.write_now(rel, sheet)
+        rival = {**c.load_copy(f"entities/factions/{fid}.json"), "id": "fac_rival", "name": "Rival", "leader": None, "members": []}
+        rival.pop("company")
+        c.write_now("entities/factions/fac_rival.json", rival)
+        c = Campaign.open("sonda")
+
+        def move(name, **args):
+            """Um negócio inteiro: o comando, a conferência do apply e as operações na ficha."""
+            tid, _ = turns_mod.new_turn(c, name, "")
+            try:
+                group.run(c, name, args, tid)
+                turn, rep = c.load_copy(f"turns/{tid}.json"), Report()
+                group.check(c, turn, rep)
+                docs = {}
+                for o in turn["state_changes"]:
+                    if o["op"] == "create":
+                        docs[o["file"]] = o["value"]
+                    else:
+                        docs[o["file"]] = ops_mod.apply_op(docs.get(o["file"]) or c.load_copy(o["file"]), o)[0]
+                if not rep.errors:
+                    for f, doc in docs.items():
+                        c.write_now(f, doc)
+                return rep.codes()
+            finally:
+                turns_mod.discard_turn(c, tid)
+
+        country = c.faction(fid)["company"]["country"]
+        self.assertEqual(move("abrir", fid="fac_rival", size="grande", country=country), [])
+        # a fatia inteira paga o prêmio: aos poucos custa o mesmo
+        self.assertEqual(group.stake_cost(10**9, 0, 20, 0.6) + group.stake_cost(10**9, 20, 51, 0.6), group.stake_cost(10**9, 0, 51, 0.6))
+        before = c.load(rel)["money"]["copper"]
+        self.assertEqual(move("comprar", fid="fac_rival", pct=20), [])
+        self.assertEqual(before - c.load(rel)["money"]["copper"], 112 * 10**9)
+        self.assertEqual([x["id"] for x in company.open_leverage(c)], ["trunfo_conselho_fac_rival"])
+        # o dono com nome só vende por decisão dele, e a empresa pequena não vai à bolsa
+        doc = c.load_copy("entities/factions/fac_rival.json")
+        doc["capital"]["owners"] = {"pc_jin": 20, "npc_do": 80}
+        c.write_now("entities/factions/fac_rival.json", doc)
+        self.assertEqual(move("comprar", fid="fac_rival", pct=40, seller="npc_do"), ["GROUP_DECISION"])
+        self.assertEqual(move("abrir", fid=fid), [])
+        with self.assertRaises(EngineError):
+            move("ipo", fid=fid, pct=30)
+        # a frente abre, entra no valor e muda o resto da casa
+        self.assertEqual(move("frente", fid=fid, kind="construtora", amount=50 * 10**9), [])
+        self.assertEqual(group.levers(c.faction(fid), group.cfg(c)), {"project_cost": 0.8})
+        self.assertEqual(move("ipo", fid=fid, pct=30), [])
+        self.assertEqual(c.faction(fid)["capital"]["owners"], {"pc_jin": 70, "publico": 30})
+        # a economia só muda com causa gravada, passa sozinha, e nunca por mão
+        with self.assertRaises(EngineError):
+            move("economia", fid=country, mood="crise", cause="E999999")
+        c.write_now("world/economy.json", {"countries": {country: {"mood": "crise", "since": c.today(), "cause": "F0001"}}})
+        self.assertEqual((group.mood_of(c, country), group.mood_of(c, country, c.today() + 12)), ("crise", "estavel"))
+        rep = Report()
+        group.check(c, {"state_changes": [{"op": "set", "file": "entities/factions/fac_rival.json", "path": "capital.value", "value": 1}]}, rep)
+        self.assertEqual(rep.codes(), ["GROUP_HAND"])
+        # o ciclo: 14 rodadas de rival, e a casa do PC nunca perde dono, gente nem lote por elas
+        books = company._Books(c, fid, c.faction(fid))
+        owners = dict(books.capital[fid]["owners"])
+        for day in range(3, 45, 3):
+            group.cycle(books, day)
+        self.assertEqual(books.capital[fid]["owners"], owners)
+        self.assertGreater(books.net, 0)  # 20% do rival rendem
+        rows = [f for x in c.universe.rules("company")["group"]["rivals"]["table"] for f in x["faces"]]
+        self.assertEqual(sorted(rows), [1, 2, 3, 4, 5, 6])
+
     def test_the_fame_brings_people_by_itself(self):
         """DEV-20261216-SL-79: renome 90 e nenhuma visita em 237 turnos da klein. O tick tira, e quem vem nasce devido."""
         from engine.world import fame_draw_due

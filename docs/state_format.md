@@ -628,7 +628,11 @@ role, level, skill, test, grade, trait, salary_week, since, task}], projects: [{
 returns, rush, filled, spent, crits, status}], hunters: {<rank>: n}, cycle: {last}}`. Os campos e as tarefas estão em
 `rules/company.json`; `filled`, `spent`, `crits` e `cycle` só andam pelo `engine company <c> <fac> --cycle --turn T`, que
 grava no turno `company_cycles: [{company, from, to, rolls, net}]`. O trunfo mora em `world/leverage.json`
-(`{"leverage": [{id, scale, country, source, gives, since, status}]}`). O portal limpo cujo saque saiu pelo `engine haul`
+(`{"leverage": [{id, scale, country, source, gives, since, status}]}`). O dono de
+cada empresa, do PC ou rival, mora em `capital` da facção (`{value, listed, country, owners: {<id>: pct}, demands}`), as frentes em
+`company.fronts` (`{<qual>: {capital, country}}`) e a economia dos países em `world/economy.json` (`{"countries": {loc: {mood, since,
+cause}}}`): os três só mudam pelo `engine group`, que grava `group_moves` no turno, e pelo ciclo. O item reforçado leva `plus`, e a
+técnica com `item` só vale com a peça no corpo (`rules/system.json#equipment.reinforce`). O portal limpo cujo saque saiu pelo `engine haul`
 leva `hauled: true` na ficha do lugar; o tipo e o preço do lote não se gravam: saem da semente (`rules/portals.json#kinds`).
 
 ```json
