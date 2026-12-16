@@ -1,5 +1,12 @@
 {
   "source": "SL-RASCUNHO S16, P10 (a Sorte); dev/demiurgus/solo_leveling/triagem.json T-027. Funde por chave sobre a camada base: aqui só o que o SL muda ou acrescenta",
+  "crit_effect": {
+    "source": "achado DEV-20261216-SL-79 (klein_orleans T000233: a Diretora Geral passou com sucesso crítico e nada mudou); decisão do autor 2026-12-16 ('muito sistema, mas tudo raso'); Dungeon World, 10+ com ganho escolhido, e Blades in the Dark, crítico com efeito maior; rpg_adaptation",
+    "applies_to": "o teste de perícia com sucesso crítico, de qualquer pessoa, fora do combate (lá o crítico já dobra o dado) e do ciclo da empresa (rules/company.json já paga)",
+    "how": "o crítico deixa UMA coisa que dura e cite 'critico:<r>' no reason da operação, no fato ou no agendado dela: um dom ou defeito da pessoa na ficha, um passo do vínculo, uma porta aberta (quem recebe, quem deve), uma informação a mais, um preço melhor gravado, um contrato maior. Sai do que o teste era, e a narração a mostra (rules/checks.json#crit_effect)",
+    "never": "adjetivo: 'impressionou muito' não é efeito",
+    "count_23_days": "2 em 237 turnos da klein antes da regra: raro, por isso tem de valer"
+  },
   "luck": {
     "source": "SL-RASCUNHO S16 e P10 (decisão do autor, 29/11: OK nos quatro usos e no teto do crítico)",
     "rule": "a Sorte (SOR) mexe só no que é do PC: a rolagem dele e o que ele recebe. Nunca no fato do mundo: oráculo, encontro, portal que surge, decisão ou reação de NPC (isso é Carisma)",

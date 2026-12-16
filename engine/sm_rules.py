@@ -1394,8 +1394,8 @@ def _population(c: Campaign, rep: Report) -> None:
     for rel in c.listdir("world/locations"):
         loc = c.load(rel)
         pop, size = loc.get("population"), loc.get("size")
-        if pop is None:
-            continue
+        if pop is None or loc.get("kind") in ((c.universe.optional_rules("world").get("clocked_places") or {}).get("kinds") or []):
+            continue  # a população do lugar com relógio conta monstro, não gente (rules/portals.json#place.fields)
         band = floors.get(size)
         if not isinstance(band, list):
             rep.error("SCHEMA", f"população declarada exige 'size' ∈ rules/domain.json#population_floor (SM §24-A)", rel)

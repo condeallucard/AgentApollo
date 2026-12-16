@@ -152,6 +152,10 @@ def fame_draw_due(c: Campaign, rumors: list[dict], ws: dict, start_abs: int, end
     rule = (social.get("fame") or {}).get("draw") or {}
     if not rule:
         return []
+    if rule.get("by_public"):  # o universo com rede e TV: o tick tira sozinho (DEV-20261216-SL-79: 0 tiradas em 237 turnos da klein)
+        from .opt_in import fame_arrivals
+
+        return fame_arrivals(c, rule, ws, start_abs, end_abs)
     every, window = int(rule.get("every_days", 7)), int((social.get("npc_initiative") or {}).get("discovery_days", 30))
     pc, last, out = c.meta.get("player_character"), ws.setdefault("fame_draw_last", {}), []
     for name, region, rec in fame_records(c.load("world/fame.json", {"regions": {}})):

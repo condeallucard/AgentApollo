@@ -1,0 +1,91 @@
+{
+  "source": "achado DEV-20261216-SL-79 (klein_orleans T000233, T000237: o crítico na seleção e o cargo de Diretor Geral não mudavam nada); decisões do autor 2026-12-16 (pop-ups: ciclo de 3 dias, vantagem própria no crítico, vale para quem já rolou, projeto devolve dinheiro e poder, o mundo inteiro). A forma: o trabalho com qualidade pelo dado (Blades in the Dark, downtime: falha 1, sucesso 2, crítico 3) e o cargo vago que faz falta (Pathfinder 2e Kingmaker, leadership roles). A obra só mostra a construtora do pai do Jinho (beebom.com). rpg_adaptation",
+  "provisional": true,
+  "provisional_why": "as CDs, os custos e os ganhos não têm fonte na obra; contados na régua de 23 dias (7 ciclos), para rever depois de uma mesa",
+  "record": "a empresa ou guilda do PC é o bloco company da facção que ele lidera (entities/factions/fac_<nome>.json): op set fac_<nome> company '{\"country\": \"loc_<país>\", \"staff\": [], \"projects\": [], \"hunters\": {}, \"cycle\": {\"last\": <dia absoluto de hoje>}}'. Guilda e empresa da mesma casa são um bloco só. Salário, custo e ganho passam pela bolsa do PC",
+  "staff": {
+    "how": "quem foi contratado entra por op append fac_<nome> company.staff '{\"npc\": \"npc_x\", \"role\": \"Diretora Geral\", \"level\": \"direcao\", \"skill\": \"conhecimento\", \"test\": \"T000233:r18\", \"grade\": \"vantagem\", \"trait\": \"<a frase>\", \"salary_week\": 23000000, \"since\": <dia absoluto>, \"task\": null}'. O grade sai da rolagem citada em test (#staff.grades): o engine confere e diz o certo",
+    "levels": ["operacional", "gerencia", "direcao"],
+    "grades": {
+      "vantagem": {"when": "crítico, ou margem 10 ou mais", "effect": "rola com vantagem todo trabalho do cargo, para sempre", "trait": "uma frase da história daquela pessoa que explica o dom (a que negociou com três hospitais no enterro do pai)"},
+      "limpo": {"when": "passou com margem 2 a 9", "effect": "faz o trabalho"},
+      "raspando": {"when": "passou com margem 0 ou 1", "effect": "a falha dela vale a falha crítica", "trait": "uma frase com o defeito que o teste deixou ver"},
+      "fora": {"when": "sem teste, ou reprovado e contratado assim mesmo", "effect": "rola com desvantagem até passar num teste novo"}
+    },
+    "retest": "quem muda de função faz outro teste (rules/economy.json#hiring.dc); o test e o grade novos entram por op set"
+  },
+  "cycle": {
+    "days": 3,
+    "grace_days": 1,
+    "how": "engine company <c> <facção> --cycle --turn T rola todo mundo de uma vez, debita salário e custo, credita o ganho e grava o resultado; o turn new lembra no dia (🏢), e o apply recusa com um dia de atraso (COMPANY_CYCLE_DUE). Vários ciclos vencidos rolam juntos",
+    "dc": {"operacional": 12, "gerencia": 15, "direcao": 15},
+    "narrate": "o resultado chega em uma ou duas frases pela pessoa do cargo (mensagem, papel na mesa, cara no corredor), com o número; nunca relatório nem cena forçada. As linhas 🎲 vão juntas",
+    "count_23_days": "7 ciclos; com +4 contra 15 acerta 50%, com vantagem 75%; um projeto de 4 partes leva ~9 dias"
+  },
+  "tasks": {
+    "how": "cada pessoa faz uma coisa por ciclo, escolhida pelo jogador: op set fac_<nome> company.staff[npc=npc_x].task '<JSON>'. Sem tarefa, ela não rende (o turn new avisa)",
+    "campanha": {
+      "form": "{\"kind\": \"campanha\", \"where\": \"loc_<país>\"}",
+      "what": "marketing e imprensa, em qualquer país: sobe a fama de lá",
+      "cost": 300000000,
+      "by_degree": {"critical_failure": {"reputacao": -3}, "failure": {}, "success": {"renome": 4}, "critical_success": {"renome": 8, "reputacao": 2, "arrival": true}},
+      "full_from": 90,
+      "full_rule": "onde o renome já passou de full_from, o sucesso traz gente: alguém procura a empresa (#arrivals)"
+    },
+    "recrutar": {
+      "form": "{\"kind\": \"recrutar\"}",
+      "what": "caçadores para a guilda, sem ficha, contados por rank em company.hunters. A fama no país da sede traz mais gente",
+      "base_dice": "1d4",
+      "per_renome": 20,
+      "rank_table": [{"upto": 6, "rank": "E"}, {"upto": 13, "rank": "D"}, {"upto": 18, "rank": "C"}, {"upto": 20, "rank": "B"}],
+      "by_degree": {"critical_failure": {"trouble": "um dos candidatos mentiu no currículo e já está dentro"}, "failure": {}, "success": {"mult": 1}, "critical_success": {"mult": 2, "star": true}},
+      "star": "o crítico traz um caçador A ou B com nome, que escolheu esta guilda por um motivo dele: nasce com ficha no turno que o recebe",
+      "never": "caçador S nunca vem por vaga"
+    },
+    "raide": {
+      "form": "{\"kind\": \"raide\", \"rank\": \"C\"}",
+      "what": "a equipe da guilda fecha um portal sem o PC; o direito se compra no leilão pelo mínimo",
+      "rank_path": "guild.rank",
+      "min_team": {"E": 3, "D": 4, "C": 6, "B": 8, "A": 12},
+      "team_rule": "conta quem é da guilda (membros com ficha e company.hunters) do rank do portal ou um abaixo, e pelo menos um do rank do portal. O S nunca",
+      "rights_from": "C",
+      "haul_by_degree": {"critical_failure": 0, "failure": 0.75, "success": 1, "critical_success": 1.5},
+      "company_share": 0.6,
+      "company_share_why": "o resto é da equipe (rules/economy.json#raid_split)",
+      "losses": "1d3",
+      "losses_rule": "a falha crítica fere ou mata caçadores da guilda: saem da conta, e a família espera notícia"
+    },
+    "projeto": {"form": "{\"kind\": \"projeto\", \"id\": \"<id do projeto>\"}", "what": "toca um projeto (#projects)", "parts": {"critical_failure": 0, "failure": 1, "success": 2, "critical_success": 3}}
+  },
+  "projects": {
+    "how": "op append fac_<nome> company.projects '{\"id\": \"proj_x\", \"name\": \"…\", \"why\": \"<o que muda no lugar>\", \"country\": \"loc_<país>\", \"scale\": \"cidade\", \"charity\": false, \"returns\": [\"dinheiro\", \"poder\"], \"rush\": false, \"filled\": 0, \"spent\": 0, \"crits\": 0, \"status\": \"active\"}'. Um responsável por projeto; em qualquer país",
+    "scales": {
+      "bairro": {"segments": 4, "cost_cycle": 100000000, "what": "uma rua, uma escola, um posto"},
+      "cidade": {"segments": 4, "cost_cycle": 1000000000, "what": "um hospital, uma central de alarme de portal"},
+      "pais": {"segments": 6, "cost_cycle": 5000000000, "what": "uma rede nacional, um seguro para todo caçador"},
+      "mundo": {"segments": 8, "cost_cycle": 20000000000, "what": "algo que atravessa fronteira"}
+    },
+    "rush": {"cost_mult": 2, "extra_parts": 1, "rule": "com rush true o ciclo custa o dobro e anda uma parte a mais (a falha crítica não anda)"},
+    "returns_count": 2,
+    "returns_rule": "o projeto comum devolve duas coisas, ditas na criação; a caridade (charity true) devolve três (fama, gente e poder), sem devolver dinheiro. Um crítico no caminho soma a que faltava ao projeto comum, e à caridade dobra a fama",
+    "returns": {
+      "dinheiro": {"mult": 1.2, "what": "tudo o que se gastou, com 20% por cima"},
+      "fama": {"by_scale": {"bairro": {"renome": 2, "reputacao": 1}, "cidade": {"renome": 5, "reputacao": 2}, "pais": {"renome": 10, "reputacao": 4}, "mundo": {"renome": 15, "reputacao": 5}}, "mundo_where": "loc_mundo"},
+      "gente": {"by_scale": {"bairro": 2, "cidade": 5, "pais": 12, "mundo": 25}, "what": "caçadores que escolhem a guilda por causa do projeto"},
+      "poder": {"what": "um trunfo (#leverage) do tamanho do projeto"}
+    },
+    "finish": "no ciclo em que enche, o engine paga tudo na hora e o projeto fica done; a inauguração, se o jogador quiser, é cena"
+  },
+  "leverage": {
+    "file": "world/leverage.json",
+    "what": "trunfo: alguém com poder deve ao PC, e o PC cobra quando quiser. Nasce gravado pelo engine, com tamanho e país",
+    "by_scale": {
+      "bairro": "a delegacia, a escola ou a associação do bairro faz um favor que está na mão dela",
+      "cidade": "a prefeitura assina uma licença, uma obra ou uma desapropriação",
+      "pais": "o ministério ou o Congresso move uma lei, um contrato ou uma nomeação",
+      "mundo": "um órgão internacional ou dois países se mexem juntos por ele"
+    },
+    "spend": "o jogador cobra: op set world/leverage.json leverage[id=<id>].status spent, com reason 'trunfo: <o que mudou no mundo>', e no mesmo turno o que mudou entra no estado (fato, lei, licença, agendado). Quem deve cumpre: o trunfo não rola. O mundo reage depois"
+  },
+  "arrivals": {"what": "quem chega por fama ou crítico fica no recap como devido até a cena ou a linha que o recebe (--fulfills). Chega à mesa do funcionário do cargo, nunca interrompe a cena do PC"}
+}

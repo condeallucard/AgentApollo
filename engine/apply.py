@@ -28,7 +28,7 @@ from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from . import external
 from .validate import mold_issues, seal_issue, stage_state_seal, technique_issues, turn_seal, validate_campaign
-from . import opt_in
+from . import company, opt_in, portals
 from .world import compute_tick, contest_issue, recovery_due, rested, scene_city, scheduled_tick, theme_canon, theme_carriers, theme_fact_echo, theme_holders
 from .apply_base import DEFAULT_SCENE, _reasons_for, turn_rel
 from .apply_domain import (_check_fame_and_devotion, _check_fame_audience, _check_fame_due, _check_feat_marked, _check_laws, _check_population, _check_quest_card, _check_quest_scale,
@@ -291,6 +291,8 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_rolls(c, turn, rep)
     check_casts(c, turn, rep)
     check_seasons(c, turn, rep)
+    opt_in.check_crits(c, turn, rep)
+    company.check_cycles(c, turn, rep)  # o ciclo da empresa do PC (rules/company.json#cycle)
     check_desire(c, turn, rep)
     check_interest(c, turn, rep)
     check_temperament(c, turn, rep)  # o temperamento e a guarda do dado (recado nº 38 D)
@@ -344,6 +346,8 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     opt_in.check_bets(c, turn, rep)  # o jogo da casa paga ou cobra o líquido (rules/economy.json#house_games)
     opt_in.check_public(c, turn, rep)  # o post público leva a faixa do dado (rules/social.json#public_reach)
     opt_in.check_floors(c, turn, rep, original_docs)  # a população e o guardião de cada andar (rules/system.json#instant_dungeon.floors)
+    portals.check(c, turn, rep)  # o preço do lote, o saque pelo engine haul e o que a página mostra
+    company.check_sheets(c, turn, rep, original_docs)  # o bloco company, o projeto e o trunfo gasto
     opt_in.check_left_open(c, turn, rep, original_docs)  # o portal que o PC deixa aberto (rules/world.json#clocked_places.left_open)
 
     # tempo (o relógio do fim do turno data eventos e conhecimento)

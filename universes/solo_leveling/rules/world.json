@@ -16,15 +16,36 @@
   },
   "daily_tables": [
     {
-      "source": "SL-RASCUNHO S7 Q1, Q3 e a tabela de números (T-011, autor 29/11, 'mundo quente'); o rompimento em 7 dias: MANHWA (Dungeon break, fan wiki; conferir o capítulo)",
+      "source": "SL-RASCUNHO S7 Q1, Q3 e a tabela de números (T-011, autor 29/11, 'mundo quente'); o rompimento em 7 dias: MANHWA (Dungeon break, fan wiki; conferir o capítulo); decisões do autor 2026-12-16 (klein_orleans: 'me incomoda que toda dungeon tenha o mesmo drop', 'também não vejo os cristais de mana sendo retirados', 'a oferta de portais é baixa', 'ele me prende aos bairros'; pop-ups do tipo do portal e do leilão): mais C, B e A (antes 15, 7 e 3)",
       "id": "portais_seul",
       "label": "portais de Seul",
       "prefix": "SEL",
       "place_prefix": "loc_portal_",
       "count": "1d21+19",
-      "weights": {"E": 45, "D": 30, "C": 15, "B": 7, "A": 3},
+      "weights": {
+        "E": 42,
+        "D": 29,
+        "C": 16,
+        "B": 9,
+        "A": 4
+      },
       "keep_days": 7,
-      "note": "o celular lista a qualquer hora (engine board); a categoria é o rank medido pela Associação (aparente); só vira lugar o portal em que alguém com ficha mexe (rules/portals.json#place). 20–40 por dia: ~690 em 23 dias, ~21 A e ~48 B"
+      "note": "o celular lista a qualquer hora (engine board); a categoria é o rank medido pela Associação (aparente); só vira lugar o portal em que alguém com ficha mexe (rules/portals.json#place). 20–40 por dia: ~690 em 23 dias, ~28 A e ~62 B; tipo e preço na linha (rules/portals.json#kinds, #auction.rival)"
+    },
+    {
+      "source": "decisões do autor 2026-12-16 (klein_orleans: 'me incomoda que toda dungeon tenha o mesmo drop', 'também não vejo os cristais de mana sendo retirados', 'a oferta de portais é baixa', 'ele me prende aos bairros'; pop-ups do tipo do portal e do leilão); NOVEL cap. 57 (os direitos altos quase todos reservados pelas guildas grandes)",
+      "id": "portais_coreia",
+      "label": "lotes livres no resto da Coreia",
+      "prefix": "COR",
+      "place_prefix": "loc_portal_",
+      "count": "1d5+3",
+      "weights": {
+        "C": 48,
+        "B": 34,
+        "A": 18
+      },
+      "keep_days": 2,
+      "note": "só os livres: os outros do dia já são das guildas de cada região. 4–8 por dia: ~138 em 23 dias, ~25 A e ~47 B; distância nunca barra (rules/portals.json#reach_rule)"
     },
     {
       "source": "decisão do autor 2026-12-02 (pop-up da leva 270: 'cadê o IPO'; a guilda média faz IPO, ~1 a cada 10 dias)",
@@ -32,7 +53,10 @@
       "label": "IPOs da bolsa de Seul",
       "prefix": "IPO",
       "count": "1d10-9",
-      "weights": {"guilda_media": 3, "empresa": 1},
+      "weights": {
+        "guilda_media": 3,
+        "empresa": 1
+      },
       "keep_days": 10,
       "note": "~1 a cada 10 dias (2 a 3 em 23 dias); o Mestre dá o nome quando a notícia chega ao PC; a regra: rules/economy.json#investments.ipo"
     }

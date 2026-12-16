@@ -200,7 +200,10 @@ def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: di
     A fama da criação também nasce de feito (evento com happened) ou de rumor (decisão do autor, 2026-11-13)."""
     if "world/fame.json" in originals and not any(r.startswith("sete_potencias:") for r in _reasons_for(turn, "world/fame.json")):
         before = {(n, loc): rec for n, loc, rec in fame_records(originals["world/fame.json"] or {})}
+        cycled = {o.get("path") for o in turn.get("state_changes") or [] if str(o.get("reason") or "").startswith("empresa:")}
         for name, region, rec in fame_records(c.load("world/fame.json", {})):
+            if name is None and f"regions.{region}" in cycled:
+                continue  # a campanha ou o projeto da empresa do PC, rolado pelo engine (rules/company.json#tasks)
             b = before.get((name, region)) or {"renome": 0, "reputacao": 50}
             if name is None and (name, region) not in before and _is_home(c, region) \
                     and any(r.startswith("origem:") for r in _reasons_for(turn, "world/fame.json")):

@@ -618,8 +618,11 @@ def speed_mult(u: Universe, ch: dict) -> tuple:
     if form_t:  # as asas valem só na forma (rules/combat.json#outside_powers.form)
         powers.append((f"{form_t.get('name')} ({form.get('name') or 'forma'})", form))
     up, by = max(((int(m.get("speed_band") or 0), name) for name, m in powers), default=(0, None), key=lambda x: x[0])
-    mults = sb["multipliers"]
-    return mults[min(band_index(u, agi) + max(up, 0), len(mults) - 1)], agi, up, by
+    mults, more = sb["multipliers"], sb.get("beyond_mult")
+    mult = mults[min(band_index(u, agi) + max(up, 0), len(mults) - 1)]
+    if mult is None and more:  # o universo em que o atributo passa de 40 dá número ao que vem depois (o Jogador do SL)
+        mult = max(m for m in mults if m) + more["add"] * max(0, agi - more["from"]) / more["per"]
+    return mult, agi, up, by
 
 
 def speed(u: Universe, ch: dict) -> str | None:

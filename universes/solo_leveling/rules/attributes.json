@@ -1,4 +1,14 @@
 {
+  "speed_by_band": {
+    "beyond_mult": {
+      "source": "decisões do autor 2026-12-16 (klein_orleans: 'me incomoda que toda dungeon tenha o mesmo drop', 'também não vejo os cristais de mana sendo retirados', 'a oferta de portais é baixa', 'ele me prende aos bairros'; pop-ups do tipo do portal e do leilão): 'com minha agilidade eu deveria conseguir cruzar o mundo andando'; acima de 40 a tabela parava, e quem tem AGI 193 viajava como quem tem 40",
+      "provisional": true,
+      "from": 40,
+      "per": 10,
+      "add": 50,
+      "rule": "acima de 40, cada 10 pontos somam outro 50×: AGI 133, 515× (3,6 km/s: Seul–Busan em 90 s, Brasil em 1h25); AGI 193, 815× (5,7 km/s). Corre sobre a água"
+    }
+  },
   "source": "SL-RASCUNHO S10, S16, S19, P9, P10, P11 (Demiurgus T-024, T-025, T-026); o modificador, a geração, o feito casual, o deslocamento e o impacto cotidiano são os da base (universes/_base/rules/attributes.json), que este arquivo não toca",
   "attributes": {
     "FOR": {

@@ -273,6 +273,8 @@ def _age(today: int, day: int) -> str:
 
 
 def board_text(c: Campaign, table: str | None = None) -> str:
+    from . import portals
+
     tables = world_rules(c).get("daily_tables") or []
     if not tables:
         raise EngineError("BOARD_UNDECLARED", "este universo não tem tabela diária (rules/world.json#daily_tables)")
@@ -292,12 +294,15 @@ def board_text(c: Campaign, table: str | None = None) -> str:
             if place and place.get("rights_owner") not in (None, "", "associacao"):
                 tag += f", dono: {place['rights_owner']}"
             rows.append(r)
-            by.setdefault(r["category"], []).append(f"{r['id']} ({tag})")
+            sale = t.get("place_prefix") and r["category"] in ("C", "B", "A") and portals.rules(c)
+            by.setdefault(r["category"], []).append("\n      " + portals.lot_text(c, r, tag) if sale else f"{r['id']} ({tag})")
         out.append(f"🗂️ {t.get('label', t['id'])}: {len(rows)} abertos (" + ", ".join(f"{k} {len(by.get(k, []))}" for k in t["weights"]) + ")"
                    + (f" · {t['note']}" if t.get("note") else ""))
         for k in t["weights"]:
             if by.get(k):
-                out.append(f"   {k}: {', '.join(by[k][-8:])}" + (f" (+{len(by[k]) - 8})" if len(by[k]) > 8 else ""))
+                out.append(f"   {k}: " + ("" if by[k][0].startswith("\n") else ", ").join(by[k][-8:]) + (f" (+{len(by[k]) - 8})" if len(by[k]) > 8 else ""))
+    if portals.rules(c).get("abroad") and not table:
+        out.append(f"🌍 fora da Coreia: engine board {c.meta.get('id')} --pais loc_<país>. {portals.rules(c)['reach_rule']['rule']}")
     return "\n".join(out)
 
 
@@ -527,6 +532,57 @@ def media_text(c: Campaign) -> str:
         lo, hi = (likes.get(band) or {}).get("curtidas") or ("?", "?")
         out.append(f"   📈 em alta: {line(i)} → ❤️ {lo}–{hi} curtidas na faixa (#feed.numbers); a hashtag é do assunto")
     return "\n".join(out)
+
+
+def fame_arrivals(c: Campaign, rule: dict, ws: dict, start_abs: int, end_abs: int) -> list[str]:
+    """A fama que atrai gente pelo fato público (rules/social.json#fame.draw.by_public): a cada ``every_days``, uma tirada para
+    o mundo inteiro, numa região em que o PC tem renome e uma notícia dele chegou. O dado é da semente; quem vem nasce devido
+    em agent_state/world.json. A tirada espera enquanto ``max_waiting`` pessoas ainda não foram recebidas."""
+    from .domain import fame_records
+    from .world import fame_draw_chance
+
+    every, window, pc = int(rule["every_days"]), int(rule["by_public"]["window_days"]), c.meta.get("player_character")
+    last, sched, out = ws.setdefault("fame_draw_last", {}), ws.setdefault("scheduled", []), []
+    posts = [i for i in c.load(f"knowledge/{PUBLIC}.json", {"items": []}).get("items", [])
+             if not i.get("retracted") and (pc in (i.get("about") or []) or (i.get("reach") or {}).get("poster") == pc)]
+    for day in range(int(last.setdefault("_public", start_abs)) + every, end_abs + 1, every):
+        last["_public"] = day
+        if sum(str(s.get("id", "")).startswith("FAMA_") and s.get("status") == "due" for s in sched) >= int(rule["by_public"]["max_waiting"]):
+            continue
+        near = []
+        for name, region, rec in fame_records(c.load("world/fame.json", {"regions": {}})):
+            heard = [i for i in posts if 0 <= day - int((i.get("learned") or {}).get("day", -99)) <= window and reach_covers(c, i.get("reach") or {}, region)]
+            if name is None and heard and int(rec.get("renome", 0) or 0) >= int(rule["renome_from"]):
+                near.append((int(last.get(region, -1)), -int(rec["renome"]), region, rec, heard[-1]))
+        if not near:
+            continue
+        _, _, region, rec, post = min(near, key=lambda x: x[:3])
+        rng, chance = seeded(c.meta.get("id"), "fama", day), fame_draw_chance(rule, int(rec["renome"]))
+        last[region] = day
+        roll, place = rng(100), (c.location(region) or {}).get("name") or region
+        if roll > chance:
+            out.append(f"📈 fama em {place}: ninguém veio desta vez (d100 = {roll}, chance {chance}%)")
+            continue
+        who = next(b["who"] for b in rule["by_public"]["who"] if int(rec.get("reputacao", 50) or 0) >= int(b["from"]))
+        who = who[rng(len(who)) - 1]
+        sched.append({"id": f"FAMA_{day}", "day": day, "status": "due", "reminder": True, "consequence_of": region,
+                      "description": f"A fama trouxe alguém ({place}, d100 = {roll} em {chance}%): {who}, por causa de {post.get('id')}. "
+                                     f"{rule['by_public']['how']}"})
+        out.append(f"📈 fama em {place}: alguém veio (FAMA_{day}): {who}")
+    return out
+
+
+def check_crits(c: Campaign, turn: dict, rep: Report) -> None:
+    """O sucesso crítico fora da luta deixa algo gravado (rules/checks.json#crit_effect; DEV-20261216-SL-79)."""
+    rule = c.universe.rules("checks").get("crit_effect")
+    if not rule or str((turn.get("intent") or {}).get("type") or "").startswith(("combat.", "meta.")):
+        return
+    told = json.dumps([turn.get(k) for k in ("state_changes", "facts", "events", "knowledge_changes", "rumors")], ensure_ascii=False)
+    cycle = {r for rec in turn.get("company_cycles") or [] for r in rec["rolls"].values()}  # o ciclo já paga o crítico
+    for r in turn.get("rolls") or []:
+        if r.get("degree") == "critical_success" and r.get("skill") and r.get("id") not in cycle \
+                and not re.search(rf"critico:{r['id']}\b", told):
+            rep.error("CRIT_NO_EFFECT", f"{r['id']} ({r.get('actor')}, {r.get('purpose') or r['skill']}) foi crítico e nada ficou: {rule['how'].replace('<r>', r['id'])}")
 
 
 def daily_post_line(c: Campaign) -> str | None:

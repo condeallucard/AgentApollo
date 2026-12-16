@@ -15,7 +15,7 @@ from . import calendar as cal_mod
 from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError, Report
-from . import opt_in
+from . import company, opt_in
 from .knowledge import CONFIDENCE, SOURCES, holder_kind, holder_valid
 from .outside_powers import trait_issues
 from .sm_rules import validate_sm
@@ -772,6 +772,8 @@ def _validate_factions(c: Campaign, rep: Report, chars: dict) -> None:
         for clk in fac.get("clocks", []):
             if int(clk.get("filled", 0)) > int(clk.get("segments", 0)):
                 rep.error("CLOCK_OVERFLOW", f"relógio {clk.get('id')} além dos segmentos", where)
+        for p in company.problems(c, fac):
+            rep.error("COMPANY", p, where)
     from .canon import canon_named
 
     for kind, docs in (("factions", c.factions()), ("characters", chars)):  # DEV-20261203-SL-36: nome da obra sem canon_ref

@@ -193,10 +193,11 @@ def cmd_turn_new(args) -> int:
         if cast := lookup.canon_cast_line(c, f"{args.input or ''} · {here}", before):
             text += "\n" + cast
     if not offstage:
+        from . import company
         from .opt_in import daily_post_line, homeland_line, interview_due, interview_line
 
         text += "".join("\n" + interview_line(d) for d in interview_due(c))
-        for line in filter(None, (daily_post_line(c), homeland_line(c))):
+        for line in filter(None, (daily_post_line(c), homeland_line(c), company.turn_line(c))):
             text += "\n" + line
     if offstage:  # o 📎 fica: o ajuste pode tocar o material da mesa
         text += "\n🗂️ Turno de mesa (meta.*): sem régua, NPCs, lugar nem dívidas de cena; o próximo turno de jogo os traz"
@@ -481,10 +482,13 @@ def cmd_check(args) -> int:
              and {args.actor, pc} <= present)
     res["shared"] = f"👁️ {pc} está na cena: pode ler o mesmo, se o jogador quiser (pergunte ou ponha no menu; rules/checks.json#shared_reading)" \
         if share else None
+    crit = c.universe.rules("checks").get("crit_effect")
+    rid = res["roll"].get("id") or "r<n>"
+    res["crit"] = "⭐ " + crit["how"].replace("<r>", rid) if crit and args.skill and res["roll"].get("degree") == "critical_success" else None
     from .grimoire import analysis_note  # o exame do dono sai pela dádiva viva (SAGE_ANALYSIS; leva 189)
     res["sage"] = analysis_note(c, args.actor, args.skill, args.attr)
     return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("defense"), res.get("casual"), res.get("band"),
-                                                       res["scale"], res.get("informs"), res.get("failure"), res["shared"], res["sage"]) if x),
+                                                       res["scale"], res["crit"], res.get("informs"), res.get("failure"), res["shared"], res["sage"]) if x),
                 warnings=_loose(c, args) + repeat)
 
 
@@ -676,6 +680,19 @@ def cmd_domain(args) -> int:
     return _out(args, True, r, domain.domain_text(r, c.universe.money_label))
 
 
+def cmd_company(args) -> int:
+    from . import company
+
+    c = Campaign.open(args.campaign)
+    if not args.cycle:
+        return _out(args, True, {"companies": {k: f["company"] for k, f in company.mine(c).items()}, "leverage": company.open_leverage(c)},
+                    company.text(c, args.faction))
+    if not args.faction or not args.turn:
+        raise EngineError("BAD_ARGS", "company --cycle pede a facção e --turn T")
+    got = company.run_cycle(c, args.faction, args.turn)
+    return _out(args, True, got, "\n".join(got["lines"]))
+
+
 def cmd_fame(args) -> int:
     from . import domain
 
@@ -719,8 +736,19 @@ def cmd_board(args) -> int:
     from . import opt_in
 
     c = Campaign.open(args.campaign)
+    if args.pais:
+        from .portals import abroad
+        text = abroad(c, args.pais)
+        return _out(args, True, {"country": args.pais, "text": text}, text)
     text = opt_in.board_text(c, args.table)
     return _out(args, True, c.load("world/board.json", {}), text)
+
+
+def cmd_haul(args) -> int:
+    from .portals import haul
+
+    got = haul(Campaign.open(args.campaign), args.places, args.turn)
+    return _out(args, True, got, "\n".join(got["lines"]))
 
 
 def cmd_media(args) -> int:
@@ -1202,6 +1230,11 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("domain")
     sp.add_argument("--season", action="store_true", help="fechamento da estação: renda − despesa (+juros, tributo, projetos)")
     sp.add_argument("--turn", help="com --season: anexar a conta e as operações ao turno proposto")
+    sp = add("company", cmd_company, "a empresa do PC: equipe, projetos, trunfos; --cycle fecha o ciclo (rules/company.json)")
+    sp.add_argument("campaign")
+    sp.add_argument("faction", nargs="?")
+    sp.add_argument("--cycle", action="store_true", help="rola a equipe, paga a folha e grava o que cada um entregou")
+    sp.add_argument("--turn", help="com --cycle: o turno proposto que leva o registro e as operações")
     sp = add("fame", cmd_fame, "fama por região (SM §28)")
     sp.add_argument("campaign")
 
@@ -1233,9 +1266,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--game", required=True)
     sp.add_argument("--stake", required=True, type=int)
     sp.add_argument("--turn")
+    sp = add("haul", cmd_haul, "o saque do portal limpo: rola o veio e vende pedras, cristais e material (rules/portals.json#kinds)")
+    sp.add_argument("campaign")
+    sp.add_argument("places", nargs="+", help="loc_portal_… de cada portal limpo")
+    sp.add_argument("--turn", required=True)
     sp = add("board", cmd_board, "o fundo do dia gerado por tabela (rules/world.json#daily_tables)")
     sp.add_argument("campaign")
     sp.add_argument("--table")
+    sp.add_argument("--pais", help="loc_<país>: os lotes livres de lá, hoje e ontem (rules/portals.json#abroad)")
     sp = add("midia", cmd_media, "a TV, o celular e o em alta do PC agora (rules/social.json#press)")
     sp.add_argument("campaign")
 

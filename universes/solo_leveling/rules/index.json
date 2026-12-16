@@ -303,9 +303,27 @@
       ]
     },
     {
+      "when": "portal longe, portal em outra cidade, portal em outro país, viajar até o portal, tipo do portal, saque do portal, cristal de mana, pedra de essência, minerar, vender o saque, preço do lote",
+      "see": [
+        "rules/portals.json#kinds",
+        "rules/portals.json#auction",
+        "rules/portals.json#reach_rule",
+        "rules/portals.json#abroad"
+      ]
+    },
+    {
+      "when": "minha empresa, minha guilda, equipe, tarefa do funcionário, folha de salário, campanha de marketing, recrutar caçador, raide da guilda sem mim, projeto, hospital, escola, caridade, obra, trunfo, cobrar favor, favor político, poder político",
+      "see": [
+        "rules/company.json#tasks",
+        "rules/company.json#projects",
+        "rules/company.json#leverage"
+      ]
+    },
+    {
       "when": "contratar, vaga, abrir vaga, divulgar vaga, candidato, candidatura, currículo, processo seletivo, entrevista de emprego, testar candidato, funcionário, diretor, gerente, marketing, só os melhores",
       "see": [
         "rules/economy.json#hiring",
+        "rules/company.json#staff",
         "rules/social.json#public_reach"
       ]
     },

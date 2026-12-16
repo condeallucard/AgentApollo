@@ -88,6 +88,22 @@
     "note": "no mundo dos caçadores o fato público corre pelo post (public_reach): o _public responde na hora a quem está na faixa. O boato oral (rumor) é o que se conta sem post: fica dentro da cidade e chega no menor prazo do engine (0 dia vira 1, o piso do world.rumor_reach); o país e o mundo (territorio, continente) não ouvem pela boca, 999 = fora de qualquer campanha de 23 dias: para passar da cidade, alguém posta (engine reach) ou a imprensa pauta (press). Os pesos e a distorção são os da base"
   },
   "fame": {
+    "draw": {
+      "every_days": 3,
+      "by_public": {
+        "source": "achado DEV-20261216-SL-79 ('fama tem sistema raso'; na klein, renome 90 e nenhuma tirada em 237 turnos, porque a base lê boato e o mundo do SL fala por rede e TV); decisão do autor 2026-12-16: 'Só atrai gente', a fama não cai nem esfria; a reputação decide quem vem",
+        "window_days": 30,
+        "max_waiting": 2,
+        "who": [
+          {"from": 75, "who": ["um candidato à guilda do PC, bom no que faz", "um candidato a cargo na empresa, com experiência", "um investidor ou sócio com dinheiro e uma condição", "alguém com cargo (prefeitura, associação, emissora) que quer o PC como aliado", "quem precisa de ajuda e tem com que retribuir", "um pretendente adulto"]},
+          {"from": 50, "who": ["um candidato à guilda do PC", "um investidor com pressa", "um contratante", "um rival curioso", "um desesperado que pede ajuda", "um oportunista"]},
+          {"from": 0, "who": ["um denunciante", "um cobrador", "um oportunista", "um rival", "um desesperado sem outra porta", "um jornalista hostil"]}
+        ],
+        "how": "Nasce com ficha, um motivo dele e o país de onde vem; cita o que viu ou leu. Fala com quem atende o PC (a equipe, o telefone, o balcão) e espera a vez: nunca interrompe a cena. Quem decide é o PC; receber ou recusar cumpre (--fulfills).",
+        "count_23_days": "uma tirada a cada 3 dias no mundo inteiro: ~7 tiradas; com renome 45 ou mais, ~6 pessoas"
+      },
+      "rule": "o tick tira sozinho, com o dado da semente: uma região por vez (a há mais tempo sem visita, entre as que têm renome e notícia do PC nos últimos by_public.window_days dias). Quem veio fica devido no recap (FAMA_<dia>), e a tirada espera enquanto by_public.max_waiting pessoas não foram recebidas. O renome não sobe com a visita"
+    },
     "no_mass_media": false,
     "gain": {
       "by_band": {"bairro": "dezenas", "cidade": "centenas", "nacional": "regiao", "global": "regiao"},

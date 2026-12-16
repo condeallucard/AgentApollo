@@ -295,6 +295,151 @@ class SlTableTest(SandboxCase):
         self.assertEqual({s["consequence_of"]: s["status"] for s in c.load("agent_state/world.json")["scheduled"]},
                          {"loc_p_fechado": "done", "loc_p_c": "due"})
 
+    def _house(self, **staff):
+        """A empresa do Jin, com a Do na direção e o teste dela num turno aplicado."""
+        sheet = json.loads((self.c.root / "entities/characters/pc_jin.json").read_text(encoding="utf-8"))
+        sheet["stats"]["hp"] = {"current": 12, "max": 12}
+        do = {**sheet, "id": "npc_do", "kind": "npc", "profile": {**sheet["profile"], "name": "Do"}}
+        do.pop("guild")
+        for cid, ch in (("pc_jin", sheet), ("npc_do", do)):
+            (self.c.root / f"entities/characters/{cid}.json").write_text(json.dumps(ch), encoding="utf-8")
+        c = Campaign.open("sonda")
+        money = c.load_copy(c.character_path("pc_jin"))
+        money["money"]["copper"] = 10**10
+        c.write_now(c.character_path("pc_jin"), money)
+        who = {"npc": "npc_do", "role": "Diretora", "level": "direcao", "skill": "conhecimento", "test": "T000900:r1", "grade": "vantagem",
+               "trait": "negocia sem levantar a voz", "salary_week": 700, "since": -9, "task": {"kind": "projeto", "id": "proj_x"}, **staff}
+        c.write_now("entities/factions/fac_casa.json", {
+            "id": "fac_casa", "name": "Casa", "agenda": "x", "clocks": [], "members": ["pc_jin"], "leader": "pc_jin",
+            "sovereignty": {"kind": "subordinada", "of": "loc_coreia"},
+            "company": {"country": "loc_coreia", "staff": [who], "hunters": {}, "cycle": {"last": c.today() - 3}, "projects": [
+                {"id": "proj_x", "name": "Posto", "why": "o bairro tem médico", "country": "loc_coreia", "scale": "bairro", "charity": False,
+                 "returns": ["dinheiro", "poder"], "filled": 3, "spent": 10**8, "crits": 0, "status": "active"}]}})
+        return Campaign.open("sonda")
+
+    def test_the_staff_works_and_the_project_pays(self):
+        """DEV-20261216-SL-79 (klein T000233, T000237): o crítico da Diretora Geral e o cargo dela não mudavam nada. O grade sai
+        da rolagem; o ciclo rola, paga a folha, enche o projeto e grava o retorno; a conta à mão é recusada."""
+        from engine import company
+        from engine import turns as turns_mod
+        from engine.apply import ValidationFailed, apply_turn
+        from unittest import mock
+
+        test = mock.patch("engine.company._test_roll", return_value={"degree": "critical_success", "margin": 6})
+        test.start()
+        self.addCleanup(test.stop)
+        c = self._house(grade="limpo")
+        self.assertIn("COMPANY", validate_campaign(c).codes())  # o crítico é vantagem, nunca 'limpo'
+        c = self._house()
+        self.assertNotIn("COMPANY", validate_campaign(c).codes())
+        self.assertIn("engine company", company.turn_line(c))
+        tid, _ = turns_mod.new_turn(c, "fechar o ciclo", "")
+        got = company.run_cycle(c, "fac_casa", tid, rng=lambda n: n - 1)  # 19 com vantagem: sucesso, duas partes, projeto cheio
+        self.assertEqual(got["record"]["net"], -300 - 10**8 + int(2 * 10**8 * 1.2))
+        rel = f"turns/{tid}.json"
+
+        def send(change=None):
+            c = Campaign.open("sonda")
+            t = c.load_copy(rel)
+            t["intent"] = {**t["intent"], "type": "social.talk", "summary": "x"}
+            t["resolution"], t["narrative"] = "x", "\n".join(got["lines"])
+            if change:
+                change(t)
+            c.write_now(rel, t)
+            return apply_turn(c, tid)
+        kept = c.load_copy(rel)
+        with self.assertRaises(ValidationFailed) as ctx:  # o ganho mexido à mão
+            send(lambda t: next(o for o in t["state_changes"] if o.get("path") == "money.copper").update(value=10**12))
+        self.assertIn("COMPANY_CYCLE", ctx.exception.report.codes())
+        Campaign.open("sonda").write_now(rel, kept)
+        try:
+            send()
+        except ValidationFailed as exc:
+            self.fail(str(exc.report.errors))
+        c = Campaign.open("sonda")
+        self.assertEqual(c.faction("fac_casa")["company"]["projects"][0]["status"], "done")
+        self.assertEqual([x["id"] for x in company.open_leverage(c)], ["trunfo_proj_x"])
+        self.assertEqual(company.cycles_due(c, c.faction("fac_casa")), 0)
+
+    def test_portals_differ_and_the_lot_has_its_price(self):
+        """Autor, 2026-12-16 (klein): 'toda dungeon tem o mesmo drop', 'não vejo os cristais', o medo do Mestre encarecer o
+        lote, e 'ele me prende aos bairros'. O tipo e o preço saem da semente, o saque do engine, e o país inteiro é listado."""
+        from engine import portals
+        from engine import turns as turns_mod
+        from engine.errors import EngineError, Report
+
+        c, lots = self.c, [f"SEL{d}-{n}" for d in range(30) for n in range(30)]
+        table, gross = portals.rules(c)["kinds"]["table"], {}
+        for k in table:
+            gross[k["id"]] = portals.expected(c, "A", k)
+            self.assertGreater(gross[k["id"]] * 0.6, 10**10, k["id"])  # nem o pior tipo, sem guilda, dá prejuízo no mínimo
+        self.assertEqual(len({portals.kind_of(c, x)["id"] for x in lots}), len(table))
+        paid = [portals.price(c, x, "A") for x in lots]
+        self.assertLessEqual(max(p for p, _ in paid), 15 * 10**9)  # o rival nunca passa de metade do saque do rank
+        self.assertLess(sum(r for _, r in paid) / len(paid), 0.1)
+        lid = "loc_portal_sel1_1"
+        c.write_now(f"world/locations/{lid}.json", {"id": lid, "name": "x", "kind": "portal", "parent": "loc_seul_gwanak", "rank_apparent": "A",
+                                                    "rank_real": "A", "rights_owner": "pc_jin", "population": 50})
+        self.assertNotIn("population_floor", str(validate_campaign(Campaign.open("sonda")).errors))  # a população do portal é de monstro
+        want, rep = portals.price(c, "SEL1-1", "A")[0], Report()
+        portals.check(c, {"state_changes": [{"op": "inc", "path": "money.copper", "value": -want - 1, "reason": "leilao:SEL1-1"},
+                                            {"op": "inc", "path": "money.copper", "value": 5, "reason": "venda_cristal:T1 (SEL1-1)"}]}, rep)
+        self.assertEqual(set(rep.codes()), {"AUCTION_PRICE", "HAUL_BY_HAND"})
+        tid, _ = turns_mod.new_turn(c, "minerar", "")
+        got = portals.haul(c, [lid], tid, rng=lambda n: 5)  # veio 49, sem 10 natural
+        self.assertTrue(all(mark in got["lines"][1] for mark in ("🪨", "💎", "🦴")), got["lines"])
+        kind = portals.kind_of(c, "SEL1-1")
+        stones = (round(50 * kind["population"]) + 10) * 5 * 10**8
+        self.assertEqual(got["net"], round((stones * (1 + kind["material"] / 5) + round(49 * kind["crystals"]) * 10**8) * 0.6))
+        rep = Report()
+        portals.check(c, {"narrative": "vendeu tudo", "state_changes": c.load(f"turns/{tid}.json")["state_changes"]}, rep)
+        self.assertEqual(rep.codes(), ["HAUL_UNSHOWN"])
+        c.write_now(f"world/locations/{lid}.json", {**c.location(lid), "hauled": True})
+        with self.assertRaises(EngineError):
+            portals.haul(c, [lid], tid)
+
+    def test_distance_does_not_bar_the_player(self):
+        """A AGI acima de 40 dá número (a klein, AGI 193, viajava como quem tem 40), e o quadro lista o país e o mundo."""
+        from engine import portals
+
+        sheet = self.c.load_copy(self.c.character_path("pc_jin"))
+        sheet["stats"]["attributes"]["AGI"] = 133
+        self.c.write_now(self.c.character_path("pc_jin"), sheet)
+        c = Campaign.open("sonda")
+        self.assertEqual(R.speed_mult(c.universe, c.character("pc_jin"))[0], 515)
+        self.assertIn("m/s", R.speed(c.universe, c.character("pc_jin")))
+        opt_in.daily_tables(c, c.today() - 1, c.today(), [])
+        text = opt_in.board_text(c)
+        self.assertRegex(text, r"COR\d+-\d+ \(\w.*o PC chega em \d+ s")
+        self.assertIn("distância nunca barra", text)
+        self.assertRegex(portals.abroad(c, "loc_brasil"), r"o PC chega em 85 min|o PC chega em 1,4 h")
+
+    def test_the_fame_brings_people_by_itself(self):
+        """DEV-20261216-SL-79: renome 90 e nenhuma visita em 237 turnos da klein. O tick tira, e quem vem nasce devido."""
+        from engine.world import fame_draw_due
+
+        self.c.write_now("world/fame.json", {"regions": {"loc_coreia": {"renome": 90, "reputacao": 80}}})
+        self.c.write_now("knowledge/_public.json", {"holder": "_public", "items": [
+            {"id": "K0001", "about": ["pc_jin"], "learned": {"day": 0}, "reach": {"band": "global", "origin": "loc_coreia", "poster": "pc_jin"}}]})
+        ws = {"scheduled": []}
+        lines = fame_draw_due(Campaign.open("sonda"), [], ws, 0, 30)
+        came = [s for s in ws["scheduled"] if s["id"].startswith("FAMA_")]
+        self.assertEqual(len(came), 2, lines)  # a terceira espera as duas serem recebidas
+        self.assertTrue(all(s["status"] == "due" and "K0001" in s["description"] for s in came))
+        self.assertEqual(fame_draw_due(Campaign.open("sonda"), [], ws, 0, 30), [])  # o mesmo período não tira de novo
+
+    def test_a_critical_outside_the_fight_leaves_something(self):
+        from engine.errors import Report
+
+        turn = {"intent": {"type": "social.talk"}, "facts": [], "rolls": [
+            {"id": "r1", "actor": "npc_do", "skill": "conhecimento", "degree": "critical_success"}]}
+        rep = Report()
+        opt_in.check_crits(self.c, turn, rep)
+        self.assertIn("CRIT_NO_EFFECT", rep.codes())
+        turn["state_changes"], rep = [{"reason": "critico:r1 a Do ganha um dom"}], Report()
+        opt_in.check_crits(self.c, turn, rep)
+        self.assertEqual(rep.codes(), [])
+
     def test_a_theme_the_world_lacks_is_refused(self):
         """Leva 244: o preset do SL nasce sem a escravidão; a chave de um tema que o mundo não tem é THEME_UNKNOWN."""
         self.assertNotIn("THEME_UNKNOWN", validate_campaign(self.c).codes())

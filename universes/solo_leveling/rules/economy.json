@@ -101,10 +101,11 @@
       "unit": "cristais do rank do portal; o valor sai do #crystals.by_rank (1/5 da pedra desde 2026-12-10). A pedra de cada corpo é à parte (#essence_stones)",
       "vein": "cada 10 natural num d10 abre outro veio: rola mais 2d10+39 e soma; o 10 dessa rolagem abre outro, sem teto",
       "odds": "19% dos portais rendem o dobro ou mais, ~4% o triplo ou mais; média ~61",
-      "how": "uma rolagem pelo engine (roll 2d10+39 --purpose saque), que mostra cada d10; o saque é do grupo que limpou e minerou, antes do #sale_tax e da #raid_split"
+      "how": "engine haul <c> <loc_portal…> [mais portais] --turn T: rola o veio, soma pedra, cristal e material pelo tipo do portal (rules/portals.json#kinds), desconta o #sale_tax e anexa a venda; uma vez por portal, e a linha 🪨 💎 🦴 vai à página. O saque é do grupo que limpou e minerou: com grupo, o #raid_split sai da parte dos outros por op"
     }
   },
   "sale_tax": {
+    "seller": {"path": "guild.affiliation", "member": "guild", "alone": "solo"},
     "source": "NOVEL cap. 25 (40% para quem vende sozinho, 10% para guilda, porque a guilda se mobiliza quando a Associação chama; o Jinwoo vende ~300 mi e fica com ~180 mi); SL-RASCUNHO S20 (autor 29/11); triagem T-019",
     "solo": 0.4,
     "guild": 0.1,
@@ -958,7 +959,7 @@
       "gerencia": 15,
       "direcao": 18
     },
-    "skills": "a perícia que a função usa: marketing, imprensa e vendas, persuasao; direção, gestão e finanças, conhecimento; recrutamento e segurança, intuicao; auditoria, investigacao",
+    "degree": "a nota do teste fica com a pessoa para sempre e muda o que ela rende no cargo: crítico, vantagem; passar raspando, um defeito (rules/company.json#staff.grades). Quem é contratado entra no bloco company da facção do PC e trabalha todo ciclo (rules/company.json#cycle)", "skills": "a perícia que a função usa: marketing, imprensa e vendas, persuasao; direção, gestão e finanças, conhecimento; recrutamento e segurança, intuicao; auditoria, investigacao",
     "count": "3 finalistas: primeira linha (+4) contra direção 18 passa em 35% cada, ~73% de ao menos um apto; bom (+3) contra gerência 15, 45% cada, ~83%; competente (+2) contra operacional 12, 55% cada, ~91%",
     "provisional": true,
     "provisional_why": "os níveis por faixa e as CDs por cargo não têm fonte na obra: números do Demiurgus aprovados pelo autor, para rever depois de uma mesa"
