@@ -14,6 +14,7 @@ import unittest
 from support import REPO, SandboxCase
 
 from engine import lookup
+from engine import ops as ops_mod
 from engine import opt_in
 from engine import rules as R
 from engine.campaign import Campaign
@@ -2028,16 +2029,87 @@ class SlTableTest(SandboxCase):
         self.assertEqual([(s["day"], s["waits_pc"], s["agenda"]) for s in daily], [(day + 1, True, True)])
         self.assertIn("Missão diária", daily[0]["description"])
 
-    def test_the_shop_sells_only_items(self):
-        """DEV-20261208-SL-59 (autor 08/12, 'Tem que ser como a obra'): a Loja do Sistema não vende habilidade."""
-        from engine.errors import Report
-        from engine.sm_rules import check_shop
+    def test_the_shop_spends_the_gold(self):
+        """DEV-20261216-SL-80 (autor, klein T000238: 'não existe como gastar' e 'itens que não mudem toda hora'): a Loja vende
+        melhoria e habilidade nova, a peça cresce de +1 a +10 com o drop de material, e o topo é a peça única da campanha."""
+        from engine import shop
+        from engine import turns as turns_mod
+        from engine.errors import EngineError, Report
+        from engine.validate import mold_issues
 
-        for item, codes in (("habilidade_nova", ["SHOP_NOT_SOLD"]), ("melhoria_de_habilidade", ["SHOP_NOT_SOLD"]), ("pocao", [])):
+        rel = self.c.character_path("pc_jin")
+        sheet = self.c.load_copy(rel)
+        piece = lambda i, **k: {"id": i, "name": i, "qty": 1, "weight_kg": 0, "rank": "S", "kind": "anel", "mechanics": {"AGI": 20}, **k}  # noqa: E731
+        sheet["inventory"]["carried"] += [piece("item_a", weapon="adaga", kind="arma")] + [piece(f"item_m{n}") for n in range(10)] + [piece("item_r", rank="A")]
+        sheet["inventory"]["equipped"] = {"arma": "item_a"}
+        body = {"name": "Braço", "mold": "reforco", "level": 1, "rank": "S", "mechanics": {"FOR": 20}, "source": "sistema:x"}
+        sheet["abilities"]["techniques"] += [body]
+        sheet["money"]["ouro"] = 20 * 10**9
+        self.c.write_now(rel, sheet)
+        c = Campaign.open("sonda")
+
+        def after(tid):  # a ficha com as ops do turno
+            doc = c.load_copy(rel)
+            got = [o for o in c.load(f"turns/{tid}.json")["state_changes"] if o.get("file") == rel]
+            for o in got:
+                doc = ops_mod.apply_op(doc, o)[0]
+            return doc, got
+
+        def codes(doc, got):
             rep = Report()
-            check_shop(self.c, {"state_changes": [{"op": "inc", "file": "entities/characters/pc_jin.json", "path": "money.ouro",
-                                                   "value": -1, "reason": f"loja:{item}:S"}]}, rep)
-            self.assertEqual([e["code"] for e in rep.errors], codes, item)
+            shop.check_sheet(c, rep, rel, sheet, doc, got)
+            return rep.codes()
+
+        # o reforço: 1+2+3+4+5 = 15 × 140 mi, +2 por +, e o efeito próprio no +5
+        tid, _ = turns_mod.new_turn(c, "reforçar", "")
+        for bad in (["item_r"], ["item_a"], ["item_m0", "item_m0"], []):
+            with self.assertRaises(EngineError):
+                shop.reinforce(c, "item_a", bad, tid)
+        got = shop.reinforce(c, "item_a", [f"item_m{n}" for n in range(5)], tid)
+        self.assertEqual((got["cost"], got["plus"]), (2_100_000_000, 5))
+        doc, done = after(tid)
+        mine = next(i for i in doc["inventory"]["carried"] if i["id"] == "item_a")
+        self.assertEqual((mine["mechanics"]["AGI"], len(doc["inventory"]["carried"])), (30, len(sheet["inventory"]["carried"]) - 5))
+        self.assertEqual(codes(doc, done), ["REINFORCE_EFFECT"])
+        effect = {"name": "Dente", "item": "item_a", "mold": "reforco", "level": 1, "rank": "S", "mechanics": {"PER": 20}, "source": "sistema:reforco:item_a:E000001"}
+        doc["abilities"]["techniques"].append(effect)
+        self.assertEqual(codes(doc, done), [])
+        self.assertEqual(codes(doc, [o for o in done if o["op"] != "remove"]), ["REINFORCE"])  # sem gastar as peças
+        self.assertEqual(shop.steps_cost(c, "S", 0, 10), 7_700_000_000)
+        self.assertEqual(shop.bonus(c, "S", 10), 20)
+        # o efeito da peça só vale com ela no corpo
+        self.assertIn(("Dente", {"PER": 20}), R.powers(c.universe, doc))
+        doc["inventory"]["equipped"] = {}
+        self.assertNotIn(("Dente", {"PER": 20}), R.powers(c.universe, doc))
+        # a melhoria: o Nv.2 no S muda o número, e a max pede o segundo atributo
+        turns_mod.discard_turn(c, tid)
+        tid, _ = turns_mod.new_turn(c, "melhorar", "")
+        self.assertEqual(shop.upgrade(c, "braço", tid)["cost"], 2 * 10**9)
+        doc, done = after(tid)
+        raised = next(t for t in doc["abilities"]["techniques"] if t["name"] == "Braço")
+        self.assertEqual((raised["level"], raised["mechanics"], mold_issues(c.universe, raised)), (2, {"FOR": 30}, []))
+        self.assertEqual(codes(doc, done), [])
+        done[0]["value"] += 1
+        self.assertEqual(codes(doc, done), ["SHOP_SKILL"])
+        # o dado do golpe acima do S existe, e o topo da Loja é um na campanha
+        blow = {"name": "g", "mold": "golpe_de_assinatura", "level": 2, "rank": "S", "mechanics": {"extra_damage_rank": "NAC", "limit": "1x por rodada"}}
+        self.assertEqual(mold_issues(c.universe, blow), [])
+        self.assertEqual(c.universe.rules("combat")["sword_rank_extra_damage"]["near_rank"]["NAC"], "15d8")
+        turns_mod.discard_turn(c, tid)
+        tid, _ = turns_mod.new_turn(c, "comprar", "")
+        item = shop.buy_unique(c, "adaga", tid)["item"]
+        self.assertEqual((sorted(item["mechanics"].values()), item["name"]), ([40, 40], shop.unique_name(c)))
+        doc, done = after(tid)
+        self.assertEqual(codes(doc, done), ["REINFORCE_EFFECT"])
+        self.assertIn(f"«{item['name']}»", shop.text(c))
+        # preço fora do catálogo, e o reforço à mão
+        buy = lambda value, why: [{"op": "inc", "path": "money.ouro", "value": value, "reason": why}]  # noqa: E731
+        self.assertEqual(codes(sheet, buy(-84, "loja:pocao_vida:E ×3 a 28")), [])
+        self.assertEqual(codes(sheet, buy(-1000, "loja:equipamento:S")), ["SHOP_PRICE"])
+        self.assertEqual(codes(sheet, buy(-28, "loja:elixir:E")), ["SHOP_PRICE"])
+        doc = json.loads(json.dumps(sheet))
+        next(i for i in doc["inventory"]["carried"] if i["id"] == "item_a")["plus"] = 3
+        self.assertEqual(codes(doc, []), ["REINFORCE"])
 
     def test_the_shadow_follows_its_owner(self):
         """Leva 281 (autor 04/12, 'Acompanha o dono'): a patente é o lugar no exército; a faixa cresce com o INT do dono acima da

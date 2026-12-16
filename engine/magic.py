@@ -223,8 +223,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         disc_rank = R.discipline_rank(u, ch, discipline)
     # a arte da forja: o cast da disciplina sobe n ranks até o teto, pagando o mana_cost do rank novo (rules/system.json#skills.forge)
     cap = ((u.optional_rules("system").get("skills") or {}).get("forge") or {}).get("rank_cap")
-    art = next(((t.get("name"), m["discipline_rank_bonus"]) for t in (ch.get("abilities") or {}).get("techniques") or []
-                if isinstance(t, dict) and isinstance((m := R.technique_mechanics(u, t)).get("discipline_rank_bonus"), dict)
+    art = next(((t.get("name"), m["discipline_rank_bonus"]) for t in R.techniques(ch)
+                if isinstance((m := R.technique_mechanics(u, t)).get("discipline_rank_bonus"), dict)
                 and m["discipline_rank_bonus"].get("discipline") == discipline), None) if cap and mixed is None and disc_rank else None
     if art and u.rank_index(disc_rank) < u.rank_index(cap):
         boosted = u.ranks[min(u.rank_index(cap), u.rank_index(disc_rank) + int(art[1].get("n") or 0)) - 1]  # rank_index é 1..n

@@ -1218,17 +1218,6 @@ def _check_reward_attribute(c: Campaign, att: dict, r: dict, raised: list[dict],
         rep.error("REWARD_ATTRIBUTE", f"{where}: atributo por recompensa (rules/rewards.json#attribute): " + "; ".join(problems))
 
 
-def check_shop(c: Campaign, turn: dict, rep: Report) -> None:
-    """A Loja do Sistema vende item, como na obra: o item do catálogo com sold false não se compra (rules/system.json#shop.catalog.
-    not_sold; DEV-20261208-SL-59, autor 08/12: 'Tem que ser como a obra'). Inerte sem a Loja."""
-    items = ((c.universe.optional_rules("system").get("shop") or {}).get("catalog") or {}).get("items") or {}
-    for i, o in enumerate(turn.get("state_changes") or []):
-        item = str(o.get("reason") or "").split(":")[1] if str(o.get("reason") or "").startswith("loja:") else None
-        if item and (items.get(item) or {}).get("sold") is False:
-            rep.error("SHOP_NOT_SOLD", f"state_changes[{i}]: a Loja não vende {item} (rules/system.json#shop.catalog.not_sold): a "
-                                       f"habilidade vem do feito, da missão, do Job Change, da pedra de runa do chefe e da caixa")
-
-
 def check_rewards(c: Campaign, turn: dict, rep: Report) -> None:
     """No turno: feito novo declara feat_rank; a recompensa entra na ficha no turno da entrega (teste 2 de rules/rewards.json)."""
     from fnmatch import fnmatch

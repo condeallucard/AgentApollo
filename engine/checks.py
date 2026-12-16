@@ -764,8 +764,7 @@ def _with_dis(mode: str) -> str:
 def _style(u, ch: dict, actor: str, tecnica: str) -> tuple[str, dict]:
     """Estilo declarado (--tecnica, --tecnica-alvo): técnica da ficha com mechanics.advantage; devolve a linha de procedência
     e a mecânica inteira (catálogo + ficha)."""
-    tech = next((t for t in (ch.get("abilities") or {}).get("techniques", []) or []
-                 if isinstance(t, dict) and R.fold(t.get("name") or "") == R.fold(tecnica)), None)
+    tech = next((t for t in R.techniques(ch) if R.fold(t.get("name") or "") == R.fold(tecnica)), None)
     mech = R.technique_mechanics(u, tech) if tech else {}
     if not tech:  # o título ativo com vantagem vale como Estilo (Matador de Lobos contra fera; rules/system.json#titles)
         tech = next((t for t in ch.get("titles") or [] if isinstance(t, dict) and t.get("active")

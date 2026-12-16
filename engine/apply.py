@@ -18,7 +18,7 @@ from . import calendar as cal_mod
 from .campaign import Campaign, safe_rel
 from .errors import EngineError, Report
 from .domain import check_seasons
-from .sm_rules import check_reward_overdue, check_rewards, check_shop
+from .sm_rules import check_reward_overdue, check_rewards
 from .magic import check_casts
 from . import grimoire
 from . import festival, genealogy
@@ -28,7 +28,7 @@ from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from . import external
 from .validate import mold_issues, seal_issue, stage_state_seal, technique_issues, turn_seal, validate_campaign
-from . import company, opt_in, portals
+from . import company, opt_in, portals, shop
 from .world import compute_tick, contest_issue, recovery_due, rested, scene_city, scheduled_tick, theme_canon, theme_carriers, theme_fact_echo, theme_holders
 from .apply_base import DEFAULT_SCENE, _reasons_for, turn_rel
 from .apply_domain import (_check_fame_and_devotion, _check_fame_audience, _check_fame_due, _check_feat_marked, _check_laws, _check_population, _check_quest_card, _check_quest_scale,
@@ -297,7 +297,6 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     check_interest(c, turn, rep)
     check_temperament(c, turn, rep)  # o temperamento e a guarda do dado (recado nº 38 D)
     check_rewards(c, turn, rep)
-    check_shop(c, turn, rep)
     _apply_config(c, turn, rep)
     _routine_training(c, turn, rep)
     _daily_quest(c, turn)
@@ -819,6 +818,7 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                         rep.error("TECHNIQUE_INCOMPLETE", f"{rel}: técnica nova '{t.get('name')}': {'; '.join(missing)} "
                                                           f"(rules/swordsmanship.json#technique_mechanics)")
                 # a habilidade forjada nova ou mudada (o Nv.2) recusa fora da linha do molde; a antiga só avisa (rules/system.json#skills.forge)
+                shop.check_sheet(c, rep, rel, b, after, [o for o in turn.get("state_changes") or [] if o.get("file") == rel])
                 old = {json.dumps(t, sort_keys=True) for t in (b.get("abilities") or {}).get("techniques", []) or []}
                 for t in (after.get("abilities") or {}).get("techniques", []) or []:
                     for msg in mold_issues(c.universe, t) if isinstance(t, dict) and json.dumps(t, sort_keys=True) not in old else []:

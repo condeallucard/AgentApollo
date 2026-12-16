@@ -288,12 +288,18 @@ def effective_attribute(u: Universe, ch: dict, attr: str) -> tuple[int, list[str
     return value, notes
 
 
+def techniques(ch: dict) -> list[dict]:
+    """As técnicas que valem agora: a presa a uma peça (campo item, o efeito próprio) só com a peça no corpo."""
+    worn = set(((ch.get("inventory") or {}).get("equipped") or {}).values())
+    return [t for t in (ch.get("abilities") or {}).get("techniques", []) or [] if isinstance(t, dict) and (not t.get("item") or t["item"] in worn)]
+
+
 def powers(u: Universe, ch: dict) -> list[tuple[str, dict]]:
     """(nome, mechanics) de tudo que dá número à ficha: traços, técnicas, o item equipado (inventory.equipped) e o título
     ativo (titles[] com active: true; rules/system.json#equipment e #titles do SL)."""
     ab = ch.get("abilities") or {}
     out = [(t.get("id"), trait_mechanics(u, t)) for t in ab.get("traits", []) or [] if isinstance(t, dict)]
-    out += [(t.get("name"), technique_mechanics(u, t)) for t in ab.get("techniques", []) or [] if isinstance(t, dict)]
+    out += [(t.get("name"), technique_mechanics(u, t)) for t in techniques(ch)]
     inv = ch.get("inventory") or {}
     worn = set((inv.get("equipped") or {}).values())
     out += [(i.get("name"), i["mechanics"]) for i in inv.get("carried", []) or []
@@ -612,7 +618,7 @@ def speed_mult(u: Universe, ch: dict) -> tuple:
     agi = effective_attribute(u, ch, "AGI")[0]
     ab = ch.get("abilities") or {}
     powers = [(t.get("name") or t.get("id"), trait_mechanics(u, t)) for t in ab.get("traits") or [] if isinstance(t, dict)]
-    powers += [(p.get("name"), technique_mechanics(u, p)) for p in ab.get("techniques") or [] if isinstance(p, dict)]
+    powers += [(p.get("name"), technique_mechanics(u, p)) for p in techniques(ch)]
     powers += [(p.get("name"), p.get("mechanics") or {}) for p in ab.get("heritage") or [] if isinstance(p, dict)]
     form_t, form = form_of(u, ch)
     if form_t:  # as asas valem só na forma (rules/combat.json#outside_powers.form)

@@ -81,6 +81,8 @@
       "provisional_why": "os degraus Nv.1, Nv.2 e max são rpg_adaptation; medidos na klein_orleans (leva 292) contra os chefes que o Klein enfrentou",
       "rule": "habilidade nova do Sistema = um molde de #skills.forge.molds no rank de #skills.forge.rank_of, com name, effect e o 'when' tirados do verbo lido (#skills.forge.reading). A técnica grava mold (o id do molde), level (1, 2, 'max') e rank; a mechanics é a linha do molde nesse level e rank, número nenhum do Mestre (SKILL_MOLD: o apply recusa a técnica nova ou mudada fora da linha; a antiga só avisa). Na linha: \"*\" = o texto do feito (when, counter, a disciplina); {\"$rank\": k} = o rank da habilidade + k (até o teto); {\"$table\": …} = o valor da tabela nesse rank; <ATR> = um atributo da ficha (<ATR2>, outro)",
       "rank_cap": "S",
+      "above_cap": {"$rank": "NAC", "system.json#equipment.attribute_by_rank": 30},
+      "above_cap_rule": "o degrau acima do S dentro da habilidade S (o Nv.2 e a max que pedem rank + 1) tem número próprio, para o nível nunca ser vazio: o atributo 30 (o mesmo +10 do A para o S) e o dado 15d8 (rules/combat.json#sword_rank_extra_damage.near_rank). A habilidade segue S. Achado DEV-20261216-SL-80: o Nv.2 do reforço no S era igual ao Nv.1; provisional, a obra não dá número",
       "rank_cap_rule": "a habilidade para no S como o item (#daily_quest.reward.rank_cap): o degrau acima do S vira o Nv.2 ou a max, e a evolução nunca passa do S; nunca habilidade NAC",
       "rank_of": {
         "feito": "o feat_rank do feito (rules/rewards.json)",
@@ -228,7 +230,7 @@
         "never": "eixo que o PC não viveu; o mesmo eixo para dois PCs da mesma mesa sem a assinatura dos dois"
       }
     },
-    "before": "antes do Job Change o Sistema não dá disciplina de mana: a caixa, a pedra de runa e o feito pagam técnica (a Loja vende só item, #shop.catalog.not_sold) (#skills); a semente de invocação da sessão zero é traço (#summon_seed)",
+    "before": "antes do Job Change o Sistema não dá disciplina de mana: a caixa, a pedra de runa e o feito pagam técnica (a Loja vende habilidade desde 16/12, mas não disciplina: #shop.catalog.skills_sold) (#skills); a semente de invocação da sessão zero é traço (#summon_seed)",
     "rule_provisional": "'2 a 4 opções' é rpg_adaptation; a decisão do autor (S10) só diz que o Sistema dá as escolhas",
     "unlock_level": 40,
     "unlock_source": "novel: '[O jogador alcançou o nível necessário.] [A missão de mudança de classe chegou.] Aceita? S/N' no nível 40, sem o jogador pedir (fanmtl 71; beebom.com); a classe oculta se recusa com aviso (fanmtl 88)"
@@ -355,18 +357,35 @@
       "top_note": "o item mais caro da Loja (novel cap. 24): fora do ×10, cerca de 36× o S",
       "items": {
         "equipamento": {
+          "label": "Equipamento",
+          "mult": 1,
           "price": "equipment_by_rank",
           "note": "arma, armadura, acessório"
         },
         "habilidade_nova": {
-          "sold": false,
-          "note": "habilidade nova do rank: só da caixa aleatória (#daily_quest.reward.box_table) e do feito, nunca da Loja (#shop.catalog.not_sold); o efeito é o da forja (#skills.forge)"
+          "label": "Habilidade nova",
+          "mult": 10,
+          "note": "uma habilidade do rank pago, Nv.1, com o molde que o jogador escolhe (#skills.forge.molds): op append abilities.techniques com mold, level 1, rank, a mechanics da linha e source sistema:loja:T####, e o ouro com reason loja:habilidade_nova:<rank>:<nome da habilidade>; ele descreve o que quer e o Sistema dá o nome"
         },
         "melhoria_de_habilidade": {
-          "sold": false,
-          "note": "a habilidade da ficha sobe um nível: só da caixa aleatória e do feito, nunca da Loja (#shop.catalog.not_sold); o efeito é o da forja (#skills.forge)"
+          "label": "Melhoria de habilidade",
+          "mult_by_level": {"2": 7.142857142857143, "max": 10.714285714285714},
+          "note": "a habilidade com molde que ele escolher sobe um nível (engine shop <c> --melhoria \"<nome>\"): no S, 2 bilhões do Nv.1 ao 2 e 3 bilhões do 2 à max, 10 vezes menos por rank abaixo. A habilidade sem mold cuja mecânica já é a do Nv.1 de um molde (o Duelo de Adaga é estilo, a Tenacidade é tenacidade) ganha o campo mold e o rank pago e sobe pela op; a que veio da obra com número próprio (#skills.forge.pay.from_a_work) fica como está. A forma final não se vende: só por feito (#skills.evolution). Degrau que não muda número nenhum não se vende (SHOP_DEAD)"
+        },
+        "peca_unica": {
+          "label": "A peça única",
+          "price_total": 10000000000,
+          "rank": "S",
+          "attribute": 40,
+          "id": "item_peca_unica",
+          "container": "jogador_do_sistema",
+          "names": ["Meia-Noite de Aço", "Última Palavra", "Juízo Calado", "Fio do Eclipse", "Dente do Abismo", "Fome de Vidro"],
+          "effect_how": "op append abilities.techniques com item item_peca_unica, um mold de #skills.forge.molds que o jogador escolhe, level max, rank S, a mechanics da linha e source sistema:loja:T####; só vale com a peça no corpo",
+          "note": "uma na campanha: a arma do jeito que ele luta, com o dobro do atributo da peça S nos dois maiores dele e um efeito na max (engine shop <c> --unica <arma>). A obra diz o preço do topo (#shop.catalog.top) e não nomeia o item: o nome é criado, fixo na campanha, e nenhum NPC o conhece. Reforça-se como as outras (#equipment.reinforce)"
         },
         "pocao": {
+          "label": "Poção",
+          "mult": 0.01,
           "price": "equipment_by_rank × 1/100",
           "note": "PV ou mana; preço não achado na obra (o '100 de ouro' é de jogo de fã)",
           "effect": {
@@ -376,23 +395,29 @@
           }
         },
         "caixa_aleatoria": {
+          "label": "Caixa aleatória",
+          "mult": 0.5,
           "price": "equipment_by_rank × 1/2",
           "note": "um item sorteado pela #daily_quest.reward.box_table; a caixa comprada sai no rank pago (do E ao rank real do Jogador, como a #shop.catalog.window), e o crítico do d20 sobe um rank como na #daily_quest.reward.box_rule; a da missão diária segue no rank real. Decisão do autor 2026-12-08 (pop-up da leva 294, DEV-20261208-SL-61): 'Rank do preço'; lida ao pé da letra, a Caixa E (1.400) dava item S a um Jogador S (~150 mi de ouro esperados pela dungeon S)"
         },
         "dungeon_instantanea": {
+          "label": "Dungeon instantânea",
+          "mult": 1,
           "price": "equipment_by_rank",
           "opens": "portal",
           "note": "T-030: #instant_dungeon"
         },
         "chave_de_portal": {
+          "label": "Chave de portal",
+          "mult": 2,
           "price": "equipment_by_rank × 2",
           "opens": "portal",
           "note": "T-030: #instant_dungeon"
         }
       },
-      "not_sold": "a Loja vende item (poção, arma, armadura, acessório, consumível, caixa, dungeon, chave), como na obra: habilidade não se compra (o item com sold false não entra na janela nem se compra). A habilidade vem do feito (#feat_payment, #skills.by_use), da missão (#daily_quest.emergency_quest), do Job Change (#class), da pedra de runa do chefe (#skills.rune_stone) e da caixa aleatória. Fontes: cbr.com (Sung Jinwoo's Major Abilities), readsololevelingmanga.us (a Loja vende poção, roupa, comida e arma; a Furtividade da pedra do Kang Taeshik, o Medo do Dragão da pedra do Kamish); achado DEV-20261208-SL-59; decisão do autor 2026-12-08 (pop-ups da leva 291): 'Tem que ser como a obra', a caixa fica",
-      "window": "a janela da Loja lista cada item com o preço de todos os ranks, do E até o rank real do Jogador (o mesmo do #daily_quest.reward.box_rule), sem cortar os de cima nem os de baixo; fecha com a linha do que o saldo compra hoje (quantos de cada item, no maior rank que cabe) e aponta a fonte de ouro que ele já tem no inventário (a dungeon instantânea e a chave, com o ouro do #shop.gold_income pelo rank) (achado DEV-20261202-SL-34, klein T000096: a Loja mostrou o D e a Caixa C a um Jogador S com a Dungeon Instantânea S guardada); autor 02/12, klein T000111–T000112: a interface com E a S em cada item e o que o ouro compra, não só o rank dele e o de baixo",
-      "rule": "preço fixo do catálogo, nunca pela conta do PC nem inventado na hora; item fora do catálogo não se compra. Compra: op inc money.ouro com o valor negativo com reason 'loja:<item>:<rank>' e o item no inventário"
+      "skills_sold": "decisão do autor 2026-12-16 (pop-up, DEV-20261216-SL-80), que revê a de 2026-12-08 (leva 291, \"Tem que ser como a obra\"): a Loja vende melhoria e habilidade nova, porque o ouro não tinha onde ser gasto (4,78 bilhões parados na klein, T000238). O que a habilidade vendida não substitui: a forma final, a pedra de runa do chefe, o Job Change e a recompensa do feito seguem só por feito (#skills.evolution, #feat_payment, #class)",
+      "window": "engine shop <c> imprime: a janela da Loja lista cada item com o preço de todos os ranks, do E até o rank real do Jogador (o mesmo do #daily_quest.reward.box_rule), sem cortar os de cima nem os de baixo; fecha com a linha do que o saldo compra hoje (quantos de cada item, no maior rank que cabe) e aponta a fonte de ouro que ele já tem no inventário (a dungeon instantânea e a chave, com o ouro do #shop.gold_income pelo rank) (achado DEV-20261202-SL-34, klein T000096: a Loja mostrou o D e a Caixa C a um Jogador S com a Dungeon Instantânea S guardada); autor 02/12, klein T000111–T000112: a interface com E a S em cada item e o que o ouro compra, não só o rank dele e o de baixo",
+      "rule": "preço fixo do catálogo, nunca pela conta do PC nem inventado na hora; item fora do catálogo não se compra, e o apply confere o preço (SHOP_PRICE). Compra: op inc money.ouro com o valor negativo com reason 'loja:<item>:<rank>' e o item no inventário"
     },
     "sell_to_shop": {
       "source": "NOVEL cap. 29 e 70 (150 mil e 200 mil de ouro por peça de chefe do Castelo do Demônio)",
@@ -449,6 +474,16 @@
     "attribute_rule": "arma e armadura do Sistema dão +atributo pelo rank (um atributo; o Capacete S dá dois, fanmtl 80; o acessório segue #accessory_by_rank) (mechanics {<ATR>: n} no item; vale só equipado em inventory.equipped); armadura soma ac_bonus como qualquer armadura",
     "attribute_provisional": true,
     "attribute_why": "S +20 e A +10 da obra; B, C, D e E são a metade a cada degrau, arredondada (sem número na obra)",
+    "reinforce": {
+      "source": "decisão do autor 2026-12-16 (pop-up, DEV-20261216-SL-80: 'ver uma forma de ter itens que não mudem toda hora'): reforço de +1 a +10; a obra não tem reforço de item",
+      "currency": "ouro",
+      "max": 10,
+      "mult_per_plus": 0.5,
+      "effect_at": [5, 10],
+      "rule": "a peça que o jogador escolheu cresce com ele, e o drop vira material em vez de troca: cada + gasta uma peça do mesmo rank e ouro (o número do + vezes metade do preço da peça do rank: no S, 140 milhões × o número, 7,7 bilhões até o +10) e nunca falha. Cada atributo da peça sobe até dobrar a tabela do rank (#attribute_by_rank) no +10: no S, +2 por +. A peça de conjunto e a única também se reforçam. Comando: engine shop <c> --reforco <item> --pecas <id,id…> --turn T; à mão o apply recusa (REINFORCE)",
+      "effect_how": "op append abilities.techniques com item <item>, o mold lido do que ele mais fez com a peça (#skills.forge.reading, os E#### no source sistema:reforco:<item>:E####…), level 1 no +5 e 2 no +10 (a mesma técnica sobe), rank o da peça e a mechanics da linha; só vale com a peça no corpo",
+      "offer": "caiu peça do mesmo rank e ele não vai vestir: a janela do drop diz para qual das equipadas ela serve de material e quanto custa o próximo +"
+    },
     "effect": "o efeito do item (paralisia, sangramento, +dano contra blindado) vai em effect e o Mestre o aplica como condição do alvo (rules/combat.json#conditions) quando o golpe pousa; conjunto: #sets",
     "window": "[Item: <nome>] · Rank · Tipo · Ataque (o dado do rank) · atributos · efeito, no turno em que cai ou é comprado",
     "transfer": "consumível do Sistema some na mão de outro, mas dado na boca funciona (fanmtl 62, 122); item permanente se dá (o Orbe a uma sombra, a Espada Longa ao Igris)",

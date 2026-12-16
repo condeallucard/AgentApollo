@@ -104,9 +104,10 @@
       ]
     },
     {
-      "when": "Loja do Sistema, ouro, comprar com ouro, vender drop à Loja, item materializado",
+      "when": "Loja do Sistema, ouro, gastar o ouro, comprar com ouro, comprar habilidade, melhorar habilidade, reforçar item, reforço, peça única, vender drop à Loja, item materializado",
       "see": [
         "rules/system.json#shop",
+        "rules/system.json#equipment.reinforce",
         "rules/economy.json#extra_currencies"
       ]
     },

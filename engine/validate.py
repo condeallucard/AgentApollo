@@ -530,37 +530,51 @@ def technique_issues(c: Campaign, tech: dict) -> tuple[list[str], list[str]]:
     return bad, missing
 
 
-def mold_issues(u, tech: dict) -> list[str]:
-    """A habilidade forjada (campo mold) tem a mecânica da linha do molde no level e no rank dela, cada número lido da tabela
-    citada (rules/system.json#skills.forge; decisão do autor 2026-12-08, leva 292). Sem a forja no universo: nada."""
-    forge = ((u.optional_rules("system").get("skills") or {}).get("forge") or {})
-    if not forge or tech.get("mold") is None:
-        return []
+def mold_line(u, tech: dict) -> dict:
+    """A mecânica da linha do molde no level e no rank da habilidade, cada número lido da tabela citada; "*" = o texto do feito e
+    <ATR> = um atributo da ficha (rules/system.json#skills.forge). EngineError = molde, rank ou level fora da regra."""
+    forge = u.optional_rules("system")["skills"]["forge"]
     molds = forge.get("molds") or {}
     names = tech["mold"] if isinstance(tech["mold"], list) else [tech["mold"]]  # a forma final: [o da max, o segundo no Nv.1]
     if not names or any(not isinstance(molds.get(m), dict) for m in names):
-        return [f"molde {tech['mold']!r} fora de #skills.forge.molds ({', '.join(molds)})"]
+        raise EngineError("SKILL_MOLD", f"molde {tech['mold']!r} fora de #skills.forge.molds ({', '.join(molds)})")
     rank, cap = tech.get("rank"), forge.get("rank_cap", u.ranks[-1])
     if rank not in u.ranks or u.rank_index(rank) > u.rank_index(cap):
-        return [f"rank {rank!r}: de {u.ranks[0]} a {cap} (#skills.forge.rank_cap)"]
+        raise EngineError("SKILL_MOLD", f"rank {rank!r}: de {u.ranks[0]} a {cap} (#skills.forge.rank_cap)")
     levels = [str(tech.get("level")).lower()] + ["1"] * (len(names) - 1)
     rows = [(molds[m].get("levels") or {}).get(lv) for m, lv in zip(names, levels)]
     if rows[0] is None:
-        return [f"level {tech.get('level')!r} ∈ {', '.join(molds[names[0]].get('levels') or {})}"]
+        raise EngineError("SKILL_MOLD", f"level {tech.get('level')!r} ∈ {', '.join(molds[names[0]].get('levels') or {})}")
     want = {k: v for row in reversed(rows) for k, v in (row or {}).items()}  # a linha da max vale onde as duas têm a chave
-    top = u.rank_index(cap)
+    top, above = u.rank_index(cap), forge.get("above_cap") or {}
 
     def resolve(spec):  # {"$rank": k} = o rank + k; {"$table": "<arquivo>#<chave>", "$rank": k, "$text": "…{}…"} = a tabela nele
         if isinstance(spec, dict) and "$rank" in spec:
-            r = u.ranks[max(1, min(top, u.rank_index(rank) + int(spec["$rank"]))) - 1]  # rank_index é 1..n
+            at = u.rank_index(rank) + int(spec["$rank"])
+            r = u.ranks[max(1, min(top, at)) - 1]  # rank_index é 1..n
             if "$table" not in spec:
-                return r
+                return above.get("$rank", r) if at > top else r
+            if at > top and spec["$table"] in above:  # o degrau acima do teto tem número próprio (SL-80: o Nv.2 no S não mudava nada)
+                return above[spec["$table"]]
             file, _, path = spec["$table"].partition("#")
             val = u.rules(file.removesuffix(".json"))
             for part in path.split("."):
                 val = val[part]
             return spec["$text"].format(val[r]) if "$text" in spec else val[r]
         return {k: resolve(v) for k, v in spec.items()} if isinstance(spec, dict) else spec
+
+    return resolve(want)
+
+
+def mold_issues(u, tech: dict) -> list[str]:
+    """A habilidade forjada (campo mold) tem a mecânica da linha do molde no level e no rank dela (rules/system.json#skills.forge;
+    decisão do autor 2026-12-08, leva 292). Sem a forja no universo: nada."""
+    if not ((u.optional_rules("system").get("skills") or {}).get("forge") or {}) or tech.get("mold") is None:
+        return []
+    try:
+        exp, got = mold_line(u, tech), R.technique_mechanics(u, tech)
+    except EngineError as e:
+        return [e.message]
 
     def same(w, g) -> bool:  # "*" = o texto que nasce do feito (when, counter, a disciplina)
         if w == "*":
@@ -569,13 +583,13 @@ def mold_issues(u, tech: dict) -> list[str]:
             return isinstance(g, dict) and set(w) == set(g) and all(same(w[k], g[k]) for k in w)
         return w == g
 
-    exp, got = resolve(want), R.technique_mechanics(u, tech)
     slots = sorted(v for k, v in exp.items() if k.startswith("<"))  # <ATR>, <ATR2>: qualquer atributo da ficha
     plain_w = {k: v for k, v in exp.items() if not k.startswith("<")}
     plain_g = {k: v for k, v in got.items() if not (slots and k in u.attributes)}
     if same(plain_w, plain_g) and slots == sorted(v for k, v in got.items() if slots and k in u.attributes):
         return []
-    return [f"mechanics {json.dumps(got, ensure_ascii=False)} ≠ molde {'+'.join(names)} Nv.{tech.get('level')} {rank}: "
+    names = "+".join(tech["mold"] if isinstance(tech["mold"], list) else [tech["mold"]])
+    return [f"mechanics {json.dumps(got, ensure_ascii=False)} ≠ molde {names} Nv.{tech.get('level')} {tech.get('rank')}: "
             f"{json.dumps(exp, ensure_ascii=False)}"]
 
 

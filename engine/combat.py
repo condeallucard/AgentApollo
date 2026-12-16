@@ -154,8 +154,7 @@ def _defend(c: Campaign, turn: str | None, rng, *, how: str, attacker: str, att:
     if how == "apara" and not drank:
         raise EngineError("PARRY_NO_SWORD", f"{defender} não tem rank de espada: não apara (a reação dele é --esquiva; rules/combat.json#defense)")
     if spell_rank is not None:
-        if not any(R.technique_mechanics(u, t).get("parries_spells") for t in (de.get("abilities") or {}).get("techniques", []) or []
-                   if isinstance(t, dict)):
+        if not any(R.technique_mechanics(u, t).get("parries_spells") for t in R.techniques(de)):
             raise EngineError("PARRY_SPELL", f"{defender}: feitiço só se apara com técnica parries_spells (Quebra de Feitiço); "
                                              f"ninguém esquiva feitiço por esta regra (rules/combat.json#defense.spells)")
         if u.rank_index(spell_rank) > u.rank_index(drank):
@@ -265,8 +264,8 @@ def run_initiative(c: Campaign, actors: list[str], *, turn: str | None = None, r
         prov = [f"{u.attribute('AGI')} {base}{f' {touki:+d} efetivo' if touki else ''} → mod {mod:+d} (ficha {actor})"]
         if sbonus:
             prov.append(f"escola {school} {sbonus:+d} (rules/swordsmanship.json#schools)")
-        for t in (ch.get("abilities") or {}).get("techniques", []) or []:
-            tb = int(R.technique_mechanics(u, t).get("initiative", 0) or 0) if isinstance(t, dict) else 0
+        for t in R.techniques(ch):
+            tb = int(R.technique_mechanics(u, t).get("initiative", 0) or 0)
             if tb:
                 sbonus += tb
                 prov.append(f"técnica {t.get('name')} {tb:+d} (rules/swordsmanship.json#technique_mechanics)")
@@ -307,8 +306,8 @@ def _kit(u, ch: dict) -> str:
     """Reação e Estilos da ficha (rules/combat.json#defense; swordsmanship.json#technique_mechanics)."""
     srank = actor_rank(ch, "espada", u)
     kit = [f"reação: {'--apara (espada ' + srank + ') ou ' if srank else ''}--esquiva"]
-    for t in (ch.get("abilities") or {}).get("techniques", []) or []:
-        adv = R.technique_mechanics(u, t).get("advantage") if isinstance(t, dict) else None
+    for t in R.techniques(ch):
+        adv = R.technique_mechanics(u, t).get("advantage")
         if isinstance(adv, dict):
             kit.append(f"Estilo {t['name']} (quando {adv.get('when')})")
     return " · ".join(kit)
@@ -649,7 +648,8 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         if ix:
             dmg_parts.append(ix)
             prov.append(f"{ix[1]}: +{ix[0]} do rank do item (rules/system.json#equipment.weapon)")
-        tx = None if narrative or improvised else combat["sword_rank_extra_damage"].get(tmech.get("extra_damage_rank") or "")
+        extra_t = combat["sword_rank_extra_damage"]  # o degrau acima do teto da forja tem dado (near_rank), não é narrativo
+        tx = None if narrative or improvised else {**extra_t, **(extra_t.get("near_rank") or {})}.get(tmech.get("extra_damage_rank") or "")
         if tx and tx not in ("0", "narrative"):  # o golpe da forja: o dado do rank dele, a conta da arma do Sistema (leva 292)
             dmg_parts.append((tx, f"técnica {tecnica} {tmech['extra_damage_rank']}"))
             prov.append(f"técnica {tecnica}: +{tx} do rank {tmech['extra_damage_rank']} (mechanics.extra_damage_rank; "
