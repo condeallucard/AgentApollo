@@ -6,6 +6,7 @@
     "note": "só o local 'portal' leva time_ratio: o Vermelho é um portal com time_ratio 24 (1 hora do mundo = 1 dia dentro). O turno conta pelo lugar onde o PC o começou; dentro anda só o local_clock (fome, frio, cansaço); nada do mundo dispara pelo relógio de dentro (rules/portals.json#red)"
   },
   "clocked_places": {
+    "closed_by_others": {"source": "achado DEV-20261216-SL-78 (klein_orleans T000237: 17 portais E e D da Associação venceram o prazo de uma vez); decisão do autor 2026-12-16; rpg_adaptation", "rank_field": "rank_apparent", "ranks": ["E", "D"], "owner": "associacao", "report": "ninguém de nome pegou, e os independentes fecharam o portal por diária da Associação", "rule": "o portal E ou D da Associação que ninguém pega fecha quando o relógio enche, sem ruptura. Portal C ou acima, ou com outro dono, rompe e deve a consequência; fechar o lugar apaga a consequência devida dele"},
     "source": "SL-RASCUNHO S7 Q2, Q7, Q8 (T-010, T-013: a verdade escondida se grava na criação, AGENTS §8)",
     "kinds": ["portal"],
     "required": ["rank_apparent", "rank_real", "rights_owner", "red", "measure_day", "measure_faulty"],

@@ -381,6 +381,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     k_ids += _apply_knowledge(c, rumor_k, rep, turn, end_abs, [])
 
     _fulfill_scheduled(c, turn, rep, event_ids)  # antes do tick: o que a cena cumpriu não vence de novo
+    opt_in.drop_closed_consequences(c)  # o portal fechado não deve mais a ruptura (SL-78)
     check_reward_overdue(c, turn, rep)  # depois dos eventos e do agendado do turno: o que ele entrega ou marca já quita
     _check_fame_audience(c, turn, rep)
     _check_fame_due(c, turn, rep, original_docs)  # antes do tick: o rumor que chega neste turno ainda não deve nada

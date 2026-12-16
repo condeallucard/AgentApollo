@@ -157,6 +157,7 @@ def check_floors(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
 def advance_place_clocks(c: Campaign, end_abs: int, events: list, report: list, pending: list, consequences: list, advance) -> None:
     """O relógio do lugar enche pela cadência, como o do fio; cheio, vira evento e consequência devida (a ruptura)."""
     kinds = (world_rules(c).get("clocked_places") or {}).get("kinds") or []
+    quiet = (world_rules(c).get("clocked_places") or {}).get("closed_by_others") or {}
     if not kinds:
         return
     for rel in c.listdir("world/locations"):
@@ -170,6 +171,11 @@ def advance_place_clocks(c: Campaign, end_abs: int, events: list, report: list, 
             report.append(f"⏳ {loc.get('name', loc.get('id'))}: '{clk.get('name')}' {n}/{clk['segments']}")
         if int(clk["filled"]) >= int(clk["segments"]):
             clk["status"] = "complete"
+            if loc.get(quiet.get("rank_field")) in (quiet.get("ranks") or []) and loc.get("rights_owner") == quiet.get("owner"):
+                loc["closed"] = True  # o portal fraco sem dono os independentes fecham: sem ruptura nem consequência (SL-78)
+                report.append(f"⏳ {loc.get('name', loc.get('id'))}: {quiet.get('report')}")
+                c.stage(rel, loc)
+                continue
             events.append({"type": "clock", "summary": f"Relógio cheio — {loc.get('name')}: {clk.get('on_complete', '')}".strip(),
                            "actors": [], "witnesses": [], "location": loc.get("id"), "importance": 6, "offscreen": True,
                            "auto_knowledge": False})
@@ -180,6 +186,20 @@ def advance_place_clocks(c: Campaign, end_abs: int, events: list, report: list, 
                            f"até o evento que a concretiza levar --fulfills {sid}")
         if steps or clk.get("status") == "complete":
             c.stage(rel, loc)
+
+
+def drop_closed_consequences(c: Campaign) -> None:
+    """O lugar com relógio que fechou não deve mais a consequência dele (achado DEV-20261216-SL-78: 17 lembretes de portal
+    fechado no recap). Roda depois do --fulfills: o turno que fecha o portal ainda pode citá-la."""
+    if not world_rules(c).get("clocked_places"):
+        return
+    ws = c.load_copy("agent_state/world.json", {"scheduled": []})
+    gone = [s for s in ws.get("scheduled") or [] if s.get("status") == "due" and str(s.get("consequence_of") or "").startswith("loc_")
+            and (c.location(s["consequence_of"]) or {}).get("closed")]
+    for s in gone:
+        s["status"], s["fulfilled_by"] = "done", "closed"
+    if gone:
+        c.stage("agent_state/world.json", ws)
 
 
 def check_left_open(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:

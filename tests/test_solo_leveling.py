@@ -270,6 +270,31 @@ class SlTableTest(SandboxCase):
         self.assertIn("REWARD_ATTRIBUTE", codes(turn("atributo", extra(3), **why)))  # +3 passa do +2 do S
         self.assertEqual(codes(turn("atributo", extra(2), **why)), [])
 
+    def test_the_weak_portal_closes_and_the_closed_one_owes_nothing(self):
+        """DEV-20261216-SL-78 (klein T000237): 17 consequências de portais E e D da Associação ficaram devidas, com o lugar já
+        fechado. O E/D da Associação que ninguém pega fecha no prazo; o C rompe e deve; o lugar que fecha apaga a dele."""
+        from engine.opt_in import advance_place_clocks, drop_closed_consequences
+        from engine.world import _advance
+
+        def place(lid, rank, **extra):
+            loc = {"id": lid, "name": lid, "kind": "portal", "rank_apparent": rank, "rights_owner": "associacao",
+                   "clock": {"name": "ruptura", "segments": 1, "filled": 0, "cadence_days": 1, "next_tick_day": 1, "on_complete": "rompe"}, **extra}
+            self.c.write_now(f"world/locations/{lid}.json", loc)
+        place("loc_p_d", "D")
+        place("loc_p_c", "C")
+        place("loc_p_d_vendido", "D", rights_owner="fac_x")
+        place("loc_p_fechado", "C", closed=True)
+        ws = self.c.load_copy("agent_state/world.json", {"scheduled": []})
+        ws["scheduled"] = [{"id": f"CONSEQ_{x}_1", "day": 1, "status": "due", "consequence_of": x} for x in ("loc_p_fechado", "loc_p_c")]
+        self.c.write_now("agent_state/world.json", ws)
+        c, owed = Campaign.open("sonda"), []
+        advance_place_clocks(c, 1, [], [], [], owed, _advance)
+        self.assertEqual({x["consequence_of"] for x in owed}, {"loc_p_c", "loc_p_d_vendido"})
+        self.assertTrue(c.location("loc_p_d")["closed"])
+        drop_closed_consequences(c)
+        self.assertEqual({s["consequence_of"]: s["status"] for s in c.load("agent_state/world.json")["scheduled"]},
+                         {"loc_p_fechado": "done", "loc_p_c": "due"})
+
     def test_a_theme_the_world_lacks_is_refused(self):
         """Leva 244: o preset do SL nasce sem a escravidão; a chave de um tema que o mundo não tem é THEME_UNKNOWN."""
         self.assertNotIn("THEME_UNKNOWN", validate_campaign(self.c).codes())
