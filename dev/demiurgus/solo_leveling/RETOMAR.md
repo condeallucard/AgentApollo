@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 286-309 no main dos dois repos (309: menu repetido, prazo inventado, fama por história nos países, convite, público do NPC, vaga, regras por país e associações; klein T000230 fechado). Nenhum achado do SL aberto. Pendente com a klein: o OOC das levas 294 e 296-309 (a 309 pede ao jogador o país de origem e como o veem lá). Pendente com o autor: a max da arte de mana.
-- **Escrito em:** 2026-12-16 17:48 UTC
+- **Próximo passo:** Levas 286-315 no main dos dois repos (310-315: empresa, fama que atrai, crítico com efeito, detector dev/raso.py, tipos de portal e engine haul, board da Coreia e do mundo, engine shop com reforço e peça única, engine group com donos, IPO, investidor, frentes, economia por país e rivais). Nenhum achado do SL aberto. Pendente com a klein: o OOC das levas 310-315 (ensaiado numa cópia, T000239) e o das 294 e 296-309. Pendente com o autor: a max da arte de mana, o relógio de Jeju (1/8, cadência de 9 dias, enche só em 63 dias) e o que ele ainda quer debater.
+- **Escrito em:** 2026-12-16 23:06 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
