@@ -108,7 +108,8 @@
     "source": "NOVEL cap. 25 (40% para quem vende sozinho, 10% para guilda, porque a guilda se mobiliza quando a Associação chama; o Jinwoo vende ~300 mi e fica com ~180 mi); SL-RASCUNHO S20 (autor 29/11); triagem T-019",
     "solo": 0.4,
     "guild": 0.1,
-    "rule": "o imposto sai na venda do que a raide traz (pedra de essência, cristal, material, drop físico): 40% de quem vende sozinho (autônomo, Jogador solo), 10% da guilda. Recusar um pedido da Associação não tira os 10% (S20)"
+    "rule": "o imposto sai na venda do que a raide traz (pedra de essência, cristal, material, drop físico): 40% de quem vende sozinho (autônomo, Jogador solo), 10% da guilda. Recusar um pedido da Associação não tira os 10% (S20). Fora da Coreia, o imposto é o da associação do país (rules/guild.json#by_country)",
+    "country": "loc_coreia"
   },
   "raid_split": {
     "source": "NOVEL cap. 2 e 24 (divisão igual; diária de 2 mi em dinheiro ao caçador fraco do grupo do Hwang Dongsuk); SL-RASCUNHO S20, 3ª rodada (autor 29/11: diária ×10 por rank; o Jogador solo fica com tudo); triagem T-019",
@@ -936,6 +937,19 @@
       }
     },
     "by_band_note": "o atributo da função de cada finalista (o CAR do marketing, o INT da direção): a Lim Da-in (CAR 19) e o Kwon Tae-jun (CAR 18) da klein são primeira linha. Gente comum, não desperta: a régua é a de rules/attributes.json#scale_bands",
+    "shift": {
+      "source": "decisão do autor de 2026-12-16 (pop-up: 'Vaga de emprego'); rpg_adaptation",
+      "ladder": {
+        "fraco": 12,
+        "competente": 14,
+        "bom": 16,
+        "primeira linha": [
+          18,
+          19
+        ]
+      },
+      "rule": "a faixa dá o nível de base, e o que a vaga é o move um nível na ladder, uma vez: sobe com salário bem acima do mercado do cargo (#income_per_week) ou com empregador admirado por quem é do ofício; desce com salário abaixo do mercado, calote, escândalo ou reputação ruim ali. Puxando para os dois lados, fica a base. O motivo, tirado do estado, vai na resolution do turno"
+    },
     "finalists": 3,
     "finalists_rule": "o Mestre cria os 3 finalistas com ficha (adultos, com o retrato de rules/narration.json#portrait e o atributo da função pela faixa); quem quer a vaga e por quê é do papel NPC",
     "test": "cada finalista rola engine check <c> --actor <finalista> --skill <a perícia da função> --dc rule:economy#hiring.dc.<nível do cargo> --purpose 'seleção: <cargo>' --turn T; passa quem atinge a CD. A regra do PC ('só os melhores') é a CD do cargo. Ninguém passa: a vaga segue aberta, e o post de outro dia traz outros 3",

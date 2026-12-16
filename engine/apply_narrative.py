@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import difflib
 import json
 import re
 from pathlib import PurePosixPath
@@ -573,6 +574,71 @@ def _check_menu_day(c: Campaign, turn: dict, rep: Report) -> None:
         rep.error("MENU_DAY", f"{n}º turno de jogo no mesmo dia: o menu traz uma opção que vira o dia (dormir, viajar, a semana de "
                               f"treino, pular até o próximo compromisso) e a marca com menu --day <n>, ou diz por que a cena "
                               f"fica com --day-skip \"<porquê>\"; luta e cena íntima não pedem (rules/narration.json#menu_day)")
+
+
+def _menu_text(option) -> str:
+    """O texto da opção sem etiqueta, marca de prosa nem o parêntese do fim (o efeito), para comparar menus."""
+    text = re.sub(r"^\s*\[[^\]]*\]\s*|\s*\([^()]*\)\s*$", "", str(option))
+    return R.fold(re.sub(r"[*_`\"«»]", "", text))
+
+
+def _check_menu_repeat(c: Campaign, turn: dict, rep: Report) -> None:
+    """A opção que o jogador deixou passar em dois menus seguidos sai do terceiro ou diz o que muda (rules/narration.json#menu_repeat;
+    klein T000227–T000230; autor 16/12). Os de skip_types não contam: o turno de mesa repete o menu, e a rodada de luta também."""
+    rule = c.universe.rules("narration").get("menu_repeat") or {}
+    menu = turn.get("menu") or {}
+    options = menu.get("options") or []
+    play = lambda t: not str((t.get("intent") or {}).get("type") or "").startswith(tuple(rule["skip_types"]))  # noqa: E731
+    if not rule or not options or not play(turn):
+        return
+    before: list[list[str]] = []
+    said = _menu_text(turn.get("player_input") or "")  # a que o jogador escolheu não foi deixada passar
+    for rel in sorted(c.listdir("turns"), reverse=True):
+        t = c.load(rel)
+        if t.get("status") == "applied" and t.get("turn") != turn.get("turn") and play(t) and (t.get("menu") or {}).get("options"):
+            before.append([_menu_text(o) for o in t["menu"]["options"]])
+            if len(before) == int(rule["after"]):
+                break
+            said += "\n" + _menu_text(t.get("player_input") or "")
+    if len(before) < int(rule["after"]):
+        return
+    same = lambda a, b: difflib.SequenceMatcher(None, a, b).ratio() >= float(rule["similar"])  # noqa: E731
+    for i, option in enumerate(options, 1):
+        text = _menu_text(option)
+        if i in (menu.get("day"), menu.get("edge"), *(menu.get("keep") or [])) or text in said or not all(any(same(text, o) for o in m) for m in before):
+            continue
+        rep.error("MENU_REPEAT", f"menu {i} «{str(option)[:80]}»: {len(before) + 1}º menu seguido com a mesma opção, e o jogador a deixou "
+                                 f"passar: troque-a, ou diga o que ela muda (quem reage, o que se ganha ou se arrisca) com "
+                                 f"menu --keep {i} \"<o que muda>\" (rules/narration.json#menu_repeat)")
+
+
+SPAN_N = {"um": 1, "uma": 1, "dois": 2, "duas": 2, "tres": 3, "quatro": 4, "cinco": 5, "seis": 6, "sete": 7, "oito": 8, "nove": 9, "dez": 10,
+          "a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+SPAN_U = {"dia": 1, "semana": 7, "mes": 30, "day": 1, "week": 7, "month": 30}
+_N, _U = "|".join(SPAN_N) + r"|\d+", r"dias?|semanas?|mes(?:es)?|days?|weeks?|months?"
+SPAN = re.compile(rf"\b(?:(?:ha|faz|havia|fazia)\s+({_N})\s+({_U})|({_N})\s+({_U})\s+(?:atras|ago))\b")
+
+
+def check_time_span(c: Campaign, turn: dict, rep: Report) -> None:
+    """TIME_SPAN: o prazo maior que a campanha num parágrafo que cita o PC (klein T000227 e T000230: 'three weeks ago' no 10º dia;
+    autor 16/12, aviso). 'Há anos' fica fora: é quase sempre passado legítimo."""
+    pc = c.character(c.meta.get("player_character") or "") or {}
+    prof = pc.get("profile") or {}
+    names = [R.fold(n) for n in [*str(prof.get("name") or "").split(), *(prof.get("aliases") or [])] if len(str(n)) > 2]
+    first = next((t for rel in sorted(c.listdir("turns")) if (t := c.load(rel)).get("status") == "applied" and t.get("clock_before")), None)
+    if not names or not first or str((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):
+        return
+    days = int((turn.get("clock_before") or c.clock)["absolute_day"]) - int(first["clock_before"]["absolute_day"]) + 1
+    who = re.compile(r"\b(?:" + "|".join(map(re.escape, names)) + r")\b")
+    said = [("a narração", turn.get("narrative") or "")] + [("o evento", e.get("summary") or "") for e in turn.get("events") or []]
+    for where, text in said:
+        for par in map(R.fold, text.split("\n")):
+            for m in SPAN.finditer(par) if who.search(par) else ():
+                n, unit = (m[1], m[2]) if m[1] else (m[3], m[4])
+                span = (SPAN_N.get(n) or int(n)) * next(v for k, v in SPAN_U.items() if unit.startswith(k))
+                if span > days:
+                    rep.warn("TIME_SPAN", f"{where} cita o PC com «{m[0]}», e a campanha tem {days} dia(s): confira a data no registro "
+                                          f"(engine find) antes de gravar; se é fato de antes da campanha, siga")
 
 
 def _check_menu_edge(c: Campaign, turn: dict, rep: Report) -> None:

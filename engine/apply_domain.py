@@ -126,7 +126,7 @@ def _public_sourced(c: Campaign, turn: dict, region: str, name: str | None, sinc
     """O post com faixa que cobre a região é a notícia que chegou (leva 249, autor 01/12): o deste turno (a faixa do dado do
     reach) ou o gravado no dia da última mudança de fama desse nome ali ou depois. Só o do PC (about ou quem posta), ou o
     do nome em ``as`` (o grupo, o disfarce)."""
-    from .opt_in import PUBLIC, reach_covers
+    from .opt_in import PUBLIC, reach_covers, story_owed
 
     pc = c.meta.get("player_character")
     rolls = {r.get("id"): r.get("reach") for r in turn.get("rolls", []) or [] if r.get("reach")}
@@ -135,6 +135,13 @@ def _public_sourced(c: Campaign, turn: dict, region: str, name: str | None, sinc
                      if kc.get("holder") == PUBLIC and not kc.get("retract"))]
     old = [i for i in c.load(f"knowledge/{PUBLIC}.json", {"items": []}).get("items", [])
            if int((i.get("learned") or {}).get("day", 0) or 0) >= since]
+    cited = {k for o in turn.get("state_changes") or [] if o.get("file") == "world/fame.json"
+             for k in re.findall(r"(?<!\w)K\d{4}(?!\w)", str(o.get("reason") or ""))}
+    pays = rumor_payments(c) if cited else {}
+    due = [i for i in c.load(f"knowledge/{PUBLIC}.json", {"items": []}).get("items", [])  # o citado que esse país ainda não pagou
+           if i.get("id") in cited and not any(n is None and loc == region for n, loc, _ in pays.get(i["id"], []))]
+    if name is None and any(region in story_owed(c, i) for i in new + old + due):  # o país com história com o PC (#fame.by_story)
+        return True
     return any(not i.get("retracted") and i.get("as") == name and (name or pc in [*(i.get("about") or []), (i.get("reach") or {}).get("poster")])
                and reach_covers(c, i.get("reach") or {}, region) for i in new + old)
 
@@ -195,6 +202,9 @@ def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: di
         before = {(n, loc): rec for n, loc, rec in fame_records(originals["world/fame.json"] or {})}
         for name, region, rec in fame_records(c.load("world/fame.json", {})):
             b = before.get((name, region)) or {"renome": 0, "reputacao": 50}
+            if name is None and (name, region) not in before and _is_home(c, region) \
+                    and any(r.startswith("origem:") for r in _reasons_for(turn, "world/fame.json")):
+                continue  # como o país de origem vê o PC é escolha do jogador na sessão zero (social.json#fame.by_story.home)
             grew = int(rec.get("renome", 0) or 0) > int(b.get("renome", 0) or 0)
             if (grew or rec.get("reputacao") != b.get("reputacao", 50)) and not _place_sourced(c, turn, region, name=name, fame=True):
                 rep.error("FAME_UNSOURCED", f"fama em {region}{f' (como {name})' if name else ''} muda sem feito ali nem rumor que tenha "
@@ -232,6 +242,33 @@ def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: di
                                            f"rules/domain.json#popular_sentiment.approval)")
 
 
+def _is_home(c: Campaign, region: str) -> bool:
+    pc = c.character(c.meta.get("player_character") or "") or {}
+    return (pc.get("profile") or {}).get("home_country") == region
+
+
+def _check_fame_audience(c: Campaign, turn: dict, rep: Report) -> None:
+    """FAME_AUDIENCE: a fama num país com história com o PC, por fato nascido fora dele, diz o público que se importou e por quê,
+    com a relação gravada: a história decide, e o engine não deixa o Mestre esquecer (social.json#fame.by_story; autor 16/12)."""
+    from .opt_in import PUBLIC, story_countries, story_owed
+
+    rule = c.universe.rules("social")["fame"].get("by_story") or {}
+    stories = story_countries(c) if rule else {}
+    items = {i.get("id"): i for i in c.load(f"knowledge/{PUBLIC}.json", {"items": []}).get("items", [])} if stories else {}
+    for o in turn.get("state_changes") or []:
+        reason = str(o.get("reason") or "")
+        if not stories or o.get("file") != "world/fame.json":
+            continue
+        cited = [items[k] for k in re.findall(r"(?<!\w)K\d{4}(?!\w)", reason) if k in items]
+        for loc in sorted({loc for n, loc in _fame_pairs(o) if n is None and loc in stories and any(loc in story_owed(c, i) for i in cited)}):
+            said = re.search(r"publico:(\w+)((?:\s+\S+){3})", R.fold(reason))
+            if not said or said[1] not in rule["audiences"]:
+                rep.error("FAME_AUDIENCE", f"fama em {loc} por {', '.join(i['id'] for i in cited)}: diga no reason público:<"
+                                           f"{'|'.join(rule['audiences'])}> e o porquê, pela história do PC com o país (social.json#fame.by_story)")
+            if not stories[loc].get("relation"):
+                rep.error("FAME_AUDIENCE", f"regions.{loc} sem relation: como o país vê o PC e por quê (social.json#fame.by_story)")
+
+
 def _check_fame_due(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     """Rumor sobre o PC que chegou e não mexeu na fama: o turno seguinte avisa (validate) e, a partir de
     rules/social.json#fame.due.refuse_turns turnos de cena depois da chegada, o apply recusa até gravar a fama desse nome ali
@@ -245,7 +282,8 @@ def _check_fame_due(c: Campaign, turn: dict, rep: Report, originals: dict) -> No
     paid = {(rid, n, loc) for o in turn.get("state_changes") or [] if o.get("file") == "world/fame.json"  # só o que cita o rumor
             for rid in re.findall(r"(?<!\w)[RK]\d{4}(?!\w)", str(o.get("reason") or "")) for n, loc in _fame_pairs(o)}
     late = [d for d in fame_due(c) if d["turns"] + 1 >= int(due.get("refuse_turns", 2))
-            and not any(rid == d["rumor"] and n == d["name"] and _in_place(c, loc, d["loc"]) for rid, n, loc in paid)]
+            and not any(rid == d["rumor"] and n == d["name"] and (loc == d["loc"] if d.get("story") else
+                        loc not in d.get("apart", ()) and _in_place(c, loc, d["loc"])) for rid, n, loc in paid)]
     if late:
         rep.error("FAME_OVERDUE", f"fama devida: {' · '.join(fame_due_label(d) for d in late)} — {due.get('how', '')} "
                                   f"(rules/social.json#fame.due)")

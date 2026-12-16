@@ -113,6 +113,102 @@
    "confidence": "project"
   },
   {
+   "id": "loc_china",
+   "type": "location",
+   "kind": "territorio",
+   "parent": "loc_mundo",
+   "name": "China",
+   "summary": "Terra do Liu Zhigang, Nível Nacional; um dos países com mais portais, pela população.",
+   "source": [
+    "RPG: autor 16/12: o país no mapa, com a associação dele (canon/organizations/)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_india",
+   "type": "location",
+   "kind": "territorio",
+   "parent": "loc_mundo",
+   "name": "Índia",
+   "summary": "Terra do Siddharth Bachchan, Nível Nacional; um dos países com mais portais, pela população.",
+   "source": [
+    "RPG: autor 16/12: o país no mapa, com a associação dele (canon/organizations/)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_russia",
+   "type": "location",
+   "kind": "territorio",
+   "parent": "loc_mundo",
+   "name": "Rússia",
+   "summary": "Terra do Yuri Orlov, o S das barreiras.",
+   "source": [
+    "RPG: autor 16/12: o país no mapa, com a associação dele (canon/organizations/)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_alemanha",
+   "type": "location",
+   "kind": "territorio",
+   "parent": "loc_mundo",
+   "name": "Alemanha",
+   "summary": "Terra do Lennart Niermann, da guilda Richter.",
+   "source": [
+    "RPG: autor 16/12: o país no mapa, com a associação dele (canon/organizations/)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_indonesia",
+   "type": "location",
+   "kind": "territorio",
+   "parent": "loc_mundo",
+   "name": "Indonésia",
+   "summary": "Arquipélago do Sudeste Asiático, de portais espalhados por ilhas.",
+   "source": [
+    "RPG: autor 16/12: o país no mapa, com a associação dele (canon/organizations/)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_paquistao",
+   "type": "location",
+   "kind": "territorio",
+   "parent": "loc_mundo",
+   "name": "Paquistão",
+   "summary": "País do sul da Ásia, de fronteira tensa e portais guardados pelo exército.",
+   "source": [
+    "RPG: autor 16/12: o país no mapa, com a associação dele (canon/organizations/)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_nigeria",
+   "type": "location",
+   "kind": "territorio",
+   "parent": "loc_mundo",
+   "name": "Nigéria",
+   "summary": "O país mais populoso da África, de muitos despertados.",
+   "source": [
+    "RPG: autor 16/12: o país no mapa, com a associação dele (canon/organizations/)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "loc_mexico",
+   "type": "location",
+   "kind": "territorio",
+   "parent": "loc_mundo",
+   "name": "México",
+   "summary": "País da América do Norte, vizinho dos Estados Unidos.",
+   "source": [
+    "RPG: autor 16/12: o país no mapa, com a associação dele (canon/organizations/)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
    "id": "loc_seul_jongno",
    "type": "location",
    "kind": "distrito",

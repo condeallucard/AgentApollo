@@ -21,7 +21,8 @@ from engine import checks, cli, memory, narration, oracle, turns
 from engine.apply import ValidationFailed, apply_turn
 from engine.validate import validate_campaign
 
-MENU = {"options": ["Seguir o rastro", "Voltar à vila", "Falar com Bruno", "Montar guarda", "Dormir"], "free": "6. Outra ação (descreva)"}
+MENU = {"options": ["Seguir o rastro", "Voltar à vila", "Falar com Bruno", "Montar guarda", "Dormir"], "free": "6. Outra ação (descreva)",
+        "keep": [1, 2, 3, 4, 5]}  # o mesmo menu em todo turno é cenário de teste (menu_repeat)
 MENU_TXT = "1. Seguir o rastro\n2. Voltar à vila\n3. Falar com Bruno\n4. Montar guarda\n5. Dormir\n6. Outra ação (descreva)"
 GOOD = ("O vento traz cheiro de chuva e de fumaça de lenha.\n\n"
         "Bruno aponta o rastro com o queixo. — Três homens, um mancando. Foram pro vau.\n\n"
@@ -1199,7 +1200,7 @@ class MenuTagTest(SandboxCase):
         self.assertIn("⚔️ contra o PC, ainda sem quem", memory.recap_text(memory.recap(self.reopen())))
 
         def run(menu_extra, **fields):
-            menu = dict(self.menu(), **menu_extra)
+            menu = dict(self.menu(), keep=[1, 2, 3, 4, 5], **menu_extra)
             lines = "\n".join(f"{i}. {o}" for i, o in enumerate(menu["options"], 1))
             tid = self.propose(intent={"type": "social.audiencia", "thread": "thread_atentado"}, menu=menu,
                                narrative=f"Prosa.\n\n{lines}\n6. Outra ação (descreva)", **fields)

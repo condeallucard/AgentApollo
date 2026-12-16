@@ -406,6 +406,112 @@ class SlTableTest(SandboxCase):
         (self.c.root / "knowledge" / "_public.json").write_text(json.dumps({"holder": "_public", "items": [item]}), encoding="utf-8")
         self.assertIsNotNone(daily_post_line(Campaign.open("sonda")))
 
+    def _brazilian(self, relation="o país torce por ele desde Imbituba", home="loc_brasil", **reach):
+        """O PC brasileiro em Seul com um fato nacional nascido na Coreia."""
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        sheet["location"], sheet["profile"]["home_country"] = "loc_seul", home
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        regions = {"loc_coreia": {"renome": 50, "reputacao": 60, "epithets": []}}
+        if relation:
+            regions["loc_brasil"] = {"renome": 30, "reputacao": 80, "epithets": [], "relation": relation}
+        (self.c.root / "world" / "fame.json").write_text(json.dumps({"regions": regions}), encoding="utf-8")
+        item = {"id": "K0001", "belief": "O Jin fechou sozinho um portal S em Seul", "about": ["pc_jin"],
+                "learned": {"day": 0, "turn": "T000001"}, "reach": {"band": "nacional", "poster": "org_associacao", "origin": "loc_seul",
+                                                                    "rank": "S", "roll": "r1", **reach}}
+        (self.c.root / "knowledge" / "_public.json").write_text(json.dumps({"holder": "_public", "items": [item]}), encoding="utf-8")
+        return Campaign.open("sonda")
+
+    def test_the_home_country_hears_and_the_story_says_how_much(self):
+        """klein T000230 (a imprensa do Brasil não dava nada do PC brasileiro em Seul; autor 16/12: 'A história, com motivo',
+        ancorado no engine): o fato nacional nascido na Coreia fica devido no país com história com o PC, sem número de tabela;
+        o noticiário de lá o passa e convida; a fama paga só com público:<…> e o porquê; e a Coreia segue na conta dela."""
+        from engine.apply_domain import _check_fame_audience, _check_fame_due, _place_sourced
+        from engine.errors import Report
+        from engine.opt_in import homeland_line, interview_due, media
+        from engine.sm_rules import fame_due, fame_due_label
+
+        self.assertIn("🌍", homeland_line(self.c))
+        c = self._brazilian()
+        self.assertIsNone(homeland_line(c))
+        self.assertEqual([(d["rumor"], d["loc"]) for d in fame_due(c)], [("K0001", "loc_brasil"), ("K0001", "loc_coreia")])
+        label = fame_due_label(fame_due(c)[0])
+        self.assertIn("torce por ele", label)
+        self.assertNotIn("+15", label)
+        self.assertIn("K0001", {i["id"] for i in media(c)["channels"]["internacional:loc_brasil"]})
+        self.assertIn("nacional:loc_brasil", {d["channel"] for d in interview_due(c)})
+
+        def turn(reason, loc="loc_brasil"):
+            return {"intent": {"type": "social.talk"}, "clock_before": {"absolute_day": 0}, "clock_after": {"absolute_day": 0}, "state_changes": [
+                {"by": "world", "op": "set", "file": "world/fame.json", "path": f"regions.{loc}.renome", "value": 40, "reason": reason}]}
+
+        def codes(check, t, *extra):
+            rep = Report()
+            check(Campaign.open("sonda"), t, rep, *extra)
+            return rep.codes()
+        self.assertTrue(_place_sourced(c, turn("K0001 público:centenas o gol de quem saiu do cais"), "loc_brasil", fame=True))
+        self.assertFalse(_place_sourced(c, turn("K0001"), "loc_japao", fame=True))
+        self.assertEqual(codes(_check_fame_audience, turn("K0001 chegou ao Brasil")), ["FAME_AUDIENCE"])
+        self.assertEqual(codes(_check_fame_audience, turn("K0001 público:centenas o gol de quem saiu do cais")), [])
+        # esquecida dois turnos de cena, a dívida do Brasil recusa, e pagar a Coreia não a quita
+        for n in (2, 3):
+            (self.c.root / "turns" / f"T00000{n}.json").write_text(json.dumps(
+                {"turn": f"T00000{n}", "status": "applied", **turn("K0001 passou na Coreia", "loc_coreia")}), encoding="utf-8")
+        self.assertEqual(codes(_check_fame_due, {"intent": {"type": "social.talk"}}, {}), ["FAME_OVERDUE"])
+        self.assertEqual(codes(_check_fame_due, turn("K0001 público:nenhum ninguém lá viu o vídeo"), {}), [])
+
+    def test_the_global_fact_owes_the_world_and_the_home_country(self):
+        from engine.sm_rules import fame_due
+
+        self.assertEqual([d["loc"] for d in fame_due(self._brazilian(band="global"))], ["loc_brasil", "loc_mundo"])
+        self.assertEqual([d["loc"] for d in fame_due(self._brazilian(band="cidade"))], ["loc_seul"])  # não saiu da cidade
+        self.assertEqual([d["loc"] for d in fame_due(self._brazilian(home="loc_coreia", relation=None))], ["loc_coreia"])
+
+    def test_the_story_moves_the_interview_one_step(self):
+        """Autor 16/12: a faixa dá a base do convite (nacional = incerto), e a história a move um degrau, com o motivo."""
+        from engine.errors import EngineError
+        from engine.oracle import run_oracle
+
+        c, q = self._brazilian(), "chega ao PC um convite de entrevista do canal?"
+        for likelihood, why in (("provavel", "entrevista:nacional:loc_brasil:K0001 o feito é grande"),
+                                ("quase_impossivel", "entrevista:nacional:loc_brasil:K0001 desce: ele recusou duas vezes")):
+            with self.assertRaises(EngineError) as e:
+                run_oracle(c, likelihood, q, why=why, rng=lambda n: 10)
+            self.assertEqual(e.exception.code, "INTERVIEW_BAND")
+        res = run_oracle(c, "provavel", q, why="entrevista:nacional:loc_brasil:K0001 sobe: o país torce por ele", rng=lambda n: 10)
+        self.assertEqual(res["oracle"]["chance"], 70)
+
+    def test_the_streamer_posts_from_her_own_audience(self):
+        """Autor 16/12: a streamer de 180 mil inscritos, sem rank, partia de bairro; profile.public_band é o público dela."""
+        from engine.opt_in import reach_band
+
+        path = self.c.root / "entities" / "characters" / "npc_yuri.json"
+        for band, want in ((None, "bairro"), ("nacional", "nacional")):
+            path.write_text(json.dumps({"id": "npc_yuri", "kind": "npc", "status": "alive",
+                                        "profile": {"name": "Yuri", "public_band": band}}), encoding="utf-8")
+            res = reach_band(Campaign.open("sonda"), "npc_yuri", "D", "loc_seul", turn=self.propose(), rng=lambda n: 3)
+            self.assertEqual(res["roll"]["reach"]["band"], want)
+
+    def test_every_country_has_its_association_and_korea_keeps_its_rules(self):
+        """Autor 16/12 ('Regras por país', 'crie a dos outros países'): cada associação tem país no mapa e jeito próprio, e o S
+        novo fora da Coreia não chama os mestres das guildas coreanas."""
+        from engine.apply_sheet import _check_guild_promotion
+        from engine.errors import Report
+
+        orgs = {e["country"]: e for e in self.c.universe.canon().values() if e.get("country")}
+        self.assertGreaterEqual(len(orgs), 12)
+        for loc, e in orgs.items():
+            self.assertEqual(self.c.location(loc)["kind"], "territorio", loc)
+            self.assertTrue(e.get("way") or loc == "loc_coreia", loc)
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        for where, want in (("loc_brasil", []), ("loc_seul", ["CANON_CALLED", "CANON_CALLED"])):
+            path.write_text(json.dumps({**sheet, "location": where}, ensure_ascii=False), encoding="utf-8")
+            rep = Report()
+            _check_guild_promotion(Campaign.open("sonda"), rep, "entities/characters/pc_jin.json", {"rank": "E", "completed": {}},
+                                   {"rank": "S"}, ["guilda:npc_x"], set())
+            self.assertEqual([x for x in rep.codes() if x == "CANON_CALLED"], want, where)
+
     def test_the_public_post_pays_fame_like_a_rumor(self):
         """Leva 249 (autor, 01/12: o viral, a hashtag e a entrevista sobem a fama, coeso com o sistema): o fato público com faixa
         sobre o PC é fonte de fama na região que a faixa cobre e fica devido até a operação de fama que cita o id dele

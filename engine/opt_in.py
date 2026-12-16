@@ -25,6 +25,7 @@ import re
 from typing import Callable
 
 from . import dice as dice_mod
+from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError, Report
 
@@ -379,6 +380,51 @@ def country_of(c: Campaign, loc: str | None) -> str | None:
     return next((x for x in c.location_chain(loc) if (c.location(x) or {}).get("kind") in kinds), None)
 
 
+def story_countries(c: Campaign) -> dict:
+    """país → o registro de fama do PC nele, para os países com história com o PC: o de origem (profile.home_country, escolha do
+    jogador na sessão zero) e todo o que tem ``relation`` em world/fame.json (rules/social.json#fame.by_story; autor 16/12)."""
+    if not c.universe.rules("social")["fame"].get("by_story"):
+        return {}
+    regions = c.load("world/fame.json", {}).get("regions") or {}
+    home = ((c.character(c.meta.get("player_character") or "") or {}).get("profile") or {}).get("home_country")
+    return {loc: regions.get(loc) or {} for loc in {home, *(x for x, r in regions.items() if (r or {}).get("relation"))}
+            if loc and country_of(c, loc) == loc}
+
+
+def story_owed(c: Campaign, item: dict) -> list[str]:
+    """Os países com história com o PC que noticiam o fato dele nascido fora deles: o dado diz se a notícia chega (a faixa), e a
+    história diz quantos se importam (rules/social.json#fame.by_story)."""
+    rule = c.universe.rules("social")["fame"].get("by_story") or {}
+    reach, pc = item.get("reach") or {}, c.meta.get("player_character")
+    bands = [b["id"] for b in public_rule(c).get("bands") or []]
+    if not rule or item.get("retracted") or item.get("as") or pc not in [*(item.get("about") or []), reach.get("poster")] \
+            or reach.get("band") not in bands[bands.index(rule["from_band"]):]:
+        return []
+    return sorted(x for x in story_countries(c) if x != country_of(c, reach.get("origin")))
+
+
+def story_standing(c: Campaign, loc: str) -> str:
+    """Como o país vê o PC, do estado, para o Mestre decidir pela história."""
+    rec = (c.load("world/fame.json", {}).get("regions") or {}).get(loc) or {}
+    seen = f"«{rec['relation']}»" if rec.get("relation") else "sem relation gravada"
+    return f"{(c.location(loc) or {}).get('name', loc)}: {seen}, renome {rec.get('renome', 0)}, reputação {rec.get('reputacao', 50)}"
+
+
+def homeland_line(c: Campaign) -> str | None:
+    """🌍 o PC sem país de origem, ou a origem sem a relação: o jogador escolhe, uma vez (rules/social.json#fame.by_story.home)."""
+    pc = c.meta.get("player_character")
+    ch = c.character(pc or "")
+    if not ch or not c.universe.rules("social")["fame"].get("by_story"):
+        return None
+    home = (ch.get("profile") or {}).get("home_country")
+    if home and (story_countries(c).get(home) or {}).get("relation"):
+        return None
+    return (f"🌍 {'Como o país de origem vê o PC' if home else 'O país de origem do PC'} não está no estado: pergunte ao jogador, uma vez (de "
+            f"que país ele é e como o veem lá: amado, desconhecido, malvisto ou outro), e grave profile.home_country ({pc}) e "
+            f"world/fame.json regions.<país>: {{renome, reputacao, epithets, relation}}, reason 'origem:<a resposta>' "
+            f"(rules/social.json#fame.by_story)")
+
+
 def press_channels(c: Campaign, countries) -> dict:
     """Os canais fixos (press.channels) e os de cada país dado, do modelo press.national (leva 252, autor 01/12: o sistema, não
     o exemplo): todo país tem o noticiário nacional, visto de dentro, e a versão dele para fora; o id é <modelo>:<país>, e o
@@ -414,16 +460,18 @@ def media(c: Campaign) -> dict:
             return ch.get("country") not in here
         return ch.get("scope") == "world" or not ch.get("country") or ch["country"] in here
 
-    def airs(ch: dict, r: dict) -> bool:
+    def airs(ch: dict, i: dict) -> bool:
+        r = i.get("reach") or {}
         if pos(r.get("band")) < pos(ch.get("from_band")):
             return False
-        if ch.get("scope") == "world":
+        if ch.get("scope") == "world" or (":" in ch["id"] and ch["country"] in story_owed(c, i)):  # o país noticia o PC dele
             return True
         if ch.get("scope") == "abroad":
             return ch.get("country") in c.location_chain(r.get("origin"))
         return (not ch.get("country") or ch["country"] in here) and reach_covers(c, r, where)
-    every = press_channels(c, {country_of(c, where)} | {country_of(c, (i.get("reach") or {}).get("origin")) for i in items})
-    channels = {cid: [i for i in items if airs(ch, i.get("reach") or {})] for cid, ch in every.items() if viewable(ch)}
+    every = press_channels(c, {country_of(c, where)} | set(story_countries(c))
+                           | {country_of(c, (i.get("reach") or {}).get("origin")) for i in items})
+    channels = {cid: [i for i in items if airs({**ch, "id": cid}, i)] for cid, ch in every.items() if viewable(ch)}
     channels = {cid: its for cid, its in channels.items() if its or ":" not in cid or every[cid].get("country") in here}
     shown = {i.get("id") for v in channels.values() for i in v}
     phone = [i for i in items if i.get("id") not in shown and tied(c, pc, (i.get("reach") or {}).get("poster"))]
@@ -504,37 +552,65 @@ def interview_due(c: Campaign) -> list[dict]:
     pos = lambda b: bands.index(b) if b in bands else -1  # noqa: E731
     asked = {m.groups() for rel in c.listdir("turns") if (t := c.load(rel)).get("status") == "applied"
              for o in t.get("oracle") or [] for m in ASKED.finditer(str(o.get("why") or ""))}
-    out = []
+    out, abroad = [], {}
     for item in c.load(f"knowledge/{PUBLIC}.json", {"items": []}).get("items", []):
         r = item.get("reach") or {}
         if item.get("retracted") or r.get("band") not in by_band or not (
                 pc in [*(item.get("about") or []), r.get("poster")] or item.get("as") in names):
             continue
         place = c.location_chain(reach_anchor(c, r))
-        done = (press_channels(c, {country_of(c, r.get("origin"))}).get(r.get("channel")) or {}).get("country")
-        for cid, ch in press_channels(c, {country_of(c, r.get("origin"))}).items():
+        owed = story_owed(c, item)
+        every = press_channels(c, {country_of(c, r.get("origin")), *owed})
+        done = (every.get(r.get("channel")) or {}).get("country")
+        for cid, ch in every.items():
             scope = ch.get("scope")
             sees = pos(r.get("band")) >= pos(ch.get("from_band")) and (
-                scope == "world" or ch.get("country") in (c.location_chain(r.get("origin")) if scope == "abroad" else place))
+                scope == "world" or ch.get("country") in (c.location_chain(r.get("origin")) if scope == "abroad" else place)
+                or (":" in cid and scope == "local" and ch.get("country") in owed))
             # o país que já entrevistou não convida de novo pela mesma entrevista (nem a versão dele para fora)
-            if ch.get("interview") and sees and r.get("channel") != cid and not (done and ch.get("country") == done) \
-                    and (cid, item.get("id")) not in asked:
-                out.append({"channel": cid, "name": ch.get("name", cid), "item": item.get("id"), "band": r.get("band"),
-                            "likelihood": by_band[r["band"]], "as": item.get("as")})
-    return out
+            if ch.get("interview") and sees and r.get("channel") != cid and not (done and ch.get("country") == done):
+                due = [] if (cid, item.get("id")) in asked else [{
+                            "channel": cid, "name": ch.get("name", cid), "item": item.get("id"), "band": r.get("band"),
+                            "likelihood": by_band[r["band"]], "as": item.get("as"),
+                            "standing": story_standing(c, ch.get("country") or c.location_chain(r.get("origin"))[-1])}]
+                if ch.get("country") in owed:  # a redação de fora olha o PC pelo último fato, não um convite por fato antigo
+                    abroad[cid] = due
+                else:
+                    out += due
+    return out + [d for due in abroad.values() for d in due]
+
+
+def interview_misuse(c: Campaign, likelihood: str, why: str | None) -> tuple[str, str] | None:
+    """O convite sai da faixa do fato, e a história o move um degrau da escala do oráculo, com o motivo no --why
+    (rules/social.json#interview.shift; autor 16/12)."""
+    asked = ASKED.search(str(why or ""))
+    rule = c.universe.rules("social").get("interview") or {}
+    item = next((i for i in c.load(f"knowledge/{PUBLIC}.json", {"items": []}).get("items", []) if asked and i.get("id") == asked[2]), None)
+    base = (rule.get("likelihood_by_band") or {}).get(((item or {}).get("reach") or {}).get("band"))
+    scale = R.oracle_rules(c.universe)["likelihoods"]
+    if not rule.get("shift") or not base or likelihood not in scale:
+        return None
+    ladder = sorted(scale, key=scale.get)
+    step = ladder.index(likelihood) - ladder.index(base)
+    word = "sobe" if step > 0 else "desce"
+    if step == 0 or (abs(step) == 1 and re.search(rf"\b{word}:(\s*\S+){{3}}", str(why))):
+        return None
+    return ("INTERVIEW_BAND", f"o convite de {asked[2]} sai de '{base}' (a faixa do fato); a história com o canal ou o país o move um degrau, "
+                              f"com '{word}: <o motivo, do estado>' no --why (rules/social.json#interview.shift)")
 
 
 def interview_line(d: dict) -> str:
     return (f"🎙️ {d['name']} tem {d['item']} ({d['band']}{', como ' + d['as'] if d.get('as') else ''}) e o convite ainda não saiu: "
             f"oracle --likelihood {d['likelihood']} --question 'chega ao PC um convite de entrevista do canal?' --why "
-            f"'entrevista:{d['channel']}:{d['item']} …' (fato do mundo, como a tirada de fama; SIM = o convite pelo 📱 e o agendado, e o "
+            f"'entrevista:{d['channel']}:{d['item']} …' ({d['standing']}; a história com o canal ou o país move um degrau, com 'sobe: <motivo>' ou "
+            f"'desce: <motivo>' no --why; fato do mundo, como a tirada de fama; SIM = o convite pelo 📱 e o agendado, e o "
             f"que o produtor quer é papel NPC; rules/social.json#interview)")
 
 
 def reach_band(c: Campaign, poster: str, rank: str, origin: str, *, turn: str | None = None, rng=None,
                channel: str | None = None) -> dict:
     """``reach``: a faixa do post pela fama de quem posta (o PC: o maior renome do nome verdadeiro numa região da cadeia da
-    origem; o NPC: o rank da ficha em npc_rank_path, pela npc_band_by_rank), o rank do fato e o dado (rules/social.json#public_reach). Rola pelo
+    origem; o NPC: o público próprio, profile.public_band, ou o rank da ficha em npc_rank_path, pela npc_band_by_rank), o rank do fato e o dado (rules/social.json#public_reach). Rola pelo
     engine e anexa ao turno, que é obrigatório: o dado sem turno seria escolher o dado. Com ``channel`` (a entrevista, leva
     251), a base é a faixa do canal (press.channels.<id>.from_band) e o rank não desloca: o dado ainda viraliza."""
     from .checks import _engine_roll, attach_roll
@@ -566,7 +642,8 @@ def reach_band(c: Campaign, poster: str, rank: str, origin: str, *, turn: str | 
         nrank = c.character(poster) or {}
         for part in str(rule.get("npc_rank_path") or "").split("."):  # o campo da ficha com o rank público (dado do universo)
             nrank = nrank.get(part) if isinstance(nrank, dict) else None
-        band = table.get(nrank, table.get("default"))
+        own = ((c.character(poster) or {}).get("profile") or {}).get("public_band")  # o streamer, o ídolo, o político
+        band = own or table.get(nrank, table.get("default"))
         if band not in bands:
             raise EngineError("PUBLIC_NPC_BAND", f"{poster} (rank {nrank}) sem faixa em rules/social.json#public_reach "
                                                  f"(npc_band_by_rank.<rank> ou .default)")
@@ -580,7 +657,7 @@ def reach_band(c: Campaign, poster: str, rank: str, origin: str, *, turn: str | 
                     **({"channel": channel} if ch else {})}
     if turn:
         attach_roll(c, turn, rec)
-    basis = f"canal {ch.get('name', channel)}" if ch else "renome " + str(renome) if renome is not None else "rank da ficha"
+    basis = f"canal {ch.get('name', channel)}" if ch else "renome " + str(renome) if renome is not None else "público próprio" if own else "rank da ficha"
     line = (f"📣 alcance de {poster}: {bands[idx]} ({basis} → {bands[max(0, base)]}, fato {rank or '—'} {shift:+d}, "
             f"🎲 {rec['formula']} = {rec['total']} {dshift:+d})")
     return {"line": line, "roll": rec}

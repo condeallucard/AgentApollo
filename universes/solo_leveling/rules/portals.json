@@ -311,6 +311,7 @@
     "recommendation": "se o autor quiser o fundo do mundo no celular, a forma que o engine já tem é uma segunda tabela diária (rules/world.json#daily_tables) 's_mundo' com count ~26 por dia e os pesos pela população de by_country, keep_days 7. Fica para o autor porque o número que a regra dele dá (~600 S no mundo por campanha, um por dia nos EUA) pesa a obra, onde o S é catástrofe nacional"
   },
   "auction": {
+    "country": "loc_coreia",
     "source": "SL-RASCUNHO S7 Q4 e S20, 3ª rodada (T-016, autor 29/11: lance mínimo 1/3; revenda livre); direitos vendidos e os altos quase todos reservados pelas guildas grandes: NOVEL cap. 57; preço C: MANHWA cap. 35–37, ANIME S1 ep. 10",
     "ranks": [
       "C",

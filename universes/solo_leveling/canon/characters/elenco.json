@@ -340,7 +340,13 @@
     "OBRA: epicdope.com (Liu Zhigang)"
    ],
    "confidence": "obra",
-   "appearance": "jovem bonito de cabelo preto longo em rabo de cavalo e olhos amarelo-escuros; traje formal (fonte de fã, a conferir no anime)"
+   "appearance": "jovem bonito de cabelo preto longo em rabo de cavalo e olhos amarelo-escuros; traje formal (fonte de fã, a conferir no anime)",
+   "relations": [
+    {
+     "to": "org_associacao_china",
+     "kind": "membro"
+    }
+   ]
   },
   {
    "id": "char_siddharth_bachchan",
@@ -352,7 +358,117 @@
    "source": [
     "OBRA: beebom.com"
    ],
-   "confidence": "obra"
+   "confidence": "obra",
+   "relations": [
+    {
+     "to": "org_associacao_india",
+     "kind": "membro"
+    }
+   ]
+  },
+  {
+   "id": "char_jonas",
+   "type": "character",
+   "name": "Jonas",
+   "rank": "NAC",
+   "summary": "O caçador mais forte do Brasil, o 6º do mundo; a obra só o cita pelo nome, sem mostrá-lo.",
+   "facts": [
+    {
+     "claim": "O Nível Nacional e o ser vaso dos Governantes vêm de fonte de fã",
+     "source": "OBRA: ovicio.com.br",
+     "confidence": "rpg_interpretation"
+    },
+    {
+     "claim": "Na manhwa, um noticiário dá a morte dele no arco da guerra dos Monarcas; o capítulo e quem o matou não estão confirmados. Aqui está vivo, e nada agenda a morte dele",
+     "source": "OBRA: ovicio.com.br, daddyjim.ai",
+     "confidence": "rpg_interpretation"
+    }
+   ],
+   "source": [
+    "OBRA: ovicio.com.br (os 10 caçadores mais fortes do mundo)",
+    "OBRA: criticalhits.com.br",
+    "OBRA: daddyjim.ai (Monarchs War Arc)"
+   ],
+   "confidence": "obra",
+   "relations": [
+    {
+     "to": "org_associacao_brasil",
+     "kind": "membro"
+    }
+   ]
+  },
+  {
+   "id": "char_yuri_orlov",
+   "type": "character",
+   "name": "Yuri Orlov",
+   "rank": "S",
+   "summary": "Caçador rank S russo, o especialista em barreira; contrato caro.",
+   "facts": [],
+   "source": [
+    "OBRA: fandomwire.com",
+    "OBRA: mirthico.pages.dev"
+   ],
+   "confidence": "obra",
+   "relations": [
+    {
+     "to": "org_associacao_russia",
+     "kind": "membro"
+    }
+   ]
+  },
+  {
+   "id": "char_lennart_niermann",
+   "type": "character",
+   "name": "Lennart Niermann",
+   "rank": "S",
+   "summary": "O mais forte da Alemanha, mestre da guilda Richter, 12º do mundo.",
+   "facts": [],
+   "source": [
+    "OBRA: fandomwire.com (strongest S-rank hunters of every country)"
+   ],
+   "confidence": "obra",
+   "relations": [
+    {
+     "to": "org_associacao_alemanha",
+     "kind": "membro"
+    }
+   ]
+  },
+  {
+   "id": "char_adam_white",
+   "type": "character",
+   "name": "Adam White",
+   "rank": null,
+   "summary": "Chefe da filial da Ásia da Agência Federal de Caçadores dos EUA: calmo, cortês, de olho no caçador forte.",
+   "facts": [],
+   "source": [
+    "OBRA: anibase.net (Adam White)"
+   ],
+   "confidence": "obra",
+   "relations": [
+    {
+     "to": "org_associacao_eua",
+     "kind": "membro"
+    }
+   ]
+  },
+  {
+   "id": "char_david_brennon",
+   "type": "character",
+   "name": "David Brennon",
+   "rank": null,
+   "summary": "Diretor da Agência Federal de Caçadores dos EUA.",
+   "facts": [],
+   "source": [
+    "OBRA: anibase.net (David Brennon)"
+   ],
+   "confidence": "obra",
+   "relations": [
+    {
+     "to": "org_associacao_eua",
+     "kind": "membro"
+    }
+   ]
   },
   {
    "id": "char_sung_jinwoo",

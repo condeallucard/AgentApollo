@@ -375,6 +375,10 @@ def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None =
     else:
         chance = R.oracle_chance(u, likelihood or "")
     misuse = R.oracle_misuse(u, question, why, R.oracle_names(u, c.characters()), taste_cues(c))
+    if misuse is None:
+        from .opt_in import interview_misuse
+
+        misuse = interview_misuse(c, likelihood or "", why)
     if misuse:
         raise EngineError(*misuse)
     mysteries = mystery_threads(c)

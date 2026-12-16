@@ -1097,7 +1097,7 @@ def fame_due(c: Campaign) -> list[dict]:
             start = next((t["n"] for t in turns if t["n"] >= born.get(r["id"], 0) and t["day"] >= day), born.get(r["id"], 0))
             out.append({"rumor": r["id"], "name": name, "loc": loc, "regions": regions, "day": day, "elsewhere": elsewhere,
                         "turns": sum(1 for t in turns if t["n"] > start and t["play"])})
-    from .opt_in import PUBLIC, reach_anchor
+    from .opt_in import PUBLIC, reach_anchor, story_owed, story_standing
 
     # o post com faixa (o viral, a notícia, a entrevista) paga a fama como o rumor, na região que a faixa cobre (leva 249)
     for item in c.load(f"knowledge/{PUBLIC}.json", {"items": []}).get("items", []):
@@ -1106,17 +1106,22 @@ def fame_due(c: Campaign) -> list[dict]:
         if item.get("retracted") or not loc or (pc not in [*(item.get("about") or []), reach.get("poster")] and not item.get("as")):
             continue
         name, day = item.get("as"), int((item.get("learned") or {}).get("day", 0) or 0)
-        near = lambda R: R in c.location_chain(loc) or loc in c.location_chain(R)  # noqa: E731
+        owed = story_owed(c, item)
+        start = int(str((item.get("learned") or {}).get("turn") or "T0")[1:] or 0)
+        late = sum(1 for t in turns if t["n"] > start and t["play"])
+        paid = {R for n, R, _ in pays.get(item.get("id"), []) if n == name}
+        out += [{"rumor": item.get("id"), "name": None, "loc": x, "day": day, "elsewhere": [], "regions": [x], "story": True, "turns": late,
+                 "gain": f"a notícia chegou, a história decide: {story_standing(c, x)}; público:<poucos|dezenas|centenas|regiao|nenhum> "
+                         f"<porquê> no reason, nenhum = o valor de hoje"} for x in owed if x not in paid]
+        near = lambda R: R in c.location_chain(loc) or (loc in c.location_chain(R) and R not in owed)  # noqa: E731
         if any(n == name and d >= day and near(R) for n, R, d in pays.get(item.get("id"), [])):
             continue
-        start = int(str((item.get("learned") or {}).get("turn") or "T0")[1:] or 0)
         gain = c.universe.rules("social")["fame"].get("gain") or {}
         aud = (gain.get("by_band") or {}).get(reach.get("band"))
         lo, hi = ((gain.get("by_audience") or {}).get(aud) or {}).get("renome") or (None, None)
         out.append({"rumor": item.get("id"), "name": name, "loc": loc, "day": day, "elsewhere": [],
                     "gain": f"faixa {reach.get('band')} = {aud}, +{lo}–{hi}" if aud else None,
-                    "regions": [R for n, R, _ in fame_records(data) if n == name and near(R)],
-                    "turns": sum(1 for t in turns if t["n"] > start and t["play"])})
+                    "regions": [R for n, R, _ in fame_records(data) if n == name and near(R)], "apart": owed, "turns": late})
     return out
 
 

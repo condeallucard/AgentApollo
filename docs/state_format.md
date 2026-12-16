@@ -182,6 +182,8 @@ e o `last_image`; o meta que traz `menu` o serve de novo.
 // só com cena pública ali, lenda que chegou ou o evento da estação (DEVOTION_UNSOURCED). Facção-culto: "venerates": "<personagem>"
 // A fama sob outro nome do PC (identidade de guilda, disfarce) fica em "names" e não soma na do nome verdadeiro
 // (rules/social.json#fame.names); a mesma origem vale, e o limiar da reação à anomalia vale para cada nome.
+// No universo com fame.by_story (Solo Leveling), a região de um país leva "relation": "<como o país vê o PC e por quê>"; o fato
+// nacional ou global nascido fora fica devido ali, e a operação diz público:<…> <porquê> no reason (FAME_AUDIENCE).
 {"regions": {"loc_roa": {"renome": 12, "reputacao": 60, "epithets": ["o escriba das águas"]}},
  "names": {"Lua": {"regions": {"loc_roa": {"renome": 30, "reputacao": 70, "epithets": ["a do cajado torto"]}}}}}
 
@@ -374,6 +376,10 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
 - **Apelido** (`profile.aliases`, opcional): o nome de casa ou de rua ("Dan"),
   registrado na narração como o nome; facção e local também têm `aliases`
   (o apelido de corte, "os Cervos").
+- **País de origem** (`profile.home_country`, no PC, universo com `fame.by_story`): o id do país no mapa, escolha do
+  jogador na sessão zero; sem ele, o `turn new` lembra (🌍) de perguntar uma vez.
+- **Público próprio** (`profile.public_band`, opcional, NPC de universo com `public_reach`): a faixa de quem tem público
+  por outro motivo que o rank (streamer, ídolo, político); vale no lugar da tabela por rank no `engine reach`.
 - **Estilo de luta** (`profile.combat_style`, opcional, sobretudo no PC): como
   o personagem luta, nas palavras do jogador (ex.: "mãos nuas, nunca arma; a
   barreira fica ligada e é o aparar dele"). Sai na régua 📏 do `turn new` e

@@ -319,6 +319,11 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             rep.error("SCHEMA", "profile.stance é {admira|nao_suporta|teme: \"uma coisa que alguém faz ou é\"}, até 3 linhas", where)
         if prof.get("spell_language") is not None and not str(prof["spell_language"]).strip():
             rep.error("SCHEMA", "profile.spell_language é a língua do nome das magias (inglês, japonês, alemão…)", where)
+        if prof.get("home_country") is not None and opt_in.country_of(c, prof["home_country"]) != prof["home_country"]:
+            rep.error("SCHEMA", f"profile.home_country {prof['home_country']!r} é o id do país no mapa (rules/social.json#fame.by_story)", where)
+        bands = [b["id"] for b in (u.rules("social").get("public_reach") or {}).get("bands") or []]
+        if prof.get("public_band") is not None and prof["public_band"] not in bands:
+            rep.error("SCHEMA", f"profile.public_band é uma de {bands} (rules/social.json#public_reach.npc_own_band)", where)
         if prof.get("desire_only_pc") not in (None, True, False):
             rep.error("SCHEMA", "profile.desire_only_pc é true ou false (rules/social.json#npc_temperament.only_pc)", where)
         if prof.get("pc_interest") not in (None, *u.rules("social").get("npc_interest", {}).get("meaning", {})):

@@ -10,6 +10,7 @@
    "type": "organization",
    "name": "Associação Coreana de Caçadores",
    "aliases": ["Associação de Caçadores da Coreia", "Associação de Caçadores"],
+   "country": "loc_coreia",
    "summary": "Certifica e mede caçadores e portais, administra os portais (vende os direitos C–S, fecha os E e D), tem portais próprios menores que os das guildas e investiga crime de caçador pela fiscalização. Presidente: Go Gunhee (S); Woo Jinchul (A) na fiscalização.",
    "facts": [
     {
@@ -133,6 +134,8 @@
    "id": "org_associacao_japao",
    "type": "organization",
    "name": "Associação de Caçadores do Japão",
+   "country": "loc_japao",
+   "way": "prestígio primeiro: perdeu caçador S e não admite fraqueza; pede ajuda tarde, paga caro e negocia a glória da operação antes da operação (rpg_adaptation)",
    "summary": "Vai a Jeju com a Coreia na 4ª operação; o presidente Matsumoto quer usar Jeju para reivindicar a ilha. Goto Ryuji é o mais forte do Japão (na obra, morre lá; aqui, o desfecho sai do oráculo, fila_01).",
    "facts": [],
    "source": [
@@ -252,6 +255,191 @@
     "OBRA: en.wikipedia.org/wiki/Solo_Leveling#Characters"
    ],
    "confidence": "obra"
+  },
+  {
+   "id": "org_associacao_eua",
+   "type": "organization",
+   "name": "Agência Federal de Caçadores dos Estados Unidos",
+   "aliases": [
+    "Federal Bureau of Hunters",
+    "FBH",
+    "Bureau of Hunters",
+    "Agência Federal de Caçadores"
+   ],
+   "country": "loc_eua",
+   "summary": "O órgão federal dos caçadores nos EUA: diretor David Brennon, vice Michael Connor; Adam White chefia a filial da Ásia e recruta caçador estrangeiro; a Norma Selner trabalha para ela.",
+   "way": "recruta: vê o caçador estrangeiro forte como ativo a trazer e chega cedo, com escritório no país dele, dinheiro, visto e benefício por contrato. As guildas privadas (a Scavenger) pesam tanto quanto a Agência, e ela negocia com elas em vez de mandar (rpg_adaptation)",
+   "facts": [
+    {
+     "claim": "A Norma Selner é a Upgrader ligada à Agência (uma fonte só)",
+     "source": "OBRA: daddyjim.ai (Federal Bureau of Hunters)",
+     "confidence": "rpg_interpretation"
+    }
+   ],
+   "source": [
+    "OBRA: anibase.net (Adam White; David Brennon)",
+    "OBRA: daddyjim.ai (Federal Bureau of Hunters)"
+   ],
+   "confidence": "obra"
+  },
+  {
+   "id": "org_associacao_brasil",
+   "type": "organization",
+   "name": "Associação Brasileira de Caçadores",
+   "aliases": [
+    "Associação de Caçadores do Brasil"
+   ],
+   "country": "loc_brasil",
+   "summary": "Certifica caçadores e cuida dos portais no Brasil; o nome dela no mundo é o Jonas, o mais forte do país.",
+   "way": "falta braço para o tamanho do país: as capitais têm guilda e posto, o interior e a Amazônia esperam equipe, e a associação faz acordo com guilda regional e com as Forças Armadas. Caçador brasileiro que brilha lá fora é orgulho e cobrança: ela o quer em casa, ou ao menos na foto",
+   "facts": [],
+   "source": [
+    "RPG: o jeito dela (way) é do Demiurgus (autor 16/12: 'crie a dos outros países')",
+    "OBRA: beebom.com (cada país tem a sua associação)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "org_associacao_china",
+   "type": "organization",
+   "name": "Associação de Caçadores da China",
+   "aliases": [
+    "Associação Chinesa de Caçadores"
+   ],
+   "country": "loc_china",
+   "summary": "O órgão dos caçadores da China, terra do Liu Zhigang, Nível Nacional.",
+   "way": "o Estado manda: caçador de rank alto serve ao país antes da guilda, o portal é assunto de governo, e a informação sai filtrada. Estrangeiro entra por convite oficial, e o S chinês não sai fácil",
+   "facts": [],
+   "source": [
+    "RPG: o jeito dela (way) é do Demiurgus (autor 16/12: 'crie a dos outros países')",
+    "OBRA: beebom.com (cada país tem a sua associação)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "org_associacao_india",
+   "type": "organization",
+   "name": "Associação de Caçadores da Índia",
+   "aliases": [
+    "Associação Indiana de Caçadores"
+   ],
+   "country": "loc_india",
+   "summary": "O órgão dos caçadores da Índia, terra do Siddharth Bachchan, Nível Nacional, da guilda Asura (o nome da guilda vem de fonte de fã).",
+   "way": "portal demais para uma associação só: cada estado tem a sua divisão, as guildas locais fecham quase tudo, e o centro só coordena o rank alto. Aceita ajuda de fora se ela vier logo e sem bandeira",
+   "facts": [],
+   "source": [
+    "RPG: o jeito dela (way) é do Demiurgus (autor 16/12: 'crie a dos outros países')",
+    "OBRA: beebom.com (cada país tem a sua associação)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "org_associacao_russia",
+   "type": "organization",
+   "name": "Associação de Caçadores da Rússia",
+   "aliases": [
+    "Associação Russa de Caçadores"
+   ],
+   "country": "loc_russia",
+   "summary": "O órgão dos caçadores da Rússia, terra do Yuri Orlov, o S das barreiras.",
+   "way": "aluga o que tem de melhor: o S russo trabalha fora por contrato caro, e a associação fica com a parte dela e com o favor político. No próprio país, distância: o portal longe das cidades espera",
+   "facts": [
+    {
+     "claim": "Na manhwa, o Japão chama o Yuri Orlov para selar o portal S de Shinjuku, e a barreira dele cai",
+     "source": "OBRA: fandomwire.com; OBRA: mirthico.pages.dev (arco da crise do Japão)",
+     "confidence": "obra"
+    }
+   ],
+   "source": [
+    "RPG: o jeito dela (way) é do Demiurgus (autor 16/12: 'crie a dos outros países')",
+    "OBRA: beebom.com (cada país tem a sua associação)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "org_associacao_alemanha",
+   "type": "organization",
+   "name": "Associação de Caçadores da Alemanha",
+   "aliases": [
+    "Associação Alemã de Caçadores"
+   ],
+   "country": "loc_alemanha",
+   "summary": "O órgão dos caçadores da Alemanha, terra do Lennart Niermann, mestre da guilda Richter e o 12º do mundo (fonte de fã).",
+   "way": "regra e seguro: tudo por licença, vistoria e contrato, e a raide sem papel não entra. Fala pela Europa quando o assunto passa da fronteira, e cumpre o que assina",
+   "facts": [],
+   "source": [
+    "RPG: o jeito dela (way) é do Demiurgus (autor 16/12: 'crie a dos outros países')",
+    "OBRA: beebom.com (cada país tem a sua associação)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "org_associacao_indonesia",
+   "type": "organization",
+   "name": "Associação de Caçadores da Indonésia",
+   "aliases": [
+    "Associação Indonésia de Caçadores"
+   ],
+   "country": "loc_indonesia",
+   "summary": "O órgão dos caçadores da Indonésia.",
+   "way": "arquipélago: a equipe vai de barco e de helicóptero, e a ilha pequena evacua em vez de lutar. O que se passou em Jeju é o medo do país, e ela estuda cada passo da Coreia",
+   "facts": [],
+   "source": [
+    "RPG: o jeito dela (way) é do Demiurgus (autor 16/12: 'crie a dos outros países')",
+    "OBRA: beebom.com (cada país tem a sua associação)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "org_associacao_paquistao",
+   "type": "organization",
+   "name": "Associação de Caçadores do Paquistão",
+   "aliases": [
+    "Associação Paquistanesa de Caçadores"
+   ],
+   "country": "loc_paquistao",
+   "summary": "O órgão dos caçadores do Paquistão.",
+   "way": "o exército fecha os portais: o caçador certificado recebe posto e soldo, e a guilda privada vive da sobra. Na fronteira, o portal do vizinho é problema diplomático antes de ser raide",
+   "facts": [],
+   "source": [
+    "RPG: o jeito dela (way) é do Demiurgus (autor 16/12: 'crie a dos outros países')",
+    "OBRA: beebom.com (cada país tem a sua associação)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "org_associacao_nigeria",
+   "type": "organization",
+   "name": "Associação de Caçadores da Nigéria",
+   "aliases": [
+    "Associação Nigeriana de Caçadores"
+   ],
+   "country": "loc_nigeria",
+   "summary": "O órgão dos caçadores da Nigéria.",
+   "way": "jovem e cheia de despertado: muita gente de rank baixo, pouco equipamento, e guilda de Lagos que compete com a associação pelo talento. Perde caçador para fora e quer acordo que traga treino e material",
+   "facts": [],
+   "source": [
+    "RPG: o jeito dela (way) é do Demiurgus (autor 16/12: 'crie a dos outros países')",
+    "OBRA: beebom.com (cada país tem a sua associação)"
+   ],
+   "confidence": "rpg_interpretation"
+  },
+  {
+   "id": "org_associacao_mexico",
+   "type": "organization",
+   "name": "Associação de Caçadores do México",
+   "aliases": [
+    "Associação Mexicana de Caçadores"
+   ],
+   "country": "loc_mexico",
+   "summary": "O órgão dos caçadores do México.",
+   "way": "vizinha da Agência americana: metade do esforço é não perder caçador para o norte. Onde a associação não chega, gente armada cobra pelo portal, e ela prefere a guilda conhecida à oferta boa demais",
+   "facts": [],
+   "source": [
+    "RPG: o jeito dela (way) é do Demiurgus (autor 16/12: 'crie a dos outros países')",
+    "OBRA: beebom.com (cada país tem a sua associação)"
+   ],
+   "confidence": "rpg_interpretation"
   }
  ]
 }

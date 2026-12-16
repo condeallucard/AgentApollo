@@ -1,12 +1,19 @@
 {
   "source": "SL-RASCUNHO D6, 'Fatos da obra' (Associação: certifica, administra portais, investiga crime de caçador) e S19 (ranks fixos no despertar pela mana medida); o rank público fica em guild.rank e nunca entra na luta (o poder é o rank real, rules/ranks.json#rank_by_attribute)",
   "institution": "Associação dos Caçadores (uma por país; a da Coreia mede, certifica e vende os direitos dos portais)",
+  "by_country": {
+    "source": "OBRA: beebom.com (solo-leveling-hunters-guilds-explained: cada país tem a sua associação); decisão do autor de 2026-12-16 (pop-ups: 'Regras por país' e 'crie a dos outros países'); os jeitos são rpg_adaptation",
+    "rule": "a regra com country é da Coreia, e só vale onde o PC está na Coreia: o imposto (rules/economy.json#sale_tax), a taxa de registro (#founding.fee), o leilão (rules/portals.json#auction) e quem vem ver o S novo (#reevaluation.calls). Noutro país vale o da associação de lá, pelo jeito dela no cânone (engine canon get org_associacao_<país>: o campo way)",
+    "how": "na primeira vez que o PC precisa da regra noutro país, o Mestre decide o número ou a forma pelo way da associação, grava como fato (turn add fact, com a facção da associação em about) e ele vale dali em diante; nunca muda porque o PC ficou rico ou forte",
+    "new_country": "o país que não está no cânone tem associação do mesmo jeito: nasce como facção da campanha, com nome, way, quem manda e o que quer, quando a história chega lá"
+  },
   "founding": {
     "source": "achado DEV-20261210-SL-68 (klein_orleans T000201); decisão do autor 2026-12-10 (pop-ups da leva 300): 'Registro simples'; a Guilda Ahjin nasce com o Jinwoo (S) de mestre e o Yoo Jinho (D) de vice, depois a Yoo Soohyun (A): três membros (beebom.com, solo-leveling.fandom.com Ahjin Guild); o processo de registro e a taxa não estão na obra (rpg_adaptation)",
     "requires": "um caçador certificado como mestre (qualquer rank) e mais 1 caçador certificado como membro; uma sede com endereço (alugada ou própria, rules/economy.json#rent); a empresa é opcional",
     "how": "o mestre pede o registro no posto da Associação (ação do PC, sem oráculo nem teste): paga a taxa e a guilda vale a partir do dia seguinte (turn add schedule +1 'Registro da guilda <nome> na Associação'). O turno que vê o 📅 grava a facção (entities/factions/fac_<nome>.json, com o PC de líder e os membros) e o guild.affiliation do PC",
     "fee": 100000000,
     "fee_provisional": true,
+    "country": "loc_coreia",
     "after": "desde o registro, o que a guilda vende paga o imposto de guilda, 10% (rules/economy.json#sale_tax), e a guilda deve a mobilização quando a Associação chama (rules/portals.json#mobilization), com a recusa livre de lá. O leilão, a revenda e a convocação passam a falar com a guilda",
     "count_23_days": "uma vez por campanha, quando o PC quer; os 10% contra os 40% de autônomo: no B, ~3,7 bi líquidos contra ~2,5 bi"
   },
@@ -54,6 +61,7 @@
     "rule": "a Associação mede de novo quando alguém (o próprio caçador ou quem viu o poder dele) pede, com motivo: redespertar ou poder visto acima do rank. A medida dá o rank pelo poder real da ficha (a faixa de atributo do S19 e o rank das artes); o resultado é fato público na faixa de alcance do fato (rules/social.json#public_reach)",
     "jump_note": "a obra pula ranks (o Jinwoo vai de E a S numa medida): com promotion.by_measure (P-SL-08, autor 30/11) o set em guild.rank pode saltar e não pede quest; pede só o reason 'guilda:<NPC da Associação que mediu>', e o rank novo é fato público na faixa de alcance",
     "calls": {
+      "country": "loc_coreia",
       "source": "ANIME S2 ep. 7 e MANHWA cap. 76–81 (Choi Jong-in vai em pessoa à Associação logo depois da medida do Jinwoo e fala de guilda; Baek Yoonho chega em seguida e vê que a Guilda dos Caçadores também o quer; sportskeeda.com, thereviewgeek.com); DEV-20261203-SL-36 da klein (T000123–T000134), autor 03/12: 'se você está criando personagens diferentes do canon e as guildas canon também isso é um achado'",
       "rule": "o rank da chave, quando o PC o ganha, chama os personagens da obra da lista: cada um tem ficha pelo canon_ref (o retrato e os números do RPG; gm/canon_and_sources.md) e decide em npc_decisions no turno da promoção, pela vontade e pelo que sabe (o informante da guilda na Associação, o anúncio): vem em pessoa, liga, manda alguém, espera o anúncio. O apply recusa a promoção sem isso (CANON_CALLED). As outras guildas ligam pela vontade delas (papel NPC), e o Mestre só cria nomeado onde a obra não tem quem faça o papel",
       "S": {

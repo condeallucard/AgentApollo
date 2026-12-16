@@ -308,6 +308,25 @@
         "rules/economy.json#hiring",
         "rules/social.json#public_reach"
       ]
+    },
+    {
+      "when": "país de origem, conterrâneo, fama no exterior, imprensa do Brasil, imprensa de outro país, como o país vê o PC, noticiário de fora",
+      "see": [
+        "rules/social.json#fame.by_story",
+        "rules/social.json#press.national"
+      ]
+    },
+    {
+      "when": "associação de outro país, portal no exterior, guilda em outro país, imposto fora da Coreia, mudar de país, caçador estrangeiro",
+      "see": [
+        "rules/guild.json#by_country"
+      ]
+    },
+    {
+      "when": "streamer, ídolo, influenciador, celebridade, político, público do NPC, seguidores",
+      "see": [
+        "rules/social.json#public_reach.npc_own_band"
+      ]
     }
   ]
 }

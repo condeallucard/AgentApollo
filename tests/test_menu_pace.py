@@ -99,7 +99,7 @@ class MenuDayTest(PaceTest):
     """P-09 (decisão do autor de 2026-11-29): no dia longo o menu marca a opção que vira o dia (--day) ou diz por que a cena
     fica (--day-skip); o 🚪 sozinho trouxe a saída em 2 de 19 menus na don e 2 de 16 na dante."""
 
-    MENU = {"options": ["Ir ao vau", "Falar com Carla", "Dormir até a manhã seguinte"], "free": "4. Outra ação (descreva)"}
+    MENU = {"options": ["Ir ao vau", "Falar com Carla", "Dormir até a manhã seguinte"], "free": "4. Outra ação (descreva)", "keep": [1, 2, 3]}
 
     def test_long_day_menu_marks_the_day_option(self):
         self.set_pace("acelerado_total")
@@ -128,3 +128,61 @@ class MenuDayTest(PaceTest):
         self.assertNotIn("🕰️ Dia longo", self.turn_new())
         turns.discard_turn(self.reopen(), "T" + str(len(self.reopen().listdir("turns"))).zfill(6))
         self.play(menu=dict(self.MENU))
+
+
+class MenuRepeatTest(SandboxCase):
+    """klein_orleans T000227–T000230: a mesma opção em quatro menus, sem mudar nada (autor 16/12: 'Recusa, com saída')."""
+
+    @staticmethod
+    def menu(first, **extra):
+        return {"options": ["Responder em português e deixar a CNN legendar", *first], "free": "4. Outra ação (descreva)", **extra}
+
+    def test_the_third_menu_in_a_row_drops_the_option_or_says_what_it_changes(self):
+        self.play(menu=self.menu(["Ir ao vau", "Falar com Carla"]))
+        self.play(menu=self.menu(["Dormir na estalagem", "Comprar pão"]))
+        third = ["Abrir a carta", "Treinar com o Bruno"]
+        self.assert_refused("MENU_REPEAT", menu=self.menu(third))
+        self.assert_refused("MENU_REPEAT", menu=self.menu(third) | {"options": ["**Responder em português, e deixar a CNN legendar.**", *third]})
+        self.play(menu=self.menu(third), intent={"type": "meta.retcon"})  # o turno de mesa repete o menu e não conta
+        tid, _ = turns.new_turn(self.reopen(), "penso na resposta", "social.talk")
+        line = 'menu "Responder em português e deixar a CNN legendar" "Abrir a carta" "Treinar com o Bruno"'
+        with self.assertRaises(EngineError):
+            turns.add_pieces(self.reopen(), [line + ' --keep 1 "nada"'])
+        res = turns.add_pieces(self.reopen(), [line + ' --keep 1 "a emissora perde o furo e se ofende"'])
+        self.assertNotIn("MENU_REPEAT", [e["code"] for e in res["pending"]])
+        self.assertIn("(a emissora perde o furo e se ofende)", self.reopen().load(f"turns/{tid}.json")["menu"]["options"][0])
+
+    def test_the_option_the_player_chose_may_come_back(self):
+        walk = "Seguir a trilha do vau até a noite"
+        self.play(menu={"options": [walk, "Ir ao moinho", "Falar com Carla"]})
+        self.play(player_input=walk, menu={"options": [walk, "Dormir na estalagem", "Comprar pão"]})
+        self.play(menu={"options": [walk, "Abrir a carta", "Treinar com o Bruno"]})
+
+    def test_the_round_of_a_fight_repeats_its_menu(self):
+        for _ in range(3):
+            self.play(intent={"type": "combat.round"}, menu={"options": ["Atacar o lobo", "Recuar", "Esperar"]})
+
+    def test_the_day_option_may_come_back(self):
+        for other in (["Ir ao vau", "Falar com Carla"], ["Dormir na estalagem", "Comprar pão"], ["Abrir a carta", "Treinar com o Bruno"]):
+            self.play(menu=self.menu(other, day=1))
+
+
+class TimeSpanTest(SandboxCase):
+    """klein_orleans T000227 e T000230: 'three weeks ago' sobre o PC no 10º dia da campanha (autor 16/12: 'Avisa')."""
+
+    def warned(self, text):
+        from engine.apply_narrative import check_time_span
+        from engine.errors import Report
+
+        c, rep = self.reopen(), Report()
+        check_time_span(c, {"intent": {"type": "social.talk"}, "clock_before": c.clock, "narrative": text}, rep)
+        return "TIME_SPAN" in [w["code"] for w in rep.warnings]
+
+    def test_a_span_longer_than_the_campaign_about_the_pc_warns(self):
+        self.play()
+        name = self.char()["profile"]["name"].split()[0]
+        self.assertTrue(self.warned(f"— Three weeks ago, {name} was nobody."))
+        self.assertTrue(self.warned(f"{name} chegou aqui há duas semanas."))
+        self.assertFalse(self.warned(f"{name} chegou aqui há um dia."))
+        self.assertFalse(self.warned("O moinho parou há duas semanas."))
+        self.assertFalse(self.warned(f"{name} acordou.\nO moinho parou há duas semanas."))

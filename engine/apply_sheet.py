@@ -689,7 +689,12 @@ def _check_guild_promotion(c: Campaign, rep: Report, rel: str, old: dict, new: d
         return
     table = c.universe.rules("guild")
     if (c.character(PurePosixPath(rel).stem) or {}).get("kind") == "pc":
-        _check_canon_calls(c, rep, rel, ((table.get("reevaluation") or {}).get("calls") or {}).get(n) or {}, decided)
+        from .opt_in import country_of
+
+        calls = (table.get("reevaluation") or {}).get("calls") or {}
+        where = country_of(c, (c.character(PurePosixPath(rel).stem) or {}).get("location"))
+        if where in (None, calls.get("country")) or not calls.get("country"):  # fora dele chama a associação de lá (#by_country)
+            _check_canon_calls(c, rep, rel, calls.get(n) or {}, decided)
     promo = table["promotion"]
     measure = bool(promo.get("by_measure"))  # P-SL-08: quem mede de novo salta rank e não conta quest; pede só o NPC que mediu
     if ranks.index(n) - ranks.index(o) > 1 and not measure:

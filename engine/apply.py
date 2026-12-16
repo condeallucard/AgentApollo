@@ -31,12 +31,12 @@ from .validate import mold_issues, seal_issue, stage_state_seal, technique_issue
 from . import opt_in
 from .world import compute_tick, contest_issue, recovery_due, rested, scene_city, scheduled_tick, theme_canon, theme_carriers, theme_fact_echo, theme_holders
 from .apply_base import DEFAULT_SCENE, _reasons_for, turn_rel
-from .apply_domain import (_check_fame_and_devotion, _check_fame_due, _check_feat_marked, _check_laws, _check_population, _check_quest_card, _check_quest_scale,
+from .apply_domain import (_check_fame_and_devotion, _check_fame_audience, _check_fame_due, _check_feat_marked, _check_laws, _check_population, _check_quest_card, _check_quest_scale,
                            _check_position_scope, _check_seal_transfers, _check_treasury, _check_treaties, _check_world_layers)
 from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_facts, _apply_knowledge, _apply_memory, _apply_rumors,
                            _check_mystery_means, _fulfill_scheduled, _resolve_truth_refs)
 from .portrait import check_portrait_touched
-from .apply_narrative import (_check_combat_round, check_pc_never, _check_mentions_and_content, _check_menu_day, _check_menu_edge, _check_menu_tags, _patron_id, check_consequence_lines,
+from .apply_narrative import (_check_combat_round, check_pc_never, _check_mentions_and_content, _check_menu_day, _check_menu_edge, _check_menu_repeat, _check_menu_tags, check_time_span, _patron_id, check_consequence_lines,
                                check_desire, check_desire_body, check_interest, check_prose_tics, check_taste_word, check_temperament, check_temperament_lines)
 from .apply_npc import (_appeared_before, _check_agenda_met, _check_arrivals, _check_schedule_reach, _check_event_scene, _check_npc_decisions, _check_private_scene, _check_ties,
                         _last_unmarked_npc, check_npc_shape,
@@ -382,6 +382,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
 
     _fulfill_scheduled(c, turn, rep, event_ids)  # antes do tick: o que a cena cumpriu não vence de novo
     check_reward_overdue(c, turn, rep)  # depois dos eventos e do agendado do turno: o que ele entrega ou marca já quita
+    _check_fame_audience(c, turn, rep)
     _check_fame_due(c, turn, rep, original_docs)  # antes do tick: o rumor que chega neste turno ainda não deve nada
     _check_event_scene(c, turn, rep)  # antes do _apply_scene: compara com a cena de antes do turno
     _check_arrivals(c, turn, rep)
@@ -433,6 +434,8 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     check_pc_never(c, turn, rep)  # a palavra que o jogador proibiu na fala do PC (DNA, achado DEV-20261202-SL-35)
     _check_menu_edge(c, turn, rep)
     _check_menu_day(c, turn, rep)
+    _check_menu_repeat(c, turn, rep)
+    check_time_span(c, turn, rep)
     _check_combat_round(c, turn, rep)
     _check_turn_size(c, turn, rep)
 

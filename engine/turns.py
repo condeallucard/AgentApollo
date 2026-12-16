@@ -274,6 +274,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   menu <1> <2> <3> [<4> <5>]       --free ["<texto>"] (de 3 a 5 opções; a livre leva o número seguinte; sem texto, "Outra ação (descreva)")
                                    --edge <n> | --edge-skip "<porquê>" (cena de fio against_pc: a opção mais dura; MENU_EDGE; o 3º pulo seguido recusa)
                                    --day <n> | --day-skip "<porquê>" (dia longo, o 🕰️ do turn new: a opção que vira o dia; MENU_DAY)
+                                   --keep <n> "<o que muda>" (a opção que volta pelo 3º menu seguido; o efeito entra no texto dela; MENU_REPEAT)
   set <campo> <valor>              --from arq --append  (intent.summary, resolution, scene.location, time.advance_minutes,
                                    memory.episodic, memory.persistent, memory.amend, narrative…; rumors[0].about_event @3)
   drop <campo>[n]                  tira um pedaço do turno (events[2], rumors[0]); o @n dos seguintes é renumerado
@@ -381,6 +382,7 @@ def piece_parser() -> argparse.ArgumentParser:
     m.add_argument("--edge-skip")
     m.add_argument("--day", type=int)  # a opção que vira o dia, no dia longo (rules/narration.json#menu_day)
     m.add_argument("--day-skip")
+    m.add_argument("--keep", nargs=2, action="append")  # a opção que volta pela 3ª vez e o que ela muda (rules/narration.json#menu_repeat)
     s = sub.add_parser("set", add_help=False)
     s.add_argument("field")
     s.add_argument("value", nargs="?")
@@ -1147,6 +1149,12 @@ def _menu(c: Campaign, turn: dict, a) -> tuple:
         turn["menu"]["day"] = a.day
     if a.day_skip:
         turn["menu"]["day_skip"] = a.day_skip
+    for n, effect in a.keep or []:
+        if not n.isdigit() or not 1 <= int(n) <= len(a.options) or len(effect.split()) < 3:
+            raise EngineError("MENU_REPEAT", f"menu --keep <n> \"<o que muda>\": n de 1 a {len(a.options)}, e o efeito em 3 palavras ou mais")
+        if effect not in a.options[int(n) - 1]:  # o jogador lê o que a opção muda
+            a.options[int(n) - 1] += f" ({effect})"
+        turn["menu"].setdefault("keep", []).append(int(n))
     return "menu", None, None
 
 

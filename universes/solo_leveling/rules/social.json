@@ -67,7 +67,12 @@
       "S": "nacional",
       "default": "bairro"
     },
-    "npc_band_note": "o NPC posta pela fama do rank público da ficha (guild.rank): os S da Coreia são celebridades do país (são dez quando o Jinwoo vira o 10º, anime S2 ep. 7); o A e o B são nomes da cidade; quem não tem rank (gente comum, a facção que posta, a Associação) usa default e chega longe só pelo rank do fato",
+    "npc_own_band": {
+      "source": "decisão do autor de 2026-12-16 (pop-up: 'Público próprio do NPC'): a streamer de 180 mil inscritos da klein partia de bairro, por não ter rank; rpg_adaptation",
+      "field": "profile.public_band",
+      "rule": "quem tem público por outro motivo que o rank (streamer, ídolo, atleta, político, empresário, jornalista) leva na ficha a faixa do público dele: bairro, cidade, nacional ou global. Vale no lugar da tabela por rank, sobe e desce pela história (op set, com o motivo), e nunca nasce para servir a cena: sai de quem a pessoa é"
+    },
+    "npc_band_note": "o NPC sem profile.public_band posta pela fama do rank público da ficha (guild.rank): os S da Coreia são celebridades do país (são dez quando o Jinwoo vira o 10º, anime S2 ep. 7); o A e o B são nomes da cidade; quem não tem rank (gente comum, a facção que posta, a Associação) usa default e chega longe só pelo rank do fato",
     "count": "conta da régua (campanha de 23 dias): supondo o PC postar 1 vez a cada 2 dias (~12 posts), o 6 do dado sobe a faixa em 1/6 deles: ~2 posts viralizam por campanha (raro = 1 a 3). O post sobre fato S vai a nacional pelo rank do fato, não pelo dado; o PC de renome 40+ já posta nacional",
     "provisional": true,
     "provisional_note": "fame_steps, rank_shift, die_shift e npc_band_by_rank não têm fonte na obra (o anime mostra a notícia, não a conta): números do Demiurgus para o autor decidir depois de uma mesa (achado da revisão da leva A)"
@@ -88,6 +93,22 @@
       "by_band": {"bairro": "dezenas", "cidade": "centenas", "nacional": "regiao", "global": "regiao"},
       "by_band_source": "autor, 01/12: o viral, a hashtag e a entrevista sobem a fama, coeso com o sistema. A faixa do fato público (public_reach) é o público da regra de fama da base (by_audience): o post paga o renome na região que a faixa cobre (o bairro, a cidade, o país; a global, o mundo, que conta para a faixa base em todo lugar), citando o id do item (K…) no reason, como o rumor (fame.due). O 6 do dado (viralizou) já sobe a faixa, e é esse que fica em alta",
       "by_band_count": "na régua de 23 dias, um PC que aparece 3 a 5 vezes em público: dois a três nacionais (+15–20 cada) levam o renome da Coreia aos 40, a faixa base nacional (fame_steps); o lenda (90) pede o global"
+    },
+    "by_story": {
+      "source": "achado da klein_orleans (T000230, 2026-12-15: a imprensa do Brasil não dava nada do PC brasileiro em Seul) e decisões do autor de 2026-12-16 (pop-ups: 'A história, com motivo', ancorada no engine; 'O jogador, na sessão zero'); rpg_adaptation",
+      "from_band": "nacional",
+      "audiences": [
+        "nenhum",
+        "poucos",
+        "dezenas",
+        "centenas",
+        "regiao"
+      ],
+      "rule": "o dado diz até onde a notícia chega (public_reach); num país com história com o PC, a história diz quantos se importam. País com história é o de origem (profile.home_country) e todo o que tem relation em world/fame.json regions.<país>: como ele vê o PC e por quê (amado, desconhecido, malvisto, dívida, escândalo). O fato do PC que chega a nacional ou global nascido fora desse país fica devido ali também (📣 no turn new, com a relação, o renome e a reputação de hoje), e o apply recusa depois de fame.due.refuse_turns",
+      "how": "op em world/fame.json regions.<país>, com o id do fato e público:<nenhum|poucos|dezenas|centenas|regiao> <o porquê, da história> no reason; o ganho é o do público (fame.gain.by_audience); nenhum = a mesma operação com o valor de hoje. Vários fatos se pagam numa operação só, com todos os ids",
+      "moves": "a relation muda quando a história a muda (o que o PC fez pelo país ou contra ele, o que disse dele, o que a associação de lá tentou): op set na relation, com o motivo. Nunca por tabela nem porque o renome subiu: o PC amado no Brasil repercute mais lá do que na Coreia, o que virou as costas ao país pode ser notícia e malvisto, e o de quem ninguém lembra segue sem público",
+      "home": "o país de origem e como o veem lá são escolha do jogador na sessão zero (adaptation/presets: session_zero.choices.pais_de_origem); numa mesa já aberta, o Mestre pergunta uma vez (🌍 no turn new). A primeira linha do país de origem entra com reason 'origem:<a resposta>', no valor que a resposta diz",
+      "association": "a associação do país é do World quando a notícia chega lá: facção da campanha com canon_ref (engine canon search associação), e o que ela quer do PC é do papel NPC"
     },
     "travel": "o post vai na hora até a faixa dele (public_reach); o boato oral fica na cidade e chega em 1 dia (rumor_propagation); a TV e o portal de notícias pautam pela faixa (press)",
     "mass_media_note": "SL-RASCUNHO S1, S2: o mundo tem rede, TV e imprensa; a fama segue por região em world/fame.json (o renome da região é o que dá a faixa base do PC), e o nome do caçador e o da guilda têm contas separadas (fame.names, o fake rank do D6)"
@@ -151,7 +172,7 @@
           "nacional": "telejornal da TV aberta"
         }
       },
-      "names_note": "o nome do canal é apresentação: o Mestre dá o de cada país quando ele entra em cena (a Globo no Brasil, por exemplo), sem fato nem laço com o PC; o país que é a origem do PC e se o país o apoia são do Mestre e da história, nunca desta regra",
+      "names_note": "o nome do canal é apresentação: o Mestre dá o de cada país quando ele entra em cena (a Globo no Brasil, por exemplo), sem fato nem laço com o PC; o país de origem é escolha do jogador na sessão zero, e como cada país vê o PC sai da história (fame.by_story), nunca desta regra. O noticiário do país com história com o PC passa o fato dele nascido fora, a partir de nacional",
       "count": "o PC vê a TV do país onde está e a versão para fora de todo país que tem fato nacional; o canal de país sem pauta não aparece na grade"
     },
     "scopes": "local: o canal do país onde o PC está passa o fato cuja faixa cobre o lugar dele; abroad: o noticiário nacional do país do canal (a origem do fato está nele), visto por quem está fora dele; world: o fato global, em qualquer lugar. O que nenhum canal passa e é de quem tem vínculo com o PC chega pelo celular (opt_in.tied)",
@@ -171,8 +192,9 @@
       "nacional": "incerto",
       "global": "provavel"
     },
+    "shift": "a faixa do fato dá a base, e a história a move um degrau da escala do oráculo (quase_impossivel, improvavel, incerto, provavel): sobe quando o país ou o canal gosta do PC ou tem motivo próprio para querê-lo (conterrâneo, entrevista boa, furo), desce quando há mágoa, recusa seguida, escândalo com o canal ou país que não o conhece. O turn new mostra a relação e a reputação; o --why leva 'sobe: <motivo>' ou 'desce: <motivo>', tirado do estado, e sem ele o oráculo recusa (INTERVIEW_BAND). Autor, 2026-12-16",
     "likelihood_note": "sem número novo: a faixa do fato escolhe a faixa do oráculo (rules/checks.json#oracle.likelihoods: 30, 50, 70). Na régua de 23 dias, um PC com 3 a 5 feitos públicos, 1 ou 2 nacionais, recebe 1 a 2 convites na campanha (raro); o fato de bairro não chega a canal",
-    "rule": "a emissora é o canal de press.channels com interview; ela sabe do feito que chegou à faixa dela (o fato no portador _public sobre o PC, quem posta ou o 'as' de um nome dele, a guilda). O turn new lista a pendência (🎙️) até o oráculo com --why 'entrevista:<canal>:<K…>' responder se o convite chega: como a tirada de fama (fame.draw), quem aparece é fato do mundo, e o que o produtor e o entrevistador querem na cena é papel NPC (a pergunta é 'chega ao PC um convite do canal?', nunca 'o canal quer?', que o oráculo recusa: ORACLE_IS_CHOICE). Nunca cota nem opção de menu sem o fato. SIM: o convite chega pelo 📱 (feed.phone_screen) e vira agendado com dia, hora, programa e entrevistador com ficha; o PC aceita, recusa ou manda alguém da guilda. Aceitar cria vínculo PC–emissora (aresta em relationships/ nos dois sentidos); recusar não tem custo",
+    "rule": "a emissora é o canal de press.channels com interview; ela sabe do feito que chegou à faixa dela (o fato no portador _public sobre o PC, quem posta ou o 'as' de um nome dele, a guilda). O turn new lista a pendência (🎙️) até o oráculo com --why 'entrevista:<canal>:<K…>' responder se o convite chega: como a tirada de fama (fame.draw), quem aparece é fato do mundo, e o que o produtor e o entrevistador querem na cena é papel NPC (a pergunta é 'chega ao PC um convite do canal?', nunca 'o canal quer?', que o oráculo recusa: ORACLE_IS_CHOICE). Nunca cota nem opção de menu sem o fato. SIM: o convite chega pelo 📱 (feed.phone_screen) e vira agendado com dia, hora, programa e entrevistador com ficha; o PC aceita, recusa ou manda alguém da guilda. Aceitar cria vínculo PC–emissora (aresta em relationships/ nos dois sentidos); recusar não tem custo de regra, e o canal pode lembrar (o degrau de shift no próximo convite)",
     "on_air": "a entrevista é cena (narration.json#interview_screen). O que é dito vai ao portador _public pelo engine reach --channel <canal> --origin <o estúdio> --poster <quem fala>: a faixa base é a do canal e o dado ainda viraliza (o 6 sobe). O item leva about = quem fala e o PC, ou 'as' = o nome da guilda (profile.aliases, guild.alias) quando é o membro que fala por ela. A fama sai pelo fame.due da leva 249: o K… no reason, a faixa pelo fame.gain.by_band, na região que o canal cobre (o noticiário de outro país: o país dele; a entrevista dada lá se vê de fora pela versão internacional, press.national). O canal de outro país é nacional:<país> no --channel",
     "never": "convite por calendário, por turno ou porque a cena está parada; a emissora que não tem o fato na faixa não sabe que o PC existe; a entrevista que não grava o que foi dito"
   },

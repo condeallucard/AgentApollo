@@ -790,7 +790,7 @@ class BondPersonTest(SandboxCase):
                   menu={"options": ["Procurar Bruno na forja", "b", "c", "d", "e"]})
         self.assertEqual(last(), before)
         res = self.play(mentions=["npc_bruno"], narrative="Bruno acena da forja.",
-                        menu={"options": ["Ir até Bruno", "b", "c", "d", "e"]})
+                        menu={"options": ["Ir até Bruno", "f", "g", "h", "i"]})
         self.assertEqual(last(), res["turn"])
 
     def test_roll_line_mention_is_not_an_appearance(self):
