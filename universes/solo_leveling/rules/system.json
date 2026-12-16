@@ -480,6 +480,8 @@
       "max": 10,
       "mult_per_plus": 0.5,
       "effect_at": [5, 10],
+      "idle_from": 5,
+      "idle_rule": "ouro para cinco peças do rank do Jogador parado: o turn new lembra uma vez por dia (⚒️). É oferta da janela, e quem decide é o jogador",
       "rule": "a peça que o jogador escolheu cresce com ele, e o drop vira material em vez de troca: cada + gasta uma peça do mesmo rank e ouro (o número do + vezes metade do preço da peça do rank: no S, 140 milhões × o número, 7,7 bilhões até o +10) e nunca falha. Cada atributo da peça sobe até dobrar a tabela do rank (#attribute_by_rank) no +10: no S, +2 por +. A peça de conjunto e a única também se reforçam. Comando: engine shop <c> --reforco <item> --pecas <id,id…> --turn T; à mão o apply recusa (REINFORCE)",
       "effect_how": "op append abilities.techniques com item <item>, o mold lido do que ele mais fez com a peça (#skills.forge.reading, os E#### no source sistema:reforco:<item>:E####…), level 1 no +5 e 2 no +10 (a mesma técnica sobe), rank o da peça e a mechanics da linha; só vale com a peça no corpo",
       "offer": "caiu peça do mesmo rank e ele não vai vestir: a janela do drop diz para qual das equipadas ela serve de material e quanto custa o próximo +"

@@ -117,6 +117,25 @@ def text(c: Campaign) -> str:
     return "\n".join(out)
 
 
+def turn_line(c: Campaign) -> str | None:
+    """⚒️ no turn new, uma vez por dia: o ouro parado e o que ele compra (o Mestre não lembrou da Loja com 4,78 bi parados)."""
+    from .world import scene_turns
+
+    catalog, _, cfg = _cfg(c)
+    ch = c.character(c.meta.get("player_character") or "") or {}
+    last = next(iter(scene_turns(c)), None)
+    if not cfg or not ch or (last and int((last.get("clock_before") or {}).get("absolute_day", -1)) >= c.today()):
+        return None
+    gold, rank = int((ch.get("money") or {}).get(cfg["currency"], 0)), list(catalog["equipment_by_rank"])
+    rank = rank[min(c.universe.rank_index(R.attribute_rank(c.universe, ch) or c.universe.ranks[0]), len(rank)) - 1]
+    if gold < int(cfg["idle_from"]) * catalog["equipment_by_rank"][rank]:
+        return None
+    worn = set((ch["inventory"].get("equipped") or {}).values())
+    fuel = sum(is_piece(c, i) and i["rank"] == rank and i["id"] not in worn and not i.get("plus") for i in ch["inventory"]["carried"])
+    return (f"⚒️ {_money(gold)} de {cfg['currency']} parados e {fuel} peça(s) {rank} fora do corpo: a janela da Loja oferece o reforço, a "
+            f"melhoria ou a habilidade nova na primeira folga do dia (engine shop {c.root.name}; {REF})")
+
+
 def _write(c: Campaign, tid: str, ops: list[dict]) -> None:
     rel = f"turns/{tid}.json"
     turn = c.load_copy(rel)

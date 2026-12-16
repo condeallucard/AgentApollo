@@ -322,6 +322,10 @@ def plan(c: Campaign, fid: str, roll_for) -> dict:
     if purse + b.net < 0:
         raise EngineError("COMPANY_BROKE", f"{fid}: o ciclo custa {_br(-b.net)} e a bolsa tem {_br(purse)}: pare um projeto ou uma campanha (task null) antes")
     b.lines.append(f"   total {'+' if b.net >= 0 else '−'}{_br(abs(b.net))}; bolsa {_br(purse + b.net)}")
+    fronts = group.cfg(c).get("fronts") or {}
+    if fronts and purse + b.net >= int(fronts["idle_from"]) * int(fronts["min_capital"]):
+        b.lines.append(f"   💰 dinheiro parado: um projeto, uma frente nova ou parte de outra empresa, e a Diretoria traz a proposta "
+                       f"(engine group {c.id}; rules/company.json#group)")
     return {"record": {"company": fid, "from": start, "to": start + every * n, "rolls": rolled, "net": b.net}, "ops": _ops(c, b, pc), "lines": b.lines}
 
 

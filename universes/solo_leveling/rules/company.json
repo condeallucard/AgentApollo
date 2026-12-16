@@ -113,6 +113,8 @@
       "how": "engine group <c> --frente <qual> --capital <won> --pais <loc> --turn T abre ou aumenta; um funcionário a toca (#tasks.frente). Sem responsável, não rende nem perde",
       "form": "{\"kind\": \"frente\", \"id\": \"<qual>\"}",
       "min_capital": 10000000000,
+      "idle_from": 5,
+      "idle_rule": "bolsa para cinco frentes novas no fim do ciclo: a linha 💰 lembra o que o dinheiro compra",
       "by_degree": {"critical_failure": -2, "failure": 1, "success": 3, "critical_success": 5},
       "value_mult": 2,
       "value_rule": "o capital posto entra no valor da casa, e o lucro de frente sobe o valor em dobro",

@@ -2108,6 +2108,8 @@ class SlTableTest(SandboxCase):
     def test_the_shop_spends_the_gold(self):
         """DEV-20261216-SL-80 (autor, klein T000238: 'não existe como gastar' e 'itens que não mudem toda hora'): a Loja vende
         melhoria e habilidade nova, a peça cresce de +1 a +10 com o drop de material, e o topo é a peça única da campanha."""
+        from unittest import mock
+
         from engine import shop
         from engine import turns as turns_mod
         from engine.errors import EngineError, Report
@@ -2178,6 +2180,10 @@ class SlTableTest(SandboxCase):
         doc, done = after(tid)
         self.assertEqual(codes(doc, done), ["REINFORCE_EFFECT"])
         self.assertIn(f"«{item['name']}»", shop.text(c))
+        # o ouro parado é lembrado uma vez por dia: no primeiro turno dele
+        self.assertIn("⚒️", shop.turn_line(c))
+        with mock.patch("engine.world.scene_turns", return_value=[{"clock_before": {"absolute_day": c.today()}}]):
+            self.assertIsNone(shop.turn_line(c))
         # preço fora do catálogo, e o reforço à mão
         buy = lambda value, why: [{"op": "inc", "path": "money.ouro", "value": value, "reason": why}]  # noqa: E731
         self.assertEqual(codes(sheet, buy(-84, "loja:pocao_vida:E ×3 a 28")), [])
