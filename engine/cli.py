@@ -193,11 +193,11 @@ def cmd_turn_new(args) -> int:
         if cast := lookup.canon_cast_line(c, f"{args.input or ''} · {here}", before):
             text += "\n" + cast
     if not offstage:
-        from . import company, shop
+        from . import company, fame, shop
         from .opt_in import daily_post_line, homeland_line, interview_due, interview_line
 
         text += "".join("\n" + interview_line(d) for d in interview_due(c))
-        for line in filter(None, (daily_post_line(c), homeland_line(c), company.turn_line(c), shop.turn_line(c),
+        for line in filter(None, (daily_post_line(c), homeland_line(c), fame.turn_line(c), company.turn_line(c), shop.turn_line(c),
                                   shop.sale_line(c, args.input or ""))):
             text += "\n" + line
     if offstage:  # o 📎 fica: o ajuste pode tocar o material da mesa
@@ -714,9 +714,14 @@ def cmd_group(args) -> int:
 
 
 def cmd_fame(args) -> int:
-    from . import domain
+    from . import domain, fame
 
     c = Campaign.open(args.campaign)
+    if args.marco:
+        if not args.turn:
+            raise EngineError("BAD_ARGS", "fame --marco pede --onde, --porque e --turn T")
+        got = fame.run_mark(c, args.marco, args.onde, args.porque, args.fatos, args.turn)
+        return _out(args, True, got, "\n".join(got["lines"]))
     return _out(args, True, c.load("world/fame.json", {"regions": {}}), domain.fame_text(c))
 
 
@@ -1283,8 +1288,13 @@ def build_parser() -> argparse.ArgumentParser:
         sp.add_argument(opt)
     sp.add_argument("--pct", type=float)
     sp.add_argument("--capital", type=int)
-    sp = add("fame", cmd_fame, "fama por região (SM §28)")
+    sp = add("fame", cmd_fame, "fama por região (SM §28); --marco grava o feito que ninguém tinha feito (rules/social.json#fame.marks)")
     sp.add_argument("campaign")
+    sp.add_argument("--marco", metavar="ID", help="o tipo do marco (sem um válido, a recusa lista)")
+    sp.add_argument("--onde", metavar="LOC", help="o lugar do feito")
+    sp.add_argument("--porque", help="o que o mundo viu, e por que ninguém tinha feito")
+    sp.add_argument("--fatos", help="os K#### da notícia que o marco paga junto")
+    sp.add_argument("--turn")
 
     sp = add("roll", cmd_roll, "rolar dados")
     sp.add_argument("expr")

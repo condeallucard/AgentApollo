@@ -633,7 +633,9 @@ cada empresa, do PC ou rival, mora em `capital` da facção (`{value, listed, co
 `company.fronts` (`{<qual>: {capital, country}}`) e a economia dos países em `world/economy.json` (`{"countries": {loc: {mood, since,
 cause}}}`): os três só mudam pelo `engine group`, que grava `group_moves` no turno, e pelo ciclo. O item reforçado leva `plus`, e a
 técnica com `item` só vale com a peça no corpo (`rules/system.json#equipment.reinforce`). O portal limpo cujo saque saiu pelo `engine haul`
-leva `hauled: true` na ficha do lugar; o tipo e o preço do lote não se gravam: saem da semente (`rules/portals.json#kinds`).
+leva `hauled: true` na ficha do lugar; o tipo e o preço do lote não se gravam: saem da semente (`rules/portals.json#kinds`). O marco, o feito que ninguém tinha feito, mora em
+`world/fame.json#marks` (`[{id, day, where, what}]`) e só entra pelo `engine fame --marco`, que grava `fame_marks` no turno
+(`rules/social.json#fame.marks`).
 
 ```json
 {

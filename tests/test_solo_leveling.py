@@ -362,6 +362,44 @@ class SlTableTest(SandboxCase):
         self.assertEqual([x["id"] for x in company.open_leverage(c)], ["trunfo_proj_x"])
         self.assertEqual(company.cycles_due(c, c.faction("fac_casa")), 0)
 
+    def test_the_unprecedented_feat_moves_the_world(self):
+        """DEV-20261216-SL-88 (klein T000244: o portal S fechado sozinho pagava como um vídeo viral): o marco sobe o mundo 40 e o
+        país a 100, uma vez; o S fechado sem marco, a conta à mão e a reação esquecida são recusados."""
+        from engine import fame
+        from engine import turns as turns_mod
+        from engine.errors import EngineError, Report
+
+        c = self.c
+        c.write_now("world/fame.json", {"regions": {"loc_coreia": {"renome": 90, "reputacao": 78, "epithets": ["o S"]},
+                                                    "loc_mundo": {"renome": 50, "reputacao": 75, "epithets": []}}})
+        c.write_now("world/locations/loc_portal_s.json", {"id": "loc_portal_s", "name": "x", "kind": "portal", "parent": "loc_coreia", "rank_real": "S"})
+        c = Campaign.open("sonda")
+        self.assertEqual([(fame.step_of(c, n) or {}).get("id") for n in (0, 15, 69, 70, 90)], [None, "conhecido", "famoso", "estrela", "lenda"])
+
+        def codes(turn):
+            rep = Report()
+            fame.check(Campaign.open("sonda"), {"intent": {"type": "social.talk"}, **turn}, rep)
+            return rep.codes()
+        shut = {"op": "set", "file": "world/locations/loc_portal_s.json", "path": "closed", "value": True, "reason": "fechou"}
+        self.assertEqual(codes({"state_changes": [shut]}), ["MARK_MISSING"])
+        self.assertEqual(codes({"state_changes": [{**shut, "reason": "sem_marco:a Associação e cinco S"}]}), [])
+        tid, _ = turns_mod.new_turn(c, "sair do portal", "")
+        fame.run_mark(c, "s_sozinho", "loc_portal_s", "entrou só e saiu com o portal fechado atrás dele", None, tid)
+        turn = c.load_copy(f"turns/{tid}.json")
+        regions = {o["path"]: o["value"]["renome"] for o in turn["state_changes"] if str(o["path"]).startswith("regions.")}
+        self.assertEqual(regions, {"regions.loc_mundo": 90, "regions.loc_coreia": 100})
+        self.assertEqual(codes({**turn, "state_changes": [*turn["state_changes"], shut]}), [])
+        next(o for o in turn["state_changes"] if o["path"] == "regions.loc_mundo")["value"]["renome"] = 100
+        self.assertEqual(codes(turn), ["MARK"])
+        c.write_now("world/fame.json", {"regions": {}, "marks": [{"id": "s_sozinho"}]})
+        with self.assertRaises(EngineError):
+            fame.run_mark(c, "s_sozinho", "loc_portal_s", "entrou só e saiu com outro portal fechado", None, turns_mod.new_turn(c, "x", "")[0])
+        ws = c.load_copy("agent_state/world.json", {})
+        ws["scheduled"] = [{"id": "MARCO_s_sozinho_1", "day": c.today() - 2, "status": "due", "description": "x"}]
+        c.write_now("agent_state/world.json", ws)
+        self.assertEqual(codes({}), ["MARK_ECHO"])
+        self.assertEqual(codes({"events": [{"fulfills": "MARCO_s_sozinho_1"}]}), [])
+
     def test_portals_differ_and_the_lot_has_its_price(self):
         """Autor, 2026-12-16 (klein): 'toda dungeon tem o mesmo drop', 'não vejo os cristais', o medo do Mestre encarecer o
         lote, e 'ele me prende aos bairros'. O tipo e o preço saem da semente, o saque do engine, e o país inteiro é listado."""

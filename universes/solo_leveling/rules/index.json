@@ -336,6 +336,13 @@
       ]
     },
     {
+      "when": "feito inédito, marco, primeira vez no mundo, fechar sozinho um portal S, retomar Jeju, vencer um Monarca, recorde mundial, degrau da fama, lenda, o que o desconhecido sabe dele",
+      "see": [
+        "rules/social.json#fame.marks",
+        "rules/social.json#fame.steps"
+      ]
+    },
+    {
       "when": "país de origem, conterrâneo, fama no exterior, imprensa do Brasil, imprensa de outro país, como o país vê o PC, noticiário de fora",
       "see": [
         "rules/social.json#fame.by_story",

@@ -105,6 +105,33 @@
       "rule": "o tick tira sozinho, com o dado da semente: uma região por vez (a há mais tempo sem visita, entre as que têm renome e notícia do PC nos últimos by_public.window_days dias). Quem veio fica devido no recap (FAMA_<dia>), e a tirada espera enquanto by_public.max_waiting pessoas não foram recebidas. O renome não sobe com a visita"
     },
     "no_mass_media": false,
+    "steps_source": "decisões do autor 2026-12-17 (pop-ups da leva 318, achado DEV-20261216-SL-88): a fama vira degrau, e os outros sistemas leem o degrau. Recusado por ele: cota de abordagem na rua ('aí é forçar história pro mestre') e bônus da fama no teste social ('isso é atributo')",
+    "steps": [
+      {"from": 15, "id": "conhecido", "name": "conhecido"},
+      {"from": 40, "id": "famoso", "name": "famoso", "stranger": "Muito desconhecido já viu o rosto dele e sabe por quê"},
+      {"from": 70, "id": "estrela", "name": "estrela", "stranger": "Quase todo desconhecido sabe quem é ele e tem opinião"},
+      {"from": 90, "id": "lenda", "name": "lenda", "stranger": "Todo mundo sabe quem é ele, até quem não acompanha caçador"}
+    ],
+    "steps_rule": "o NPC sem laço com o PC parte do que o degrau e a reputação dizem: já sabe quem é ele, e o que acha vem dos epítetos e da relation. O que ele faz com isso é dele (papel NPC), sem cota; no dado social vale o atributo, nunca a fama",
+    "marks": {
+      "source": "achado DEV-20261216-SL-88 (klein_orleans T000244: fechar sozinho um portal S pagava o mesmo que um vídeo viral); decisão do autor 2026-12-17 ('Marco mundial, +40'). Na obra só o Jinwoo fecha S sozinho, e Jeju muda a posição da Coreia no mundo",
+      "rule": "marco é o feito que ninguém tinha feito, à vista do mundo. Cada tipo paga uma vez na campanha: engine fame <c> --marco <id> --onde <loc> --porque \"<o que o mundo viu>\" --turn T, no turno em que o mundo fica sabendo. A notícia do mesmo feito que chegar depois já está paga: a operação cita o K#### com o valor de hoje (ou entra em --fatos)",
+      "kinds": {
+        "s_sozinho": "fechou sozinho um portal S",
+        "jeju": "retomou a Ilha Jeju",
+        "ruptura_s": "conteve sozinho uma ruptura S",
+        "monarca": "venceu em público um Monarca ou um Governante",
+        "salvou_pais": "salvou outro país que já estava perdido",
+        "outro": "outro feito que ninguém no mundo tinha feito, com o porquê"
+      },
+      "where": "loc_mundo",
+      "renome": 40,
+      "country_rule": "o país do feito vai a 100 de renome; o mundo sobe o renome acima. A reputação muda pelo que ele fez com a vitória, pela notícia",
+      "echoes": 3,
+      "grace_days": 2,
+      "echo_how": "alguém de um país (um país diferente em cada reação, e ao menos uma de fora do país do feito) faz ao PC uma oferta, um convite ou uma homenagem, por motivo próprio: associação, governo, guilda, um caçador de Nível Nacional, o debate sobre o título dele. Sempre oferta, nunca cobrança nem ameaça; chega pela equipe, pelo celular ou em pessoa, e ele aceita, recusa ou deixa para depois",
+      "closed_portal": {"rank": "S", "id": "s_sozinho", "how": "O PC o fechou sozinho (as sombras dele contam como ele): engine fame <c> --marco s_sozinho. Com outros caçadores, ou sem o PC: o reason do fechamento leva sem_marco:<quem fechou>"}
+    },
     "gain": {
       "by_band": {"bairro": "dezenas", "cidade": "centenas", "nacional": "regiao", "global": "regiao"},
       "by_band_source": "autor, 01/12: o viral, a hashtag e a entrevista sobem a fama, coeso com o sistema. A faixa do fato público (public_reach) é o público da regra de fama da base (by_audience): o post paga o renome na região que a faixa cobre (o bairro, a cidade, o país; a global, o mundo, que conta para a faixa base em todo lugar), citando o id do item (K…) no reason, como o rumor (fame.due). O 6 do dado (viralizou) já sobe a faixa, e é esse que fica em alta",
