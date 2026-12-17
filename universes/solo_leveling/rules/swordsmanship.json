@@ -49,7 +49,7 @@
       "damage_halved_below_pct": "n: abaixo de n% do PV máximo, o dano recebido cai à metade (a Tenacidade, rules/system.json#starting_skills)",
       "bonus_per_10pct_hp_lost": "n: +n no acerto e no dano a cada 10% de PV perdido (Quem Superou a Adversidade, rules/system.json#titles)",
       "extra_damage_rank": "<rank>: o golpe declarado com attack --tecnica soma o dado de rules/combat.json#sword_rank_extra_damage desse rank, a conta da arma do Sistema (rules/system.json#equipment.weapon); a forja (rules/system.json#skills.forge, leva 292)",
-      "discipline_rank_bonus": "{discipline, n}: o cast dessa disciplina sai n ranks acima do da ficha, até o teto de rules/system.json#skills.forge.rank_cap, pagando o rules/ranks.json#mana_cost do rank do feitiço e lendo #spell_damage e rules/magic.json#healing_table dele (a forja, leva 292)"
+      "discipline_rank_bonus": "{discipline, n, damage_rank?}: o cast dessa disciplina sai n ranks acima do da ficha, até o teto de rules/system.json#skills.forge.rank_cap, pagando o rules/ranks.json#mana_cost do rank do feitiço e lendo #spell_damage e rules/magic.json#healing_table dele (a forja, leva 292); damage_rank = quantos ranks acima o dano ou a cura sai, sem custo (a max, leva 316)"
     },
     "origins": ["tutor", "marco", "treino", "recompensa", "criada", "sistema"],
     "origins_note": "source da técnica: tutor:<id> | marco:<feito> | treino:<arte> | recompensa:R#### | criada:<projeto> | sistema:<o que o Sistema deu> (a habilidade dada pelo Sistema ao Jogador, SL-RASCUNHO S10)"

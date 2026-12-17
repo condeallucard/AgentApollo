@@ -309,7 +309,10 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     if capped:  # o último rank só de conjurador desse rank (SM §17)
         eff_index -= 1
     effective_rank = order[eff_index]
-    damage = u.rules("ranks")["spell_damage"].get(effective_rank)
+    # a max da arte da forja: o efeito sai n ranks acima, pelo mesmo custo; o degrau sem dado usa o near_rank (rules/system.json#skills.forge)
+    hit_rank = order[min(len(order) - 1, eff_index + int((art[1] if art else {}).get("damage_rank") or 0))]
+    table = u.rules("ranks")["spell_damage"]
+    damage = {**table, **(table.get("near_rank") or {})}.get(hit_rank) if hit_rank != effective_rank else table.get(effective_rank)
     if narrative:
         damage = "narrative"
     healing = mr.get("healing_table") or {}
@@ -406,15 +409,17 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         prov.insert(3 if release is not None else 2,
                     f"{reducer_src}: custo herdado {raw_cost} × {reducer:g} → {cost} (rules/origins.json#heritage.cost_reduction)")
     if damage and damage != "narrative":
-        prov.append(f"dano {damage} (rules/ranks.json#spell_damage[{effective_rank}])" + (f" × {round(potency, 2)}" if potency != 1 else "")
+        prov.append(f"dano {damage} (rules/ranks.json#spell_damage[{hit_rank}]" + (f", {art[0]}: um efeito acima do {effective_rank}"
+                    if hit_rank != effective_rank else "") + ")" + (f" × {round(potency, 2)}" if potency != 1 else "")
                     + " + mod(INT) do conjurador — no alvo que tem CA: attack --cast <id> --target <alvo> --turn (acerto, folga, potência e PV)")
-    cure = healing.get(effective_rank) if heals and effective_rank else None
+    cured = hit_rank if art and u.rank_index(hit_rank) <= u.rank_index(cap) else effective_rank  # acima do teto a cura é narrativa
+    cure = healing.get(cured) if heals and effective_rank else None
     if cure:
         rec["healing"] = cure
-        prov.append(f"cura {effective_rank}: {cure} (rules/magic.json#healing_table[{effective_rank}]); devolve o PV da ferida que "
+        prov.append(f"cura {cured}: {cure} (rules/magic.json#healing_table[{cured}]); devolve o PV da ferida que "
                     f"fecha, o dano dela, com reason cura:<id> (rules/combat.json#hp_recovery.magic_heal)")
         stand = healing.get("stands_up_from")
-        if stand and u.rank_index(effective_rank) < u.rank_index(stand):
+        if stand and u.rank_index(cured) < u.rank_index(stand):
             prov.append(f"a PV 0 ('morrendo') só estabiliza: põe de pé a partir de {stand} (rules/magic.json#healing_table.stands_up_from)")
     line = ("✨ " + (f"{rec['forma']} · " if rec["forma"] else "") + f"{discipline} {spell_rank}" +
             (f" ×{overcharge}" if overcharge > 1 else "") +

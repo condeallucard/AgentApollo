@@ -174,9 +174,9 @@
           "levels": {
             "1": {"discipline_rank_bonus": {"discipline": "*", "n": 1}},
             "2": {"discipline_rank_bonus": {"discipline": "*", "n": 2}},
-            "max": {"discipline_rank_bonus": {"discipline": "*", "n": 2}}
+            "max": {"discipline_rank_bonus": {"discipline": "*", "n": 2, "damage_rank": 1}}
           },
-          "max_pending": {"pending_author": true, "question": "o alvo extra da max (1 alvo a mais pelo mesmo custo) não tem tabela de área no SL: até o autor decidir, a max é a Nv.2"}
+          "max_rule": "decisão do autor 2026-12-16 (pop-up da leva 316, 'Dano um rank acima'): na max o feitiço bate como o rank seguinte pela mesma mana (rules/ranks.json#spell_damage; o S bate 16d8, o #spell_damage.near_rank do NAC), e a cura fecha a linha seguinte da rules/magic.json#healing_table até o S. O rank do feitiço e a escala não mudam"
         },
         "sustentada": {
           "for": "um estado mantido (sumir, endurecer a pele, o sentido aguçado)",

@@ -2507,6 +2507,32 @@ class SlTableTest(SandboxCase):
         self.assertEqual((rec["cast"]["caster_rank"], rec["cast"]["cost"]), ("D", self.c.universe.rules("ranks")["mana_cost"]["D"]))
         self.assertIn("Mãos de Aurora: cura E → D", rec["provenance"])
 
+    def test_the_max_mana_art_hits_one_rank_above_for_the_same_mana(self):
+        """Leva 316 (autor 16/12, 'Dano um rank acima'): a max bate como o rank seguinte pelo mesmo custo, o S pelo near_rank do
+        NAC, e a cura fecha a linha seguinte até o S; antes a max era o Nv.2."""
+        from engine import magic
+        from engine.validate import mold_line, technique_issues
+
+        u = self.c.universe
+        bonus = mold_line(u, {"mold": "arte_de_mana", "level": "max", "rank": "S"})["discipline_rank_bonus"]
+        dmg, heal = u.rules("ranks")["spell_damage"], u.rules("magic")["healing_table"]
+        fire = next(d for d in u.rules("magic")["disciplines"]["mago"])
+
+        def cast(discipline, sheet, spell, **change):
+            tech = {"name": "Arte", "level": "max", "rank": "S", "mold": "arte_de_mana", "source": "sistema:feito", "effect": "a arte",
+                    "mechanics": {"discipline_rank_bonus": {**bonus, "discipline": discipline, **change}}}
+            self._forged(tech, disciplines={discipline: sheet}, mana={"current": 5000, "max": 5000, "category": "rank_s"})
+            return magic.plan_cast(self.c, "pc_jin", discipline, spell, power_required=False)["cast"]
+
+        for sheet, spell, want in (("E", "C", dmg["B"]), ("S", "S", dmg["near_rank"]["NAC"])):
+            with self.subTest(spell=spell):
+                got, plain = cast(fire, sheet, spell), cast(fire, sheet, spell, damage_rank=0)
+                self.assertEqual((got["damage"], got["cost"], got["effective_rank"]), (want, plain["cost"], spell))
+                self.assertEqual(plain["damage"], dmg[spell])
+                cast(fire, sheet, spell)  # a ficha com a arte de um elemento passa (a conferência lia o grupo, "mago")
+                self.assertEqual(technique_issues(self.c, self.c.character("pc_jin")["abilities"]["techniques"][0])[0], [])
+        self.assertEqual([cast("cura", "S", r)["healing"] for r in ("A", "S")], [heal["S"], heal["S"]])
+
     def test_the_forged_skill_follows_its_mold(self):
         """Leva 292 (autor 08/12: o Mestre não escreve número): a técnica com mold fora da linha do molde no level e no rank
         dela avisa no validate (a antiga) e recusa no apply (a nova ou mudada, SKILL_MOLD); dentro da linha passa."""

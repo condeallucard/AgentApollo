@@ -510,9 +510,9 @@ def technique_issues(c: Campaign, tech: dict) -> tuple[list[str], list[str]]:
             if v not in u.rules("combat")["sword_rank_extra_damage"] or v not in u.ranks:
                 bad.append("extra_damage_rank = um rank de rules/combat.json#sword_rank_extra_damage")
         elif k == "discipline_rank_bonus" and k in tm["vocabulary"]:
-            if not (isinstance(v, dict) and v.get("discipline") in u.rules("magic")["disciplines"]
-                    and isinstance(v.get("n"), int) and not isinstance(v.get("n"), bool) and v["n"] >= 1):
-                bad.append("discipline_rank_bonus = {discipline: <rules/magic.json#disciplines>, n: inteiro ≥ 1}")
+            if not (isinstance(v, dict) and any(v.get("discipline") in g for g in u.rules("magic")["disciplines"].values() if isinstance(g, list))
+                    and all(type(x) is int and x >= 1 for x in (v.get("n"), v.get("damage_rank", 1)))):
+                bad.append("discipline_rank_bonus = {discipline: <rules/magic.json#disciplines>, n: inteiro ≥ 1, damage_rank?: inteiro ≥ 1}")
         elif k not in ("initiative", "speed_band", *NUMBER_MECHANICS) and k not in u.attributes:
             bad.append(f"'{k}' fora do vocabulário ({', '.join(tm['vocabulary'])})")
         elif not isinstance(v, int) or isinstance(v, bool):
