@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 286-315 no main dos dois repos (310-315: empresa, fama que atrai, crítico com efeito, detector dev/raso.py, tipos de portal e engine haul, board da Coreia e do mundo, engine shop com reforço e peça única, engine group com donos, IPO, investidor, frentes, economia por país e rivais). Nenhum achado do SL aberto. Pendente com a klein: o OOC das levas 310-315 (ensaiado numa cópia, T000239) e o das 294 e 296-309. Pendente com o autor: a max da arte de mana, o relógio de Jeju (1/8, cadência de 9 dias, enche só em 63 dias) e o que ele ainda quer debater.
-- **Escrito em:** 2026-12-16 23:06 UTC
+- **Próximo passo:** Levas 286-317 no main dos dois repos (316: a max da arte de mana bate um rank acima pela mesma mana; 317: vender item do Sistema é na Loja, engine shop --vender, e leilão só com o jogador pedindo, SHOP_SALE). Nenhum achado do SL aberto. O OOC das levas 310-315 já entrou na klein (T000239). Pendente com a klein: o OOC das levas 294 e 296-309, se ainda faltar. O autor mantém o relógio de Jeju como está (a campanha pode passar dos 30 dias) e ainda quer debater mais coisa.
+- **Escrito em:** 2026-12-17 01:42 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
