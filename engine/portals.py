@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 
+from . import civic
 from .campaign import Campaign
 from .errors import EngineError, Report
 from .opt_in import _age, _roll, seeded
@@ -143,7 +144,7 @@ def haul(c: Campaign, places: list[str], turn: str, rng=None) -> dict:
     eco, pc = c.universe.rules("economy"), c.meta["player_character"]
     seller = eco["sale_tax"]["seller"]
     block, _, key = seller["path"].partition(".")
-    tax = float(eco["sale_tax"][seller["member"] if ((c.character(pc) or {}).get(block) or {}).get(key) else seller["alone"]])
+    tax = civic.tax(c, seller["member"] if ((c.character(pc) or {}).get(block) or {}).get(key) else seller["alone"])  # com a lei que passou
     roller, lines, ops, total, rows, veined = rng or dice_mod.default_rng, [], [], 0, [], []
     for lid, loc in locs.items():
         kind, rank = kind_of(c, lot_of(lid), real=bool(loc.get("measure_faulty"))), loc["rank_real"]

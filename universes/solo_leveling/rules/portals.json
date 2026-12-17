@@ -394,7 +394,7 @@
   },
   "s_korea": {
     "source": "SL-RASCUNHO S20, 2ª rodada (T-012, autor 29/11); portal S = estado de emergência, evacuação se preciso (tvtropes.org, fictionhorizon.com); Jeju (S rompido anos antes, fictionhorizon.com)",
-    "rule": "o engine agenda o S (rules/world.json#recurring s_coreia) e, no dia, o World cria o lugar (place, where.korea) com o relógio de 7 dias. Se a Associação lota a raide antes da ruptura é fato do mundo: o World consulta o oráculo uma vez, com a faixa pelo estado (quantos caçadores S e A livres na Coreia, a convocação aceita ou recusada, outro S aberto) e o --why; NÃO = ninguém entra e o portal rompe quando o relógio enche (catástrofe de fundo, consequência, nunca punição); SIM = a raide entra no prazo que o World agenda, e o resultado é dela (check pela ficha de quem lidera, ou oráculo se ninguém tem ficha). O direito do S é sempre da Associação (#auction.s_not_sold); quem ela chama e de onde: #mobilization.coalition",
+    "rule": "o engine agenda o S (rules/world.json#recurring s_coreia) e, no dia, o World cria o lugar (place, where.korea) com o relógio de 7 dias. Se a Associação lota a raide antes da ruptura é fato do mundo: o World consulta o oráculo uma vez, com a faixa que o engine civic escreve (rules/civic.json#raid_bands: equipes, aprovação e ensaio da Associação; a convocação aceita ou recusada pelas guildas move um degrau) e o --why; NÃO = ninguém entra e o portal rompe quando o relógio enche (catástrofe de fundo, consequência, nunca punição); SIM = a raide entra no prazo que o World agenda, e o resultado é dela (check pela ficha de quem lidera, ou oráculo se ninguém tem ficha). O direito do S é sempre da Associação (#auction.s_not_sold); quem ela chama e de onde: #mobilization.coalition",
     "count_23_days": "3 a 4 na Coreia (1º em 1d7, depois a cada 1d3+4)"
   },
   "s_outside_korea": {
@@ -518,7 +518,7 @@
     "source": "SL-RASCUNHO S7 Q5 e a guarda (T-017, autor 29/11: bônus em dinheiro, 1× o saque esperado, só a quem conteve sem ser dono); âncora: a recompensa dos militares no Kamish (cbr.com, MANHWA cap. 135); bônus da Associação não achado na obra (criação do autor)",
     "who_pays": "a Associação",
     "who_gets": "quem conteve a ruptura sem ser o dono dos direitos do portal rompido; o dono não recebe",
-    "amount": "1× rules/economy.json#raid_haul.by_rank.<rank_real do portal rompido> + as pedras de essência do que o PC mata (rules/economy.json#essence_stones), sem imposto",
+    "amount": "1× (mais o que a lei do país pôs: engine civic, break_bonus) rules/economy.json#raid_haul.by_rank.<rank_real do portal rompido> + as pedras de essência do que o PC mata (rules/economy.json#essence_stones), sem imposto",
     "split": "o 1× é o bônus da ruptura inteira, dividido em partes iguais entre os que a contiveram sem ser donos; as pedras são de quem matou",
     "split_provisional": true,
     "split_why": "a peça não diz se o 1× é por cabeça ou do grupo; por cabeça, cem caçadores levariam 100× o saque. A divisão igual é a da obra para o tesouro da raide (NOVEL cap. 2)",

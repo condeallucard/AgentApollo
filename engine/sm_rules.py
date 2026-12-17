@@ -668,8 +668,8 @@ def jurisdiction(c: Campaign, fid: str | None) -> tuple[list[str], str, str] | N
     """(lei_em, meios_fora, fonte) da facção soberana: o 'jurisdiction' da ficha, o canon_ref que é local (a coroa) ou o
     padrão do cânone (rules/laws.json#jurisdiction.canon). None: não é soberana ou ninguém disse onde ela tem lei."""
     fac = c.load(f"entities/factions/{fid}.json", None) if fid and c.exists(f"entities/factions/{fid}.json") else None
-    if not fac or (fac.get("sovereignty") or {}).get("kind") != "soberana":
-        return None
+    if not fac or ((fac.get("sovereignty") or {}).get("kind") != "soberana" and not (fac.get("jurisdiction") or {}).get("lei_em")):
+        return None  # o órgão subordinado que diz onde tem lei também conta
     rule = (c.universe.rules("laws") if (c.universe.root / "rules" / "laws.json").exists() else {}).get("jurisdiction") or {}
     own, ref = fac.get("jurisdiction") or {}, fac.get("canon_ref")
     canon = (rule.get("canon") or {}).get(ref) or {}

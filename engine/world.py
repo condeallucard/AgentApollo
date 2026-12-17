@@ -16,7 +16,7 @@ import json
 import re
 
 from . import calendar as cal_mod
-from . import opt_in
+from . import civic, opt_in
 from . import rules as R
 from .campaign import Campaign
 from .domain import fame_records
@@ -1376,6 +1376,7 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
     for consequence in consequences:
         if not any(s.get("id") == consequence["id"] for s in ws.setdefault("scheduled", [])):
             ws["scheduled"].append(consequence)
+    knowledge += civic.tick(c, end_abs, ws, events, report)  # o governo de cada país que a campanha tocou (rules/civic.json)
     ws["last_tick"] = {"day": end_abs, "minute": end_clock.get("minute", 0)}
     c.stage("agent_state/world.json", ws)
 

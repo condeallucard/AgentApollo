@@ -148,6 +148,8 @@ def lifeless(camp: Path, turns: list[dict]) -> list[str]:
                 made.setdefault(who, n)
             if o.get("op") != "create":
                 moved[who] += 1
+    for rec in ((load(camp / "world/civic.json", {}) or {}).get("countries") or {}).values():  # o governo anda pelo tick, sem operação no turno
+        moved[rec["offices"]["associacao"].get("faction")] += 1
     names = {p.stem: load(p) or {} for p in camp.glob("entities/factions/*.json")}
     for fid, fac in names.items():
         if not moved[fid] and len(turns) - made.get(fid, 0) > 40:

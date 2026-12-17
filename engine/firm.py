@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import copy
 
+from . import civic
 from .campaign import Campaign
 
 FAME, BLANK = "world/fame.json", {"renome": 0, "reputacao": 50}
@@ -112,7 +113,7 @@ def pay_mult(b) -> float:
 
 def walk_ins(b) -> int:
     r = b.firm["social"]["walk_ins"]
-    return min(int(r["max"]), int(b.pub["followers"]) // int(r["per"]))
+    return min(int(r["max"]), int(b.pub["followers"]) // int(r["per"])) + int(civic.lever(b.c, b.comp["country"], "recruits"))
 
 
 def rival(b, fid: str, move: str, rng, day: int) -> str:
@@ -185,7 +186,7 @@ def headlines(b, day: int) -> None:
         if band < 1:  # só o bairro soube: não é manchete
             continue
         b.news.append({"holder": "_public", "item": {
-            "belief": f"{what[0].upper()}{what[1:]} (dia {day})", "about": [fid], "source": "document", "confidence": "high",
+            "belief": f"{what[0].upper()}{what[1:]}", "about": [fid], "source": "document", "confidence": "high",
             "reach": {"band": bands[band], "poster": fid, "origin": home, "rank": "", "renome": fame, "cycle": b.fid}}})
         text = f"   📰 manchete ({bands[band]}): {what}"
         if good and mine:
@@ -224,8 +225,9 @@ def in_force(c: Campaign, kind: str, country: str) -> bool:
 
 
 def law_cost(c: Campaign, country: str) -> float:
-    """A lei dele no país paga parte da obra e do programa da casa."""
-    return float(c.universe.rules("company")["leverage"]["becomes"]["kinds"]["lei"]["cost"]) if in_force(c, "lei", country) else 1.0
+    """A lei dele no país paga parte da obra e do programa da casa, e a lei geral do país soma."""
+    own = float(c.universe.rules("company")["leverage"]["becomes"]["kinds"]["lei"]["cost"]) if in_force(c, "lei", country) else 1.0
+    return own * (1 + civic.lever(c, country, "works"))
 
 
 def lift(c: Campaign, country: str, steps: int, cause: str) -> dict:

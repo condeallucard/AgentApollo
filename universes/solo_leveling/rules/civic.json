@@ -1,0 +1,90 @@
+{
+  "source": "decisões do autor 2026-12-17 (pop-ups da leva 324): 'Estado, Associação e prefeitura'; 'Lei geral sim, perseguição não'; 'Mesmo lado, brigam por dinheiro'; 'Os que a campanha tocou'. Na obra a Associação cuida de medição, licença, portal, bônus e crime de caçador, e o governo tentou Jeju; as fontes de fã divergem se ela é órgão do Estado (sportskeeda.com) ou entidade à parte (comicbook.com): aqui ela responde ao Estado, por decisão do autor",
+  "provisional": true,
+  "provisional_why": "dinheiro, pesos e aprovação são rpg_adaptation, contados em 7 ciclos (23 dias), para rever depois de uma mesa",
+  "rule": "em cada país que a campanha tocou, o Estado dá verba, cobra resultado e faz lei; a Associação executa (mede, vende lote, recolhe imposto, contém ruptura); a prefeitura cuida da cidade (abrigo, reconstrução). Os três querem o povo vivo e brigam por dinheiro e voto. A cada 3 dias o engine roda os três sozinho, na virada do dia, pelo que aconteceu de verdade, e grava em world/civic.json. O Mestre narra o que saiu; a gente deles age em cena pelo papel NPC, sabendo disso",
+  "never": "medida mirada no PC ou na guilda dele; lei sem causa gravada; lei que valha sem um ciclo de votação antes; mexer no preço da pedra, do cristal, do material ou do lote (rules/company.json#group.macro.never). Na cena, quem persegue o PC precisa de motivo próprio, do papel NPC",
+  "every_days": 3,
+  "file": "world/civic.json",
+  "by_hand": "world/civic.json só muda pelo tick e pelo engine civic",
+  "home": "loc_coreia",
+  "touched": {"renome_from": 40, "rule": "entra o país com a ficha da associação dele na campanha, com renome do PC a partir daqui, ou com a casa ou uma frente dela"},
+  "size": {"loc_coreia": 1, "loc_japao": 2, "loc_eua": 6, "loc_china": 8, "loc_india": 5, "loc_brasil": 2, "loc_russia": 2, "loc_alemanha": 1.5, "loc_indonesia": 2, "loc_paquistao": 1.5, "loc_nigeria": 1.5, "loc_mexico": 1.5},
+  "offices": {
+    "estado": {"label": "Estado", "start": {"cash": 250000000000, "approval": 55}, "income": 45000000000},
+    "associacao": {
+      "label": "Associação", "canon_prefix": "org_associacao", "start": {"cash": 70000000000, "approval": 60, "teams": 40}, "income": 60000000000,
+      "remits": 0.4, "grant": 30000000000, "upkeep": 1300000000,
+      "leader": {"loc_coreia": "npc_go_gunhee"},
+      "note": "o que entra é lote e imposto: os das outras guildas, e won por won os do PC. 40% sobem ao Estado; a verba do Estado desce conforme a aprovação dela"
+    },
+    "cidade": {"label": "Prefeitura", "start": {"cash": 50000000000, "approval": 55, "shelter": 0}, "income": 10000000000}
+  },
+  "economy_income": {"alta": 1.2, "estavel": 1, "aperto": 0.85, "crise": 0.65},
+  "facts": {
+    "recurring": {"ruptura_seul": "loc_coreia"},
+    "elsewhere": "1d4-2",
+    "rank": "S",
+    "ruptures": {"estado": -2, "associacao": -3, "cidade": -4, "teams": -1, "max": 3},
+    "closed": {"estado": 4, "associacao": 6, "cidade": 2},
+    "open": {"estado": -2, "associacao": -3, "cidade": 0},
+    "broken": {"estado": -15, "associacao": -20, "cidade": -10, "teams": -5},
+    "marks": {"estado": 3, "associacao": 3, "cidade": 3},
+    "drift": 2,
+    "rule": "o que move a aprovação é o que o jogo gravou desde a última volta: ruptura, portal S fechado, aberto ou rompido, marco do PC. Cada ponto de abrigo da cidade tira 1 da queda da ruptura dela. Sem fato, tudo volta devagar a 50"
+  },
+  "raid_bands": {
+    "scores": ["improvavel", "improvavel", "incerto", "provavel"], "teams_from": 42, "approval_from": 50,
+    "rule": "a faixa do oráculo 'a Associação lota a raide S?' (rules/portals.json#s_korea) sai daqui: um ponto por equipes, um por aprovação, um por ensaio feito com as guildas"
+  },
+  "moves": {
+    "associacao": [
+      {"id": "contrata", "weight": 4, "when": {"teams_max": 59}, "cost": 30000000000, "gives": {"teams": 5}, "says": "contratou cinco equipes de contenção"},
+      {"id": "verba", "weight": 6, "when": {"cash_max": 70000000000}, "asks": 50000000000, "yes": "pediu verba, e o Estado liberou {amount}", "no": "pediu verba, e o Estado negou em público"},
+      {"id": "vistoria", "weight": 2, "cost": 10000000000, "gives": {"approval": 2}, "says": ["abriu vistoria em postos e compradores de cristal do país todo", "trocou os medidores dos postos mais velhos", "fechou um comprador que pesava cristal errado", "pôs a lista de portais abertos na tela do metrô"]},
+      {"id": "ensaio", "weight": 3, "when": {"ready_max": 0}, "cost": 40000000000, "gives": {"ready": 1}, "says": "ensaiou com as guildas a raide de um portal S", "story": 5},
+      {"id": "contrato", "weight": 2, "offer": "pais", "says": "quer a {house} de prontidão para ruptura", "text": "prontidão da {house} para a Associação quando um portal rompe"}
+    ],
+    "estado": [
+      {"id": "lei", "weight": 5, "bill": true},
+      {"id": "estimulo", "weight": 6, "when": {"mood_in": ["aperto", "crise"]}, "cost": 150000000000, "lift": 1, "says": "abriu um pacote de estímulo para a economia", "story": 6},
+      {"id": "cobranca", "weight": 4, "when": {"boss_approval_max": 40}, "gives": {"approval": 2}, "says": "cobrou a Associação em público pelas rupturas", "story": 5},
+      {"id": "obra", "weight": 2, "cost": 60000000000, "gives": {"approval": 3}, "says": ["inaugurou um centro de evacuação", "pagou helicópteros para tirar gente de portal no interior", "pôs sirene nova em toda escola pública", "abriu hospital só para ferido de portal"]},
+      {"id": "palacio", "weight": 10, "when": {"marks_min": 1}, "gives": {"approval": 1}, "invite": "O presidente da República convida o PC ao palácio pelo feito. Convite, nunca ordem: o jogador vai quando quiser ou recusa sem custo, e quem recebe tem agenda própria (papel NPC)", "says": "convidou o autor do feito ao palácio", "story": 7},
+      {"id": "contrato", "weight": 2, "when": {"renome_min": 70}, "offer": "pais", "says": "quer a {house} num contrato nacional", "text": "contrato nacional da {house} com o Estado para portal de rank alto"}
+    ],
+    "cidade": [
+      {"id": "reconstroi", "weight": 6, "when": {"ruptures_min": 1}, "cost": 8000000000, "gives": {"approval": 4}, "says": ["reconstruiu o quarteirão da ruptura", "pagou aluguel a quem perdeu a casa na ruptura", "reabriu a rua que a ruptura fechou"]},
+      {"id": "abrigo", "weight": 3, "when": {"shelter_max": 3}, "cost": 10000000000, "gives": {"shelter": 1, "approval": 1}, "says": ["treinou a evacuação nas escolas e no metrô", "abriu abrigo nas estações mais fundas", "pintou a rota de fuga nas calçadas"]},
+      {"id": "festa", "weight": 1, "cost": 3000000000, "gives": {"approval": 2}, "says": "fez uma festa de rua para as equipes de contenção"},
+      {"id": "contrato", "weight": 2, "offer": "cidade", "says": "quer a {house} guardando a cidade", "text": "guarda da cidade pela {house} em dia de ruptura"}
+    ]
+  },
+  "quiet": "não teve dinheiro nem motivo para decidir nada",
+  "ways": {
+    "source": "canon/organizations/organizations.json, o way de cada associação (projeto)",
+    "loc_china": {"grant_full": true, "weights": {"lei": 2, "verba": 0}},
+    "loc_eua": {"weights": {"contrato": 2}},
+    "loc_paquistao": {"grant_full": true, "weights": {"contrato": 0.5}},
+    "loc_nigeria": {"weights": {"contrata": 2, "contrato": 2}},
+    "loc_brasil": {"weights": {"contrato": 2, "obra": 2}}
+  },
+  "bills": {
+    "base": 50,
+    "weight": {"renome_per": 4, "success": 15, "critical_success": 30, "trump": {"pais": 100, "mundo": 100, "cidade": 25, "bairro": 10}},
+    "rule": "o projeto de lei nasce de uma causa, é votado no ciclo seguinte (3 dias) e vale para todas as guildas do país, até outra lei. Chance: 50, mais metade do que o Estado tem de aprovação acima de 50, mais o que o PC pôs na balança. O PC pode ficar fora: a votação corre igual",
+    "how": "engine civic <c> --apoiar|--contra <loc do país> --texto \"<o que ele fez>\" --turn T: a palavra em público pesa renome ÷ 4. Com --teste <rN do turno> pesa a conversa com quem vota (sucesso 15, crítico 30). Com --trunfo <id> gasta o trunfo: o de país decide sozinho. Cada meio uma vez por projeto",
+    "kinds": [
+      {"id": "imposto_menor", "lever": "tax_guild", "delta": -0.02, "min": -0.04, "weight": 4, "when": {"closed_min": 1}, "what": "o imposto das guildas cai 2 pontos", "cause": "as guildas fecharam um portal S"},
+      {"id": "imposto_maior", "lever": "tax_guild", "delta": 0.02, "max": 0.04, "weight": 2, "when": {"boss_cash_max": 40000000000}, "what": "o imposto das guildas sobe 2 pontos", "cause": "o caixa da Associação secou"},
+      {"id": "autonomo", "lever": "tax_solo", "delta": -0.05, "min": -0.1, "weight": 2, "when": {"teams_max": 40}, "what": "o imposto de quem caça sozinho cai 5 pontos", "cause": "faltam equipes, e o país quer mais caçador na rua"},
+      {"id": "bonus", "lever": "break_bonus", "delta": 0.5, "max": 1, "weight": 4, "when": {"ruptures_min": 1}, "what": "o bônus de quem contém ruptura sobe meia vez", "cause": "um portal rompeu dentro da cidade"},
+      {"id": "familias", "lever": "indemnity", "delta": 0.5, "max": 0.5, "weight": 2, "when": {"ruptures_min": 1}, "what": "a guilda paga metade a mais à família de quem morre", "cause": "as viúvas de caçador foram à porta do Congresso"},
+      {"id": "obras", "lever": "works", "delta": -0.1, "min": -0.2, "weight": 3, "when": {"approval_max": 60}, "what": "projeto e programa de empresa custam 10% menos", "cause": "o governo quer obra pronta antes da eleição"},
+      {"id": "formacao", "lever": "recruits", "delta": 1, "max": 2, "weight": 3, "what": "a bolsa do caçador novo traz um candidato a mais a cada recrutamento", "cause": "sobra despertado sem preparo"}
+    ]
+  },
+  "crisis": {"approval": 25, "back_to": 45, "rule": "Estado abaixo disso: o ministro dos caçadores cai e entra outro, com outra cabeça. O World dá nome e ficha ao novo só se ele entrar em cena", "says": "trocou o ministro dos caçadores"},
+  "offers": {"renome_from": 40, "expires_cycles": 2, "max_open": 2, "rule": "o contrato do governo só chega à casa do PC que o país conhece. Aceito, o caixa dela recebe por ciclo (rules/company.json#leverage.becomes.kinds.contrato); recusado, não custa nada. engine civic <c> --aceitar|--recusar <id> --turn T", "gives": "contrato aceito com o governo"},
+  "headline": {"from": 5, "band": "nacional", "bill": 6, "law": 8, "crisis": 9}
+}

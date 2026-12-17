@@ -10,7 +10,7 @@ from __future__ import annotations
 import copy
 import math
 
-from . import fame, firm, group, house
+from . import civic, fame, firm, group, house
 from .campaign import Campaign
 from .errors import EngineError, Report
 from .opt_in import _roll, seeded
@@ -251,7 +251,7 @@ def raid_gain(b: _Books, rank: str, degree: str) -> tuple[int, int]:
     t, eco = b.rule["tasks"]["raide"], b.c.universe.rules("economy")
     order, haul = list(t["min_team"]), int(eco["raid_haul"]["by_rank"][rank])
     trained = 1 + int(b.comp.get("training", 0)) * float(b.rule["jobs"]["kinds"]["instrutor"]["haul_per_level"])
-    tax = float(eco["sale_tax"][eco["sale_tax"]["seller"]["member"]])
+    tax = civic.tax(b.c, eco["sale_tax"]["seller"]["member"])
     return (round(haul * t["haul_by_degree"][degree] * (1 - tax) * float(t["company_share"]) * trained),
             haul // 3 if order.index(rank) >= order.index(t["rights_from"]) else 0)
 
@@ -261,11 +261,11 @@ def losses(b: _Books, s: dict, day: int) -> str:
     t, kit = b.rule["tasks"]["raide"], b.comp.get("kit") or {}
     total, n = sum(int(x) for x in b.hunters.values()), _roll(t["losses"], b.seed(day, s["npc"], "perdas"))
     left = lost = min(n // 2 if total and sum(kit.values()) * 2 >= total else n, total)
-    owed = 0
+    owed, law = 0, 1 + civic.lever(b.c, b.comp["country"], "indemnity")
     for r, each in t["indemnity"].items():  # do rank mais baixo para cima
         cut = min(left, int(b.hunters.get(r, 0)))
         if cut:
-            b.hunters[r], left, owed = int(b.hunters[r]) - cut, left - cut, owed + cut * int(each)
+            b.hunters[r], left, owed = int(b.hunters[r]) - cut, left - cut, owed + round(cut * int(each) * law)
             if kit.get(r, 0) > b.hunters[r]:
                 kit[r] = b.hunters[r]
     if not lost:

@@ -24,7 +24,8 @@
   "viagem": "travel",
   "morte": "[\\\"']dead[\\\"']",
   "rumor": "rumor",
-  "vida da empresa": "\\bfirm\\.\\w|[\\\"']followers[\\\"']|[\\\"']public[\\\"']"
+  "vida da empresa": "\\bfirm\\.\\w|[\\\"']followers[\\\"']|[\\\"']public[\\\"']",
+  "governo": "\\bcivic\\.\\w|[\\\"']offices[\\\"']|[\\\"']bill[\\\"']"
  },
  "islands": [
   "língua"

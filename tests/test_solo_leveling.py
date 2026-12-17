@@ -656,6 +656,68 @@ class SlTableTest(SandboxCase):
         self.assertEqual(len([k for k, v in books.capital.items() if v["country"] == "loc_coreia"]), 7)  # as seis da obra e a casa
         self.assertIn("grandes juntas", group.text(c))
 
+    def test_the_government_has_a_life_of_its_own(self):
+        """Autor 2026-12-17 ('eles respondem ao Estado, Governo Local'): na klein a Associação era soberana, sem líder, e parada em
+        229 turnos. Os três andam no tick, a lei só vale depois da votação, e o PC pesa nela uma vez por meio."""
+        from unittest import mock
+
+        from engine import civic, firm
+        from engine.errors import EngineError, Report
+
+        c = self._house(task=None, job="marketing")
+        c.write_now("world/fame.json", {"regions": {"loc_coreia": {"renome": 80, "reputacao": 78}}})
+        c.write_now("entities/factions/fac_assoc.json", {"id": "fac_assoc", "canon_ref": "org_associacao", "name": "Associação", "kind": "institucional",
+                                                         "sovereignty": {"kind": "soberana", "justification": "órgão"}, "agenda": "x", "members": [], "clocks": [],
+                                                         "jurisdiction": {"lei_em": ["loc_coreia"], "meios_fora": "acordos"}})
+        purse = {"op": "inc", "file": c.character_path(c.meta["player_character"]), "path": "money.copper"}
+        c.write_now("turns/T900000.json", {"turn": "T900000", "status": "applied", "state_changes": [
+            {**purse, "value": -1000, "reason": "leilao:SEL1-1 (x)"}, {**purse, "value": 900, "reason": "saque:loc_x (pedras 1, imposto 10%)"}]})
+        c = Campaign.open("sonda")
+        self.assertEqual(civic.paid(c, "")[0], {"loc_coreia": 1100})  # o lote e o imposto dele, won por won
+        base, ws, day = civic.tax(c, "guild"), {"scheduled": []}, c.today()
+        for n in range(8):
+            events, report = [], []
+            civic.tick(c, day + 3 * n, ws, events, report)
+            self.assertTrue(events and "Estado" in events[0]["summary"])
+        data, fac = c.load_copy(civic.FILE), c.faction("fac_assoc")
+        self.assertEqual((fac["sovereignty"]["kind"], fac["sovereignty"]["of"], data["next"]), ("subordinada", "loc_coreia", day + 24))
+        self.assertGreater(len({x["move"] for x in data["countries"]["loc_coreia"]["last"]}), 3)
+        self.assertEqual(civic.tick(c, day + 22, ws, events, report), [])  # antes do dia, nada
+
+        rec, kind = data["countries"]["loc_coreia"], next(k for k in civic.rules(c)["bills"]["kinds"] if k["id"] == "imposto_menor")
+        rec.update(laws={}, bill={**kind, "day": day, "vote_day": data["next"], "stances": []})
+        c.write_now(civic.FILE, data)
+        c = Campaign.open("sonda")
+        self.assertEqual(civic.tax(c, "guild"), base)  # em votação não vale
+        say = {"move": "apoiar", "value": "loc_coreia", "text": "falou a favor na porta do Congresso"}
+        ops, _ = civic.move_ops(c, say, [])
+        self.assertEqual(ops[0]["value"]["weight"], 20)
+        with self.assertRaises(EngineError):
+            civic.move_ops(c, {**say, "test": "r1"}, [{"id": "r1", "degree": "success"}])  # sem perícia não é conversa
+        for turn, ok in (({"civic_moves": [say], "state_changes": ops}, True), ({"state_changes": ops}, False),
+                         ({"state_changes": [{"op": "set", "file": civic.FILE, "path": "next", "value": 1}]}, False)):
+            rep = Report()
+            civic.check(c, turn, rep)
+            self.assertEqual(rep.ok, ok, turn)
+        rec["bill"]["stances"] = [ops[0]["value"], {**ops[0]["value"], "by": "trunfo", "weight": 100}]
+        self.assertEqual(civic.chance(rec, civic.rules(c)), 100)
+        c.stage(civic.FILE, data)
+        with self.assertRaises(EngineError):
+            civic.move_ops(c, say, [])  # a palavra já pesou
+        report = []
+        civic.tick(c, data["next"], ws, [], report)
+        self.assertTrue(any("passou e já vale" in x for x in report))
+        self.assertAlmostEqual(civic.tax(c, "guild"), base - 0.02)
+
+        data["countries"]["loc_coreia"]["laws"] = {"works": {"delta": -0.1, "text": "x", "since": 1}}
+        data["offers"] = [{"id": "gov_loc_coreia_estado_1", "country": "loc_coreia", "office": "estado", "scale": "pais", "text": "contrato", "day": day}]
+        c.stage(civic.FILE, data)
+        self.assertAlmostEqual(firm.law_cost(c, "loc_coreia"), 0.9)
+        ops, _ = civic.move_ops(c, {"move": "aceitar", "value": "gov_loc_coreia_estado_1"}, [])
+        self.assertEqual(ops[-1]["value"]["leverage"][0]["became"]["kind"], "contrato")  # paga pelo ciclo da casa, como o trunfo
+        with mock.patch.object(type(c.universe), "optional_rules", return_value={}):  # o universo sem a regra não tem governo
+            self.assertEqual((civic.tick(c, 999, ws, [], []), civic.lever(c, "loc_coreia", "works"), civic.turn_line(c)), ([], 0, None))
+
     def test_the_house_has_a_life_of_its_own(self):
         """Autor 2026-12-17 ('a fama da empresa e do Klein é a mesma? Viu onde que o sistema é raso?'): a campanha da casa subia o
         renome do PC. Cada empresa tem nome, seguidores e caixa; um quarto passa entre a casa e o dono, sem eco."""

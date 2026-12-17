@@ -345,6 +345,14 @@
       ]
     },
     {
+      "when": "governo, Estado, presidente da República, ministro, Congresso, prefeitura, prefeito, Associação decide, verba, imposto mudou, projeto de lei, votação, apoiar lei, lobby, contrato com o governo, aprovação, evacuação, convite ao palácio, governo de outro país",
+      "see": [
+        "rules/civic.json#rule",
+        "rules/civic.json#bills",
+        "rules/civic.json#offers"
+      ]
+    },
+    {
       "when": "fama da guilda, fama da empresa, rede social, redes sociais, seguidores, Instagram da guilda, viral, manchete, notícia da guilda, placar, ranking das guildas, guilda rival cresceu, lei nova, cargo público, licença, contrato com o governo, economia melhorou",
       "see": [
         "rules/company.json#firm",

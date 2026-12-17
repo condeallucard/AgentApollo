@@ -193,11 +193,11 @@ def cmd_turn_new(args) -> int:
         if cast := lookup.canon_cast_line(c, f"{args.input or ''} · {here}", before):
             text += "\n" + cast
     if not offstage:
-        from . import company, fame, night, shop
+        from . import civic, company, fame, night, shop
         from .opt_in import daily_post_line, homeland_line, interview_due, interview_line
 
         text += "".join("\n" + interview_line(d) for d in interview_due(c))
-        for line in filter(None, (daily_post_line(c), homeland_line(c), fame.turn_line(c), company.turn_line(c), night.turn_line(c), shop.turn_line(c),
+        for line in filter(None, (daily_post_line(c), homeland_line(c), fame.turn_line(c), company.turn_line(c), civic.turn_line(c), night.turn_line(c), shop.turn_line(c),
                                   shop.sale_line(c, args.input or ""))):
             text += "\n" + line
     if offstage:  # o 📎 fica: o ajuste pode tocar o material da mesa
@@ -698,6 +698,19 @@ def cmd_company(args) -> int:
     if not args.faction or not args.turn:
         raise EngineError("BAD_ARGS", "company --cycle pede a facção e --turn T")
     got = company.run_cycle(c, args.faction, args.turn)
+    return _out(args, True, got, "\n".join(got["lines"]))
+
+
+def cmd_civic(args) -> int:
+    from . import civic
+
+    c = Campaign.open(args.campaign)
+    moves = [m for m in ("apoiar", "contra", "aceitar", "recusar") if getattr(args, m)]
+    if not moves:
+        return _out(args, True, civic.state(c), civic.text(c))
+    if len(moves) > 1 or not args.turn:
+        raise EngineError("BAD_ARGS", "uma decisão por vez, com --turn T")
+    got = civic.run_move(c, {"move": moves[0], "value": getattr(args, moves[0]), "text": args.texto, "test": args.teste, "trump": args.trunfo}, args.turn)
     return _out(args, True, got, "\n".join(got["lines"]))
 
 
@@ -1303,6 +1316,16 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--gente", type=int)
     sp.add_argument("--pais")
     sp.add_argument("--turn", help="com --cycle ou uma decisão: o turno proposto que leva o registro e as operações")
+    sp = add("civic", cmd_civic, "o governo de cada país: caixa, aprovação, lei em votação e contrato (rules/civic.json)")
+    sp.add_argument("campaign")
+    sp.add_argument("--apoiar", metavar="PAÍS", help="o PC apoia a lei em votação (--texto; --teste ou --trunfo)")
+    sp.add_argument("--contra", metavar="PAÍS", help="o PC é contra a lei em votação")
+    sp.add_argument("--aceitar", metavar="ID", help="aceita o contrato do governo")
+    sp.add_argument("--recusar", metavar="ID")
+    sp.add_argument("--texto", help="o que o PC fez, numa frase")
+    sp.add_argument("--teste", metavar="rN", help="o teste do turno com quem vota")
+    sp.add_argument("--trunfo", metavar="ID", help="gasta um trunfo na votação")
+    sp.add_argument("--turn")
     sp = add("group", cmd_group, "donos, frentes e a economia dos países; cada opção grava um negócio (rules/company.json#group)")
     sp.add_argument("campaign")
     sp.add_argument("--abrir", metavar="FAC", help="cria a ficha de capital (--porte, --pais)")
