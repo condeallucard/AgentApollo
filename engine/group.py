@@ -315,7 +315,8 @@ def front_work(b, s: dict, degree: str, day: int) -> str:
     pct = rule["fronts"]["by_degree"][degree] + rule["macro"]["moods"][mood]["front_pct"]
     pct = max(0, pct) if b.levers.get("floor") else pct
     gain = round(front["capital"] * pct / 100)
-    b.net += gain
+    gain = max(gain, -b.cash)
+    b.cash += gain
     b.front_gain += gain
     return f"frente {kind}: {'+' if gain >= 0 else '−'}{_br(abs(gain))} ({pct:+d}% do capital; economia: {mood})"
 
@@ -361,7 +362,7 @@ def cycle(b, day: int) -> None:
         line = f"   📈 {name}: {pct:+d}%{note} (vale {_br(cap['value'])})"
         if fid != b.fid and mine >= rule["steps"][0]["pct"]:
             gain = round(cap["value"] * mine / 100 * rule["dividend_pct"]["control" if mine >= rule["control_pct"] else "holder"] / 100)
-            b.net += gain
+            b.purse += gain
             line += f"; o PC recebe {_br(gain)} pelos {_pct(mine)}"
             if mine >= rule["control_pct"]:
                 b.reopen.append(f"trunfo_controle_{fid}")

@@ -624,10 +624,11 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
 ## `entities/factions/<id>.json`
 
 No Solo Leveling, a facção que o PC lidera pode ter o bloco `company` (a empresa ou guilda dele): `{country, staff: [{npc,
-role, level, skill, test, grade, trait, salary_week, since, task}], projects: [{id, name, why, country, scale, charity,
-returns, rush, filled, spent, crits, status}], hunters: {<rank>: n}, cycle: {last}}`. Os campos e as tarefas estão em
+role, level, skill, test, grade, trait, salary_week, since, job, task}], projects: [{id, name, why, country, scale, charity,
+returns, rush, filled, spent, crits, status}], hunters: {<rank>: n}, cash, order: {markets}, programs, offers, sponsors, training, kit, cycle: {last}}`. Os campos e as tarefas estão em
 `rules/company.json`; `filled`, `spent`, `crits` e `cycle` só andam pelo `engine company <c> <fac> --cycle --turn T`, que
-grava no turno `company_cycles: [{company, from, to, rolls, net}]`. O trunfo mora em `world/leverage.json`
+grava no turno `company_cycles: [{company, from, to, rolls, net}]`. O caixa (`cash`), os programas, os convites e os patrocínios só
+mudam pelo ciclo e pelas decisões do `engine company` (`--depositar`, `--programa`, `--aceitar`…), que gravam `house_moves`. O trunfo mora em `world/leverage.json`
 (`{"leverage": [{id, scale, country, source, gives, since, status}]}`). O dono de
 cada empresa, do PC ou rival, mora em `capital` da facção (`{value, listed, country, owners: {<id>: pct}, demands}`), as frentes em
 `company.fronts` (`{<qual>: {capital, country}}`) e a economia dos países em `world/economy.json` (`{"countries": {loc: {mood, since,

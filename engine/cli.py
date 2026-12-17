@@ -682,9 +682,16 @@ def cmd_domain(args) -> int:
 
 
 def cmd_company(args) -> int:
-    from . import company
+    from . import company, house
 
     c = Campaign.open(args.campaign)
+    moves = [m for m in ("depositar", "sacar", "programa", "parar", "aceitar", "recusar") if getattr(args, m)]
+    if moves:
+        if len(moves) > 1 or not args.faction or not args.turn:
+            raise EngineError("BAD_ARGS", "uma decisão por vez: company <c> <fac> --<decisão> … --turn T")
+        got = house.run_move(c, {"fid": args.faction, "move": moves[0], "value": getattr(args, moves[0]), "type": args.tipo, "people": args.gente,
+                                 "country": args.pais}, args.turn)
+        return _out(args, True, got, "\n".join(got["lines"]))
     if not args.cycle:
         return _out(args, True, {"companies": {k: f["company"] for k, f in company.mine(c).items()}, "leverage": company.open_leverage(c)},
                     company.text(c, args.faction))
@@ -1273,7 +1280,16 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("campaign")
     sp.add_argument("faction", nargs="?")
     sp.add_argument("--cycle", action="store_true", help="rola a equipe, paga a folha e grava o que cada um entregou")
-    sp.add_argument("--turn", help="com --cycle: o turno proposto que leva o registro e as operações")
+    sp.add_argument("--depositar", type=int, metavar="WON", help="da bolsa para o caixa da casa")
+    sp.add_argument("--sacar", type=int, metavar="WON", help="do caixa para a bolsa")
+    sp.add_argument("--programa", metavar="NOME", help="abre caridade contínua (--tipo, --gente, --pais; rules/company.json#programs)")
+    sp.add_argument("--parar", metavar="ID", help="encerra um programa")
+    sp.add_argument("--aceitar", metavar="ID", help="aceita um convite ou patrocínio do relatório")
+    sp.add_argument("--recusar", metavar="ID")
+    sp.add_argument("--tipo")
+    sp.add_argument("--gente", type=int)
+    sp.add_argument("--pais")
+    sp.add_argument("--turn", help="com --cycle ou uma decisão: o turno proposto que leva o registro e as operações")
     sp = add("group", cmd_group, "donos, frentes e a economia dos países; cada opção grava um negócio (rules/company.json#group)")
     sp.add_argument("campaign")
     sp.add_argument("--abrir", metavar="FAC", help="cria a ficha de capital (--porte, --pais)")

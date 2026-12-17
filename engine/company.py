@@ -10,7 +10,7 @@ from __future__ import annotations
 import copy
 import math
 
-from . import group
+from . import fame, group, house
 from .campaign import Campaign
 from .errors import EngineError, Report
 from .opt_in import _roll, seeded
@@ -94,6 +94,8 @@ def problems(c: Campaign, fac: dict) -> list[str]:
             out.append(f"{who}: grade {s.get('grade')} ≠ {want}, a nota da rolagem {s.get('test')} ({staff['grades'][want]['when']})")
         if staff["grades"][want].get("trait") and not str(s.get("trait") or "").strip():
             out.append(f"{who}: a nota {want} pede trait: {staff['grades'][want]['trait']}")
+        if s.get("job") and s["job"] not in rule["jobs"]["kinds"]:
+            out.append(f"{who}: job {s['job']} não é um ofício ({'|'.join(rule['jobs']['kinds'])})")
         if note := task_problem(c, comp, s.get("task")):
             out.append(f"{who}: {note}")
         elif (pid := (s.get("task") or {}).get("id")) in taken:
@@ -107,7 +109,7 @@ def problems(c: Campaign, fac: dict) -> list[str]:
             out.append(f"projeto {p.get('id')}: id, name, why, country e scale ({'|'.join(scales)}) são obrigatórios")
         elif len(got) != want or not got <= set(kinds) or (p.get("charity") and "dinheiro" in got):
             out.append(f"projeto {p['id']}: returns pede {want} de {'|'.join(kinds)}" + (" (caridade: fama, gente e poder)" if p.get("charity") else ""))
-    return out
+    return out + house.problems(c, rule, comp)
 
 
 def cycles_due(c: Campaign, fac: dict, day: int | None = None) -> int:
@@ -123,8 +125,8 @@ def team_need(c: Campaign, comp: dict, rank: str) -> int:
     return math.ceil(int(rules(c)["tasks"]["raide"]["min_team"][rank]) * float(group.levers({"company": comp}, group.cfg(c)).get("team", 1)))
 
 
-def team_for(c: Campaign, fac: dict, hunters: dict, rank: str) -> tuple[int, bool]:
-    """(quantos podem ir, há um do rank do portal): membros com ficha, fora o PC, e os contados em company.hunters."""
+def with_members(c: Campaign, fac: dict, hunters: dict) -> dict:
+    """Os caçadores da casa por rank: os membros com ficha, fora o PC, e os contados em company.hunters."""
     order = [*rules(c)["tasks"]["raide"]["min_team"], "S"]
     count = {r: int(n) for r, n in hunters.items()}
     for m in fac.get("members") or []:
@@ -133,15 +135,21 @@ def team_for(c: Campaign, fac: dict, hunters: dict, rank: str) -> tuple[int, boo
         r = (ch.get(block) or {}).get(key)
         if m != c.meta.get("player_character") and ch.get("status") in (None, "alive") and r in order:
             count[r] = count.get(r, 0) + 1
+    return count
+
+
+def team_for(c: Campaign, fac: dict, hunters: dict, rank: str) -> tuple[int, bool]:
+    """(quantos podem ir, há um do rank do portal)."""
+    order, count = [*rules(c)["tasks"]["raide"]["min_team"], "S"], with_members(c, fac, hunters)
     at = order.index(rank)
     return (sum(n for r, n in count.items() if order.index(r) >= at - 1),
             any(n for r, n in count.items() if order.index(r) >= at))
 
 
-def _recruits(c: Campaign, hunters: dict, n: int, *seed) -> dict:
+def _recruits(c: Campaign, hunters: dict, n: int, *seed, bonus: int = 0) -> dict:
     rng, got = seeded(c.meta.get("id"), *seed), {}
     for _ in range(n):
-        d = rng(20)
+        d = min(20, rng(20) + bonus)
         rank = next(x["rank"] for x in rules(c)["tasks"]["recrutar"]["rank_table"] if d <= x["upto"])
         got[rank] = got.get(rank, 0) + 1
     for r, k in got.items():
@@ -164,7 +172,9 @@ class _Books:
         self.projects = {p["id"]: p for p in self.comp.setdefault("projects", [])}
         self.regions = (c.load("world/fame.json", {}) or {}).get("regions") or {}
         self.fame: dict = {}
-        self.net, self.lines, self.due, self.trumps = 0, [], [], []
+        self.start_cash = self.cash = int(self.comp.get("cash", 0) or 0)
+        self.purse, self.lines, self.due, self.trumps = 0, [], [], []  # purse: o que o PC recebe como dono de outras empresas
+        self.lead, self.taken = None, {}  # como a direção foi no ciclo; os lotes do quadro que a casa pegou
         self.capital = {k: copy.deepcopy(f["capital"]) for k, f in group.groups(c).items()}
         self.levers, self.front_gain, self.reopen = group.levers(fac, group.cfg(c)), 0, []
 
@@ -179,6 +189,12 @@ class _Books:
                 said.append(f"{label} {int(gain[k]):+d} (agora {rec[k]})")
         return f"{', '.join(said)} em {_place(self.c, loc)}" if said else "passou batida"
 
+    def trump(self, tid: str, scale: str, country: str, source: str, day: int) -> str:
+        gives = self.rule["leverage"]["by_scale"][scale]
+        self.trumps.append({"id": f"trunfo_{tid}", "scale": scale, "country": country, "source": f"{source} ({self.fid})", "gives": gives,
+                            "since": day, "status": "open"})
+        return f"🃏 trunfo em {_place(self.c, country)}: {gives}"
+
     def seed(self, *parts):
         return seeded(self.c.meta.get("id"), self.fid, *parts)
 
@@ -187,7 +203,9 @@ def _campanha(b: _Books, s: dict, degree: str, day: int) -> str:
     t, where = b.rule["tasks"]["campanha"], s["task"]["where"]
     g = t["by_degree"][degree]
     cost = round(int(t["cost"]) * float(b.levers.get("campaign_cost", 1)))
-    b.net -= cost
+    if cost > b.cash:
+        return f"campanha parada: custa {_br(cost)}, e o caixa tem {_br(b.cash)}"
+    b.cash -= cost
     full = int(b.region(where).get("renome", 0) or 0) >= int(t["full_from"])
     what = b.raise_fame(where, g)
     if g.get("arrival") or (full and degree == "success"):
@@ -201,8 +219,9 @@ def _recrutar(b: _Books, s: dict, degree: str, day: int) -> str:
     t, who = b.rule["tasks"]["recrutar"], s["npc"]
     g, got, extra = t["by_degree"][degree], {}, ""
     if g.get("mult"):
-        base = _roll(t["base_dice"], b.seed(day, who, "vagas")) + int(b.region(b.comp["country"]).get("renome", 0) or 0) // int(t["per_renome"])
-        got = _recruits(b.c, b.hunters, base * int(g["mult"]), b.fid, day, who)
+        renome = int(b.region(b.comp["country"]).get("renome", 0) or 0)
+        base, step = _roll(t["base_dice"], b.seed(day, who, "vagas")) + renome // int(t["per_renome"]), (fame.step_of(b.c, renome) or {}).get("id")
+        got = _recruits(b.c, b.hunters, base * int(g["mult"]), b.fid, day, who, bonus=int(t["fame"]["bonus"].get(step, 0)))
     if g.get("star"):
         rank = "A" if b.seed(day, who, "star")(4) == 4 else "B"
         b.due.append((day, f"um caçador {rank} com nome quer entrar na {b.name}, por um motivo dele: nasce com ficha, e quem decide é o PC"))
@@ -210,34 +229,58 @@ def _recrutar(b: _Books, s: dict, degree: str, day: int) -> str:
     if g.get("trouble"):
         b.due.append((day, f"{b.name}: {g['trouble']}"))
         extra = f"; {g['trouble']}"
-    return f"recrutamento: {_ranks(got)}{extra}"
+    return f"recrutamento: {_ranks(got)}{extra}{house.door(b, degree, day, who)}"
+
+
+def raid_gain(b: _Books, rank: str, degree: str) -> tuple[int, int]:
+    """(o que o portal deixa para a casa, o direito que ela paga): o resto do saque é da equipe."""
+    t, eco = b.rule["tasks"]["raide"], b.c.universe.rules("economy")
+    order, haul = list(t["min_team"]), int(eco["raid_haul"]["by_rank"][rank])
+    trained = 1 + int(b.comp.get("training", 0)) * float(b.rule["jobs"]["kinds"]["instrutor"]["haul_per_level"])
+    tax = float(eco["sale_tax"][eco["sale_tax"]["seller"]["member"]])
+    return (round(haul * t["haul_by_degree"][degree] * (1 - tax) * float(t["company_share"]) * trained),
+            haul // 3 if order.index(rank) >= order.index(t["rights_from"]) else 0)
+
+
+def losses(b: _Books, s: dict, day: int) -> str:
+    """Quem não voltou sai da conta, e o caixa paga a família na hora (rules/company.json#tasks.raide.indemnity)."""
+    t, kit = b.rule["tasks"]["raide"], b.comp.get("kit") or {}
+    total, n = sum(int(x) for x in b.hunters.values()), _roll(t["losses"], b.seed(day, s["npc"], "perdas"))
+    left = lost = min(n // 2 if total and sum(kit.values()) * 2 >= total else n, total)
+    owed = 0
+    for r, each in t["indemnity"].items():  # do rank mais baixo para cima
+        cut = min(left, int(b.hunters.get(r, 0)))
+        if cut:
+            b.hunters[r], left, owed = int(b.hunters[r]) - cut, left - cut, owed + cut * int(each)
+            if kit.get(r, 0) > b.hunters[r]:
+                kit[r] = b.hunters[r]
+    if not lost:
+        return ""
+    if owed > b.cash:
+        return f"; {lost} caçador(es) não voltaram, e o caixa não pagou a família: {b.raise_fame(b.comp['country'], {'reputacao': int(t['indemnity_unpaid'])})}"
+    b.cash -= owed
+    return f"; {lost} caçador(es) não voltaram, e as famílias receberam {_br(owed)}"
 
 
 def _raide(b: _Books, s: dict, degree: str, day: int) -> str:
-    t, rank, eco = b.rule["tasks"]["raide"], s["task"]["rank"], b.c.universe.rules("economy")
-    order, haul, note = list(t["min_team"]), int(eco["raid_haul"]["by_rank"][rank]), ""
-    rights = haul // 3 if order.index(rank) >= order.index(t["rights_from"]) else 0
-    gain = int(haul * t["haul_by_degree"][degree] * (1 - float(eco["sale_tax"][eco["sale_tax"]["seller"]["member"]])) * float(t["company_share"])) - rights
-    b.net += gain
-    if degree == "critical_failure":
-        left = lost = min(_roll(t["losses"], b.seed(day, s["npc"], "perdas")), sum(int(x) for x in b.hunters.values()))
-        for r in order:
-            cut = min(left, int(b.hunters.get(r, 0)))
-            if cut:
-                b.hunters[r], left = int(b.hunters[r]) - cut, left - cut
-        if lost:
-            b.due.append((day, f"{b.name}: a raide {rank} deu errado, {lost} caçador(es) não voltaram inteiros, e a família espera notícia"))
-            note = f"; {lost} caçador(es) fora da conta"
-    return f"raide {rank}: {'+' if gain >= 0 else '−'}{_br(abs(gain))}{note}"
+    rank = s["task"]["rank"]
+    gain, rights = raid_gain(b, rank, degree)
+    if rights > b.cash:
+        return f"raide {rank} parada: o direito custa {_br(rights)}, e o caixa tem {_br(b.cash)}"
+    b.cash += gain - rights
+    note = losses(b, s, day) if degree == "critical_failure" else ""
+    return f"raide {rank}: {'+' if gain >= rights else '−'}{_br(abs(gain - rights))}{note}"
 
 
 def _projeto(b: _Books, s: dict, degree: str, day: int) -> str:
     p = b.projects[s["task"]["id"]]
     scale, rush = b.rule["projects"]["scales"][p["scale"]], b.rule["projects"]["rush"] if p.get("rush") else None
     cost = round(int(scale["cost_cycle"]) * (int(rush["cost_mult"]) if rush else 1) * float(b.levers.get("project_cost", 1)))
+    if cost > b.cash:
+        return f"{p['name']} parado: o ciclo custa {_br(cost)}, e o caixa tem {_br(b.cash)}"
     parts = int(b.rule["tasks"]["projeto"]["parts"][degree])
     parts += int(rush["extra_parts"]) if rush and parts else 0
-    b.net -= cost
+    b.cash -= cost
     p["spent"] = int(p.get("spent", 0)) + cost
     p["crits"] = int(p.get("crits", 0)) + (degree == "critical_success")
     p["filled"] = min(int(scale["segments"]), int(p.get("filled", 0)) + parts)
@@ -255,7 +298,7 @@ def _finish(b: _Books, p: dict, day: int) -> str:
         returns += [k for k in ("poder", "dinheiro", "fama", "gente") if k not in returns][:1]
     if "dinheiro" in returns:
         money = int(int(p["spent"]) * float(table["dinheiro"]["mult"]))
-        b.net += money
+        b.cash += money
         said.append(f"+{_br(money)}")
     if "fama" in returns:
         world = table["fama"]["mundo_where"]
@@ -265,10 +308,7 @@ def _finish(b: _Books, p: dict, day: int) -> str:
     if "gente" in returns:
         said.append("caçadores: " + _ranks(_recruits(b.c, b.hunters, int(table["gente"]["by_scale"][p["scale"]]), b.fid, day, p["id"])))
     if "poder" in returns:
-        gives = b.rule["leverage"]["by_scale"][p["scale"]]
-        b.trumps.append({"id": f"trunfo_{p['id']}", "scale": p["scale"], "country": p["country"], "source": f"{p['name']} ({b.fid})",
-                         "gives": gives, "since": day, "status": "open"})
-        said.append(f"🃏 trunfo em {_place(b.c, p['country'])}: {gives}")
+        said.append(b.trump(p["id"], p["scale"], p["country"], p["name"], day))
     return "; ".join(said)
 
 
@@ -288,53 +328,69 @@ def plan(c: Campaign, fid: str, roll_for) -> dict:
     if not n:
         raise EngineError("COMPANY_CYCLE_EARLY", f"{fid}: " + (f"o próximo ciclo fecha no dia absoluto {start + every} (hoje é {c.today()})"
                                                               if fac["company"].get("staff") else "ninguém em company.staff"))
-    b, rolled, pc = _Books(c, fid, fac), {}, c.meta.get("player_character")
+    b, rolled, pc, dice = _Books(c, fid, fac), {}, c.meta.get("player_character"), []
     for k in range(1, n + 1):
         day = start + every * k
-        staff = [s for s in b.comp.get("staff") or [] if int(s["since"]) < day]
+        staff = sorted((s for s in b.comp.get("staff") or [] if int(s["since"]) < day),  # a tarefa dada pelo PC vem antes do dinheiro que sobra
+                       key=lambda s: house.ORDER.index(s["job"] if s.get("job") and not s.get("task") else "instrutor"))
         pay = sum(math.ceil(int(s["salary_week"]) * every / 7) for s in staff)
-        b.net -= pay
+        b.lead = None
         b.lines.append(f"🏢 {b.name}, ciclo do dia {day}: folha −{_br(pay)}")
+        house.open_cycle(b, day)
+        if pay > b.cash:
+            b.lines.append(f"   caixa vazio: faltam {_br(pay - b.cash)} para a folha, e ninguém trabalhou (engine company {c.id} {fid} --depositar <won> --turn <T>)")
+            group.cycle(b, day)
+            continue
+        b.cash -= pay
         for s in staff:
-            who, task, ch = s["npc"], s.get("task") or {}, c.character(s["npc"]) or {}
-            label = f"   {(ch.get('profile') or {}).get('name', who)} ({s['role']})"
-            if not task or ch.get("status") not in (None, "alive") \
-                    or (task["kind"] == "projeto" and b.projects[task["id"]].get("status", "active") != "active"):
-                b.lines.append(f"{label}: sem tarefa, nada rendeu")
+            who, task, job, ch = s["npc"], s.get("task") or {}, s.get("job"), c.character(s["npc"]) or {}
+            name = (ch.get("profile") or {}).get("name", who)
+            label = f"   {name} ({s['role']})"
+            if task and task["kind"] == "projeto" and b.projects[task["id"]].get("status", "active") != "active":
+                task = {}
+            if not (task or job) or ch.get("status") not in (None, "alive"):
+                b.lines.append(f"{label}: sem ofício nem tarefa, nada rendeu")
                 continue
-            if task["kind"] == "raide":
+            if task and task["kind"] == "raide":
                 able, lead = team_for(c, fac, b.hunters, task["rank"])
                 need = team_need(c, b.comp, task["rank"])
                 if able < need or not lead:
                     b.lines.append(f"{label}: sem equipe para o {task['rank']} ({able} de {need}{'' if lead else ', nenhum ' + task['rank']}); não saiu")
                     continue
-            key = f"{k}:{who}"
-            roll = roll_for(key, who, s["skill"], f"rule:company#cycle.dc.{s['level']}", {"vantagem": "adv", "fora": "dis"}.get(s["grade"], "normal"),
-                            f"trabalho: {s['role']}")
+            if not task and (note := house.ready(b, s, day)):
+                b.lines.append(f"{label}: {note}")
+                continue
+            key, led = f"{k}:{who}", b.lead if task or job != "direcao" else None
+            mode = "dis" if s["grade"] == "fora" else "adv" if s["grade"] == "vantagem" or led == "adv" else "normal"
+            roll = roll_for(key, who, s["skill"], f"rule:company#cycle.{'dc_led' if led else 'dc'}.{s['level']}", mode, f"trabalho: {s['role']}")
             rolled[key], degree = roll["id"], roll["degree"]
             if s["grade"] == "raspando" and degree == "failure":
                 degree = "critical_failure"
-            b.lines.append(f"{label}: 🎲 {roll['total']} contra {roll['dc']}, {DEGREE[degree]}. {WORK[task['kind']](b, s, degree, day)}")
+            dice.append(f"{name.split()[0]} {roll['total']} contra {roll['dc']}")
+            done = WORK[task["kind"]](b, s, degree, day) if task else house.WORK[job](b, s, degree, day)
+            b.lines.append(f"{label}: {DEGREE[degree]}. {done}")
         group.cycle(b, day)
     b.lines += group.news(c, start) if b.capital else []
-    b.comp["cycle"]["last"] = start + every * n
-    purse = int(((c.character(pc) or {}).get("money") or {}).get("copper", 0) or 0)
-    if purse + b.net < 0:
-        raise EngineError("COMPANY_BROKE", f"{fid}: o ciclo custa {_br(-b.net)} e a bolsa tem {_br(purse)}: pare um projeto ou uma campanha (task null) antes")
-    b.lines.append(f"   total {'+' if b.net >= 0 else '−'}{_br(abs(b.net))}; bolsa {_br(purse + b.net)}")
-    fronts = group.cfg(c).get("fronts") or {}
-    if fronts and purse + b.net >= int(fronts["idle_from"]) * int(fronts["min_capital"]):
-        b.lines.append(f"   💰 dinheiro parado: um projeto, uma frente nova ou parte de outra empresa, e a Diretoria traz a proposta "
-                       f"(engine group {c.id}; rules/company.json#group)")
-    return {"record": {"company": fid, "from": start, "to": start + every * n, "rolls": rolled, "net": b.net}, "ops": _ops(c, b, pc), "lines": b.lines}
+    b.comp["cycle"]["last"], b.comp["cash"] = start + every * n, b.cash
+    if dice:
+        b.lines.append(f"🎲 {b.name}: {' · '.join(dice)}")
+    b.lines.append(f"   🏦 caixa {_br(b.start_cash)} → {_br(b.cash)}" + (f"; na bolsa do PC, +{_br(b.purse)} como dono" if b.purse else ""))
+    purse, fronts = int(((c.character(pc) or {}).get("money") or {}).get("copper", 0) or 0) + b.purse, group.cfg(c).get("fronts") or {}
+    if fronts and purse >= int(fronts["idle_from"]) * int(fronts["min_capital"]):
+        b.lines.append(f"   💰 dinheiro parado na bolsa: o caixa da casa, um programa, um projeto, uma frente nova ou parte de outra empresa "
+                       f"(engine group {c.id}; rules/company.json#programs, #projects, #group)")
+    b.lines.append(f"   📋 para a página: {rule['jobs']['report']}")
+    return {"record": {"company": fid, "from": start, "to": start + every * n, "rolls": rolled, "net": b.cash - b.start_cash}, "ops": _ops(c, b, pc),
+            "lines": b.lines}
 
 
 def _ops(c: Campaign, b: _Books, pc: str) -> list[dict]:
     def op(kind, file, path, value):
         return {"by": "gm", "op": kind, "file": file, **({"path": path} if path else {}), "value": value, "reason": f"empresa:{b.fid}"}
     ops = [op("set", f"entities/factions/{b.fid}.json", "company", b.comp)]
-    if b.net:
-        ops.append(op("inc", c.character_path(pc), "money.copper", b.net))
+    if b.purse:
+        ops.append(op("inc", c.character_path(pc), "money.copper", b.purse))
+    ops += [op("set", "world/board.json", f"{table}[id={lot}].by", b.fid) for lot, table in sorted(b.taken.items())]
     ops += [op("set", "world/fame.json", f"regions.{loc}", rec) for loc, rec in sorted(b.fame.items())
             if rec != (b.regions.get(loc) or {"renome": 0, "reputacao": 50})]
     ops += [op("append", "agent_state/world.json", "scheduled", {"id": f"EMPRESA_{b.fid}_{day}_{i}", "day": c.today(), "status": "due", "reminder": True,
@@ -359,8 +415,8 @@ def run_cycle(c: Campaign, fid: str, turn: str, rng=None) -> dict:
     data = c.load_copy(rel)
     if data.get("status") != "proposed":
         raise EngineError("TURN_NOT_PROPOSED", f"só se anexa ciclo a turno proposto ({turn})")
-    if any(r.get("company") == fid for r in data.get("company_cycles") or []):
-        raise EngineError("COMPANY_CYCLE_TWICE", f"{fid} já fechou o ciclo neste turno")
+    if data.get("house_moves") or any(r.get("company") == fid for r in data.get("company_cycles") or []):
+        raise EngineError("COMPANY_CYCLE_TWICE", f"{fid} já fechou o ciclo neste turno, ou ele já tem uma decisão da casa: aplique-o e abra outro")
     plan(c, fid, lambda *_: {"id": "r0", "degree": "critical_failure", "total": 0, "dc": 0})  # a recusa vem antes do dado
 
     def roll_for(key, who, skill, dc, mode, purpose):
@@ -419,6 +475,9 @@ def check_sheets(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
             moved = [str(p.get("id")) for p in new.get("projects") or [] if any(
                 p.get(k, v) != (was.get(p.get("id")) or START).get(k, v) and not (k == "status" and p.get(k) in ("active", "stopped"))
                 for k, v in START.items())]
+            decided = any(m.get("fid") == fac.get("id") for m in turn.get("house_moves") or [])
+            if fac.get("id") not in cycled and not decided and any((old.get(k) or None) != (new.get(k) or None) for k in house.HAND):
+                rep.error("COMPANY_HAND", f"{rel}: {', '.join(house.HAND)} só mudam pelo engine company (rules/company.json#cash)")
             if fac.get("id") not in cycled and (moved or (old and old.get("cycle") != new.get("cycle"))):
                 rep.error("COMPANY_HAND", f"{rel}: {', '.join(moved) or 'cycle'} só anda pelo engine company --cycle")
         elif rel == LEVERAGE:
@@ -454,7 +513,9 @@ def text(c: Campaign, fid: str | None = None) -> str:
         comp = f["company"]
         out.append(f"🏢 {f.get('name', x)} ({x}) · próximo ciclo no dia absoluto {int(comp['cycle']['last']) + int(rule['cycle']['days'])} (hoje {c.today()})")
         out += [f"   {s['npc']} · {s.get('role')} · {s.get('grade')}" + (f" («{s['trait']}»)" if s.get("trait") else "")
-                + f" · {_br(s.get('salary_week', 0))}/semana · {_task_text(c, comp, s.get('task'))}" for s in comp.get("staff") or []]
+                + f" · {_br(s.get('salary_week', 0))}/semana · "
+                + (_task_text(c, comp, s.get("task")) if s.get("task") or not s.get("job") else f"ofício: {s['job']}") for s in comp.get("staff") or []]
+        out += house.text(c, comp, rule)
         out += [f"   {p['id']} «{p['name']}» {p.get('filled', 0)}/{rule['projects']['scales'][p['scale']]['segments']} · {p['scale']} · "
                 f"{_place(c, p['country'])} · devolve {', '.join(p['returns'])} · {p.get('status', 'active')}" for p in comp.get("projects") or []]
         out += [f"   frente {k}: capital {_br(v['capital'])} em {_place(c, v['country'])}" for k, v in (comp.get("fronts") or {}).items()]
@@ -470,6 +531,6 @@ def turn_line(c: Campaign) -> str | None:
     for fid, f in mine(c).items():
         if cycles_due(c, f):
             out.append(f"🏢 {f.get('name', fid)}: ciclo vencido → engine company {c.meta.get('id')} {fid} --cycle --turn <T> (recusa amanhã)")
-        if idle := [s["npc"] for s in f["company"].get("staff") or [] if not s.get("task")]:
-            out.append(f"🏢 {f.get('name', fid)}: sem tarefa, sem render: {', '.join(idle)} (o jogador escolhe: rules/company.json#tasks)")
+        if idle := [s["npc"] for s in f["company"].get("staff") or [] if not s.get("task") and not s.get("job")]:
+            out.append(f"🏢 {f.get('name', fid)}: sem ofício, sem render: {', '.join(idle)} (grave o job pelo cargo: rules/company.json#jobs)")
     return "\n".join(out) or None

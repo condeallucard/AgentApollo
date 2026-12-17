@@ -313,7 +313,7 @@ class SlTableTest(SandboxCase):
         c.write_now("entities/factions/fac_casa.json", {
             "id": "fac_casa", "name": "Casa", "agenda": "x", "clocks": [], "members": ["pc_jin"], "leader": "pc_jin",
             "sovereignty": {"kind": "subordinada", "of": "loc_coreia"},
-            "company": {"country": "loc_coreia", "staff": [who], "hunters": {}, "cycle": {"last": c.today() - 3}, "projects": [
+            "company": {"country": "loc_coreia", "staff": [who], "hunters": {}, "cash": 10**10, "cycle": {"last": c.today() - 3}, "projects": [
                 {"id": "proj_x", "name": "Posto", "why": "o bairro tem médico", "country": "loc_coreia", "scale": "bairro", "charity": False,
                  "returns": ["dinheiro", "poder"], "filled": 3, "spent": 10**8, "crits": 0, "status": "active"}]}})
         return Campaign.open("sonda")
@@ -350,7 +350,7 @@ class SlTableTest(SandboxCase):
             return apply_turn(c, tid)
         kept = c.load_copy(rel)
         with self.assertRaises(ValidationFailed) as ctx:  # o ganho mexido à mão
-            send(lambda t: next(o for o in t["state_changes"] if o.get("path") == "money.copper").update(value=10**12))
+            send(lambda t: next(o for o in t["state_changes"] if o.get("path") == "company")["value"].update(cash=10**12))
         self.assertIn("COMPANY_CYCLE", ctx.exception.report.codes())
         Campaign.open("sonda").write_now(rel, kept)
         try:
@@ -359,8 +359,79 @@ class SlTableTest(SandboxCase):
             self.fail(str(exc.report.errors))
         c = Campaign.open("sonda")
         self.assertEqual(c.faction("fac_casa")["company"]["projects"][0]["status"], "done")
+        self.assertEqual(c.faction("fac_casa")["company"]["cash"], 10**10 + got["record"]["net"])  # a bolsa do PC não entra na conta
+        self.assertEqual(c.character("pc_jin")["money"]["copper"], 10**10)
         self.assertEqual([x["id"] for x in company.open_leverage(c)], ["trunfo_proj_x"])
         self.assertEqual(company.cycles_due(c, c.faction("fac_casa")), 0)
+
+    def test_the_house_works_without_orders(self):
+        """DEV-20261216-SL-82 a SL-87 ('se eu tiver que ficar falando toda hora com eles isso não é delegar'): cada ofício rende
+        todo ciclo sem tarefa, só com o dinheiro do caixa; as equipes tiram lotes do quadro; o caixa à mão é recusado."""
+        from engine import company, house
+        from engine import turns as turns_mod
+        from engine.errors import EngineError, Report
+        from unittest import mock
+
+        test = mock.patch("engine.company._test_roll", return_value={"degree": "critical_success", "margin": 6})
+        test.start()
+        self.addCleanup(test.stop)
+        c = self._house()
+        sheet = c.load_copy(c.character_path("npc_do"))
+        fac = c.load_copy("entities/factions/fac_casa.json")
+        comp, boss = fac["company"], fac["company"]["staff"][0]
+        comp["staff"] = []
+        for job in house.ORDER:
+            c.write_now(f"entities/characters/npc_{job}.json", {**sheet, "id": f"npc_{job}"})
+            comp["staff"].append({**boss, "npc": f"npc_{job}", "job": job, "task": None})
+        comp.update(hunters={"C": 12}, cash=10**12, projects=[], programs=[
+            {"id": "prog_1", "name": "Cozinha", "type": "comida", "people": 30000, "country": "loc_coreia", "paid": 2, "status": "active"}])
+        c.write_now("entities/factions/fac_casa.json", fac)
+        c.write_now("world/fame.json", {"regions": {"loc_coreia": {"renome": 95, "reputacao": 78}}})
+        c.write_now("world/board.json", {"portais_seul": [{"id": f"SEL1-{n}", "day": c.today(), "category": "C"} for n in range(1, 7)]})
+        c = Campaign.open("sonda")
+
+        def plan(total, degree):
+            seen = []
+
+            def roll(key, who, skill, dc, mode, purpose):
+                seen.append((who, dc, mode))
+                return {"id": "r1", "total": total, "dc": 15, "degree": degree}
+            return company.plan(c, "fac_casa", roll), seen
+        got, seen = plan(20, "success")
+        after = got["ops"][0]["value"]
+        self.assertEqual([w for w, *_ in seen], [f"npc_{j}" for j in house.ORDER])
+        self.assertEqual([dc.split(".")[1] for _, dc, _ in seen], ["dc"] + ["dc_led"] * 6)  # a direção que acerta ajuda o resto
+        self.assertEqual(sum(o["file"] == "world/board.json" for o in got["ops"]), 4)  # duas equipes, dois portais cada
+        self.assertEqual((after["training"], after["programs"][0]["paid"], len(after["offers"])), (1, 3, 1))
+        self.assertTrue(after["kit"] and sum(after["hunters"].values()) > 12)
+        self.assertTrue(any(o["file"] == company.LEVERAGE for o in got["ops"]))  # o terceiro ciclo pago do programa vira trunfo
+        self.assertEqual(sum("🎲" in x for x in got["lines"]), 1)
+        bad, _ = plan(1, "critical_failure")
+        self.assertLess(sum(bad["ops"][0]["value"]["hunters"].values()), 12)
+        self.assertFalse(any(o.get("path") == "money.copper" for o in bad["ops"]))  # erro da equipe nunca toca a bolsa
+
+        comp["cash"] = 1
+        c.write_now("entities/factions/fac_casa.json", fac)
+        c = Campaign.open("sonda")
+        broke, seen = plan(20, "success")
+        self.assertEqual((seen, broke["ops"][0]["value"]["cash"]), ([], 1))
+        tid, _ = turns_mod.new_turn(c, "pôr dinheiro na casa", "")
+        with self.assertRaises(EngineError):
+            house.run_move(c, {"fid": "fac_casa", "move": "depositar", "value": 10**15}, tid)
+        house.run_move(c, {"fid": "fac_casa", "move": "depositar", "value": 5}, tid)
+        turn = c.load_copy(f"turns/{tid}.json")
+        self.assertEqual([o["value"] for o in turn["state_changes"]], [-5, 6])
+        rep = Report()
+        house.check(c, turn, rep)
+        self.assertEqual(rep.codes(), [])
+        turn["state_changes"][1]["value"] = 6000
+        house.check(c, turn, rep)
+        self.assertEqual(rep.codes(), ["HOUSE"])
+        offer = {"id": "convite_1_1", "country": "loc_coreia", "day": 1, "kind": "patrocinio", "who": "um banco", "wants": "x", "pay": 9, "cycles": 5}
+        comp["offers"] = [offer]
+        c.write_now("entities/factions/fac_casa.json", fac)
+        ops, _ = house.move_ops(Campaign.open("sonda"), {"fid": "fac_casa", "move": "aceitar", "value": "convite_1_1"})
+        self.assertEqual([o["path"] for o in ops], ["company.offers", "company.sponsors"])
 
     def test_the_unprecedented_feat_moves_the_world(self):
         """DEV-20261216-SL-88 (klein T000244: o portal S fechado sozinho pagava como um vídeo viral): o marco sobe o mundo 40 e o
@@ -525,7 +596,7 @@ class SlTableTest(SandboxCase):
         for day in range(3, 45, 3):
             group.cycle(books, day)
         self.assertEqual(books.capital[fid]["owners"], owners)
-        self.assertGreater(books.net, 0)  # 20% do rival rendem
+        self.assertGreater(books.purse, 0)  # 20% do rival rendem
         rows = [f for x in c.universe.rules("company")["group"]["rivals"]["table"] for f in x["faces"]]
         self.assertEqual(sorted(rows), [1, 2, 3, 4, 5, 6])
 

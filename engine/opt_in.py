@@ -289,7 +289,7 @@ def board_text(c: Campaign, table: str | None = None) -> str:
             tag = _age(today, int(r["day"]))
             # a linha que virou lugar (place_prefix + id): o fechado sai da lista e o vendido diz o dono (DEV-20261210-SL-68)
             place = c.location(t["place_prefix"] + r["id"].lower().replace("-", "_")) if t.get("place_prefix") else None
-            if place and place.get("closed"):
+            if (place and place.get("closed")) or r.get("by"):  # by: a equipe de uma casa fechou (rules/company.json#tasks.raide.teams)
                 continue
             if place and place.get("rights_owner") not in (None, "", "associacao"):
                 tag += f", dono: {place['rights_owner']}"

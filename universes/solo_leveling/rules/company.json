@@ -2,9 +2,9 @@
   "source": "achado DEV-20261216-SL-79 (klein_orleans T000233, T000237: o crítico na seleção e o cargo de Diretor Geral não mudavam nada); decisões do autor 2026-12-16 (pop-ups: ciclo de 3 dias, vantagem própria no crítico, vale para quem já rolou, projeto devolve dinheiro e poder, o mundo inteiro). A forma: o trabalho com qualidade pelo dado (Blades in the Dark, downtime: falha 1, sucesso 2, crítico 3) e o cargo vago que faz falta (Pathfinder 2e Kingmaker, leadership roles). A obra só mostra a construtora do pai do Jinho (beebom.com). rpg_adaptation",
   "provisional": true,
   "provisional_why": "as CDs, os custos e os ganhos não têm fonte na obra; contados na régua de 23 dias (7 ciclos), para rever depois de uma mesa",
-  "record": "a empresa ou guilda do PC é o bloco company da facção que ele lidera (entities/factions/fac_<nome>.json): op set fac_<nome> company '{\"country\": \"loc_<país>\", \"staff\": [], \"projects\": [], \"hunters\": {}, \"cycle\": {\"last\": <dia absoluto de hoje>}}'. Guilda e empresa da mesma casa são um bloco só. Salário, custo e ganho passam pela bolsa do PC",
+  "record": "a empresa ou guilda do PC é o bloco company da facção que ele lidera (entities/factions/fac_<nome>.json): op set fac_<nome> company '{\"country\": \"loc_<país>\", \"staff\": [], \"projects\": [], \"hunters\": {}, \"cycle\": {\"last\": <dia absoluto de hoje>}}'. Guilda e empresa da mesma casa são um bloco só. Salário, custo e ganho passam pelo caixa da casa (#cash)",
   "staff": {
-    "how": "quem foi contratado entra por op append fac_<nome> company.staff '{\"npc\": \"npc_x\", \"role\": \"Diretora Geral\", \"level\": \"direcao\", \"skill\": \"conhecimento\", \"test\": \"T000233:r18\", \"grade\": \"vantagem\", \"trait\": \"<a frase>\", \"salary_week\": 23000000, \"since\": <dia absoluto>, \"task\": null}'. O grade sai da rolagem citada em test (#staff.grades): o engine confere e diz o certo",
+    "how": "quem foi contratado entra por op append fac_<nome> company.staff '{\"npc\": \"npc_x\", \"role\": \"Diretora Geral\", \"level\": \"direcao\", \"skill\": \"conhecimento\", \"test\": \"T000233:r18\", \"grade\": \"vantagem\", \"trait\": \"<a frase>\", \"salary_week\": 23000000, \"since\": <dia absoluto>, \"job\": \"direcao\", \"task\": null}'. O grade sai da rolagem citada em test (#staff.grades): o engine confere e diz o certo",
     "levels": ["operacional", "gerencia", "direcao"],
     "grades": {
       "vantagem": {"when": "crítico, ou margem 10 ou mais", "effect": "rola com vantagem todo trabalho do cargo, para sempre", "trait": "uma frase da história daquela pessoa que explica o dom (a que negociou com três hospitais no enterro do pai)"},
@@ -14,16 +14,75 @@
     },
     "retest": "quem muda de função faz outro teste (rules/economy.json#hiring.dc); o test e o grade novos entram por op set"
   },
+  "cash": {
+    "source": "achados DEV-20261216-SL-82, SL-83 e SL-87 (klein_orleans T000237 a T000242: a casa só andava quando o jogador mandava); decisão do autor 2026-12-17 (pop-up: 'O caixa é o limite')",
+    "rule": "a casa tem caixa próprio (company.cash). Folha, custo, saque da raide, projeto, programa e patrocínio passam por ele, e a equipe gasta sozinha só o que está lá, sem perguntar. Ela nunca toca na bolsa do PC. Voltam a ele: gente com nome, sociedade, patrocínio e guerra",
+    "how": "engine company <c> <facção> --depositar <won> | --sacar <won> --turn T",
+    "empty": "caixa que não cobre a folha: ninguém trabalha naquele ciclo, e o relatório diz quanto faltou. Não vira cobrança, atraso nem história"
+  },
+  "order": "op set fac_<nome> company.order '{\"markets\": [\"loc_<país>\"]}': os países que o marketing trabalha, na ordem. Sem order, só o país da sede",
+  "jobs": {
+    "source": "achados DEV-20261216-SL-82 a SL-87; decisões do autor 2026-12-17. A forma: a organização tem rotina própria com a perícia de quem cuida (Pathfinder 2e, downtime e leadership). rpg_adaptation; números contados em 7 ciclos (23 dias), para rever depois de uma mesa",
+    "rule": "cada pessoa tem um ofício (staff[].job) e o faz todo ciclo sem ordem, com o dinheiro do caixa. A tarefa dada pelo jogador (staff[].task) passa na frente do ofício até ele a tirar. Erro da equipe custa número, nunca trama, traição ou pirraça",
+    "report": "o ciclo é um parágrafo só, na voz de quem dirige: o que a casa ganhou, gastou e errou, e o que espera um sim ou não dele. Nunca uma cena obrigatória; ele pode nem responder",
+    "kinds": {
+      "direcao": {"what": "faz a casa andar: com o sucesso dela, todos os outros rolam contra CD 2 menor naquele ciclo; com o crítico, também com vantagem. Escreve o relatório e filtra quem chega"},
+      "marketing": {"what": "campanha no primeiro país da ordem em que a fama ainda sobe, e traz convite e patrocínio já filtrados, pelo degrau da fama (#offers)", "offers": {"critical_failure": 0, "failure": 0, "success": 1, "critical_success": 2}},
+      "gente": {"what": "recruta caçadores; o degrau da fama melhora quem vem e abre a porta do A e do S (#tasks.recrutar.fame)"},
+      "raides": {"what": "manda as equipes completas aos portais do quadro, do rank mais alto que elas aguentam para baixo (#tasks.raide.teams)"},
+      "caridade": {"what": "toca os programas abertos (#programs)"},
+      "financas": {"what": "faz o dinheiro parado do caixa render, depois das contas pagas; a frente rende mais (#group.fronts)", "by_degree": {"critical_failure": -1, "failure": 0, "success": 1, "critical_success": 2}},
+      "instrutor": {"what": "treina a casa (company.training, 0 a 5: cada nível, +10% no saque das raides) e compra equipamento para quem ainda não tem", "cost": 100000000, "by_degree": {"critical_failure": 0, "failure": 0, "success": 1, "critical_success": 2}, "max": 5, "haul_per_level": 0.1,
+        "kit_cost": {"E": 5000000, "D": 30000000, "C": 200000000, "B": 1000000000, "A": 5000000000, "S": 20000000000},
+        "kit_cash_pct": 25, "kit_rule": "gasta até um quarto do caixa por ciclo em equipamento, do rank mais alto para baixo. Com metade da casa equipada, a raide que dá errado perde metade da gente"}
+    }
+  },
+  "programs": {
+    "source": "achado DEV-20261216-SL-86 ('bondade com pouco dinheiro não serve'); decisão do autor de 2026-12-16: caridade tem reação positiva, e no mundo inteiro; 2026-12-17: o dinheiro precisa de um lugar do tamanho dele",
+    "rule": "programa é caridade que não para: cuida de N pessoas num país e custa por pessoa a cada ciclo. Quem tem o ofício de caridade o toca. O alcance sai do número de pessoas, e o mundo responde por ele",
+    "how": "engine company <c> <facção> --programa \"<nome>\" --tipo <qual> --gente <N> --pais <loc> --turn T abre; --parar <id> encerra",
+    "per_head": {"comida": 100000, "seguro": 150000, "escola": 200000, "familia": 455000, "tratamento": 2000000},
+    "per_head_what": {"comida": "três dias de refeição", "seguro": "a apólice de um caçador e da família dele", "escola": "bolsa de estudo", "familia": "a renda média de quem perdeu alguém num portal (rules/economy.json#income_per_week)", "tratamento": "cura e hospital"},
+    "reach": [
+      {"min": 1, "scale": "bairro", "reputacao": 1, "renome": 0},
+      {"min": 500, "scale": "cidade", "reputacao": 1, "renome": 1},
+      {"min": 20000, "scale": "pais", "reputacao": 2, "renome": 2},
+      {"min": 200000, "scale": "mundo", "reputacao": 2, "renome": 4}
+    ],
+    "by_degree": {"critical_failure": -1, "failure": 0, "success": 1, "critical_success": 2},
+    "trump_every": 3,
+    "trump_rule": "a cada três ciclos pagos, quem foi ajudado retribui: um trunfo do tamanho do alcance (#leverage) e gente que procura a guilda",
+    "stop_rule": "programa que para deixa gente na mão: a reputação do país desce o que ele dava num ciclo. O caixa vazio suspende e cobra o mesmo"
+  },
+  "offers": {
+    "source": "achado DEV-20261216-SL-84; decisão do autor 2026-12-17 ('A Lim filtra, e os bons chegam'); rpg_adaptation, sem preço de patrocínio na obra",
+    "rule": "o marketing traz um ou dois convites por ciclo, já filtrados, numa linha do relatório: quem, de onde, o que quer e quanto oferece. O jogador diz sim ou não: engine company <c> <facção> --aceitar|--recusar <id> --turn T. Recusar não custa nada, e o que ele não responde some em dois ciclos. Com reputação abaixo de 50 no país, nada bom chega de lá",
+    "expires_cycles": 2,
+    "sponsor": {
+      "pay_by_step": {"conhecido": 20000000, "famoso": 100000000, "estrela": 500000000, "lenda": 2000000000},
+      "cycles": 5,
+      "from": ["uma marca de roupa", "uma montadora", "uma empresa de telefone", "um banco", "uma marca de bebida", "uma fabricante de equipamento de caçador", "uma companhia aérea", "uma empresa de jogos"],
+      "asks": ["o rosto dele num cartaz", "uma tarde de gravação", "a marca na sede da guilda", "uma frase dele numa campanha", "a presença dele numa noite de festa"]
+    },
+    "invite": {
+      "conhecido": ["o dono de uma academia de caçadores", "um vereador", "um repórter de jornal"],
+      "famoso": ["um prefeito", "um atleta famoso", "um produtor de cinema", "o mestre de uma guilda média"],
+      "estrela": ["um ministro", "a herdeira ou o herdeiro de um grande grupo", "um ídolo pop", "o mestre de uma guilda grande"],
+      "lenda": ["o presidente de um país", "a associação de caçadores de outro país", "um caçador de Nível Nacional", "a família dona do maior grupo do país"]
+    },
+    "invite_rule": "quem convida é NPC: nasce com nome quando o jogador aceita, e o que ele quer sai do papel NPC e do que o mundo sabe do PC, nunca armadilha por padrão"
+  },
   "cycle": {
     "days": 3,
     "grace_days": 1,
-    "how": "engine company <c> <facção> --cycle --turn T rola todo mundo de uma vez, debita salário e custo, credita o ganho e grava o resultado; o turn new lembra no dia (🏢), e o apply recusa com um dia de atraso (COMPANY_CYCLE_DUE). Vários ciclos vencidos rolam juntos",
+    "how": "engine company <c> <facção> --cycle --turn T rola todo mundo de uma vez, paga pelo caixa da casa e grava o resultado; o turn new lembra no dia (🏢), e o apply recusa com um dia de atraso (COMPANY_CYCLE_DUE). Vários ciclos vencidos rolam juntos",
     "dc": {"operacional": 12, "gerencia": 15, "direcao": 15},
-    "narrate": "o resultado chega em uma ou duas frases pela pessoa do cargo (mensagem, papel na mesa, cara no corredor), com o número; nunca relatório nem cena forçada. As linhas 🎲 vão juntas",
+    "dc_led": {"operacional": 10, "gerencia": 13, "direcao": 13},
+    "narrate": "#jobs.report. A linha 🎲 do ciclo vai inteira à página, uma só",
     "count_23_days": "7 ciclos; com +4 contra 15 acerta 50%, com vantagem 75%; um projeto de 4 partes leva ~9 dias"
   },
   "tasks": {
-    "how": "cada pessoa faz uma coisa por ciclo, escolhida pelo jogador: op set fac_<nome> company.staff[npc=npc_x].task '<JSON>'. Sem tarefa, ela não rende (o turn new avisa)",
+    "how": "a ordem do jogador para uma pessoa, na frente do ofício dela (#jobs): op set fac_<nome> company.staff[npc=npc_x].task '<JSON>'; null devolve a pessoa ao ofício. Sem ofício e sem tarefa, ela não rende (o turn new avisa)",
     "campanha": {
       "form": "{\"kind\": \"campanha\", \"where\": \"loc_<país>\"}",
       "what": "marketing e imprensa, em qualquer país: sobe a fama de lá",
@@ -40,7 +99,13 @@
       "rank_table": [{"upto": 6, "rank": "E"}, {"upto": 13, "rank": "D"}, {"upto": 18, "rank": "C"}, {"upto": 20, "rank": "B"}],
       "by_degree": {"critical_failure": {"trouble": "um dos candidatos mentiu no currículo e já está dentro"}, "failure": {}, "success": {"mult": 1}, "critical_success": {"mult": 2, "star": true}},
       "star": "o crítico traz um caçador A ou B com nome, que escolheu esta guilda por um motivo dele: nasce com ficha no turno que o recebe",
-      "never": "caçador S nunca vem por vaga"
+      "fame": {
+        "source": "decisão do autor 2026-12-17 ('é a fama que faz caçadores de rank alto irem atrás da minha guilda'; as três portas da transferência: a fama, o convite e o passe, #group.transfer)",
+        "bonus": {"conhecido": 0, "famoso": 1, "estrela": 3, "lenda": 4},
+        "bonus_rule": "soma no d20 de cada recruta, pelo degrau da fama no país da sede",
+        "door": {"estrela": {"A": 4}, "lenda": {"S": 8, "A": 2}},
+        "door_rule": "no sucesso, com reputação 50 ou mais, um em cada N ciclos traz um A ou um S que quer entrar: com nome, ficha e motivo próprio, livre de contrato. Quem decide é o PC"
+      }
     },
     "raide": {
       "form": "{\"kind\": \"raide\", \"rank\": \"C\"}",
@@ -53,7 +118,14 @@
       "company_share": 0.6,
       "company_share_why": "o resto é da equipe (rules/economy.json#raid_split)",
       "losses": "1d3",
-      "losses_rule": "a falha crítica fere ou mata caçadores da guilda: saem da conta, e a família espera notícia"
+      "losses_rule": "a falha crítica fere ou mata caçadores da guilda: saem da conta, e o caixa paga a família na hora (indemnity). Sem caixa para pagar, a reputação do país cai",
+      "indemnity": {"E": 100000000, "D": 200000000, "C": 500000000, "B": 2000000000, "A": 10000000000, "S": 50000000000},
+      "indemnity_unpaid": -3,
+      "teams": {
+        "source": "achado DEV-20261216-SL-85 (uma guilda de 30 caçadores rendia como uma de 6); rpg_adaptation",
+        "per_team": 2,
+        "rule": "pelo ofício (#jobs.raides), cada equipe completa fecha até dois portais por ciclo, e só os que estão livres no quadro: o lote que ela pega sai de lá. Uma rolagem por ciclo, de quem chefia. Os membros com ficha entram nas equipes pelo rank"
+      }
     },
     "frente": {"form": "{\"kind\": \"frente\", \"id\": \"<construtora|emissora|energia|equipamento|banco>\"}", "what": "toca uma frente do grupo (#group.fronts): o lucro do ciclo sobre o capital dela"},
     "projeto": {"form": "{\"kind\": \"projeto\", \"id\": \"<id do projeto>\"}", "what": "toca um projeto (#projects)", "parts": {"critical_failure": 0, "failure": 1, "success": 2, "critical_success": 3}}
@@ -63,8 +135,8 @@
     "scales": {
       "bairro": {"segments": 4, "cost_cycle": 100000000, "what": "uma rua, uma escola, um posto"},
       "cidade": {"segments": 4, "cost_cycle": 1000000000, "what": "um hospital, uma central de alarme de portal"},
-      "pais": {"segments": 6, "cost_cycle": 5000000000, "what": "uma rede nacional, um seguro para todo caçador"},
-      "mundo": {"segments": 8, "cost_cycle": 20000000000, "what": "algo que atravessa fronteira"}
+      "pais": {"segments": 6, "cost_cycle": 20000000000, "what": "uma rede nacional de hospitais, o alarme de portal do país inteiro"},
+      "mundo": {"segments": 8, "cost_cycle": 100000000000, "what": "algo que atravessa fronteira"}
     },
     "rush": {"cost_mult": 2, "extra_parts": 1, "rule": "com rush true o ciclo custa o dobro e anda uma parte a mais (a falha crítica não anda)"},
     "returns_count": 2,
