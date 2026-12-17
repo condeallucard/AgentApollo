@@ -123,7 +123,7 @@ def teams(b) -> list[str]:
 
 
 def lots(b, day: int) -> list[tuple[str, dict]]:
-    """Os portais livres do quadro que as equipes pegam, o mais velho primeiro, até dois por equipe: (tabela, linha)."""
+    """Os portais livres do quadro que as equipes pegam, o mais velho primeiro, até dois por equipe; os do dia são do PC: (tabela, linha)."""
     from .opt_in import world_rules
 
     want: dict = {}
@@ -135,7 +135,7 @@ def lots(b, day: int) -> list[tuple[str, dict]]:
             continue
         for row in sorted(board.get(t["id"]) or [], key=lambda x: int(x["day"])):
             taken = row.get("by") or row["id"] in b.taken or b.c.location(t["place_prefix"] + row["id"].lower().replace("-", "_"))
-            if not taken and int(row["day"]) <= day and want.get(row["category"], 0) > 0:
+            if not taken and int(row["day"]) < day and want.get(row["category"], 0) > 0:
                 want[row["category"]] -= 1
                 out.append((t["id"], row))
     return out
@@ -335,6 +335,12 @@ def problems(c: Campaign, rule: dict, comp: dict) -> list[str]:
             out.append(f"programa {p.get('id')}: {rule['programs']['how']}")
     if bad := [x for x in (comp.get("order") or {}).get("markets") or [] if not c.location(x)]:
         out.append(f"order.markets com país que não existe: {', '.join(bad)}")
+    from . import night
+    if (comp.get("order") or {}).get("night"):
+        try:
+            night._settings(c, comp["order"]["night"].get("ranks"), comp["order"]["night"].get("places"), None)
+        except EngineError as exc:
+            out.append(f"order.night: {exc.message}")
     return out
 
 

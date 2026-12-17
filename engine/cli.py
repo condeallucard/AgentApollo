@@ -193,11 +193,11 @@ def cmd_turn_new(args) -> int:
         if cast := lookup.canon_cast_line(c, f"{args.input or ''} · {here}", before):
             text += "\n" + cast
     if not offstage:
-        from . import company, fame, shop
+        from . import company, fame, night, shop
         from .opt_in import daily_post_line, homeland_line, interview_due, interview_line
 
         text += "".join("\n" + interview_line(d) for d in interview_due(c))
-        for line in filter(None, (daily_post_line(c), homeland_line(c), fame.turn_line(c), company.turn_line(c), shop.turn_line(c),
+        for line in filter(None, (daily_post_line(c), homeland_line(c), fame.turn_line(c), company.turn_line(c), night.turn_line(c), shop.turn_line(c),
                                   shop.sale_line(c, args.input or ""))):
             text += "\n" + line
     if offstage:  # o 📎 fica: o ajuste pode tocar o material da mesa
@@ -798,6 +798,15 @@ def cmd_haul(args) -> int:
     return _out(args, True, got, "\n".join(got["lines"]))
 
 
+def cmd_night(args) -> int:
+    from . import night
+
+    c = Campaign.open(args.campaign)
+    given = [(args.ranks or "").upper().split(",") if args.ranks else None, args.onde.split(",") if args.onde else None, args.max]
+    got = night.run(c, args.turn, *given) if args.turn else night.preview(c, *given)
+    return _out(args, True, got, "\n".join(got["lines"]))
+
+
 def cmd_media(args) -> int:
     from . import opt_in
 
@@ -1356,6 +1365,12 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("campaign")
     sp.add_argument("places", nargs="+", help="loc_portal_… de cada portal limpo")
     sp.add_argument("--turn", required=True)
+    sp = add("night", cmd_night, "a ordem da noite: compra os lotes do dia, a tropa do PC limpa e o saque é vendido (rules/portals.json#night)")
+    sp.add_argument("campaign")
+    sp.add_argument("--ranks", help="A,B,C; sem isso, a ordem gravada em company.order.night")
+    sp.add_argument("--onde", help="as tabelas do engine board (portais_seul,portais_coreia) e países (loc_<país>)")
+    sp.add_argument("--max", type=int, help="quantos lotes no máximo")
+    sp.add_argument("--turn", help="o turno proposto que passa a noite; sem ele, só mostra")
     sp = add("board", cmd_board, "o fundo do dia gerado por tabela (rules/world.json#daily_tables)")
     sp.add_argument("campaign")
     sp.add_argument("--table")

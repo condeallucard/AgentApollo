@@ -625,7 +625,7 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
 
 No Solo Leveling, a facção que o PC lidera pode ter o bloco `company` (a empresa ou guilda dele): `{country, staff: [{npc,
 role, level, skill, test, grade, trait, salary_week, since, job, task}], projects: [{id, name, why, country, scale, charity,
-returns, rush, filled, spent, crits, status}], hunters: {<rank>: n}, cash, order: {markets}, programs, offers, sponsors, training, kit, cycle: {last}}`. Os campos e as tarefas estão em
+returns, rush, filled, spent, crits, status}], hunters: {<rank>: n}, cash, order: {markets, night: {ranks, places, max}}, programs, offers, sponsors, training, kit, cycle: {last}}`. Os campos e as tarefas estão em
 `rules/company.json`; `filled`, `spent`, `crits` e `cycle` só andam pelo `engine company <c> <fac> --cycle --turn T`, que
 grava no turno `company_cycles: [{company, from, to, rolls, net}]`. O caixa (`cash`), os programas, os convites e os patrocínios só
 mudam pelo ciclo e pelas decisões do `engine company` (`--depositar`, `--programa`, `--aceitar`…), que gravam `house_moves`. O trunfo mora em `world/leverage.json`

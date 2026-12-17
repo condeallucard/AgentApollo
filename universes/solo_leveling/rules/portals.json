@@ -64,6 +64,19 @@
     "source": "decisões do autor 2026-12-16 (klein_orleans: 'me incomoda que toda dungeon tenha o mesmo drop', 'também não vejo os cristais de mana sendo retirados', 'a oferta de portais é baixa', 'ele me prende aos bairros'; pop-ups do tipo do portal e do leilão)",
     "rule": "distância nunca barra o PC de um portal: o app mostra Seul, o resto da Coreia e, com engine board <c> --pais loc_<país>, qualquer país, com o tempo em que ele chega pela AGI da ficha. A ida a um portal da Coreia cabe na mesma cena; a sombra enviada vai no passo dela. O Mestre oferece o lote longe como oferece o do bairro, e nunca diz que é longe, que precisa esperar transporte ou que só o distrito dele tem portal. Quem escolhe ficar perto é o jogador"
   },
+  "night": {
+    "source": "decisão do autor 2026-12-17 (pop-up da leva 321, 'Compra, limpa e vende'; DEV-20261216-SL-87: 'se eu tiver que ficar falando toda hora isso não é delegar')",
+    "provisional": true,
+    "provisional_why": "um chefe em cada 8 que vale cena é do projeto: com ~6 portais por noite, ~3 paradas por semana",
+    "how": "o jogador diz uma vez os ranks e os lugares, e o Mestre grava com op set fac_<casa> company.order.night {\"ranks\": [\"A\", \"B\"], \"places\": [\"portais_seul\", \"portais_coreia\"], \"max\": 10} (max é opcional; país de fora entra como loc_<país>)",
+    "rule": "engine night <c> --turn T, no turno que passa a noite: compra os lotes de hoje pelo preço do engine board, com a bolsa do PC, a tropa dele limpa os que estão abaixo dela, o saque é vendido, o xp e o espólio entram na ficha. A página leva a tabela como saiu, num parágrafo só de noite; sem cena por portal. Sem --turn, só mostra",
+    "stops": "três coisas param a lista e viram cena quando o jogador quiser: o portal Vermelho, o que há dentro forte demais para a tropa, e o chefe que vale uma sombra com nome. O portal fica comprado, aberto e com o relógio correndo; o Mestre oferece, nunca entra por ele",
+    "never": "extrair, nomear ou matar chefe de nome pela tabela; gastar além da bolsa; lote que o jogador não mandou comprar. Quem quer ir em pessoa vai, e o portal sai da lista",
+    "ranks": ["C", "B", "A"],
+    "red_from": ["B", "A"],
+    "boss": {"one_in": 8},
+    "spoils": {"source_rule": "rules/system.json#shop.system_drop: um d20 do PC por rank vale para todos os chefes dele na noite", "note": "Vende na Loja como está (engine shop <c> --vender), ou o jogador abre e o Mestre rola cada peça"}
+  },
   "kinds": {
     "source": "decisões do autor 2026-12-16 (klein_orleans: 'me incomoda que toda dungeon tenha o mesmo drop', 'também não vejo os cristais de mana sendo retirados', 'a oferta de portais é baixa', 'ele me prende aos bairros'; pop-ups do tipo do portal e do leilão); pedra, cristal e material são da obra (rules/economy.json#essence_stones, #crystals, #body_material); os nomes e as proporções dos tipos são rpg_adaptation",
     "provisional": true,

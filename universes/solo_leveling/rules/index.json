@@ -313,6 +313,14 @@
       ]
     },
     {
+      "when": "toda noite, ordem da noite, rotina de portal, comprar os lotes do dia, sombras limpam os portais, mandar o exército, farmar portal, lance de sempre",
+      "see": [
+        "rules/portals.json#night",
+        "rules/portals.json#auction",
+        "rules/system.json#shadows"
+      ]
+    },
+    {
       "when": "quanto vale a guilda, valor da guilda, transferência, passe, luvas, contratar caçador de outra guilda, tirar caçador da guilda rival, caçador S ou A quer entrar, recrutar S",
       "see": [
         "rules/company.json#group.people",

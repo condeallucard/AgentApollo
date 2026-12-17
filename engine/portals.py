@@ -87,6 +87,17 @@ def lot_text(c: Campaign, row: dict, tag: str) -> str:
             f"{'⚔️ um rival já deu lance, leva por' if rival else 'leva pelo mínimo,'} {_bi(pay)}")
 
 
+def abroad_rows(c: Campaign, country: str, day: int) -> list[dict]:
+    """Os lotes medidos num dia em outro país, pela semente, sem estado."""
+    rule = rules(c)["abroad"]
+    info, weights = rule["countries"].get(country) or rule["countries"]["other"], rule["weights"]
+    prefix, rng, out = (re.sub(r"[^A-Z]", "", country.removeprefix("loc_").upper()) + "XXX")[:3], seeded(c.meta.get("id"), "fora", country, day), []
+    for n in range(1, _roll(rule["count"], rng) * int(info["mult"]) + 1):
+        pick, acc = rng(sum(weights.values())), 0
+        out.append({"id": f"{prefix}{day}-{n}", "day": day, "category": next(k for k, w in weights.items() if (acc := acc + w) >= pick)})
+    return out
+
+
 def abroad(c: Campaign, country: str) -> str:
     """Os lotes livres de outro país, hoje e ontem: gerados da semente quando alguém olha, sem estado."""
     rule = rules(c).get("abroad")
@@ -94,17 +105,13 @@ def abroad(c: Campaign, country: str) -> str:
     if not rule or not loc:
         raise EngineError("BOARD_UNDECLARED", f"{country}: país não registrado (engine canon search) ou universo sem portals.json#abroad")
     info = rule["countries"].get(country) or rule["countries"]["other"]
-    today, weights, out = c.today(), rule["weights"], []
-    prefix = (re.sub(r"[^A-Z]", "", country.removeprefix("loc_").upper()) + "XXX")[:3]
+    today, order, out = c.today(), list(rule["weights"]), []
     for day in (today, today - 1):
-        rng = seeded(c.meta.get("id"), "fora", country, day)
-        for n in range(1, _roll(rule["count"], rng) * int(info["mult"]) + 1):
-            pick, acc = rng(sum(weights.values())), 0
-            row = {"id": f"{prefix}{day}-{n}", "category": next(k for k, w in weights.items() if (acc := acc + w) >= pick)}
+        for row in abroad_rows(c, country, day):
             place = c.location(f"loc_portal_{row['id'].lower().replace('-', '_')}") or {}
             if not place.get("closed"):
                 owner = place.get("rights_owner")
-                out.append((list(weights).index(row["category"]), row["category"] + " " + lot_text(c, row, f"dono: {owner}" if owner not in (None, "", "associacao") else _age(today, day))))
+                out.append((order.index(row["category"]), row["category"] + " " + lot_text(c, row, f"dono: {owner}" if owner not in (None, "", "associacao") else _age(today, day))))
     km = info.get("km")
     head = f"🌍 {loc.get('name', country)}: {len(out)} lotes livres" + (f"; de Seul, o PC chega em {travel_time(c, km)} correndo" if km else "")
     return "\n".join([head + f". {rule['rule']}", *("   " + x for _, x in sorted(out, reverse=True))])
@@ -137,7 +144,7 @@ def haul(c: Campaign, places: list[str], turn: str, rng=None) -> dict:
     seller = eco["sale_tax"]["seller"]
     block, _, key = seller["path"].partition(".")
     tax = float(eco["sale_tax"][seller["member"] if ((c.character(pc) or {}).get(block) or {}).get(key) else seller["alone"]])
-    roller, lines, ops, total = rng or dice_mod.default_rng, [], [], 0
+    roller, lines, ops, total, rows, veined = rng or dice_mod.default_rng, [], [], 0, [], []
     for lid, loc in locs.items():
         kind, rank = kind_of(c, lot_of(lid), real=bool(loc.get("measure_faulty"))), loc["rank_real"]
         herd = loc.get("population") or next((int(x) for x in re.findall(r"população (\d+)", str(loc.get("state")))), None)
@@ -154,12 +161,14 @@ def haul(c: Campaign, places: list[str], turn: str, rng=None) -> dict:
             veins += sum(d == 10 for d in rec["dice"]) - 1
             crystals += int(rec["total"])
             lines.append(f"🎲 {rid} veio do {lot_of(lid)}: {rec['total']}")
+            veined.append((lot_of(lid), rec["total"]))
         stone, boss = int(eco["essence_stones"]["by_rank"][rank]), int(eco["essence_stones"]["boss_multiplier"])
         herd, crystals = round(herd * kind["population"]), round(crystals * kind["crystals"])
         stones = (herd + boss) * stone
         material, shine = round(stones / 5 * kind["material"]), crystals * int(eco["crystals"]["by_rank"][rank])
         net = round((stones + material + shine) * (1 - tax))
         total += net
+        rows.append({"place": lid, "kind": kind["label"], "net": net, "stones": stones, "crystals": shine, "material": material})
         lines.append(f"{lot_of(lid)} ({rank}, {kind['label']}): " + rules(c)["kinds"]["haul_line"].format(
             stones=herd, stones_value=_bi(stones), crystals=crystals, crystals_value=_bi(shine), material_value=_bi(material)) + f" · imposto {tax:.0%} · +{_br(net)}")
         ops += [{"by": "gm", "op": "inc", "file": c.character_path(pc), "path": "money.copper", "value": net,
@@ -169,7 +178,7 @@ def haul(c: Campaign, places: list[str], turn: str, rng=None) -> dict:
     data = c.load_copy(turn_rel(c, turn))
     data.setdefault("state_changes", []).extend(ops)
     c.write_now(turn_rel(c, turn), data)
-    return {"lines": lines, "net": total}
+    return {"lines": lines, "net": total, "rows": rows, "rolls": veined}
 
 
 def check(c: Campaign, turn: dict, rep: Report) -> None:

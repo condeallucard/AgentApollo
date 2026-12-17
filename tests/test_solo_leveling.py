@@ -387,7 +387,7 @@ class SlTableTest(SandboxCase):
             {"id": "prog_1", "name": "Cozinha", "type": "comida", "people": 30000, "country": "loc_coreia", "paid": 2, "status": "active"}])
         c.write_now("entities/factions/fac_casa.json", fac)
         c.write_now("world/fame.json", {"regions": {"loc_coreia": {"renome": 95, "reputacao": 78}}})
-        c.write_now("world/board.json", {"portais_seul": [{"id": f"SEL1-{n}", "day": c.today(), "category": "C"} for n in range(1, 7)]})
+        c.write_now("world/board.json", {"portais_seul": [{"id": f"SEL1-{n}", "day": c.today() - 1, "category": "C"} for n in range(1, 7)]})
         c = Campaign.open("sonda")
 
         def plan(total, degree):
@@ -652,6 +652,56 @@ class SlTableTest(SandboxCase):
         self.assertEqual(sum(crew), 77 + 61)  # a troca é entre elas
         self.assertNotEqual(crew[0], 77)
         self.assertIn("grandes juntas", group.text(c))
+
+    def test_the_night_order_buys_cleans_and_sells(self):
+        """DEV-20261216-SL-87 ('Compra, limpa e vende'): um comando compra os lotes do dia, a tropa limpa os que estão abaixo dela, e
+        o que pede o PC fica aberto à espera dele."""
+        import random
+        from unittest import mock
+
+        from engine import night
+        from engine import turns as turns_mod
+        from engine.errors import EngineError
+
+        c = self.c
+        day, pc = c.today(), c.load_copy(c.character_path("pc_jin"))
+        pc["money"]["copper"] = 3 * 10**9
+        pc["stats"].update(level=1, xp=0)
+        c.write_now(c.character_path("pc_jin"), pc)
+        c.write_now("world/board.json", {"portais_seul": [{"id": f"SEL{day}-{n}", "day": day, "category": "B"} for n in (1, 2, 3, 4)]
+                                         + [{"id": f"SEL{day}-5", "day": day, "category": "E"}]})
+        c = Campaign.open("sonda")
+        with self.assertRaises(EngineError):
+            night.preview(c)  # sem ordem gravada nem ranks
+        self.assertEqual(len(night.preview(c, ["B"], ["portais_seul"])["lots"]), 3)  # a bolsa paga três
+        tid, _ = turns_mod.new_turn(c, "passo a noite", "")
+        with self.assertRaises(EngineError):
+            night.run(c, tid, ["B"], ["portais_seul"])  # sem tropa, o PC limpa em cena
+        c.write_now("entities/characters/tropa_x.json", {"id": "tropa_x", "kind": "npc", "status": "alive", "profile": {"name": "x"},
+                                                         "monster": {"guild_rank": "S"}, "troop": {"owner": "pc_jin", "reserve": 9}})
+        c = Campaign.open("sonda")
+        real = night.truth
+
+        def truth(c, row):
+            seen = {**real(c, row), "rank_real": "B", "red": False, "measure_faulty": False, "name_boss": False}
+            return {**seen, "name_boss": True} if row["id"].endswith("-1") else {**seen, "rank_real": "S"} if row["id"].endswith("-2") else seen
+        rng = random.Random(3)
+        with mock.patch.object(night, "truth", truth):
+            got = night.run(c, tid, ["B"], ["portais_seul"], rng=lambda n: rng.randint(1, n))
+        turn = c.load_copy(f"turns/{tid}.json")
+        made = {o["value"]["id"][-1]: o["value"] for o in turn["state_changes"] if o["op"] == "create"}
+        self.assertEqual({k: v["closed"] for k, v in made.items()}, {"1": False, "2": False, "3": True})
+        self.assertEqual(len(got["stops"]), 2)
+        self.assertEqual(sum(str(o["reason"]).startswith("leilao:") for o in turn["state_changes"]), 3)
+        self.assertTrue(any(o.get("path") == "stats.xp" and o["value"] > 6400 for o in turn["state_changes"]))
+        self.assertTrue(any(o.get("path") == "stats.level" for o in turn["state_changes"]))
+        loot = [o["value"] for o in turn["state_changes"] if o.get("path") == "inventory.carried"]
+        self.assertTrue(loot and all(x["kind"] == "material" for x in loot))  # a Loja compra o espólio como está
+        seen = [ln for ln in got["lines"] if "🎲" in ln]
+        self.assertEqual(len(seen), 1)
+        self.assertTrue(all(str(r["total"]) in seen[0] for r in turn["rolls"]))
+        row = {"id": "BRA1-1", "day": 1, "category": "B", "country": "loc_brasil"}
+        self.assertEqual({k: v for k, v in real(c, row).items() if k != "district"}, {k: v for k, v in real(c, row).items() if k != "district"})
 
     def test_the_fame_brings_people_by_itself(self):
         """DEV-20261216-SL-79: renome 90 e nenhuma visita em 237 turnos da klein. O tick tira, e quem vem nasce devido."""
