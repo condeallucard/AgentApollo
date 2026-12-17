@@ -9,7 +9,7 @@
    "id": "fila_01_quarta_operacao_jeju",
    "type": "queue_event",
    "name": "A 4ª operação de Jeju",
-   "summary": "As Associações da Coreia e do Japão tentam retomar Jeju com os rank S (Choi, Ma, Baek, Cha, Lim, Min; Goto e os japoneses). Na obra, o Rei Formiga mata Goto e Min e o Jinwoo resolve; aqui, quem morre e quem vence sai do oráculo pelo poder dos presentes.",
+   "summary": "As Associações da Coreia e do Japão tentam retomar Jeju com os rank S (Choi, Ma, Baek, Cha, Lim, Min; Goto e os japoneses). Na obra, o Rei Formiga mata Goto e Min e o Jinwoo resolve; aqui, quem vai, quem morre e quem vence sai do engine coalition.",
    "year": 0,
    "order": 1,
    "interval": {
@@ -50,7 +50,7 @@
    ],
    "confidence": "project",
    "resolvido_pelo_jinwoo": true,
-   "oracle": "o desfecho sai do oráculo com a probabilidade fixada antes pelo poder dos presentes (rank e faixa de quem está lá; AGENTS §8); o PC pode entrar e mudar (T-040)"
+   "oracle": "o desfecho sai do engine coalition (rules/coalition.json#queue: quem o Go Gunhee juntou nos 30 dias antes, a força e as baixas), sem oráculo; com o PC na raide, joga-se na mesa (T-040)"
   },
   {
    "id": "fila_02_sinal_de_rakan",

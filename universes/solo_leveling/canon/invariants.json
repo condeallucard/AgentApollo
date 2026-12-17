@@ -21,7 +21,7 @@
    "id": "SL-CAN-02",
    "type": "invariant",
    "name": "O RANK É FIXO NO DESPERTAR",
-   "summary": "O caçador é medido E–S pela Associação ao despertar e não cresce depois; as exceções são o Sistema (o Jogador) e o redespertar. Acima do S, o patamar não oficial do Nível Nacional. O rank público pode não bater com o poder real. PROTEGE: rules/guild.json#reevaluation.",
+   "summary": "O caçador é medido E–S pela Associação ao despertar e não cresce depois; as exceções são o Sistema (o Jogador) e o redespertar. O S é o teto da medida; Nível Nacional é o título dos poucos S cuja força muda uma nação, não um rank acima, e não existe portal desse nível (autor 2026-12-17). O rank público pode não bater com o poder real. PROTEGE: rules/guild.json#reevaluation.",
    "facts": [],
    "confidence": "project",
    "source": [
@@ -120,7 +120,7 @@
    "id": "SL-CAN-11",
    "type": "invariant",
    "name": "A ASSOCIAÇÃO MEDE E ADMINISTRA",
-   "summary": "A Associação de Caçadores certifica e mede caçadores e portais, vende os direitos dos portais C–A, monta a raide do S em coalizão (o direito do S é dela; decisão do autor 2026-12-10) e fecha os E e D com independentes e contratados, e investiga crime de caçador; a guilda paga 10% de imposto na venda porque se mobiliza quando ela chama. PROTEGE: rules/portals.json#auction, rules/portals.json#mobilization.",
+   "summary": "A Associação de Caçadores certifica e mede caçadores e portais, vende os direitos dos portais C–A, junta os rank S do país e de fora contra o portal S, que é calamidade internacional e pede uns 16 (o direito do S é dela; decisões do autor 2026-12-10 e 2026-12-17: rules/coalition.json) e fecha os E e D com independentes e contratados, e investiga crime de caçador; a guilda paga 10% de imposto na venda porque se mobiliza quando ela chama. PROTEGE: rules/portals.json#auction, rules/portals.json#mobilization.",
    "facts": [],
    "confidence": "obra",
    "source": [

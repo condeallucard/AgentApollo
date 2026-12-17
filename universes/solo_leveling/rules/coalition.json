@@ -1,0 +1,113 @@
+{
+  "source": "decisões do autor 2026-12-17 (pop-ups da leva 325): 'Vontade própria, e um puxa o outro'; 'Pode, quando a força é apertada'; 'A data fica, e a equipe se monta até lá'; 'esse é o nível real de um portal S'; 'fechar um rank S é fechar uma calamidade internacional'. Obra: o Kamish pediu mais de cem rank S e sobraram cinco (solo-leveling.fandom.com/wiki/First_S-Rank_Gate); a 4ª de Jeju levou 6 coreanos e 10 japoneses (solo-leveling.fandom.com/wiki/Chapter_96 e o grupo da raide) e só acabou com o Jinwoo; Tóquio juntou 16 (solo-leveling.fandom.com/wiki/Tokyo_S-Rank_Gate); quase todo país tem menos de dez S (gamerant.com)",
+  "provisional": true,
+  "provisional_why": "a obra dá o tamanho das equipes e quem foi; a chance de cada um, o cachê e a conta do resultado são rpg_adaptation, para rever depois de uma mesa",
+  "rule": "portal S é calamidade internacional: pede uns 16 rank S, e nenhum país comum tem isso em casa. Quem junta é o presidente da Associação: ele liga para cada um pelo nome, cada um decide pela própria vontade, quem aceita puxa mais um, e o que falta vem de fora, com cachê. O engine roda isso dia a dia na virada e grava em world/coalition.json; o Mestre narra quem disse o quê e nunca rola oráculo para saber se a raide lota nem quem vence. Em cena, cada um age pelo papel NPC, sabendo o que já respondeu",
+  "never": "rank S que vai por obrigação; ajuda de fora como resgate do PC; raide que parte sem aviso um dia antes; morte escolhida pelo Mestre (o engine rola); portal de nível acima do S (não existe: o teto da medida é S)",
+  "by_hand": "world/coalition.json só muda pelo tick e pelo engine coalition",
+  "home": "loc_coreia",
+  "caller": "char_go_gunhee",
+  "caller_label": "o Go Gunhee",
+  "band": "global",
+  "portal": {
+    "recurring": "s_coreia",
+    "place": "loc_portal_{id}",
+    "rank": "S",
+    "need": 16,
+    "calls_per_day": 3,
+    "last_day": 6,
+    "min_to_go": 10,
+    "label": "portal S"
+  },
+  "queue": {
+    "fila_01_quarta_operacao_jeju": {
+      "need": 24,
+      "opens_before": 30,
+      "every": 3,
+      "label": "a 4ª operação de Jeju",
+      "mark": "jeju",
+      "where": "loc_jeju",
+      "why": "três operações já falharam, e a da obra levou 16 e só acabou com o Jinwoo"
+    }
+  },
+  "weight": {"A": 0.25, "S": 1, "NAC": 4, "rule": "a força é a soma de quem vai: rank A vale um quarto, rank S vale um, quem está no topo do S vale quatro (provisional: a obra diz que o melhor S vale por um exército, sem número)"},
+  "chance": {
+    "per_accepted": 4,
+    "accepted_max": 28,
+    "pulled": 25,
+    "pc": 20,
+    "pc_title": 40,
+    "approval_div": 2,
+    "tired_days": 10,
+    "tired": 25,
+    "again": 15,
+    "min": 3,
+    "max": 95,
+    "rule": "a chance de cada um: a vontade dele (base), +4 por nome que já aceitou (até +28), +25 se quem o puxa aceitou, +20 se o PC vai junto (+40 com o título), e metade do que a aprovação da Associação passa de 50. Quem voltou de uma raide há menos de 10 dias tem −25. Quem recusou só ouve de novo quando o grupo cresceu, e cada recusa tira 15"
+  },
+  "result": {
+    "base": 65,
+    "min": 5,
+    "max": 95,
+    "safe": 1.25,
+    "rehearsed": 2,
+    "dies_tight": 10,
+    "dies_lost": 40,
+    "hurt": 25,
+    "hurt_days": 10,
+    "rule": "a chance de fechar é 65% × (força ÷ o que pede)²; o ensaio da Associação tira 2 do que pede. Com folga (1,25 vez ou mais) todos voltam, alguns feridos; no aperto, cada um tem 10% de morrer; na derrota, 40%, e o portal rompe. Morreu, morreu de verdade"
+  },
+  "roster": [
+    {"id": "char_choi_jongin", "house": "Guilda dos Caçadores", "base": 55, "pulls": ["char_cha_haein"], "yes": "a guilda número um não assiste pela televisão", "no": "não põe a guilda inteira num portal sem plano e sem curandeiro"},
+    {"id": "char_baek_yoonho", "house": "Tigre Branco", "base": 60, "pulls": ["char_min_byunggyu", "char_ma_dongwook"], "yes": "deve isso a quem ficou em Jeju", "no": "ainda escuta a 3ª operação de Jeju e não leva os dele sem gente bastante"},
+    {"id": "char_cha_haein", "house": "Guilda dos Caçadores", "base": 50, "pulls": [], "yes": "pegou a espada antes de a ligação acabar", "no": "o mestre da guilda pediu para esperar, e ela obedeceu contrariada"},
+    {"id": "char_ma_dongwook", "house": "Fama", "base": 50, "pulls": ["char_lim_taegyu"], "yes": "alguém tem que ficar na frente", "no": "é o único tanque, e sem segundo tanque ele não entra"},
+    {"id": "char_lim_taegyu", "house": "Reapers", "base": 40, "pulls": [], "yes": "vai se o contrato sair por escrito", "no": "achou pouca gente para muito monstro e disse isso na cara"},
+    {"id": "char_min_byunggyu", "house": "", "base": 15, "pulls": ["char_baek_yoonho"], "yes": "largou a caça, e mesmo assim não deixa os amigos irem sem curandeiro", "no": "largou a caça quando viu o Lee Eun-seok morrer, e não volta por um telefonema"}
+  ],
+  "abroad": [
+    {"id": "japao", "country": "loc_japao", "name": "a Associação do Japão, com o Goto Ryuji", "count": "1d4+4", "base": 50, "queue_base": 90, "queue_count": 10, "fee": 4000000000, "yes": "manda gente, e quer o crédito na foto", "no": "diz que os dele ficam no Japão enquanto houver portal aberto lá", "agenda": "o Goto quer a Coreia sem rank S e devendo favor: em Jeju o plano dele era largar os coreanos na ilha (gamerant.com, leitura de fã); o Mestre sabe, ninguém em cena sabe"},
+    {"id": "scavenger", "country": "loc_eua", "name": "a guilda Scavenger, dos EUA", "count": "1d4+1", "base": 50, "fee": 10000000000, "yes": "manda um time por contrato, com advogado junto", "no": "pede adiantado um preço que ninguém paga"},
+    {"id": "china", "country": "loc_china", "name": "a Associação da China", "count": "1d3", "base": 25, "fee": 8000000000, "yes": "cede gente porque o portal fica perto da costa dela", "no": "não cede os seus, e o Estado de lá concorda"},
+    {"id": "orlov", "country": "loc_russia", "name": "o Yuri Orlov, da Rússia", "count": 1, "base": 65, "fee": 14000000000, "yes": "vem pela diária e quer câmera", "no": "já vendeu a semana para outro país"},
+    {"id": "richter", "country": "loc_alemanha", "name": "a guilda Richter, da Alemanha", "count": "1d3", "base": 45, "fee": 7000000000, "yes": "manda gente quieta, que chega com o mapa estudado", "no": "pediu o plano por escrito e não gostou do que leu"},
+    {"id": "brasil", "country": "loc_brasil", "name": "a Associação do Brasil", "count": "1d2", "base": 45, "fee": 5000000000, "yes": "manda gente e faz festa no aeroporto", "no": "tem portal demais em casa e pede desculpa"}
+  ],
+  "abroad_rule": "o convite para fora começa no 2º dia; o cachê é por cabeça, sai do caixa da Associação e, faltando, do Estado; sem dinheiro, ninguém vem. Com o PC na raide, o renome dele no país soma um quinto na chance",
+  "world": {
+    "recurring": "s_mundo",
+    "sos_day": 2,
+    "end_day": 6,
+    "sos_below": 60,
+    "sos_renome": 40,
+    "crisis": -2,
+    "countries": [
+      {"id": "loc_india", "pop": 1451, "holds": 70},
+      {"id": "loc_china", "pop": 1419, "holds": 85},
+      {"id": "loc_eua", "pop": 345, "holds": 90},
+      {"id": "loc_indonesia", "pop": 283, "holds": 30},
+      {"id": "loc_paquistao", "pop": 251, "holds": 25},
+      {"id": "loc_nigeria", "pop": 233, "holds": 25},
+      {"id": "loc_brasil", "pop": 212, "holds": 45},
+      {"id": "loc_russia", "pop": 145, "holds": 60},
+      {"id": "loc_mexico", "pop": 131, "holds": 35},
+      {"id": "loc_japao", "pop": 124, "holds": 55},
+      {"id": "loc_alemanha", "pop": 84, "holds": 50}
+    ],
+    "rule": "um portal S abre em algum país a cada 5 a 9 dias, sorteado pela população. holds é a chance de o país dar conta, com a ajuda que ele arruma. Quem tem menos de 60 pede ajuda ao mundo no 2º dia; o pedido chega ao PC se ele é conhecido lá ou no mundo, como convite, nunca cobrança. Sem o PC, o resultado sai no 6º dia: fechou, ou rompeu e a economia de lá cai"
+  },
+  "title": {
+    "label": "Nível Nacional",
+    "what": "título dos melhores rank S, de quem sozinho pesa como o exército de um país. Não é rank da Associação nem nível de portal. Nasceu com os cinco que sobraram do Kamish: Thomas Andre, Christopher Reed, Liu Zhigang, Siddharth Bachchan e um quinto. Na obra ninguém mais o recebeu até o Jinwoo",
+    "feats": ["s_sozinho", "s_com_outros", "jeju", "ruptura_s", "monarca", "salvou_pais"],
+    "needs": 3,
+    "every": 2,
+    "base": 30,
+    "renome_div": 2,
+    "asks": ["loc_eua", "loc_china", "loc_japao", "loc_india", "loc_alemanha", "loc_russia"],
+    "rule": "um feito de nação do PC abre o debate. A cada 2 dias um país se pronuncia, pela chance 30 + metade do renome dele lá (ou no mundo, o maior). Vale quando três reconhecem, e um deles é o país do feito ou o de origem dele. Quem negou pode mudar de ideia na volta seguinte",
+    "yes": "reconhece",
+    "no": "ainda não reconhece",
+    "gives": "autoridade de país: trata direto com presidente e ministro, entra em portal de qualquer país sem licença, e na coalizão a presença dele puxa o dobro; a palavra dele em votação também dobra. Não dá atributo nem poder, e não faz dele vaso de ninguém"
+  }
+}

@@ -28,7 +28,7 @@ from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from . import external
 from .validate import mold_issues, seal_issue, stage_state_seal, technique_issues, turn_seal, validate_campaign
-from . import civic, company, fame, group, house, opt_in, portals, shop
+from . import civic, coalition, company, fame, group, house, opt_in, portals, shop
 from .world import compute_tick, contest_issue, recovery_due, rested, scene_city, scheduled_tick, theme_canon, theme_carriers, theme_fact_echo, theme_holders
 from .apply_base import DEFAULT_SCENE, _reasons_for, turn_rel
 from .apply_domain import (_check_fame_and_devotion, _check_fame_audience, _check_fame_due, _check_feat_marked, _check_laws, _check_population, _check_quest_card, _check_quest_scale,
@@ -294,6 +294,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     opt_in.check_crits(c, turn, rep)
     group.check(c, turn, rep)
     house.check(c, turn, rep)  # o caixa, o programa e o convite da casa do PC (rules/company.json#cash)
+    coalition.check(c, turn, rep)  # o PC diante da raide do topo (rules/coalition.json)
     civic.check(c, turn, rep)  # a palavra do PC na lei e o contrato do governo (rules/civic.json)
     fame.check(c, turn, rep)  # o marco: o feito que ninguém tinha feito (rules/social.json#fame.marks)
     company.check_cycles(c, turn, rep)  # o ciclo da empresa do PC (rules/company.json#cycle)

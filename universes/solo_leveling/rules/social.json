@@ -115,22 +115,26 @@
     "steps_rule": "o NPC sem laço com o PC parte do que o degrau e a reputação dizem: já sabe quem é ele, e o que acha vem dos epítetos e da relation. O que ele faz com isso é dele (papel NPC), sem cota; no dado social vale o atributo, nunca a fama",
     "marks": {
       "source": "achado DEV-20261216-SL-88 (klein_orleans T000244: fechar sozinho um portal S pagava o mesmo que um vídeo viral); decisão do autor 2026-12-17 ('Marco mundial, +40'). Na obra só o Jinwoo fecha S sozinho, e Jeju muda a posição da Coreia no mundo",
-      "rule": "marco é o feito que ninguém tinha feito, à vista do mundo. Cada tipo paga uma vez na campanha: engine fame <c> --marco <id> --onde <loc> --porque \"<o que o mundo viu>\" --turn T, no turno em que o mundo fica sabendo. A notícia do mesmo feito que chegar depois já está paga: a operação cita o K#### com o valor de hoje (ou entra em --fatos)",
+      "rule": "marco é o feito que ninguém tinha feito, à vista do mundo. Cada tipo paga uma vez na campanha, salvo os de #marks.repeat: engine fame <c> --marco <id> --onde <loc> --porque \"<o que o mundo viu>\" --turn T, no turno em que o mundo fica sabendo. A notícia do mesmo feito que chegar depois já está paga: a operação cita o K#### com o valor de hoje (ou entra em --fatos)",
       "kinds": {
         "s_sozinho": "fechou sozinho um portal S",
         "jeju": "retomou a Ilha Jeju",
         "ruptura_s": "conteve sozinho uma ruptura S",
         "monarca": "venceu em público um Monarca ou um Governante",
         "salvou_pais": "salvou outro país que já estava perdido",
+        "s_de_novo": "fechou sozinho mais um portal S",
+        "s_com_outros": "fechou um portal S com outros caçadores, na frente da raide",
         "outro": "outro feito que ninguém no mundo tinha feito, com o porquê"
       },
+      "repeat": {"s_de_novo": {"renome": 20, "echoes": 1}, "s_com_outros": {"renome": 25, "echoes": 2}},
+      "repeat_rule": "fechar portal S é encerrar uma calamidade internacional, e o mundo sente toda vez (autor 2026-12-17): estes dois pagam de novo, uma vez por portal, o valor de #marks.repeat no mundo e no país. O primeiro sozinho é o s_sozinho; os seguintes, s_de_novo",
       "where": "loc_mundo",
       "renome": 40,
       "country_rule": "o país do feito vai a 100 de renome; o mundo sobe o renome acima. A reputação muda pelo que ele fez com a vitória, pela notícia",
       "echoes": 3,
       "grace_days": 2,
       "echo_how": "alguém de um país (um país diferente em cada reação, e ao menos uma de fora do país do feito) faz ao PC uma oferta, um convite ou uma homenagem, por motivo próprio: associação, governo, guilda, um caçador de Nível Nacional, o debate sobre o título dele. Sempre oferta, nunca cobrança nem ameaça; chega pela equipe, pelo celular ou em pessoa, e ele aceita, recusa ou deixa para depois",
-      "closed_portal": {"rank": "S", "id": "s_sozinho", "how": "O PC o fechou sozinho (as sombras dele contam como ele): engine fame <c> --marco s_sozinho. Com outros caçadores, ou sem o PC: o reason do fechamento leva sem_marco:<quem fechou>"}
+      "closed_portal": {"rank": "S", "id": "s_sozinho", "how": "todo portal S que o PC fecha é marco, no turno em que fecha: engine fame <c> --marco s_sozinho (o primeiro sozinho; as sombras dele contam como ele), s_de_novo (os outros) ou s_com_outros (com outros caçadores). Sem o PC: o reason do fechamento leva sem_marco:<quem fechou>"}
     },
     "gain": {
       "by_band": {"bairro": "dezenas", "cidade": "centenas", "nacional": "regiao", "global": "regiao"},
@@ -220,12 +224,12 @@
     },
     "scopes": "local: o canal do país onde o PC está passa o fato cuja faixa cobre o lugar dele; abroad: o noticiário nacional do país do canal (a origem do fato está nele), visto por quem está fora dele; world: o fato global, em qualquer lugar. O que nenhum canal passa e é de quem tem vínculo com o PC chega pelo celular (opt_in.tied)",
     "rule": "a imprensa pauta pelo tamanho do fato, nunca inventa pauta: o fato do portador _public com faixa igual ou acima de from_band do canal está na pauta dele, e o canal diz só o que o fato diz (sem saber o que o fato não diz). A pauta não grava fato novo: é a apresentação do que o _public já tem; o que vem depois (entrevista, convite, oferta) é decisão de NPC (interview, contract_offers)",
-    "count": "na campanha de 23 dias: o Rank S novo e a ruptura de portal S são os fatos que chegam a nacional sem fama; com 3 a 4 portais S na Coreia por campanha (SL-RASCUNHO S20, 2ª rodada), o telejornal fala de portal S 3 a 4 vezes, e do PC só quando o fato dele chega a nacional",
+    "count": "na campanha de 23 dias: o Rank S novo e a ruptura de portal S são os fatos que chegam a nacional sem fama; com 1 ou 2 portais S na Coreia e uns 3 no mundo por campanha (rules/world.json#recurring), o telejornal fala de portal S umas 5 vezes, e do PC só quando o fato dele chega a nacional",
     "trending": {"from_band": "cidade", "days": 2, "top": 3, "source": "autor, 01/12 (a hashtag subindo, comentário, curtida, compartilhamento)", "rule": "em alta é o fato que chegou ao PC com faixa cidade ou maior nos últimos days dias, a maior faixa primeiro: o viral (o 6 do dado) sobe a faixa e por isso sobe aqui. A hashtag é o assunto do fato em poucas palavras; os números saem da faixa (narration.json#feed.numbers). É a mesma faixa que paga a fama (fame.gain.by_band): o em alta não move fama de novo"},
     "world_news": {
       "source": "autor, 01/12 (klein_orleans T000005 e T000006: a TV só falava de Jeju porque o mundo não virava notícia)",
       "rule": "o fato do mundo que tem público vira notícia na hora em que o World o grava: o portal S na Coreia, a ruptura, a raide de guilda grande, o leilão de direitos, o caçador novo de rank alto, e o que a fila do cânone já anuncia (a 4ª operação de Jeju em preparação: a Associação, rank S), nunca o que ela ainda guarda (a morte que ninguém sabe). Pelo engine reach --turn, com poster a facção que anuncia (org_associacao, a guilda) e o rank do fato; o item vai ao portador _public com about = quem o fato nomeia (o PC só se ele está no fato). É a pauta da TV e do feed: a grade mostra isto, nunca fato inventado",
-      "count": "na régua de 23 dias: 3 a 4 portais S (S, +2: nacional) e ~7 rupturas em Seul (E–A: bairro ou cidade); o telejornal nacional tem um portal S novo a cada 5–7 dias, e o portal de notícias da cidade uma ruptura a cada ~3"
+      "count": "na régua de 23 dias: 1 ou 2 portais S na Coreia e uns 3 no mundo (notícia global: rules/coalition.json) e ~7 rupturas em Seul (E–A: bairro ou cidade); o telejornal nacional tem um portal S novo a cada 10–20 dias na Coreia, e o portal de notícias da cidade uma ruptura a cada ~3"
     }
   },
   "interview": {

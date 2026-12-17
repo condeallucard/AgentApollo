@@ -193,11 +193,11 @@ def cmd_turn_new(args) -> int:
         if cast := lookup.canon_cast_line(c, f"{args.input or ''} · {here}", before):
             text += "\n" + cast
     if not offstage:
-        from . import civic, company, fame, night, shop
+        from . import civic, coalition, company, fame, night, shop
         from .opt_in import daily_post_line, homeland_line, interview_due, interview_line
 
         text += "".join("\n" + interview_line(d) for d in interview_due(c))
-        for line in filter(None, (daily_post_line(c), homeland_line(c), fame.turn_line(c), company.turn_line(c), civic.turn_line(c), night.turn_line(c), shop.turn_line(c),
+        for line in filter(None, (daily_post_line(c), homeland_line(c), fame.turn_line(c), company.turn_line(c), civic.turn_line(c), coalition.turn_line(c), night.turn_line(c), shop.turn_line(c),
                                   shop.sale_line(c, args.input or ""))):
             text += "\n" + line
     if offstage:  # o 📎 fica: o ajuste pode tocar o material da mesa
@@ -711,6 +711,21 @@ def cmd_civic(args) -> int:
     if len(moves) > 1 or not args.turn:
         raise EngineError("BAD_ARGS", "uma decisão por vez, com --turn T")
     got = civic.run_move(c, {"move": moves[0], "value": getattr(args, moves[0]), "text": args.texto, "test": args.teste, "trump": args.trunfo}, args.turn)
+    return _out(args, True, got, "\n".join(got["lines"]))
+
+
+def cmd_coalition(args) -> int:
+    from . import coalition
+
+    c = Campaign.open(args.campaign)
+    moves = [m for m in ("entrar", "mandar", "convencer") if getattr(args, m)]
+    if not moves:
+        return _out(args, True, coalition.state(c), coalition.text(c))
+    if len(moves) > 1 or not args.turn or not args.raide:
+        raise EngineError("BAD_ARGS", "uma decisão por vez, com --raide <id> e --turn T")
+    who = getattr(args, moves[0])
+    got = coalition.run_move(c, {"raid": args.raide, "move": moves[0], "who": who if isinstance(who, str) else None, "text": args.texto, "test": args.teste},
+                             args.turn)
     return _out(args, True, got, "\n".join(got["lines"]))
 
 
@@ -1325,6 +1340,15 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--texto", help="o que o PC fez, numa frase")
     sp.add_argument("--teste", metavar="rN", help="o teste do turno com quem vota")
     sp.add_argument("--trunfo", metavar="ID", help="gasta um trunfo na votação")
+    sp.add_argument("--turn")
+    sp = add("coalition", cmd_coalition, "a raide contra portal S e Jeju: quem vai, quem recusou, a chance, e o título (rules/coalition.json)")
+    sp.add_argument("campaign")
+    sp.add_argument("--raide", metavar="ID", help="o id que o engine coalition <c> mostra")
+    sp.add_argument("--entrar", action="store_true", help="o PC vai junto: a raide se joga na mesa no dia da partida")
+    sp.add_argument("--mandar", metavar="FICHA", help="manda uma tropa do PC ou alguém da casa dele")
+    sp.add_argument("--convencer", metavar="QUEM", help="o PC fala com quem ainda não vai (--texto e --teste)")
+    sp.add_argument("--texto", help="o que o PC disse, numa frase")
+    sp.add_argument("--teste", metavar="rN", help="o teste de perícia do turno")
     sp.add_argument("--turn")
     sp = add("group", cmd_group, "donos, frentes e a economia dos países; cada opção grava um negócio (rules/company.json#group)")
     sp.add_argument("campaign")

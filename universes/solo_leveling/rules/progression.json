@@ -40,7 +40,7 @@
     "menor": ["habilidade nova de rank baixo", "+1 atributo por treino focado"],
     "medio": ["habilidade sobe de rank", "raide do rank seguinte limpa", "sombra promovida (rules/system.json#shadows.promotion)"],
     "maior": ["Job Change (rules/system.json#class)", "reavaliação da Associação com rank novo", "raide S limpa"],
-    "supremo": ["Nível Nacional", "derrotar Monarca ou Governante", "peça do jogo dos Monarcas"],
+    "supremo": ["reconhecido como Nível Nacional (rules/coalition.json#title)", "derrotar Monarca ou Governante", "peça do jogo dos Monarcas"],
     "validation": "'matei 50 formigas' não é marco; 'limpei sozinho o portal A que a guilda não lotou' é"
   },
   "life_phases": {

@@ -25,7 +25,8 @@
   "morte": "[\\\"']dead[\\\"']",
   "rumor": "rumor",
   "vida da empresa": "\\bfirm\\.\\w|[\\\"']followers[\\\"']|[\\\"']public[\\\"']",
-  "governo": "\\bcivic\\.\\w|[\\\"']offices[\\\"']|[\\\"']bill[\\\"']"
+  "governo": "\\bcivic\\.\\w|[\\\"']offices[\\\"']|[\\\"']bill[\\\"']",
+  "coalizão": "\\bcoalition\\.\\w|[\\\"']raids[\\\"']"
  },
  "islands": [
   "língua"

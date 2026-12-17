@@ -718,6 +718,105 @@ class SlTableTest(SandboxCase):
         with mock.patch.object(type(c.universe), "optional_rules", return_value={}):  # o universo sem a regra não tem governo
             self.assertEqual((civic.tick(c, 999, ws, [], []), civic.lever(c, "loc_coreia", "works"), civic.turn_line(c)), ([], 0, None))
 
+    def test_the_coalition_gathers_itself(self):
+        """Autor 2026-12-17 ('Jeju é tudo ele que faz, a articulação com as guildas, as guildas chamando outros S'; 'o Kamish foram 5 que
+        sobraram'): o Mestre dizia que um portal S pede cinco S. Pede 16, cada um decide, um puxa o outro, e o dado do engine fecha."""
+        from unittest import mock
+
+        from engine import civic, coalition, fame
+        from engine.errors import EngineError, Report
+
+        c = self._house(task=None, job="marketing")
+        rule, today = coalition.rules(c), c.today()
+        self.assertEqual((rule["portal"]["need"], c.universe.rules("world")["recurring"][0]["every"]), (16, "1d11+9"))
+        c.write_now("world/fame.json", {"regions": {"loc_coreia": {"renome": 80}, "loc_mundo": {"renome": 60}}})
+        c.write_now("entities/characters/npc_ma.json", {"id": "npc_ma", "kind": "npc", "name": "Ma", "canon_ref": "char_ma_dongwook", "status": "alive",
+                                                        "location": "loc_seul", "stats": {"hp": {"current": 300, "max": 300}}})
+        c = Campaign.open("sonda")
+        ws = {"scheduled": [{"id": "SCH_s_coreia_1", "day": today, "status": "done", "recurring": "s_coreia"},
+                            {"id": "SCH_s_mundo_1", "day": today, "status": "done", "recurring": "s_mundo"},
+                            {"id": "SCHJ", "day": today + 3, "status": "pending", "canon_queue": "fila_01_quarta_operacao_jeju"}]}
+        low = mock.patch("engine.coalition.seeded", lambda *a: lambda n: n if "world-gate" in a else 1)  # tudo no 1: todos aceitam e a raide vence
+        with low:
+            events, report = [], []
+            news = coalition.tick(c, today, ws, events, report)
+            self.assertEqual(len(news), 3)  # o S da Coreia, o de fora e a lista de Jeju são notícia do mundo
+            raid = coalition.state(c)["raids"]["SCH_s_coreia_1"]
+            self.assertEqual((len(raid["yes"]), raid["abroad"]), (3, []))
+            self.assertTrue(any("chamado por Choi Jong-in" in x for x in report))
+            coalition.tick(c, today + 2, ws, events, report)
+            self.assertTrue({"COALIZAO_SCH_s_coreia_1_convite", "COALIZAO_SCH_s_mundo_1_socorro"} <= {s["id"] for s in ws["scheduled"]})
+            self.assertEqual(coalition.tick(c, today + 2, ws, events, report), [])  # o mesmo dia não roda duas vezes
+            coalition.tick(c, today + 6, ws, events, report)
+        data = coalition.state(c)
+        self.assertEqual([r["status"] for r in data["raids"].values()], ["fechada"] * 3)
+        self.assertEqual(coalition.ended(c, "loc_coreia"), [("SCH_s_coreia_1", "closed"), ("SCHJ", "closed")])
+        self.assertTrue(any(s["id"].endswith("_vespera") for s in ws["scheduled"]))  # ninguém parte sem o PC saber na véspera
+
+        raid = {**coalition._blank("o portal S", today, 16, kind="portal", loc="loc_x"), "yes": ["char_ma_dongwook", "char_cha_haein"]}
+        data.update(people={}, raids={"SCH_s_coreia_2": raid, "SCHJ": {**raid, "kind": "fila", "leaves": today + 30}})
+        rolls = iter([100, 1, 100])  # perdeu; o Ma morre; a Cha volta
+        coalition._resolve(c, data, raid, today, lambda n: next(rolls), 0, [])
+        self.assertEqual((raid["status"], raid["dead"], c.character("npc_ma")["status"]), ("rompida", ["Ma Dong-wook"], "dead"))
+        self.assertEqual(data["raids"]["SCHJ"]["yes"], ["char_cha_haein"])  # o morto sai da lista de Jeju
+        self.assertEqual(coalition.odds(c, {**raid, "need": 2}), 65)
+
+        # o PC: entra, convence uma vez, e ninguém mexe à mão
+        raid.update(status="aberta", yes=[], no={}, dead=[])
+        c.stage(coalition.FILE, data)
+        talk = {"raid": "SCH_s_coreia_2", "move": "convencer", "who": "char_cha_haein", "text": "eu fico na frente dela", "test": "r1"}
+        ops, _ = coalition.move_ops(c, talk, [{"id": "r1", "skill": "persuasao", "degree": "success"}])
+        self.assertEqual(ops[0]["value"], {"char_cha_haein": 30})
+        with self.assertRaises(EngineError):
+            coalition.move_ops(c, talk, [])
+        go = {"raid": "SCH_s_coreia_2", "move": "entrar"}
+        for turn, ok in (({"coalition_moves": [go], "state_changes": coalition.move_ops(c, go, [])[0]}, True),
+                         ({"state_changes": coalition.move_ops(c, go, [])[0]}, False)):
+            rep = Report()
+            coalition.check(c, turn, rep)
+            self.assertEqual(rep.ok, ok)
+        c.stage("entities/characters/tropa_x.json", {"id": "tropa_x", "kind": "npc", "name": "Tropa", "monster": {"guild_rank": "S"},
+                                                     "troop": {"owner": c.meta["player_character"], "reserve": 5}})
+        ops, _ = coalition.move_ops(c, {**go, "move": "mandar", "who": "tropa_x"}, [])
+        self.assertEqual(ops[0]["value"][0]["force"], 5)
+        with self.assertRaises(EngineError):
+            coalition.move_ops(c, {**go, "move": "mandar", "who": "npc_ma"}, [])  # não é dele
+        raid.update(pc=True, leaves=today)
+        self.assertEqual(coalition._day(c, data, raid, "SCH_s_coreia_2", today, ws, {}, [], []), "a raide parte hoje")
+        self.assertEqual(raid["status"], "na mesa")  # com ele, quem rola é a mesa
+
+        # o título: só depois do feito, três países, um deles dele
+        c.discard()
+        c.write_now("world/fame.json", {"regions": {"loc_coreia": {"renome": 80}}, "marks": [{"id": "s_sozinho", "day": today, "where": "loc_coreia"}]})
+        c = Campaign.open("sonda")
+        with low:
+            for n in range(8):
+                coalition.tick(c, today + n, {"scheduled": []}, [], [])
+        title = coalition.state(c)["title"]
+        self.assertEqual((len(title["yes"]), title["yes"][0], title["since"]), (3, "loc_coreia", today + 5))
+        self.assertTrue(coalition.has_title(c))
+        for who, ok in (("loc_coreia", True), ("loc_china", False)):  # a Associação diz não ao ministro onde tem autonomia
+            move = next(m for m in civic.rules(c)["moves"]["associacao"] if m["id"] == "recusa")
+            free = civic.rules(c)["offices"]["associacao"]["autonomy"]
+            self.assertEqual(civic._holds(move["when"], {"pressed": 1, "autonomy": free.get(who, free["default"])}), ok)
+
+        # fechar outro portal S também é marco, e cada portal paga uma vez
+        c.discard()
+        c.write_now("world/locations/loc_portal_s2.json", {"id": "loc_portal_s2", "name": "S2", "kind": "portal", "parent": "loc_seul", "rank_real": "S"})
+        c = Campaign.open("sonda")
+        shut = {"op": "set", "file": "world/locations/loc_portal_s2.json", "path": "closed", "value": True, "reason": "fechou"}
+        rep = Report()
+        fame.check(c, {"state_changes": [shut]}, rep)
+        self.assertIn("MARK_MISSING", [e["code"] for e in rep.errors])
+        again = {"id": "s_de_novo", "place": "loc_portal_s2", "why": "entrou só e fechou mais um portal S"}
+        ops, _ = fame.mark_ops(c, again)
+        self.assertEqual(next(o for o in ops if o["path"] == "regions.loc_mundo")["value"]["renome"], 20)
+        c.write_now("world/fame.json", {"regions": {}, "marks": [{"id": "s_de_novo@loc_portal_s2", "where": "loc_portal_s2"}]})
+        with self.assertRaises(EngineError):
+            fame.mark_ops(Campaign.open("sonda"), again)
+        with mock.patch.object(type(c.universe), "optional_rules", return_value={}):
+            self.assertEqual((coalition.tick(c, 999, ws, [], []), coalition.turn_line(c)), ([], None))
+
     def test_the_house_has_a_life_of_its_own(self):
         """Autor 2026-12-17 ('a fama da empresa e do Klein é a mesma? Viu onde que o sistema é raso?'): a campanha da casa subia o
         renome do PC. Cada empresa tem nome, seguidores e caixa; um quarto passa entre a casa e o dono, sem eco."""

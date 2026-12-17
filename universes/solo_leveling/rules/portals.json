@@ -394,85 +394,15 @@
   },
   "s_korea": {
     "source": "SL-RASCUNHO S20, 2ª rodada (T-012, autor 29/11); portal S = estado de emergência, evacuação se preciso (tvtropes.org, fictionhorizon.com); Jeju (S rompido anos antes, fictionhorizon.com)",
-    "rule": "o engine agenda o S (rules/world.json#recurring s_coreia) e, no dia, o World cria o lugar (place, where.korea) com o relógio de 7 dias. Se a Associação lota a raide antes da ruptura é fato do mundo: o World consulta o oráculo uma vez, com a faixa que o engine civic escreve (rules/civic.json#raid_bands: equipes, aprovação e ensaio da Associação; a convocação aceita ou recusada pelas guildas move um degrau) e o --why; NÃO = ninguém entra e o portal rompe quando o relógio enche (catástrofe de fundo, consequência, nunca punição); SIM = a raide entra no prazo que o World agenda, e o resultado é dela (check pela ficha de quem lidera, ou oráculo se ninguém tem ficha). O direito do S é sempre da Associação (#auction.s_not_sold); quem ela chama e de onde: #mobilization.coalition",
-    "count_23_days": "3 a 4 na Coreia (1º em 1d7, depois a cada 1d3+4)"
+    "rule": "o engine agenda o S (rules/world.json#recurring s_coreia) e, no dia, o World só cria o lugar (place, where.korea) com o relógio de 7 dias. Portal S é calamidade internacional: pede uns 16 rank S, e a Coreia não os tem em casa. Quem junta a raide, quem aceita, quem vem de fora, o dia da partida, o resultado e as baixas saem sozinhos do engine (rules/coalition.json; engine coalition <c>), sem oráculo. A raide que não se junta não entra, e o portal rompe quando o relógio enche (consequência, nunca punição). O direito do S é sempre da Associação (#auction.s_not_sold)",
+    "count_23_days": "1 ou 2 na Coreia (1º em 1d11+9, depois a cada 1d11+9: 10 a 20 dias; autor 2026-12-17)"
   },
   "s_outside_korea": {
-    "source": "SL-RASCUNHO S20, 2ª rodada (T-012: 'fora da Coreia, pela população do país'); população: ONU, World Population Prospects 2024 (mundo ~8,2 bi; Índia ~1,45 bi; China ~1,41 bi; EUA ~345 mi; Coreia ~51,7 mi), os outros arredondados de memória, conferir",
-    "status": "não vai ao engine nesta leva: fica como texto para o World, com a recomendação",
-    "why_not_recurring": "proporcional à Coreia (1 a cada ~6 dias para 51,7 mi), o intervalo de cada país é 6 × 51,7 ÷ população dias: abaixo de 1 dia nos maiores (Índia 0,21; China 0,22; EUA 0,9), e o agendado recorrente não volta em menos de 1 dia; uma regra por país seriam dezenas de agendados disparando pendência ao World todo dia numa mesa que joga na Coreia",
-    "count": "fora da Coreia, ~26 S por dia no mundo, ~600 numa campanha de 23 dias",
-    "by_country": [
-      {
-        "country": "Índia",
-        "pop_mi": 1451,
-        "interval_days": 0.21,
-        "in_23_days": 108
-      },
-      {
-        "country": "China",
-        "pop_mi": 1419,
-        "interval_days": 0.22,
-        "in_23_days": 105
-      },
-      {
-        "country": "EUA",
-        "pop_mi": 345,
-        "interval_days": 0.9,
-        "in_23_days": 26
-      },
-      {
-        "country": "Indonésia",
-        "pop_mi": 283,
-        "interval_days": 1.1,
-        "in_23_days": 21
-      },
-      {
-        "country": "Paquistão",
-        "pop_mi": 251,
-        "interval_days": 1.24,
-        "in_23_days": 19
-      },
-      {
-        "country": "Nigéria",
-        "pop_mi": 233,
-        "interval_days": 1.33,
-        "in_23_days": 17
-      },
-      {
-        "country": "Brasil",
-        "pop_mi": 212,
-        "interval_days": 1.46,
-        "in_23_days": 16
-      },
-      {
-        "country": "Rússia",
-        "pop_mi": 145,
-        "interval_days": 2.14,
-        "in_23_days": 11
-      },
-      {
-        "country": "México",
-        "pop_mi": 131,
-        "interval_days": 2.37,
-        "in_23_days": 10
-      },
-      {
-        "country": "Japão",
-        "pop_mi": 124,
-        "interval_days": 2.5,
-        "in_23_days": 9
-      },
-      {
-        "country": "o resto do mundo",
-        "pop_mi": 3516,
-        "interval_days": 0.09,
-        "in_23_days": 261
-      }
-    ],
-    "world_until_decided": "o S de fora da Coreia só entra na mesa quando alguém com ficha o toca (notícia que o PC procura, NPC que viaja, guilda estrangeira): o World pergunta ao oráculo se há um S aberto naquele país agora, com a faixa pela linha do país (intervalo ≤ 1 dia: certo; 1–3 dias: provavel; acima: incerto) e cria o lugar pela regra place",
-    "recommendation": "se o autor quiser o fundo do mundo no celular, a forma que o engine já tem é uma segunda tabela diária (rules/world.json#daily_tables) 's_mundo' com count ~26 por dia e os pesos pela população de by_country, keep_days 7. Fica para o autor porque o número que a regra dele dá (~600 S no mundo por campanha, um por dia nos EUA) pesa a obra, onde o S é catástrofe nacional"
+    "source": "decisão do autor 2026-12-17 (pop-up da leva 325: '1 a cada 5 a 9 dias'), no lugar da conta proporcional que dava 26 por dia no mundo; na obra o S é catástrofe de país; população: ONU, World Population Prospects 2024",
+    "rule": "o engine agenda e sorteia o país (rules/world.json#recurring s_mundo; rules/coalition.json#world): abre, o país dá conta ou pede ajuda, e fecha ou rompe. O World só cria o lugar se o PC vai até lá, com o id que o aviso traz",
+    "count_23_days": "uns 3 no mundo todo, fora a Coreia"
   },
+
   "auction": {
     "rival": {
       "source": "decisões do autor 2026-12-16 (klein_orleans: 'me incomoda que toda dungeon tenha o mesmo drop', 'também não vejo os cristais de mana sendo retirados', 'a oferta de portais é baixa', 'ele me prende aos bairros'; pop-ups do tipo do portal e do leilão): 'Deixa assim' (quase sempre o mínimo: na klein, 1 disputa em 16 lotes); o medo dele é o Mestre encarecer o portal 'por pirraça'",
@@ -489,7 +419,7 @@
       "B",
       "A"
     ],
-    "s_not_sold": "o S não vai a leilão: o direito é sempre da Associação, que monta a raide em coalizão (#s_korea, #mobilization.coalition). Na obra nenhum caçador fecha um S sozinho, salvo o Jinwoo: o Kamish caiu diante de 5 S juntos e Jeju foi coalizão Coreia-Japão, com 8 S mortos (beebom.com, sportskeeda.com). Fonte: achado DEV-20261210-SL-64 (klein_orleans T000192: 11 B perguntados, 10 vendidos; o Mestre leu o SEL7 do dia como de ontem); decisão do autor 2026-12-10 (leva 297)",
+    "s_not_sold": "o S não vai a leilão: o direito é sempre da Associação, que monta a raide em coalizão (#s_korea, #mobilization.coalition). Na obra nenhum caçador fecha um S sozinho, salvo o Jinwoo: o Kamish matou mais de cem rank S e sobraram 5 (solo-leveling.fandom.com/wiki/First_S-Rank_Gate), e Jeju levou 16 de dois países, com 8 mortos. Fonte: achado DEV-20261210-SL-64 (klein_orleans T000192: 11 B perguntados, 10 vendidos; o Mestre leu o SEL7 do dia como de ontem); decisão do autor 2026-12-10 (leva 297)",
     "min_bid": "1/3 do saque esperado do rank aparente: rules/economy.json#raid_haul.by_rank.<rank_apparent> ÷ 3 (a Associação vende pelo que mediu)",
     "who_wins": "o preço do engine board leva (#rival): o Mestre não cria lance nem cobre o do PC. O lote que o PC não quis vai à guilda que o World disser, pelo território e pelo interesse dela. Duas guildas que querem o mesmo portal sem o PC presente: disputa marcada pelo npc_contest (rules/social.json#npc_contest). Nunca pelo oráculo ('alguma guilda cobre?' recusa: ORACLE_IS_RULE). O PC autônomo pode dar lance (Q4)",
     "owner_at_creation": "o portal do board que vira lugar: dono já decidido é fato do mundo; o World consulta o oráculo 'o direito já foi vendido?' só da linha de dias anteriores (provavel, pela idade que o engine board escreve: 'ontem', 'há N dias') e, se SIM, qual guilda pelo estado (território, interesse, bolsa); NÃO = rights_owner 'associacao', leilão aberto. O lote de hoje ('hoje' no board) não se pergunta: está aberto por regra, porque o lote fecha à meia-noite do primeiro lance (#close); quem o disputa é #who_wins (as guildas com ficha, papel NPC). Decisão do autor 2026-12-10 (leva 297; DEV-20261210-SL-64, klein T000192 descartado, T000193)",
@@ -530,26 +460,27 @@
     "origin": "só nasce de evento da tabela: o portal S da Coreia (SCH_s_coreia_<n>) ou a ruptura que ninguém fecha (SCH_ruptura_seul_<n>, CONSEQ_loc_portal_…_<dia>). Nunca da escolha do Mestre: a convocação cita o id do evento de origem",
     "origin_ids": [
       "SCH_s_coreia_",
+      "SCH_s_mundo_",
       "SCH_ruptura_seul_",
       "CONSEQ_loc_portal_"
     ],
     "form": "pedido no celular, como uma oferta de contrato (S15): quem pede, o portal, o prazo, o que paga",
     "to": "as guildas (as que pagam os 10%). Na calamidade tipo Jeju (o S que a Associação não lota, ou a ruptura S), também ao PC sem guilda: recrutar ou pedir ajuda, com a mesma recusa livre",
     "coalition": {
-      "source": "decisão do autor 2026-12-10 (leva 297: 'como as associações chamam as outras guildas para fazer como fizeram Jeju?'); Jeju: a Associação do Japão propôs a operação conjunta (ANIME S2 ep. 8; canon/world/places.json loc_jeju); o Scavenger manda caçadores a países que não fecham os próprios portais (sportskeeda.com); o Kamish caiu diante de 5 S (beebom.com); o Jinwoo foi sozinho à crise de Tóquio (MANHWA arco da crise do Japão)",
+      "source": "decisão do autor 2026-12-10 (leva 297: 'como as associações chamam as outras guildas para fazer como fizeram Jeju?'); Jeju: a Associação do Japão propôs a operação conjunta (ANIME S2 ep. 8; canon/world/places.json loc_jeju); o Scavenger manda caçadores a países que não fecham os próprios portais (sportskeeda.com); do Kamish sobraram 5 de mais de cem S (solo-leveling.fandom.com/wiki/First_S-Rank_Gate); o Jinwoo foi sozinho à crise de Tóquio (MANHWA arco da crise do Japão)",
       "applies_to": "o S da Coreia (#s_korea) e a ruptura S: a raide que a Associação monta, dona do direito",
       "steps": [
-        "1. a Associação chama as guildas coreanas (#to): cada uma manda ou não os S e A dela, pela vontade e pelo que tem livre (papel NPC: rpg-npc-act para quem tem ficha; quem não tem, um oráculo por guilda grande com --why)",
-        "2. sem gente bastante, a Associação pede ou aceita ajuda de fora: a Associação de um país vizinho (o Japão em Jeju) ou uma guilda estrangeira que despacha caçadores (o Scavenger). Se alguém de fora oferece é fato do mundo (oráculo com a faixa pelo estado: relação entre os países, o S aberto lá); quem vem age pela agenda dele (papel NPC), nunca como resgate",
-        "3. o oráculo do #s_korea ('a Associação lota a raide?') tira a faixa dessa contagem, com a âncora da obra: um S pede vários S juntos (o Kamish, 5); a coalizão de duas nações em Jeju ainda falhou três vezes",
-        "4. o PC pode pedir à Associação para entrar sozinho ou com o grupo dele; ela decide pelo que sabe dele (papel NPC; o Jinwoo foi sozinho a Tóquio)"
+        "1. o presidente da Associação liga para cada rank S pelo nome; cada um decide pela própria vontade, e quem aceita puxa mais um (rules/coalition.json#roster, #chance)",
+        "2. o que falta para 16 vem de fora, com cachê do caixa da Associação ou do Estado (rules/coalition.json#abroad); quem vem age pela agenda dele, nunca como resgate",
+        "3. com gente bastante, a raide parte no dia seguinte, e o engine rola o resultado e as baixas (rules/coalition.json#result)",
+        "4. o PC entra junto, manda gente, ajuda a convencer alguém ou fecha sozinho (engine coalition; sozinho, é só entrar: enquanto ele está lá dentro ninguém parte)"
       ],
       "haul": "o direito é da Associação, o saque não: o que se mata e se colhe (cristais, pedra de essência, núcleo, drop; rules/economy.json#raid_haul.roll) é de quem entrou e se divide em partes iguais (rules/economy.json#raid_split); quem entra sozinho fica com tudo. A Associação não tira parte. Decisão do autor 2026-12-10; provisional: a obra não diz",
       "haul_provisional": true,
-      "count_23_days": "3 a 4 S na Coreia (#s_korea), cada um com a sua chamada"
+      "count_23_days": "1 ou 2 S na Coreia (#s_korea), cada um com a sua chamada"
     },
     "refusal": "livre: sem multa, sem cassação, e os 10% de imposto ficam (rules/economy.json); muda só a opinião da Associação sobre quem recusou, como NPC (atitude e relação gravadas pelo papel NPC)",
-    "count_23_days": "~3 a 4 S na Coreia e as rupturas sem quem feche: poucas convocações por campanha"
+    "count_23_days": "1 ou 2 S na Coreia e as rupturas sem quem feche: poucas convocações por campanha"
   },
   "entry_routes": {
     "source": "DEV-20261203-SL-36 da klein (T000134: a fala do Go Gunhee deu só o leilão; K0684 certo, incompleto); NOVEL cap. 57 (os direitos altos quase todos reservados pelas guildas grandes, não todos); ANIME S1 ep. 5–6 e 10 (o contratado no grupo do Hwang Dongsuk; o Yoo Jinho compra o direito C e monta o grupo)",

@@ -16,7 +16,7 @@ import json
 import re
 
 from . import calendar as cal_mod
-from . import civic, opt_in
+from . import civic, coalition, opt_in
 from . import rules as R
 from .campaign import Campaign
 from .domain import fame_records
@@ -1364,6 +1364,9 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
         c.stage("threads.json", threads)
 
     # o que só o universo liga (opt_in, rules/world.json): o relógio do lugar e o agendado que volta
+    ws = c.load_copy("agent_state/world.json", {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []})
+    knowledge += coalition.tick(c, end_abs, ws, events, report, title=False)  # a raide que parte antes de o lugar romper
+    c.stage("agent_state/world.json", ws)
     opt_in.advance_place_clocks(c, end_abs, events, report, pending, consequences, _advance)
 
     # eventos agendados
@@ -1376,6 +1379,7 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
     for consequence in consequences:
         if not any(s.get("id") == consequence["id"] for s in ws.setdefault("scheduled", [])):
             ws["scheduled"].append(consequence)
+    knowledge += coalition.tick(c, end_abs, ws, events, report)  # o portal do topo que abriu hoje, e o título (rules/coalition.json)
     knowledge += civic.tick(c, end_abs, ws, events, report)  # o governo de cada país que a campanha tocou (rules/civic.json)
     ws["last_tick"] = {"day": end_abs, "minute": end_clock.get("minute", 0)}
     c.stage("agent_state/world.json", ws)

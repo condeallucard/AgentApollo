@@ -102,6 +102,12 @@ def facts_of(c: Campaign, country: str, rec: dict, day: int, ws: dict, rng) -> d
         out[kind] += 1
         if kind != "open":
             new.append(loc["id"])
+    from .coalition import ended
+
+    for sid, kind in ended(c, country):  # o que acabou sem virar lugar da campanha
+        if sid not in seen:
+            out[kind] += 1
+            new.append(sid)
     marks = [m["id"] for m in (c.load("world/fame.json", {}) or {}).get("marks") or [] if m["id"] not in seen and country_of(c, m.get("where")) == country]
     rec["seen"] += new + marks
     return {**out, "marks": len(marks)}
@@ -148,7 +154,7 @@ def _born(c: Campaign, country: str, fid: str | None, lines: list) -> dict:
         offices["associacao"]["faction"] = fid
         fac, boss = c.load_copy(f"entities/factions/{fid}.json"), rule["offices"]["associacao"]["leader"].get(country)
         if (fac.get("sovereignty") or {}).get("kind") == "soberana":
-            fac["sovereignty"] = {"kind": "subordinada", "of": country, "note": f"responde ao Estado; {fac['sovereignty'].get('justification', '')}"}
+            fac["sovereignty"] = {"kind": "subordinada", "of": country, "note": f"responde ao Estado, por {rule['offices']['associacao']['under']}, com decisão própria; {fac['sovereignty'].get('justification', '')}"}
             lines.append(f"   {fac.get('name', fid)}: a ficha passa a responder ao Estado (sovereignty subordinada)")
         if boss and not fac.get("leader") and c.character(boss):
             fac["leader"] = boss
@@ -208,6 +214,9 @@ def _money(c: Campaign, country: str, rec: dict, mood: str, pc_paid: int, lines:
     up = round(got * float(spec["remits"]))
     st["cash"] += round(rule["offices"]["estado"]["income"] * size * float(rule["economy_income"][mood])) + up
     full = (rule["ways"].get(country) or {}).get("grant_full")
+    if rec.pop("cut", 0):  # ela disse não ao ministro na volta passada
+        full, spec = False, {**spec, "grant": spec["grant"] / 2}
+        lines.append("   ✂️ o Estado segura metade da verba, porque ouviu não")
     grant = min(st["cash"], round(spec["grant"] * size * (1 if full else min(1.5, boss["approval"] / 50))))
     st["cash"] -= grant
     boss["cash"] = max(0, boss["cash"] + got - up + grant - round(boss["teams"] * spec["upkeep"] * size))
@@ -257,9 +266,10 @@ def _run(c: Campaign, country: str, rec: dict, day: int, ws: dict, pc_paid: int,
     if facts["closed"] or facts["broken"]:
         rec["ready"] = 0  # o ensaio valia para o que passou
     house, renome, terms = next((n for n, where in _homes(c) if country in where), None), _renome(c, country), rule["offers"]
-    running = _running(c, day)
+    running, free = _running(c, day), rule["offices"]["associacao"]["autonomy"]
     for who, o in offices.items():
         m = {**facts, **o, "teams": boss["teams"], "ready": rec["ready"], "mood": mood, "renome": renome,
+             "pressed": rec.get("pressed", 0), "autonomy": free.get(country, free["default"]),
              "boss_approval": boss["approval"], "boss_cash": boss["cash"] / size, "cash": o["cash"] / size}
         bills = [k for k in rule["bills"]["kinds"] if _holds(k.get("when"), m) and _fits(k, rec["laws"])
                  and k["id"] != rec.get("tried")] if not rec["bill"] else []  # a que acabou de ser votada espera a vez de outra
@@ -279,6 +289,8 @@ def _run(c: Campaign, country: str, rec: dict, day: int, ws: dict, pc_paid: int,
                 rec["ready"] += v
             else:
                 o[k] = min(100, o[k] + v)
+        rec.update(move.get("sets") or {})
+        boss["teams"] += int(move.get("teams", 0))
         says = move.get("says") or ""
         says = (says[rng(len(says)) - 1] if isinstance(says, list) else says).format(house=house)
         if move.get("asks"):
@@ -319,12 +331,6 @@ def _money_line(c: Campaign, rec: dict) -> str:
         more = f", {o['teams']} equipes" if "teams" in o else f", abrigo {o['shelter']}/4" if "shelter" in o else ""
         said.append(f"{_label(c, who, o)} {_bi(o['cash'])}, aprovação {o['approval']}{more}")
     return "   " + " · ".join(said)
-
-
-def band(c: Campaign, rec: dict) -> str:
-    """A faixa do oráculo da raide do topo, pelo estado de quem a monta (rules/civic.json#raid_bands)."""
-    rule, boss = rules(c)["raid_bands"], rec["offices"]["associacao"]
-    return rule["scores"][(boss["teams"] >= rule["teams_from"]) + (boss["approval"] >= rule["approval_from"]) + min(1, rec["ready"])]
 
 
 def tick(c: Campaign, end_abs: int, ws: dict, events: list, report: list) -> list[dict]:
@@ -394,8 +400,7 @@ def text(c: Campaign) -> str:
         return "este universo não tem rules/civic.json"
     data, out = state(c), []
     for country, rec in data["countries"].items():
-        out += [f"🏛️ {_name(c, country)} · próxima volta no dia absoluto {data['next']} (hoje {c.today()})", _money_line(c, rec),
-                f"   raide S que a {rules(c)['offices']['associacao']['label']} monta: faixa {band(c, rec)}"]
+        out += [f"🏛️ {_name(c, country)} · próxima volta no dia absoluto {data['next']} (hoje {c.today()})", _money_line(c, rec)]
         out += [f"   ⚖️ lei em vigor desde o dia {x['since']}: {x['text']} (no total, {k} {x['delta']:+g})" for k, x in rec["laws"].items()]
         out += [f"   dia {x['day']}, {_label(c, x['who'], rec['offices'][x['who']])}: {x['what']}" for x in rec["last"][-3:]]
     return "\n".join(out + _pending(c, data)) or "o governo entra na próxima virada de dia (rules/civic.json)"
@@ -459,7 +464,9 @@ def move_ops(c: Campaign, rec: dict, rolls: list) -> tuple[list[dict], list[str]
             raise EngineError("CIVIC", f"--teste {rec['test']}: não há esse teste de perícia no turno")
         by, n = "conversa", int(weight.get(r.get("degree"), 0))
     else:
-        by, n = "palavra", _renome(c, key) // int(weight["renome_per"])
+        from .coalition import has_title
+
+        by, n = "palavra", _renome(c, key) // int(weight["renome_per"]) * (2 if has_title(c) else 1)
     if any(s["by"] == by for s in bill["stances"]):
         raise EngineError("CIVIC", f"{by}: esse meio já pesou nesse projeto, cada um vale uma vez (rules/civic.json#bills.how)")
     stance = {"by": by, "weight": n if move == "apoiar" else -n, "text": rec["text"], "day": c.today()}

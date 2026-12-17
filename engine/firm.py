@@ -231,12 +231,12 @@ def law_cost(c: Campaign, country: str) -> float:
 
 
 def lift(c: Campaign, country: str, steps: int, cause: str) -> dict:
-    """O país um ou mais degraus acima, por uma causa: {mood, since, cause}."""
+    """O país um ou mais degraus acima (ou abaixo), por uma causa: {mood, since, cause}."""
     from .group import mood_of
 
     ladder = list(c.universe.rules("company")["group"]["macro"]["moods"])[::-1]  # do pior para o melhor
     at = ladder.index(mood_of(c, country))
-    return {"mood": ladder[min(len(ladder) - 1, at + steps)], "since": c.today(), "cause": cause}
+    return {"mood": ladder[max(0, min(len(ladder) - 1, at + steps))], "since": c.today(), "cause": cause}
 
 
 def lift_op(c: Campaign, country: str, rec: dict, why: str) -> dict:

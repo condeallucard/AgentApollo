@@ -34,8 +34,10 @@
       ]
     },
     {
-      "when": "portal rank S, Coreia, Associação lota, convocação, calamidade, Jeju, coalizão, ajuda de outro país, saque do S",
+      "when": "portal rank S, Coreia, Associação lota, convocação, calamidade, Jeju, coalizão, ajuda de outro país, saque do S, quem vai na raide, rank S recusa, quantos rank S, Kamish, portal S em outro país",
       "see": [
+        "rules/coalition.json#rule",
+        "rules/coalition.json#result",
         "rules/portals.json#s_korea",
         "rules/portals.json#s_outside_korea",
         "rules/portals.json#mobilization",
@@ -345,9 +347,17 @@
       ]
     },
     {
-      "when": "governo, Estado, presidente da República, ministro, Congresso, prefeitura, prefeito, Associação decide, verba, imposto mudou, projeto de lei, votação, apoiar lei, lobby, contrato com o governo, aprovação, evacuação, convite ao palácio, governo de outro país",
+      "when": "título de Nível Nacional, reconhecimento de país, o mais forte do país, autoridade de país",
+      "see": [
+        "rules/coalition.json#title",
+        "rules/ranks.json#scope"
+      ]
+    },
+    {
+      "when": "governo, Estado, autonomia da Associação, Ministério da Defesa, quem manda no portal, fiscalização de guilda, presidente da República, ministro, Congresso, prefeitura, prefeito, Associação decide, verba, imposto mudou, projeto de lei, votação, apoiar lei, lobby, contrato com o governo, aprovação, evacuação, convite ao palácio, governo de outro país",
       "see": [
         "rules/civic.json#rule",
+        "rules/civic.json#offices.associacao.powers",
         "rules/civic.json#bills",
         "rules/civic.json#offers"
       ]

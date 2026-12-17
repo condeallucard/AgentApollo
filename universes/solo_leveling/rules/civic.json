@@ -1,8 +1,8 @@
 {
-  "source": "decisões do autor 2026-12-17 (pop-ups da leva 324): 'Estado, Associação e prefeitura'; 'Lei geral sim, perseguição não'; 'Mesmo lado, brigam por dinheiro'; 'Os que a campanha tocou'. Na obra a Associação cuida de medição, licença, portal, bônus e crime de caçador, e o governo tentou Jeju; as fontes de fã divergem se ela é órgão do Estado (sportskeeda.com) ou entidade à parte (comicbook.com): aqui ela responde ao Estado, por decisão do autor",
+  "source": "decisões do autor 2026-12-17 (pop-ups da leva 324): 'Estado, Associação e prefeitura'; 'Lei geral sim, perseguição não'; 'Mesmo lado, brigam por dinheiro'; 'Os que a campanha tocou'; leva 325: 'organização governamental autônoma, responde mas o Go Gunhee tem autonomia também', 'ligado ao Ministério da Defesa', 'comparar com polícia federal seja pouco'. Na obra a Associação cuida de medição, licença, portal, bônus e crime de caçador, e o governo tentou Jeju; as fontes de fã divergem se ela é órgão do Estado (sportskeeda.com) ou entidade à parte (comicbook.com): aqui ela responde ao Estado, por decisão do autor",
   "provisional": true,
   "provisional_why": "dinheiro, pesos e aprovação são rpg_adaptation, contados em 7 ciclos (23 dias), para rever depois de uma mesa",
-  "rule": "em cada país que a campanha tocou, o Estado dá verba, cobra resultado e faz lei; a Associação executa (mede, vende lote, recolhe imposto, contém ruptura); a prefeitura cuida da cidade (abrigo, reconstrução). Os três querem o povo vivo e brigam por dinheiro e voto. A cada 3 dias o engine roda os três sozinho, na virada do dia, pelo que aconteceu de verdade, e grava em world/civic.json. O Mestre narra o que saiu; a gente deles age em cena pelo papel NPC, sabendo disso",
+  "rule": "em cada país que a campanha tocou, o Estado dá verba, cobra resultado e faz lei; a Associação é autônoma: responde ao Estado pelo Ministério da Defesa, e decide sozinha tudo o que é portal e caçador (#offices.associacao.powers); a prefeitura cuida da cidade (abrigo, reconstrução). Os três querem o povo vivo e brigam por dinheiro e voto. A cada 3 dias o engine roda os três sozinho, na virada do dia, pelo que aconteceu de verdade, e grava em world/civic.json. O Mestre narra o que saiu; a gente deles age em cena pelo papel NPC, sabendo disso",
   "never": "medida mirada no PC ou na guilda dele; lei sem causa gravada; lei que valha sem um ciclo de votação antes; mexer no preço da pedra, do cristal, do material ou do lote (rules/company.json#group.macro.never). Na cena, quem persegue o PC precisa de motivo próprio, do papel NPC",
   "every_days": 3,
   "file": "world/civic.json",
@@ -16,6 +16,16 @@
       "label": "Associação", "canon_prefix": "org_associacao", "start": {"cash": 70000000000, "approval": 60, "teams": 40}, "income": 60000000000,
       "remits": 0.4, "grant": 30000000000, "upkeep": 1300000000,
       "leader": {"loc_coreia": "npc_go_gunhee"},
+      "under": "Ministério da Defesa",
+      "autonomy": {"default": 2, "loc_coreia": 3, "loc_eua": 3, "loc_china": 0, "loc_paquistao": 0},
+      "autonomy_rule": "2 ou 3: diz não ao ministro, e paga com metade da verba na volta seguinte; 0 ou 1: cede. O presidente dela é nomeado pelo Estado e só sai por ele; no resto, manda quem a preside",
+      "powers": {
+        "source": "obra: mede e licencia caçador e portal, vende direito, cobra das guildas, investiga crime de caçador pela fiscalização (Woo Jinchul), junta os rank S e negocia com outro país em Jeju (solo-leveling.fandom.com/wiki/Chapter_96; transcrição do ANIME S2 ep. 4); o Ministério da Defesa e a divisão abaixo são do projeto (autor 2026-12-17)",
+        "associacao": ["medir e licenciar caçador e portal", "vender o direito de portal e recolher o imposto", "fiscalizar guilda, contrato e conta de guilda", "investigar e prender caçador que comete crime", "mandar na área do portal, acima da polícia e do Exército", "juntar a raide do portal S e tratar com associação de outro país", "decretar ruptura e chamar as guildas"],
+        "estado": ["verba", "lei", "nomear e demitir o presidente dela", "cobrar resultado", "Exército em volta, para tirar o povo"],
+        "cidade": ["abrigo, rua, escola e reconstrução fora da área do portal"],
+        "scene": "o presidente dela fala com ministro de igual para igual. Quem o trata como funcionário ouve um não"
+      },
       "note": "o que entra é lote e imposto: os das outras guildas, e won por won os do PC. 40% sobem ao Estado; a verba do Estado desce conforme a aprovação dela"
     },
     "cidade": {"label": "Prefeitura", "start": {"cash": 50000000000, "approval": 55, "shelter": 0}, "income": 10000000000}
@@ -33,17 +43,17 @@
     "drift": 2,
     "rule": "o que move a aprovação é o que o jogo gravou desde a última volta: ruptura, portal S fechado, aberto ou rompido, marco do PC. Cada ponto de abrigo da cidade tira 1 da queda da ruptura dela. Sem fato, tudo volta devagar a 50"
   },
-  "raid_bands": {
-    "scores": ["improvavel", "improvavel", "incerto", "provavel"], "teams_from": 42, "approval_from": 50,
-    "rule": "a faixa do oráculo 'a Associação lota a raide S?' (rules/portals.json#s_korea) sai daqui: um ponto por equipes, um por aprovação, um por ensaio feito com as guildas"
-  },
+
   "moves": {
     "associacao": [
       {"id": "contrata", "weight": 4, "when": {"teams_max": 59}, "cost": 30000000000, "gives": {"teams": 5}, "says": "contratou cinco equipes de contenção"},
       {"id": "verba", "weight": 6, "when": {"cash_max": 70000000000}, "asks": 50000000000, "yes": "pediu verba, e o Estado liberou {amount}", "no": "pediu verba, e o Estado negou em público"},
       {"id": "vistoria", "weight": 2, "cost": 10000000000, "gives": {"approval": 2}, "says": ["abriu vistoria em postos e compradores de cristal do país todo", "trocou os medidores dos postos mais velhos", "fechou um comprador que pesava cristal errado", "pôs a lista de portais abertos na tela do metrô"]},
       {"id": "ensaio", "weight": 3, "when": {"ready_max": 0}, "cost": 40000000000, "gives": {"ready": 1}, "says": "ensaiou com as guildas a raide de um portal S", "story": 5},
-      {"id": "contrato", "weight": 2, "offer": "pais", "says": "quer a {house} de prontidão para ruptura", "text": "prontidão da {house} para a Associação quando um portal rompe"}
+      {"id": "contrato", "weight": 2, "offer": "pais", "says": "quer a {house} de prontidão para ruptura", "text": "prontidão da {house} para a Associação quando um portal rompe"},
+      {"id": "operacao", "weight": 3, "when": {"autonomy_min": 2}, "cost": 8000000000, "gives": {"approval": 3}, "says": ["prendeu um grupo que matava contratado dentro de portal", "fechou uma guilda que vendia licença falsa", "cassou a licença de um rank A que batia em entregador", "tirou da rua um bando que cobrava pedágio de minerador"], "story": 5},
+      {"id": "recusa", "weight": 40, "when": {"pressed_min": 1, "autonomy_min": 2}, "gives": {"approval": 5}, "sets": {"pressed": 0, "cut": 1}, "says": ["disse não ao ministro na frente das câmeras", "devolveu o pedido do ministro sem assinar e publicou o motivo"], "story": 6},
+      {"id": "cede", "weight": 40, "when": {"pressed_min": 1, "autonomy_max": 1}, "gives": {"approval": -4}, "sets": {"pressed": 0}, "says": "fez o que o ministro mandou, sem explicar"}
     ],
     "estado": [
       {"id": "lei", "weight": 5, "bill": true},
@@ -51,7 +61,9 @@
       {"id": "cobranca", "weight": 4, "when": {"boss_approval_max": 40}, "gives": {"approval": 2}, "says": "cobrou a Associação em público pelas rupturas", "story": 5},
       {"id": "obra", "weight": 2, "cost": 60000000000, "gives": {"approval": 3}, "says": ["inaugurou um centro de evacuação", "pagou helicópteros para tirar gente de portal no interior", "pôs sirene nova em toda escola pública", "abriu hospital só para ferido de portal"]},
       {"id": "palacio", "weight": 10, "when": {"marks_min": 1}, "gives": {"approval": 1}, "invite": "O presidente da República convida o PC ao palácio pelo feito. Convite, nunca ordem: o jogador vai quando quiser ou recusa sem custo, e quem recebe tem agenda própria (papel NPC)", "says": "convidou o autor do feito ao palácio", "story": 7},
-      {"id": "contrato", "weight": 2, "when": {"renome_min": 70}, "offer": "pais", "says": "quer a {house} num contrato nacional", "text": "contrato nacional da {house} com o Estado para portal de rank alto"}
+      {"id": "contrato", "weight": 2, "when": {"renome_min": 70}, "offer": "pais", "says": "quer a {house} num contrato nacional", "text": "contrato nacional da {house} com o Estado para portal de rank alto"},
+      {"id": "pressiona", "weight": 2, "sets": {"pressed": 1}, "says": ["pediu à Associação que esquecesse o processo do filho de um deputado", "mandou a Associação dizer que um portal medido A era B", "quis pôr um general no lugar de um diretor da Associação"]},
+      {"id": "defesa", "weight": 2, "cost": 40000000000, "gives": {"approval": 2}, "teams": 3, "says": "pôs mais soldados da Defesa às ordens da Associação, em volta dos portais"}
     ],
     "cidade": [
       {"id": "reconstroi", "weight": 6, "when": {"ruptures_min": 1}, "cost": 8000000000, "gives": {"approval": 4}, "says": ["reconstruiu o quarteirão da ruptura", "pagou aluguel a quem perdeu a casa na ruptura", "reabriu a rua que a ruptura fechou"]},

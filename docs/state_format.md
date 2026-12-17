@@ -639,7 +639,7 @@ técnica com `item` só vale com a peça no corpo (`rules/system.json#equipment.
 leva `hauled: true` na ficha do lugar. O governo de cada país que a campanha tocou mora em `world/civic.json` (`{next, turn, countries: {<loc>: {offices: {estado, associacao,
 cidade: {cash, approval, teams | shelter, faction | location}}, laws: {<alavanca>: {delta, text, since}}, bill: {id, kind, lever, delta, what, cause, day, vote_day, stances},
 tried, ready, seen, last}}, offers}`): o tick do mundo o roda a cada 3 dias, e o PC só fala pelo `engine civic` (`--apoiar`, `--contra`, `--aceitar`, `--recusar`), que grava
-`civic_moves` no turno (`rules/civic.json`); o tipo e o preço do lote não se gravam: saem da semente (`rules/portals.json#kinds`). O marco, o feito que ninguém tinha feito, mora em
+`civic_moves` no turno (`rules/civic.json`); a coalizão contra portal S e Jeju, o S dos outros países e o título do PC moram em `world/coalition.json` (`{raids: {<id do agendado>: {label, kind, opened, next, need, status, yes, no, abroad, sent, pc, leaves}}, people: {<char_…>: {last, hurt_until, dead}}, title: {feat, own, yes, no, since}}`), mudam no tick, dia a dia, e o PC só fala pelo `engine coalition` (`coalition_moves` no turno; `rules/coalition.json`); o tipo e o preço do lote não se gravam: saem da semente (`rules/portals.json#kinds`). O marco, o feito que ninguém tinha feito, mora em
 `world/fame.json#marks` (`[{id, day, where, what}]`) e só entra pelo `engine fame --marco`, que grava `fame_marks` no turno
 (`rules/social.json#fame.marks`).
 

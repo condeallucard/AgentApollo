@@ -54,7 +54,9 @@ def mark_ops(c: Campaign, rec: dict) -> tuple[list[dict], list[str]]:
     kind, place = (rule.get("kinds") or {}).get(rec.get("id")), rec.get("place")
     if not kind:
         raise EngineError("MARK", f"marco: {' · '.join(f'{k} ({v})' for k, v in (rule.get('kinds') or {}).items()) or 'este universo não tem'}")
-    if rec["id"] in {m["id"] for m in data.get("marks") or []}:
+    again = (rule.get("repeat") or {}).get(rec["id"])  # o que paga de novo, uma vez por lugar
+    mid = f"{rec['id']}@{rec.get('place')}" if again else rec["id"]
+    if mid in {m["id"] for m in data.get("marks") or []}:
         raise EngineError("MARK_TWICE", f"{rec['id']}: o marco já foi pago; o feito repetido paga como notícia (rules/social.json#fame.gain.by_band)")
     country = country_of(c, place)
     if not country or not c.exists(FAME):
@@ -63,7 +65,7 @@ def mark_ops(c: Campaign, rec: dict) -> tuple[list[dict], list[str]]:
         raise EngineError("MARK", "--porque \"<o que o mundo viu, e por que ninguém tinha feito>\", numa frase")
     why = f"marco:{rec['id']} {rec['why']}" + (f" ({', '.join(rec['facts'])})" if rec.get("facts") else "")
     world, regions, ops, lines = rule["where"], data.get("regions") or {}, [], []
-    for loc, gain in ((world, int(rule["renome"])), (country, 100)):
+    for loc, gain in ((world, int((again or rule)["renome"])), (country, int(again["renome"]) if again else 100)):
         old = copy.deepcopy(regions.get(loc) or {"renome": 0, "reputacao": 50, "epithets": []})
         new = {**old, "renome": min(100, int(old.get("renome", 0) or 0) + gain)}
         if new["renome"] != int(old.get("renome", 0) or 0):
@@ -71,16 +73,17 @@ def mark_ops(c: Campaign, rec: dict) -> tuple[list[dict], list[str]]:
             lines.append(f"📈 {(c.location(loc) or {}).get('name', loc)} · renome {old.get('renome', 0)} → {new['renome']}: <o que o mundo ouviu, numa frase>")
     today = c.today()
     ops.append({"by": "gm", "op": "set", "file": FAME, "path": "marks", "reason": why,
-                "value": [*(data.get("marks") or []), {"id": rec["id"], "day": today, "where": place, "what": rec["why"]}]})
-    for i in range(1, int(rule["echoes"]) + 1):
+                "value": [*(data.get("marks") or []), {"id": mid, "day": today, "where": place, "what": rec["why"]}]})
+    echoes = int((again or rule)["echoes"])
+    for i in range(1, echoes + 1):
         ops.append({"by": "gm", "op": "append", "file": "agent_state/world.json", "path": "scheduled", "reason": why, "value": {
-            "id": f"MARCO_{rec['id']}_{i}", "day": today + i - 1, "status": "due", "reminder": True, "consequence_of": rec["id"],
-            "description": f"O marco «{kind}» mexeu com o mundo, reação {i} de {rule['echoes']}: {rule['echo_how']}"}})
+            "id": f"MARCO_{mid}_{i}", "day": today + i - 1, "status": "due", "reminder": True, "consequence_of": mid,
+            "description": f"O marco «{kind}» mexeu com o mundo, reação {i} de {echoes}: {rule['echo_how']}"}})
     if c.universe.optional_rules("company").get("firm"):  # o feito que o mundo viu levanta o país (autor 2026-12-17)
         mood = firm.lift(c, country, int(c.universe.rules("company")["firm"]["economy"]["mark"]), f"marco {rec['id']}")
         ops.append(firm.lift_op(c, country, mood, why))
         lines.append(f"🌐 a economia de {(c.location(country) or {}).get('name', country)}: {mood['mood']} por causa do feito")
-    lines.append(f"🏆 marco gravado: {kind}; {rule['echoes']} reações devidas (MARCO_{rec['id']}_1…), cada uma de um país")
+    lines.append(f"🏆 marco gravado: {kind}; {echoes} reações devidas (MARCO_{mid}_1…), cada uma de um país")
     return ops, lines
 
 
@@ -119,12 +122,13 @@ def check(c: Campaign, turn: dict, rep: Report) -> None:
     have = [o for o in ops if str(o.get("reason") or "").startswith("marco:") or (o.get("file") == FAME and str(o.get("path")).startswith("marks"))]
     if sorted(map(key, have)) != sorted(map(key, want)):
         rep.error("MARK", "o marco só sai do engine fame --marco, sem mudança à mão")
-    done = {m["id"] for m in [*((c.load(FAME, {}) or {}).get("marks") or []), *(turn.get("fame_marks") or [])]}
+    paid = [*((c.load(FAME, {}) or {}).get("marks") or []), *(turn.get("fame_marks") or [])]
+    done = {m.get("where") or m.get("place") for m in paid}
     closed = rule["closed_portal"]
     for o in ops:
         loc = c.location(str(o.get("file") or "").removeprefix("world/locations/").removesuffix(".json")) or {}
         if o.get("path") == "closed" and o.get("value") is True and loc.get("kind") == "portal" and not loc.get("instant") \
-                and loc.get("rank_real") == closed["rank"] and closed["id"] not in done and "sem_marco:" not in str(o.get("reason")):
+                and loc.get("rank_real") == closed["rank"] and loc["id"] not in done and "sem_marco:" not in str(o.get("reason")):
             rep.error("MARK_MISSING", f"{loc['id']}: portal {closed['rank']} fechado sem o marco. {closed['how']}")
     if str((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.", "combat.")):
         return

@@ -56,7 +56,7 @@
     "S": "Rank S",
     "NAC": "Nível Nacional"
   },
-  "scope": "Por arte (classe de combate em abilities.sword, disciplina de mana em abilities.disciplines): o rank da ficha é o poder aprendido naquela arte; na classe de corpo e na escala vale o rank real (rules/ranks.json#rank_by_attribute: o maior entre a arte da ficha e o maior atributo); na disciplina de mana, o maior entre a da ficha e o da INT. O rank da Associação (guild.rank, rules/guild.json) é rótulo público e pode não bater com ele (D6). Nível Nacional é patamar não oficial acima do S (SL-RASCUNHO S19, fatos da obra)",
+  "scope": "Por arte (classe de combate em abilities.sword, disciplina de mana em abilities.disciplines): o rank da ficha é o poder aprendido naquela arte; na classe de corpo e na escala vale o rank real (rules/ranks.json#rank_by_attribute: o maior entre a arte da ficha e o maior atributo); na disciplina de mana, o maior entre a da ficha e o da INT. O rank da Associação (guild.rank, rules/guild.json) é rótulo público e pode não bater com ele (D6). Nível Nacional (NAC) é o topo do próprio rank S: os melhores S, cuja força pesa como o exército de um país. Não é rank da Associação e não existe portal, monstro nem item desse nível (o teto da medida é S). O título de Nível Nacional é outra coisa: reconhecimento de países, dado a uma pessoa (rules/coalition.json#title). Sombra, tropa e monstro com força de NAC têm a força, nunca o título. Autor 2026-12-17",
   "attack_bonus": {
     "source": "rpg_adaptation: a escada do MT (iniciante 1, intermediário 2, avançado 4, santo 6, rei 8, imperial 10) pelos ranks do SL; C 3 e B 4 dividem o avançado",
     "provisional": true,
@@ -123,8 +123,8 @@
     "C": "esquadrão no chão; um carro virado; uma sala em chamas",
     "B": "o golpe de assinatura de guilda: um andar destruído",
     "A": "decide uma raide: um prédio em ruínas",
-    "S": "redesenha o campo: um quarteirão; a ruptura contida por um só",
-    "NAC": "força de exército: uma cidade em risco; narrar pela escala",
+    "S": "redesenha o campo: um quarteirão; contém sozinho uma ruptura até A. Contra portal S, um S é um entre uns 16 (rules/coalition.json)",
+    "NAC": "o topo do S, força de exército: uma cidade em risco, uma nação que muda de lado; narrar pela escala. Cinco deles mal sobreviveram ao Kamish",
     "rule": "narrar no rank real (#rank_by_attribute), nunca abaixo"
   },
   "elite_from": "A"

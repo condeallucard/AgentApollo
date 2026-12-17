@@ -11,7 +11,7 @@
    "name": "Associação Coreana de Caçadores",
    "aliases": ["Associação de Caçadores da Coreia", "Associação de Caçadores"],
    "country": "loc_coreia",
-   "summary": "Responde ao Estado coreano (projeto, decisão do autor 2026-12-17: rules/civic.json). Certifica e mede caçadores e portais, administra os portais (vende os direitos C–S, fecha os E e D), tem portais próprios menores que os das guildas e investiga crime de caçador pela fiscalização. Presidente: Go Gunhee (S); Woo Jinchul (A) na fiscalização.",
+   "summary": "Órgão autônomo do Estado coreano, ligado ao Ministério da Defesa (projeto, decisão do autor 2026-12-17: rules/civic.json#offices.associacao): responde pela verba e pelo resultado, e o presidente dela decide sozinho tudo o que é portal e caçador, da licença à coalizão contra portal S. Certifica e mede caçadores e portais, administra os portais (vende os direitos C–S, fecha os E e D), tem portais próprios menores que os das guildas e investiga crime de caçador pela fiscalização. Presidente: Go Gunhee (S); Woo Jinchul (A) na fiscalização.",
    "facts": [
     {
      "claim": "Completa grupo com sobreviventes e até presos por redução de pena",
@@ -233,7 +233,7 @@
    "id": "org_governantes",
    "type": "organization",
    "name": "Os Governantes (Fragmentos da Luz Brilhante)",
-   "summary": "Raça antiga de seres alados que protege a humanidade dos Monarcas; escolheram vasos humanos e lhes deram parte do poder: os caçadores de Nível Nacional e o Go Gunhee. O caçador comum não é vaso. Atributo 31–40 (SL-CAN-04).",
+   "summary": "Raça antiga de seres alados que protege a humanidade dos Monarcas; escolheram vasos humanos e lhes deram parte do poder: os caçadores de Nível Nacional que sobraram do Kamish e o Go Gunhee. O caçador comum não é vaso, e receber o título de Nível Nacional não faz de ninguém um vaso. Atributo 31–40 (SL-CAN-04).",
    "facts": [
     {
      "claim": "Os vasos são os Nível Nacional e o Go Gunhee; o caçador comum não",

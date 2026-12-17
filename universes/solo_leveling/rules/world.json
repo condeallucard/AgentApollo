@@ -63,15 +63,25 @@
   ],
   "recurring": [
     {
-      "source": "SL-RASCUNHO S20, 2ª rodada (T-012, autor 29/11: 1 a cada 5–7 dias, com intervalo sorteado)",
+      "source": "decisão do autor 2026-12-17 (pop-up da leva 325: '10 a 20 dias'), no lugar de 1 a cada 5–7 (T-012, 29/11): portal S é calamidade internacional e pede uns 16 rank S",
       "id": "s_coreia",
       "label": "portal S na Coreia",
       "description": "Abre um portal de rank S na Coreia: estado de emergência",
-      "first": "1d7",
-      "every": "1d3+4",
+      "first": "1d11+9",
+      "every": "1d11+9",
       "importance": 8,
-      "on_fire": "o World cria o lugar kind 'portal' com o relógio de ruptura de 7 dias (segments 7, cadence_days 1, filled 0, next_tick_day = amanhã) e os campos de clocked_places rolados agora pelo engine (rules/portals.json#place, #hidden_truth: rank_apparent S); onde: 1d100 na tabela de regiões por população (rules/portals.json#where.korea) e, em Seul, 1d25 nos distritos; a Associação lota a raide ou não pelo oráculo (fato do mundo, rules/portals.json#s_korea): o S que ela não lota rompe quando o relógio do lugar enche (consequência natural, nunca punição); a convocação só nasce daqui ou da ruptura (rules/portals.json#mobilization); a notícia (rules/social.json#press.world_news): engine reach --turn com poster org_associacao e rank S, e o item no portador _public",
-      "note": "o 1º em 1d7 dias (média 4), cada próximo 1d3+4 depois (5 a 7, média 6): em 23 dias, 3 a 4 na Coreia"
+      "on_fire": "o World cria o lugar kind 'portal', com o id loc_portal_<id do agendado>, o relógio de ruptura de 7 dias (segments 7, cadence_days 1, filled 0, next_tick_day = amanhã) e os campos de clocked_places rolados agora pelo engine (rules/portals.json#place, #hidden_truth: rank_apparent S); onde: 1d100 na tabela de regiões por população (rules/portals.json#where.korea) e, em Seul, 1d25 nos distritos. A convocação, quem vai, o resultado e a notícia saem do engine (rules/coalition.json), sem oráculo",
+      "note": "o 1º em 10 a 20 dias, e cada próximo 10 a 20 depois (média 15): 1 ou 2 em 23 dias"
+    },
+    {
+      "source": "decisão do autor 2026-12-17 (pop-up da leva 325: '1 a cada 5 a 9 dias')",
+      "id": "s_mundo",
+      "label": "portal S no mundo",
+      "description": "Abre um portal de rank S fora da Coreia",
+      "first": "1d7",
+      "every": "1d5+4",
+      "importance": 6,
+      "note": "o engine sorteia o país pela população e conduz até o fim (rules/coalition.json#world): uns 3 em 23 dias"
     },
     {
       "source": "SL-RASCUNHO S7, tabela de números ('ruptura de fundo ~1 a cada 3 dias em Seul, quase toda E–C') e T-017 (medida ~7 em 23 dias)",
