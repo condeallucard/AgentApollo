@@ -631,7 +631,9 @@ grava no turno `company_cycles: [{company, from, to, rolls, net}]`. O caixa (`ca
 mudam pelo ciclo e pelas decisões do `engine company` (`--depositar`, `--programa`, `--aceitar`…), que gravam `house_moves`. O trunfo mora em `world/leverage.json`
 (`{"leverage": [{id, scale, country, source, gives, since, status}]}`). O dono de
 cada empresa, do PC ou rival, mora em `capital` da facção (`{value, listed, country, owners: {<id>: pct}, demands, people, roster}`: `people` é o valor da gente na última conta, `roster` o quadro do rival por rank), as frentes em
-`company.fronts` (`{<qual>: {capital, country}}`) e a economia dos países em `world/economy.json` (`{"countries": {loc: {mood, since,
+`company.fronts` (`{<qual>: {capital, country}}`), a vida pública dela em `public` (`{fame: {loc: {renome, reputacao}}, followers}`; a casa do
+PC soma `seen`, `owed` e `place`, o rival soma `cash`; só o ciclo a muda, `rules/company.json#firm`), os seguidores do PC em `world/fame.json#followers`, o
+que o trunfo gasto virou em `leverage[].became` (`{kind: lei|licenca|cargo|contrato|favor, text, day}`), e a economia dos países em `world/economy.json` (`{"countries": {loc: {mood, since,
 cause}}}`): os três só mudam pelo `engine group`, que grava `group_moves` no turno, e pelo ciclo. O item reforçado leva `plus`, e a
 técnica com `item` só vale com a peça no corpo (`rules/system.json#equipment.reinforce`). O portal limpo cujo saque saiu pelo `engine haul`
 leva `hauled: true` na ficha do lugar; o tipo e o preço do lote não se gravam: saem da semente (`rules/portals.json#kinds`). O marco, o feito que ninguém tinha feito, mora em

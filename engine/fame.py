@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 import re
 
+from . import firm
 from .campaign import Campaign
 from .errors import EngineError, Report
 
@@ -75,6 +76,10 @@ def mark_ops(c: Campaign, rec: dict) -> tuple[list[dict], list[str]]:
         ops.append({"by": "gm", "op": "append", "file": "agent_state/world.json", "path": "scheduled", "reason": why, "value": {
             "id": f"MARCO_{rec['id']}_{i}", "day": today + i - 1, "status": "due", "reminder": True, "consequence_of": rec["id"],
             "description": f"O marco «{kind}» mexeu com o mundo, reação {i} de {rule['echoes']}: {rule['echo_how']}"}})
+    if c.universe.optional_rules("company").get("firm"):  # o feito que o mundo viu levanta o país (autor 2026-12-17)
+        mood = firm.lift(c, country, int(c.universe.rules("company")["firm"]["economy"]["mark"]), f"marco {rec['id']}")
+        ops.append(firm.lift_op(c, country, mood, why))
+        lines.append(f"🌐 a economia de {(c.location(country) or {}).get('name', country)}: {mood['mood']} por causa do feito")
     lines.append(f"🏆 marco gravado: {kind}; {rule['echoes']} reações devidas (MARCO_{rec['id']}_1…), cada uma de um país")
     return ops, lines
 

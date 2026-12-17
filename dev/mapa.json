@@ -9,7 +9,7 @@
   "trunfo": "LEVERAGE|leverage|trump",
   "portal": "board\\.json|[\\\"']portal[\\\"']|\\bportals\\.\\w|rank_real|place_prefix",
   "Loja e ouro": "\\bshop\\.\\w|sell_to_shop|equipment_by_rank",
-  "lei e crime": "\\(\\\"laws\\\"\\)|\\bcrime",
+  "lei e crime": "\\(\\\"laws\\\"\\)|\\bcrime|\\bin_force\\b|[\\\"']became[\\\"']",
   "relógio de facção": "[\\\"']clocks?[\\\"']",
   "relação": "relationships?\\b|\\bbond|attitude",
   "notícia": "_public\\b|knowledge/|holder_path|[\\\"']reach[\\\"']",
@@ -23,92 +23,90 @@
   "mídia": "interview|media_text|daily_post|reach_band",
   "viagem": "travel",
   "morte": "[\\\"']dead[\\\"']",
-  "rumor": "rumor"
+  "rumor": "rumor",
+  "vida da empresa": "\\bfirm\\.\\w|[\\\"']followers[\\\"']|[\\\"']public[\\\"']"
  },
  "islands": [
-  "economia do país",
-  "lei e crime",
-  "língua",
-  "mídia"
+  "língua"
  ],
  "wanted": [
   {
    "a": "economia do país",
    "b": "fama",
    "why": "o feito do PC que salva ou levanta um país mexe na economia dele, e ninguém precisa lembrar",
-   "status": "aberta"
+   "status": "feita (leva 323)"
   },
   {
    "a": "economia do país",
    "b": "dinheiro",
    "why": "imóvel, aluguel e salário de um país em alta ou em crise mudam de preço (nunca pedra, cristal ou portal: autor 2026-12-16)",
-   "status": "aberta"
+   "status": "adiada pelo autor 2026-12-17 ('ainda não')"
   },
   {
    "a": "lei e crime",
    "b": "fama",
    "why": "o crime que o mundo soube derruba a reputação, e a lei de cada país olha quem ele é",
-   "status": "aberta"
+   "status": "adiada pelo autor 2026-12-17 ('ainda não')"
   },
   {
    "a": "lei e crime",
    "b": "trunfo",
    "why": "o trunfo de país gasto vira lei, licença ou cargo gravado, e não só uma frase",
-   "status": "aberta"
+   "status": "feita (leva 323)"
   },
   {
    "a": "tropa",
    "b": "notícia",
    "why": "o que a rua e a câmera viram do exército vira notícia e medo, ou fé",
-   "status": "aberta"
+   "status": "adiada pelo autor 2026-12-17 ('ainda não')"
   },
   {
    "a": "tropa",
    "b": "casa",
    "why": "a sombra que vai com a equipe da casa segura a baixa, e a que fica guarda a sede e a família",
-   "status": "aberta"
+   "status": "adiada pelo autor 2026-12-17 ('ainda não')"
   },
   {
    "a": "relação",
    "b": "casa",
    "why": "quem trabalha para ele e gosta dele rende diferente de quem só recebe",
-   "status": "aberta"
+   "status": "adiada pelo autor 2026-12-17 ('ainda não')"
   },
   {
    "a": "morte",
    "b": "casa",
    "why": "o membro com ficha que morre em raide ou em cena entra na conta da casa: indenização, luto, programa da família",
-   "status": "aberta"
+   "status": "adiada pelo autor 2026-12-17 ('ainda não')"
   },
   {
    "a": "língua",
    "b": "casa",
    "why": "abrir mercado em outro país pede quem fale a língua, e contratar essa pessoa resolve",
-   "status": "aberta"
+   "status": "adiada pelo autor 2026-12-17 ('ainda não')"
   },
   {
    "a": "relógio de facção",
    "b": "portal",
    "why": "o relógio dos Monarcas aparece no quadro: cada passo, portais mais altos",
-   "status": "aberta"
+   "status": "adiada pelo autor 2026-12-17 ('ainda não')"
   },
   {
    "a": "mídia",
    "b": "casa",
    "why": "o ciclo que fechou bem ou mal vira manchete, sem o PC postar",
-   "status": "aberta"
+   "status": "feita (leva 323)"
   },
   {
    "a": "missão",
    "b": "casa",
    "why": "o povo e a prefeitura pedem à casa, e a casa atende sozinha ou traz a ele",
-   "status": "aberta"
+   "status": "adiada pelo autor 2026-12-17 ('ainda não')"
   },
   {
    "a": "dono de empresa",
    "b": "portal",
    "why": "a guilda rival fecha portais do quadro, e o valor dela anda com isso",
-   "status": "aberta"
+   "status": "adiada pelo autor 2026-12-17 ('ainda não')"
   },
   {
    "a": "economia do país",
@@ -117,5 +115,5 @@
    "status": "recusada pelo autor 2026-12-16"
   }
  ],
- "wanted_status": "aberta: falta a ligação, e o autor ainda não escolheu; feita (leva N); recusada pelo autor <data>: nunca volta a ser proposta"
+ "wanted_status": "aberta: falta a ligação, e o autor ainda não escolheu; adiada pelo autor <data>: só volta se ele pedir ou se a mesa mostrar a falta; feita (leva N); recusada pelo autor <data>: nunca volta a ser proposta"
 }

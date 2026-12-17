@@ -169,6 +169,13 @@ def advance_place_clocks(c: Campaign, end_abs: int, events: list, report: list, 
         steps = advance(clk, end_abs)
         for n in steps:
             report.append(f"⏳ {loc.get('name', loc.get('id'))}: '{clk.get('name')}' {n}/{clk['segments']}")
+        pc = c.character(c.meta.get("player_character") or "") or {}
+        if loc.get("night_wait") and int(clk["filled"]) >= int(clk["segments"]) - 1 and loc.get("id") not in c.location_chain(pc.get("location")):
+            late = c.universe.rules("portals")["night"]["unattended"]  # o que a ordem da noite deixou e o PC não buscou: nunca rompe (autor 17/12)
+            clk["status"], loc["closed"], loc["rights_owner"] = "complete", True, late["owner"]
+            report.append(f"⏳ {loc.get('name', loc.get('id'))}: {late['what']}")
+            c.stage(rel, loc)
+            continue
         if int(clk["filled"]) >= int(clk["segments"]):
             clk["status"] = "complete"
             if loc.get(quiet.get("rank_field")) in (quiet.get("ranks") or []) and loc.get("rights_owner") == quiet.get("owner"):
@@ -749,6 +756,8 @@ def check_public(c: Campaign, turn: dict, rep: Report) -> None:
                 rep.error("SCHEMA", f"knowledge_changes[{i}]: reach só no portador {PUBLIC} (rules/social.json#public_reach)")
             continue
         reach = (kc.get("item") or {}).get("reach") or {}
+        if reach.get("cycle"):  # a manchete do ciclo: quem a confere é company.check_cycles
+            continue
         roll = rolls.get(reach.get("roll"))
         if not roll or not roll.get("reach") or reach.get("band") not in (None, roll["reach"].get("band")):
             rep.error("PUBLIC_REACH", f"knowledge_changes[{i}]: o post vai ao portador público com a faixa do dado: "

@@ -27,15 +27,15 @@ class RasoTest(unittest.TestCase):
             put("entities/factions/fac_y.json", {"id": "fac_y", "clocks": [{"id": "lento", "segments": 8, "filled": 1, "cadence_days": 9}]})
             put("world/clock.json", {"absolute_day": 20})
             put("threads.json", {"threads": [{"id": "t1", "title": "A dívida", "status": "active"}]})
-            for n in range(6):
+            for n in range(42):
                 ops = [{"op": "set", "file": "world/fame.json", "path": "regions.loc_x.renome", "value": 10 * n},
                        {"op": "set", "file": "world/fame.json", "path": "regions.loc_x.brilho_inutil", "value": n},
                        {"op": "inc", "file": "entities/characters/pc_x.json", "path": "money.copper", "value": 200 if n else -100}]
-                put(f"turns/T00000{n}.json", {"turn": f"T00000{n}", "status": "applied", "state_changes": ops, "clock_before": {"absolute_day": n},
+                put(f"turns/T{n:06d}.json", {"turn": f"T{n:06d}", "status": "applied", "state_changes": ops, "clock_before": {"absolute_day": n},
                                               "rolls": [{"id": "r9", "skill": "labia", "actor": "npc_a", "degree": "critical_success"}]})
             got = {k[0]: " ".join(v) for k, v in raso.report(camp).items()}
         for signal, word in (("1", "renome"), ("2", "brilho_inutil"), ("3", "copper"), ("4", "company.json"), ("5", "fac_y"), ("6", "labia"), ("7", "t1"),
-                             ("8", "ilha")):
+                             ("8", "ilha"), ("9", "fac_y")):
             self.assertIn(word, got[signal], signal)
 
     def test_no_new_island_in_the_engine(self):

@@ -87,7 +87,8 @@
       "form": "{\"kind\": \"campanha\", \"where\": \"loc_<país>\"}",
       "what": "marketing e imprensa, em qualquer país: sobe a fama de lá",
       "cost": 300000000,
-      "by_degree": {"critical_failure": {"reputacao": -3}, "failure": {}, "success": {"renome": 4}, "critical_success": {"renome": 8, "reputacao": 2, "arrival": true}},
+      "by_degree": {"critical_failure": {}, "failure": {}, "success": {"renome": 4}, "critical_success": {"renome": 8, "reputacao": 2, "arrival": true}},
+      "by_degree_note": "a falha só gasta: post ruim e polêmica ficam de fora por enquanto (autor 2026-12-17: 'Tire a parte ruim por enquanto')",
       "full_from": 90,
       "full_rule": "onde o renome já passou de full_from, o sucesso traz gente: alguém procura a empresa (#arrivals)"
     },
@@ -158,7 +159,55 @@
       "pais": "o ministério ou o Congresso move uma lei, um contrato ou uma nomeação",
       "mundo": "um órgão internacional ou dois países se mexem juntos por ele"
     },
-    "spend": "o jogador cobra: op set world/leverage.json leverage[id=<id>].status spent, com reason 'trunfo: <o que mudou no mundo>', e no mesmo turno o que mudou entra no estado (fato, lei, licença, agendado). Quem deve cumpre: o trunfo não rola. O mundo reage depois"
+    "spend": "o jogador cobra por engine company <c> <facção> --trunfo (#leverage.becomes). À mão: op set world/leverage.json leverage[id=<id>].status spent e .became {kind, text, day}, com reason 'trunfo: <o que mudou no mundo>', e no mesmo turno o que mudou entra no estado (fato, agendado). Quem deve cumpre: o trunfo não rola. O mundo reage depois",
+    "becomes": {
+      "source": "decisão do autor 2026-12-17: 'trunfo gasto que vira lei ou cargo'; rpg_adaptation",
+      "rule": "o trunfo cobrado vira uma coisa que existe no mundo, gravada com o texto e o dia, e vale enquanto a história não a desfizer",
+      "how": "engine company <c> <facção> --trunfo <id> --vira lei|licenca|cargo|contrato|favor --texto \"<o que passou a existir>\" --turn T",
+      "kinds": {"lei": {"cost": 0.75, "effect": "projeto e programa da casa naquele país custam 25% menos: o Estado paga o resto"}, "licenca": {"extra_parts": 1, "effect": "projeto da casa naquele país anda uma parte a mais por ciclo que der certo"}, "cargo": {"every_cycles": 4, "effect": "ele tem cadeira: a cada 4 ciclos o cargo rende um trunfo um tamanho menor"}, "contrato": {"cycles": 7, "pay": {"bairro": 50000000, "cidade": 500000000, "pais": 5000000000, "mundo": 20000000000}, "effect": "o caixa da casa recebe por ciclo, durante 7 ciclos"}, "favor": {"effect": "uma vez só: o que foi pedido acontece, e o fato fica gravado"}}
+    }
+  },
+  "firm": {
+    "source": "decisões do autor 2026-12-17 (pop-ups da leva 323): 'Separadas, e uma puxa a outra'; redes que 'vivem e dão resultado', sem a parte ruim por enquanto; um motor só para a casa, os rivais e os países. Na obra as guildas grandes são empresas com marca própria e disputa de ranking; não há número de seguidor",
+    "provisional": true,
+    "provisional_why": "números contados em 7 ciclos (23 dias), para rever depois de uma mesa",
+    "rule": "cada empresa tem nome, público e caixa dela (facção public {fame, followers, cash}), e o ciclo da casa roda todo mundo: o país, cada rival, a casa, o placar e a manchete. O PC e a casa são duas famas",
+    "share": 4,
+    "share_rule": "a casa nasce com metade do nome do dono em cada país. Depois, um quarto do que uma ganha ou perde passa para a outra, sem voltar em eco. Quem bate à porta (caçador, convite, patrocínio) veio pelo nome maior dos dois",
+    "social": {
+      "natural": {"pais": 400, "mundo": 4000},
+      "natural_rule": "quem tem renome R num país é seguido por R² × 400 pessoas de lá, e por R² × 4.000 no mundo: renome 90 num país, 3,2 milhões. As redes andam até esse tamanho a cada ciclo, e o viral passa dele. Seguidor não cai",
+      "post": {"nobody": {"gap_pct": 5, "fans_pct": 0, "says": "ninguém cuida das redes"}, "critical_failure": {"gap_pct": 10, "fans_pct": 0, "says": "o post passou batido"}, "failure": {"gap_pct": 10, "fans_pct": 0, "says": "o post passou batido"}, "success": {"gap_pct": 20, "fans_pct": 2, "says": "o post pegou"}, "critical_success": {"gap_pct": 40, "fans_pct": 10, "says": "viralizou"}},
+      "pc_gap_pct": {"nada": 3, "bairro": 3, "cidade": 6, "nacional": 12, "global": 20},
+      "pc_rule": "o perfil do PC cresce pela maior faixa do que saiu dele em público no ciclo. O número que a mesa já narrou entra uma vez por op set world/fame.json followers",
+      "ads_per_follower": 20,
+      "sponsor": {"double_at": 10000000, "max": 3},
+      "sponsor_rule": "o patrocínio novo paga mais pelo público somado da casa e do dono: com 10 milhões, o dobro; teto de 3 vezes",
+      "walk_ins": {"per": 1000000, "max": 5},
+      "walk_ins_rule": "cada milhão de seguidores da casa traz um candidato a mais no recrutamento, até 5"
+    },
+    "rivals": {
+      "rule": "a jogada do ciclo (#group.rivals.table) mexe na vida do rival: caixa que entra pela gente que tem, caçador que ele perde num portal ou contrata, nome e redes. Nunca contra o PC, e nunca um S",
+      "born": {"base": 40, "per": {"S": 15, "A": 1}, "max": 95, "small": 20, "reputacao": 60, "cash_pct": 2},
+      "income_pct": 0.5,
+      "keeps": 2, "hires_note": "com o dobro do preço em caixa, contrata: o A assim que pode, o B um ciclo em cada quatro",
+      "hires": {"A": 1, "B": 4},
+      "viral_one_in": 8,
+      "moves": {"tropeco": {"loses": ["A", "B", "B"], "income": 0, "renome": -1, "reputacao": -1}, "cresce": {"income": 2, "renome": 1}, "frente": {"income": 1.5, "renome": 1}, "compra": {"income": 0.5}, "procura": {}}
+    },
+    "economy": {
+      "rule": "o marco do PC leva o país do feito ao alto na hora, e o projeto do tamanho do país sobe um degrau; passados os dias de #group.macro, volta sozinha. Pedra, cristal, material e lote nunca mudam com isso",
+      "mark": 3,
+      "project": {"pais": 1, "mundo": 3}
+    },
+    "headline": {
+      "rule": "a maior história da casa e a maior de um rival no ciclo viram notícia gravada em _public, com a faixa do nome de quem a fez: a TV, o feed e a conversa a leem de engine midia. Boa notícia sobe o nome de quem a fez. Só notícia do que aconteceu na conta, e nenhuma ruim da casa por enquanto. Só a história grande (big_weight) sai do país",
+      "from_weight": 3,
+      "big_weight": 7,
+      "renome": {"cidade": 1, "nacional": 2, "global": 3},
+      "project": {"bairro": 4, "cidade": 6, "pais": 8, "mundo": 9},
+      "says": {"raids": "a {name} fechou {n} portais em três dias, até o rank {top}, sem o mestre dela", "door": "um caçador rank {rank} livre de contrato procurou a {name}", "passed": "a {name} passou a {other} e já é a {at}ª guilda do país em valor", "viral": "um vídeo da {name} viralizou", "loss": "a {name} perdeu um caçador rank {rank} num portal", "hire": "a {name} contratou um caçador rank {rank} por {price} de won"}
+    }
   },
   "group": {
     "source": "decisões do autor 2026-12-16 (pop-ups da leva 310: 'guildas que são empresas… IPO', 'investidores', 'Economia Macro', 'expandir minha empresa para além da guilda', 'o mestre às vezes coloca só para fazer pirraça'). Na obra as guildas grandes são empresas, e não há número de ação nem de fatia",
@@ -172,6 +221,7 @@
       "provisional_why": "a obra dá os S de cada guilda e a ordem delas, e não dá valor nem o quadro inteiro: as contas de A e de B são do projeto",
       "rule": "o valor da guilda é a soma da gente dela, e anda sozinho no ciclo quando alguém entra, sai ou morre; a frente aberta soma o capital. A casa do PC conta ele, os membros com guild.rank e os caçadores contados. A guilda da obra usa o quadro abaixo e guarda o dela em capital.roster",
       "value": {"S": 1000000000000, "A": 50000000000, "B": 5000000000, "C": 500000000, "D": 50000000, "E": 5000000},
+      "newborn": {"kind": "guilda", "agenda": "Crescer pelos portais, pela gente e pelo nome, por vontade própria"},
       "rosters": {
         "org_guilda_cacadores": {"country": "loc_coreia", "size": "grande", "roster": {"S": 2, "A": 25, "B": 50}},
         "org_guilda_tigre_branco": {"country": "loc_coreia", "size": "grande", "roster": {"S": 1, "A": 20, "B": 40}},

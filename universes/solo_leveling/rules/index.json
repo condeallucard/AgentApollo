@@ -345,6 +345,13 @@
       ]
     },
     {
+      "when": "fama da guilda, fama da empresa, rede social, redes sociais, seguidores, Instagram da guilda, viral, manchete, notícia da guilda, placar, ranking das guildas, guilda rival cresceu, lei nova, cargo público, licença, contrato com o governo, economia melhorou",
+      "see": [
+        "rules/company.json#firm",
+        "rules/company.json#leverage"
+      ]
+    },
+    {
       "when": "minha empresa, minha guilda, equipe, tarefa do funcionário, folha de salário, campanha de marketing, recrutar caçador, raide da guilda sem mim, projeto, hospital, escola, caridade, obra, trunfo, cobrar favor, favor político, poder político",
       "see": [
         "rules/company.json#tasks",

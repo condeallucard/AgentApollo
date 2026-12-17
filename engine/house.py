@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import copy
 
-from . import fame, group
+from . import fame, firm, group
 from .campaign import Campaign
 from .errors import EngineError, Report
 
@@ -48,6 +48,9 @@ def marketing(b, s: dict, degree: str, day: int) -> str:
     from .company import _campanha
 
     t, said = b.rule["tasks"]["campanha"], []
+    b.post = degree  # quem cuida do marketing posta todo ciclo; o mesmo dado diz como o post foi
+    if degree == "critical_success":
+        b.stories.append((6, b.fid, b.firm["headline"]["says"]["viral"].format(name=b.name), True))
     markets = (b.comp.get("order") or {}).get("markets") or [b.comp["country"]]
     where = next((x for x in markets if int(b.region(x).get("renome", 0) or 0) < int(t["full_from"])), None)
     if where:
@@ -62,8 +65,8 @@ def marketing(b, s: dict, degree: str, day: int) -> str:
 def _offer(b, day: int, i: int) -> dict | None:
     """Um convite filtrado, pelo degrau da fama de onde ele vem: patrocínio ou gente de peso (rules/company.json#offers)."""
     rule, rng = b.rule["offers"], b.seed(day, "convite", i)
-    known = [(loc, st["id"]) for loc in sorted({*b.regions, *b.fame}) if int(b.region(loc).get("reputacao", 50) or 0) >= 50
-             and (st := fame.step_of(b.c, b.region(loc).get("renome", 0)))]
+    known = [(loc, st["id"]) for loc in sorted({*b.regions, *b.pub["fame"]}) if int(b.best(loc).get("reputacao", 50) or 0) >= 50
+             and (st := fame.step_of(b.c, b.best(loc).get("renome", 0)))]
     if not known:
         return None
     loc, step = known[rng(len(known)) - 1]
@@ -71,7 +74,7 @@ def _offer(b, day: int, i: int) -> dict | None:
     if rng(2) == 1:
         sp = rule["sponsor"]
         return {**got, "kind": "patrocinio", "who": sp["from"][rng(len(sp["from"])) - 1], "wants": sp["asks"][rng(len(sp["asks"])) - 1],
-                "pay": int(sp["pay_by_step"][step]), "cycles": int(sp["cycles"])}
+                "pay": round(int(sp["pay_by_step"][step]) * firm.pay_mult(b)), "cycles": int(sp["cycles"])}
     who = rule["invite"][step]
     return {**got, "kind": "convite", "who": who[rng(len(who)) - 1]}
 
@@ -89,7 +92,7 @@ def gente(b, s: dict, degree: str, day: int) -> str:
 
 def door(b, degree: str, day: int, who: str) -> str:
     """O A e o S que vêm pela fama (rules/company.json#tasks.recrutar.fame.door)."""
-    rec = b.region(b.comp["country"])
+    rec = b.best(b.comp["country"])
     step = fame.step_of(b.c, rec.get("renome", 0)) or {}
     if degree not in ("success", "critical_success") or int(rec.get("reputacao", 50) or 0) < 50:
         return ""
@@ -97,6 +100,7 @@ def door(b, degree: str, day: int, who: str) -> str:
         if b.seed(day, who, "porta", rank)(int(one_in)) == 1:
             b.due.append((day, f"a fama trouxe um caçador {rank} livre de contrato que quer entrar na {b.name}: nasce com nome, ficha e um motivo "
                                f"dele, e quem decide é o PC"))
+            b.stories.append((7, b.fid, b.firm["headline"]["says"]["door"].format(name=b.name, rank=rank), True))
             return f"; um {rank} de nome bateu na porta"
     return ""
 
@@ -158,6 +162,9 @@ def raides(b, s: dict, degree: str, day: int) -> str:
     net = gross - rights
     b.cash += net
     note = losses(b, s, day) if degree == "critical_failure" else ""
+    if degree in ("success", "critical_success"):
+        b.stories.append((3 + (degree == "critical_success") + (sum(done.values()) >= 4), b.fid,
+                          b.firm["headline"]["says"]["raids"].format(name=b.name, n=sum(done.values()), top=next(iter(done))), True))
     return f"{sum(done.values())} portais fechados ({', '.join(f'{n} {r}' for r, n in done.items())}): {'+' if net >= 0 else '−'}{_br(abs(net))}{note}"
 
 
@@ -172,7 +179,7 @@ def reach_of(rule: dict, people: int) -> dict:
 def caridade(b, s: dict, degree: str, day: int) -> str:
     rule, said = b.rule["programs"], []
     for p in active(b.comp):
-        cost, reach = int(p["people"]) * int(rule["per_head"][p["type"]]), reach_of(b.rule, int(p["people"]))
+        cost, reach = round(int(p["people"]) * int(rule["per_head"][p["type"]]) * firm.law_cost(b.c, p["country"])), reach_of(b.rule, int(p["people"]))
         if cost > b.cash:
             said.append(f"{p['name']} suspenso por falta de caixa (custa {_br(cost)}): {b.raise_fame(p['country'], {'reputacao': -reach['reputacao']})}")
             continue
@@ -289,7 +296,19 @@ def move_ops(c: Campaign, rec: dict) -> tuple[list[dict], list[str]]:
             "id": f"CASA_{o['id']}", "day": c.today(), "status": "due", "reminder": True, "consequence_of": fid,
             "description": f"O PC aceitou conhecer {o['who']} ({_place(c, o['country'])}). {rule['offers']['invite_rule']}"}})
         return ops, [f"🤝 {o['who']}: aceito; a cena fica devida (CASA_{o['id']}) e acontece quando o jogador quiser"]
-    raise EngineError("HOUSE", f"decisão {move}: depositar, sacar, programa, parar, aceitar ou recusar")
+    if move == "trunfo":
+        from .company import LEVERAGE, open_leverage
+
+        becomes, x = rule["leverage"]["becomes"], next((t for t in open_leverage(c) if t["id"] == rec.get("value")), None)
+        if not x or rec.get("type") not in becomes["kinds"] or len(str(rec.get("text") or "").split()) < 4:
+            raise EngineError("HOUSE", f"--trunfo <id aberto: {', '.join(t['id'] for t in open_leverage(c)) or 'nenhum'}> --vira "
+                                       f"{'|'.join(becomes['kinds'])} --texto \"<o que passou a existir>\" ({becomes['rule']})")
+        at = f"leverage[id={x['id']}]"
+        ops += [{"by": "gm", "op": "set", "file": LEVERAGE, "path": f"{at}.status", "value": "spent", "reason": why},
+                {"by": "gm", "op": "set", "file": LEVERAGE, "path": f"{at}.became", "reason": why,
+                 "value": {"kind": rec["type"], "text": rec["text"], "day": c.today(), "by": "casa"}}]
+        return ops, [f"⚖️ {x['gives']} → {rec['type']} em {_place(c, x['country'])}: {rec['text']}. {becomes['kinds'][rec['type']]['effect']}"]
+    raise EngineError("HOUSE", f"decisão {move}: depositar, sacar, programa, parar, aceitar, recusar ou trunfo")
 
 
 def run_move(c: Campaign, rec: dict, turn: str) -> dict:

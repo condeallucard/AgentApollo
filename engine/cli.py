@@ -685,11 +685,11 @@ def cmd_company(args) -> int:
     from . import company, house
 
     c = Campaign.open(args.campaign)
-    moves = [m for m in ("depositar", "sacar", "programa", "parar", "aceitar", "recusar") if getattr(args, m)]
+    moves = [m for m in ("depositar", "sacar", "programa", "parar", "aceitar", "recusar", "trunfo") if getattr(args, m)]
     if moves:
         if len(moves) > 1 or not args.faction or not args.turn:
             raise EngineError("BAD_ARGS", "uma decisão por vez: company <c> <fac> --<decisão> … --turn T")
-        got = house.run_move(c, {"fid": args.faction, "move": moves[0], "value": getattr(args, moves[0]), "type": args.tipo, "people": args.gente,
+        got = house.run_move(c, {"fid": args.faction, "move": moves[0], "value": getattr(args, moves[0]), "type": args.vira or args.tipo, "text": args.texto, "people": args.gente,
                                  "country": args.pais}, args.turn)
         return _out(args, True, got, "\n".join(got["lines"]))
     if not args.cycle:
@@ -1296,6 +1296,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--parar", metavar="ID", help="encerra um programa")
     sp.add_argument("--aceitar", metavar="ID", help="aceita um convite ou patrocínio do relatório")
     sp.add_argument("--recusar", metavar="ID")
+    sp.add_argument("--trunfo", metavar="ID", help="cobra um trunfo, que vira coisa gravada (--vira, --texto; rules/company.json#leverage.becomes)")
+    sp.add_argument("--vira", metavar="O QUÊ", help="lei, licenca, cargo, contrato ou favor")
+    sp.add_argument("--texto", help="o que passou a existir, numa frase")
     sp.add_argument("--tipo")
     sp.add_argument("--gente", type=int)
     sp.add_argument("--pais")

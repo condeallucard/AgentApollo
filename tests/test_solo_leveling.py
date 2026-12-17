@@ -336,7 +336,8 @@ class SlTableTest(SandboxCase):
         self.assertIn("engine company", company.turn_line(c))
         tid, _ = turns_mod.new_turn(c, "fechar o ciclo", "")
         got = company.run_cycle(c, "fac_casa", tid, rng=lambda n: n - 1)  # 19 com vantagem: sucesso, duas partes, projeto cheio
-        self.assertEqual(got["record"]["net"], -300 - 10**8 + int(2 * 10**8 * 1.2))
+        ads = c.load(f"turns/{tid}.json")["state_changes"][1]["value"]["followers"] * 20  # as redes da casa pagam o anúncio
+        self.assertEqual(got["record"]["net"], -300 - 10**8 + int(2 * 10**8 * 1.2) + ads)
         rel = f"turns/{tid}.json"
 
         def send(change=None):
@@ -414,7 +415,7 @@ class SlTableTest(SandboxCase):
         c.write_now("entities/factions/fac_casa.json", fac)
         c = Campaign.open("sonda")
         broke, seen = plan(20, "success")
-        self.assertEqual((seen, broke["ops"][0]["value"]["cash"]), ([], 1))
+        self.assertEqual((seen, broke["ops"][0]["value"]["cash"]), ([], 1 + 20 * broke["ops"][1]["value"]["followers"]))
         tid, _ = turns_mod.new_turn(c, "pôr dinheiro na casa", "")
         with self.assertRaises(EngineError):
             house.run_move(c, {"fid": "fac_casa", "move": "depositar", "value": 10**15}, tid)
@@ -457,10 +458,11 @@ class SlTableTest(SandboxCase):
         tid, _ = turns_mod.new_turn(c, "sair do portal", "")
         fame.run_mark(c, "s_sozinho", "loc_portal_s", "entrou só e saiu com o portal fechado atrás dele", None, tid)
         turn = c.load_copy(f"turns/{tid}.json")
-        regions = {o["path"]: o["value"]["renome"] for o in turn["state_changes"] if str(o["path"]).startswith("regions.")}
+        regions = {o["path"]: o["value"]["renome"] for o in turn["state_changes"] if str(o.get("path")).startswith("regions.")}
+        self.assertEqual(next(o for o in turn["state_changes"] if o["file"] == "world/economy.json")["value"]["countries"]["loc_coreia"]["mood"], "alta")
         self.assertEqual(regions, {"regions.loc_mundo": 90, "regions.loc_coreia": 100})
         self.assertEqual(codes({**turn, "state_changes": [*turn["state_changes"], shut]}), [])
-        next(o for o in turn["state_changes"] if o["path"] == "regions.loc_mundo")["value"]["renome"] = 100
+        next(o for o in turn["state_changes"] if o.get("path") == "regions.loc_mundo")["value"]["renome"] = 100
         self.assertEqual(codes(turn), ["MARK"])
         c.write_now("world/fame.json", {"regions": {}, "marks": [{"id": "s_sozinho"}]})
         with self.assertRaises(EngineError):
@@ -649,9 +651,102 @@ class SlTableTest(SandboxCase):
         for day in range(6, 120, 3):
             group.cycle(books, day)
         crew = [sum(books.capital[k]["roster"].values()) for k in ("fac_a", "fac_b")]
-        self.assertEqual(sum(crew), 77 + 61)  # a troca é entre elas
-        self.assertNotEqual(crew[0], 77)
+        self.assertNotEqual(crew, [77, 61])  # contratam, perdem e trocam gente, sem o PC mexer em nada
+        self.assertEqual([books.capital[k]["roster"]["S"] for k in ("fac_a", "fac_b")], [2, 1])  # e nunca um S pela tabela
+        self.assertEqual(len([k for k, v in books.capital.items() if v["country"] == "loc_coreia"]), 7)  # as seis da obra e a casa
         self.assertIn("grandes juntas", group.text(c))
+
+    def test_the_house_has_a_life_of_its_own(self):
+        """Autor 2026-12-17 ('a fama da empresa e do Klein é a mesma? Viu onde que o sistema é raso?'): a campanha da casa subia o
+        renome do PC. Cada empresa tem nome, seguidores e caixa; um quarto passa entre a casa e o dono, sem eco."""
+        from unittest import mock
+
+        from engine import company, firm, house
+        from engine import turns as turns_mod
+        from engine.errors import EngineError, Report
+
+        test = mock.patch("engine.company._test_roll", return_value={"degree": "critical_success", "margin": 6})
+        test.start()
+        self.addCleanup(test.stop)
+        c = self._house(task=None, job="marketing")
+        c.write_now("world/fame.json", {"followers": 49000, "regions": {"loc_coreia": {"renome": 60, "reputacao": 78}}})
+        c = Campaign.open("sonda")
+
+        def plan(degree, c=c):
+            return company.plan(c, "fac_casa", lambda *_: {"id": "r1", "total": 20, "dc": 15, "degree": degree})
+        got = plan("critical_success")
+        ops = {(o["file"].split("/")[-1], o.get("path")): o["value"] for o in got["ops"]}
+        pub = ops[("fac_casa.json", "public")]
+        self.assertGreaterEqual(pub["fame"]["loc_coreia"]["renome"], 30 + 8)  # metade do nome dele, e a campanha que viralizou
+        self.assertIn(ops[("fame.json", "regions.loc_coreia")]["renome"], (62, 63))  # ao PC, um quarto
+        self.assertGreater(pub["followers"], 0)
+        self.assertGreater(ops[("fame.json", "followers")], 49000)
+        self.assertEqual(sum(k.endswith(".json") and p == "public" for k, p in ops), 1)  # as da obra nascem inteiras, com a ficha
+        born = [o["value"] for o in got["ops"] if o["op"] == "create" and "factions" in o["file"]]
+        self.assertEqual((len(born), all(x["public"]["followers"] > 0 and x["capital"]["roster"] for x in born)), (6, True))
+        self.assertTrue(any(k["item"]["about"] == ["fac_casa"] for k in got["news"]))
+        self.assertTrue(any("🏆" in x for x in got["lines"]))
+        self.assertNotIn("reputação -", " ".join(plan("critical_failure")["lines"]))  # post ruim não vira polêmica por enquanto
+
+        fac = c.load_copy("entities/factions/fac_casa.json")  # o eco: o que a casa deu ao dono não volta para ela
+        fac["public"] = pub
+        c.write_now("entities/factions/fac_casa.json", fac)
+        c.write_now("world/fame.json", {"regions": {"loc_coreia": ops[("fame.json", "regions.loc_coreia")]}})
+        c = Campaign.open("sonda")
+        books = company._Books(c, "fac_casa", c.faction("fac_casa"))
+        firm.sync(books)
+        self.assertEqual(books.pub["fame"], pub["fame"])
+        books.regions["loc_coreia"]["renome"] += 8
+        books.fame.clear()
+        firm.sync(books)
+        self.assertEqual(books.pub["fame"]["loc_coreia"]["renome"], pub["fame"]["loc_coreia"]["renome"] + 2)
+
+        c.write_now("world/leverage.json", {"leverage": [{"id": "t1", "scale": "pais", "country": "loc_coreia", "gives": "o ministério move uma lei",
+                                                          "source": "x", "since": 0, "status": "open"}]})
+        c = Campaign.open("sonda")
+        tid, _ = turns_mod.new_turn(c, "cobrar a lei", "")
+        with self.assertRaises(EngineError):
+            house.run_move(c, {"fid": "fac_casa", "move": "trunfo", "value": "t1", "type": "milagre", "text": "uma coisa que passou a valer"}, tid)
+        house.run_move(c, {"fid": "fac_casa", "move": "trunfo", "value": "t1", "type": "lei", "text": "o seguro do caçador E passa a ser lei"}, tid)
+        turn, rep = c.load_copy(f"turns/{tid}.json"), Report()
+        house.check(c, turn, rep)
+        self.assertEqual(rep.codes(), [])
+        lev = c.load_copy("world/leverage.json")
+        lev["leverage"][0].update(status="spent")
+        before = {"world/leverage.json": c.load_copy("world/leverage.json")}
+        c.write_now("world/leverage.json", lev)
+        c = Campaign.open("sonda")
+        rep = Report()
+        company.check_sheets(c, {"state_changes": [], "facts": ["x"]}, rep, before)
+        self.assertEqual(rep.codes(), ["LEVERAGE_BECAME"])  # gasto sem virar nada
+        lev["leverage"][0]["became"] = turn["state_changes"][1]["value"]
+        c.write_now("world/leverage.json", lev)
+        c = Campaign.open("sonda")
+        self.assertEqual((firm.law_cost(c, "loc_coreia"), firm.law_cost(c, "loc_mundo")), (0.75, 1.0))
+        self.assertIn("seguro do caçador", company.text(c))
+
+    def test_the_lot_the_night_left_never_breaks(self):
+        """Autor 2026-12-17 ('A Associação fecha no 6º dia'): só o lote da ordem da noite; o que o PC comprou à mão rompe no 7º."""
+        from engine import opt_in
+
+        def lot(**kw):
+            self.c.write_now("world/locations/loc_portal_n.json", {
+                "id": "loc_portal_n", "name": "Portal N", "kind": "portal", "parent": "loc_coreia", "rank_real": "A", "rights_owner": "pc_jin", "closed": False,
+                "clock": {"name": "ruptura", "segments": 7, "filled": 0, "cadence_days": 1, "next_tick_day": 1, "on_complete": "rompe"}, **kw})
+            c, due = Campaign.open("sonda"), []
+            opt_in.advance_place_clocks(c, 8, [], [], [], due, _steps)
+            return c.load("world/locations/loc_portal_n.json"), due
+
+        def _steps(clk, end):
+            done = []
+            while clk["next_tick_day"] <= end and clk["filled"] < clk["segments"]:
+                clk["filled"], clk["next_tick_day"] = clk["filled"] + 1, clk["next_tick_day"] + 1
+                done.append(clk["filled"])
+            return done
+        loc, due = lot(night_wait=True)
+        self.assertEqual((loc["closed"], loc["rights_owner"], due), (True, "associacao", []))
+        loc, due = lot()
+        self.assertEqual((loc["closed"], len(due)), (False, 1))
 
     def test_the_night_order_buys_cleans_and_sells(self):
         """DEV-20261216-SL-87 ('Compra, limpa e vende'): um comando compra os lotes do dia, a tropa limpa os que estão abaixo dela, e

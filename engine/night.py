@@ -122,6 +122,10 @@ def turn_line(c: Campaign) -> str | None:
     have = order(c)
     if not cfg(c) or not have.get("ranks"):
         return None
+    if wait := [x for x in map(c.load, c.listdir("world/locations")) if x.get("night_wait") and not x.get("closed")]:
+        return f"🌙 a tropa parou, e espera o PC: " + " · ".join(
+            f"{x['name']}, mais {max(0, int(x['clock']['segments']) - 1 - int(x['clock']['filled']))} dia(s) [{x['id']}]" for x in wait) \
+            + f". Sem ele, {cfg(c)['unattended']['what']}"
     buy = plan(c, have["ranks"], have.get("places") or [], have.get("max"))[0]
     return buy and (f"🌙 ordem da noite: {len(buy)} lotes de hoje esperam (engine night {c.root.name} --turn T, no turno que passa a noite)") or None
 
@@ -161,6 +165,7 @@ def run(c: Campaign, tid: str, ranks=None, places=None, limit=None, rng=None) ->
             "rank_apparent": row["category"], "rank_real": seen["rank_real"], "rights_owner": pc, "red": seen["red"],
             **({"time_ratio": portals.rules(c)["red"].get("ratio", 24)} if seen["red"] else {}), "measure_day": int(row["day"]),
             "measure_faulty": seen["measure_faulty"], "population": seen["population"],
+            **({"night_wait": True} if why else {}),
             "clock": {"name": "ruptura", "segments": 7, "filled": age, "cadence_days": 1, "next_tick_day": c.today() + 1,
                       "on_complete": "o portal rompe e os monstros saem"}, "closed": not why},
            f"ordem da noite: o direito do {lot} faz o portal lugar (rules/portals.json#place.when)")
@@ -217,7 +222,7 @@ def run(c: Campaign, tid: str, ranks=None, places=None, limit=None, rng=None) ->
     lines = [f"🌙 A noite: {len(buy)} portais comprados, {len(done)} limpos"]
     lines += [f"   {rows[lid]['category']} {rows[lid]['name']} ({rows[lid]['id']}, {by_lot[lid]['kind']}{inside(lid)}): −{portals._bi(rows[lid]['pay'])}, "
               f"+{portals._bi(by_lot[lid]['net'])}" for lid, _ in done]
-    lines += [f"   ⛔ {rows[lid]['category']} {rows[lid]['name']} ({rows[lid]['id']}): {why}. Espera o PC [{lid}]" for lid, why in stops]
+    lines += [f"   ⛔ {rows[lid]['category']} {rows[lid]['name']} ({rows[lid]['id']}): {why}. Espera o PC até o dia {int(rows[lid]['day']) + 5} [{lid}]" for lid, why in stops]
     if done:
         total = {k: sum(x[k] for x in got["rows"]) for k in ("stones", "crystals", "material")}
         lines.append(f"   🪨 {portals._bi(total['stones'])} em pedras · 💎 {portals._bi(total['crystals'])} em cristais · 🦴 {portals._bi(total['material'])} em material · "

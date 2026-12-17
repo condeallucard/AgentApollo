@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 
 from .campaign import Campaign
+from . import firm
 from .errors import EngineError, Report
 
 ECONOMY = "world/economy.json"
@@ -151,6 +152,41 @@ class _Deal:
                 self.op("append", LEVERAGE, "leverage", r)
 
 
+def new_capital(c: Campaign, fac: dict, size: str, country: str) -> dict:
+    """A ficha de capital de quem ainda não tem, pelo porte e pela gente: a casa inteira do PC, ou os donos da tabela."""
+    rule, pc = cfg(c), c.meta.get("player_character")
+    cap = {"value": int(c.universe.rules("economy")["investments"]["porte"][size]["value_copper"]), "listed": False, "country": country}
+    if fac.get("leader") == pc:  # nasce inteira dele, e o que já pôs nas frentes conta
+        now = worth(rule, people(c, fac))
+        cap["owners"], cap["people"] = {pc: 100}, now
+        cap["value"] = max(1, now) + sum(int(f["capital"]) for f in ((fac.get("company") or {}).get("fronts") or {}).values())
+        return cap
+    cap["owners"], cap["listed"] = {}, PUBLIC in rule["open_owners"][size]
+    for k, v in rule["open_owners"][size].items():
+        who = (fac.get("leader") or PARTNERS) if k == "leader" else k
+        cap["owners"][who] = cap["owners"].get(who, 0) + v
+    revalue(c, rule, fac, cap)
+    return cap
+
+
+def enroll(b) -> None:
+    """Quem joga o ciclo: a casa e as da obra no país dela, com ficha de capital; a que a mesa ainda não gravou nasce aqui."""
+    c, rule, home = b.c, b.rule["group"], b.comp["country"]
+    if b.fid not in b.capital:
+        b.capital[b.fid] = new_capital(c, b.fac, "pequena", home)
+    byref = {f.get("canon_ref"): f for f in c.factions().values()}
+    for ref, r in rule["people"]["rosters"].items():
+        fac = byref.get(ref)
+        if r["country"] != home or (fac and fac.get("capital")):
+            continue
+        if not fac:
+            name = (c.universe.canon_get(ref) or {}).get("name", ref).split(" (")[0]
+            fac = {"id": "fac_" + ref.split("_", 2)[-1], "canon_ref": ref, "name": name, "members": [], "leader": None, "clocks": [], "resources": [],
+                   **{k: v for k, v in rule["people"]["newborn"].items()}, "sovereignty": {"kind": "subordinada", "of": home}}
+            b.newborn[fac["id"]] = fac
+        b.capital[fac["id"]] = new_capital(c, fac, r["size"], home)
+
+
 def _abrir(d: _Deal, fid: str, size: str | None = None, country: str | None = None, **_) -> None:
     c, rule, fac = d.c, cfg(d.c), d.c.faction(fid)
     if fac is None or fac.get("capital"):
@@ -162,19 +198,7 @@ def _abrir(d: _Deal, fid: str, size: str | None = None, country: str | None = No
     country = country or (fac.get("company") or {}).get("country")
     if size not in rule["open_owners"] or not c.location(country or ""):
         raise EngineError("GROUP", f"{fid}: porte {'|'.join(rule['open_owners'])} e --pais <loc> existente ({rule['record']})")
-    cap = {"value": int(c.universe.rules("economy")["investments"]["porte"][size]["value_copper"]), "listed": False, "country": country}
-    if own:  # a casa nasce inteira do PC, e o que ele já pôs nas frentes conta
-        cap["owners"] = {d.pc: 100}
-    else:
-        cap["owners"], cap["listed"] = {}, PUBLIC in rule["open_owners"][size]
-        for k, v in rule["open_owners"][size].items():
-            who = (fac.get("leader") or PARTNERS) if k == "leader" else k
-            cap["owners"][who] = cap["owners"].get(who, 0) + v
-    if own:
-        cap["value"] = max(1, worth(rule, people(c, fac))) + sum(int(f["capital"]) for f in ((fac.get("company") or {}).get("fronts") or {}).values())
-        cap["people"] = worth(rule, people(c, fac))
-    else:
-        revalue(c, rule, fac, cap)
+    cap = new_capital(c, fac, size, country)
     d.capital(fid, cap)
     d.lines.append(f"🏛️ {fac.get('name', fid)}: vale {_br(cap['value'])}; donos: {_owners(c, cap)}")
 
@@ -364,7 +388,7 @@ def check(c: Campaign, turn: dict, rep: Report) -> None:
         path, file = str(o.get("path") or ""), str(o.get("file") or "")
         hand = file == ECONOMY or (file.startswith("entities/factions/") and (path.split(".")[0] == "capital" or path.startswith("company.fronts")))
         demand = path.startswith("capital.demands[") and path.endswith(".status")  # cumprir ou romper a exigência é da mesa
-        if hand and not demand and not str(o.get("reason") or "").startswith(("grupo:", "empresa:", "retcon:")):
+        if hand and not demand and not str(o.get("reason") or "").startswith(("grupo:", "empresa:", "marco:", "retcon:")):
             rep.error("GROUP_HAND", f"{file} {path}: dono, valor, frente e economia só mudam pelo engine group (rules/company.json#group)")
 
 
@@ -394,23 +418,32 @@ def front_work(b, s: dict, degree: str, day: int) -> str:
 
 
 def _rival(b, fid: str, rng, day: int, called: bool) -> tuple[int, str, bool]:
-    """A jogada do rival no ciclo, pelo dado: (o que muda no valor, a frase, se procurou o PC)."""
+    """A jogada do rival no ciclo, pelo dado, e a vida dele depois dela: (o que muda no valor, a frase, se procurou o PC)."""
+    pct, note, called, move = _rival_move(b, fid, rng, day, called)
+    return pct, note + firm.rival(b, fid, move, rng, day), called
+
+
+def _rival_move(b, fid: str, rng, day: int, called: bool) -> tuple[int, str, bool, str]:
     table, c = b.rule["group"]["rivals"]["table"], b.c
     face = rng(6)
     move = next(x for x in table if face in x["faces"])
     if move["id"] == "compra":
         target = next((k for k, v in sorted(b.capital.items()) if k not in (fid, b.fid) and v["owners"].get(PUBLIC, 0) >= move["pct"]), None)
         if not target:
-            return 0, "", called
+            return 0, "", called, move["id"]
         own = b.capital[target]["owners"]
         own[PUBLIC], own[fid] = own[PUBLIC] - move["pct"], own.get(fid, 0) + move["pct"]
-        return move["value_pct"], f"; comprou {_pct(move['pct'])} de {c.faction(target).get('name', target)}", called
+        return move["value_pct"], f"; comprou {_pct(move['pct'])} de {who(b, target)}", called, move["id"]
     if move["id"] == "procura":
         if called:
-            return 0, "", called
-        b.due.append((day, f"{c.faction(fid).get('name', fid)}: {move['says']}"))
-        return 0, "; quer conversar com o PC", True
-    return move["value_pct"], f"; {move['says']}", called
+            return 0, "", called, move["id"]
+        b.due.append((day, f"{who(b, fid)}: {move['says']}"))
+        return 0, "; quer conversar com o PC", True, move["id"]
+    return move["value_pct"], f"; {move['says']}", called, move["id"]
+
+
+def who(b, fid: str) -> str:
+    return (b.c.faction(fid) or b.newborn.get(fid) or {}).get("name", fid)
 
 
 def _swap(b, day: int) -> None:
@@ -429,18 +462,19 @@ def _swap(b, day: int) -> None:
     dst = to[rng(len(to)) - 1]
     b.capital[src]["roster"][rank] -= 1
     b.capital[dst]["roster"][rank] = b.capital[dst]["roster"].get(rank, 0) + 1
-    b.lines.append(f"   🔁 um {rank} trocou a {b.c.faction(src).get('name', src)} pela {b.c.faction(dst).get('name', dst)}")
+    b.lines.append(f"   🔁 um {rank} trocou a {who(b, src)} pela {who(b, dst)}")
 
 
 def cycle(b, day: int) -> None:
     """O fim do ciclo: o valor de cada empresa, o que o PC recebe como dono e a jogada de cada rival."""
     c, rule, pc, called = b.c, b.rule.get("group") or {}, b.c.meta.get("player_character"), False
     for fid, cap in sorted(b.capital.items()):
-        if moved := revalue(c, rule, c.faction(fid), cap, b.hunters if fid == b.fid else None):
-            b.lines.append(f"   👥 {c.faction(fid).get('name', fid)}: {'+' if moved > 0 else '−'}{_br(abs(moved))} pela gente que tem")
+        moved = revalue(c, rule, c.faction(fid) or b.newborn[fid], cap, b.hunters if fid == b.fid else None)
+        if moved and fid == b.fid:
+            b.lines.append(f"   👥 {who(b, fid)}: {'+' if moved > 0 else '−'}{_br(abs(moved))} pela gente que tem")
     _swap(b, day)
     for fid in sorted(b.capital):
-        cap, rng, name = b.capital[fid], b.seed(day, "grupo", fid), c.faction(fid).get("name", fid)
+        cap, rng, name = b.capital[fid], b.seed(day, "grupo", fid), who(b, fid)
         mine, note = cap["owners"].get(pc, 0), ""
         pct = rule["macro"]["moods"][mood_of(c, cap["country"], day)]["value_pct"] + rule["drift"][rng(len(rule["drift"])) - 1]
         if "ipo_day" in cap:  # o primeiro ciclo na bolsa tem a tabela dele
@@ -454,6 +488,7 @@ def cycle(b, day: int) -> None:
             extra, note, called = _rival(b, fid, rng, day, called)
             pct += extra
         cap["value"] = max(1, round(cap["value"] * (1 + pct / 100)))
+        b.moved[fid] = f"{pct:+d}%{note}"
         line = f"   📈 {name}: {pct:+d}%{note} (vale {_br(cap['value'])})"
         if fid != b.fid and mine >= rule["steps"][0]["pct"]:
             gain = round(cap["value"] * mine / 100 * rule["dividend_pct"]["control" if mine >= rule["control_pct"] else "holder"] / 100)
@@ -461,7 +496,9 @@ def cycle(b, day: int) -> None:
             line += f"; o PC recebe {_br(gain)} pelos {_pct(mine)}"
             if mine >= rule["control_pct"]:
                 b.reopen.append(f"trunfo_controle_{fid}")
-        b.lines.append(line)
+        if fid != b.fid and mine < rule["steps"][0]["pct"]:
+            line = ""  # o rival em que o PC não tem parte vai só no placar
+        b.lines += [line] if line else []
         b.lines += [f"   🤝 {x['npc']} ainda espera: {x['wants']}" for x in cap.get("demands") or []
                     if x.get("status") == "open" and day - int(x["since"]) >= int(rule["investor"]["patience_days"])]
     b.front_gain = 0
@@ -486,6 +523,8 @@ def text(c: Campaign) -> str:
         step = next((s for s in rule["steps"] if s["pct"] > mine), None)
         out.append(f"🏛️ {f.get('name', fid)} ({fid}) · vale {_br(cap['value'])} · {'na bolsa' if cap['listed'] else 'capital fechado'} · "
                    f"{c.location(cap['country']).get('name')}, economia: {mood_of(c, cap['country'])} · donos: {_owners(c, cap)}")
+        if said := firm.text(c, f):
+            out.append(f"   {said}")
         if step and f.get("leader") != pc:
             out.append(f"   {_pct(step['pct'])} ({step['name']}: {step['gives']}) custa {_br(stake_cost(cap['value'], mine, step['pct'], rule['premium']))}")
     total: dict = {}  # as da obra pelo quadro, com a ficha de capital ou sem ela

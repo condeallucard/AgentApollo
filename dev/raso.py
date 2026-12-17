@@ -138,6 +138,23 @@ def forgotten(camp: Path, turns: list[dict]) -> list[str]:
     return out + ([f"{len(old)} devido(s) há mais de 3 dias: {', '.join(old[:12])}"] if old else [])
 
 
+def lifeless(camp: Path, turns: list[dict]) -> list[str]:
+    """Quem nasceu há mais de 40 turnos aplicados e nunca mais mudou: facção parada, e NPC com objetivo que nenhum turno andou."""
+    made, moved, out = {}, collections.Counter(), []
+    for n, t in enumerate(turns):
+        for o in t.get("state_changes") or []:
+            who = Path(str(o.get("file") or "")).stem
+            if o.get("op") == "create" or who not in made:
+                made.setdefault(who, n)
+            if o.get("op") != "create":
+                moved[who] += 1
+    names = {p.stem: load(p) or {} for p in camp.glob("entities/factions/*.json")}
+    for fid, fac in names.items():
+        if not moved[fid] and len(turns) - made.get(fid, 0) > 40:
+            out.append(f"facção {fid} ({fac.get('name')}): nenhuma mudança gravada em {len(turns) - made.get(fid, 0)} turnos")
+    return out
+
+
 def talks() -> dict[str, set]:
     """{sistema: os que ele lê ou mexe junto}: a mesma função do engine toca os dois (dev/mapa.json#systems)."""
     systems, out = load(ROOT / "dev/mapa.json")["systems"], collections.defaultdict(set)
@@ -173,7 +190,8 @@ def report(camp: Path, horizon: int = 23) -> dict[str, list[str]]:
             f"5. relógio que não enche em {horizon} dias": stuck_clocks(camp, horizon),
             "6. teste extremo que não mudou nada": flat_tests(turns),
             "7. fio ou dívida esquecida": forgotten(camp, turns),
-            "8. sistema que não conversa com outro": unlinked()}
+            "8. sistema que não conversa com outro": unlinked(),
+            "9. coisa sem vida própria": lifeless(camp, turns)}
 
 
 if __name__ == "__main__":

@@ -75,6 +75,7 @@
     "ranks": ["C", "B", "A"],
     "red_from": ["B", "A"],
     "boss": {"one_in": 8},
+    "unattended": {"source": "decisão do autor 2026-12-17: 'A Associação fecha no 6º dia'", "owner": "associacao", "what": "a Associação manda uma equipe no sexto dia e fecha: ele perde só o que pagou pelo lote"},
     "spoils": {"source_rule": "rules/system.json#shop.system_drop: um d20 do PC por rank vale para todos os chefes dele na noite", "note": "Vende na Loja como está (engine shop <c> --vender), ou o jogador abre e o Mestre rola cada peça"}
   },
   "kinds": {
