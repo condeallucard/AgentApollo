@@ -313,6 +313,14 @@
       ]
     },
     {
+      "when": "quanto vale a guilda, valor da guilda, transferência, passe, luvas, contratar caçador de outra guilda, tirar caçador da guilda rival, caçador S ou A quer entrar, recrutar S",
+      "see": [
+        "rules/company.json#group.people",
+        "rules/company.json#group.transfers",
+        "rules/company.json#tasks.recrutar"
+      ]
+    },
+    {
       "when": "comprar empresa, comprar guilda, ações, dono, sócio, IPO, bolsa, investidor, economia, crise, mercado, construtora, emissora, banco, energia, rival, negócio fora da guilda, grupo empresarial",
       "see": [
         "rules/company.json#group",

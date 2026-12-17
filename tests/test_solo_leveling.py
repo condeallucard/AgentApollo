@@ -600,6 +600,59 @@ class SlTableTest(SandboxCase):
         rows = [f for x in c.universe.rules("company")["group"]["rivals"]["table"] for f in x["faces"]]
         self.assertEqual(sorted(rows), [1, 2, 3, 4, 5, 6])
 
+    def test_the_guild_is_worth_its_people_and_they_change_house(self):
+        """DEV-20261216-SL-81: o valor das guildas era um número por porte. Vale a gente que tem; o passe paga o que a pessoa vale e
+        pede a decisão dela; o rival troca gente com rival, e nunca com a casa do PC."""
+        from engine import company, group
+        from engine import turns as turns_mod
+        from engine.errors import EngineError, Report
+
+        c = self._house()
+        rule = c.universe.rules("company")["group"]
+        sheet = c.load_copy(c.character_path("npc_do"))
+        for who, rank in (("npc_mestre", "S"), ("npc_alvo", "B"), ("npc_livre", "C")):
+            c.write_now(f"entities/characters/{who}.json", {**sheet, "id": who, "guild": {"rank": rank}})
+        base = {"kind": "guilda", "sovereignty": "subject"}
+        old = {"value": 5 * 10**11, "listed": True, "country": "loc_coreia", "owners": {"npc_mestre": 35, "socios": 20, "publico": 45}}
+        c.write_now("entities/factions/fac_a.json", {**base, "id": "fac_a", "name": "A", "canon_ref": "org_guilda_cacadores", "leader": "npc_mestre",
+                                                     "members": ["npc_mestre", "npc_alvo"], "capital": old})
+        c.write_now("entities/factions/fac_b.json", {**base, "id": "fac_b", "name": "B", "canon_ref": "org_guilda_tigre_branco", "leader": None,
+                                                     "members": []})
+        pc = c.load_copy(c.character_path("pc_jin"))
+        pc["money"]["copper"], pc["guild"] = 10**13, {"rank": "S"}
+        c.write_now(c.character_path("pc_jin"), pc)
+        c = Campaign.open("sonda")
+        self.assertEqual(group.deal(c, "abrir", {"fid": "fac_b"}).ops[0]["value"]["value"], 22 * 10**11)  # o quadro da obra dispensa o porte
+        self.assertGreaterEqual(group.deal(c, "abrir", {"fid": "fac_casa"}).ops[0]["value"]["value"], 10**12)  # o PC rank S é gente dela
+        with self.assertRaises(EngineError):
+            group.deal(c, "passe", {"fid": "fac_casa", "hunter": "npc_mestre"})  # o mestre não tem passe
+        free = group.deal(c, "passe", {"fid": "fac_casa", "hunter": "npc_livre", "amount": 7})
+        self.assertEqual((free.ops[0]["value"], free.asks), (-7, ["npc_livre"]))
+
+        tid, _ = turns_mod.new_turn(c, "chamar o caçador da guilda rival", "")
+        group.run(c, "passe", {"fid": "fac_casa", "hunter": "npc_alvo", "amount": 10**9}, tid)
+        turn, rep = c.load_copy(f"turns/{tid}.json"), Report()
+        group.check(c, turn, rep)
+        self.assertEqual(rep.codes(), ["GROUP_DECISION"])
+        ops = {(o["file"].split("/")[-1], o["path"]): o["value"] for o in turn["state_changes"]}
+        self.assertEqual(ops[("pc_jin.json", "money.copper")], -(5 * 10**9 + 10**9))
+        self.assertEqual((ops[("fac_a.json", "members")], ops[("fac_casa.json", "members")]), (["npc_mestre"], "npc_alvo"))
+        self.assertEqual(ops[("fac_a.json", "capital")]["roster"]["B"], rule["people"]["rosters"]["org_guilda_cacadores"]["roster"]["B"] - 1)
+
+        b_fac = c.load_copy("entities/factions/fac_b.json")
+        b_fac["capital"] = group.deal(c, "abrir", {"fid": "fac_b"}).ops[0]["value"]
+        c.write_now("entities/factions/fac_b.json", b_fac)
+        c = Campaign.open("sonda")
+        books = company._Books(c, "fac_casa", c.faction("fac_casa"))
+        group.cycle(books, 3)
+        self.assertGreater(books.capital["fac_a"]["value"], 3 * 10**12)  # a ficha velha, pelo porte, passa a valer a gente
+        for day in range(6, 120, 3):
+            group.cycle(books, day)
+        crew = [sum(books.capital[k]["roster"].values()) for k in ("fac_a", "fac_b")]
+        self.assertEqual(sum(crew), 77 + 61)  # a troca é entre elas
+        self.assertNotEqual(crew[0], 77)
+        self.assertIn("grandes juntas", group.text(c))
+
     def test_the_fame_brings_people_by_itself(self):
         """DEV-20261216-SL-79: renome 90 e nenhuma visita em 237 turnos da klein. O tick tira, e quem vem nasce devido."""
         from engine.world import fame_draw_due

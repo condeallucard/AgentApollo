@@ -706,7 +706,7 @@ def cmd_group(args) -> int:
 
     c = Campaign.open(args.campaign)
     given = {"abrir": args.abrir, "comprar": args.comprar, "vender": args.vender, "ipo": args.ipo, "investidor": args.investidor,
-             "frente": args.frente, "economia": args.economia}
+             "frente": args.frente, "economia": args.economia, "passe": args.passe}
     moves = [k for k, v in given.items() if v]
     if not moves:
         return _out(args, True, {fid: f["capital"] for fid, f in group.groups(c).items()}, group.text(c))
@@ -715,7 +715,8 @@ def cmd_group(args) -> int:
     move = moves[0]
     fid = given[move] if move in ("abrir", "comprar", "vender", "economia") else group.house(c)
     got = group.run(c, move, {"fid": fid, "pct": args.pct, "size": args.porte, "country": args.pais, "seller": args.de, "buyer": args.para,
-                              "investor": args.investidor, "demand": args.exige, "kind": args.frente, "amount": args.capital,
+                              "investor": args.investidor, "demand": args.exige, "kind": args.frente, "hunter": args.passe,
+                              "amount": args.luvas if args.passe else args.capital,
                               "mood": args.momento, "cause": args.causa}, args.turn)
     return _out(args, True, got, "\n".join(got["lines"]))
 
@@ -1299,6 +1300,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--ipo", action="store_true", help="a casa do PC vai à bolsa com --pct")
     sp.add_argument("--investidor", metavar="NPC", help="quem entra com dinheiro por --pct, e o que --exige")
     sp.add_argument("--frente", help="abre ou aumenta uma frente com --capital")
+    sp.add_argument("--passe", metavar="NPC", help="o caçador troca de casa e vem para a do PC: passe à casa dele mais --luvas (decisão dele)")
+    sp.add_argument("--luvas", type=int, default=0, metavar="WON")
     sp.add_argument("--economia", metavar="LOC", help="o momento de um país: --momento e --causa")
     for opt in ("--de", "--para", "--exige", "--pais", "--momento", "--causa", "--turn"):
         sp.add_argument(opt)

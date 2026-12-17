@@ -490,7 +490,7 @@
       "provisional": true,
       "provisional_why": "a obra não dá valor de guilda nem critério de porte; números do projeto",
       "grande": {
-        "rule": "as do topo do cânone (a Guilda dos Caçadores, a Tigre Branco, a Yujin Construção) e quem tem 50+ caçadores e raide A+ toda semana",
+        "rule": "as do topo do cânone (a Yujin Construção; o valor da guilda sai da gente dela, rules/company.json#group.people) e quem tem 50+ caçadores e raide A+ toda semana",
         "value_copper": 500000000000
       },
       "media": {

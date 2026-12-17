@@ -164,9 +164,29 @@
     "source": "decisões do autor 2026-12-16 (pop-ups da leva 310: 'guildas que são empresas… IPO', 'investidores', 'Economia Macro', 'expandir minha empresa para além da guilda', 'o mestre às vezes coloca só para fazer pirraça'). Na obra as guildas grandes são empresas, e não há número de ação nem de fatia",
     "provisional": true,
     "provisional_why": "os degraus de dono seguem o comum das sociedades abertas (um terço trava, metade manda); prêmio, lucro e jogadas contados em 7 ciclos (23 dias), para rever depois de uma mesa",
-    "record": "a mesma ficha para a casa do PC e para os rivais, em qualquer país: entities/factions/<fac>.json capital {value, listed, country, owners: {<id>: pct}}. Nasce por engine group <c> --abrir <fac> --porte <grande|media|pequena> --pais <loc> --turn T (o porte: rules/economy.json#investments.porte; o da casa do PC sai da gente que ela tem). Menos de 5% de uma empresa é carteira (rules/economy.json#investments.pieces), não dono",
+    "record": "a mesma ficha para a casa do PC e para os rivais, em qualquer país: entities/factions/<fac>.json capital {value, listed, country, owners: {<id>: pct}}. Nasce por engine group <c> --abrir <fac> --porte <grande|media|pequena> --pais <loc> --turn T (o valor sai da gente: #group.people; a guilda da obra já tem o quadro e dispensa --porte e --pais; a sem quadro começa pelo porte de rules/economy.json#investments.porte). Menos de 5% de uma empresa é carteira (rules/economy.json#investments.pieces), não dono",
     "kinds": ["guilda", "empresa"],
-    "size_by_people": {"grande": 50, "media": 10, "pequena": 0},
+    "people": {
+      "source": "decisão do autor 2026-12-17 (pop-up da leva 320, 'O Recomendado': a guilda vale a gente que tem; DEV-20261216-SL-81)",
+      "provisional": true,
+      "provisional_why": "a obra dá os S de cada guilda e a ordem delas, e não dá valor nem o quadro inteiro: as contas de A e de B são do projeto",
+      "rule": "o valor da guilda é a soma da gente dela, e anda sozinho no ciclo quando alguém entra, sai ou morre; a frente aberta soma o capital. A casa do PC conta ele, os membros com guild.rank e os caçadores contados. A guilda da obra usa o quadro abaixo e guarda o dela em capital.roster",
+      "value": {"S": 1000000000000, "A": 50000000000, "B": 5000000000, "C": 500000000, "D": 50000000, "E": 5000000},
+      "rosters": {
+        "org_guilda_cacadores": {"country": "loc_coreia", "size": "grande", "roster": {"S": 2, "A": 25, "B": 50}},
+        "org_guilda_tigre_branco": {"country": "loc_coreia", "size": "grande", "roster": {"S": 1, "A": 20, "B": 40}},
+        "org_guilda_fama": {"country": "loc_coreia", "size": "grande", "roster": {"S": 1, "A": 8, "B": 25}},
+        "org_guilda_fiend": {"country": "loc_coreia", "size": "grande", "roster": {"S": 1, "A": 8, "B": 20}},
+        "org_guilda_cavaleiros": {"country": "loc_coreia", "size": "media", "roster": {"A": 12, "B": 30}},
+        "org_guilda_reapers": {"country": "loc_coreia", "size": "media", "roster": {"A": 10, "B": 25}}
+      }
+    },
+    "transfers": {
+      "source": "decisão do autor 2026-12-17 (pop-up da leva 320, 'As três portas')",
+      "rule": "caçador muda de casa por três portas. A fama: ele bate na porta sozinho (rules/company.json#tasks.recrutar.fame). O convite: o autônomo, só com as luvas. O passe: quem tem guilda custa a ela o que a pessoa vale, mais as luvas. Nas três a palavra é do caçador (npc_decisions: o que ele quer e o que sabe do PC), e ele entra por engine group <c> --passe npc_x --luvas N --turn T. O mestre de uma guilda não tem passe",
+      "never": "rival que tira gente da casa do PC: pela tabela, nunca; só com motivo gravado, e em cena",
+      "rivals": {"one_in": 3, "ranks": ["A", "B", "B"]}
+    },
     "open_owners": {"grande": {"leader": 35, "socios": 20, "publico": 45}, "media": {"leader": 70, "socios": 30}, "pequena": {"leader": 100}},
     "premium": 0.6,
     "premium_rule": "a fatia de p% custa valor × p% × (1 + p% × 0,6), contada sobre a fatia inteira: 5% sai quase pelo preço, 51% sai 31% mais caro. Da bolsa e dos sócios compra-se na hora; do dono com nome, só se ele decidir vender (npc_decisions)",
