@@ -34,8 +34,16 @@ class RasoTest(unittest.TestCase):
                 put(f"turns/T00000{n}.json", {"turn": f"T00000{n}", "status": "applied", "state_changes": ops, "clock_before": {"absolute_day": n},
                                               "rolls": [{"id": "r9", "skill": "labia", "actor": "npc_a", "degree": "critical_success"}]})
             got = {k[0]: " ".join(v) for k, v in raso.report(camp).items()}
-        for signal, word in (("1", "renome"), ("2", "brilho_inutil"), ("3", "copper"), ("4", "company.json"), ("5", "fac_y"), ("6", "labia"), ("7", "t1")):
+        for signal, word in (("1", "renome"), ("2", "brilho_inutil"), ("3", "copper"), ("4", "company.json"), ("5", "fac_y"), ("6", "labia"), ("7", "t1"),
+                             ("8", "ilha")):
             self.assertIn(word, got[signal], signal)
+
+    def test_no_new_island_in_the_engine(self):
+        """O autor, 2026-12-17: 'o maior problema do RPG são os sistemas rasos'. Sistema novo nasce conversando com dois que já
+        existiam; a lista de ilhas de dev/mapa.json só desce."""
+        doc = json.loads((REPO / "dev" / "mapa.json").read_text(encoding="utf-8"))
+        self.assertEqual(raso.islands(raso.talks()), doc["islands"], "ligue o sistema a outro, ou tire da lista a ilha que deixou de ser")
+        self.assertTrue(all(w["a"] in doc["systems"] and w["b"] in doc["systems"] and w["why"] for w in doc["wanted"]))
 
     def test_a_rule_with_a_test_says_what_the_degree_changes(self):
         """A regra do SL que manda testar alguém diz o que o grau muda, ou aponta a que diz."""

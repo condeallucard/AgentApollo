@@ -1,0 +1,121 @@
+{
+ "what": "o mapa de quem conversa com quem no engine (pedido do autor 2026-12-17: 'veja o que no engine não conversa com o que mas deveria'). dev/raso.py lê daqui o sinal 8. Dois sistemas conversam quando a mesma função do engine lê os dois",
+ "rule": "sistema novo entra aqui no mesmo commit, com a expressão do estado dele, e nasce lendo ou mexendo em dois que já existiam; a lista islands só desce (tests/test_raso.py)",
+ "systems": {
+  "fama": "\\bfame\\b|renome|reputacao",
+  "casa": "[\\\"']company[\\\"']|\\bcompany\\.\\w|\\bhouse\\.\\w",
+  "dono de empresa": "[\\\"']capital[\\\"']|\\bgroup\\.\\w",
+  "economia do país": "\\bmood_of\\b|ECONOMY\\b",
+  "trunfo": "LEVERAGE|leverage|trump",
+  "portal": "board\\.json|[\\\"']portal[\\\"']|\\bportals\\.\\w|rank_real|place_prefix",
+  "Loja e ouro": "\\bshop\\.\\w|sell_to_shop|equipment_by_rank",
+  "lei e crime": "\\(\\\"laws\\\"\\)|\\bcrime",
+  "relógio de facção": "[\\\"']clocks?[\\\"']",
+  "relação": "relationships?\\b|\\bbond|attitude",
+  "notícia": "_public\\b|knowledge/|holder_path|[\\\"']reach[\\\"']",
+  "agenda": "[\\\"']scheduled[\\\"']",
+  "vontade de NPC": "agent_state/npc|[\\\"']goals[\\\"']|[\\\"']intentions[\\\"']|initiative",
+  "tropa": "[\\\"']troop[\\\"']|[\\\"']shadow[\\\"']|\\btroops\\.\\w",
+  "nível": "[\\\"']level[\\\"']|stats\\.level|stats\\.xp",
+  "língua": "languages",
+  "dinheiro": "money\\.|[\\\"']money[\\\"']",
+  "missão": "quests?/|[\\\"']quests?[\\\"']|daily_quest",
+  "mídia": "interview|media_text|daily_post|reach_band",
+  "viagem": "travel",
+  "morte": "[\\\"']dead[\\\"']",
+  "rumor": "rumor"
+ },
+ "islands": [
+  "economia do país",
+  "lei e crime",
+  "língua",
+  "mídia"
+ ],
+ "wanted": [
+  {
+   "a": "economia do país",
+   "b": "fama",
+   "why": "o feito do PC que salva ou levanta um país mexe na economia dele, e ninguém precisa lembrar",
+   "status": "aberta"
+  },
+  {
+   "a": "economia do país",
+   "b": "dinheiro",
+   "why": "imóvel, aluguel e salário de um país em alta ou em crise mudam de preço (nunca pedra, cristal ou portal: autor 2026-12-16)",
+   "status": "aberta"
+  },
+  {
+   "a": "lei e crime",
+   "b": "fama",
+   "why": "o crime que o mundo soube derruba a reputação, e a lei de cada país olha quem ele é",
+   "status": "aberta"
+  },
+  {
+   "a": "lei e crime",
+   "b": "trunfo",
+   "why": "o trunfo de país gasto vira lei, licença ou cargo gravado, e não só uma frase",
+   "status": "aberta"
+  },
+  {
+   "a": "tropa",
+   "b": "notícia",
+   "why": "o que a rua e a câmera viram do exército vira notícia e medo, ou fé",
+   "status": "aberta"
+  },
+  {
+   "a": "tropa",
+   "b": "casa",
+   "why": "a sombra que vai com a equipe da casa segura a baixa, e a que fica guarda a sede e a família",
+   "status": "aberta"
+  },
+  {
+   "a": "relação",
+   "b": "casa",
+   "why": "quem trabalha para ele e gosta dele rende diferente de quem só recebe",
+   "status": "aberta"
+  },
+  {
+   "a": "morte",
+   "b": "casa",
+   "why": "o membro com ficha que morre em raide ou em cena entra na conta da casa: indenização, luto, programa da família",
+   "status": "aberta"
+  },
+  {
+   "a": "língua",
+   "b": "casa",
+   "why": "abrir mercado em outro país pede quem fale a língua, e contratar essa pessoa resolve",
+   "status": "aberta"
+  },
+  {
+   "a": "relógio de facção",
+   "b": "portal",
+   "why": "o relógio dos Monarcas aparece no quadro: cada passo, portais mais altos",
+   "status": "aberta"
+  },
+  {
+   "a": "mídia",
+   "b": "casa",
+   "why": "o ciclo que fechou bem ou mal vira manchete, sem o PC postar",
+   "status": "aberta"
+  },
+  {
+   "a": "missão",
+   "b": "casa",
+   "why": "o povo e a prefeitura pedem à casa, e a casa atende sozinha ou traz a ele",
+   "status": "aberta"
+  },
+  {
+   "a": "dono de empresa",
+   "b": "portal",
+   "why": "a guilda rival fecha portais do quadro, e o valor dela anda com isso",
+   "status": "aberta"
+  },
+  {
+   "a": "economia do país",
+   "b": "portal",
+   "why": "a economia nunca mexe em coisa que sai de portal",
+   "status": "recusada pelo autor 2026-12-16"
+  }
+ ],
+ "wanted_status": "aberta: falta a ligação, e o autor ainda não escolheu; feita (leva N); recusada pelo autor <data>: nunca volta a ser proposta"
+}

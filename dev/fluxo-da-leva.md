@@ -17,6 +17,7 @@ Referência autoritativa do fluxo. O recado da leva define o escopo e as exceç�
    Todo achado tem etiqueta: [DEV] é do Dev; [Design] é do Designer. O Dev não resolve [Design].
 2. Ache a causa antes de corrigir. Todo conserto leva um teste que reprova no código antigo e passa no
    novo; confira isso de fato, restaurando o arquivo antigo temporariamente.
+   Sistema novo ou mexido: confira o `dev/mapa.json` (quem conversa com quem, o que falta ligar e o que o autor recusou).
    Achado de sistema (fama, dinheiro, empresa, poder): rode `python dev/raso.py <pasta da campanha>` antes de
    propor e outra vez depois do ensaio. Ele aponta o número que só sobe, o que ninguém lê, o dinheiro parado, a regra
    nunca usada, o relógio que não enche e o teste que não mudou nada. É suspeita: abra o assunto inteiro.

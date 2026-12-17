@@ -2,11 +2,12 @@
 
     python dev/raso.py <pasta da campanha> [--dias 23]
 
-Sete sinais, cada um com o porquê (achado DEV-20261216-SL-79: 'muito sistema, mas tudo raso demais'). É suspeita, nunca
+Oito sinais, cada um com o porquê (achado DEV-20261216-SL-79: 'muito sistema, mas tudo raso demais'). É suspeita, nunca
 sentença: o Dev abre o assunto inteiro, e o autor decide. Roda no começo de toda leva de achado e depois do ensaio dela.
 """
 from __future__ import annotations
 
+import ast
 import collections
 import json
 import re
@@ -137,6 +138,31 @@ def forgotten(camp: Path, turns: list[dict]) -> list[str]:
     return out + ([f"{len(old)} devido(s) há mais de 3 dias: {', '.join(old[:12])}"] if old else [])
 
 
+def talks() -> dict[str, set]:
+    """{sistema: os que ele lê ou mexe junto}: a mesma função do engine toca os dois (dev/mapa.json#systems)."""
+    systems, out = load(ROOT / "dev/mapa.json")["systems"], collections.defaultdict(set)
+    for f in (ROOT / "engine").glob("*.py"):
+        if f.stem in WRITERS - {"apply", "memory"}:
+            continue
+        src = f.read_text(encoding="utf-8")
+        lines = src.splitlines()
+        for fn in (n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.FunctionDef)):
+            hit = [s for s, rx in systems.items() if re.search(rx, "\n".join(lines[fn.lineno - 1:fn.end_lineno]))]
+            for s in hit:
+                out[s] |= set(hit) - {s}
+    return {s: out[s] for s in systems}
+
+
+def islands(got: dict[str, set]) -> list[str]:
+    return sorted(s for s, others in got.items() if len(others) <= 2)
+
+
+def unlinked() -> list[str]:
+    got = talks()
+    return [f"ilha: {s} só conversa com {', '.join(sorted(got[s])) or 'ninguém'}" for s in islands(got)] + \
+        [f"{w['a']} × {w['b']}: {w['why']}" for w in load(ROOT / "dev/mapa.json")["wanted"] if w["status"] == "aberta"]
+
+
 def report(camp: Path, horizon: int = 23) -> dict[str, list[str]]:
     meta, turns = load(camp / "campaign.json"), applied(camp)
     mv = moves(turns)
@@ -146,7 +172,8 @@ def report(camp: Path, horizon: int = 23) -> dict[str, list[str]]:
             "4. regra que a mesa nunca usou": unused_rules(camp, turns, meta["universe"]),
             f"5. relógio que não enche em {horizon} dias": stuck_clocks(camp, horizon),
             "6. teste extremo que não mudou nada": flat_tests(turns),
-            "7. fio ou dívida esquecida": forgotten(camp, turns)}
+            "7. fio ou dívida esquecida": forgotten(camp, turns),
+            "8. sistema que não conversa com outro": unlinked()}
 
 
 if __name__ == "__main__":
