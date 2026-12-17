@@ -4,12 +4,14 @@ campanha (rules/system.json#shop.catalog e #equipment.reinforce; autor 2026-12-1
 from __future__ import annotations
 
 import json
+import re
 
 from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError, Report
 
 REF = "rules/system.json#equipment.reinforce"
+SALE = "rules/system.json#shop.sell_to_shop"
 
 
 def _cfg(c: Campaign) -> tuple[dict, dict, dict]:
@@ -112,7 +114,7 @@ def text(c: Campaign) -> str:
                 f"(tem {len(fuel.get(i['rank'], []))} fora do corpo)") + f" · {i['id']}")
     for r, ids in fuel.items():
         out.append(f"  peças {r} que servem de material: {', '.join(ids)}")
-    out.append("  comprar: engine shop <c> --reforco <item> --pecas <id,id…> | --melhoria \"<habilidade>\" | --unica <arma> "
+    out.append("  comprar: engine shop <c> --reforco <item> --pecas <id,id…> | --melhoria \"<habilidade>\" | --unica <arma> | --vender <id,id…> "
                "--turn T (grava as ops); o resto, a op de rules/system.json#shop.catalog.rule")
     return "\n".join(out)
 
@@ -134,6 +136,61 @@ def turn_line(c: Campaign) -> str | None:
     fuel = sum(is_piece(c, i) and i["rank"] == rank and i["id"] not in worn and not i.get("plus") for i in ch["inventory"]["carried"])
     return (f"⚒️ {_money(gold)} de {cfg['currency']} parados e {fuel} peça(s) {rank} fora do corpo: a janela da Loja oferece o reforço, a "
             f"melhoria ou a habilidade nova na primeira folga do dia (engine shop {c.root.name}; {REF})")
+
+
+def _sale(c: Campaign) -> dict:
+    return (c.universe.optional_rules("system").get("shop") or {}).get("sell_to_shop") or {}
+
+
+def _sellable(c: Campaign, ch: dict) -> dict[str, int]:
+    """id → ouro de cada item que a Loja compra: a peça ou o material que veio do Sistema, fora do corpo (consumível e chave, não)."""
+    table, rule = _cfg(c)[0]["equipment_by_rank"], _sale(c)
+    worn = set((ch["inventory"].get("equipped") or {}).values())
+    return {i["id"]: table[i["rank"]] // int(rule["divisor"]) * int(i.get("qty", 1)) for i in ch["inventory"]["carried"]
+            if i.get("container") == rule["container"] and i.get("rank") in table and i["id"] not in worn and not i.get("unique")
+            and (is_piece(c, i) or i.get("kind") in (None, "material"))}
+
+
+def sale_line(c: Campaign, said: str) -> str | None:
+    """🏷️ no turn new, quando o jogador fala em vender: é a Loja, em segredo (autor 2026-12-16; o T000238 da klein levou 32 peças ao leilão)."""
+    ch = c.character(c.meta.get("player_character") or "") or {}
+    if not _sale(c).get("divisor") or not ch or not re.search(r"\bvend", R.fold(said)) or "leil" in R.fold(said):
+        return None
+    got = _sellable(c, ch)
+    return got and (f"🏷️ Vender item do Sistema é na Loja, por ouro e em segredo: {len(got)} fora do corpo valem {_money(sum(got.values()))} de "
+                    f"{_cfg(c)[2]['currency']} (engine shop {c.root.name} --vender <id,id…> --turn T). Leilão e comprador humano, só com o "
+                    f"jogador pedindo leilão ({SALE})") or None
+
+
+def sell(c: Campaign, ids: list[str], tid: str) -> dict:
+    """Vende à Loja: o item sai da ficha e o ouro entra, pela conta da regra."""
+    ch, coin = _pc(c), _cfg(c)[2]["currency"]
+    worth, ops, lines = _sellable(c, ch), [], []
+    for iid in dict.fromkeys(ids):
+        item = _item(ch, iid)
+        if iid not in worth:
+            raise EngineError("SHOP_SALE", f"{iid}: a Loja compra a peça e o material com rank que vieram do Sistema, fora do corpo ({SALE})")
+        why = f"loja:venda:{item['rank']}:{iid}"
+        ops += [{"op": "remove", "path": "inventory.carried", "match": {"id": iid}, "reason": why},
+                {"op": "inc", "path": f"money.{coin}", "value": worth[iid], "reason": why}]
+        lines.append(f"🏷️ {item['name']} ({item['rank']}) → {_money(worth[iid])} de {coin}")
+    _write(c, tid, ops)
+    return {"lines": lines, "gold": sum(worth[i] for i in dict.fromkeys(ids))}
+
+
+def _check_sale(c: Campaign, rep: Report, rel: str, old_i: dict, ops: list[dict]) -> None:
+    """O item do Sistema só é vendido a gente quando o jogador pediu o leilão no turno citado (SHOP_SALE)."""
+    for o in ops:
+        ref = (o.get("match") or {}).get("id") or (re.search(r"^inventory\.carried\[id=([^\]]+)\]$", str(o.get("path"))) or [None, None])[1]
+        why = R.fold(str(o.get("reason") or ""))
+        if o.get("op") != "remove" or (old_i.get(ref) or {}).get("container") != _sale(c).get("container", "-") \
+                or "loja" in why or not re.search(r"vend|leil|mercado", why):
+            continue
+        asked = re.search(r"leilao:(t\d+)", why)
+        said = (c.load(f"turns/{asked[1].upper()}.json", {}) or {}).get("player_input") if asked else ""
+        if "leil" not in R.fold(str(said or "")):
+            rep.error("SHOP_SALE", f"{rel}: {ref} é do Sistema e se vende na Loja (engine shop {c.id} --vender {ref} --turn T); a gente, só "
+                                   f"com reason leilao:<o turno em que o jogador pediu o leilão> ({SALE})")
 
 
 def _write(c: Campaign, tid: str, ops: list[dict]) -> None:
@@ -257,6 +314,7 @@ def check_sheet(c: Campaign, rep: Report, rel: str, before: dict, after: dict, o
     new_i = {i.get("id"): i for i in (after.get("inventory") or {}).get("carried") or [] if isinstance(i, dict)}
     old_t = {t.get("name"): t for t in (before.get("abilities") or {}).get("techniques") or [] if isinstance(t, dict)}
     new_t = {t.get("name"): t for t in (after.get("abilities") or {}).get("techniques") or [] if isinstance(t, dict)}
+    _check_sale(c, rep, rel, old_i, ops)
     attrs = c.universe.attributes
     for iid, item in new_i.items():
         was, now = int((old_i.get(iid) or {}).get("plus", 0)), int(item.get("plus", 0))

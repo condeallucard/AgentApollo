@@ -422,12 +422,15 @@
     "sell_to_shop": {
       "source": "NOVEL cap. 29 e 70 (150 mil e 200 mil de ouro por peça de chefe do Castelo do Demônio)",
       "provisional": true,
+      "default": "decisão do autor 2026-12-16 (leva 317, klein_orleans T000240: 'vender é sempre na Loja do Sistema, leilão só quando eu pedir'): 'vender' dito pelo jogador é aqui, engine shop <c> --vender <id,id…> --turn T, sem NPC nenhum saber da peça; o menu nunca oferece levar item do Sistema a leilão nem a comprador humano (SHOP_SALE)",
+      "divisor": 20,
+      "container": "jogador_do_sistema",
       "rule": "o drop do Sistema vende à Loja por ouro a 1/20 do equipamento do mesmo rank: um material B sai a 140 mil (fecha com os 150–200 mil da obra se o Cérbero e o demônio forem B; o rank deles não foi conferido)",
       "physical_drop": "o drop físico (pedra de essência, cristal de mana, material do corpo) não vai à Loja: vende-se por won ao comprador licenciado (rules/economy.json#essence_stones, #body_material, #crystals)"
     },
     "materialized_bridge": {
       "source": "solo-leveling.fandom.com Chapter_79 (resumo da busca): a Knight Killer, 2,8 mi de ouro, avaliada em ~100 mi de won",
-      "rule": "o item do Sistema materializado é objeto do mundo e vai ao mercado em won; o preço é o lance do NPC comprador (papel NPC), nunca câmbio. Avaliação inicial do leilão, ×10 por rank a partir da âncora B",
+      "rule": "só quando o jogador pede o leilão com as palavras dele, e a op que tira o item leva reason leilao:<o turno do pedido> (#shop.sell_to_shop.default): o item do Sistema materializado é objeto do mundo e vai ao mercado em won; o preço é o lance do NPC comprador (papel NPC), nunca câmbio. Avaliação inicial do leilão, ×10 por rank a partir da âncora B",
       "appraisal_won_by_rank": {
         "E": 100000,
         "D": 1000000,

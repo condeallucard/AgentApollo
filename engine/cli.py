@@ -197,7 +197,8 @@ def cmd_turn_new(args) -> int:
         from .opt_in import daily_post_line, homeland_line, interview_due, interview_line
 
         text += "".join("\n" + interview_line(d) for d in interview_due(c))
-        for line in filter(None, (daily_post_line(c), homeland_line(c), company.turn_line(c), shop.turn_line(c))):
+        for line in filter(None, (daily_post_line(c), homeland_line(c), company.turn_line(c), shop.turn_line(c),
+                                  shop.sale_line(c, args.input or ""))):
             text += "\n" + line
     if offstage:  # o 📎 fica: o ajuste pode tocar o material da mesa
         text += "\n🗂️ Turno de mesa (meta.*): sem régua, NPCs, lugar nem dívidas de cena; o próximo turno de jogo os traz"
@@ -767,11 +768,12 @@ def cmd_shop(args) -> int:
     from . import shop
 
     c = Campaign.open(args.campaign)
-    if not (args.reforco or args.melhoria or args.unica):
+    if not (args.reforco or args.melhoria or args.unica or args.vender):
         return _out(args, True, {}, shop.text(c))
     if not args.turn:
         raise EngineError("TURN_REQUIRED", "a compra grava no turno aberto: --turn T")
-    got = shop.reinforce(c, args.reforco, [p.strip() for p in (args.pecas or "").split(",") if p.strip()], args.turn) if args.reforco \
+    got = shop.sell(c, [p.strip() for p in args.vender.split(",") if p.strip()], args.turn) if args.vender \
+        else shop.reinforce(c, args.reforco, [p.strip() for p in (args.pecas or "").split(",") if p.strip()], args.turn) if args.reforco \
         else shop.upgrade(c, args.melhoria, args.turn, args.atributo) if args.melhoria else shop.buy_unique(c, args.unica, args.turn)
     return _out(args, True, got, "\n".join(got["lines"]))
 
@@ -1312,12 +1314,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--game", required=True)
     sp.add_argument("--stake", required=True, type=int)
     sp.add_argument("--turn")
-    sp = add("shop", cmd_shop, "a Loja do Jogador: a janela com os preços; --reforco, --melhoria e --unica gravam a compra")
+    sp = add("shop", cmd_shop, "a Loja do Jogador: a janela com os preços; --reforco, --melhoria, --unica e --vender gravam no turno")
     sp.add_argument("campaign")
     sp.add_argument("--reforco", help="item_… a subir um + por peça gasta")
     sp.add_argument("--pecas", help="as peças do mesmo rank, separadas por vírgula")
     sp.add_argument("--melhoria", help="a habilidade com molde que sobe um nível")
     sp.add_argument("--atributo", help="o segundo atributo, na max do reforço de corpo")
+    sp.add_argument("--vender", metavar="IDS", help="itens do Sistema fora do corpo, separados por vírgula, vendidos por ouro")
     sp.add_argument("--unica", metavar="ARMA", help="a peça única da campanha, na arma que ele usa")
     sp.add_argument("--turn")
     sp = add("haul", cmd_haul, "o saque do portal limpo: rola o veio e vende pedras, cristais e material (rules/portals.json#kinds)")

@@ -2507,6 +2507,45 @@ class SlTableTest(SandboxCase):
         self.assertEqual((rec["cast"]["caster_rank"], rec["cast"]["cost"]), ("D", self.c.universe.rules("ranks")["mana_cost"]["D"]))
         self.assertIn("Mãos de Aurora: cura E → D", rec["provenance"])
 
+    def test_selling_a_system_item_is_at_the_shop(self):
+        """Leva 317 (autor 16/12, klein T000238 e T000240): 'vender o que não uso' foi ao Leilão dos Caçadores; vender é na Loja, em
+        segredo, e a gente só com o jogador pedindo o leilão."""
+        from engine import shop
+        from engine import turns as turns_mod
+        from engine.errors import EngineError, Report
+
+        rel = self.c.character_path("pc_jin")
+        sheet = self.c.load_copy(rel)
+        item = lambda i, **k: {"id": i, "name": i, "qty": 1, "weight_kg": 0, "rank": "S", "kind": "anel", "container": "jogador_do_sistema", **k}  # noqa: E731
+        sheet["inventory"]["carried"] += [item("item_a"), item("item_b"), item("item_p", kind="pocao"), item("item_h", container=None)]
+        sheet["inventory"]["equipped"] = {"anel": "item_b"}
+        self.c.write_now(rel, sheet)
+        c = Campaign.open("sonda")
+        self.assertIn("1 fora do corpo valem 14.000.000", shop.sale_line(c, "Equipar os melhores e vender o que não uso"))
+        self.assertIsNone(shop.sale_line(c, "levar o anel ao leilão e vender lá"))
+        self.assertIsNone(shop.sale_line(c, "conversar com a Do"))
+        tid, _ = turns_mod.new_turn(c, "vender o que não uso", "")
+        for bad in ("item_b", "item_p", "item_h", "item_x"):  # vestido, consumível, de gente, inexistente
+            with self.assertRaises(EngineError):
+                shop.sell(c, [bad], tid)
+        self.assertEqual(shop.sell(c, ["item_a", "item_a"], tid)["gold"], 14_000_000)
+        doc, done = c.load_copy(rel), c.load(f"turns/{tid}.json")["state_changes"]
+        for o in done:
+            doc = ops_mod.apply_op(doc, o)[0]
+
+        def codes(ops):
+            rep = Report()
+            shop.check_sheet(c, rep, rel, sheet, doc, ops)
+            return rep.codes()
+
+        self.assertEqual(codes(done), [])
+        out = [{"op": "remove", "path": "inventory.carried", "match": {"id": "item_a"}, "reason": f"leilao:{tid}"}]
+        self.assertEqual(codes(out), ["SHOP_SALE"])  # o turno citado não pede leilão
+        self.assertEqual(codes([{**out[0], "path": "inventory.carried[id=item_a]", "match": None, "reason": "vendido à Tigre Branco"}]), ["SHOP_SALE"])
+        turn = c.load_copy(f"turns/{tid}.json")
+        c.write_now(f"turns/{tid}.json", {**turn, "player_input": "quero o anel no leilão"})
+        self.assertEqual(codes(out), [])
+
     def test_the_max_mana_art_hits_one_rank_above_for_the_same_mana(self):
         """Leva 316 (autor 16/12, 'Dano um rank acima'): a max bate como o rank seguinte pelo mesmo custo, o S pelo near_rank do
         NAC, e a cura fecha a linha seguinte até o S; antes a max era o Nv.2."""
