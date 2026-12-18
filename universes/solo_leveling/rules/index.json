@@ -157,7 +157,7 @@
       ]
     },
     {
-      "when": "sombra, extração, levante-se, arise, extrair do morto, prazo do cadáver, exército de sombras, patente, promoção de sombra, sombra nomeada, a legião vira exército no Job Change, força da sombra pelo dono, teto da patente, chamar a sombra é grátis, refazer a sombra destruída, sombra quebrada, quantas sombras cabem, limite do exército, exército cheio, reserva de sombras, mana máxima e o exército",
+      "when": "sombra, extração, levante-se, arise, extrair do morto, prazo do cadáver, exército de sombras, patente, promoção de sombra, sombra nomeada, a legião vira exército no Job Change, força da sombra pelo dono, teto da patente, chamar a sombra é grátis, refazer a sombra destruída, troca de sombras, trocar de lugar com a sombra, shadow exchange, sombra quebrada, quantas sombras cabem, limite do exército, exército cheio, reserva de sombras, mana máxima e o exército",
       "see": [
         "rules/system.json#shadows",
         "rules/system.json#shadows.extraction",
@@ -165,6 +165,7 @@
         "rules/system.json#shadows.cost",
         "rules/system.json#shadows.capacity",
         "rules/system.json#shadows.seed_to_army",
+        "rules/system.json#shadows.exchange",
         "rules/magic.json#summon_contract",
         "rules/combat.json#troops"
       ]

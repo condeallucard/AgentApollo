@@ -34,6 +34,9 @@ def _check_death_saves(c: Campaign, turn: dict, rep: Report, originals: dict) ->
     for actor, w in want.items():
         rel = f"entities/characters/{actor}.json"
         before = _dying_saves(originals.get(rel) if rel in originals else c.load(rel, {}))
+        if before is None and any(o.get("file") == rel and o.get("op") == "append" and o.get("path") == "conditions"
+                                  and (o.get("value") or {}).get("id") == "morrendo" for o in turn.get("state_changes") or []):
+            before = {"successes": 0, "failures": 0}  # caiu neste turno e a vez dele veio depois (DEV-20261217-SL-92, klein T000260)
         if before is None:
             rep.error("DEATH_SAVE", f"teste de morte de {actor}, que não está 'morrendo' (gm/combat.md §3)")
             continue

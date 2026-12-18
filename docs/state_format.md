@@ -612,7 +612,9 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   dispensar a sombra não custam (`#shadows.cost`; o cast da nomeada com `--invocado` sai sem custo pelo
   `magic.json#summon_contract.free`); a cabeça destruída fica em `broken` até o `engine tropa refazer --dono <pc> --tropa
   <tropa> [--n <k>]`, que paga `combat.json#troops.shadow.remake_per_head` por cabeça, e a nomeada caída volta pelo
-  `refazer --tropa <npc_sombra_…>` pagando o `ranks.json#mana_cost` do rank (`REMAKE_NONE`, `NO_MANA`). A reserva de massa
+  `refazer --tropa <npc_sombra_…>` pagando o `ranks.json#mana_cost` do rank (`REMAKE_NONE`, `NO_MANA`). A Troca de
+  Sombras (`#shadows.exchange`) é o `engine tropa trocar --dono <pc> --tropa <sombra>`: grava o `location` dos dois e o
+  `scene.location` (`EXCHANGE_NOT_LEARNED`, `EXCHANGE_NOT_SHADOW`). A reserva de massa
   do dono cabe no limite da semente pela faixa do INT (`#shadows.capacity`): o que a extração passa disso sai como
   `unstored` no registro, sem ir à reserva. A força da semente para no teto humano (`attributes.json#ceiling.max`).
   Tropa e sombra do PC com nível têm o teto do dono. O `validate` exige

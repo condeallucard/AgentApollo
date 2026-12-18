@@ -256,6 +256,17 @@ class DeathSaveTest(CombatCase):
         c.write_now(f"turns/{tid}.json", turn)
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
 
+    def test_save_in_the_turn_of_the_fall(self):
+        """DEV-20261217-SL-92 (klein T000260): cai a 0 e a vez dele chega no mesmo turno; o morrendo do turno já conta."""
+        tid, _ = self.save(5)  # falha
+        c = self.reopen()
+        turn = c.load_copy(f"turns/{tid}.json")
+        turn["state_changes"] = [op("rules", "set", PCF, "stats.hp.current", 0),
+                                 op("rules", "append", PCF, "conditions", {"id": "morrendo", "since_turn": tid,
+                                                                           "saves": {"successes": 0, "failures": 1}})]
+        c.write_now(f"turns/{tid}.json", turn)
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+
     def test_save_of_someone_not_dying_is_refused(self):
         tid, _ = self.save(12)
         self.assertIn("DEATH_SAVE", self.refused(tid))

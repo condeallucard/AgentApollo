@@ -805,7 +805,7 @@ def echoes_due(c: Campaign) -> list[dict]:
             echoes.setdefault(fid, []).append(e.get("echo_kind"))
     pc, today, out = c.meta.get("player_character"), c.today(), []
     for e in events:
-        if not _is_feat(c, e):
+        if not _is_feat(c, e) or not _world_saw(c, e):
             continue
         kinds = echoes.get(e.get("id"), [])
         if not kinds and today - int(e.get("day", today)) >= int(rule.get("days", 7)):
@@ -813,6 +813,17 @@ def echoes_due(c: Campaign) -> list[dict]:
         elif kinds and all(k in neg for k in kinds):
             out.append({"event": e["id"], "summary": e.get("summary"), "problem": "ECHO_ONLY_NEGATIVE"})
     return out
+
+
+def _world_saw(c: Campaign, e: dict) -> bool:
+    """Alguém do mundo viu o feito: testemunha fora do PC, do patrono e de quem serve o PC (sombra, tropa). O feito secreto
+    não cobra eco; a recompensa segue (DEV-20261217-SL-89, klein E000264 e E000276: só o Sistema e a legião viram)."""
+    from .apply_narrative import _patron_id
+    from .troops import serves
+
+    pc = c.meta.get("player_character")
+    mine = {pc, _patron_id(c)}
+    return any(w not in mine and not serves(c.character(w), pc) for w in e.get("witnesses") or [] if isinstance(w, str))
 
 
 def _echoes(c: Campaign, rep: Report) -> None:

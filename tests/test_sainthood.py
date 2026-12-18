@@ -188,6 +188,11 @@ class VictoryEchoTest(SandboxCase):
         self.assertIn("ECHO_ONLY_NEGATIVE", self.codes(self.play(events=[self.echo(fid, "medo")])))
         self.assertFalse({"ECHO_MISSING", "ECHO_ONLY_NEGATIVE"} & self.codes(self.play(events=[self.echo(fid, "presente")])))
 
+    def test_secret_feat_asks_no_echo(self):
+        """DEV-20261217-SL-89 (klein E000264, E000276): só o PC (o patrono, as sombras dele) viu; ninguém do mundo dá nada."""
+        self.play(intent={"type": "meta.ledger"}, events=[dict(FEAT, feat=True, feat_rank="C", witnesses=[PC])])
+        self.assertNotIn("ECHO_MISSING", self.codes(self.play(intent={"type": "time.skip"}, time={"advance_minutes": 8 * 24 * 60})))
+
     def test_echo_must_point_to_a_feat_with_a_known_kind(self):
         fid = self.play(intent={"type": "meta.ledger"}, events=[dict(FEAT, feat=True, feat_rank="C")])["assigned"]["events"][0]  # sem recompensa: só no meta (recado nº 39 E)
         self.assert_refused("ECHO_KIND", events=[self.echo(fid, "abraco")])

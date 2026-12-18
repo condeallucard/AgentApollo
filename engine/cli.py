@@ -635,6 +635,11 @@ def cmd_troop(args) -> int:
         return _out(args, True, res, res["line"])
     if not args.tropa:
         raise EngineError("BAD_ARGS", f"{args.acao} pede --tropa")
+    if args.acao == "trocar":
+        if not args.dono:
+            raise EngineError("BAD_ARGS", "trocar pede --dono e --tropa (a sombra nomeada ou a tropa de sombra)")
+        res = troops.exchange(c, args.dono, args.tropa, turn=args.turn)
+        return _out(args, True, res, res["line"])
     if args.acao == "refazer":
         if not args.dono:
             raise EngineError("BAD_ARGS", "refazer pede --dono e --tropa (a tropa de sombra ou a sombra nomeada)")
@@ -1283,15 +1288,16 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("tropa", cmd_troop, "tropa invocada numa ficha só (rules/combat.json#troops): chamar paga o custo (a semente; a sombra não paga) e põe as cabeças no "
                                  "encontro logo depois do dono; dispensar tira (ação bônus); o golpe é o engine attack --attacker <tropa>; "
                                  "extrair levanta sombras dos mortos (3 tentativas, prazo, patente; rules/system.json#shadows.extraction); refazer paga "
-                                 "a sombra destruída (--tropa <tropa> [--n] ou a nomeada; rules/system.json#shadows.cost)")
+                                 "a sombra destruída (--tropa <tropa> [--n] ou a nomeada; rules/system.json#shadows.cost); trocar põe o dono no lugar da "
+                                 "sombra e ela no dele (rules/system.json#shadows.exchange)")
     sp.add_argument("campaign")
-    sp.add_argument("acao", choices=["chamar", "dispensar", "extrair", "refazer"])
+    sp.add_argument("acao", choices=["chamar", "dispensar", "extrair", "refazer", "trocar"])
     sp.add_argument("--tropa", help="id da ficha da tropa (criada no primeiro chamar); no extrair, a tropa de sombra que recebe a "
                                     "massa (padrão: tropa_sombra_<dono>_<espécie>_<patente>)")
     sp.add_argument("--alvos", help="extrair: mortos, por vírgula; tropa ou horda morta com :<cabeças> (rules/system.json#shadows.extraction)")
     sp.add_argument("--nomear", action="append", metavar="ID=NOME", help="extrair: o morto que o jogador nomeia vira sombra com ficha "
                                                                          "(repete; rules/system.json#shadows.named_vs_mass)")
-    sp.add_argument("--dono", help="quem invoca (chamar, extrair, refazer)")
+    sp.add_argument("--dono", help="quem invoca (chamar, extrair, refazer, trocar)")
     sp.add_argument("--n", type=int, help="quantas cabeças chegam (chamar) ou saem (dispensar; sem --n, todas)")
     sp.add_argument("--traco", help="semente: o traço de invocação na ficha do dono (guardado na tropa depois do primeiro chamar)")
     sp.add_argument("--patente", help="sombra: a patente da tropa (rules/system.json#shadows.ranks); a ficha nasce na extração")

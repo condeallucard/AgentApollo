@@ -886,6 +886,17 @@ class NarrationRequiredTest(SandboxCase):
         self.assertEqual(rec["seal"], turn_seal(rec))
         self.assertEqual(rec["amended"][-1]["old"], "Ana jura na praça")
 
+    def test_event_summary_amend_fixes_the_chronicle(self):
+        """DEV-20261217-SL-90 (klein T000250): 19 erratas de summary e a crônica com o texto velho de cada uma."""
+        eid = self.play(events=[{"type": "social", "summary": "Ana jura na praça", "actors": [PC], "location": "loc_vila",
+                                 "importance": 6}])["assigned"]["events"][0]
+        res = self.play(intent={"type": "meta.retcon"}, event_amend=[
+            {"event": eid, "field": "summary", "value": "Ana jura no poço", "reason": "lugar errado"}])
+        line = next(ln for ln in self.reopen().load_text("memory/chronicle.md").splitlines() if ln.endswith(f"({eid})"))
+        self.assertIn("Ana jura no poço", line)
+        self.assertNotIn("praça", line)
+        self.assertIn(f"corrigido no {res['turn']}", line)
+
     def test_travel_moves_the_party_and_remembers_the_route(self):
         """T000123–T000129: 4 dias de estrada custaram 5 turnos, 7 fichas movidas à mão e um oráculo para a distância."""
         tid, _ = turns.new_turn(self.c, "vou à mata com Bruno", "travel.go")

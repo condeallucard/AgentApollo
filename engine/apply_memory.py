@@ -857,6 +857,12 @@ def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
                 if target.get("seal"):
                     target["seal"] = turn_seal(target)
                 c.stage(t_rel, target)
+            tail = f"({a['event']})"  # a crônica também (DEV-20261217-SL-90, klein T000250: 19 erratas, a crônica com o texto velho)
+            chron = c.load_text("memory/chronicle.md")
+            fixed = [ln[:-len(tail)].replace(old, a["value"]) + f"[corrigido no {turn['turn']}] {tail}" if ln.endswith(tail)
+                     and isinstance(old, str) and old in ln else ln for ln in chron.split("\n")]
+            if fixed != chron.split("\n"):
+                c.stage_text("memory/chronicle.md", "\n".join(fixed))
         if a["field"] == "arc_milestone" and a["value"]:  # o marco que chega depois ganha a linha dele; a antiga fica (recado nº 31)
             cal = c.universe.calendar()
             year, season, day = cal_mod.from_absolute(cal, int(ev["day"]))

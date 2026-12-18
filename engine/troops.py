@@ -469,6 +469,40 @@ def _stage_set(c: Campaign, turn: str, cid: str, pairs: list, reason: str) -> No
     c.write_now(rel, data)
 
 
+def exchange(c: Campaign, owner_id: str, target: str, *, turn: str) -> dict:
+    """Troca de Sombras (rules/system.json#shadows.exchange; DEV-20261217-SL-91): o dono vai ao lugar da sombra e a nomeada ao
+    dele (a tropa fica: uma cabeça vai); a cena segue o dono. Sem custo e sem recarga."""
+    from .apply import turn_rel
+
+    spec = _shadows(c.universe).get("exchange") or {}
+    if not spec:
+        raise EngineError("EXCHANGE_OFF", f"o universo {c.universe.id} não tem a Troca de Sombras (rules/system.json#shadows.exchange)")
+    rel = turn_rel(c, turn)
+    data = c.load_copy(rel)
+    if data.get("status") != "proposed":
+        raise EngineError("TURN_NOT_PROPOSED", f"só se troca num turno proposto ({turn})")
+    owner, ch = _who(c, owner_id, turn), _who(c, target, turn)
+    if owner is None or ch is None:
+        raise EngineError("REF", f"inexistente: {owner_id if owner is None else target}")
+    if not any(t.get("name") == spec.get("name") for t in (owner.get("abilities") or {}).get("techniques") or [] if isinstance(t, dict)):
+        raise EngineError("EXCHANGE_NOT_LEARNED", f"{owner_id} sem a técnica {spec.get('name')}: {spec.get('gets')}")
+    if not serves(ch, owner_id):
+        raise EngineError("EXCHANGE_NOT_SHADOW", f"{target} não é sombra nem tropa de {owner_id}")
+    here, there = _staged_set(c, turn, owner_id, "location"), _staged_set(c, turn, target, "location")
+    if not there or here == there:
+        return {"line": f"🔀 {owner_id} troca de lugar com {target} no mesmo lugar ({here}): só a posição no encontro muda; "
+                        f"{spec.get('attack_style')}", "moved": False}
+    _stage_set(c, turn, owner_id, [("location", there)], f"troca:{target}")
+    if not is_troop(ch):
+        _stage_set(c, turn, target, [("location", here)], f"troca:{owner_id}")
+    data = c.load_copy(rel)
+    data.setdefault("scene", {})["location"] = there
+    c.write_now(rel, data)
+    stays = " (a tropa fica; uma cabeça ocupa o lugar dele)" if is_troop(ch) else f"; {target} fica em {here}"
+    return {"line": f"🔀 {owner_id} troca de lugar com {target}: {here} → {there}{stays}; a cena vai junto (scene.location); "
+                    f"{spec.get('cost')}; {spec.get('attack_style')} (rules/system.json#shadows.exchange)", "moved": True}
+
+
 def remake(c: Campaign, owner_id: str, target: str, n: int | None, *, turn: str) -> dict:
     """Refaz a sombra destruída pagando o recurso (rules/system.json#shadows.cost): a cabeça quebrada da tropa pelo
     remake_per_head, a nomeada pelo custo do rank dela (rules/ranks.json#mana_cost)."""

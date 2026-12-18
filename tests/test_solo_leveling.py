@@ -2873,6 +2873,36 @@ class SlTableTest(SandboxCase):
                                   rng=lambda n: 10)["cast"]
         self.assertEqual(cast["cost"], 0)
 
+    def test_shadow_exchange_swaps_the_places(self):
+        """DEV-20261217-SL-91 (klein T000257/T000259): a regra citava a Troca de Sombras sem fonte nem comando; o Mestre a deu à
+        mão e o engine não movia ninguém. Sem a técnica recusa; com ela, o Jogador vai ao lugar da nomeada e ela ao dele, e a
+        cena vai junto."""
+        from engine import troops
+        from engine.errors import EngineError
+
+        c, tid = self._class_turn()
+        root = c.root / "entities" / "characters"
+        orc = json.loads((root / "npc_orc.json").read_text(encoding="utf-8"))
+        shade = {**orc, "id": "npc_sombra_rei", "location": "loc_longe", "shadow": {"owner": "pc_jin", "patente": "marechal"}}
+        (root / "npc_sombra_rei.json").write_text(json.dumps(shade), encoding="utf-8")
+        c = Campaign.open("sonda")
+        with self.assertRaises(EngineError) as ctx:
+            troops.exchange(c, "pc_jin", "npc_sombra_rei", turn=tid)
+        self.assertEqual(ctx.exception.code, "EXCHANGE_NOT_LEARNED")
+        jin = json.loads((root / "pc_jin.json").read_text(encoding="utf-8"))
+        jin.setdefault("abilities", {}).setdefault("techniques", []).append({"name": "Troca de Sombras"})
+        (root / "pc_jin.json").write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+        c = Campaign.open("sonda")
+        with self.assertRaises(EngineError) as ctx:
+            troops.exchange(c, "pc_jin", "npc_orc", turn=tid)
+        self.assertEqual(ctx.exception.code, "EXCHANGE_NOT_SHADOW")
+        here = jin["location"]
+        res = troops.exchange(c, "pc_jin", "npc_sombra_rei", turn=tid)
+        self.assertTrue(res["moved"])
+        data = c.load(f"turns/{tid}.json")
+        sets = {o["file"].rsplit("/", 1)[-1]: o["value"] for o in data["state_changes"] if o.get("path") == "location"}
+        self.assertEqual((sets["pc_jin.json"], sets["npc_sombra_rei.json"], data["scene"]["location"]), ("loc_longe", here, "loc_longe"))
+
     def test_the_army_has_room_for_what_the_int_allows(self):
         """Leva 282 (autor 04/12, 'Pela curva do INT'): a extração além do armazenamento (o limite da semente pela faixa do INT,
         o Jin de INT 27 guarda 30) não guarda a sombra e diz quantas ficaram de fora."""
