@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 286-325 no main dos dois repos. 325: engine/coalition.py e rules/coalition.json, portal S e calamidade internacional: um S pede 16 rank S, Jeju 24, cada S decide e puxa outro, gente de fora com cache, baixa so no aperto; S na Coreia a cada 10-20 dias e no mundo a cada 5-9; Nivel Nacional e o topo do S e um titulo por reconhecimento; a Associacao e autonoma e ligada a Defesa. Nenhum achado do SL aberto. A klein estava no T000249, com o Klein dentro do portal S: o OOC da leva 325 (fato dos 16, e a nova data do SCH_s_coreia_3) foi entregue em 17/12; conferir se entrou. Conferir na mesa: a primeira raide que se monta sem o PC, o primeiro ciclo real da casa (dia absoluto 16) contra o teste dele, e a primeira volta do governo. Os pesos e as chances da coalizao sao provisorios: medir com 23 dias de jogo real. Adiadas pelo autor: as ligacoes marcadas em dev/mapa.json e o post ruim nas redes. Sem vida propria ainda (sinal 9 do dev/raso.py): Lamina Negra e Monarcas, a espera da palavra dele.
-- **Escrito em:** 2026-12-17 17:33 UTC
+- **Próximo passo:** Levas 286-326 no main dos dois repos (RPG 29910e0e, DEV fb13f1e). 326: os achados SL-89 a SL-92 da klein resolvidos: o teste de morte no turno da queda (o T000260 aplica numa copia: Tharga 0 PV, 1 falha), feito secreto sem eco (_world_saw), a errata de summary na cronica, e a Troca de Sombras (rules/system.json#shadows.exchange, sem recarga, engine tropa trocar). Nenhum achado do SL aberto. A klein espera aplicar o T000260 como esta: o OOC da leva 326 foi entregue em 18/12; conferir se entrou. Da 325 seguem: a primeira raide sem o PC, o primeiro ciclo real da casa (dia absoluto 16), a primeira volta do governo; os pesos da coalizao sao provisorios (medir com 23 dias). Adiadas pelo autor: as ligacoes do dev/mapa.json e o post ruim nas redes. Sem vida propria ainda: Lamina Negra e Monarcas.
+- **Escrito em:** 2026-12-18 03:38 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
