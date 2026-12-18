@@ -12,6 +12,7 @@ import re
 from pathlib import PurePosixPath
 
 from . import calendar as cal_mod
+from . import gifts
 from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError, Report
@@ -368,6 +369,8 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             if isinstance(cond, dict) and "owner" in cond and not (owner and (c.character(owner) or c.faction(owner))):
                 rep.error("REF", f"condição {cond.get('id')}: owner inexistente ({owner}) — quem detém o selo é personagem ou facção "
                                  f"(rules/laws.json#transfer)", where)
+        for code, msg in gifts.gaps(c, ch.get("id")) if ch.get("kind") == "pc" else []:  # a legião dele, numa linha por assunto
+            rep.warn(code, msg, where)
         money = (ch.get("money") or {}).get("copper") if "money" in ch or ch.get("kind") == "pc" else 0
         if not isinstance(money, int):
             rep.error("SCHEMA", f"money.copper deve ser inteiro ({c.universe.money_label})", where)
@@ -423,6 +426,8 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             if missing:
                 rep.warn("TECHNIQUE_INCOMPLETE", f"técnica '{tech.get('name')}': {'; '.join(missing)} "
                                                  f"(rules/swordsmanship.json#technique_mechanics)", where)
+            for msg in promise_issues(u, tech) if isinstance(tech, dict) else []:
+                rep.warn("SKILL_PROMISE", f"técnica '{tech.get('name')}': {msg}", where)
             for msg in mold_issues(u, tech) if isinstance(tech, dict) else []:  # a ficha nova ou mudada recusa no apply
                 rep.warn("SKILL_MOLD", f"técnica '{tech.get('name')}': {msg} (rules/system.json#skills.forge)", where)
         school = (ab.get("sword") or {}).get("school")
@@ -463,9 +468,9 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
     return chars
 
 
-TECHNIQUE_FLAGS = ("ignores_parry_below", "ignores_school_ac", "parries_spells", "all_reactions")  # swordsmanship.json#technique_mechanics
+TECHNIQUE_FLAGS = ("ignores_parry_below", "ignores_school_ac", "parries_spells", "all_reactions", "flies")  # swordsmanship.json#technique_mechanics
 # o que o attack lê de técnica, título ativo e item equipado (leva 264; rules/system.json#starting_skills e #titles do SL)
-NUMBER_MECHANICS = ("damage_halved_below_pct", "bonus_per_10pct_hp_lost")
+NUMBER_MECHANICS = ("damage_halved_below_pct", "bonus_per_10pct_hp_lost", "gift_level", "shadow_senses", "reserve_pct", "carries")
 
 
 def _validate_engagement(c: Campaign, rep: Report) -> None:
@@ -530,15 +535,30 @@ def technique_issues(c: Campaign, tech: dict) -> tuple[list[str], list[str]]:
     return bad, missing
 
 
+def mold_table(u, tech: dict) -> dict:
+    """De onde sai a linha da habilidade: o dom (gift) da #shadows.gifts, a da obra (sem mold) da #skills.canon, o resto da forja;
+    ``like`` = os degraus de um molde da forja (DEV-20261218-SL-94 e SL-97)."""
+    sysr = u.optional_rules("system") or {}
+    forge = ((sysr.get("skills") or {}).get("forge") or {}).get("molds") or {}
+    if tech.get("gift"):
+        own = ((sysr.get("shadows") or {}).get("gifts") or {}).get("molds") or {}
+    elif tech.get("mold") is None:
+        own = ((sysr.get("skills") or {}).get("canon") or {}).get("skills") or {}
+    else:
+        return forge
+    return {k: {**v, "levels": forge[v["like"]]["levels"]} if v.get("like") else v for k, v in own.items()}
+
+
 def mold_line(u, tech: dict) -> dict:
     """A mecânica da linha do molde no level e no rank da habilidade, cada número lido da tabela citada; "*" = o texto do feito e
     <ATR> = um atributo da ficha (rules/system.json#skills.forge). EngineError = molde, rank ou level fora da regra."""
     forge = u.optional_rules("system")["skills"]["forge"]
-    molds = forge.get("molds") or {}
-    names = tech["mold"] if isinstance(tech["mold"], list) else [tech["mold"]]  # a forma final: [o da max, o segundo no Nv.1]
+    molds, mold = mold_table(u, tech), tech.get("mold") or tech.get("name")
+    names = mold if isinstance(mold, list) else [mold]  # a forma final: [o da max, o segundo no Nv.1]
     if not names or any(not isinstance(molds.get(m), dict) for m in names):
-        raise EngineError("SKILL_MOLD", f"molde {tech['mold']!r} fora de #skills.forge.molds ({', '.join(molds)})")
-    rank, cap = tech.get("rank"), forge.get("rank_cap", u.ranks[-1])
+        raise EngineError("SKILL_MOLD", f"molde {mold!r} fora de #skills.forge.molds ({', '.join(molds)})")
+    cap = forge.get("rank_cap", u.ranks[-1])
+    rank = tech.get("rank") or (cap if not tech.get("mold") else None)
     if rank not in u.ranks or u.rank_index(rank) > u.rank_index(cap):
         raise EngineError("SKILL_MOLD", f"rank {rank!r}: de {u.ranks[0]} a {cap} (#skills.forge.rank_cap)")
     levels = [str(tech.get("level")).lower()] + ["1"] * (len(names) - 1)
@@ -569,7 +589,8 @@ def mold_line(u, tech: dict) -> dict:
 def mold_issues(u, tech: dict) -> list[str]:
     """A habilidade forjada (campo mold) tem a mecânica da linha do molde no level e no rank dela (rules/system.json#skills.forge;
     decisão do autor 2026-12-08, leva 292). Sem a forja no universo: nada."""
-    if not ((u.optional_rules("system").get("skills") or {}).get("forge") or {}) or tech.get("mold") is None:
+    if not ((u.optional_rules("system").get("skills") or {}).get("forge") or {}) \
+            or tech.get("mold") is None and tech.get("name") not in mold_table(u, tech):
         return []
     try:
         exp, got = mold_line(u, tech), R.technique_mechanics(u, tech)
@@ -588,9 +609,17 @@ def mold_issues(u, tech: dict) -> list[str]:
     plain_g = {k: v for k, v in got.items() if not (slots and k in u.attributes)}
     if same(plain_w, plain_g) and slots == sorted(v for k, v in got.items() if slots and k in u.attributes):
         return []
-    names = "+".join(tech["mold"] if isinstance(tech["mold"], list) else [tech["mold"]])
-    return [f"mechanics {json.dumps(got, ensure_ascii=False)} ≠ molde {names} Nv.{tech.get('level')} {tech.get('rank')}: "
+    names = "+".join(tech["mold"] if isinstance(tech.get("mold"), list) else [tech.get("mold") or "da obra"])
+    return [f"mechanics {json.dumps(got, ensure_ascii=False)} ≠ molde {names} Nv.{tech.get('level')} {tech.get('rank') or ''}: "
             f"{json.dumps(exp, ensure_ascii=False)}"]
+
+
+def promise_issues(u, tech: dict) -> list[str]:
+    """O effect que promete um número que a mechanics não tem (rules/system.json#skills.promises; DEV-20261218-SL-97)."""
+    words = ((u.optional_rules("system").get("skills") or {}).get("promises") or {}).get("words") or {}
+    mech = R.technique_mechanics(u, tech)
+    return [f"o effect promete '{m.group(0)}' e a mechanics não tem {k}: o engine não aplica (rules/system.json#skills.promises)"
+            for k, pat in words.items() if k not in mech and (m := re.search(pat, str(tech.get("effect") or ""), re.I))]
 
 
 def hp_max(c: Campaign, ch: dict) -> tuple[int, int, int, int]:

@@ -96,6 +96,14 @@
     ],
     "rule": "um portal S abre em algum país a cada 5 a 9 dias, sorteado pela população. holds é a chance de o país dar conta, com a ajuda que ele arruma. Quem tem menos de 60 pede ajuda ao mundo no 2º dia; o pedido chega ao PC se ele é conhecido lá ou no mundo, como convite, nunca cobrança. Sem o PC, o resultado sai no 6º dia: fechou, ou rompeu e a economia de lá cai"
   },
+  "bounty": {
+    "source": "achado DEV-20261218-SL-95 (klein T000263: a Associação começa com 70 bi e pagou 300 bi sozinha); decisão do autor 2026-12-18 (pop-ups da leva 327): '300 bi, com o mundo pagando'. A obra não diz quanto se paga por um portal S (criação do autor)",
+    "rank": "S",
+    "now": 0.3333,
+    "days": 3,
+    "rule": "portal S fechado antes de romper, em qualquer país, paga 1× o saque esperado do S (rules/economy.json#raid_haul.by_rank), além do saque, dividido em partes iguais entre quem entrou. Um terço vem na hora do país do portal (a Associação e, faltando, o Estado); o resto é dos outros países, pelo tamanho de cada um (rules/civic.json#size, o mesmo do caixa deles), e cai em até 3 dias, com o nome de cada um na notícia. Cada país paga porque a próxima pode abrir lá",
+    "engine": "engine coalition <c> --pagar <lugar> [--entre N] --turn T no turno em que o portal fecha, e o mesmo comando de novo quando o 📅 da segunda parte vencer"
+  },
   "title": {
     "label": "Nível Nacional",
     "what": "título dos melhores rank S, de quem sozinho pesa como o exército de um país. Não é rank da Associação nem nível de portal. Nasceu com os cinco que sobraram do Kamish: Thomas Andre, Christopher Reed, Liu Zhigang, Siddharth Bachchan e um quinto. Na obra ninguém mais o recebeu até o Jinwoo",

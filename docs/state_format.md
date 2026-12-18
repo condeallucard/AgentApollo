@@ -439,7 +439,9 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   (`TITLES_ACTIVE`). A habilidade do Sistema do SL é técnica com `level` (1, 2, `"max"`) e, na forma
   final, `evolved_from` (`rules/system.json#skills`). A forjada leva `mold` (o id em `#skills.forge.molds`;
   na forma final, a lista `[o da max, o segundo no Nv.1]`) e `rank` (até o teto S): a `mechanics` é a linha do
-  molde nesse `level` e `rank` (`SKILL_MOLD`: o apply recusa a nova ou mudada; o validate avisa a antiga). No SL
+  molde nesse `level` e `rank` (`SKILL_MOLD`: o apply recusa a nova ou mudada; o validate avisa a antiga). A da obra não
+  tem `mold`: a linha sai de `#skills.canon` pelo `name`. Nível que sobe com a mesma `mechanics` é recusado
+  (`SKILL_STEP_EMPTY`), e o `effect` que promete número ausente avisa (`SKILL_PROMISE`). No SL
   o vocabulário soma `extra_damage_rank` (`attack --tecnica`: o dado do rank) e `discipline_rank_bonus {discipline, n}`.
 - **Técnica** (`abilities.techniques[]`, `swordsmanship.json#technique_mechanics`):
   `{name, rank, effect, mechanics, source}`. `mechanics` só no vocabulário
@@ -614,7 +616,11 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   <tropa> [--n <k>]`, que paga `combat.json#troops.shadow.remake_per_head` por cabeça, e a nomeada caída volta pelo
   `refazer --tropa <npc_sombra_…>` pagando o `ranks.json#mana_cost` do rank (`REMAKE_NONE`, `NO_MANA`). A Troca de
   Sombras (`#shadows.exchange`) é o `engine tropa trocar --dono <pc> --tropa <sombra>`: grava o `location` dos dois e o
-  `scene.location` (`EXCHANGE_NOT_LEARNED`, `EXCHANGE_NOT_SHADOW`). A reserva de massa
+  `scene.location` (`EXCHANGE_NOT_LEARNED`, `EXCHANGE_NOT_SHADOW`). O **dom** do chefe e da sombra nomeada é técnica com
+  `gift: true`, `mold` de `#shadows.gifts.molds`, `when` e `counter`, e a `mechanics` da linha do molde: entra pelo `engine
+  tropa dom --turn T` (um JSON por linha, que também grava voz, vontade e a amiga ou rival), o chefe criado sem ele é
+  recusado (`BOSS_GIFT`), a sombra guarda os primeiros na extração e `--nivelar` a leva ao nível da Extração do dono
+  (`SHADOW_GIFT`, `SHADOW_LIFE`, `SHADOW_LEVEL` no validate). A reserva de massa
   do dono cabe no limite da semente pela faixa do INT (`#shadows.capacity`): o que a extração passa disso sai como
   `unstored` no registro, sem ir à reserva. A força da semente para no teto humano (`attributes.json#ceiling.max`).
   Tropa e sombra do PC com nível têm o teto do dono. O `validate` exige

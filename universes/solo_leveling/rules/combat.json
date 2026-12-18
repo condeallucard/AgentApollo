@@ -45,6 +45,14 @@
     "rule": "monstro comum (sem monster.boss) de rank igual ou abaixo do maior rank real do lado de quem golpeia (o lutador ou um aliado vivo do mesmo side no world/encounter.json; rules/ranks.json#rank_by_attribute) é capanga: não apara nem esquiva (MINION_NO_DEFENSE) e cai com o golpe que pousa, sem número de dano (o attack grava o PV a 0, reason capanga:<quem golpeia>). Chefe e nomeado têm a ficha cheia; o monstro de rank acima também. O capanga ataca como sempre, pela tabela do rank",
     "measure": "20 mil lutas com os números da klein (Klein PV 14, CA 13, adaga +4 1d4+3; goblin E +2 1d6, CA 11, PV 8–20): 3 goblins de 7% a 90% de vitória, 2 de 45% a 99%, 5 de 0% a 36%; contra lobo D comum (Klein D pelo AGI 17, golpe com desvantagem): 1 lobo 81%, 2 lobos 37%"
   },
+  "conditions": {
+    "voando": {
+      "source": "decisão do autor 2026-12-18 (DEV-20261218-SL-94); obra: o Baran lutou montado no wyvern, e o Jinwoo limpou Jeju do alto com ele",
+      "effect": "está no ar, por asa própria ou na montaria: golpe de perto de quem não voa, não atira e é mais lento não o alcança (OUT_OF_REACH); flecha, magia e o salto de quem é tão rápido quanto ele alcançam",
+      "enter": "quem tem mechanics.flies, e quem vai nas costas dele, gasta o movimento: op append conditions {id: voando, source: <quem voa>}",
+      "end": "quando pousa, cai a 0 de PV ou a montaria some: op remove"
+    }
+  },
   "troops": {
     "source": "decisão do autor 2026-12-03 (pop-ups da leva 278, achado DEV-20261203-SL-40, klein T000141: 'O meu personagem deveria invocar e atacar também', 'imagine quando eu tiver as sombras'); referências: a tropa do Pathfinder 2e (uma ficha, o PV tira gente), o mob do D&D 5e (DMG: o ataque em massa conta acertos), a grade do D&D (quantos cabem em volta pelo tamanho) e a obra (o exército luta junto do Jogador, e o que ele abate sobe o nível dele)",
     "rule": "a massa invocada (a semente de rules/system.json#summon_seed e a massa de sombras de #shadows.named_vs_mass) é uma ficha de tropa: monstro do rank da força com troop {owner, head_hp, kind, species}; as cabeças em campo são ⌈PV atual / head_hp⌉ (head_hp = o menor PV do rules/checks.json#threat_dc do rank). O engine faz tudo: engine tropa chamar|dispensar e engine attack --attacker <tropa>. Recusas: TROOP_TRAIT (sem o traço), TROOP_LIMIT (acima do de uma vez), NO_MANA (a mana não paga as cabeças), TROOP_RESERVE (sombra sem extração), TROOP_EMPTY, TROOP_FRONTAGE, TROOP_HEADS_SPENT, TROOPS_OFF (universo sem tropa)",

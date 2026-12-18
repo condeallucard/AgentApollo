@@ -10,6 +10,7 @@ import argparse
 import json
 import re
 import sys
+from pathlib import Path
 
 from . import __version__
 from . import calendar as cal_mod
@@ -620,6 +621,10 @@ def cmd_area(args) -> int:
     return _out(args, True, res, res["line"])
 
 
+GIFT_LINE = ('{"id": "<chefe ou sombra>", "dons": [{"mold": "<#shadows.gifts.molds>", "name": "…", "effect": "…", "when": "…", "counter": "…"}], '
+             '"personality": "…", "voice": "…", "wants": "…", "bond": {"to": "<sombra>", "kind": "amiga|rival", "why": "…"}}')
+
+
 def cmd_troop(args) -> int:
     from . import troops
 
@@ -632,6 +637,23 @@ def cmd_troop(args) -> int:
             raise EngineError("BAD_ARGS", "--nomear <id do morto>=<Nome>")
         res = troops.extract(c, args.dono, [x.strip() for x in args.alvos.split(",") if x.strip()], turn=args.turn, names=names,
                              into=args.tropa)
+        return _out(args, True, res, res["line"])
+    if args.acao == "dom":
+        from . import gifts
+
+        if args.nivelar:
+            if not args.dono:
+                raise EngineError("BAD_ARGS", "dom --nivelar pede --dono")
+            res = gifts.raise_all(c, args.dono, turn=args.turn)
+            return _out(args, True, res, res["line"])
+        text = Path(args.arquivo).read_text(encoding="utf-8") if args.arquivo else sys.stdin.read()
+        try:
+            records = [json.loads(x) for x in text.splitlines() if x.strip()]
+        except json.JSONDecodeError as exc:
+            raise EngineError("BAD_ARGS", f"dom: um JSON por linha ({exc}); {GIFT_LINE}") from None
+        if not records:
+            raise EngineError("BAD_ARGS", f"dom: nada na entrada; {GIFT_LINE}")
+        res = gifts.give(c, records, turn=args.turn)
         return _out(args, True, res, res["line"])
     if not args.tropa:
         raise EngineError("BAD_ARGS", f"{args.acao} pede --tropa")
@@ -723,14 +745,16 @@ def cmd_coalition(args) -> int:
     from . import coalition
 
     c = Campaign.open(args.campaign)
-    moves = [m for m in ("entrar", "mandar", "convencer") if getattr(args, m)]
+    if args.pagar:
+        args.raide = args.pagar
+    moves = [m for m in ("entrar", "mandar", "convencer", "pagar") if getattr(args, m)]
     if not moves:
         return _out(args, True, coalition.state(c), coalition.text(c))
     if len(moves) > 1 or not args.turn or not args.raide:
         raise EngineError("BAD_ARGS", "uma decisão por vez, com --raide <id> e --turn T")
     who = getattr(args, moves[0])
-    got = coalition.run_move(c, {"raid": args.raide, "move": moves[0], "who": who if isinstance(who, str) else None, "text": args.texto, "test": args.teste},
-                             args.turn)
+    got = coalition.run_move(c, {"raid": args.raide, "move": moves[0], "who": who if isinstance(who, str) and moves[0] != "pagar" else None, "text": args.texto,
+                                 "test": args.teste, "entre": args.entre}, args.turn)
     return _out(args, True, got, "\n".join(got["lines"]))
 
 
@@ -1289,9 +1313,12 @@ def build_parser() -> argparse.ArgumentParser:
                                  "encontro logo depois do dono; dispensar tira (ação bônus); o golpe é o engine attack --attacker <tropa>; "
                                  "extrair levanta sombras dos mortos (3 tentativas, prazo, patente; rules/system.json#shadows.extraction); refazer paga "
                                  "a sombra destruída (--tropa <tropa> [--n] ou a nomeada; rules/system.json#shadows.cost); trocar põe o dono no lugar da "
-                                 "sombra e ela no dele (rules/system.json#shadows.exchange)")
+                                 "sombra e ela no dele (rules/system.json#shadows.exchange); dom grava o que o chefe ou a sombra sabe fazer "
+                                 "(rules/system.json#shadows.gifts)")
     sp.add_argument("campaign")
-    sp.add_argument("acao", choices=["chamar", "dispensar", "extrair", "refazer", "trocar"])
+    sp.add_argument("acao", choices=["chamar", "dispensar", "extrair", "refazer", "trocar", "dom"],
+                    help="dom: o que o chefe sabe fazer, e o dom, a voz, a vontade e a amiga ou rival da sombra nomeada, um JSON por linha na "
+                         "entrada ou em --arquivo: " + GIFT_LINE + "; a sombra leva só os campos que mudam")
     sp.add_argument("--tropa", help="id da ficha da tropa (criada no primeiro chamar); no extrair, a tropa de sombra que recebe a "
                                     "massa (padrão: tropa_sombra_<dono>_<espécie>_<patente>)")
     sp.add_argument("--alvos", help="extrair: mortos, por vírgula; tropa ou horda morta com :<cabeças> (rules/system.json#shadows.extraction)")
@@ -1303,6 +1330,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--patente", help="sombra: a patente da tropa (rules/system.json#shadows.ranks); a ficha nasce na extração")
     sp.add_argument("--especie", help="a espécie das cabeças (ficha nova)")
     sp.add_argument("--nome", help="o nome da tropa (ficha nova)")
+    sp.add_argument("--arquivo", help="dom: o arquivo com um JSON por linha, para a legião inteira")
+    sp.add_argument("--nivelar", action="store_true", help="dom: a legião do --dono sobe ao nível da Extração dele")
     sp.add_argument("--turn", required=True, help="turno proposto: o custo, a ficha e o encontro vão nele")
 
     sp = add("train", cmd_train, "relógio de treino: 1 teste por semana contra CD fixa, a folga enche o relógio e fecha marcos "
@@ -1353,6 +1382,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--entrar", action="store_true", help="o PC vai junto: a raide se joga na mesa no dia da partida")
     sp.add_argument("--mandar", metavar="FICHA", help="manda uma tropa do PC ou alguém da casa dele")
     sp.add_argument("--convencer", metavar="QUEM", help="o PC fala com quem ainda não vai (--texto e --teste)")
+    sp.add_argument("--pagar", metavar="LUGAR", help="o pagamento do portal S fechado antes de romper, e de novo quando a segunda parte vencer "
+                                                    "(rules/coalition.json#bounty)")
+    sp.add_argument("--entre", type=int, metavar="N", help="com --pagar: quantos entraram, o PC incluído (padrão 1)")
     sp.add_argument("--texto", help="o que o PC disse, numa frase")
     sp.add_argument("--teste", metavar="rN", help="o teste de perícia do turno")
     sp.add_argument("--turn")

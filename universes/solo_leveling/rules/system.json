@@ -72,9 +72,172 @@
     "source": "novel pela tradução fanmtl (fanmtl.com/novel/solo-leveling_<n>.html; a numeração do site não é a oficial): as Artes Avançadas de Adaga nasceram de usar a adaga numa raide e o Golpe Fatal veio no abate final dela (fanmtl 62); a Corrida subiu ao nível 2 pelo uso (fanmtl 62); o Golpe Fatal virou Mutilação no meio da luta com o Rei Formiga, depois de dezenas de golpes no ponto fraco: 'O Golpe Fatal foi elevado à forma final: Mutilação' (fanmtl 226; anime T2 ep. 12, gamerant.com); a Corrida virou Mercúrio (screenrant.com); a habilidade do chefe vem em pedra de runa (Furtividade do Kang Taeshik, Autoridade do Governante do Igris); decisão do autor 2026-12-01 (pop-ups da leva 264, achado DEV-20261201-SL-18 e a queixa 'o Sistema está raso', klein T000041–T000056)",
     "shape": "a habilidade do Sistema é técnica da ficha (abilities.techniques) com level (1, 2 ou 'max'), effect, mechanics no vocabulário do engine e source sistema:<feito>; a forma final troca o name e guarda a anterior em evolved_from",
     "by_use": "pelo uso, julgado no feito: a luta ou raide que vira feito, em que o Jogador usou muito a mesma arte, arma ou habilidade, paga com a habilidade nascida dela (nova, nível 1) ou com +1 nível dela (1 → 2 → max). Sem contador: o ledger do feito mostra o uso, e o engine o lê no aviso do pagamento (FEAT_REWARD_MISSING, REWARD_DUE: as técnicas do Jogador na narração e nas rolagens e os ataques rolados dele e da tropa ou sombra dele, no turno do feito e na luta ou raide antes dele, sem parar no retcon nem na janela do meio; DEV-20261208-SL-61)",
-    "evolution": "na max, a forma final sai em janela no meio da próxima luta de rank igual ou acima do rank real do Jogador (rules/ranks.json#rank_by_attribute) em que ele a usa de novo: o Sistema a eleva ali, e o golpe daquele turno já é o da forma final (op set do name, level max, evolved_from e mechanics mais fortes, reason sistema:evolucao:<habilidade>). Uma evolução por habilidade",
+    "evolution": "na max, a forma final sai em janela no meio da próxima luta em que ele a usa contra inimigo do rank real dele (rules/ranks.json#rank_by_attribute) ou do S, o que for menor, porque acima do S não há portal (DEV-20261218-SL-97): o Sistema a eleva ali, e o golpe daquele turno já é o da forma final (op set do name, level max, evolved_from e mechanics mais fortes, reason sistema:evolucao:<habilidade>). Uma evolução por habilidade",
     "rune_stone": "o chefe que tem habilidade pode largar a pedra de runa dela (#shop.system_drop): usar a pedra dá a habilidade",
     "rune_stone_discipline": "a pedra de runa de um chefe cuja técnica é de disciplina (suporte, cura, mago) dá só a técnica, como habilidade forjada no rank do chefe (molde sustentada ou guarda, #skills.forge), nunca a disciplina: ela vem só da classe (#class.before); decisão do autor 2026-12-08 (pop-ups da leva 293): 'Dá só a técnica'",
+    "canon": {
+      "source": "achado DEV-20261218-SL-97 (klein T000206, T000238 e T000263): o Golpe Fatal subiu ao Nv.2 e à max sem o dano que o texto prometia, e a Extração Nv.2 não mudou nada, porque a habilidade da obra fica sem molde; decisão do autor 2026-12-18 (pop-ups da leva 327): 'Dano cheio, evolui contra S' e 'O nível melhora a legião'. Obra: o Nv.2 do Armazenamento partilha os sentidos com uma sombra (baike.baidu.com, Solo Leveling; titipjepang.com); a recarga da Troca cai com o nível (beebom.com), e aqui ela não tem recarga; a chama das sombras passa de azul a roxa quando elas sobem (tvtropes.org, Shadow Legion) e o Bellion brilha em preto e roxo (sportskeeda.com)",
+      "provisional": true,
+      "provisional_why": "a obra dá o efeito de poucos níveis e número de nenhum; os degraus são rpg_adaptation sobre as tabelas da forja",
+      "rule": "a habilidade da obra não grava mold: a linha dela sai daqui pelo name, com o mesmo vocabulário de #skills.forge (\"*\" = o texto da ficha; like = os degraus do molde da forja). Subir de nível troca level, effect e mechanics no mesmo turno: o apply recusa a linha errada (SKILL_MOLD) e, em qualquer habilidade, o nível que sobe com a mesma mechanics (SKILL_STEP_EMPTY)",
+      "skills": {
+        "Golpe Fatal": {
+          "levels": {
+            "1": {
+              "ignores_parry_below": true,
+              "limit": "*"
+            },
+            "2": {
+              "ignores_parry_below": true,
+              "limit": "*",
+              "extra_damage_rank": {
+                "$rank": 0
+              }
+            },
+            "max": {
+              "ignores_parry_below": true,
+              "limit": "*",
+              "extra_damage_rank": {
+                "$rank": 1
+              }
+            }
+          },
+          "evolves_to": "Mutilação"
+        },
+        "Mutilação": {
+          "levels": {
+            "max": {
+              "ignores_parry_below": true,
+              "limit": "*",
+              "extra_damage_rank": {
+                "$rank": 1
+              },
+              "advantage": {
+                "when": "*",
+                "counter": "*"
+              }
+            }
+          },
+          "for": "a forma final do Golpe Fatal: dezenas de golpes no ponto fraco (novel fanmtl 226; anime T2 ep. 12)"
+        },
+        "Duelo de Adaga": {
+          "like": "estilo"
+        },
+        "Tenacidade": {
+          "like": "tenacidade"
+        },
+        "Furtividade": {
+          "levels": {
+            "1": {
+              "advantage": {
+                "when": "*",
+                "counter": "*"
+              },
+              "limit": "*"
+            },
+            "2": {
+              "advantage": {
+                "when": "*",
+                "counter": "*"
+              },
+              "limit": "1 de mana a cada 2 segundos (30 por minuto)"
+            },
+            "max": {
+              "advantage": {
+                "when": "*",
+                "counter": "*",
+                "dice": 3
+              },
+              "limit": "sem mana"
+            }
+          }
+        },
+        "Extração de Sombras": {
+          "levels": {
+            "1": {
+              "engine": "engine tropa extrair",
+              "limit": "*"
+            },
+            "2": {
+              "engine": "engine tropa extrair",
+              "limit": "*",
+              "gift_level": 2
+            },
+            "max": {
+              "engine": "engine tropa extrair",
+              "limit": "*",
+              "gift_level": 3
+            }
+          },
+          "for": "o nível dela é o nível do dom de toda sombra nomeada (#shadows.gifts) e a cor da chama da legião (#shadows.gifts.flame): as que já existem sobem juntas, pelo engine tropa dom --nivelar"
+        },
+        "Armazenamento de Sombras": {
+          "levels": {
+            "1": {
+              "engine": "engine tropa chamar",
+              "limit": "*"
+            },
+            "2": {
+              "engine": "engine tropa chamar",
+              "limit": "*",
+              "shadow_senses": 1
+            },
+            "max": {
+              "engine": "engine tropa chamar",
+              "limit": "*",
+              "shadow_senses": 2,
+              "reserve_pct": 150
+            }
+          }
+        },
+        "Troca de Sombras": {
+          "levels": {
+            "1": {
+              "engine": "engine tropa trocar",
+              "advantage": {
+                "when": "*",
+                "counter": "*"
+              },
+              "limit": "*"
+            },
+            "2": {
+              "engine": "engine tropa trocar",
+              "advantage": {
+                "when": "*",
+                "counter": "*"
+              },
+              "limit": "*",
+              "initiative": {
+                "$table": "ranks.json#attack_bonus",
+                "$rank": 0
+              }
+            },
+            "max": {
+              "engine": "engine tropa trocar",
+              "advantage": {
+                "when": "*",
+                "counter": "*",
+                "dice": 3
+              },
+              "limit": "*",
+              "initiative": {
+                "$table": "ranks.json#attack_bonus",
+                "$rank": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "promises": {
+      "why": "o effect é o que o jogador lê: se ele promete um número que a mechanics não tem, o engine não o aplica (SKILL_PROMISE avisa; DEV-20261218-SL-97)",
+      "words": {
+        "extra_damage_rank": "dano extra",
+        "advantage": "(?<!sem )\\bvantagem\\b",
+        "initiative": "\\biniciativa\\b",
+        "ignores_parry_below": "n[ãa]o apara"
+      }
+    },
     "forge": {
       "source": "rpg_adaptation: stunts do Fate (molde + limite de uso: fate-srd.com/fate-accelerated/stunts, fate-srd.com/fate-codex/stunts-are-cool) e trappings do Savage Worlds (a mesma mecânica com a cor do personagem: en.wikipedia.org/wiki/Savage_Worlds, gamingronin.blogspot.com/2015_04_19_archive.html); cada número é de tabela que já existe (rules/ranks.json#attack_bonus, #mana_cost, rules/combat.json#sword_rank_extra_damage, #equipment.attribute_by_rank, a Tenacidade e o título da obra); decisão do autor 2026-12-08 (pop-ups da leva 292): opção A (molde + trapping), molde de corpo paga com limite de uso e o de mana com o mana_cost, teto S como o item, a Caixa Abençoada deixa o jogador dizer o molde",
       "provisional": true,
@@ -97,7 +260,7 @@
       "pay": {
         "body": "molde de corpo (estilo, golpe_de_assinatura, golpe_sem_guarda, guarda, quebra_feitico, corrida, reforco, tenacidade): sem mana; o limite de uso da linha ('1x por rodada', '1x por cena') é o preço",
         "mana": "molde de mana (arte_de_mana, sustentada): o rules/ranks.json#mana_cost do rank por uso (arte_de_mana: o do feitiço, que o cast já cobra) ou por minuto (sustentada, no limit)",
-        "from_a_work": "a habilidade que veio da obra (a Furtividade, o Golpe Fatal da klein) fica com o número da obra e sem mold (rules/swordsmanship.json#technique_mechanics.from_a_work do MT)"
+        "from_a_work": "a habilidade que veio da obra (a Furtividade, o Golpe Fatal da klein) fica sem mold, com a linha do nível em #skills.canon"
       },
       "molds": {
         "estilo": {
@@ -370,7 +533,7 @@
         "melhoria_de_habilidade": {
           "label": "Melhoria de habilidade",
           "mult_by_level": {"2": 7.142857142857143, "max": 10.714285714285714},
-          "note": "a habilidade com molde que ele escolher sobe um nível (engine shop <c> --melhoria \"<nome>\"): no S, 2 bilhões do Nv.1 ao 2 e 3 bilhões do 2 à max, 10 vezes menos por rank abaixo. A habilidade sem mold cuja mecânica já é a do Nv.1 de um molde (o Duelo de Adaga é estilo, a Tenacidade é tenacidade) ganha o campo mold e o rank pago e sobe pela op; a que veio da obra com número próprio (#skills.forge.pay.from_a_work) fica como está. A forma final não se vende: só por feito (#skills.evolution). Degrau que não muda número nenhum não se vende (SHOP_DEAD)"
+          "note": "a habilidade com molde que ele escolher sobe um nível (engine shop <c> --melhoria \"<nome>\"): no S, 2 bilhões do Nv.1 ao 2 e 3 bilhões do 2 à max, 10 vezes menos por rank abaixo. A habilidade sem mold cuja mecânica já é a do Nv.1 de um molde (o Duelo de Adaga é estilo, a Tenacidade é tenacidade) ganha o campo mold e o rank pago e sobe pela op; a que veio da obra (#skills.canon) não sobe na Loja, só por feito. A forma final não se vende: só por feito (#skills.evolution). Degrau que não muda número nenhum não se vende (SHOP_DEAD)"
         },
         "peca_unica": {
           "label": "A peça única",
@@ -671,6 +834,34 @@
       "guardians": "o guardião de andar e o chefe do topo nascem com ficha (NPC de monstro, rank do andar) no turno em que o Jogador entra no andar deles, antes da luta, e o id vai a floors.guardian_ids.<andar>; a extração como nomeada precisa da ficha. O turno que passa floors.cleared de um andar de guardião sem a ficha dele é recusado (FLOORS_GUARDIAN)",
       "count": "na régua de 23 dias, uma chave S de 50 andares: ~46 andares de massa (~2300 monstros) e 5 fichas, criadas uma por vez na subida"
     },
+    "demon_castle": {
+      "source": "decisão do autor 2026-12-18 (pop-ups da leva 327): 'A próxima chave S é a do Castelo'; o autor: 'Esse Wyvern existe na obra de fato. Jinwoo usa como sombra. Ele usou até em Jeju'. Obra: dungeon S de 100 andares, o Cérbero no 1º, o Vulcan no 50º, o Metus no 75º e o Baran no 100º, com o wyvern Kaisellin de montaria (solo-leveling.fandom.com/wiki/Demon_Castle e /wiki/Kaisel, por resumo de busca); o Jinwoo extraiu o wyvern, deu o nome de Kaisel e voou com ele em Jeju",
+      "place": "loc_castelo_demonio",
+      "key": "a próxima chave de portal S que o Jogador compra ou ganha, uma vez na campanha: o lugar de andares S que nasce antes do Castelo é recusado (CASTLE_FIRST). A chave comum de outro rank não muda",
+      "floors": {
+        "total": 100,
+        "guardians": [
+          1,
+          50,
+          75
+        ],
+        "boss_floor": 100
+      },
+      "floor_rank": {
+        "1": "B",
+        "50": "A",
+        "76": "S"
+      },
+      "floor_rank_rule": "o rank da massa pelo andar em que a faixa começa (provisional: a obra só diz que embaixo é fraco e em cima é forte); a população é a de #instant_dungeon.floors, a da raide. Medido: limpar o Castelo inteiro dá uns 17 milhões de xp, do nível 117 ao 125",
+      "cast": {
+        "1": "Cérbero, o guardião do portão: cão de três cabeças (A, chefe)",
+        "50": "Vulcan, o senhor dos andares de baixo: demônio enorme, gordo e lento, de martelo (A, chefe)",
+        "75": "Metus, o necromante dos andares de cima: levanta os mortos do andar (S, chefe)",
+        "100": "Baran, o Rei dos Demônios, montado no Kaisellin (S, chefe). Os dois têm ficha"
+      },
+      "wyvern": "o Kaisellin é wyvern, e não demônio: dá sombra quando o Baran cai (o Baran, de mana contaminada, não dá: #shadows.extraction.never). Ficha própria de monstro S, chefe, com o dom montaria primeiro na lista, que a sombra guarda em qualquer patente",
+      "loot": "do Baran cai a pedra de runa da Troca de Sombras (#shadows.exchange.gets); quem já a tem sobe a Troca um nível (#skills.canon)"
+    },
     "chave_de_portal": "abre o lugar que a chave nomeia (como o Castelo do Demônio da obra), com andares e chefe; o que há dentro se grava na criação, antes de o PC entrar. O ouro de limpeza (#shop.gold_income, o do rank da chave) sai uma vez, quando o chefe do topo cai; nos andares, só o drop (#shop.system_drop), que se vende à Loja (#shop.sell_to_shop), como os molares do Cérbero e os chifres do Castelo (novel caps. 29 e 70). Decisão do autor 2026-12-10 (pop-up da leva 296, DEV-20261210-SL-63): 'Só no topo, uma vez'; o ouro por andar daria 50 bi na torre de 50 andares S, cinco vezes o topo da Loja",
       "no_crystal": "o monstro da dungeon do Sistema (a instantânea e a da chave) não larga cristal de mana nem material que se vende por won: larga só item do Sistema (#shop.system_drop), que vai à Loja por ouro ou, materializado, ao mercado (#shop.materialized_bridge). Fonte: ANIME S1 ep. 4 (a Instance Dungeon de Hapjeong: 'the slain beasts inside the Instance Dungeon aren't dropping any mana or essence stones', recap da Film Fugitives, fugitives.com); DEV-20261210-SL-63",
     "exit": "sair da dungeon instantânea a fecha: o item foi gasto e o que ficou dentro se perde. A chave de portal fica no inventário e o lugar dela volta com os andares abertos (o círculo de andares da obra), até o chefe do topo cair",
@@ -785,6 +976,101 @@
     "away": {
       "rule": "a sombra (nomeada ou tropa) age longe do Jogador pela ordem dele: a luta dela é um encontro em que ela é o lado do Jogador, com os números da ficha dela, e vale como dele: o direito do portal comprado, o xp do abate (XP_UNPAID conta o lado da sombra), o drop do Sistema e o feito (#feat_payment.witness). O Jogador sente o que elas sentem (o Mestre narra o que a sombra vê e passa a saber, know com --source sistema). O cristal e o material vêm com as sombras; extrair o morto pede o Jogador lá (ou a Troca de Sombras, se a tiver: #shadows.exchange) dentro de #extraction.window. O fiscal e o totem da Associação veem o portal fechado sem caçador: o mundo reage (rumor, papel NPC), nunca regra que proíba",
       "source": "obra: as sombras agem longe do Jinwoo, ele sente o que elas sentem e a Troca de Sombras o põe no lugar de uma delas (gamerant.com, Shadow Exchange explained); o xp do abate da sombra é leitura de fãs (gamerant.com, 'Does Jinwoo's Shadow Army Actually Hinder His Growth'), o romance não conferido; achado DEV-20261208-SL-60; decisão do autor 2026-12-08 (pop-ups da leva 291): 'Vale como o Jogador'"
+    },
+    "gifts": {
+      "source": "achado DEV-20261218-SL-94 (klein: 27 sombras nomeadas e 32 chefes sem nenhuma técnica, todas iguais em luta); decisão do autor 2026-12-18 (pop-ups da leva 327): 'O que ele fazia em vida'. Obra: a sombra guarda o que sabia em vida (Iron provoca e aguenta, Tusk lança fogo e cresce, Beru voa, envenena e cura, o Kaisel leva gente: beebom.com, techwiser.com, fossbytes.com)",
+      "provisional": true,
+      "provisional_why": "a obra mostra o dom de cada sombra sem dar número; quantos por rank e patente é rpg_adaptation, e o número é o da forja",
+      "rule": "todo chefe nasce com o que sabe fazer (boss_count pelo rank) e usa isso contra o Jogador; a sombra dele guarda os primeiros, até o shadow_count da patente, no nível da Extração de Sombras do dono. O dom é técnica da ficha com gift: true, um molde daqui e nome, effect, when e counter tirados do corpo e da luta dele; o número é sempre do engine. Subir de patente abre mais um. Grava-se com o engine tropa dom (JSON por linha, um ou a legião inteira); em luta o golpe vai com attack --tecnica, e corrida, tenacidade e montaria valem sozinhos",
+      "boss_count": {
+        "E": 1,
+        "D": 1,
+        "C": 1,
+        "B": 2,
+        "A": 2,
+        "S": 3
+      },
+      "shadow_count": {
+        "normal": 1,
+        "elite": 1,
+        "cavaleiro": 1,
+        "cavaleiro_de_elite": 1,
+        "general": 2,
+        "marechal": 3,
+        "grao_marechal": 3
+      },
+      "level_from": "Extração de Sombras",
+      "flame": {
+        "1": "azul",
+        "2": "roxa",
+        "max": "preta de borda roxa"
+      },
+      "flame_rule": "a cor da chama nos olhos, nas juntas e na borda da sombra é a do nível da Extração: toda a legião muda junto, e quem já a viu nota",
+      "molds": {
+        "estilo": {
+          "like": "estilo"
+        },
+        "golpe_de_assinatura": {
+          "like": "golpe_de_assinatura"
+        },
+        "golpe_sem_guarda": {
+          "like": "golpe_sem_guarda"
+        },
+        "guarda": {
+          "like": "guarda"
+        },
+        "quebra_feitico": {
+          "like": "quebra_feitico"
+        },
+        "corrida": {
+          "like": "corrida"
+        },
+        "tenacidade": {
+          "for": "ficar de pé ferido, fechar o corte",
+          "levels": {
+            "1": {
+              "damage_halved_below_pct": 30
+            },
+            "2": {
+              "damage_halved_below_pct": 40
+            },
+            "max": {
+              "damage_halved_below_pct": 50
+            }
+          }
+        },
+        "montaria": {
+          "for": "voar com gente nas costas; carries = quantas pessoas",
+          "levels": {
+            "1": {
+              "flies": true,
+              "carries": 4,
+              "speed_band": 1
+            },
+            "2": {
+              "flies": true,
+              "carries": 12,
+              "speed_band": 2
+            },
+            "max": {
+              "flies": true,
+              "carries": 30,
+              "speed_band": 3
+            }
+          }
+        }
+      },
+      "no_attribute": "sem reforço de atributo: o teto da patente é o do mundo (#shadows.scale.ceiling)",
+      "mount": "a montaria leva o dono e gente dele: sozinho, o PC vai no passo dele; com gente, a viagem é a da montaria, em linha reta, por cima de mar e rua (engine board mostra os dois tempos). No ar (condição voando), quem não voa, não atira e é mais lento não alcança o alvo com golpe de perto (OUT_OF_REACH); magia, flecha e salto alcançam"
+    },
+    "speech": {
+      "source": "achado DEV-20261218-SL-96 (klein: 26 de 27 nomeadas sem vontade gravada, o jogador queria conversar com elas); decisão do autor 2026-12-18 (pop-ups da leva 327): 'General fala, o resto sente'. Obra: a sombra fala a partir de patente alta (shop-solo-leveling.com, sportskeeda.com; outra leitura diz Marechal, comicbook.com); o Igris fala pouco por escolha (thenerdsjunction.com)",
+      "provisional": true,
+      "provisional_why": "as fontes divergem entre General e Marechal, e o elo por pensamento a qualquer distância não foi confirmado na obra",
+      "from": "general",
+      "rule": "General ou acima fala em voz alta, na voz da ficha (profile.voice), e entende o que se diz. Abaixo disso entende tudo e responde por gesto, som do corpo e pela sensação que chega ao dono. Toda nomeada tem o elo com o dono: ele chama, ordena e ouve em pensamento, a qualquer distância. Entre si elas conversam, com a vida que tiveram e o que pensam umas das outras",
+      "life": "cada nomeada tem temperamento (profile.personality), voz (profile.voice), vontade própria dentro da lealdade (agent_state.intentions) e uma amiga ou rival na legião (relationships). Grava-se com o engine tropa dom, junto do dom. A lealdade não se discute: rixa é implicância, disputa de quem chega primeiro e silêncio na formação, nunca traição nem ordem recusada",
+      "night": "na virada do dia o engine mostra uma dupla da legião (🌑 entre as sombras): gancho que o Mestre usa se a cena couber, sem virar problema para o PC"
     },
     "exchange": {
       "name": "Troca de Sombras",

@@ -16,6 +16,7 @@ from . import rules as R
 from .campaign import Campaign
 from .festival import door_line
 from .genealogy import tree_line
+from .gifts import speaks
 from .sm_rules import echoes_due, fame_due, fame_due_label, reward_due_label, rewards_due
 from .world import (anomaly_reaction_due, out_of_cast, scene_advance, initiative_due, initiative_move, initiative_pick, npc_wants, review_line, scene_city,
                     quest_deadline, theme_holders, wants_review)
@@ -208,6 +209,8 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
                          f"a decisão que ele move leva --motive desejo")
         if (ch.get("profile") or {}).get("voice"):  # a fala sai na voz da ficha, não na do narrador (leva 45)
             line += f"\n      voz: {ch['profile']['voice']}"
+        if ch.get("shadow") and (how := speaks(c, ch)):  # quem fala e quem só sente (rules/system.json#shadows.speech)
+            line += f"\n      🌑 {how}"
         own = [i for i in mem if i.get("event") not in together]
         if own:
             line += "\n      lembra: " + " · ".join(f"{i.get('id')} {clip(i.get('belief') or '')}" for i in own)

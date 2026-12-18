@@ -452,6 +452,7 @@
     "split": "o 1× é o bônus da ruptura inteira, dividido em partes iguais entre os que a contiveram sem ser donos; as pedras são de quem matou",
     "split_provisional": true,
     "split_why": "a peça não diz se o 1× é por cabeça ou do grupo; por cabeça, cem caçadores levariam 100× o saque. A divisão igual é a da obra para o tesouro da raide (NOVEL cap. 2)",
+    "calamity": "o portal S fechado antes de romper paga pela rules/coalition.json#bounty, não por esta linha",
     "no_penalty": "sem multa nem cassação a ninguém, nem ao dono que deixou romper (Q5)",
     "count_23_days": "~7 a 8 rupturas de fundo em Seul (rules/world.json#recurring ruptura_seul) mais as dos portais-lugar que ninguém fecha; cada uma com o bônus em jogo"
   },

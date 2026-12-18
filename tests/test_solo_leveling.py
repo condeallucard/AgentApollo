@@ -2903,6 +2903,198 @@ class SlTableTest(SandboxCase):
         sets = {o["file"].rsplit("/", 1)[-1]: o["value"] for o in data["state_changes"] if o.get("path") == "location"}
         self.assertEqual((sets["pc_jin.json"], sets["npc_sombra_rei.json"], data["scene"]["location"]), ("loc_longe", here, "loc_longe"))
 
+    def _boss(self, c, cid="npc_tita", rank="S", **more):
+        orc = c.character("npc_orc")
+        return {**orc, "id": cid, "profile": {**orc["profile"], "name": "Hugo"}, "status": "dead",
+                "monster": {**orc["monster"], "guild_rank": rank, "boss": True},
+                "stats": {**orc["stats"], "attributes": {a: 30 for a in orc["stats"]["attributes"]}, "hp": {"current": 0, "max": 600}},
+                "abilities": {**orc["abilities"], "techniques": []}, **more}
+
+    def test_the_boss_is_born_with_gifts_and_the_shadow_keeps_them(self):
+        """DEV-20261218-SL-94 e SL-96 (klein: 27 nomeadas e 32 chefes sem técnica; 26 sem vontade; autor 18/12): o chefe criado sem
+        dom é recusado, a sombra guarda os da patente no nível da Extração, sobe com ela, e ganha voz, vontade e rival."""
+        from engine import gifts, portals, troops
+        from engine.combat import run_attack
+        from engine.errors import EngineError
+
+        c, tid = self._class_turn()
+        u, root = c.universe, c.root / "entities" / "characters"
+        boss, jin = self._boss(c), json.loads((root / "pc_jin.json").read_text(encoding="utf-8"))
+        self.assertEqual((gifts.due(u, boss), gifts.due(u, self._boss(c, rank="C")), gifts.due(u, {**boss, "monster": {"guild_rank": "S"}})), (3, 1, 0))
+        dons = [{"mold": "montaria", "name": "Asas", "effect": "voa com gente"},
+                {"mold": "golpe_de_assinatura", "name": "Cauda", "effect": "a cauda desce"},
+                {"mold": "estilo", "name": "Do Alto", "effect": "mergulha", "when": "o alvo no chão", "counter": "teto baixo"}]
+        with self.assertRaises(EngineError):  # o estilo sem quando
+            gifts.build(u, {"mold": "estilo", "name": "X", "effect": "y"}, "S", 1, "sistema:dom:x")
+        boss["abilities"]["techniques"] = [gifts.build(u, d, "S", 1, "sistema:dom:npc_tita") for d in dons]
+        self.assertEqual(boss["abilities"]["techniques"][1]["mechanics"]["extra_damage_rank"], "S")
+        jin["stats"]["attributes"]["INT"] = 36
+        jin.setdefault("abilities", {}).setdefault("techniques", []).append({"name": "Extração de Sombras", "level": 2, "source": "sistema:classe"})
+        for ch in (boss, jin):
+            (root / f"{ch['id']}.json").write_text(json.dumps(ch, ensure_ascii=False), encoding="utf-8")
+        c = Campaign.open("sonda")
+        out = troops.extract(c, "pc_jin", ["npc_tita"], turn=tid, rng=lambda n: 20)
+        self.assertIn("guarda da vida: Asas Nv.2", out["line"])
+        made = next(o["value"] for o in c.load(f"turns/{tid}.json")["state_changes"] if o["op"] == "create")
+        kept = made["abilities"]["techniques"]
+        self.assertEqual(len(kept), u.rules("system")["shadows"]["gifts"]["shadow_count"][made["shadow"]["patente"]])
+        self.assertEqual(kept[0]["mechanics"]["carries"], 12)  # o Nv.2 da Extração
+
+        shade = {**made, "shadow": {**made["shadow"], "patente": "marechal"}}
+        (root / "npc_sombra_tita.json").write_text(json.dumps(shade, ensure_ascii=False), encoding="utf-8")
+        (root / "npc_sombra_b.json").write_text(json.dumps({**shade, "id": "npc_sombra_b", "shadow": {"owner": "pc_jin", "patente": "elite"}},
+                                                           ensure_ascii=False), encoding="utf-8")
+        jin["abilities"]["techniques"][-1]["level"] = "max"
+        (root / "pc_jin.json").write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+        c = Campaign.open("sonda")
+        self.assertIn("SHADOW_LIFE", [k for k, _ in gifts.gaps(c, "pc_jin")])
+        self.assertIn("SHADOW_LEVEL", [k for k, _ in gifts.gaps(c, "pc_jin")])
+        self.assertEqual(gifts.raise_all(c, "pc_jin", turn=tid)["raised"], 2)
+        self.assertIn("fala em voz alta", gifts.speaks(c, c.character("npc_sombra_tita")))
+        self.assertIn("não fala", gifts.speaks(c, c.character("npc_sombra_b")))
+        life = {"id": "npc_sombra_tita", "voice": "grave", "wants": "voar de dia", "bond": {"to": "npc_sombra_b", "kind": "rival", "why": "a outra ronca"}}
+        gifts.give(c, [life], turn=tid)
+        ops = {o["file"]: o for o in c.load(f"turns/{tid}.json")["state_changes"]}
+        self.assertEqual(ops["agent_state/npc_sombra_tita.json"]["value"]["intentions"], ["voar de dia"])
+        c.write_now("relationships/npc_sombra_tita.json", ops["relationships/npc_sombra_tita.json"]["value"])
+        self.assertIn("rivais: a outra ronca", gifts.night_line(Campaign.open("sonda"), 3))
+        with self.assertRaises(EngineError) as ctx:  # a elite guarda um, e já tem mais
+            gifts.give(c, [{"id": "npc_sombra_b", "dons": dons[1:2]}], turn=tid)
+        self.assertEqual(ctx.exception.code, "GIFT_FULL")
+        self.assertIn("voando com até", portals.travel_time(c, 300))
+
+        # o alvo no ar: quem é lento e não atira não chega; quem voa chega
+        fly = {**shade, "id": "npc_voa", "shadow": None, "conditions": [{"id": "voando"}], "status": "alive"}
+        fly["monster"] = {**fly["monster"], "boss": False}
+        slow = {**fly, "id": "npc_lento", "conditions": [], "stats": {**fly["stats"], "attributes": {a: 10 for a in fly["stats"]["attributes"]}}}
+        for ch in (fly, slow):
+            (root / f"{ch['id']}.json").write_text(json.dumps(ch, ensure_ascii=False), encoding="utf-8")
+        c = Campaign.open("sonda")
+        with self.assertRaises(EngineError) as ctx:
+            run_attack(c, "npc_lento", "npc_voa", rng=lambda n: n)
+        self.assertEqual(ctx.exception.code, "OUT_OF_REACH")
+        self.assertIn("técnica Cauda", run_attack(c, "npc_voa", "npc_lento", tecnica="Cauda", rng=lambda n: n - 1)["line"])
+
+    def test_the_boss_sheet_without_gifts_is_refused(self):
+        """SL-94: o turno que cria o chefe sem dom não passa; a ficha que o Mestre já escreveu recebe o dom no mesmo turno."""
+        from engine import gifts
+
+        c, tid = self._class_turn()
+        boss = {**self._boss(c), "status": "alive", "stats": {**self._boss(c)["stats"], "hp": {"current": 600, "max": 600}}}
+        data = c.load_copy(f"turns/{tid}.json")
+        data["state_changes"] = [{"by": "gm", "op": "create", "file": "entities/characters/npc_tita.json", "value": boss, "reason": "chefe"}]
+        c.write_now(f"turns/{tid}.json", data)
+        self.assertIn("BOSS_GIFT", self._apply_codes(tid))
+        gifts.give(Campaign.open("sonda"), [{"id": "npc_tita", "dons": [{"mold": "corrida", "name": n, "effect": "corre"} for n in "abc"]}], turn=tid)
+        self.assertNotIn("BOSS_GIFT", self._apply_codes(tid))
+
+    def _apply_codes(self, tid):
+        from engine.apply import ValidationFailed, apply_turn
+
+        try:
+            apply_turn(Campaign.open("sonda"), tid)
+        except ValidationFailed as exc:
+            return [e["code"] for e in exc.report.errors]
+        return []
+
+    def test_every_level_of_a_canon_skill_changes_something(self):
+        """DEV-20261218-SL-97 (klein T000206, T000238, T000263): o Golpe Fatal na max sem o dano do texto e a Extração Nv.2 igual à
+        Nv.1. Toda habilidade da obra tem os degraus, nenhum repete o anterior, e o apply recusa o nível vazio."""
+        from engine import troops
+        from engine.validate import mold_issues, mold_line, mold_table, promise_issues
+
+        u = self.c.universe
+        for name in u.rules("system")["skills"]["canon"]["skills"]:
+            rows = [mold_line(u, {"name": name, "level": lv}) for lv in mold_table(u, {"name": name})[name]["levels"]]
+            self.assertEqual(len({json.dumps(r, sort_keys=True) for r in rows}), len(rows), name)
+        vital = {"name": "Golpe Fatal", "level": "max", "rank": "S", "effect": "soma o dano extra",
+                 "mechanics": {"ignores_parry_below": True, "limit": "10 de mana"}}
+        self.assertTrue(mold_issues(u, vital) and promise_issues(u, vital))
+        vital["mechanics"]["extra_damage_rank"] = "NAC"
+        self.assertEqual(mold_issues(u, vital) + promise_issues(u, vital), [])
+        self.assertEqual(promise_issues(u, {"name": "x", "effect": "um dia, com desvantagem", "mechanics": {}}), [])
+        own = {"name": "Assobio", "level": 1, "effect": "chama", "mechanics": {"initiative": 1}, "source": "sistema:x"}
+        path = self.c.root / "entities" / "characters" / "pc_jin.json"
+        jin = json.loads(path.read_text(encoding="utf-8"))
+        jin.setdefault("abilities", {}).setdefault("techniques", []).append(own)
+        path.write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+        self.assert_refused("SKILL_STEP_EMPTY", Campaign.open("sonda"), intent={"type": "system.window"}, state_changes=[
+            {"by": "gm", "op": "set", "file": "entities/characters/pc_jin.json", "path": "abilities.techniques[name=Assobio].level", "value": 2,
+             "reason": "sistema:x"}])
+        base = troops.capacity(self.c, jin)[0]
+        jin["abilities"]["techniques"].append({"name": "Armazenamento de Sombras", "mechanics": {"reserve_pct": 150}})
+        self.assertEqual(troops.capacity(self.c, jin)[0], base * 3 // 2)
+
+    def test_the_world_pays_for_the_closed_calamity(self):
+        """DEV-20261218-SL-95 (klein T000263: a Associação de 70 bi pagou 300 bi; autor 18/12, 'com o mundo pagando'): um terço do
+        país na hora, o resto dos outros em 3 dias, uma vez só, e o caixa deles sente."""
+        from engine import civic, coalition
+        from engine.errors import EngineError, Report
+
+        c, lid = self.c, "loc_portal_s"
+        place = {"id": lid, "name": "Portal S", "kind": "portal", "parent": "loc_coreia", "rank_real": "S", "clock": {"status": "active"}}
+        c.write_now(f"world/locations/{lid}.json", place)
+        c = Campaign.open("sonda")
+        shut = [{"by": "gm", "op": "set", "file": f"world/locations/{lid}.json", "path": "closed", "value": True, "reason": "fim"}]
+        rec = {"raid": lid, "move": "pagar", "entre": 2}
+        with self.assertRaises(EngineError):  # ainda aberto
+            coalition.move_ops(c, rec, [])
+        rep = Report()
+        coalition.check(c, {"turn": "T9", "state_changes": shut}, rep)
+        self.assertEqual([w["code"] for w in rep.warnings], ["BOUNTY_DUE"])
+        ops, _ = coalition.move_ops(c, rec, [], shut)
+        self.assertEqual(ops[1]["value"], round(150e9 * 0.3333))
+        rep = Report()
+        coalition.check(c, {"turn": "T9", "coalition_moves": [rec], "state_changes": shut + ops}, rep)
+        self.assertEqual((rep.ok, rep.warnings), (True, []))
+        with self.assertRaises(EngineError):  # o turno que fechou já pagou à mão
+            coalition.move_ops(c, rec, [], shut + [{"reason": "pagamento:associacao"}])
+        c.write_now(coalition.FILE, ops[0]["value"])
+        gov = {"countries": {"loc_coreia": {"offices": {"associacao": {"cash": 70e9}, "estado": {"cash": 250e9}}}}}
+        data, due, news = coalition.state(c), [], []
+        coalition._collect(c, data, gov, c.today(), due, lambda *a: news.append(a))
+        coffers = {k: v["cash"] for k, v in gov["countries"]["loc_coreia"]["offices"].items()}
+        self.assertEqual((coffers["associacao"], round(coffers["estado"] / 1e9), due), (0, 220, []))
+        with self.assertRaises(EngineError):  # antes do prazo
+            coalition.move_ops(c, rec, [])
+        coalition._collect(c, data, gov, c.today() + 3, due, lambda *a: news.append(a))
+        coalition._collect(c, data, gov, c.today() + 4, due, lambda *a: news.append(a))
+        self.assertEqual((len(due), len(news)), (1, 1))
+        data["bounties"][lid]["due"] = c.today()
+        c.write_now(coalition.FILE, data)
+        again, _ = coalition.move_ops(c, rec, [])
+        self.assertEqual(ops[1]["value"] + again[1]["value"], 150000000000)
+
+    def test_the_reach_already_answers_and_the_next_s_key_is_the_castle(self):
+        """DEV-20261218-SL-93 (klein T000260: alcance global, e 'a Globo entra em plantão?' deu NÃO) e SL-94 (a próxima chave S é a
+        do Castelo do Demônio)."""
+        from engine.errors import EngineError, Report
+        from engine.narration import name_vocab, unregistered_names
+        from engine.opt_in import check_floors
+        from engine.oracle import run_oracle
+
+        c, tid = self._class_turn()
+        data = c.load_copy(f"turns/{tid}.json")
+        data["rolls"] = [{"id": "r1", "reach": {"band": "global", "poster": "pc_jin"}}]
+        c.write_now(f"turns/{tid}.json", data)
+        ask = lambda q: run_oracle(c, "provavel", q, why="o sinal é aberto a todas", turn=tid, seen=True, rng=lambda n: 50)  # noqa: E731
+        with self.assertRaises(EngineError) as ctx:
+            ask("a Globo pega o sinal aberto da Associação e entra em plantão ao vivo no Brasil?")
+        self.assertEqual(ctx.exception.code, "ORACLE_COVERED")
+        self.assertTrue(ask("chega ao PC um convite de entrevista do telejornal da TV aberta que cobriu a live?"))
+        self.assertEqual(unregistered_names("O povo parou na Paulista, em Lisboa e em Ohio, no ritmo do Samba.", name_vocab(c)), [])
+
+        def codes(lid, total, guards, boss):
+            c.stage(f"world/locations/{lid}.json", {"id": lid, "kind": "portal", "rank_real": "S",
+                                                    "floors": {"total": total, "cleared": 0, "guardians": guards, "boss_floor": boss}})
+            rep = Report()
+            check_floors(c, {"rolls": [], "state_changes": [{"file": f"world/locations/{lid}.json", "op": "create"}]}, rep, {})
+            return {e["code"] for e in rep.errors} - {"FLOORS_POPULATION"}
+        self.assertEqual(codes("loc_torre_x", 50, [10], 50), {"CASTLE_FIRST"})
+        self.assertEqual(codes("loc_castelo_demonio", 50, [10], 50), {"CASTLE_FLOORS"})
+        self.assertEqual(codes("loc_castelo_demonio", 100, [1, 50, 75], 100), set())
+        self.assertEqual(codes("loc_torre_y", 50, [10], 50), set())
+
     def test_the_army_has_room_for_what_the_int_allows(self):
         """Leva 282 (autor 04/12, 'Pela curva do INT'): a extração além do armazenamento (o limite da semente pela faixa do INT,
         o Jin de INT 27 guarda 30) não guarda a sombra e diz quantas ficaram de fora."""

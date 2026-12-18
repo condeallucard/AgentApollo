@@ -7,6 +7,7 @@ dos outros países e o debate do título do PC.
 from __future__ import annotations
 
 from . import civic, firm
+from .civic import _bi
 from .campaign import Campaign
 from .errors import EngineError, Report
 from .opt_in import _roll, seeded
@@ -327,7 +328,7 @@ def tick(c: Campaign, end_abs: int, ws: dict, events: list, report: list, title:
         return []
     data, gov, news, due = state(c), civic.state(c), [], []
     _enlist(c, data, ws, end_abs)
-    if not data["raids"] and not data["title"] and not (c.load("world/fame.json", {}) or {}).get("marks"):
+    if not data["raids"] and not data["title"] and not data.get("bounties") and not (c.load("world/fame.json", {}) or {}).get("marks"):
         return []
     inside = c.location_chain(_pc(c).get("location"))
 
@@ -336,6 +337,7 @@ def tick(c: Campaign, end_abs: int, ws: dict, events: list, report: list, title:
             "belief": head[0].upper() + head[1:], "about": [where], "source": "document", "confidence": "high",
             "reach": {"band": rules(c)["band"], "poster": (_boss(c, gov).get("associacao") or {}).get("faction") or where, "origin": where, "rank": "",
                       "cycle": "coalition"}}})
+    _collect(c, data, gov, end_abs, due, tell)
     for sid, raid in data["raids"].items():
         out, sched = raid["kind"] == "fora", next((s for s in ws.get("scheduled") or [] if s.get("id") == sid), {})
         where = raid.get("country") or (rules(c)["queue"].get(raid.get("queue")) or {}).get("where") or rules(c)["home"]
@@ -426,9 +428,11 @@ def turn_line(c: Campaign) -> str | None:
     return " · ".join(out) + f" → engine coalition {c.meta.get('id')}" if out else None
 
 
-def move_ops(c: Campaign, rec: dict, rolls: list) -> tuple[list[dict], list[str]]:
+def move_ops(c: Campaign, rec: dict, rolls: list, turn_ops: list | None = None) -> tuple[list[dict], list[str]]:
     """As operações de uma decisão do PC ``{raid, move, who, text, test}`` sobre o estado anterior ao turno."""
     data, sid, move, who = state(c), rec.get("raid"), rec.get("move"), rec.get("who")
+    if move == "pagar":
+        return _bounty(c, data, str(sid), int(rec.get("entre") or 1), turn_ops or [])
     raid = dict(_open(c, data)).get(sid)
     if not raid or raid["kind"] == "fora":
         raise EngineError("COALITION", f"--raide {sid}: não há coalizão aberta com esse id ({', '.join(k for k, r in _open(c, data) if r['kind'] != 'fora') or 'nenhuma'})")
@@ -448,7 +452,7 @@ def move_ops(c: Campaign, rec: dict, rolls: list) -> tuple[list[dict], list[str]
         sent = [*raid["sent"], {"id": who, "name": ch.get("name", who), "force": got}]
         return put("sent", sent), [f"⚔️ {ch.get('name', who)} vai: força {force(raid):g} → {force({**raid, 'sent': sent}):g} de {raid['need']}"]
     if move != "convencer":
-        raise EngineError("COALITION", "decisão: entrar, mandar ou convencer")
+        raise EngineError("COALITION", "decisão: entrar, mandar, convencer ou pagar")
     row = next((r for r in rules(c)["roster"] if r["id"] == who), None)
     if not row or who in raid["yes"] or who in (raid.get("talked") or {}) or who in (raid.get("heard") or []):
         raise EngineError("COALITION", f"--convencer {who}: alguém da lista que ainda não vai, uma vez por raide ({', '.join(r['id'] for r in rules(c)['roster'] if r['id'] not in raid['yes'])})")
@@ -458,6 +462,73 @@ def move_ops(c: Campaign, rec: dict, rolls: list) -> tuple[list[dict], list[str]
     gain = {"critical_success": 45, "success": 30, "partial": 10, "critical_failure": -20}.get(roll.get("degree"), 0)
     ops = put("talked", {**(raid.get("talked") or {}), who: gain}) + put("heard", [*(raid.get("heard") or []), who])
     return ops, [f"🗣️ {_name(c, who)}: {gain:+d} na próxima ligação, que é na virada do dia"]
+
+
+def _bounty(c: Campaign, data: dict, lid: str, among: int, turn_ops: list) -> tuple[list[dict], list[str]]:
+    """O pagamento da calamidade fechada antes de romper (rules/coalition.json#bounty; DEV-20261218-SL-95): a parte do país na
+    hora, e a dos outros quando o prazo vence. O caixa dos países anda no tick."""
+    spec, loc, old = rules(c)["bounty"], c.location(lid) or {}, (data.get("bounties") or {}).get(lid)
+    file, pcf = f"world/locations/{lid}.json", c.character_path(c.meta["player_character"])
+
+    def ops(record: dict, value: int) -> list[dict]:
+        why = f"{REASON}pagar:{lid}"
+        kept = {**(data.get("bounties") or {}), lid: record}
+        return [{"by": "gm", "op": "set", "file": FILE, "path": "bounties", "value": kept, "reason": why} if c.exists(FILE) else
+                {"by": "gm", "op": "create", "file": FILE, "value": {**data, "bounties": kept}, "reason": why},
+                {"by": "gm", "op": "inc", "file": pcf, "path": "money.copper", "value": value, "reason": why}]
+    if old:
+        if old["paid"] or c.today() < old["due"]:
+            raise EngineError("COALITION", f"{lid}: " + ("a calamidade já foi paga inteira" if old["paid"] else f"a segunda parte cai no dia absoluto {old['due']}"))
+        return ops({**old, "paid": True}, old["rest"]), [f"💰 {_bi(old['rest'])} dos outros países: " + _shares(c, old["shares"])]
+    closing = next((t for t in [{"state_changes": turn_ops}, *(c.load(x) for x in sorted(c.listdir("turns"), reverse=True)[:30])]
+                    if (t.get("clock_after") or {}).get("absolute_day", c.today()) >= c.today() - 1
+                    and any(o.get("file") == file and o.get("path") == "closed" and o.get("value") is True for o in t.get("state_changes") or [])), None)
+    if loc.get("kind") != "portal" or loc.get("rank_real") != spec["rank"] or (loc.get("clock") or {}).get("status") == "complete" or closing is None:
+        raise EngineError("COALITION", f"--pagar {lid}: um portal {spec['rank']} que fechou agora, antes de romper (rules/coalition.json#bounty)")
+    if any(str(o.get("reason") or "").startswith("pagamento:") for o in closing.get("state_changes") or []):
+        raise EngineError("COALITION", f"{lid}: o turno que o fechou já pagou a calamidade")
+    if among < 1:
+        raise EngineError("COALITION", "--entre N: quantos entraram, o PC incluído")
+    rows = civic.rules(c)["size"]
+    here = next((x for x in c.location_chain(lid) if x in rows), None)
+    total = round(int(c.universe.rules("economy")["raid_haul"]["by_rank"][spec["rank"]]) * (1 + civic.lever(c, here, "break_bonus")) / among)
+    now, others = round(total * float(spec["now"])), {k: v for k, v in rows.items() if k != here}
+    rest, size = total - now, sum(others.values())
+    shares = {k: round(rest * v / size) for k, v in sorted(others.items(), key=lambda x: -x[1])}
+    record = {"country": here, "total": total, "now": now, "rest": rest, "among": among, "shares": shares, "due": c.today() + int(spec["days"]), "paid": False}
+    return ops(record, now), [f"💰 calamidade fechada, {_bi(total)} para o PC{f' (um de {among})' if among > 1 else ''}: {_bi(now)} agora, "
+                              f"de {_name_of(c, here) if here else 'onde o portal abriu'}; {_bi(rest)} em até {spec['days']} dias, dos outros países: {_shares(c, shares)}"]
+
+
+def _name_of(c: Campaign, lid: str) -> str:
+    return (c.location(lid) or {}).get("name") or civic._name(c, lid)
+
+
+def _shares(c: Campaign, shares: dict) -> str:
+    return ", ".join(f"{_name_of(c, k)} {_bi(v)}" for k, v in shares.items())
+
+
+def _collect(c: Campaign, data: dict, gov: dict, end_abs: int, due: list, tell) -> None:
+    """O caixa dos países na conta da calamidade, e o lembrete da segunda parte."""
+    def charge(country: str, value: int) -> None:
+        offices = ((gov.get("countries") or {}).get(country) or {}).get("offices") or {}
+        for k in ("associacao", "estado"):  # o país sem governo em jogo não tem caixa a mexer
+            if k in offices:
+                take = min(value, max(0, int(offices[k]["cash"])))
+                offices[k]["cash"] -= take
+                value -= take
+    for lid, b in (data.get("bounties") or {}).items():
+        if not b.get("charged") and b.get("country"):
+            charge(b["country"], b["now"] * b["among"])
+            b["charged"] = True
+        if not b["paid"] and end_abs >= b["due"] and not b.get("told"):
+            b["told"] = True
+            for k, v in b["shares"].items():
+                charge(k, v * b["among"])
+            due.append({"id": f"CALAMIDADE_{lid}", "day": b["due"], "status": "due", "reminder": True, "consequence_of": lid,
+                        "description": f"o resto do pagamento da calamidade caiu: {_bi(b['rest'])} ao PC (engine coalition --pagar {lid} --turn T)"})
+            tell(f"os países pagam a conta do portal S fechado a tempo: {_shares(c, {k: v * b['among'] for k, v in b['shares'].items()})}", b["due"],
+                 b.get("country") or rules(c)["home"])
 
 
 def _houses(c: Campaign) -> list[dict]:
@@ -478,7 +549,7 @@ def run_move(c: Campaign, rec: dict, turn: str) -> dict:
     if data.get("coalition_moves"):
         raise EngineError("COALITION", "uma decisão por turno diante da coalizão: aplique este e abra outro")
     rec = {k: v for k, v in rec.items() if v is not None}
-    ops, lines = move_ops(c, rec, data.get("rolls") or [])
+    ops, lines = move_ops(c, rec, data.get("rolls") or [], data.get("state_changes") or [])
     data["coalition_moves"] = [rec]
     data.setdefault("state_changes", []).extend(ops)
     c.write_now(rel, data)
@@ -492,12 +563,19 @@ def check(c: Campaign, turn: dict, rep: Report) -> None:
     want = []
     for rec in turn.get("coalition_moves") or []:
         try:
-            want += move_ops(c, rec, turn.get("rolls") or [])[0]
+            want += move_ops(c, rec, turn.get("rolls") or [], turn.get("state_changes") or [])[0]
         except (EngineError, KeyError, TypeError, ValueError) as exc:
             rep.error("COALITION", f"{rec}: {getattr(exc, 'message', exc)}")
 
     def key(o):
         return str([o.get(k) for k in ("op", "file", "path", "value", "reason")])
+    for o in turn.get("state_changes") or []:  # o portal S que fecha sem a conta (rules/coalition.json#bounty)
+        loc = c.location(str(o.get("file")).rsplit("/", 1)[-1][:-5]) if str(o.get("file")).startswith("world/locations/") else None
+        if loc and o.get("path") == "closed" and o.get("value") is True and loc.get("kind") == "portal" and not loc.get("instant") and not loc.get("floors") \
+                and loc.get("rank_real") == rules(c)["bounty"]["rank"] and (loc.get("clock") or {}).get("status") != "complete" \
+                and not any(r.get("move") == "pagar" for r in turn.get("coalition_moves") or []):
+            rep.warn("BOUNTY_DUE", f"{loc['id']} fechou antes de romper: se o PC entrou, engine coalition {c.id} --pagar {loc['id']} [--entre N] "
+                                   f"--turn {turn.get('turn')} (rules/coalition.json#bounty)")
     have = [o for o in turn.get("state_changes") or [] if str(o.get("reason") or "").startswith(REASON) or o.get("file") == FILE]
     if sorted(map(key, have)) != sorted(map(key, want)):
         rep.error("COALITION", f"{rules(c)['by_hand']}. {rules(c)['rule']}")

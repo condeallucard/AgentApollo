@@ -133,6 +133,13 @@ def check_floors(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
         fl, before = loc.get("floors") or {}, (originals.get(rel) or {}).get("floors")
         if not fl:
             continue
+        castle = (c.universe.optional_rules("system").get("instant_dungeon") or {}).get("demon_castle") or {}
+        if castle and before is None:  # a próxima chave S é a do Castelo (DEV-20261218-SL-94)
+            if loc.get("id") == castle["place"] and any(fl.get(k) != v for k, v in castle["floors"].items()):
+                rep.error("CASTLE_FLOORS", f"{loc['id']}: floors é {castle['floors']} (rules/system.json#instant_dungeon.demon_castle)")
+            elif loc.get("id") != castle["place"] and loc.get("rank_real") == "S" and c.location(castle["place"]) is None:
+                rep.error("CASTLE_FIRST", f"{loc.get('id')}: a próxima chave S abre o Castelo do Demônio, o lugar {castle['place']} "
+                                          f"(rules/system.json#instant_dungeon.demon_castle)")
         guards = [int(g) for g in fl.get("guardians") or []] + ([int(fl["boss_floor"])] if fl.get("boss_floor") else [])
         if before is None:
             pop = fl.get("population") or {}

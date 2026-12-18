@@ -166,6 +166,8 @@
         "rules/system.json#shadows.capacity",
         "rules/system.json#shadows.seed_to_army",
         "rules/system.json#shadows.exchange",
+        "rules/system.json#shadows.gifts",
+        "rules/system.json#shadows.speech",
         "rules/magic.json#summon_contract",
         "rules/combat.json#troops"
       ]

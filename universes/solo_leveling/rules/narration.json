@@ -33,6 +33,10 @@
     "source": "autor, 01/12 (TV, celular e rede numa interface só)",
     "screen": "📈 em citação, no app da rede: > 📈 Em alta em <onde> e, por assunto, > #Hashtag · <n> posts, depois o post do topo na tela do #feed.screen (curtidas, comentários, compartilhamentos e 2 a 4 comentários relevantes); só o que o engine midia lista em alta"
   },
+  "real_places": {
+    "source": "achado DEV-20261218-SL-93: a cidade real citada de passagem disparava NAME_UNREGISTERED. O mundo do SL é a Terra; o nome daqui é conhecido do engine, sem ficha de local (a ficha nasce quando a cena vai lá)",
+    "known": "São Paulo, Avenida Paulista, Rio de Janeiro, Copacabana, Maracanã, Brasília, Belo Horizonte, Salvador, Bahia, Recife, Fortaleza, Natal, Belém, Manaus, Amazônia, Curitiba, Florianópolis, Santa Catarina, Imbituba, Porto Alegre, Goiânia, Santos, Campinas, Minas Gerais, Nordeste; Londres, Paris, Lisboa, Porto, Madri, Barcelona, Roma, Milão, Berlim, Munique, Hamburgo, Viena, Moscou, Kiev, Varsóvia, Amsterdã, Bruxelas, Genebra, Zurique, Atenas, Istambul; Nova York, Times Square, Manhattan, Washington, Los Angeles, Hollywood, Chicago, Miami, Texas, Ohio, Boston, Las Vegas, Califórnia, Toronto, Cidade do México, Buenos Aires, Bogotá, Lima, Santiago; Tóquio, Shibuya, Osaka, Quioto, Pequim, Xangai, Hong Kong, Taipé, Cingapura, Bangcoc, Jacarta, Manila, Hanói, Nova Délhi, Mumbai, Dubai, Doha, Cairo, Lagos, Nairóbi, Joanesburgo, Sydney; Europa, América, África, Ásia, Oceania, Atlântico, Pacífico; Samba, Carnaval, Copa, Olimpíadas, Natal, Réveillon"
+  },
   "interview_screen": "📺 em citação, como a TV: > 📺 AO VIVO · <canal> · <programa>, a tarja com o nome e o rank de quem fala (> TARJA: …), e a conversa em travessão na prosa, o entrevistador e quem responde; no fim, a repercussão no 📈. Fonte: autor, 01/12",
   "screen_check": {
     "source": "DEV-20261130-SL-05 (klein_orleans T000005 e T000006): a mensagem e a chamada perdida saíam como **Nome (hh:mm):** na prosa. Medido em 1104 turnos aplicados nas mesas dos dois repositórios: 12 acertos, todos esses, nenhum falso. A TV em itálico na prosa (leva 250): 1 acerto em 1104, o T000005 da klein, nenhum falso",

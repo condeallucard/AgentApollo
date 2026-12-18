@@ -98,6 +98,29 @@ def _has_condition(c: Campaign, turn: str | None, cid: str, ch: dict, cond: str)
     return any(isinstance(x, dict) and x.get("id") == cond for x in ch.get("conditions", []) or [])
 
 
+def _check_reach(c: Campaign, turn: str | None, attacker: str, att: dict, target: str, tgt: dict, weapon: str | None) -> None:
+    """O alvo no ar (condição voando, só o universo que a tem): de perto só chega quem voa, atira ou é tão rápido quanto ele
+    (o salto). DEV-20261218-SL-94."""
+    u = c.universe
+    if "voando" not in (u.rules("combat").get("conditions") or {}) or not _has_condition(c, turn, target, tgt, "voando") \
+            or weapon in RANGED_WEAPONS or (att.get("monster") or {}).get("ranged") or _has_condition(c, turn, attacker, att, "voando"):
+        return
+    band = lambda ch: R.band_index(u, sum(_effective_attr(u, ch, "AGI")))  # noqa: E731
+    if band(att) < band(tgt):
+        raise EngineError("OUT_OF_REACH", f"{target} está no ar e {attacker} não voa, não atira e é mais lento: espera ele descer, "
+                                          f"atira, lança magia ou monta em quem voa (rules/combat.json#conditions.voando)")
+
+
+def _forge_extra(combat: dict, tecnica: str | None, tmech: dict, dmg_parts: list, prov: list) -> None:
+    """O golpe da forja soma o dado do rank dele, a conta da arma do Sistema (leva 292); o degrau acima do teto tem dado (near_rank)."""
+    table = combat["sword_rank_extra_damage"]
+    tx = {**table, **(table.get("near_rank") or {})}.get(tmech.get("extra_damage_rank") or "")
+    if tx and tx not in ("0", "narrative"):
+        dmg_parts.append((tx, f"técnica {tecnica} {tmech['extra_damage_rank']}"))
+        prov.append(f"técnica {tecnica}: +{tx} do rank {tmech['extra_damage_rank']} (mechanics.extra_damage_rank; "
+                    f"rules/combat.json#sword_rank_extra_damage)")
+
+
 def _distracted(c: Campaign, turn: str | None, cid: str, ch: dict) -> bool:
     """A condição distraído (rules/combat.json#conditions.distraido): ataca e reage com desvantagem."""
     return _has_condition(c, turn, cid, ch, "distraido")
@@ -510,6 +533,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     if att is None or tgt is None:
         raise EngineError("REF", f"ator ou alvo inexistente: {attacker} → {target}")
     _refuse_stunned(c, turn, attacker, att)
+    _check_reach(c, turn, attacker, att, target, tgt, weapon)
     if troops.is_troop(att):  # a massa num d20 por cabeça (rules/combat.json#troops.attack)
         bad = [f for f, v in (("weapon", weapon), ("attr", attr), ("discipline", discipline), ("tecnica", tecnica), ("protetor", protetor),
                               ("oportunidade", oportunidade), ("sem-ferir", sem_ferir), ("cupula", cupula), ("nonlethal", nonlethal)) if v]
@@ -574,6 +598,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         hit_mod = int(monster.get("attack", table["attack"]))
         dmg_parts = [(monster.get("damage", table["damage"]), "dano do monstro")]
         prov.append(f"monstro {monster['guild_rank']}: ataque {hit_mod:+d}, dano {dmg_parts[0][0]} (rules/combat.json#monster_by_rank)")
+        _forge_extra(combat, tecnica, tmech, dmg_parts, prov)  # o golpe do dom (rules/system.json#shadows.gifts)
     else:
         if not weapon or weapon not in combat["weapon_damage"] or weapon in WEAPON_META:
             raise EngineError("BAD_WEAPON", f"--weapon ∈ {[k for k in combat['weapon_damage'] if k not in WEAPON_META]}")
@@ -648,12 +673,8 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         if ix:
             dmg_parts.append(ix)
             prov.append(f"{ix[1]}: +{ix[0]} do rank do item (rules/system.json#equipment.weapon)")
-        extra_t = combat["sword_rank_extra_damage"]  # o degrau acima do teto da forja tem dado (near_rank), não é narrativo
-        tx = None if narrative or improvised else {**extra_t, **(extra_t.get("near_rank") or {})}.get(tmech.get("extra_damage_rank") or "")
-        if tx and tx not in ("0", "narrative"):  # o golpe da forja: o dado do rank dele, a conta da arma do Sistema (leva 292)
-            dmg_parts.append((tx, f"técnica {tecnica} {tmech['extra_damage_rank']}"))
-            prov.append(f"técnica {tecnica}: +{tx} do rank {tmech['extra_damage_rank']} (mechanics.extra_damage_rank; "
-                        f"rules/combat.json#sword_rank_extra_damage)")
+        if not (narrative or improvised):
+            _forge_extra(combat, tecnica, tmech, dmg_parts, prov)
         if nonlethal and weapon not in BLUNT_WEAPONS:
             mode = _with_dis(mode)
             prov.append(f"não letal com {weapon}: desvantagem (de chapa; rules/combat.json#nonlethal)")

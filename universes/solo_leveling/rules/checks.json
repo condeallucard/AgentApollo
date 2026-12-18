@@ -348,6 +348,16 @@
     "why": "o engine pede a tabela (a categoria 'comum' é o padrão de toda ficha); sem camada de corte, ficam só a gente comum, a mente treinada contra manipulação e o divino; espera o OK do autor"
   },
   "oracle": {
+    "reach_covers": {
+      "source": "achado DEV-20261218-SL-93 (klein T000260: o alcance do feito saiu global e, no mesmo turno, 'a Globo entra em plantão?' a 70% deu NÃO e tirou o Brasil da notícia). Medido nos oráculos das mesas: 1 disparo, o certo",
+      "bands": [
+        "nacional",
+        "global"
+      ],
+      "words": "\\b(globo|tv|emissoras?|telejornal|jornais|imprensa|m[ií]dia)\\b.*\\b(plant[ãa]o|cobr\\w+|notici\\w+|mostr\\w+|transmit\\w+|repercut\\w+|d[áa] a not[íi]cia)",
+      "not_about": "\\bentrevista\\b",
+      "rule": "quem a faixa cobre já sabe e já mostra, sem dado (nacional = a mídia do país; global = a de todo país, e a do Brasil também). Ao oráculo vai só o como: que canal primeiro, que imagem, quem comenta"
+    },
     "ruled_by": [
       {
         "source": "achado DEV-20261202-SL-30 (klein_orleans T000085: 'as guildas pagam dividendo?' a 70% saiu NÃO e virou fato, sem procedimento de crédito); decisão do autor 2026-12-02 (leva 270). Medido nos 292 oráculos das mesas: 1 disparo, o certo",

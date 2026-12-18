@@ -48,6 +48,11 @@
       "engine": "texto: o comando do engine que executa a habilidade ('engine tropa extrair' na Extração, 'engine tropa chamar' no Armazenamento, 'engine tropa trocar' na Troca de Sombras); o engine faz a conta",
       "damage_halved_below_pct": "n: abaixo de n% do PV máximo, o dano recebido cai à metade (a Tenacidade, rules/system.json#starting_skills)",
       "bonus_per_10pct_hp_lost": "n: +n no acerto e no dano a cada 10% de PV perdido (Quem Superou a Adversidade, rules/system.json#titles)",
+      "gift_level": "2|3: o dom das sombras nomeadas do dono sai no Nv.2 ou na max (rules/system.json#shadows.gifts)",
+      "shadow_senses": "1|2: o dono vê, ouve e fala por uma sombra dele de cada vez (1) ou por todas juntas (2), a qualquer distância",
+      "reserve_pct": "n: a reserva de massa vale n% (rules/system.json#shadows.capacity)",
+      "flies": "true: voa (condição voando em rules/combat.json#conditions)",
+      "carries": "n: quantas pessoas a montaria leva (rules/system.json#shadows.gifts.mount)",
       "extra_damage_rank": "<rank>: o golpe declarado com attack --tecnica soma o dado de rules/combat.json#sword_rank_extra_damage desse rank, a conta da arma do Sistema (rules/system.json#equipment.weapon); a forja (rules/system.json#skills.forge, leva 292)",
       "discipline_rank_bonus": "{discipline, n, damage_rank?}: o cast dessa disciplina sai n ranks acima do da ficha, até o teto de rules/system.json#skills.forge.rank_cap, pagando o rules/ranks.json#mana_cost do rank do feitiço e lendo #spell_damage e rules/magic.json#healing_table dele (a forja, leva 292); damage_rank = quantos ranks acima o dano ou a cura sai, sem custo (a max, leva 316)"
     },

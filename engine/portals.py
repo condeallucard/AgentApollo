@@ -63,12 +63,17 @@ def price(c: Campaign, lot: str, rank: str) -> tuple[int, bool]:
 
 # ---------------------------------------------------------------- onde fica e em quanto tempo o PC chega
 def travel_time(c: Campaign, km: float) -> str:
-    """O tempo do PC a pé, pela AGI da ficha (rules/attributes.json#speed_by_band)."""
+    """O tempo do PC a pé, pela AGI da ficha (rules/attributes.json#speed_by_band), e o da montaria dele com gente nas costas
+    (rules/system.json#shadows.gifts.mount)."""
+    from .gifts import mount
     from .rules import speed_mult
 
-    pc = c.character(c.meta.get("player_character")) or {}
-    secs = km * 1000 / (float(c.universe.rules("attributes")["speed_by_band"]["base_run_m_s"]) * float(speed_mult(c.universe, pc)[0] or 1))
-    return f"{max(1, round(secs))} s" if secs < 90 else f"{round(secs / 60)} min" if secs < 5400 else f"{secs / 3600:.1f} h".replace(".", ",")
+    def took(ch: dict) -> str:
+        secs = km * 1000 / (float(c.universe.rules("attributes")["speed_by_band"]["base_run_m_s"]) * float(speed_mult(c.universe, ch)[0] or 1))
+        return f"{max(1, round(secs))} s" if secs < 90 else f"{round(secs / 60)} min" if secs < 5400 else f"{secs / 3600:.1f} h".replace(".", ",")
+    ride = mount(c, c.meta.get("player_character"))
+    return took(c.character(c.meta.get("player_character")) or {}) + (
+        f" a pé, ou {took(ride[0])} voando com até {ride[1]} pessoas em {(ride[0].get('profile') or {}).get('name') or ride[0]['id']}" if ride else "")
 
 
 def region_of(c: Campaign, lot: str) -> dict:
@@ -114,7 +119,7 @@ def abroad(c: Campaign, country: str) -> str:
                 owner = place.get("rights_owner")
                 out.append((order.index(row["category"]), row["category"] + " " + lot_text(c, row, f"dono: {owner}" if owner not in (None, "", "associacao") else _age(today, day))))
     km = info.get("km")
-    head = f"🌍 {loc.get('name', country)}: {len(out)} lotes livres" + (f"; de Seul, o PC chega em {travel_time(c, km)} correndo" if km else "")
+    head = f"🌍 {loc.get('name', country)}: {len(out)} lotes livres" + (f"; de Seul, o PC chega em {travel_time(c, km)}" if km else "")
     return "\n".join([head + f". {rule['rule']}", *("   " + x for _, x in sorted(out, reverse=True))])
 
 

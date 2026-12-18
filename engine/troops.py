@@ -9,6 +9,7 @@ from __future__ import annotations
 import math
 from typing import Callable
 
+from . import gifts
 from . import rules as R
 from .campaign import Campaign
 from .checks import (BOSS_ROUNDS, DEGREE_PT, MODE_PT, SCALE_PT, _engine_roll, _who, _with_adv, _with_dis, attach_roll,
@@ -559,7 +560,9 @@ def capacity(c: Campaign, owner: dict) -> tuple[int, str]:
     first = next((i for i, x in enumerate(bands) if start and x["category"].startswith(start)), None)
     top = int((((owner.get("stats") or {}).get("mana") or {}).get("max")) or 0)
     if first is not None and b >= first and top > limit:
-        return top, f"{why}; da faixa '{start}' a reserva é o stats.mana.max, {top} (rules/system.json#shadows.capacity)"
+        limit, why = top, f"{why}; da faixa '{start}' a reserva é o stats.mana.max, {top} (rules/system.json#shadows.capacity)"
+    if pct := R.mechanic_total(c.universe, owner, "reserve_pct")[0]:  # o Armazenamento na max (#skills.canon)
+        limit, why = limit * pct // 100, f"{why}; o Armazenamento na max guarda {pct}%"
     return limit, why
 
 
@@ -793,6 +796,7 @@ def extract(c: Campaign, owner_id: str, specs: list[str], *, turn: str, rng=None
             sheet.update({"id": nid, "status": "alive", "location": owner.get("location"), "conditions": [], "injuries": [],
                           "shadow": {"owner": owner_id, "patente": p["patente"], "from": p["id"]}})
             sheet.pop("shadow_extracted", None)
+            sheet["abilities"] = {**(sheet.get("abilities") or {}), "techniques": gifts.inherit(u, owner, p["tgt"], p["patente"], R.guild_rank_as_rank(u, grank))}
             sheet["profile"] = {**(sheet.get("profile") or {}), "name": name}
             sheet["monster"] = {**(sheet.get("monster") or {}), "guild_rank": grank, "attack": table["attack"], "damage": table["damage"],
                                 "stats_reason": f"sombra nomeada de {p['id']}: patente {p['patente']} ({lo}–{hi}{note})"}
@@ -801,6 +805,11 @@ def extract(c: Campaign, owner_id: str, specs: list[str], *, turn: str, rng=None
             lines.append(f"👤 {nid} «{name}» ({'o nome do jogador' if p['id'] in names else 'o nome da ficha, o que o Sistema mostrou'}): "
                          f"sombra nomeada, patente {p['patente']} ({lo}–{hi}), rank {grank}; "
                          f"chama com engine cast --discipline sombras --invocado {nid} --rank <o dela>")
+            if gifts.rules(u):
+                kept = " · ".join(f"{t['name']} Nv.{t.get('level')}" for t in sheet["abilities"]["techniques"])
+                less = gifts.due(u, sheet)
+                lines.append(f"   🎁 guarda da vida: {kept or 'nada gravado'}" + (f"; falta(m) {less} dom(ns)" if less else "")
+                             + f" · {gifts.speaks(c, sheet)} · a voz, a vontade e a amiga ou rival entram já, pelo engine tropa dom --help")
             continue
         keep = max(0, min(p["ok"], room))
         if keep < p["ok"]:

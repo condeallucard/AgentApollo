@@ -1423,6 +1423,9 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
             pending.append(f"Período novo em {dom.get('id')} ({pace['close_name']}): fechar o que terminou "
                            f"(`domain <c> {dom.get('id')} --season --turn T…` + evento de domínio + relatórios das pastas)")
     pending += canon_queue_due(c, end_abs)
+    from .gifts import night_line
+    if end_abs > start_abs and (pair := night_line(c, end_abs)):
+        report.append(pair)
     return {"events": events, "knowledge": knowledge, "report": report, "pending": pending}
 
 

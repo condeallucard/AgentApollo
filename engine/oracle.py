@@ -360,6 +360,19 @@ def race_roll(c: Campaign, npc: str, lid: str | None, filters: list[str], rng: C
                                         "total": value, "answer": race_pick(rows, value)})
 
 
+def _covered(c: Campaign, question: str, turn: str | None) -> tuple[str, str] | None:
+    """Se a notícia já tem faixa rolada no turno, quem a faixa cobre já sabe (rules/checks.json#oracle.reach_covers;
+    DEV-20261218-SL-93: a Globo fora do plantão com o alcance em global)."""
+    rule = R.oracle_rules(c.universe).get("reach_covers")
+    if not rule or not turn or not re.search(rule["words"], question or "", re.I) or re.search(rule["not_about"], question or "", re.I):
+        return None
+    from .apply import turn_rel
+
+    band = next((r["reach"]["band"] for r in reversed(c.load(turn_rel(c, turn), {}).get("rolls") or [])
+                 if r.get("reach") and r["reach"].get("band") in rule["bands"]), None)
+    return ("ORACLE_COVERED", f"o alcance já saiu {band} neste turno: {rule['rule']} (rules/checks.json#oracle.reach_covers)") if band else None
+
+
 def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None = None, turn: str | None = None,
                rng: Callable[[int], int] | None = None, seen: bool = False, thread: str | None = None,
                serves: str | None = None, fame: str | None = None) -> dict:
@@ -379,6 +392,8 @@ def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None =
         from .opt_in import interview_misuse
 
         misuse = interview_misuse(c, likelihood or "", why)
+    if misuse is None:
+        misuse = _covered(c, question, turn)
     if misuse:
         raise EngineError(*misuse)
     mysteries = mystery_threads(c)

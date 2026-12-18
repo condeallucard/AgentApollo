@@ -28,7 +28,7 @@ from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from . import external
 from .validate import mold_issues, seal_issue, stage_state_seal, technique_issues, turn_seal, validate_campaign
-from . import civic, coalition, company, fame, group, house, opt_in, portals, shop
+from . import civic, coalition, company, fame, gifts, group, house, opt_in, portals, shop
 from .world import compute_tick, contest_issue, recovery_due, rested, scene_city, scheduled_tick, theme_canon, theme_carriers, theme_fact_echo, theme_holders
 from .apply_base import DEFAULT_SCENE, _reasons_for, turn_rel
 from .apply_domain import (_check_fame_and_devotion, _check_fame_audience, _check_fame_due, _check_feat_marked, _check_laws, _check_population, _check_quest_card, _check_quest_scale,
@@ -825,12 +825,21 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                 # a habilidade forjada nova ou mudada (o Nv.2) recusa fora da linha do molde; a antiga só avisa (rules/system.json#skills.forge)
                 shop.check_sheet(c, rep, rel, b, after, [o for o in turn.get("state_changes") or [] if o.get("file") == rel])
                 old = {json.dumps(t, sort_keys=True) for t in (b.get("abilities") or {}).get("techniques", []) or []}
+                known_t = {t.get("name"): t for t in (b.get("abilities") or {}).get("techniques", []) or [] if isinstance(t, dict)}
                 for t in (after.get("abilities") or {}).get("techniques", []) or []:
                     for msg in mold_issues(c.universe, t) if isinstance(t, dict) and json.dumps(t, sort_keys=True) not in old else []:
                         rep.error("SKILL_MOLD", f"{rel}: técnica '{t.get('name')}': {msg} (rules/system.json#skills.forge)")
+                    was = known_t.get(t.get("name")) if isinstance(t, dict) else None
+                    if was and t.get("level") != was.get("level") and t.get("mechanics") == was.get("mechanics"):
+                        rep.error("SKILL_STEP_EMPTY", f"{rel}: '{t.get('name')}' passa do nível {was.get('level')} ao {t.get('level')} com a "
+                                                      f"mesma mechanics: o nível sobe com o que ele dá (rules/system.json#skills.canon e "
+                                                      f"#skills.forge; DEV-20261218-SL-97)")
             # Grimório da Alma: o que viu, o que aprende e o controle entendido (rules/origins.json#grimoire; recado nº 32)
             if before is not None and not intent_type.startswith(("creation.", "meta.retcon")):
                 grimoire.check_sheet(c, rep, rel, b, after, [o for o in turn.get("state_changes", []) or [] if o.get("file") == rel], turn)
+            if before is None and (less := gifts.due(c.universe, after)) and not after.get("shadow"):
+                rep.error("BOSS_GIFT", f"{rel}: o chefe nasce com o que sabe fazer, falta(m) {less} dom(ns): engine tropa dom {c.id} --turn "
+                                       f"{turn.get('turn')} (rules/system.json#shadows.gifts)")
             # poder de outra obra com número: Milagre, limites e cópia (rules/combat.json#outside_powers; recado nº 27)
             if not intent_type.startswith("creation."):
                 outside.check_sheet(c, rep, rel, b if before is not None else None, after,
