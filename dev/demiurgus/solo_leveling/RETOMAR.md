@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 286-327 no main dos dois repos (RPG e26300ff, DEV 804c094). 327: os achados SL-93 a SL-97 da klein resolvidos: o dom do chefe e da sombra nomeada (engine tropa dom, rules/system.json#shadows.gifts), a voz e a vontade (#shadows.speech), os degraus das habilidades da obra (#skills.canon), o Castelo do Demonio como a proxima chave S (#instant_dungeon.demon_castle), o pagamento da calamidade pelo mundo (rules/coalition.json#bounty, engine coalition --pagar) e o oraculo que o alcance ja respondeu (ORACLE_COVERED). Nenhum achado do SL aberto. Conferir se a klein aplicou o OOC da 327 (os arquivos estao em campaigns/klein_orleans/gm/leva327_* do DEV: 27 dons e o conserto de 3 habilidades); ate la o validate dela avisa SHADOW_GIFT, SHADOW_LIFE, SKILL_PROMISE e SKILL_MOLD. Medir em jogo: o dano dos dons, a primeira calamidade paga pelo comando, o Castelo (xp calculado: nivel 117 a 125). Da 325 seguem: a primeira raide sem o PC, o ciclo da casa (dia absoluto 16), a volta do governo, os pesos da coalizao com 23 dias. Adiadas pelo autor: as ligacoes do dev/mapa.json e o post ruim nas redes. Sem vida propria ainda: Lamina Negra e Monarcas.
-- **Escrito em:** 2026-12-18 06:30 UTC
+- **Próximo passo:** Levas 286-328 no main dos dois repos. 328: SL-98, a ordem para o lugar criado no mesmo turno le o praticado do bairro (turns._order); a klein ja se corrigiu no T000268. Nenhum achado do SL aberto. Da 327: conferir se a klein aplicou o OOC (campaigns/klein_orleans/gm/leva327_* do DEV); medir em jogo o dano dos dons, a primeira calamidade paga pelo engine coalition --pagar e o Castelo (nivel 117 a 125). Da 325: a primeira raide sem o PC, o ciclo da casa, a volta do governo, os pesos da coalizao com 23 dias. Adiadas pelo autor: as ligacoes do dev/mapa.json e o post ruim nas redes. Sem vida propria ainda: Lamina Negra e Monarcas.
+- **Escrito em:** 2026-12-24 18:58 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
