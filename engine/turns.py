@@ -990,7 +990,13 @@ def _order(c: Campaign, turn: dict, a) -> tuple:
         if c.character(who) is None:
             raise EngineError("BAD_PIECE", f"ordem: {who} sem ficha")
     place = a.location or c.load("scene.json", {}).get("location") or (c.character(to) or {}).get("location")
-    chain = c.location_chain(place) if place else []
+    # o lugar de entrega criado no mesmo turno sobe pelo parent dele (DEV-20261224-SL-98, klein T000268: a sede nova não
+    # achava o praticado de Gangnam e a ordem cobrou a tabela)
+    made = {o["file"]: o["value"] for o in turn.get("state_changes") or [] if o.get("op") == "create" and isinstance(o.get("value"), dict)}
+    chain, cur = [], place
+    while cur and cur not in chain and (loc := c.location(cur) or made.get(f"world/locations/{cur}.json")) is not None:
+        chain, cur = chain + [cur], loc.get("parent")
+    place = next((x for x in chain if c.location(x)), place)  # a feira é a do primeiro lugar já gravado
     # o praticado que o mesmo lote grava vale (DEV-20261211-SL-73, klein T000209: o append e a ordem no mesmo turn add)
     known = sm_rules.practiced_prices(c, a.item) + [o["value"] for o in turn.get("state_changes") or [] if o.get("op") == "append"
                                                     and o.get("file") == "world/prices.json" and o.get("path") == "practiced"

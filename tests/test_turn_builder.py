@@ -642,6 +642,16 @@ class OrderTest(SandboxCase):
         self.assertEqual(self.char()["money"]["copper"], 5000 - 1200)
         self.assertEqual(self.load("agent_state/world.json")["scheduled"][-1]["order"]["paid_copper"], 1200)
 
+    def test_order_to_a_place_born_in_the_turn_reads_the_practiced_of_its_parent(self):
+        """DEV-20261224-SL-98 (klein T000268): a sede criada no turno não subia ao bairro, e a ordem cobrou a tabela em vez
+        do praticado do bairro (28 bi × 2 no lugar de 40 bi × 2)."""
+        price = '{"item": "espada_boa", "region": "loc_vila", "price_copper": 900, "turn": "T000002", "basis": "a do topo"}'
+        home = '{"id": "loc_sede", "name": "Sede", "kind": "building", "parent": "loc_vila"}'
+        self.order(f"op append world/prices.json practiced '{price}' --reason 'o topo'",
+                   f"op create world/locations/loc_sede.json '{home}' --reason 'a sede'",
+                   'ordem espada_boa "Espada do topo" --location loc_sede')
+        self.assertEqual(self.char()["money"]["copper"], 5000 - 900)
+
     def test_agenda_copied_from_the_header_with_the_clock_is_not_drift(self):
         """DEV-20261211-SL-72 (klein T000208): o 📅 copiado do 🧭 com o 'relógio 10:30→11:00' contava 3 contra 2."""
         head = "📍 Gwanak · 🕰️ Dia 9, meio-dia · 📅 Entrevista, no estúdio 3, às 20h (amanhã, noite) · Fecha o lote (amanhã, madrugada)"
