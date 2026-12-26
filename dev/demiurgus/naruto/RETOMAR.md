@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 329 (N1) no main dos dois: campanha nasce pelo preset do universo (Naruto: konoha_formacao_dos_times, ano 0, com seed de facções), fila com interval/requires/protagonist e config.pc_no_lugar_de, R1 (relógio cheio cobra sucessor). PRÓXIMO, mostrar ao autor antes: N2 (mesa de missões reaproveitando o quadro diário do SL, time e sensei com rotina, aprender jutsu e controle/reserva de chakra, preços da fonte ECONOMIA-E-MAPA §36 e a contradição dos 2/3 da vila); N3 (Exame Chūnin datado, Kyūbi, Kage Bunshin, ferramentas); depois piloto seco de 12-15 turnos numa cópia com raso.py; no MT, R2 (facções só ficha), R3 (vila sem governo), R4 (rendimento de negócio sem código). Dias da fila 10-16 ainda sem interval.
-- **Escrito em:** 2026-12-26 22:07 UTC
+- **Próximo passo:** Leva 331 (N2a+N2b) no main dos dois repos. Pendem do autor: os graus do Killing Intent (proposta: falha congela, rank 2+ abaixo vomita ou desmaia, hoje marcada interpretação em checks.json#killing_intent) e o A e S sem tutor (medido: jōnin aprende A em 13,3 dias e S em 24 sem tutor). Depois: N2c (catálogo de bênçãos 43-2 com aprender jutsu, opção B Ōtsutsuki, criação 41, caminhos 42), N3 (Exame Chūnin datado, Kyūbi em números, Kage Bunshin em combate, ferramentas), governo da vila (XIII), 36-4, piloto seco em Konoha, datas da fila 10–16.
+- **Escrito em:** 2026-12-26 23:25 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
