@@ -937,7 +937,45 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
                                     f"está a cena (se ele não está lá, tire-o de scene.present)")
             doc["location"] = scene["location"]
             c.stage(rel, doc)
+    _shadows_follow(c, turn, pc, before_location, rep)
     return relabeled
+
+
+def _shadows_follow(c: Campaign, turn: dict, pc: str | None, before: str | None, rep: Report) -> None:
+    """A sombra nomeada sem ordem anda na sombra do dono (DEV-20261226-SL-101; autor, 26/12: 'Na sombra do dono'). O set
+    location do turno numa nomeada é a ordem: grava shadow.post (ou o tira, se ela volta ao dono); a sem posto que estava com ele,
+    ou em lugar fechado, vai junto; a que ficou longe sem posto e o posto em lugar fechado, só avisam."""
+    here = (c.character(pc or "") or {}).get("location")
+    if not here:
+        return
+    sent = {o["file"].rsplit("/", 1)[-1][:-5]: o.get("value") for o in turn.get("state_changes") or []
+            if o.get("op") == "set" and o.get("path") == "location" and str(o.get("file", "")).startswith("entities/characters/")}
+    for cid, ch in c.characters().items():
+        sh = ch.get("shadow") if isinstance(ch, dict) else None
+        if not isinstance(sh, dict) or sh.get("owner") != pc or ch.get("status") == "dead":
+            continue
+        rel, at, post = c.character_path(cid), ch.get("location"), sh.get("post")
+        if cid in sent:
+            want = None if sent[cid] == here else sent[cid]
+            if want != post:
+                doc = c.load_copy(rel)
+                doc["shadow"] = {k: v for k, v in {**sh, "post": want}.items() if v is not None}
+                c.stage(rel, doc)
+            continue
+        if post:
+            if (c.location(post) or {}).get("closed"):
+                rep.warn("SHADOW_POST_CLOSED", f"{cid} guarda {post}, que já fechou: set location no dono (volta à sombra dele) ou "
+                                               f"num lugar aberto (rules/system.json#shadows.away)")
+            continue
+        if at == here:
+            continue
+        if at in (before, None) or (c.location(at or "") or {}).get("closed"):
+            doc = c.load_copy(rel)
+            doc["location"] = here
+            c.stage(rel, doc)
+        else:
+            rep.warn("SHADOW_NO_POST", f"{cid} está em {at}, longe de {pc}, sem shadow.post: o set location dela neste turno "
+                                       f"grava o posto; sem ele, volta à sombra do dono quando o lugar fechar")
 
 
 def _check_scene_training(c: Campaign, turn: dict, rep: Report) -> None:

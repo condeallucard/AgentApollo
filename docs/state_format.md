@@ -617,7 +617,7 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   --dono <pc> --alvos <morto>[,<horda>:<n>] [--nomear <morto>=<nome>]`: um registro, 3 tentativas por morto, a escala e
   o prazo desde a morte (`#shadows.extraction.window`; `EXTRACT_ALIVE|DONE|STRONGER|TOO_LATE|HEADS|NO_CLASS`); o morto
   com ficha ganha `shadow_extracted: {by, turn, ok}`, a massa vai à `reserve` da tropa da espécie e da patente, e o
-  nomeado ganha ficha `npc_sombra_<id>` com `shadow: {"owner", "patente", "from"}` (a faixa pelo dono de hoje,
+  nomeado ganha ficha `npc_sombra_<id>` com `shadow: {"owner", "patente", "from", "post"?}` (`post`: o lugar da ordem de ficar, gravado pelo apply no `set location` dela; sem ele, ela anda com o dono, `#shadows.away.post`) (a faixa pelo dono de hoje,
   `#shadows.scale`, até o teto do mundo de cada patente em `#shadows.scale.ceiling`; fora dela, `SHADOW_BAND`). Chamar e
   dispensar a sombra não custam (`#shadows.cost`; o cast da nomeada com `--invocado` sai sem custo pelo
   `magic.json#summon_contract.free`); a cabeça destruída fica em `broken` até o `engine tropa refazer --dono <pc> --tropa

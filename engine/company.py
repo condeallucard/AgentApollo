@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import copy
 import math
+import re
 
 from . import civic, fame, firm, group, house
 from .campaign import Campaign
@@ -89,7 +90,10 @@ def problems(c: Campaign, fac: dict) -> list[str]:
         if s.get("level") not in staff["levels"] or not s.get("role") or not s.get("skill") \
                 or not isinstance(s.get("salary_week"), int) or not isinstance(s.get("since"), int):
             out.append(f"{who}: role, level ({'|'.join(staff['levels'])}), skill, salary_week e since são obrigatórios")
-        want = grade_of(_test_roll(c, s.get("test"), who))
+        ooc = str(s.get("test") or "").startswith("ooc:")
+        if ooc and not re.match(r"\s*/?ooc\b", str(c.load(f"turns/{s['test'][4:]}.json", {}).get("player_input") or ""), re.I):
+            out.append(f"{who}: test {s['test']} cita um turno sem OOC do jogador ({staff['by_player']})")
+        want = s.get("grade") if ooc and s.get("grade") in staff["grades"] else grade_of(_test_roll(c, s.get("test"), who))
         if s.get("grade") != want:
             out.append(f"{who}: grade {s.get('grade')} ≠ {want}, a nota da rolagem {s.get('test')} ({staff['grades'][want]['when']})")
         if staff["grades"][want].get("trait") and not str(s.get("trait") or "").strip():

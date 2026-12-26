@@ -333,6 +333,16 @@ class SlTableTest(SandboxCase):
         self.assertIn("COMPANY", validate_campaign(c).codes())  # o crítico é vantagem, nunca 'limpo'
         c = self._house()
         self.assertNotIn("COMPANY", validate_campaign(c).codes())
+        test.stop()
+        # DEV-20261226-SL-100 (klein T000278): o jogador dá a nota por OOC; o test cita o turno dele, e só um OOC vale
+        c = self._house(grade="limpo", test="ooc:T000901", trait=None)
+        c.write_now("turns/T000901.json", {"turn": "T000901", "status": "discarded", "player_input": "OOC: coloque os 3 como aprovados"})
+        c.write_now("turns/T000902.json", {"turn": "T000902", "status": "discarded", "player_input": "Opção 1: contratar"})
+        self.assertEqual(company.problems(c, c.load("entities/factions/fac_casa.json")), [])
+        fac = c.load_copy("entities/factions/fac_casa.json")
+        fac["company"]["staff"][0]["test"] = "ooc:T000902"
+        self.assertTrue(any("OOC" in p for p in company.problems(c, fac)))
+        test.start()
         self.assertIn("engine company", company.turn_line(c))
         tid, _ = turns_mod.new_turn(c, "fechar o ciclo", "")
         got = company.run_cycle(c, "fac_casa", tid, rng=lambda n: n - 1)  # 19 com vantagem: sucesso, duas partes, projeto cheio
@@ -2902,6 +2912,77 @@ class SlTableTest(SandboxCase):
         data = c.load(f"turns/{tid}.json")
         sets = {o["file"].rsplit("/", 1)[-1]: o["value"] for o in data["state_changes"] if o.get("path") == "location"}
         self.assertEqual((sets["pc_jin.json"], sets["npc_sombra_rei.json"], data["scene"]["location"]), ("loc_longe", here, "loc_longe"))
+
+    def test_the_named_shadow_rides_in_the_owner_shadow(self):
+        """DEV-20261226-SL-101 (klein T000280): as 26 nomeadas ficaram no portal S onde nasceram, já fechado, e a guarda das bocas
+        só existia na fala do Bento. Sem ordem a nomeada anda com o dono (autor, 26/12); o set location do turno é a ordem e
+        grava shadow.post; a que ficou longe sem posto e o posto fechado avisam."""
+        from engine.apply import apply_turn
+
+        c = self.c
+        a, b, gone, far = (f"loc_t{i}" for i in range(4))
+        for lid in (a, b, gone, far):
+            c.write_now(f"world/locations/{lid}.json", {"id": lid, "name": lid, "kind": "portal", "parent": "loc_coreia",
+                                                        "closed": lid == gone})
+        jin = c.load_copy("entities/characters/pc_jin.json")
+        jin["location"], jin["stats"]["hp"] = a, {"current": 12, "max": 12}
+        c.write_now("entities/characters/pc_jin.json", jin)
+        for cid, at in (("npc_sombra_um", a), ("npc_sombra_velha", gone), ("npc_sombra_boca", b), ("npc_sombra_longe", far)):
+            c.write_now(f"entities/characters/{cid}.json", {**jin, "id": cid, "kind": "npc", "location": at, "guild": None,
+                                                            "money": {"copper": 0, "ouro": 0},
+                                                            "shadow": {"owner": "pc_jin", "patente": "cavaleiro", "from": "x"}})
+        c.write_now("scene.json", {**c.load("scene.json"), "location": a})
+        c = Campaign.open("sonda")
+        go = lambda cid, lid: {"by": "gm", "op": "set", "file": f"entities/characters/{cid}.json", "path": "location", "value": lid,
+                               "reason": "teste"}
+        tid = self.propose(c, state_changes=[go("pc_jin", far), go("npc_sombra_boca", b)], scene={"location": far})
+        res = apply_turn(c, tid)
+        c = Campaign.open("sonda")
+        where = {cid: (c.character(cid)["location"], c.character(cid)["shadow"].get("post"))
+                 for cid in ("npc_sombra_um", "npc_sombra_velha", "npc_sombra_boca", "npc_sombra_longe")}
+        self.assertEqual(where, {"npc_sombra_um": (far, None), "npc_sombra_velha": (far, None), "npc_sombra_boca": (b, b),
+                                 "npc_sombra_longe": (far, None)})  # a de longe: o dono chegou a ela
+        tid = self.propose(c, state_changes=[go("pc_jin", a), go("npc_sombra_boca", a)], scene={"location": a})
+        apply_turn(c, tid)
+        c = Campaign.open("sonda")
+        self.assertEqual((c.character("npc_sombra_boca")["location"], c.character("npc_sombra_boca")["shadow"].get("post")), (a, None))
+        sh = c.load_copy("entities/characters/npc_sombra_boca.json")
+        sh["location"], sh["shadow"]["post"] = gone, gone
+        c.write_now("entities/characters/npc_sombra_boca.json", sh)
+        sh = c.load_copy("entities/characters/npc_sombra_longe.json")
+        sh["location"] = b
+        c.write_now("entities/characters/npc_sombra_longe.json", sh)
+        c = Campaign.open("sonda")
+        res = apply_turn(c, self.propose(c))
+        codes = {w["code"] for w in res["warnings"]}
+        self.assertTrue({"SHADOW_POST_CLOSED", "SHADOW_NO_POST"} <= codes, codes)
+
+    def test_shadow_exchange_reaches_the_night_troop_inside_the_red_gate(self):
+        """DEV-20261226-SL-99 (klein T000276): a tropa da ordem da noite ficou dentro do Vermelho, sem ficha no lugar, e o
+        tropa trocar não a achava; o Mestre moveu o PC à mão. O portal da noite que espera o dono é alvo da Troca, e o selo
+        não a segura (autor, 26/12: nos dois sentidos); o portal de outro dono, ou sem tropa esperando, recusa."""
+        from engine import troops
+        from engine.errors import EngineError
+
+        c, tid = self._class_turn()
+        root = c.root / "entities" / "characters"
+        jin = json.loads((root / "pc_jin.json").read_text(encoding="utf-8"))
+        jin.setdefault("abilities", {}).setdefault("techniques", []).append({"name": "Troca de Sombras"})
+        (root / "pc_jin.json").write_text(json.dumps(jin, ensure_ascii=False), encoding="utf-8")
+        red = {"id": "loc_portal_vermelho", "name": "Portal B", "kind": "portal", "red": True, "rights_owner": "pc_jin",
+               "night_wait": True, "closed": False}
+        c.write_now("world/locations/loc_portal_vermelho.json", red)
+        c.write_now("world/locations/loc_portal_alheio.json", {**red, "id": "loc_portal_alheio", "rights_owner": "fac_x"})
+        c = Campaign.open("sonda")
+        with self.assertRaises(EngineError) as ctx:
+            troops.exchange(c, "pc_jin", "loc_portal_alheio", turn=tid)
+        self.assertEqual(ctx.exception.code, "EXCHANGE_NOT_SHADOW")
+        res = troops.exchange(c, "pc_jin", "loc_portal_vermelho", turn=tid)
+        self.assertTrue(res["moved"])
+        data = c.load(f"turns/{tid}.json")
+        sets = [o["value"] for o in data["state_changes"] if o.get("path") == "location" and o["file"].endswith("pc_jin.json")]
+        self.assertEqual((sets, data["scene"]["location"]), (["loc_portal_vermelho"], "loc_portal_vermelho"))
+        self.assertIn("exchange", c.universe.rules("portals")["red"])
 
     def _boss(self, c, cid="npc_tita", rank="S", **more):
         orc = c.character("npc_orc")

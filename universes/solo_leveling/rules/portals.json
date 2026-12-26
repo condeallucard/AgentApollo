@@ -71,6 +71,7 @@
     "how": "o jogador diz uma vez os ranks e os lugares, e o Mestre grava com op set fac_<casa> company.order.night {\"ranks\": [\"A\", \"B\"], \"places\": [\"portais_seul\", \"portais_coreia\"], \"max\": 10} (max é opcional; país de fora entra como loc_<país>)",
     "rule": "engine night <c> --turn T, no turno que passa a noite: compra os lotes de hoje pelo preço do engine board, com a bolsa do PC, a tropa dele limpa os que estão abaixo dela, o saque é vendido, o xp e o espólio entram na ficha. A página leva a tabela como saiu, num parágrafo só de noite; sem cena por portal. Sem --turn, só mostra",
     "stops": "três coisas param a lista e viram cena quando o jogador quiser: o portal Vermelho, o que há dentro forte demais para a tropa, e o chefe que vale uma sombra com nome. O portal fica comprado, aberto e com o relógio correndo; o Mestre oferece, nunca entra por ele",
+    "guard": "o portal parado (night_wait) é a tropa esperando na boca: é a guarda, sem ficha de tropa no lugar, e o Mestre a narra sem op. Chamar a legião inteira não a tira, como a mesma tropa limpa vários portais na mesma noite; a Troca de Sombras chega a ela (engine tropa trocar --tropa <o portal>). A nomeada que guarda a boca tem posto (rules/system.json#shadows.away.post). Decisão do autor 2026-12-26 (DEV-20261226-SL-101, klein T000280): A guarda fica",
     "never": "extrair, nomear ou matar chefe de nome pela tabela; gastar além da bolsa; lote que o jogador não mandou comprar. Quem quer ir em pessoa vai, e o portal sai da lista",
     "ranks": ["C", "B", "A"],
     "red_from": ["B", "A"],
@@ -194,7 +195,8 @@
   "red": {
     "source": "SL-RASCUNHO S7 Q6, Q7 (T-014, autor 29/11: dois relógios, ×24); ANIME S2 ep. 1–2 (o Vermelho do Kim Chul: gelo, fome, elfos do gelo, Baruka; 3 de 12 voltaram; fora, o Baek Yoonho veio e ninguém entrou)",
     "sealed": "ao entrar o grupo, a entrada se fecha: ninguém de fora entra nem ajuda, nem um S; a mana é cortada, então de fora nada se mede",
-    "exits": "sai-se só de três jeitos: matando o chefe, morrendo todos, ou pela ruptura (o relógio do lugar, que corre no tempo do mundo: 7 dias de fora = 168 dias dentro)",
+    "exits": "sai-se só de três jeitos (e pela Troca de Sombras, #red.exchange): matando o chefe, morrendo todos, ou pela ruptura (o relógio do lugar, que corre no tempo do mundo: 7 dias de fora = 168 dias dentro)",
+    "exchange": "a Troca de Sombras (rules/system.json#shadows.exchange) atravessa o selo nos dois sentidos: o dono entra trocando com a sombra que está dentro (a tropa da ordem da noite que espera no portal: engine tropa trocar --tropa <o portal>) e sai trocando com uma que deixou fora. Quem não tem a Troca fica, e a sombra trocada fica presa no lugar dele até a saída de sempre. Decisão do autor 2026-12-26 (DEV-20261226-SL-99, klein T000276): Atravessa, e serve para sair também; a obra não mostra o caso",
     "time": "time_ratio 24: 1 hora do mundo = 1 dia dentro. O engine conta o turno pelo lugar onde o PC o começou e anda o mundo ÷ 24 (rules/world.json#local_time); o tempo de dentro só enche o local_clock do lugar",
     "inside_clock": "dentro, o relógio de cena só serve a fome, frio e cansaço (local_clock.minutes); nada do mundo dispara pelo relógio de dentro: agenda, iniciativa de NPC e relógios de fora andam só os minutos do mundo",
     "ratio_note": "as fontes divergem (1 h fora = 1 dia dentro: beebom.com; 'uma semana dentro, poucas horas fora': gamerant.com); o autor fixou ×24 (29/11)"

@@ -483,23 +483,31 @@ def exchange(c: Campaign, owner_id: str, target: str, *, turn: str) -> dict:
     if data.get("status") != "proposed":
         raise EngineError("TURN_NOT_PROPOSED", f"só se troca num turno proposto ({turn})")
     owner, ch = _who(c, owner_id, turn), _who(c, target, turn)
-    if owner is None or ch is None:
+    gate = c.location(target) if ch is None else None  # a tropa da ordem da noite que espera dentro do portal (DEV-20261226-SL-99)
+    if owner is None or (ch is None and gate is None):
         raise EngineError("REF", f"inexistente: {owner_id if owner is None else target}")
     if not any(t.get("name") == spec.get("name") for t in (owner.get("abilities") or {}).get("techniques") or [] if isinstance(t, dict)):
         raise EngineError("EXCHANGE_NOT_LEARNED", f"{owner_id} sem a técnica {spec.get('name')}: {spec.get('gets')}")
-    if not serves(ch, owner_id):
+    if gate is not None and not (gate.get("night_wait") and not gate.get("closed") and gate.get("rights_owner") == owner_id):
+        raise EngineError("EXCHANGE_NOT_SHADOW", f"{target} não é portal da ordem da noite de {owner_id} com a tropa esperando "
+                                                 f"(night_wait; rules/portals.json#night.stops)")
+    if gate is None and not serves(ch, owner_id):
         raise EngineError("EXCHANGE_NOT_SHADOW", f"{target} não é sombra nem tropa de {owner_id}")
-    here, there = _staged_set(c, turn, owner_id, "location"), _staged_set(c, turn, target, "location")
+    here = _staged_set(c, turn, owner_id, "location")
+    there = target if gate is not None else _staged_set(c, turn, target, "location")
     if not there or here == there:
         return {"line": f"🔀 {owner_id} troca de lugar com {target} no mesmo lugar ({here}): só a posição no encontro muda; "
                         f"{spec.get('attack_style')}", "moved": False}
     _stage_set(c, turn, owner_id, [("location", there)], f"troca:{target}")
-    if not is_troop(ch):
+    if ch is not None and not is_troop(ch):
         _stage_set(c, turn, target, [("location", here)], f"troca:{owner_id}")
     data = c.load_copy(rel)
     data.setdefault("scene", {})["location"] = there
     c.write_now(rel, data)
-    stays = " (a tropa fica; uma cabeça ocupa o lugar dele)" if is_troop(ch) else f"; {target} fica em {here}"
+    stays = " (a tropa da noite fica lá dentro; uma cabeça ocupa o lugar dele)" if ch is None else \
+        " (a tropa fica; uma cabeça ocupa o lugar dele)" if is_troop(ch) else f"; {target} fica em {here}"
+    if gate is not None or (c.location(here) or {}).get("red") or (c.location(there) or {}).get("red"):
+        stays += "; o selo do Vermelho não segura a Troca (rules/portals.json#red.exchange)"
     return {"line": f"🔀 {owner_id} troca de lugar com {target}: {here} → {there}{stays}; a cena vai junto (scene.location); "
                     f"{spec.get('cost')}; {spec.get('attack_style')} (rules/system.json#shadows.exchange)", "moved": True}
 
