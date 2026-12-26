@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** 29/11: FEITAS as levas 223–226 nos dois repos (RPG até b5833066; DEV até 0558ca6). ESPERAM JOGO, nada a fazer sem ele: AM-20261111-07 (custódia), a volta da Nadia na giraud (T000067: bolsa de 300 no inventário dela; se o troco volta e a bolsa sai, fecha; senão, proposta ao autor); P-09 e T-003 (b, c), uma semana de jogo na don e na dante; números provisórios do Naruto, a mesa do autor. Do DEV, sem commit no repo DEV: DEV-20261127-01 (event_amend) e DEV-20261129-01 (NAME_UNREGISTERED no 📅). A próxima leva é a 227.
-- **Escrito em:** 2026-11-30 02:04 UTC
+- **Próximo passo:** Leva 329 (N1) no main dos dois: campanha nasce pelo preset do universo (Naruto: konoha_formacao_dos_times, ano 0, com seed de facções), fila com interval/requires/protagonist e config.pc_no_lugar_de, R1 (relógio cheio cobra sucessor). PRÓXIMO, mostrar ao autor antes: N2 (mesa de missões reaproveitando o quadro diário do SL, time e sensei com rotina, aprender jutsu e controle/reserva de chakra, preços da fonte ECONOMIA-E-MAPA §36 e a contradição dos 2/3 da vila); N3 (Exame Chūnin datado, Kyūbi, Kage Bunshin, ferramentas); depois piloto seco de 12-15 turnos numa cópia com raso.py; no MT, R2 (facções só ficha), R3 (vila sem governo), R4 (rendimento de negócio sem código). Dias da fila 10-16 ainda sem interval.
+- **Escrito em:** 2026-12-26 22:07 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
