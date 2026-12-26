@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 331 (N2a+N2b) no main dos dois repos. Pendem do autor: os graus do Killing Intent (proposta: falha congela, rank 2+ abaixo vomita ou desmaia, hoje marcada interpretação em checks.json#killing_intent) e o A e S sem tutor (medido: jōnin aprende A em 13,3 dias e S em 24 sem tutor). Depois: N2c (catálogo de bênçãos 43-2 com aprender jutsu, opção B Ōtsutsuki, criação 41, caminhos 42), N3 (Exame Chūnin datado, Kyūbi em números, Kage Bunshin em combate, ferramentas), governo da vila (XIII), 36-4, piloto seco em Konoha, datas da fila 10–16.
-- **Escrito em:** 2026-12-26 23:25 UTC
+- **Próximo passo:** Levas 331 (N2a+N2b) e 332 (posto ≠ força: designated_by passa do teto) no main dos dois repos. Decididos pelo autor em 26/12: Killing Intent fica (falha congela; 2+ ranks abaixo vomita ou desmaia) e A/S sem tutor ficam (12 e 24 sucessos). Próximo: N2c (catálogo de bênçãos 43-2 com aprender jutsu, opção B Ōtsutsuki, criação 41, caminhos 42), N3 (Exame Chūnin datado, Kyūbi em números, Kage Bunshin em combate, ferramentas), governo da vila (XIII), 36-4, piloto seco em Konoha, datas da fila 10–16.
+- **Escrito em:** 2026-12-26 23:58 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
