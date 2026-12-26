@@ -518,6 +518,30 @@ class NarutoCanonEraTest(NarutoSheetCase):
         self.assertIn("duration", u.rules("guild")["quest_card"])
 
 
+class NarutoPostIsNotPowerTest(NarutoSheetCase):
+    """Leva 332 (o autor, 26/12: 'cuidado com o vínculo de Rank, com posto e com o personagem. Posso ter um personagem
+    extremamente forte que se disfarça de fraco, ou então não tem interesse em rank'): o QUEST_RANK recusava toda missão
+    acima do posto + 1, até a que a vila designa (o Time 7 genin na Onda, rank A). Agora o teto vale para o que o PC pede."""
+
+    def test_the_village_designates_above_the_post_and_the_pc_asks_within_it(self):
+        from support import create, op
+        hokage = self.c.load_copy(self.c.character_path("pc_shin"))
+        hokage.update({"id": "npc_hokage", "kind": "npc"})
+        hokage["profile"]["name"] = "Hokage"
+        self.c.write_now(self.c.character_path("npc_hokage"), hokage)
+        pc = self.c.load_copy(self.c.character_path("pc_shin"))
+        pc["guild"]["rank"] = "D"  # genin de registro, com a força que a ficha tem
+        self.c.write_now(self.c.character_path("pc_shin"), pc)
+        quest = {"id": "quest_onda", "title": "Escolta na Onda", "type": "guild", "rank": "A", "giver": "npc_hokage", "status": "open",
+                 "accepted_by": None, "objectives": [{"id": "o1", "text": "proteger o construtor", "done": False}],
+                 "briefing": "o construtor da ponte, caçado pelo Gatō; prova: a ponte de pé"}
+        self.play(Campaign.open("sonda"), intent={"type": "creation.quest"}, state_changes=[create("world", "quests/quest_onda.json", quest)])
+        self.assert_refused("QUEST_RANK", Campaign.open("sonda"), state_changes=[op("rules", "set", "quests/quest_onda.json", "accepted_by", "pc_shin")])
+        self.play(Campaign.open("sonda"), state_changes=[op("world", "set", "quests/quest_onda.json", "designated_by", "npc_hokage"),
+                                                         op("rules", "set", "quests/quest_onda.json", "accepted_by", "pc_shin")])
+        self.assertEqual(Campaign.open("sonda").load("quests/quest_onda.json")["accepted_by"], "pc_shin")
+
+
 class NarutoSourceImportTest(unittest.TestCase):
     """Leva 331 (N2a, auditoria do que não veio do NARUTO RPG): o construtor cortava o lore em 500/700 caracteres (30
     registros, os jōnin e clãs de Konoha paravam em 'INOICHI YAM'), os preços da §36 nunca viraram itens (price kunai:

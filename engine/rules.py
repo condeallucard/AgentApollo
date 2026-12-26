@@ -143,9 +143,13 @@ def guild_rank_index(u: Universe, guild_rank: str | None) -> int:
     return order.index(guild_rank) + 1
 
 
-def can_accept_quest(u: Universe, adventurer_rank: str | None, quest_rank: str) -> bool:
-    above = int(u.rules("guild")["accept_above"])
-    return guild_rank_index(u, quest_rank) <= guild_rank_index(u, adventurer_rank or u.guild_ranks[0]) + above
+def can_accept_quest(u: Universe, adventurer_rank: str | None, quest_rank: str, designated: bool = False) -> bool:
+    """O teto do posto (accept_above) vale para o que o PC pede; onde o universo traz designated_above, a designação de
+    quem manda passa dele: o posto é título, a força é da ficha (leva 332)."""
+    table = u.rules("guild")
+    if designated and table.get("designated_above"):
+        return True
+    return guild_rank_index(u, quest_rank) <= guild_rank_index(u, adventurer_rank or u.guild_ranks[0]) + int(table["accept_above"])
 
 
 def trait_catalog(u: Universe) -> dict[str, dict]:

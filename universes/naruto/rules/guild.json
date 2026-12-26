@@ -18,6 +18,10 @@
   "pay_source": "FB1 (os cinco valores), a coluna é o que o PC recebe (TM-28); CAN-33: o pagamento passa pela vila",
   "accept_above": 1,
   "accept_rule": "a vila designa; o PC pode pedir missão um rank acima do posto; recusar é registrado",
+  "designated_above": {
+    "source": "NARUTO RPG rules/PROGRESSAO.md CAN-29 (posto ≠ nível) e a obra (o Time 7 genin na Onda, que virou rank A; o resgate do Kazekage com o Naruto genin); pedido do autor de 2026-12-26: 'cuidado com o vínculo de Rank, com posto e com o personagem'",
+    "rule": "a vila designa pelo que sabe da força de quem vai (o que viu, a fama, o relatório do sensei), não pelo posto: a missão designada não tem o teto de accept_above (quests[].designated_by = quem designou); o teto vale só para a missão que o PC pede. O forte que se faz de fraco, ou que nunca quis subir de posto, recebe a missão do que a vila sabe dele; o que ela não viu, ela não usa"
+  },
   "promotion": {
     "source": "NSM §10 (source/rules/PROGRESSAO.md); CAN-41",
     "D": {

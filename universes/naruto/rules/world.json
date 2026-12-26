@@ -9,7 +9,7 @@
       "first": "1d2+1",
       "every": "1d2+1",
       "importance": 5,
-      "on_fire": "o World monta o cartão pela rules/guild.json#quest_card (rank D, às vezes C pela necessidade, pago na faixa de quest_rewards); o sensei ou o Hokage pode dar folga em vez da missão (o motivo no evento: o time ferido, a missão longa de antes, o exame); o PC pode pedir a missão antes, e o pedido não muda a próxima data",
+      "on_fire": "o World monta o cartão pela rules/guild.json#quest_card (o rank pela necessidade da vila e pelo que ela sabe da força do time, não pelo posto: acima do posto grava designated_by, rules/guild.json#designated_above; pago na faixa de quest_rewards); o sensei ou o Hokage pode dar folga em vez da missão (o motivo no evento: o time ferido, a missão longa de antes, o exame); o PC pode pedir a missão antes, e o pedido não muda a próxima data",
       "note": "genin: 1 a cada 2 a 3 dias (10 a 15 numa campanha de 30 dias, menos as folgas); do chūnin para cima não há ritmo: o esquadrão sai pela necessidade da vila (rules/guild.json#quest_card.rhythm)",
       "while_pc": {
         "path": "guild.rank",

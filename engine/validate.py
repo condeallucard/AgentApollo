@@ -1062,8 +1062,10 @@ def _validate_quests(c: Campaign, rep: Report, chars: dict) -> None:
                 rep.error("REF", f"quest aceita por inexistente: {holder}", where)
             elif q.get("type") == "guild" and q.get("rank"):
                 adv_rank = (chars[holder].get("guild") or {}).get("rank")
-                if not R.can_accept_quest(u, adv_rank, q["rank"]):
-                    rep.error("QUEST_RANK", f"quest {q['rank']} acima de {adv_rank}+1 (SM §21)", where)
+                by = q.get("designated_by")  # quem manda designa pelo que sabe da força, não pelo posto
+                if not R.can_accept_quest(u, adv_rank, q["rank"], designated=by in chars and by != holder):
+                    rep.error("QUEST_RANK", f"quest {q['rank']} acima de {adv_rank}+1 (SM §21); onde o universo deixa a designação "
+                                            f"passar do posto, grave designated_by <quem designou> (docs/state_format.md)", where)
 
 
 def _validate_threads(c: Campaign, rep: Report) -> None:
