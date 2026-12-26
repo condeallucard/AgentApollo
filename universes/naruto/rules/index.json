@@ -7,7 +7,8 @@
       "see": [
         "rules/ranks.json#mana_cost",
         "rules/magic.json#control",
-        "rules/magic.json#mana_categories"
+        "rules/magic.json#mana_categories",
+        "rules/magic.json#npc_reserve"
       ]
     },
     {
@@ -161,10 +162,14 @@
       ]
     },
     {
-      "when": "missão, rank de missão, pagamento, ryō, designação",
+      "when": "missão, rank de missão, pagamento, ryō, designação, tipo de missão, time, sensei, rank S",
       "see": [
         "rules/guild.json#meaning",
-        "rules/economy.json#quest_rewards"
+        "rules/economy.json#quest_rewards",
+        "rules/guild.json#quest_types",
+        "rules/guild.json#quest_card",
+        "rules/guild.json#team",
+        "rules/guild.json#rank_s"
       ]
     },
     {
@@ -196,15 +201,79 @@
       ]
     },
     {
-      "when": "fama, alcunha, Livro Bingo",
+      "when": "fama, alcunha, Livro Bingo, recompensa por cabeça",
       "see": [
-        "rules/social.json#fame"
+        "rules/social.json#fame",
+        "rules/social.json#threat_registry"
       ]
     },
     {
       "when": "idade, menor, romance, geração jovem",
       "see": [
         "rules/races.json#content_minors"
+      ]
+    },
+    {
+      "when": "preço, comprar, quanto custa, kunai, papel-bomba, pousada, lámen, saquê",
+      "see": [
+        "rules/economy.json#items"
+      ]
+    },
+    {
+      "when": "viagem, quantos dias, velocidade, marcha forçada, distância",
+      "see": [
+        "rules/travel.json#pc_speed",
+        "rules/travel.json#routes"
+      ]
+    },
+    {
+      "when": "reserva de chakra de NPC, quanto chakra ele tem",
+      "see": [
+        "rules/magic.json#npc_reserve"
+      ]
+    },
+    {
+      "when": "Killing Intent, intenção assassina, congelar de medo, pressão de chakra",
+      "see": [
+        "rules/checks.json#killing_intent"
+      ]
+    },
+    {
+      "when": "missão longa, dias fora, escolta de vários dias, quanto paga a viagem",
+      "see": [
+        "rules/guild.json#quest_card"
+      ]
+    },
+    {
+      "when": "aprender jutsu, ensinar técnica, pergaminho, tutor, Kage Bunshin no treino",
+      "see": [
+        "rules/progression.json#training_clock"
+      ]
+    },
+    {
+      "when": "controle de chakra, folha, árvore, andar na água, cascata",
+      "see": [
+        "rules/magic.json#control"
+      ]
+    },
+    {
+      "when": "afinidade, natureza de nascença, papel de chakra, ambiente",
+      "see": [
+        "rules/magic.json#affinity",
+        "rules/magic.json#environment"
+      ]
+    },
+    {
+      "when": "Sasuke, Kakashi, figura canônica perto do PC, rival, mentor",
+      "see": [
+        "rules/narration.json#canon_figures"
+      ]
+    },
+    {
+      "when": "quando vem a próxima missão, folga, designação do time, esquadrão",
+      "see": [
+        "rules/world.json#recurring",
+        "rules/guild.json#quest_card"
       ]
     }
   ]

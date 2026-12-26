@@ -141,6 +141,9 @@ def _spend_daily_medium(u, rep: Report, rel: str, ops_here: list[dict], after: d
         reason, path = str(o.get("reason") or ""), str(o.get("path") or "")
         attr = path.removeprefix("stats.attributes.") if path.startswith("stats.attributes.") else None
         value = int(attrs.get(attr, 0) or 0) if attr else 0
+        if reason == f"treino:{CONTROL_ART}" and (u.rules("magic").get("control") or {}).get("steps"):
+            rep.error("TRAINING_SPEND", f"{rel}: treino de controle não dá atributo nem técnica: o sucesso conta para o degrau da escada "
+                                        f"(rules/magic.json#control.steps)")
         if reason.startswith("treino:") and attr and value > lo:
             rep.error("TRAINING_CEILING", f"{rel}: {attr} {value} passa do treino comum ({lo}); acima, o médio com a fonte "
                                           f"('treino_medio:<arte>:<{'|'.join(daily['medium_sources'])}>:<qual>') {where}")
@@ -156,10 +159,72 @@ def _spend_daily_medium(u, rep: Report, rel: str, ops_here: list[dict], after: d
         elif not attr and path == f"abilities.disciplines.{art}" \
                 and u.rank_index(((after.get("abilities") or {}).get("disciplines") or {}).get(art)) > u.rank_index(top):
             rep.error("TRAINING_CEILING", f"{rel}: o médio sobe o domínio em {art} até {top}; acima, marco maior {where}")
+        elif not attr and path == "stats.mana.control" and art == CONTROL_ART:
+            continue  # o degrau da escada: _check_control_step
         elif not attr and path != f"abilities.disciplines.{art}":
             rep.error("TRAINING_SPEND", f"{rel}: o médio de treino ('treino_medio:{art}') sobe um atributo ou o domínio em {art} "
                                         f"(abilities.disciplines.{art}) {where}")
     return medio
+
+
+CONTROL_ART = "controle"
+
+
+def _check_control_step(u, rep: Report, rel: str, ops_here: list[dict], before: dict, after: dict) -> None:
+    """A escada de controle (leva 331, N2b; NARUTO RPG §6: o controle sobe SÓ com exercício de precisão): onde o universo dá
+    rules/magic.json#control.steps, o controle muda um degrau por médio de treino em 'controle' ('treino_medio:controle'),
+    ou por marco ('marco:<nível>:<feito>'); nunca de outro jeito nem dois de uma vez."""
+    steps = ((u.rules("magic").get("control") or {}).get("steps")) or []
+    if not steps:
+        return
+    old, new = (((d.get("stats") or {}).get("mana") or {}).get("control") for d in (before, after))
+    if old == new or not before:
+        return
+    order = list(u.rules("magic")["control"]["multipliers"])
+    reasons = [str(o.get("reason") or "") for o in ops_here if o.get("path") == "stats.mana.control"]
+    where = "(rules/magic.json#control.steps)"
+    if any(r.startswith("marco:") for r in reasons):
+        return
+    if not any(r.startswith(f"treino_medio:{CONTROL_ART}") for r in reasons):
+        rep.error("CONTROL_BY_TRAINING", f"{rel}: o controle {old} → {new} só muda pelo médio de treino em controle "
+                                         f"(engine train --art controle; reason 'treino_medio:{CONTROL_ART}') ou por marco {where}")
+    elif old in order and new in order and order.index(new) != order.index(old) + 1:
+        rep.error("CONTROL_BY_TRAINING", f"{rel}: o médio sobe UM degrau da escada: {old} → {order[order.index(old) + 1] if order.index(old) + 1 < len(order) else old}, "
+                                         f"não {new} {where}")
+
+
+def _check_learning(c: Campaign, rep: Report, rel: str, turn: dict, before: dict, after: dict) -> set[str]:
+    """O aprendizado de jutsu (leva 331 (N2b); rules/progression.json#training_clock.daily.learn): training.<arte>.learning.<jutsu>
+    só anda pelos pares de d20 do engine train --jutsu, e a tabela dá o fim. Devolve os jutsus com o aprendizado completo."""
+    from .checks import learn_need, learn_successes
+
+    u, cid = c.universe, after.get("id")
+    done: set[str] = set()
+    rolls = [r for r in turn.get("rolls", []) or [] if r.get("actor") == cid and (r.get("training") or {}).get("jutsu")]
+    arts = {a for d in (before, after) for a, v in (d.get("training") or {}).items() if isinstance(v, dict) and v.get("learning")}
+    for art in arts | {r["training"]["art"] for r in rolls}:
+        old, new = ((((d.get("training") or {}).get(art) or {}).get("learning") or {}) for d in (before, after))
+        for jid in set(old) | set(new):
+            mine = [r for r in rolls if r["training"]["art"] == art and r["training"]["jutsu"]["id"] == jid]
+            want = int((old.get(jid) or {}).get("successes", 0))
+            for r in mine:
+                want += learn_successes(r.get("dice") or [], int(r["training"]["weekly_mod"]), int(r["training"]["dc"]), r["training"]["jutsu"]["mode"])
+            got = new.get(jid) or {}
+            if not mine and got != (old.get(jid) or {}):
+                rep.error("TRAINING_CLOCK", f"{rel}: training.{art}.learning.{jid} mudou sem rolagem: anda só pelo engine train --jutsu")
+                continue
+            if mine and (got.get("mode") != mine[-1]["training"]["jutsu"]["mode"]
+                         or got.get("rank") != (u.canon_get(jid) or {}).get("rank")):
+                rep.error("TRAINING_CLOCK", f"{rel}: training.{art}.learning.{jid}: o modo e o rank são os da última rolagem e do cânone")
+            if mine and r["training"]["weekly_mod"] != R.training_mod(u, before, art)[0]:
+                rep.error("TRAINING_CLOCK", f"{rel}: rolagem de {jid} com modificador {r['training']['weekly_mod']} ≠ {R.training_mod(u, before, art)[0]} da ficha")
+            if int(got.get("successes", 0)) != want:
+                rep.error("TRAINING_CLOCK", f"{rel}: training.{art}.learning.{jid}.successes = {got.get('successes', 0)}, mas os pares de d20 "
+                                            f"dão {want} — anda só pelo engine train --jutsu")
+            need = learn_need(u, str((u.canon_get(jid) or {}).get("rank")), str(got.get("mode"))) if got else None
+            if need is not None and int(got.get("successes", 0)) >= need:
+                done.add(jid)
+    return done
 
 
 def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict, after: dict) -> None:
@@ -175,20 +240,28 @@ def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict
             spent[art] = spent.get(art, 0) + max(0, o["value"])
     from .grimoire import learned_art
 
+    daily = u.rules("progression")["training_clock"].get("daily") or {}
+    learning = _check_learning(c, rep, rel, turn, before, after) if daily.get("learn") else set()
     for t in (after.get("abilities") or {}).get("techniques", []) or []:  # técnica nova com origem no treino (ou no Grimório)
         if isinstance(t, dict) and t.get("name") not in old_tech and str(t.get("source") or "").startswith(("treino:", "grimorio:")):
             art = t["source"].removeprefix("treino:") if t["source"].startswith("treino:") else learned_art(after, t)
+            if art and daily.get("learn") and t["source"].startswith("treino:"):
+                if t.get("canon_ref") not in learning:
+                    rep.error("JUTSU_UNLEARNED", f"{rel}: '{t.get('name')}' com source treino:{art} sem o aprendizado completo: o jutsu de outro "
+                                                 f"sai de engine train --jutsu até a tabela (training.{art}.learning, canon_ref); o próprio é "
+                                                 f"criada:<projeto> (rules/progression.json#training_clock.daily.learn)")
+                continue
             if art:
                 spent[art] = spent.get(art, 0) + 1
-    daily = u.rules("progression")["training_clock"].get("daily") or {}
     medio = _spend_daily_medium(u, rep, rel, ops_here, after, daily) if daily else {}
+    _check_control_step(u, rep, rel, ops_here, before, after)
     b_clocks, a_clocks = ({a: v.get("clock") for a, v in (doc.get("training") or {}).items() if isinstance(v, dict)} for doc in (before, after))
     rolls = [r for r in turn.get("rolls", []) or [] if r.get("actor") == cid and isinstance(r.get("training"), dict)]
     arts = set(spent) | set(medio) | {a for a in set(b_clocks) | set(a_clocks) if b_clocks.get(a) != a_clocks.get(a)} | {r["training"].get("art") for r in rolls}
     for art in sorted(a for a in arts if a):
         clock = b_clocks.get(art) or {}
         mod = R.training_mod(u, before, art)[0]
-        for r in (r for r in rolls if r["training"].get("art") == art):
+        for r in (r for r in rolls if r["training"].get("art") == art and not r["training"].get("jutsu")):
             if r["training"].get("weekly_mod") != mod:
                 rep.error("TRAINING_CLOCK", f"{rel}: rolagem de treino em {art} com modificador {r['training'].get('weekly_mod')} ≠ {mod} da ficha")
             dice = r.get("dice") or []

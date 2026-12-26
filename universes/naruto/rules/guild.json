@@ -43,6 +43,60 @@
     "o_que_e": "A RÉGUA DO VALOR DO RANK S (36 · TM-38). [REGRA DO SISTEMA — não canônica]: vale para toda campanha, e os multiplicadores são INVENÇÃO desta mesa ancorada no cânone — a obra nunca deu fórmula de pagamento de S (AGENTS §3-9). Aprovada pelo jogador em 01/10/2026.",
     "como_se_le": "valor = piso × ALVO × VIVO × CARGA, e nunca menos que a recompensa do Bingo do alvo × fração. Cada fator só entra com FONTE declarada (a trava da 36 e da 33-C: número alto pode, número sem origem não).",
     "piso": 1000000,
-    "piso_fonte": "36: o S nunca paga menos que o melhor A — 1.000.000 é o teto da faixa A e o chão do S (jogador, 01/10: 'o DM tem de se esforçar por números realistas, que saiam do alvo, e não ficar no piso por preguiça')."
+    "piso_fonte": "36: o S nunca paga menos que o melhor A — 1.000.000 é o teto da faixa A e o chão do S (jogador, 01/10: 'o DM tem de se esforçar por números realistas, que saiam do alvo, e não ficar no piso por preguiça').",
+    "alvo": {
+      "faixas": [
+        [
+          25,
+          27,
+          1
+        ],
+        [
+          28,
+          30,
+          2
+        ]
+      ],
+      "fora_da_escada": 10,
+      "fonte": "o maior eixo do alvo na 56 (S = +25..+30); fora da escada (nível Akatsuki, Kage, jinchūriki — 56: Bijū e Madara fora) é 'uma ordem de grandeza acima' (jogador, 01/10)."
+    },
+    "vivo": 2,
+    "vivo_fonte": "36: vivo vale mais porque FALA (a fonte é inteligência). E trazer um S vivo é quase impossível: o feito sobe para extraordinário, e a Torre NUNCA presume vivo como rotina (jogador, 01/10, sobre a pasta do Saika).",
+    "carga": 1.5,
+    "carga_fonte": "o alvo leva kekkei genkai CANÔNICO (citar o CAN-NN; sem homebrew) ou segredo de estado.",
+    "bingo_fracao": 0.1,
+    "bingo_fonte": "o mercado negro paga o CORPO; a vila paga o shinobi dela. Âncora canônica: Chiriku, um dos Doze Guardiões, 30.000.000 na casa de recompensas do País do Fogo (Kakuzu) → uma missão contra alvo assim nunca paga menos de 3.000.000. Asuma: 35.000.000 ⬜ (memória do mangá, conferir o capítulo).",
+    "feito": {
+      "S": "grande",
+      "vivo": "extraordinario",
+      "fora_da_escada": "extraordinario",
+      "A": "notavel",
+      "fonte": "11-C, guia de tamanho: missão S cumprida e vista = grande; o que a vila inteira não esquece = extraordinário."
+    }
+  },
+  "quest_types": {
+    "source": "NARUTO RPG rules/ECONOMIA-E-MAPA.md §36, a coluna NATUREZA e quem vai",
+    "D": "serviço civil: capinar, achar gato, carregar carga. Genin.",
+    "C": "escolta, entrega, monstro, bandido comum. Genin+ com jōnin.",
+    "B": "inimigo shinobi provável; espionagem. Chūnin+.",
+    "A": "shinobi de elite, guerra, assassinato político. Jōnin.",
+    "S": "risco de morte estrutural; segredo de estado. Kage designa."
+  },
+  "quest_card": {
+    "source": "o cartão do engine (o MT: rules/guild.json#quest_card); a designação é da §36",
+    "rule": "A missão é designada, não escolhida num balcão (§36): o Hokage ou o sensei entrega ao time o papel inteiro no turno em que ela aparece: rank, tipo por quest_types[rank], cliente, alvo, local, prazo e pagamento rolado na faixa de economy.json#quest_rewards[rank], o líquido do PC (TM-28). Grava quests/<id>.json com status open e briefing no mesmo turno. Toda recusa é registrada (§36).",
+    "duration": {
+      "source": "NARUTO RPG rules/ECONOMIA-E-MAPA.md §36-2 (v2.8, do save da gojo)",
+      "rule": "os dias fora são custo da missão: sobem o pagamento dentro da faixa do rank, e a missão longa o bastante sobe de rank; o cartão publica a estimativa de dias pelo trajeto padrão (a faixa 6–9 da 38-2, rules/travel.json#pc_speed.by_vel), nunca pela velocidade do PC; o PC que chega antes ganha o tempo, e o pagamento não encolhe"
+    },
+    "rhythm": {
+      "source": "decisão do autor 2026-12-26 (N2, pop-ups: '1 a cada 2-3 dias' e 'Pela necessidade da vila')",
+      "genin": "rank D: a designação volta a cada 2 a 3 dias (rules/world.json#recurring designacao_genin), com folga dada pelo superior",
+      "squad": "chūnin e jōnin: sem ritmo fixo; o esquadrão sai quando a vila precisa, e a necessidade vem do estado (a fila do cânone, um relógio de facção, um fio, o pedido de um cliente, a ameaça na fronteira), nunca de uma contagem por dia"
+    }
+  },
+  "team": {
+    "source": "NARUTO RPG world/ORDEM.md §37",
+    "rule": "3 genin + 1 jōnin-sensei, montados por balanceamento político e de habilidade, não por amizade; o jōnin-sensei pode reprovar o time inteiro no teste real dele"
   }
 }

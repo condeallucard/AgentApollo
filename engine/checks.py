@@ -799,6 +799,97 @@ def _engine_roll(c: Campaign, expr: str, purpose: str, turn: str | None, actor: 
     return rec
 
 
+def learn_need(u: Universe, rank: str, mode: str) -> int | None:
+    """Sucessos para aprender um jutsu de outro (rules/progression.json#training_clock.daily.learn): None = não se aprende."""
+    learn = ((u.rules("progression")["training_clock"].get("daily") or {}).get("learn")) or {}
+    return (learn.get("with_tutor" if mode == "tutor" else "without_tutor") or {}).get(rank)
+
+
+def learn_successes(dice: list[int], mod: int, dc: int, mode: str) -> int:
+    """Cada teste são dois d20: o tutor dá vantagem (o maior), a fonte sem tutor dá desvantagem (o menor); o 20 natural passa."""
+    kept = [(max if mode == "tutor" else min)(dice[i], dice[i + 1]) for i in range(0, len(dice) - 1, 2)]
+    return sum(1 for d in kept if d == 20 or d + mod >= dc)
+
+
+def run_learn(c: Campaign, actor: str, art: str, days: int, jutsu: str, *, turn: str, tutor: str | None = None,
+              fonte: str | None = None, clones: int = 0, rng: Callable[[int], int] | None = None) -> dict:
+    """Aprender o jutsu de outro (leva 331, N2b; NARUTO RPG TM-27 com a decisão do autor de 2026-12-26, tabela X): custa
+    tempo e fonte (tutor que o sabe, pergaminho ou demonstração lida); cada dia é um teste da arte, com vantagem com tutor e
+    desvantagem sem; os clones dão um teste a mais por clone (técnica, nunca corpo); sem rank não se aprende por treino."""
+    from .apply import turn_rel
+
+    u = c.universe
+    learn = (u.rules("progression")["training_clock"].get("daily") or {}).get("learn")
+    if not learn:
+        raise EngineError("BAD_ARGS", "este universo não aprende jutsu por tabela (rules/progression.json#training_clock.daily.learn)")
+    rec = u.canon_get(jutsu) or next((r for r in u.canon().values() if r.get("type") == "technique"
+                                      and R.fold(jutsu) in {R.fold(x) for x in [r.get("name") or ""] + list(r.get("aliases") or [])}), None)
+    if not rec or rec.get("type") != "technique":
+        raise EngineError("REF", f"jutsu '{jutsu}' fora do cânone (canon search): o jutsu próprio é criação (rules/progression.json#technique_creation)")
+    rank, mode = rec.get("rank"), "tutor" if tutor else "fonte"
+    need = learn_need(u, rank, mode)
+    if need is None:
+        raise EngineError("NOT_TRAINABLE", f"{rec['name']} é rank {rank}: {learn['unranked']}")
+    ch = _who(c, actor, turn)
+    if ch is None:
+        raise EngineError("REF", f"ator inexistente: {actor}")
+    ab = ch.get("abilities") or {}
+    mine = ((ab.get("disciplines") or {}).get(art))
+    if u.rank_index(mine) < u.rank_index(rank) - 1:
+        raise EngineError("JUTSU_CEILING", f"{actor} tem {art}={mine or '—'}: aprende até um rank acima do domínio, e {rec['name']} é {rank} "
+                                           f"({learn['ceiling']})")
+    known = lambda who: {R.fold(t.get("name") or "") for t in (who.get("abilities") or {}).get("techniques") or [] if isinstance(t, dict)} \
+        | {str(t.get("canon_ref")) for t in (who.get("abilities") or {}).get("techniques") or [] if isinstance(t, dict)}
+    if rec["id"] in known(ch) or R.fold(rec["name"]) in known(ch):
+        raise EngineError("BAD_ARGS", f"{actor} já sabe {rec['name']}")
+    if tutor:
+        t = _who(c, tutor, turn)
+        if t is None:
+            raise EngineError("REF", f"tutor inexistente: {tutor}")
+        if rec["id"] not in known(t) and R.fold(rec["name"]) not in known(t):
+            raise EngineError("TUTOR_RANK", f"{tutor} não sabe {rec['name']} (abilities.techniques): o tutor ensina o que sabe")
+    elif fonte not in learn["sources"]:
+        raise EngineError("JUTSU_NO_SOURCE", f"sem tutor, diga a fonte: --fonte {' ou '.join(learn['sources'])} (TM-27: sem fonte não se aprende)")
+    if clones:
+        if not known(ch) & set(learn["clones"]["techniques"]):
+            raise EngineError("BAD_ARGS", f"--clones pede {' ou '.join(learn['clones']['techniques'])} na ficha de {actor}")
+    if int(days) < 1 or int(clones) < 0:
+        raise EngineError("BAD_ARGS", "--weeks (os dias) positivo e --clones ≥ 0")
+    mod, prov = R.training_mod(u, ch, art)
+    dc = int(u.rules("progression")["training_clock"]["dc"])
+    per_day = 1 + int(clones)
+    total, records, dice = int(days) * per_day * 2, [], []
+    for left in range(total, 0, -100):
+        r = _engine_roll(c, f"{min(left, 100)}d20", f"treino:{art}:{rec['id']}", turn, actor, rng)
+        r.pop("_natural")
+        r["training"] = {"art": art, "dc": dc, "weekly_mod": mod, "from_day": c.today(),
+                         "jutsu": {"id": rec["id"], "rank": rank, "mode": mode, "tests_per_day": per_day, **({"tutor": tutor} if tutor else {"fonte": fonte})}}
+        records.append(r)
+        dice += r["dice"]
+    path = f"training.{art}.learning.{rec['id']}"
+    before = (((ch.get("training") or {}).get(art) or {}).get("learning") or {}).get(rec["id"]) or {}
+    got = learn_successes(dice, mod, dc, mode)
+    new = {"name": rec["name"], "rank": rank, "successes": int(before.get("successes", 0)) + got, "needed": need, "mode": mode}
+    for r in records:
+        attach_roll(c, turn, r)
+    data = c.load_copy(turn_rel(c, turn))
+    data.setdefault("state_changes", []).append({"by": "rules", "op": "set", "file": f"entities/characters/{actor}.json", "path": path,
+                                                 "value": new, "reason": f"treino_jutsu:{art}"})
+    c.write_now(turn_rel(c, turn), data)
+    name = (ch.get("profile") or {}).get("name") or actor
+    line = (f"🎲 treino {art} ({rec['name']}, {mode}{', ' + str(clones) + ' clones' if clones else ''}): {total}d20 em pares, "
+            f"{'o maior' if mode == 'tutor' else 'o menor'} de cada par {mod:+d} vs CD {dc} → {got} sucesso(s)\n"
+            f"🏋️ {name} aprende {rec['name']} ({rank}): {new['successes']}/{need} sucessos"
+            f"\n⚙️ {prov} · {rec['name']} rank {rank} (canon {rec['id']}) · {mode}: {need} sucessos "
+            f"(rules/progression.json#training_clock.daily.learn)")
+    if clones:
+        line += f"\n🌀 {learn['clones']['rule']}"
+    if new["successes"] >= need:
+        line += (f"\n🎯 aprendido: append abilities.techniques {{name: '{rec['name']}', canon_ref: '{rec['id']}', rank: '{rank}', "
+                 f"source: 'treino:{art}'}} no mesmo turno")
+    return {"line": line, "learning": new, "rolls": records}
+
+
 def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None = None, tutor: str | None = None,
               rng: Callable[[int], int] | None = None) -> dict:
     """Relógio de treino (rules/progression.json#training_clock): um d20 por semana, a folga enche o relógio.
@@ -814,8 +905,9 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
     if int(weeks) < 1:
         raise EngineError("BAD_ARGS", "--weeks deve ser positivo")
     known = {d for g in u.rules("magic")["disciplines"].values() if isinstance(g, list) for d in g}
-    if art != "espada" and art not in known:
-        raise EngineError("BAD_ART", f"arte de treino: espada ou disciplina de rules/magic.json#disciplines, não '{art}'")
+    steps = (u.rules("magic").get("control") or {}).get("steps") or []
+    if art != "espada" and art not in known and not (art == "controle" and steps):
+        raise EngineError("BAD_ART", f"arte de treino: espada{', controle' if steps else ''} ou disciplina de rules/magic.json#disciplines, não '{art}'")
     ch = _who(c, actor, turn)
     if ch is None:
         raise EngineError("REF", f"ator inexistente: {actor}")
@@ -873,14 +965,22 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
     line = (f"{rolled}\n🏋️ {(ch.get('profile') or {}).get('name') or actor} treina {art} por {weeks} {span}(s) → progresso {new['progress']}, "
             f"marcos {new['marcos']} ({gained:+d}), pendentes {new['pendentes']}{medios}\n⚙️ {prov} (ficha {actor}; rules/progression.json#training_clock)")
     daily = u.rules("progression")["training_clock"].get("daily")
-    if daily and new.get("medios"):
+    if daily and new.get("medios") and art == "controle":
+        order = list(u.rules("magic")["control"]["multipliers"])
+        now = ((doc.get("stats") or {}).get("mana") or {}).get("control")
+        nxt = next((st for st in steps if now in order and st["control"] in order and order.index(st["control"]) > order.index(now)), None)
+        line += (f"\n🎯 médio pendente em controle: " + (f"o próximo degrau é {nxt['exercise']} → set stats.mana.control "
+                 f"{nxt['control']} (reason 'treino_medio:controle')" if nxt else f"controle {now}: a escada acabou (acima, o estoque "
+                 f"e o marco: rules/magic.json#control.beyond)") + f", e inc {path}.medios −1 no mesmo turno")
+    elif daily and new.get("medios"):
         line += (f"\n🎯 médio pendente: o domínio em {art} sobe um degrau até {daily['medium_domain_max']} (reason "
                  f"'treino_medio:{art}'), ou +1 atributo de {daily['minor_attribute_max'] + 1} a {daily['medium_attribute_max']} com "
                  f"a fonte (reason 'treino_medio:{art}:<{'|'.join(daily['medium_sources'])}>:<qual>'), e inc {path}.medios −1 "
                  f"no mesmo turno")
-    if new["pendentes"]:
+    if new["pendentes"] and art != "controle":  # o sucesso em controle só conta para o degrau, nunca dá atributo
         cap = f" até {daily['minor_attribute_max']}" if daily else ""
-        line += (f"\n🎯 marco pendente: +1 atributo{cap} (reason 'treino:{art}') ou técnica nova com source 'treino:{art}', "
+        tech = "" if (daily or {}).get("learn") else f" ou técnica nova com source 'treino:{art}'"  # o jutsu de outro vai por --jutsu
+        line += (f"\n🎯 marco pendente: +1 atributo{cap} (reason 'treino:{art}'){tech}, "
                  f"e inc {path}.pendentes −1 no mesmo turno")
     return {"line": line, "clock": new, "gained": gained, "rolls": records}
 

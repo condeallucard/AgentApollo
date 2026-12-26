@@ -1,0 +1,22 @@
+{
+  "source": "leva 331 (N2b): o mundo do Naruto só tinha o que os outros arquivos dão; aqui o que volta sozinho",
+  "recurring": [
+    {
+      "source": "decisão do autor 2026-12-26 (N2, pop-up: '1 a cada 2-3 dias. O Player pode pedir a missão. E também há folgas que geralmente o superior, seja Sensei ou Hokage também dão. Isso está na obra também. A cada 1 e 2 dias é literalmente forçar'); NARUTO RPG world/ORDEM.md §37 e rules/ECONOMIA-E-MAPA.md §36",
+      "id": "designacao_genin",
+      "label": "designação do time genin",
+      "description": "O jōnin-sensei (ou o Hokage na mesa de missões) designa a próxima missão do time",
+      "first": "1d2+1",
+      "every": "1d2+1",
+      "importance": 5,
+      "on_fire": "o World monta o cartão pela rules/guild.json#quest_card (rank D, às vezes C pela necessidade, pago na faixa de quest_rewards); o sensei ou o Hokage pode dar folga em vez da missão (o motivo no evento: o time ferido, a missão longa de antes, o exame); o PC pode pedir a missão antes, e o pedido não muda a próxima data",
+      "note": "genin: 1 a cada 2 a 3 dias (10 a 15 numa campanha de 30 dias, menos as folgas); do chūnin para cima não há ritmo: o esquadrão sai pela necessidade da vila (rules/guild.json#quest_card.rhythm)",
+      "while_pc": {
+        "path": "guild.rank",
+        "in": [
+          "D"
+        ]
+      }
+    }
+  ]
+}

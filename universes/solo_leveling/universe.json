@@ -51,8 +51,14 @@
     "source": "rpg_adaptation (o teto do engine)"
   },
   "rules_dir": "rules",
-  "policies": {},
-  "policies_note": "sem policies/*.md: o que é do SL mora nos JSON, lido sob demanda pelo 📇; a conduta e o conteúdo de toda mesa são o AGENTS.md §13",
+  "policies": {
+    "narration": "../mushoku_tensei/policies/narration.md",
+    "content": "../mushoku_tensei/policies/content.md",
+    "conduct": "../mushoku_tensei/policies/gm_conduct.md",
+    "npc": "../mushoku_tensei/policies/npc_conduct.md",
+    "errors": "../mushoku_tensei/policies/erros_canonicos.md"
+  },
+  "policies_note": "sem política própria, herda a condução do projeto (as do MT, que já trazem o transposto do NARUTO RPG); a do universo, quando houver, entra em policies/ e vence",
   "canon_dir": "canon",
   "adaptation_dir": "adaptation",
   "templates_dir": "templates",

@@ -6,7 +6,7 @@ jogador. Não decide mecânica, não cria fatos e não escreve estado.
 ## Lê
 O registro do turno (resolução, rolagens, eventos, decisões de NPC), a
 cena (`scene.json`), as fichas dos presentes (aparência, voz) e
-`universes/<u>/policies/narration.md` + `content.md`.
+`universe.json#policies` (narration + content).
 
 ## Faz
 - Escreve a `narrative` **a partir** do que o turno registra.

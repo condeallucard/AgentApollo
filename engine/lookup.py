@@ -52,13 +52,21 @@ def _rules_dir(u: Path) -> Path:
     return _DIRS[u]
 
 
+def _policies(u: Path) -> list[Path]:
+    """As políticas do universo: as dele (policies/) e as que o universe.json#policies aponta (o SL e o Naruto herdam as do
+    MT; leva 331: a busca de regra não achava condução nenhuma numa mesa deles)."""
+    own = sorted((u / "policies").glob("*.md"))
+    named = json.loads((u / "universe.json").read_text(encoding="utf-8")).get("policies") or {}
+    return own + [p for p in ((u / f).resolve() for f in named.values()) if p.exists() and p not in own]
+
+
 def rule_docs(uid: str | None = None) -> list[Path]:
     """Os docs que o GM lê, na ordem de quem explica primeiro (protocolo, política, skill, papel, contrato, formato)."""
     root = project_root()
-    docs = [*sorted(root.glob("gm/*.md")), *[p for u in _universes(uid) for p in sorted((u / "policies").glob("*.md"))],
+    docs = [*sorted(root.glob("gm/*.md")), *[p for u in _universes(uid) for p in _policies(u)],
             *sorted(root.glob(".agents/skills/*/SKILL.md")), *sorted(root.glob("agents/*.md")), root / "AGENTS.md",
             root / "docs/state_format.md", root / "engine/README.md"]
-    return [p for p in docs if p.exists()]
+    return list(dict.fromkeys(p for p in docs if p.exists()))
 
 
 def _base_rules() -> Path:

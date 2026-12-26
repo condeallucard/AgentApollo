@@ -145,6 +145,32 @@ def _used_power(ch: dict, caster: str, discipline: str, name: str | None) -> dic
     return cands[0]
 
 
+def nature_cost(u, ch: dict, caster: str, discipline: str, ambiente: str | None) -> tuple[float, str | None]:
+    """A natureza do jutsu no custo (leva 331; NARUTO RPG §12 e 12-3): na afinidade de nascença ×inside.cost, fora dela
+    ×outside.cost; o ambiente favorável ou hostil multiplica de novo. Só o universo com rules/magic.json#affinity tem a
+    chave; disciplina que não é natureza (kekkei genkai, medicina) não muda."""
+    mr = u.rules("magic")
+    aff = mr.get("affinity")
+    if not aff or discipline not in set(aff["paper"].values()):
+        if ambiente:
+            raise EngineError("BAD_ARGS", f"--ambiente só para jutsu de natureza ({', '.join(sorted(set((aff or {}).get('paper', {}).values()))) or 'nenhuma neste universo'})")
+        return 1.0, None
+    born = ((ch.get("abilities") or {}).get("affinity")) or []
+    if not born:
+        raise EngineError("AFFINITY_MISSING", f"{caster}: a ficha não diz a natureza de nascença (abilities.affinity: [\"katon\"…], "
+                                              f"o papel de chakra; rules/magic.json#affinity)")
+    side = "inside" if discipline in born else "outside"
+    mult, notes = float(aff[side]["cost"]), [f"{'afinidade' if side == 'inside' else 'fora da afinidade'} {aff[side]['cost']:g} (rules/magic.json#affinity)"]
+    if ambiente:
+        env = mr["environment"]
+        key = {"favoravel": "favorable", "hostil": "hostile"}.get(ambiente)
+        if key is None:
+            raise EngineError("BAD_ARGS", "--ambiente favoravel ou hostil (rules/magic.json#environment)")
+        mult *= float(env[key])
+        notes.append(f"ambiente {ambiente} {env[key]:g} (rules/magic.json#environment)")
+    return mult, " × ".join(notes)
+
+
 def heritage_cost_multiplier(c: Campaign, ch: dict) -> tuple[float, str | None]:
     """Menor ``mechanics.heritage_cost_multiplier`` entre os traços (1.0 sem nenhum) e o id do traço que o deu."""
     best, source = 1.0, None
@@ -189,7 +215,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
               chant: str | None = None, silent: bool = False, release: str | None = None, metodo: str | None = None,
               power: str | None = None, forma: str | None = None, velocidade: str | None = None, mixed_degree: str | None = None,
               afford: bool = True, verso: str | None = None, power_required: bool = True, nome: str | None = None,
-              sem_nome: str | None = None, spent: int = 0, invocado: str | None = None, staged: list | None = None) -> dict:
+              sem_nome: str | None = None, spent: int = 0, invocado: str | None = None, staged: list | None = None,
+              ambiente: str | None = None) -> dict:
     """``mixed_degree``: grau do teste de CON da magia mista (None = ainda não rolado). ``afford=False`` só calcula,
     sem recusar por mana (sondagem do ``route_cast``). ``spent``: a mana dos feitiços já anexados ao mesmo turno por quem
     lança (cast_on_turn), para o antes e o depois de cada um saírem em cadeia (DON-20261118-03)."""
@@ -279,6 +306,9 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
             raise EngineError("CONTROL_MISSING", f"{caster}: stats.mana.control {level!r} não é nível de controle "
                                                  f"({', '.join(control['multipliers'])}; rules/magic.json#control)")
         cost = raw_cost = max(1, math.ceil(cost * float(mult)))
+    nature_mult, nature_note = nature_cost(u, ch, caster, discipline, ambiente)
+    if nature_mult != 1:
+        cost = raw_cost = max(1, math.ceil(cost * nature_mult))
     reducer, reducer_src = heritage_cost_multiplier(c, ch) if heritage_power(ch, discipline) else (1.0, None)
     if reducer_src:
         cost = max(1, math.ceil(cost * reducer))
@@ -371,6 +401,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
            "forma": (str(forma).strip() or None) if forma else None,
            "velocidade": (str(velocidade).strip() or None) if velocidade else None,
            "verso": (str(verso).strip() or None) if verso else None}
+    if ambiente:
+        rec["ambiente"] = ambiente
     if mixed is not None:
         rec["mixed_check"] = mixed_degree
     if invocado:
@@ -389,6 +421,7 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
             f"{mixed['check']['dc']}: {mixed_degree or 'rola ao anexar ao turno'} (rules/magic.json#mixed_magic; SM §14)",
             f"custo {base} (rules/ranks.json#mana_cost[{spell_rank}]) × sobrecarga {overcharge} = {base * int(overcharge)}" +
             (f" × controle {level} {control['multipliers'][level]:g} → {raw_cost} (rules/magic.json#control)" if control else "") +
+            (f" × {nature_note}" if nature_note else "") +
             (" → 0: chamar o invocado não custa (rules/magic.json#summon_contract.free)" if summon_free else ""),
             f"efeito: sobrecarga efetiva ×{effective_oc} → rank efetivo {effective_rank}, potência ×{round(potency, 2)} (rules/magic.json)" +
             (f"; escala pelo rank da ficha ({disc_rank}), o efetivo só no choque de potência pura: scale --potencia {effective_rank} "
@@ -613,7 +646,7 @@ def check_casts(c: Campaign, turn: dict, rep) -> None:
         try:
             fresh = plan_cast(c, rec["caster"], rec["discipline"], rec["spell_rank"], overcharge=int(rec.get("overcharge", 1)),
                               chant=rec.get("chant"), silent=bool(rec.get("silent")), release=rec.get("release"),
-                              metodo=rec.get("metodo"), power=rec.get("heritage_power"), mixed_degree=degree,
+                              metodo=rec.get("metodo"), power=rec.get("heritage_power"), mixed_degree=degree, ambiente=rec.get("ambiente"),
                               power_required=False, staged=turn.get("state_changes") or [])["cast"]  # o cast de antes da leva 103 não gravava o poder
         except EngineError as exc:
             rep.error(exc.code, f"{where}: {exc.message}")

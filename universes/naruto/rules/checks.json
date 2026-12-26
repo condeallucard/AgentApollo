@@ -297,5 +297,11 @@
       "ryos",
       "ryōs"
     ]
+  },
+  "killing_intent": {
+    "source": "NARUTO RPG rules/TESTES.md §32 (PRESSÃO DE INTENÇÃO DE MATAR) e §57-2 (a CD é 10 + o patamar de quem emite, pela 56)",
+    "rule": "chakra hostil concentrado: quem está na mira rola vontade contra 10 + o maior eixo de quem emite (engine check --actor <alvo> --skill vontade --dc passive:<emissor>:<atributo>:<arte> do maior eixo dele); a falha congela: o alvo não age até vencer o teste de novo na vez seguinte",
+    "far_below": "o alvo de rank muito inferior (2+ níveis de domínio abaixo, a mesma régua do combate narrativo da §32) que falha vomita ou desmaia: Zabuza fez isso com o Time 7 inteiro",
+    "note": "rpg_interpretation: a fonte dá 'congela, vomita ou desmaia' sem degrau; o congelar na falha e o resto no rank muito inferior seguem a régua de 2+ níveis da mesma seção"
   }
 }

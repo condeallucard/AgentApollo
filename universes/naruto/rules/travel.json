@@ -13,7 +13,22 @@
   },
   "pc_speed": {
     "source": "NSM §32 (source/rules/TESTES.md): a VEL na escala (feito casual acima de 20)",
-    "rule": "shinobi viaja pelas árvores; a distância encolhe com a VEL e o Shunshin"
+    "rule": "shinobi viaja pelas árvores; a distância encolhe com a VEL e o Shunshin",
+    "by_vel": {
+      "source": "NARUTO RPG rules/ECONOMIA-E-MAPA.md §38-2 (ritmo shinobi sustentável, km/dia pela VEL da ficha); carregar alguém desce uma faixa",
+      "1-5": "civil: 25 km/dia, a pé, estrada",
+      "6-9": "genin/chūnin: 60–100 km/dia (a base da §38: ~100)",
+      "10-13": "jōnin: 150 km/dia, 250 forçado",
+      "14-16": "elite/ANBU: 250 km/dia, 400 forçado (Konoha→Suna em 1,5 dia)",
+      "17-19": "topo humano: 500–700 km/dia (Suna em 1 dia, Kumo em 2)",
+      "20": "teto humano: 1.000+ km/dia (o continente em 2 dias)",
+      "21-22": "acima do humano: qualquer das Cinco Grandes em um dia, quase sempre em horas",
+      "23-26": "faixa Bijū: minutos a poucas horas",
+      "27-29": "minutos, qualquer lugar",
+      "30": "faixa Ōtsutsuki: instantâneo",
+      "never_shrinks": "saber para onde ir, a permissão (fronteira é política) e o que se carrega não encolhem com a VEL"
+    },
+    "forced_march": "~200 km/dia em marcha forçada para o shinobi médio: custa chakra e um dia de recuperação (§38)"
   },
   "routes": [
     {

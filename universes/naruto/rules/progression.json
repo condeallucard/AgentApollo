@@ -92,7 +92,59 @@
     "unit_days": 1,
     "hours_per_unit": 6,
     "hours_per_unit_note": "provisório: 6 h de treino focado em cena = 1 dia do relógio (o MT conta 20 h por semana)",
-    "daily": {"source": "decisão do autor, 2026-11-29 (Demiurgus P-08, pop-up): cada dia de treino focado rola o teste da arte pela ficha (d20 + atributo + domínio contra a CD); substitui o relógio de semanas copiado do MT; teto pelas faixas (attributes.json#scale_bands; NSM §34: acima do treino comum, o salto pede fonte)", "rule": "sucesso = 1 marco menor (+1 no atributo treinado até minor_attribute_max, ou jutsu de rank baixo, reason 'treino:<arte>'); sucesso por margin_medium ou o natural_medium = 1 médio na hora, e o sucesso ainda conta; successes_per_medium sucessos somados = 1 médio (progress conta, medios guarda); o médio ('treino_medio:<arte>') sobe o domínio um degrau até medium_domain_max, ou +1 atributo de minor_attribute_max+1 a medium_attribute_max com a fonte ('treino_medio:<arte>:<tutor|lugar|gatilho|preco>:<qual>'); acima, só marco maior (TRAINING_CEILING); falha = dia sem ganho. Kage Bunshin multiplica técnica, não corpo: os clones dão dias para o jutsu, nunca para o atributo (NSM §34)", "medida": "29/11: genin 8/D sucesso 50%, 0,2 médio por dia (Proficiente em ~5 dias); jōnin 15/B 100%, 0,67 médio por dia (15→20 em ~1 semana com fonte); sem teto FOR 8→18 em 10 dias, com teto 8→15 em ~7 dias", "margin_medium": 10, "natural_medium": 20, "successes_per_medium": 3, "minor_attribute_max": 15, "medium_attribute_max": 20, "medium_domain_max": "C", "medium_sources": ["tutor", "lugar", "gatilho", "preco"]},
+    "daily": {
+      "source": "decisão do autor, 2026-11-29 (Demiurgus P-08, pop-up): cada dia de treino focado rola o teste da arte pela ficha (d20 + atributo + domínio contra a CD); substitui o relógio de semanas copiado do MT; teto pelas faixas (attributes.json#scale_bands; NSM §34: acima do treino comum, o salto pede fonte)",
+      "rule": "sucesso = 1 marco menor (+1 no atributo treinado até minor_attribute_max, reason 'treino:<arte>'; o jutsu de outro se aprende pela tabela de #learn); sucesso por margin_medium ou o natural_medium = 1 médio na hora, e o sucesso ainda conta; successes_per_medium sucessos somados = 1 médio (progress conta, medios guarda); o médio ('treino_medio:<arte>') sobe o domínio um degrau até medium_domain_max, ou +1 atributo de minor_attribute_max+1 a medium_attribute_max com a fonte ('treino_medio:<arte>:<tutor|lugar|gatilho|preco>:<qual>'); acima, só marco maior (TRAINING_CEILING); falha = dia sem ganho. Kage Bunshin multiplica técnica, não corpo: os clones dão dias para o jutsu, nunca para o atributo (NSM §34)",
+      "medida": "29/11: genin 8/D sucesso 50%, 0,2 médio por dia (Proficiente em ~5 dias); jōnin 15/B 100%, 0,67 médio por dia (15→20 em ~1 semana com fonte); sem teto FOR 8→18 em 10 dias, com teto 8→15 em ~7 dias",
+      "margin_medium": 10,
+      "natural_medium": 20,
+      "successes_per_medium": 3,
+      "minor_attribute_max": 15,
+      "medium_attribute_max": 20,
+      "medium_domain_max": "C",
+      "medium_sources": [
+        "tutor",
+        "lugar",
+        "gatilho",
+        "preco"
+      ],
+      "learn": {
+        "source": "NARUTO RPG rules/PROGRESSAO.md TM-27 (aprender técnica custa tempo + fonte: tutor, pergaminho ou demonstração lida; A+ é transmitida: sem fonte, não se aprende) com a decisão do autor de 2026-12-26 (N2b, pop-up: tabela X; 'A em 16 dias é metade de uma campanha. Tem que ser muito menos'; 'porque só aprende com tutor? Rank S o cara que solta isso já consegue fazer manipulação')",
+        "rule": "engine train --jutsu <id|nome> --days N (--tutor <quem sabe> | --fonte pergaminho|demonstracao) [--clones K]: cada dia é um teste da arte (d20 + atributo + domínio contra a CD do treino); com tutor, vantagem; sem, desvantagem; os sucessos somam em training.<arte>.learning.<jutsu> até a tabela; aí o jutsu entra em abilities.techniques com canon_ref e source 'treino:<arte>'",
+        "with_tutor": {
+          "E": 1,
+          "D": 1,
+          "C": 2,
+          "B": 3,
+          "A": 4,
+          "S": 8
+        },
+        "without_tutor": {
+          "E": 2,
+          "D": 4,
+          "C": 6,
+          "B": 10,
+          "A": 12,
+          "S": 24
+        },
+        "without_tutor_note": "A e S sem tutor seguem a proporção do resto (~3×); medir no piloto antes de fechar",
+        "sources": [
+          "pergaminho",
+          "demonstracao"
+        ],
+        "ceiling": "TM-27 'dentro do teto': o domínio na arte vai até um rank abaixo do jutsu (quem solta S já tem a manipulação)",
+        "unranked": "sem rank (kekkei genkai, hiden, senjutsu, kekkei tōta, kekkei mōra) não se aprende por treino comum: vem da linhagem, do clã, do corpo ou do treino próprio (rules/magic.json#bloodline, #senjutsu); SS só com justificativa de campanha (marco)",
+        "kinjutsu": "o kinjutsu se aprende pela letra dele (a Kage Bunshin é B, a Tajū Kage Bunshin é A); o preço de usar continua (rules/magic.json#kinjutsu)",
+        "clones": {
+          "techniques": [
+            "jutsu_kage_bunshin_no_jutsu",
+            "jutsu_tajuu_kage_bunshin_no_jutsu"
+          ],
+          "rule": "os clones voltam com a experiência: um teste a mais por clone no dia, só para técnica, nunca para atributo; o custo é exaustão mental e o chakra dividido entre eles (NARUTO RPG §34, ATALHO CANÔNICO)"
+        },
+        "medida": "medida de 2026-12-26 (média de dias, pela CD 20 e o teto de um rank acima do domínio): genin INT 10 katon D aprende C em 2,4 dias com tutor e 16,7 sem; genin INT 12 C aprende B em 3,2 com tutor e 17,8 sem; chūnin INT 14 B aprende A em 4 com tutor e 13,3 sem; jōnin INT 18 A aprende S em 8 com tutor e 24 sem. Do chūnin para cima o dado quase sempre passa e a tabela é a conta; os clones dividem os dias por K+1"
+      }
+    },
     "attributes": {
       "espada": [
         "FOR",

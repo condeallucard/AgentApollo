@@ -1032,7 +1032,10 @@ def _routine_training(c: Campaign, turn: dict, rep: Report) -> None:
     if end == start and not any(str(path).startswith("training.") for _, path in explicit):
         return
     added: dict[str, list[str]] = {}
+    daily = bool(c.universe.rules("progression")["training_clock"].get("daily"))
     for cid, ch in c.characters().items():
+        if daily and ch.get("kind") != "pc":
+            continue  # o tick fecha a rotina do NPC no treino por dia (engine/world.py#routine_close)
         rel = c.character_path(cid)
         for art, t in (ch.get("training") or {}).items():
             if not isinstance(t, dict) or not t.get("routine") or ch.get("status") == "dead" \

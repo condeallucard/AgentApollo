@@ -37,11 +37,164 @@
     "source": "decisão do autor, 2026-11-29 (Demiurgus, pop-up): as faixas da base (_base/rules/economy.json#orders) são em cobre do MT; o Naruto conta em ryō, com preços de ×9 (lámen 70) a ×37 (restaurante 150–300, NARUTO RPG rules/ECONOMIA-E-MAPA.md 36-4 ①) da refeição de taberna do MT (8 cobres): ×20, para a compra chegar na mesma faixa que no MT",
     "provisional": true,
     "lead_by_price": [
-      {"max_copper": 2000, "hours": 4},
-      {"max_copper": 40000, "days": 1},
-      {"max_copper": 400000, "days": 3},
-      {"max_copper": 4000000, "days": 7},
-      {"days": 10}
+      {
+        "max_copper": 2000,
+        "hours": 4
+      },
+      {
+        "max_copper": 40000,
+        "days": 1
+      },
+      {
+        "max_copper": 400000,
+        "days": 3
+      },
+      {
+        "max_copper": 4000000,
+        "days": 7
+      },
+      {
+        "days": 10
+      }
     ]
+  },
+  "items_source": "NARUTO RPG, ECONOMIA-E-MAPA §36 (a linha MOEDA: preços estáveis por região) e 36-4 ① (consumo; 1 ryō ≈ 10 ienes, regra de mesa); 'NNN+' é piso: a base é o piso, o acima é do vendedor e da cena; luxo é 10× ou mais o consumo equivalente (36-4 ①)",
+  "items": {
+    "lamen_barraca": {
+      "category": "comida",
+      "range": [
+        70,
+        70
+      ],
+      "base": 70
+    },
+    "refeicao_barraca": {
+      "category": "comida",
+      "range": [
+        70,
+        70
+      ],
+      "base": 70
+    },
+    "refeicao_restaurante": {
+      "category": "comida",
+      "range": [
+        150,
+        300
+      ],
+      "base": 225
+    },
+    "cerveja_ou_saque_copo": {
+      "category": "bebida",
+      "range": [
+        30,
+        60
+      ],
+      "base": 45
+    },
+    "saque_garrafa": {
+      "category": "bebida",
+      "range": [
+        150,
+        250
+      ],
+      "base": 200
+    },
+    "saque_fino": {
+      "category": "bebida",
+      "range": [
+        500,
+        1000
+      ],
+      "base": 500
+    },
+    "tabaco_maco": {
+      "category": "fumo",
+      "range": [
+        30,
+        30
+      ],
+      "base": 30
+    },
+    "fumo_cachimbo_fino": {
+      "category": "fumo",
+      "range": [
+        100,
+        200
+      ],
+      "base": 150
+    },
+    "cha_bom_100g": {
+      "category": "comida",
+      "range": [
+        100,
+        100
+      ],
+      "base": 100
+    },
+    "pousada_noite": {
+      "category": "hospedagem",
+      "range": [
+        3000,
+        3000
+      ],
+      "base": 3000
+    },
+    "kunai": {
+      "category": "ferramenta ninja",
+      "range": [
+        300,
+        300
+      ],
+      "base": 300
+    },
+    "papel_bomba": {
+      "category": "ferramenta ninja",
+      "range": [
+        1000,
+        1000
+      ],
+      "base": 1000
+    },
+    "pergaminho_selo_branco": {
+      "category": "ferramenta ninja",
+      "range": [
+        2000,
+        2000
+      ],
+      "base": 2000
+    },
+    "pilula_de_soldado": {
+      "category": "medicina",
+      "range": [
+        5000,
+        5000
+      ],
+      "base": 5000
+    },
+    "katana_boa": {
+      "category": "arma",
+      "range": [
+        60000,
+        60000
+      ],
+      "base": 60000
+    },
+    "casa_modesta": {
+      "category": "imóvel",
+      "range": [
+        2000000,
+        2000000
+      ],
+      "base": 2000000
+    },
+    "propriedade_de_cla": {
+      "category": "imóvel",
+      "range": [
+        20000000,
+        20000000
+      ],
+      "base": 20000000
+    }
   }
 }

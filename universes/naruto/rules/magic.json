@@ -47,6 +47,25 @@
     "descomunal": 2500,
     "biju": 7000
   },
+  "npc_reserve": {
+    "source": "NARUTO RPG rules/CHAKRA.md §6-2 [v2.7]: a tabela vale para todos; ⬛ = regra do corpus, ⬜ = inferência da fonte, que o jogador pode riscar",
+    "method": [
+      "posto não decide (posto ≠ nível): Naruto era genin de registro com reserva de jinchūriki",
+      "decide o que a obra afirma sobre o volume: linhagem de vida (Uzumaki), Besta selada (§29) ou volume declarado anormal",
+      "sem afirmação, decide a função: genin = baixa; chūnin e jōnin comum = media; jōnin de elite e ANBU = alta; Kage e Sannin = vasta",
+      "controle é o outro eixo e se decide separado: reserva modesta com controle perfeito é perfil canônico"
+    ],
+    "list": {
+      "biju": "⬛ as nove Bestas e o Juubi; ⬜ Kaguya; ⬜ Madara revivido com o Juubi",
+      "descomunal": "⬛ todo jinchūriki (Naruto, Gaara, Killer B, Yugito, Han, Rōshi, Utakata, Fū, Yagura); ⬜ Hashirama; ⬜ Kisame; ⬜ Obito e Madara em Rikudō",
+      "vasta": "⬜ Orochimaru; ⬜ Jiraiya; ⬜ Hiruzen (em declínio pela idade: fato de cena, não outro degrau); ⬜ Nagato; ⬜ Kushina e Karin (Uzumaki); ⬜ os Kage em exercício",
+      "alta": "⬜ Kakashi (modesta para a técnica que tem); ⬜ Minato; ⬜ Sasuke em Shippuden; ⬜ Yamato; ⬜ Asuma; ⬜ ANBU e jōnin de elite; ⬜ Itachi, Kabuto e Tsunade (ruling do jogador, 09/09/2026; a Tsunade soma o estoque do Byakugō, #stock)",
+      "media": "⬜ jōnin comum; ⬜ chūnin; ⬜ Sakura em Shippuden (media + controle perfeito, depois o estoque); ⬜ Guy e Lee (o corpo é a arma)",
+      "baixa": "⬜ genin recém-formado; ⬜ iryō-nin puro em formação",
+      "civil": "⬛ não-shinobi"
+    },
+    "note": "classificação de reserva, um dos dois eixos: não diz quem vence quem (isso é a escala, o dado e a cena); a ficha do NPC canônico leva stats.mana.category por esta lista"
+  },
   "maturation_source": "a reserva sobe com idade, treino físico e linhagem (NSM §6): sem trava de maturação (o engine não aplica o MANA_LOCKED aqui)",
   "control": {
     "source": "NSM §6 (source/rules/CHAKRA.md) — o eixo duplo (T-041)",
@@ -65,7 +84,31 @@
       "cascata",
       "Palma Mística sobre peixe vivo",
       "concentração de força (Byakugō)"
-    ]
+    ],
+    "steps": [
+      {
+        "exercise": "grudar folha na testa",
+        "control": "ruim"
+      },
+      {
+        "exercise": "escalar árvore sem as mãos",
+        "control": "medio"
+      },
+      {
+        "exercise": "andar sobre a água",
+        "control": "bom"
+      },
+      {
+        "exercise": "cascata (fluxo hostil)",
+        "control": "otimo"
+      },
+      {
+        "exercise": "Palma Mística sobre peixe vivo (padrão médico)",
+        "control": "perfeito"
+      }
+    ],
+    "steps_rule": "decisão do autor, 2026-12-26 (N2b, pop-up: 'Degrau por treino diário'): engine train --art controle rola o dia (INT, o atributo padrão do treino); cada médio sobe UM degrau da escada e o controle da ficha vai ao do degrau (reason 'treino_medio:controle'); o sucesso simples só conta para o médio, nunca dá atributo; fora isso, só marco",
+    "beyond": "a concentração de força (Byakugō) não é degrau de controle: é estoque de anos (#stock)"
   },
   "depletion_bands": {
     "source": "NSM §8 (source/rules/CHAKRA.md) (T-044)",

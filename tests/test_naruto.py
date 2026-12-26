@@ -147,7 +147,7 @@ class NarutoSheetCase(SandboxCase):
                  "stats": {"attributes": {"CHAKRA": 14, "INT": 12, "FOR": 11, "VEL": 13, "VONT": 12, "CAR": 10},
                            "hp": {"current": 111, "max": 111}, "mana": {"current": 120, "max": 120, "category": "media", "control": "bom"},
                            "ac": 24, "physical_milestones": 0},
-                 "abilities": {"disciplines": {"katon": "C"}, "silent_casting": [], "sword": {"school": "goken", "rank": "D"},
+                 "abilities": {"disciplines": {"katon": "C"}, "affinity": ["katon"], "silent_casting": [], "sword": {"school": "goken", "rank": "D"},
                                "touki": None, "techniques": [], "traits": [], "languages": ["lingua_comum"]},
                  "training": {}, "inventory": {"carried": [], "equipped": {}}, "money": {"copper": 50000}, "location": None,
                  "conditions": [], "injuries": [], "titles": [], "guild": {"rank": "C", "completed": {}, "consecutive": 0}, "faction_ids": []}
@@ -173,10 +173,26 @@ class NarutoTableTest(NarutoSheetCase):
         res = checks.run_check(self.c, "pc_shin", "CHAKRA", "mundo:B", rank_of="katon", purpose="teste")
         self.assertIn("CHAKRA 1d20+16", res["line"])  # 14 cru + 2 do Proficiente (C)
         cast = magic.plan_cast(self.c, "pc_shin", "katon", "C")
-        self.assertEqual(cast["cast"]["cost"], 18)  # C 12 × controle bom 1,5
+        self.assertEqual(cast["cast"]["cost"], 14)  # C 12 × controle bom 1,5 × afinidade 0,75 = 13,5 → 14
         self.assertIn("chakra", cast["line"])
         self.assertIn("selos", cast["line"])
         self.assertEqual(validate_campaign(self.c).errors, [])
+
+    def test_the_birth_nature_and_the_place_weigh_on_the_cost(self):
+        """Leva 331 (N2b; NARUTO RPG §12 e 12-3, que o cast não aplicava): na afinidade o jutsu custa ×0,75, fora dela ×1,25,
+        e o ambiente favorável ou hostil multiplica de novo; ficha sem a natureza de nascença recusa (AFFINITY_MISSING)."""
+        from engine.errors import EngineError
+        self.assertEqual(magic.plan_cast(self.c, "pc_shin", "katon", "C", ambiente="favoravel")["cast"]["cost"], 11)  # 18 × 0,75 × 0,75
+        path = self.c.root / "entities" / "characters" / "pc_shin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        sheet["abilities"]["affinity"] = ["suiton"]
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(magic.plan_cast(Campaign.open("sonda"), "pc_shin", "katon", "C")["cast"]["cost"], 23)  # 18 × 1,25 = 22,5
+        del sheet["abilities"]["affinity"]
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(EngineError) as ctx:
+            magic.plan_cast(Campaign.open("sonda"), "pc_shin", "katon", "C")
+        self.assertEqual(ctx.exception.code, "AFFINITY_MISSING")
 
     def test_the_ac_follows_speed_and_taijutsu(self):
         """Leva 287 (autor 05/12, depois do DEV-20261205-SL-52, 'Igual ao SL'): a CA do Naruto é 10 + VEL + o taijutsu + escola,
@@ -202,11 +218,11 @@ class NarutoTableTest(NarutoSheetCase):
         self.c.write_now(f"turns/{tid}.json", turn)
         with self.assertRaises(ValidationFailed) as ctx:
             apply_turn(Campaign.open("sonda"), tid)
-        self.assertIn("💧 chakra 120 → 102", " ".join(e["message"] for e in ctx.exception.report.errors))
-        turn["narrative"] += "\n\n💧 chakra 120 → 102"
+        self.assertIn("💧 chakra 120 → 106", " ".join(e["message"] for e in ctx.exception.report.errors))
+        turn["narrative"] += "\n\n💧 chakra 120 → 106"
         self.c.write_now(f"turns/{tid}.json", turn)
         apply_turn(Campaign.open("sonda"), tid)
-        self.assertEqual(Campaign.open("sonda").character("pc_shin")["stats"]["mana"]["current"], 102)
+        self.assertEqual(Campaign.open("sonda").character("pc_shin")["stats"]["mana"]["current"], 106)
 
 
 class NarutoScaleTest(NarutoSheetCase):
@@ -319,19 +335,68 @@ class NarutoDailyTrainingTest(NarutoSheetCase):
 
     PCF = "entities/characters/pc_shin.json"
 
-    def train(self, *dice):
+    def train(self, *dice, art="katon"):
         import itertools
         from engine.apply import apply_turn
         it = itertools.cycle(dice)
         tid = self.propose(self.c, intent={"type": "training.art"})
-        res = checks.run_train(Campaign.open("sonda"), "pc_shin", "katon", len(dice), turn=tid, rng=lambda s: next(it))
+        res = checks.run_train(Campaign.open("sonda"), "pc_shin", art, len(dice), turn=tid, rng=lambda s: next(it))
         apply_turn(Campaign.open("sonda"), tid)
         return res
 
-    def spend(self, path, value, reason, counter, op_name="inc"):
+    def spend(self, path, value, reason, counter, op_name="inc", art="katon"):
         from support import op
         return {"state_changes": [op("rules", op_name, self.PCF, path, value, reason=reason),
-                                  op("rules", "inc", self.PCF, f"training.katon.clock.{counter}", -1)]}
+                                  op("rules", "inc", self.PCF, f"training.{art}.clock.{counter}", -1)]}
+
+    def test_a_jutsu_of_another_is_learned_by_the_table(self):
+        """Leva 331 (N2b; TM-27 com a tabela X do autor, 26/12): o P-08 dava 'jutsu de rank baixo' por um sucesso e nada para
+        os outros. Agora aprender o de outro é train --jutsu: sem tutor, a fonte e a desvantagem (B pede 10 sucessos); acima do
+        teto, sem rank ou sem fonte, recusa; o jutsu entra só com o aprendizado completo."""
+        import itertools
+        from engine.errors import EngineError
+        from support import op
+        refusals = {"jutsu_amaterasu": ("NOT_TRAINABLE", {"fonte": "pergaminho"}), "jutsu_katon_daiendan": ("JUTSU_NO_SOURCE", {})}
+        for jutsu, (code, kw) in refusals.items():
+            tid = self.propose(self.c, intent={"type": "training.art"})
+            with self.assertRaises(EngineError) as ctx:
+                checks.run_learn(Campaign.open("sonda"), "pc_shin", "katon", 1, jutsu, turn=tid, **kw)
+            self.assertEqual(ctx.exception.code, code)
+        it = itertools.cycle([20])
+        tid = self.propose(self.c, intent={"type": "training.art"})
+        res = checks.run_learn(Campaign.open("sonda"), "pc_shin", "katon", 9, "Katon: Daiendan", turn=tid, fonte="pergaminho", rng=lambda s: next(it))
+        self.assertIn("9/10 sucessos", res["line"])
+        tech = {"name": "Katon: Daiendan", "canon_ref": "jutsu_katon_daiendan", "rank": "B", "source": "treino:katon"}
+        turn = Campaign.open("sonda").load_copy(f"turns/{tid}.json")
+        turn["state_changes"].append(op("rules", "append", self.PCF, "abilities.techniques", tech))
+        Campaign.open("sonda").write_now(f"turns/{tid}.json", turn)
+        from engine.apply import ValidationFailed, apply_turn
+        with self.assertRaises(ValidationFailed) as bad:
+            apply_turn(Campaign.open("sonda"), tid)
+        self.assertIn("JUTSU_UNLEARNED", [e["code"] for e in bad.exception.report.errors])
+        turn["state_changes"].pop()  # o dia segue: 9 de 10 gravados
+        Campaign.open("sonda").write_now(f"turns/{tid}.json", turn)
+        apply_turn(Campaign.open("sonda"), tid)
+        tid = self.propose(Campaign.open("sonda"), intent={"type": "training.art"})
+        res = checks.run_learn(Campaign.open("sonda"), "pc_shin", "katon", 1, "jutsu_katon_daiendan", turn=tid, fonte="pergaminho", rng=lambda s: next(it))
+        self.assertIn("🎯 aprendido", res["line"])
+        turn = Campaign.open("sonda").load_copy(f"turns/{tid}.json")
+        turn["state_changes"].append(op("rules", "append", self.PCF, "abilities.techniques", tech))
+        Campaign.open("sonda").write_now(f"turns/{tid}.json", turn)
+        apply_turn(Campaign.open("sonda"), tid)
+        self.assertIn("Katon: Daiendan", [t["name"] for t in Campaign.open("sonda").character("pc_shin")["abilities"]["techniques"]])
+
+    def test_control_climbs_the_ladder_one_step_a_medium(self):
+        """Leva 331 (N2b; NARUTO RPG §6, decisão do autor 26/12 'Degrau por treino diário'): train --art controle era BAD_ART
+        e o controle da ficha mudava por set solto. Agora cada médio é um degrau (bom → ótimo na cascata), um só."""
+        res = self.train(20, art="controle")  # 20 natural: médio na hora
+        self.assertIn("o próximo degrau é cascata", res["line"])
+        self.assertNotIn("marco pendente", res["line"])
+        self.c = Campaign.open("sonda")
+        self.assert_refused("CONTROL_BY_TRAINING", self.c, **self.spend("stats.mana.control", "perfeito", "treino_medio:controle", "medios", "set", art="controle"))
+        self.assert_refused("CONTROL_BY_TRAINING", self.c, state_changes=[__import__("support").op("rules", "set", self.PCF, "stats.mana.control", "otimo", reason="treino")])
+        self.play(self.c, **self.spend("stats.mana.control", "otimo", "treino_medio:controle", "medios", "set", art="controle"))
+        self.assertEqual(Campaign.open("sonda").character("pc_shin")["stats"]["mana"]["control"], "otimo")
 
     def test_a_day_of_training_and_its_ceilings(self):
         sheet = self.c.load_copy(self.PCF)
@@ -379,3 +444,119 @@ class KonohaEntryTest(SandboxCase):
         self.assertIn(f"no dia {c.today()}", line)
         self.assertIn("é evento do PC", line)
         self.assertNotIn("chega como notícia", line)
+
+class NarutoCanonEraTest(NarutoSheetCase):
+    def test_the_canon_npc_rises_to_the_next_era_and_only_the_pc_deviates(self):
+        """Leva 331 (N2b; decisão do autor de 26/12, 'sobem aos poucos até a era'): o piso_atributos das 203 eras do
+        databook não valia em lugar nenhum; o Sasuke de ficha ficava com o número do dia em que nasceu. Agora o tick o leva
+        pela reta DB2 (ano 1) → DB3 (ano 3); a ficha com canon_era false (o PC o desviou) e a morta ficam."""
+        from engine import turns as turns_mod
+        base = self.c.load_copy(self.c.character_path("pc_shin"))
+        new_campaign("konoha", universe="naruto", pc="pc_shin")
+        c = Campaign.open("konoha")
+        c.write_now(c.character_path("pc_shin"), base)
+        for cid, extra in (("npc_sasuke", {}), ("npc_sasuke_desviado", {"canon_era": False}), ("npc_sasuke_morto", {"status": "dead"})):
+            ch = json.loads(json.dumps(base))
+            ch.update({"id": cid, "kind": "npc", "canon_ref": "char_uchiha_sasuke", **extra})
+            ch["profile"]["name"] = "Uchiha Sasuke"
+            ch["stats"]["attributes"].update({"INT": 8, "FOR": 8, "VEL": 8})
+            from engine.validate import ac_derived, hp_max
+            ch["stats"]["hp"] = {"current": max(hp_max(c, ch)[:2]), "max": max(hp_max(c, ch)[:2])}
+            ch["stats"]["ac"] = ac_derived(c.universe, ch)[0]
+            c.write_now(c.character_path(cid), ch)
+        days = 2 * int(c.universe.calendar()["days_per_year"]) - c.today()  # o início do ano 2, a meia reta
+        turns_mod.advance_time(Campaign.open("konoha"), 1440 * days)
+        c = Campaign.open("konoha")
+        self.assertEqual({k: c.character("npc_sasuke")["stats"]["attributes"][k] for k in ("INT", "FOR", "VEL")},
+                         {"INT": 12, "FOR": 13, "VEL": 16})
+        for cid in ("npc_sasuke_desviado", "npc_sasuke_morto"):
+            self.assertEqual(c.character(cid)["stats"]["attributes"]["INT"], 8)
+
+
+    def test_the_npc_routine_closes_in_the_tick(self):
+        """Leva 331 (N2b; decisão do autor de 26/12): no Naruto o treino é por dia e a rotina só somava horas que nada lia;
+        o NPC criado na mesa nunca subia. Agora cada dia fora de cena é um teste semeado, e o marco se gasta sozinho até o teto."""
+        from engine import turns as turns_mod
+        ch = self.c.load_copy(self.c.character_path("pc_shin"))
+        ch.update({"id": "npc_rin", "kind": "npc", "training": {"katon": {"routine": 3}}})
+        ch["profile"]["name"] = "Rin"
+        self.c.write_now(self.c.character_path("npc_rin"), ch)
+        turns_mod.advance_time(Campaign.open("sonda"), 1440 * 30)
+        rin = Campaign.open("sonda").character("npc_rin")
+        t = rin["training"]["katon"]
+        self.assertNotIn("hours", t)
+        self.assertEqual(rin["stats"]["attributes"]["INT"], 15)  # o atributo do treino (INT 12), até o teto do menor
+        self.assertEqual(rin["abilities"]["disciplines"]["katon"], "C")  # o médio não passa do teto (C)
+        self.assertEqual(t["routine_day"], Campaign.open("sonda").today() - 1)
+
+
+    def test_the_genin_is_designated_every_two_or_three_days_and_the_promoted_is_not(self):
+        """Leva 331 (N2b; decisão do autor de 26/12): sem ritmo, a missão do genin ou não vinha ou vinha a cada turno. Agora a
+        designação volta a cada 2–3 dias enquanto o PC é D; o chūnin sai pela necessidade da vila, sem agendado."""
+        from engine import turns as turns_mod
+        turns_mod.advance_time(Campaign.open("sonda"), 1440 * 30)
+        days = [s["day"] for s in Campaign.open("sonda").load("agent_state/world.json").get("scheduled", [])
+                if s.get("recurring") == "designacao_genin"]
+        self.assertEqual(days, [], "o Shin da sonda é C: chūnin, sem designação")
+        ch = self.c.load_copy(self.c.character_path("pc_shin"))
+        ch["guild"]["rank"] = "D"
+        Campaign.open("sonda").write_now(self.c.character_path("pc_shin"), ch)
+        turns_mod.advance_time(Campaign.open("sonda"), 1440 * 30)
+        days = [s["day"] for s in Campaign.open("sonda").load("agent_state/world.json").get("scheduled", [])
+                if s.get("recurring") == "designacao_genin"]
+        self.assertTrue(10 <= len(days) <= 16, days)
+        self.assertTrue(all(2 <= b - a <= 3 for a, b in zip(days, days[1:])), days)
+
+    def test_a_universe_without_policies_inherits_the_project_conduct(self):
+        """Leva 331 (N2b): o Naruto e o SL não tinham policies/, e o rules nunca achava a narração nem a conduta (o Mestre
+        do Naruto não lia a altitude da cena). Agora universe.json#policies aponta as do projeto, e a própria vence."""
+        docs = [str(p).replace("\\", "/") for p in lookup.rule_docs("naruto")]
+        self.assertTrue(any(d.endswith("mushoku_tensei/policies/narration.md") for d in docs), docs[-6:])
+        u = Universe("naruto", REPO / "universes")  # e o que a fonte tinha e o rules não achava: KI, dias fora, a 53-4
+        seen = {x for s in u.rules("index")["situations"] for x in s["see"]}
+        self.assertTrue({"rules/checks.json#killing_intent", "rules/narration.json#canon_figures"} <= seen)
+        self.assertIn("duration", u.rules("guild")["quest_card"])
+
+
+class NarutoSourceImportTest(unittest.TestCase):
+    """Leva 331 (N2a, auditoria do que não veio do NARUTO RPG): o construtor cortava o lore em 500/700 caracteres (30
+    registros, os jōnin e clãs de Konoha paravam em 'INOICHI YAM'), os preços da §36 nunca viraram itens (price kunai:
+    UNKNOWN_ITEM), e a régua do S, o Bingo, a velocidade da 38-2 e a reserva dos NPCs (6-2) ficaram na fonte."""
+
+    def test_no_lore_paragraph_of_the_source_is_cut_in_the_canon(self):
+        flat = lambda t: re.sub(r"\s+", " ", t.replace("```", " ")).strip()
+        texts = []
+
+        def walk(x):
+            if isinstance(x, dict):
+                [walk(v) for v in x.values()]
+            elif isinstance(x, list):
+                [walk(v) for v in x]
+            elif isinstance(x, str):
+                texts.append(x)
+        for f in (NARUTO / "canon").rglob("*.json"):
+            walk(json.loads(f.read_text(encoding="utf-8")))
+        canon = " ".join(texts)
+        for src in ("lore-cronologia", "lore-npcs", "lore-geografia", "lore-cultura", "lore-organizacoes"):
+            body = (NARUTO / "source" / "world" / f"{src}.md").read_text(encoding="utf-8")
+            for para in (flat(x) for x in re.split(r"\n\s*\n", body)):
+                if len(para) > 40 and not para.startswith((">", "#")):
+                    self.assertIn(para[-60:], canon, f"{src}: o fim do parágrafo não chegou ao cânone: …{para[-60:]}")
+
+    def test_the_source_prices_and_tables_are_rules(self):
+        from engine import rules as R
+        u = Universe("naruto", REPO / "universes")
+        self.assertEqual(R.price(u, "kunai"), 300)
+        self.assertEqual(u.rules("social")["threat_registry"]["bounty_by_rank"]["B"], 200000)
+        self.assertEqual((u.rules("guild")["rank_s"]["vivo"], u.rules("guild")["rank_s"]["carga"]), (2, 1.5))
+        self.assertIn("C", u.rules("guild")["quest_types"])
+        self.assertIn("14-16", u.rules("travel")["pc_speed"]["by_vel"])
+        self.assertIn("Kakashi", u.rules("magic")["npc_reserve"]["list"]["alta"])
+
+    def test_the_konoha_preset_has_the_background_clocks_of_the_source(self):
+        p = json.loads((NARUTO / "adaptation" / "presets" / "konoha_formacao_dos_times.json").read_text(encoding="utf-8"))
+        clocks = {k: v["clocks"][0] for k, v in p["seed"].items() if k.startswith("entities/factions/") and v["clocks"]}
+        self.assertTrue({"entities/factions/fac_kirigakure.json", "entities/factions/fac_kumogakure.json",
+                         "entities/factions/fac_gato.json"} <= set(clocks))
+        gato = clocks["entities/factions/fac_gato.json"]  # enche no dia do País das Ondas: marco (D0 = 9) + 30 (fila_02)
+        self.assertEqual(gato["next_tick_day"] + gato["cadence_days"] * (gato["segments"] - 1), 9 + 30)

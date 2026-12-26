@@ -99,7 +99,15 @@
   "technique_mechanics": {
     "source": "rpg_adaptation (o vocabulário do engine)",
     "vocabulary": {},
-    "origins": {}
+    "origins": [
+      "tutor",
+      "marco",
+      "treino",
+      "recompensa",
+      "criada",
+      "copia"
+    ],
+    "origins_note": "leva 331 (N2b): de onde vem o jutsu na ficha (NARUTO RPG): tutor e treino (TM-27, rules/progression.json#training_clock.daily.learn), marco (§34), recompensa (§55), criada (§16, technique_creation) e copia (o Sharingan, rules/origins.json); o jutsu da obra entra com canon_ref, e o cânone dá rank e efeito"
   },
   "kenjutsu": {
     "source": "NSM §27 (source/rules/DISCIPLINAS.md) (T-079)",

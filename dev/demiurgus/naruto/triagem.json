@@ -2862,7 +2862,8 @@
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
       },
-      "feito": "leva C: canon/organizations/clocks.json (a seção de lá); o motor de relógio é o do engine; AgentApollo 6054c4e2; AgentApollo-Dev 22790bf"
+      "feito": "leva C: canon/organizations/clocks.json (a seção de lá); o motor de relógio é o do engine; AgentApollo 6054c4e2; AgentApollo-Dev 22790bf",
+      "leva_331": "leva 331 (N2a): o construtor cortava o lore em 500/700 caracteres (30 registros); restaurado da fonte, sem cortar"
     },
     {
       "id": "T-111",
@@ -2890,7 +2891,8 @@
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
       },
-      "feito": "leva C: canon/history/entry_points.json; AgentApollo 6054c4e2; AgentApollo-Dev 22790bf"
+      "feito": "leva C: canon/history/entry_points.json; AgentApollo 6054c4e2; AgentApollo-Dev 22790bf",
+      "leva_331": "leva 331 (N2a): o construtor cortava o lore em 500/700 caracteres (30 registros); restaurado da fonte, sem cortar"
     },
     {
       "id": "T-112",
@@ -2918,7 +2920,8 @@
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
       },
-      "feito": "leva C: canon/organizations/posts.json; AgentApollo 6054c4e2; AgentApollo-Dev 22790bf"
+      "feito": "leva C: canon/organizations/posts.json; AgentApollo 6054c4e2; AgentApollo-Dev 22790bf",
+      "leva_331": "leva 331 (N2a): o construtor cortava o lore em 500/700 caracteres (30 registros); restaurado da fonte, sem cortar"
     },
     {
       "id": "T-113",
@@ -2947,7 +2950,8 @@
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
       },
-      "feito": "leva C: canon/world/geography.json e rules/travel.json#routes; AgentApollo 6054c4e2; AgentApollo-Dev 22790bf"
+      "feito": "leva C: canon/world/geography.json e rules/travel.json#routes; AgentApollo 6054c4e2; AgentApollo-Dev 22790bf",
+      "leva_331": "leva 331 (N2a): o construtor cortava o lore em 500/700 caracteres (30 registros); restaurado da fonte, sem cortar"
     },
     {
       "id": "T-114",
@@ -2976,7 +2980,8 @@
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
       },
-      "feito": "leva C: canon/culture/culture.json e rules/laws.json (deserção, kinjutsu); AgentApollo 6054c4e2; AgentApollo-Dev 22790bf"
+      "feito": "leva C: canon/culture/culture.json e rules/laws.json (deserção, kinjutsu); AgentApollo 6054c4e2; AgentApollo-Dev 22790bf",
+      "leva_331": "leva 331 (N2a): o construtor cortava o lore em 500/700 caracteres (30 registros); restaurado da fonte, sem cortar"
     },
     {
       "id": "T-115",
@@ -3004,7 +3009,8 @@
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
       },
-      "feito": "leva C: canon/organizations/organizations.json; a soberania de cada uma no mapa político da mesa (erro 19) entra na sessão zero; AgentApollo 6054c4e2; AgentApollo-Dev 22790bf"
+      "feito": "leva C: canon/organizations/organizations.json; a soberania de cada uma no mapa político da mesa (erro 19) entra na sessão zero; AgentApollo 6054c4e2; AgentApollo-Dev 22790bf",
+      "leva_331": "leva 331 (N2a): o construtor cortava o lore em 500/700 caracteres (30 registros); restaurado da fonte, sem cortar"
     },
     {
       "id": "T-116",
@@ -3034,7 +3040,8 @@
       },
       "recomendacao": "o elenco já está no cânone por grupo (canon/characters/groups.json) e por pessoa e era (databook.json); falta o patamar numérico de cada NPC (o T-14 de lá manda numerar com o autor, item a item). Recomendo numerar só quando uma mesa do Naruto abrir, pelos que entram em cena (o databook ×4 já dá o piso de INT, FOR e VEL), em vez de numerar 150 de uma vez",
       "medida": "don 42 NPCs com ficha em 297 turnos, dante 54 em 272; databook 152 pessoas, 52 com números ×4",
-      "nota": "correção de 29/11: o engine NÃO cobra o piso do databook (nenhum código lê piso_atributos; o pop-up ao autor disse que sim). Candidata, se o erro aparecer na 1ª mesa: DATABOOK_FLOOR na criação/entrada do NPC canônico"
+      "nota": "correção de 29/11: o engine NÃO cobra o piso do databook (nenhum código lê piso_atributos; o pop-up ao autor disse que sim). Candidata, se o erro aparecer na 1ª mesa: DATABOOK_FLOOR na criação/entrada do NPC canônico",
+      "leva_331": "leva 331 (N2a): o construtor cortava o lore em 500/700 caracteres (30 registros); restaurado da fonte, sem cortar"
     },
     {
       "id": "T-117",

@@ -538,7 +538,8 @@ def technique_issues(c: Campaign, tech: dict) -> tuple[list[str], list[str]]:
     inert = any(isinstance(sk.get("technique"), dict) and not sk["technique"].get("mechanics")
                 and R.fold(sk["technique"].get("name") or "") == R.fold(tech.get("name") or "")
                 for sk in ((u.optional_rules("system") or {}).get("starting_skills") or {}).get("skills", []) or [])
-    missing = [] if mech or inert else [f"sem mechanics que o engine leia ({', '.join(tm['vocabulary'])})"]
+    canon = (u.canon_get(str(tech.get("canon_ref") or "")) or {}).get("type") == "technique"  # o jutsu da obra: o cânone dá rank e efeito (leva 331 (N2b))
+    missing = [] if mech or inert or canon else [f"sem mechanics que o engine leia ({', '.join(tm['vocabulary'])})"]
     kind, _, rest = str(tech.get("source") or "").partition(":")
     if kind not in tm["origins"] or not rest.strip():
         missing.append("sem source tutor:<id> | marco:<feito> | treino:<arte> | recompensa:R#### | criada:<projeto> | grimorio:<nome> | copia:<id> | sankt_altar:<id>")

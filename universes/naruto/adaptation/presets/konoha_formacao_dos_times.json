@@ -72,6 +72,79 @@
         "meios_fora": "fora da Chuva, nenhuma lei: força, recompensas e medo"
       }
     },
+    "entities/factions/fac_gato.json": {
+      "id": "fac_gato",
+      "canon_ref": "org_instituicoes_civis_e_do_mercado",
+      "name": "Companhia Gatō",
+      "kind": "comercial",
+      "sovereignty": {
+        "kind": "soberana",
+        "justification": "o dinheiro do magnata manda no País das Ondas, sem Daimyo que o freie"
+      },
+      "agenda": "Manter o País das Ondas estrangulado: o mar, a carga e o preço; impedir a ponte que o livraria",
+      "resources": [
+        "frota de carga e o porto",
+        "capangas e ronin pagos",
+        "dinheiro para contratar missing-nin"
+      ],
+      "members": [],
+      "base": "loc_pais_das_ondas",
+      "clocks": [
+        {
+          "id": "clk_estrangulamento",
+          "name": "O estrangulamento das Ondas",
+          "segments": 3,
+          "filled": 0,
+          "cadence_days": 10,
+          "next_tick_day": 19,
+          "on_complete": "A ponte de Tazuna ameaça romper o monopólio: Gatō contrata Zabuza Momochi, e Tazuna pede escolta à Folha (fila_02)",
+          "source": "NARUTO RPG world/lore-cronologia.md, RELÓGIOS QUE CORREM SOZINHOS (canon clock_relogios_que_correm_sozinhos); os números são do preset (rpg_adaptation)"
+        }
+      ],
+      "jurisdiction": {
+        "lei_em": [
+          "loc_pais_das_ondas"
+        ],
+        "meios_fora": "mercenários, suborno e o mercado negro entre os países"
+      }
+    },
+    "entities/factions/fac_kirigakure.json": {
+      "id": "fac_kirigakure",
+      "canon_ref": "place_pais_da_agua_kirigakure",
+      "name": "Kirigakure (o Quarto Mizukage)",
+      "kind": "vila_oculta",
+      "sovereignty": {
+        "kind": "vassala",
+        "of": "loc_pais_da_agua",
+        "note": "a vila serve o Daimyo da Água; quem a conduz de fato é o Mizukage"
+      },
+      "agenda": "Expurgar os clãs de kekkei genkai sob o Quarto Mizukage; a vila sangra para dentro",
+      "resources": [
+        "o Quarto Mizukage",
+        "os Sete Espadachins da Névoa, já desfeitos e desertando"
+      ],
+      "members": [],
+      "base": "loc_kirigakure",
+      "clocks": [
+        {
+          "id": "clk_purga",
+          "name": "A purga de kekkei genkai",
+          "segments": 6,
+          "filled": 0,
+          "cadence_days": 15,
+          "next_tick_day": 24,
+          "on_complete": "Uma leva de portadores de linhagem foge de Kiri pelas rotas: refugiados com kekkei genkai aparecem em vilas menores e no mercado negro",
+          "source": "NARUTO RPG world/lore-cronologia.md, RELÓGIOS QUE CORREM SOZINHOS (canon clock_relogios_que_correm_sozinhos); os números são do preset (rpg_adaptation)"
+        }
+      ],
+      "jurisdiction": {
+        "lei_em": [
+          "loc_kirigakure",
+          "loc_pais_da_agua"
+        ],
+        "meios_fora": "caçadores-nin atrás de desertores, e o terror que faz a linhagem fugir"
+      }
+    },
     "entities/factions/fac_konoha.json": {
       "id": "fac_konoha",
       "canon_ref": "place_pais_do_fogo_konohagakure",
@@ -96,6 +169,43 @@
           "loc_konoha"
         ],
         "meios_fora": "missões e tratados; fora do País do Fogo, só o que o contrato e a diplomacia deixam"
+      }
+    },
+    "entities/factions/fac_kumogakure.json": {
+      "id": "fac_kumogakure",
+      "canon_ref": "place_pais_do_raio_kumogakure",
+      "name": "Kumogakure (o Raikage)",
+      "kind": "vila_oculta",
+      "sovereignty": {
+        "kind": "vassala",
+        "of": "loc_pais_do_raio",
+        "note": "a vila serve o Daimyo do Raio; o Raikage governa direto"
+      },
+      "agenda": "Ser a mais forte das cinco; adquirir linhagens das outras vilas, por tratado ou por sequestro",
+      "resources": [
+        "o Raikage A",
+        "dois jinchūriki: Killer B e Yugito Nii"
+      ],
+      "members": [],
+      "base": "loc_kumogakure",
+      "clocks": [
+        {
+          "id": "clk_linhagens",
+          "name": "Aquisição de linhagens por sequestro",
+          "segments": 6,
+          "filled": 0,
+          "cadence_days": 20,
+          "next_tick_day": 29,
+          "on_complete": "Kumo tenta levar um portador de linhagem de outra vila; a tentativa vira caso diplomático, dê certo ou não",
+          "source": "NARUTO RPG world/lore-cronologia.md, RELÓGIOS QUE CORREM SOZINHOS (canon clock_relogios_que_correm_sozinhos); os números são do preset (rpg_adaptation)"
+        }
+      ],
+      "jurisdiction": {
+        "lei_em": [
+          "loc_kumogakure",
+          "loc_pais_do_raio"
+        ],
+        "meios_fora": "tratados, missões e, fora de casa, o sequestro negado"
       }
     },
     "entities/factions/fac_otogakure.json": {
@@ -207,6 +317,16 @@
       "state": "Cidade de torres de metal e canos, industrial e cinzenta, fechada a estrangeiros; quem manda nela é segredo",
       "changes": []
     },
+    "world/locations/loc_kirigakure.json": {
+      "id": "loc_kirigakure",
+      "canon_ref": "place_pais_da_agua_kirigakure",
+      "name": "Kirigakure",
+      "kind": "vila_oculta",
+      "parent": "loc_pais_da_agua",
+      "fauna_band": null,
+      "state": "A Vila Oculta da Névoa, a 'Vila Sangrenta', entre montanhas úmidas e praticamente invisível de fora; quem tem linhagem esconde ou foge",
+      "changes": []
+    },
     "world/locations/loc_konoha.json": {
       "id": "loc_konoha",
       "canon_ref": "place_pais_do_fogo_konohagakure",
@@ -215,6 +335,26 @@
       "parent": "loc_pais_do_fogo",
       "fauna_band": null,
       "state": "A Vila Oculta da Folha no fim da primavera do ano 0: a Academia acaba de formar a turma, os times de genin estão sendo designados e a vila se prepara para sediar o Exame Chūnin do verão",
+      "changes": []
+    },
+    "world/locations/loc_kumogakure.json": {
+      "id": "loc_kumogakure",
+      "canon_ref": "place_pais_do_raio_kumogakure",
+      "name": "Kumogakure",
+      "kind": "vila_oculta",
+      "parent": "loc_pais_do_raio",
+      "fauna_band": null,
+      "state": "A Vila Oculta da Nuvem, entre pilares de rocha ligados por pontes; o Raikage governa sem conselho que o freie",
+      "changes": []
+    },
+    "world/locations/loc_pais_da_agua.json": {
+      "id": "loc_pais_da_agua",
+      "canon_ref": "place_pais_da_agua_kirigakure",
+      "name": "País da Água",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "Arquipélago frio sob névoa quase permanente; o País da Água vive a purga de kekkei genkai do Quarto Mizukage",
       "changes": []
     },
     "world/locations/loc_pais_da_chuva.json": {
@@ -227,6 +367,16 @@
       "state": "Território-tampão entre as três grandes, onde sempre chove; campo de batalha das três guerras",
       "changes": []
     },
+    "world/locations/loc_pais_das_ondas.json": {
+      "id": "loc_pais_das_ondas",
+      "canon_ref": "place_paises_e_vilas_menores",
+      "name": "País das Ondas",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "Ilha pobre e sem vila oculta, estrangulada pelo magnata Gatō, que controla o mar e a carga; o povo constrói uma ponte para o continente",
+      "changes": []
+    },
     "world/locations/loc_pais_do_fogo.json": {
       "id": "loc_pais_do_fogo",
       "canon_ref": "place_pais_do_fogo_konohagakure",
@@ -235,6 +385,16 @@
       "parent": null,
       "fauna_band": null,
       "state": "Floresta densa e clima temperado; o país mais rico e populoso do continente, com o Daimyo vaidoso que contrata Konoha para tudo",
+      "changes": []
+    },
+    "world/locations/loc_pais_do_raio.json": {
+      "id": "loc_pais_do_raio",
+      "canon_ref": "place_pais_do_raio_kumogakure",
+      "name": "País do Raio",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "Montanhas altíssimas e clima elétrico; a potência mais militarista das cinco",
       "changes": []
     },
     "world/locations/loc_pais_do_som.json": {

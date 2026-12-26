@@ -4,7 +4,7 @@ e a mesa segue igual. Cada função diz a chave que a liga.
 - ``rules/world.json#local_time`` e ``locations[].time_ratio``: o lugar onde o tempo corre mais rápido (T-014);
 - ``rules/world.json#clocked_places``: o lugar com relógio que o tick enche (T-010);
 - ``rules/world.json#daily_tables``: o fundo gerado por tabela a cada dia (T-011), em ``world/board.json``;
-- ``rules/world.json#recurring``: o agendado que volta com intervalo sorteado (T-012);
+- ``rules/world.json#recurring``: o agendado que volta com intervalo sorteado (T-012), e só no posto do PC com ``while_pc`` {path, in};
 - ``rules/social.json#public_reach``: o portador ``_public`` com a faixa de alcance (T-003);
 - ``rules/economy.json#extra_currencies``: a segunda carteira em ``money.<chave>`` (T-023);
 - ``rules/progression.json#levels`` e ``rules/attributes.json#ceiling``: nível, pontos e o teto do atributo (T-024);
@@ -17,6 +17,7 @@ refazer o apply não rerrola, e quem audita refaz pela semente.
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import math
@@ -326,7 +327,11 @@ def recurring(c: Campaign, ws: dict, start_abs: int, end_abs: int, report: list)
     até passar do dia do turno; o que vence o tick dispara como todo agendado."""
     rules = world_rules(c).get("recurring") or []
     sched = ws.setdefault("scheduled", [])
+    pcs = [ch for ch in c.characters().values() if isinstance(ch, dict) and ch.get("kind") == "pc"]
+    field = lambda ch, path: functools.reduce(lambda d, k: d.get(k) if isinstance(d, dict) else None, path.split("."), ch)
     for rule in rules:
+        if (w := rule.get("while_pc")) and not any(str(field(ch, w["path"])) in w["in"] for ch in pcs):
+            continue  # a regra do posto do PC: o PC promovido sai dela, e o agendado que já existe segue
         mine = sorted((s for s in sched if s.get("recurring") == rule["id"]), key=lambda s: int(s.get("day", 0)))
         if not mine:
             base = start_abs  # o primeiro conta do dia em que a regra começou a valer na mesa

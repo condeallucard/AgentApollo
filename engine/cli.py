@@ -512,7 +512,7 @@ def cmd_cast(args) -> int:
     from . import magic
 
     c = Campaign.open(args.campaign)
-    kw = dict(chant=args.chant, silent=args.silent, release=args.release, metodo=args.metodo, power=args.power)
+    kw = dict(chant=args.chant, silent=args.silent, release=args.release, metodo=args.metodo, power=args.power, ambiente=args.ambiente)
     if args.escala or args.mana is not None:  # falar a magia: o engine escolhe rank e sobrecarga (rules/magic.json#speaking)
         if args.overcharge is not None:
             raise EngineError("BAD_ARGS", "com --escala ou --mana o engine escolhe a sobrecarga: tire --overcharge")
@@ -679,7 +679,11 @@ def cmd_troop(args) -> int:
 
 def cmd_train(args) -> int:
     c = Campaign.open(args.campaign)
-    res = checks.run_train(c, args.actor, args.art, args.weeks, turn=args.turn, tutor=args.tutor)
+    if args.jutsu:
+        res = checks.run_learn(c, args.actor, args.art, args.weeks, args.jutsu, turn=args.turn, tutor=args.tutor, fonte=args.fonte,
+                               clones=args.clones or 0)
+    else:
+        res = checks.run_train(c, args.actor, args.art, args.weeks, turn=args.turn, tutor=args.tutor)
     return _out(args, True, res, res["line"])
 
 
@@ -1231,6 +1235,7 @@ def build_parser() -> argparse.ArgumentParser:
                                     "registro e, literal, à narração (VERSE_NOT_NARRATED)")
     sp.add_argument("--silent", action="store_true", help="conjuração silenciosa (exige abilities.silent_casting)")
     sp.add_argument("--release", choices=["contida", "inicial", "total"], help="poder herdado no estágio de liberação (SM XI-5)")
+    sp.add_argument("--ambiente", choices=["favoravel", "hostil"], help="o lugar ajuda ou atrapalha o jutsu de natureza (rules/magic.json#environment)")
     sp.add_argument("--power", help="qual poder herdado se usa: obrigatório na heranca com mais de um poder (HERITAGE_AMBIGUOUS); "
                                     "vai ao registro (heritage_power), dá a 🎨 e cobra o nome na boca no canto nome ou no gesto "
                                     "que diz o nome (POWER_NAME_UNSAID)")
@@ -1348,6 +1353,9 @@ def build_parser() -> argparse.ArgumentParser:
                     help="semanas, ou dias no universo de treino por dia (rules/progression.json#training_clock.unit_days)")
     sp.add_argument("--turn", required=True, help="turno proposto: anexa as rolagens e o set de training.<arte>.clock")
     sp.add_argument("--tutor", help="quem ensina nessas semanas (rank maior na arte): folga ×2 (rules/progression.json#multipliers.tutor)")
+    sp.add_argument("--jutsu", help="aprender o jutsu de outro (id ou nome do cânone): sucessos pela tabela (rules/progression.json#training_clock.daily.learn)")
+    sp.add_argument("--fonte", help="com --jutsu e sem tutor: pergaminho ou demonstracao (TM-27)")
+    sp.add_argument("--clones", type=int, help="com --jutsu: clones da Kage Bunshin treinando junto (um teste a mais por clone)")
 
     sp = add("domain", cmd_domain, "ficha de domínio: saldo da estação, PIB, sentimento (SM §30); --season fecha a estação")
     sp.add_argument("campaign")

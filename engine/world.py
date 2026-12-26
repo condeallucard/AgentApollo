@@ -1276,6 +1276,99 @@ def _no_successor(c: Campaign, fid: str, fac: dict, where: str = "") -> str | No
             f"ou grava no relógio cheio successor com o porquê de ela parar")
 
 
+def era_floor(c: Campaign, rec: dict, absday: int) -> dict[str, int]:
+    """O piso de atributos do personagem canônico na data (leva 331 (N2b), decisão do autor de 2026-12-26: 'sobem aos poucos até a
+    era'): entre duas eras com ``piso_atributos``, a reta de uma à outra pelo dia; antes da primeira, nada; depois da última, ela."""
+    eras = sorted((e for e in rec.get("eras") or [] if e.get("piso_atributos")), key=lambda e: int(e.get("from_year", 0)))
+    t = absday / int(c.universe.calendar()["days_per_year"])
+    out: dict[str, int] = {}
+    for a, b in zip(eras, eras[1:] + [None]):
+        y0 = int(a["from_year"])
+        if t < y0:
+            break
+        if b is None or t < int(b["from_year"]):
+            f = 0 if b is None else (t - y0) / (int(b["from_year"]) - y0)
+            return {k: int(v + ((b or {}).get("piso_atributos", {}).get(k, v) - v) * f) for k, v in a["piso_atributos"].items()}
+    return out
+
+
+def era_rise(c: Campaign, end_abs: int, report: list[str]) -> None:
+    """O NPC canônico vivo sobe sozinho até o piso da era (o PC é o único que desvia: canon_era false na ficha, posto pelo
+    World quando o PC muda a trajetória, tira a ficha da reta). Só sobe, nunca desce."""
+    for cid, ch in c.characters().items():
+        rec = c.universe.canon_get(str(ch.get("canon_ref") or "")) if isinstance(ch, dict) else None
+        if not rec or ch.get("kind") == "pc" or ch.get("status") == "dead" or ch.get("canon_era") is False:
+            continue
+        attrs = ((ch.get("stats") or {}).get("attributes")) or {}
+        up = {k: v for k, v in era_floor(c, rec, end_abs).items() if k in attrs and int(attrs[k] or 0) < v}
+        if up:
+            new = c.load_copy(c.character_path(cid))
+            new["stats"]["attributes"].update(up)
+            from .validate import ac_derived, hp_max
+            st = new["stats"]
+            if isinstance(st.get("hp"), dict):  # o PV e a CA acompanham o corpo novo (SM §6)
+                top = max(hp_max(c, new)[:2])
+                st["hp"]["current"] = min(top, int(st["hp"].get("current", 0)) + max(0, top - int(st["hp"].get("max", 0))))
+                st["hp"]["max"] = top
+            if isinstance(st.get("ac"), int):
+                st["ac"] = max(st["ac"], ac_derived(c.universe, new)[0])
+            c.stage(c.character_path(cid), new)
+            report.append(f"📈 {(ch.get('profile') or {}).get('name') or cid} sobe com a obra ({rec['id']}): "
+                          + ", ".join(f"{k} {attrs[k]}→{v}" for k, v in up.items()) + " (o piso da era; canon_era false se o PC o desviou)")
+
+
+def routine_close(c: Campaign, start_abs: int, end_abs: int, report: list[str]) -> None:
+    """O treino de rotina do NPC no universo de treino por dia (leva 331 (N2b), decisão do autor de 2026-12-26; P-08): cada dia
+    fora de cena é um teste da arte com dado semeado, e o marco se gasta sozinho: o menor no atributo da arte até
+    minor_attribute_max, o médio no domínio até medium_domain_max. O PC treina pelo engine train; acima do teto, marco."""
+    from .opt_in import seeded
+
+    u = c.universe
+    tc = u.rules("progression")["training_clock"]
+    daily = tc.get("daily")
+    if not daily:
+        return
+    for cid, ch in c.characters().items():
+        if not isinstance(ch, dict) or ch.get("kind") == "pc" or ch.get("status") == "dead":
+            continue
+        new, said = None, []
+        for art, t in (ch.get("training") or {}).items():
+            if not isinstance(t, dict) or not t.get("routine"):
+                continue
+            days = [d for d in range(start_abs, end_abs) if d > int(t.get("routine_day", start_abs - 1))]
+            if not days:
+                continue
+            new = new or c.load_copy(c.character_path(cid))
+            rng = seeded(c.meta.get("id"), "rotina", cid, art, days[0], days[-1])
+            mod = R.training_mod(u, new, art)[0]
+            clock = R.training_advance(u, t.get("clock") or {}, [rng(20) for _ in days], mod)
+            attrs, ab = new["stats"]["attributes"], new.setdefault("abilities", {})
+            attr = max(tc["attributes"].get(art, tc["attributes"]["default"]), key=lambda a: int(attrs.get(a, 0) or 0))
+            gained = []
+            while clock.get("pendentes") and int(attrs.get(attr, 0) or 0) < int(daily["minor_attribute_max"]):
+                attrs[attr] = int(attrs.get(attr, 0) or 0) + 1
+                clock["pendentes"] -= 1
+                gained.append(f"{attr} {attrs[attr]}")
+            disc = ab.setdefault("disciplines", {}) if art != "espada" else None
+            while clock.get("medios") and disc is not None and u.rank_index(disc.get(art)) < u.rank_index(daily["medium_domain_max"]):
+                disc[art] = u.ranks[u.rank_index(disc.get(art)) + 1] if disc.get(art) else u.ranks[0]
+                clock["medios"] -= 1
+                gained.append(f"{art} {disc[art]}")
+            new["training"][art] = {**t, "clock": clock, "routine_day": days[-1]}
+            said.append(f"{art} {len(days)} dia(s)" + (f": {', '.join(gained)}" if gained else ""))
+        if new:
+            from .validate import ac_derived, hp_max
+            st = new["stats"]
+            if isinstance(st.get("hp"), dict):  # o PV e a CA acompanham o corpo novo (SM §6)
+                top = max(hp_max(c, new)[:2])
+                st["hp"]["current"] = min(top, int(st["hp"].get("current", 0)) + max(0, top - int(st["hp"].get("max", 0))))
+                st["hp"]["max"] = top
+            if isinstance(st.get("ac"), int):
+                st["ac"] = max(st["ac"], ac_derived(u, new)[0])
+            c.stage(c.character_path(cid), new)
+            report.append(f"🏋️ {(ch.get('profile') or {}).get('name') or cid} treinou fora de cena (rotina, dado semeado): {'; '.join(said)}")
+
+
 def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> dict:
     """Prepara (stage) as mudanças do tick e devolve eventos, conhecimento e relatório."""
     events: list[dict] = []
@@ -1442,6 +1535,9 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
             pending.append(f"Período novo em {dom.get('id')} ({pace['close_name']}): fechar o que terminou "
                            f"(`domain <c> {dom.get('id')} --season --turn T…` + evento de domínio + relatórios das pastas)")
     pending += canon_queue_due(c, end_abs)
+    if end_abs > start_abs:
+        routine_close(c, start_abs, end_abs, report)
+        era_rise(c, end_abs, report)
     from .gifts import night_line
     if end_abs > start_abs and (pair := night_line(c, end_abs)):
         report.append(pair)
