@@ -9,10 +9,9 @@ Modo JOGO. Protocolo completo: `gm/character_creation.md`.
 
 1. **Criar a pasta da campanha**
    ```bash
-   python3 -m engine new <id> --preset mundo_pleno_v7 --pc pc_<nome> --title "<título>"
+   python3 -m engine new <id> --universe <u> --preset <entrada> --pc pc_<nome> --title "<título>"
    ```
-   Sem Python: copie `campaigns/_template/` para `campaigns/<id>/` e ajuste
-   `campaign.json` (`id`, `title`, `player_character`, `config` do preset).
+   O preset é o ponto de entrada (a recusa lista os). Sem Python: copie `campaigns/_template/` e ajuste o `campaign.json`.
 
 2. **Criação passo a passo, com proposta** (autor, 2026-11-01; SM XI-2).
    - O jogador declara o conceito em uma mensagem; se não declarou, peça-o
@@ -32,7 +31,7 @@ Modo JOGO. Protocolo completo: `gm/character_creation.md`.
 
 3. **A criação em etapas** (`gm/character_creation.md` §5): três turnos
    `creation.*` pelo `turn add`, uma ficha por lote, até 32 KB cada:
-   `creation.setup` (PC, patrono, `config` com o bloco ⚙️ CONFIG completo,
+   `creation.setup` (PC, patrono, `config` com o ⚙️ CONFIG completo e `pc_no_lugar_de`,
    antecedente obrigatório para Reencarnado), `creation.npc` (elenco,
    conhecimento, agent states), `creation.world` (locais, facções **com
    soberania**, 3–5 fios, mapa político em camadas, quests na faixa do rank, memória

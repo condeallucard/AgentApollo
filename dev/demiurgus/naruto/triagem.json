@@ -33,7 +33,8 @@
         "teste": "campanha nova no Naruto agenda os eventos da fila depois da data de início; no MT, nada",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
       },
-      "feito": "leva D (2026-11-28): canon/history/fila.json (16 eventos com ano e ordem: a cronologia não dá o dia, só a guerra tem data, DB4) e engine/world.py#canon_queue_due: no regime sincronizado o tick lembra o World do próximo evento do ano que ainda não está na agenda (scheduled.canon_queue); quem agenda dá o dia e o porquê; chega como notícia, nunca como menu ou chamado; o resto (acontecer sem o PC) é a agenda de sempre; no MT, nada; AgentApollo 3eb69077; AgentApollo-Dev 162f9af"
+      "feito": "leva D (2026-11-28): canon/history/fila.json (16 eventos com ano e ordem: a cronologia não dá o dia, só a guerra tem data, DB4) e engine/world.py#canon_queue_due: no regime sincronizado o tick lembra o World do próximo evento do ano que ainda não está na agenda (scheduled.canon_queue); quem agenda dá o dia e o porquê; chega como notícia, nunca como menu ou chamado; o resto (acontecer sem o PC) é a agenda de sempre; no MT, nada; AgentApollo 3eb69077; AgentApollo-Dev 162f9af",
+      "leva_329": "autor 26/12 (campanha em Konoha, PC no lugar do Naruto; pop-up: 'Outra criança, com a Kyūbi', 'Formação dos times', 'o recomendado, mas isso é coisa do mestre', 'consertasse em geral'): o interval da fila dá o dia no tick; requires aponta o evento cuja causa caiu; com config.pc_no_lugar_de, o evento do protagonist é do PC (cena, missão ou convocação, pode ir ao menu), a exceção ao 'nunca como chamado'; o resultado sem o PC é do Mestre (o plausível pelos NPCs e pelo dado)"
     },
     {
       "id": "T-002",

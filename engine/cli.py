@@ -999,6 +999,10 @@ def cmd_canon(args) -> int:
              f"nada daqui é lei, rank, física ou número de {host} (o mundo de {host} não entende o que vem de fora)"} \
         if host and u.id != host else None
     mark = f"🌐 OUTRO MUNDO ({u.id}) — só leitura, nunca lei de {host}\n" if other else ""
+    from .validate import pc_took
+    took = [] if other or not args.campaign else pc_took(Campaign.open(args.campaign))
+    gone = lambda rid: (f" · 👤 o PC ocupa o lugar dele nesta mesa (config.pc_no_lugar_de): não existe no mundo, e o que ele "
+                        f"faria na obra é do PC") if rid in took else ""
     if args.action == "get":
         rec = u.canon_get(args.id)
         if rec is None:
@@ -1012,13 +1016,14 @@ def cmd_canon(args) -> int:
         clean["obra_original"] = [notes[d] for d in rec.get("obra_notes", []) if d in notes]
         if other:
             clean["other_world"] = other
-        return _out(args, True, clean, mark + json.dumps(clean, ensure_ascii=False, indent=2))
+        return _out(args, True, clean, mark + (gone(args.id).lstrip(" ·") + "\n" if gone(args.id) else "")
+                    + json.dumps(clean, ensure_ascii=False, indent=2))
     if args.action == "search":
         if not args.id:
             raise EngineError("BAD_ARGS", "canon search <palavra>")
         hits = canon_mod.search(u, args.id)
         text = "\n".join([f"🔎 {len(hits)} registro(s) com '{args.id}' (depois: canon get <id>):"]
-                         + [f"- {h['id']} · {h['type']} · {h['name']}" for h in hits])
+                         + [f"- {h['id']} · {h['type']} · {h['name']}{gone(h['id'])}" for h in hits])
         return _out(args, True, {"hits": hits, **({"other_world": other} if other else {})}, mark + text)
     if other:
         raise EngineError("CANON_OTHER_WORLD_READ_ONLY", f"da mesa de {host}, o cânone de {u.id} só se lê (get, search)")
@@ -1105,7 +1110,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("new", cmd_new, "criar campanha")
     sp.add_argument("id")
     sp.add_argument("--universe", default="mushoku_tensei")
-    sp.add_argument("--preset", default="mundo_pleno_v7")
+    sp.add_argument("--preset", default="", help="o ponto de entrada (preset do universo); sem ele, o 1º do universo")
     sp.add_argument("--title")
     sp.add_argument("--pc", default="pc_jogador", help="id do personagem do jogador (criado no 1º turno)")
 

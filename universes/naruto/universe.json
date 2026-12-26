@@ -59,7 +59,9 @@
   "canon_dir": "canon",
   "adaptation_dir": "adaptation",
   "templates_dir": "templates",
-  "presets": {},
+  "presets": {
+    "konoha_formacao_dos_times": "adaptation/presets/konoha_formacao_dos_times.json"
+  },
   "authority": "Hierarquia de fontes: 1) project = os arquivos do autor em source/ (o Naruto RPG; vencem sempre); 2) obra = a obra original e os databooks (DB1–DB4, FB1), que só somam onde o projeto não fala; 3) rpg_interpretation = lacuna preenchida, adaptada à física do mundo. O engine daqui vence: o que de lá contradiz o engine saiu (triagem.json).",
   "source_siglas": {
     "project": [

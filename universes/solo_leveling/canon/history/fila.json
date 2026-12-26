@@ -50,7 +50,8 @@
    ],
    "confidence": "project",
    "resolvido_pelo_jinwoo": true,
-   "oracle": "o desfecho sai do engine coalition (rules/coalition.json#queue: quem o Go Gunhee juntou nos 30 dias antes, a força e as baixas), sem oráculo; com o PC na raide, joga-se na mesa (T-040)"
+   "oracle": "o desfecho sai do engine coalition (rules/coalition.json#queue: quem o Go Gunhee juntou nos 30 dias antes, a força e as baixas), sem oráculo; com o PC na raide, joga-se na mesa (T-040)",
+   "protagonist": "char_sung_jinwoo"
   },
   {
    "id": "fila_02_sinal_de_rakan",
@@ -131,7 +132,8 @@
    ],
    "confidence": "project",
    "resolvido_pelo_jinwoo": true,
-   "oracle": "o desfecho sai do oráculo com a probabilidade fixada antes pelo poder dos presentes (rank e faixa de quem está lá; AGENTS §8); o PC pode entrar e mudar (T-040)"
+   "oracle": "o desfecho sai do oráculo com a probabilidade fixada antes pelo poder dos presentes (rank e faixa de quem está lá; AGENTS §8); o PC pode entrar e mudar (T-040)",
+   "protagonist": "char_sung_jinwoo"
   },
   {
    "id": "fila_04_morte_de_christopher_reed",
@@ -181,7 +183,8 @@
    ],
    "confidence": "project",
    "resolvido_pelo_jinwoo": true,
-   "oracle": "o desfecho sai do oráculo com a probabilidade fixada antes pelo poder dos presentes (rank e faixa de quem está lá; AGENTS §8); o PC pode entrar e mudar (T-040)"
+   "oracle": "o desfecho sai do oráculo com a probabilidade fixada antes pelo poder dos presentes (rank e faixa de quem está lá; AGENTS §8); o PC pode entrar e mudar (T-040)",
+   "protagonist": "char_sung_jinwoo"
   },
   {
    "id": "fila_06_antares",
@@ -208,7 +211,8 @@
    ],
    "confidence": "project",
    "resolvido_pelo_jinwoo": true,
-   "oracle": "o desfecho sai do oráculo com a probabilidade fixada antes pelo poder dos presentes (rank e faixa de quem está lá; AGENTS §8); o PC pode entrar e mudar (T-040)"
+   "oracle": "o desfecho sai do oráculo com a probabilidade fixada antes pelo poder dos presentes (rank e faixa de quem está lá; AGENTS §8); o PC pode entrar e mudar (T-040)",
+   "protagonist": "char_sung_jinwoo"
   }
  ]
 }

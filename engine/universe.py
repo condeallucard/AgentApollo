@@ -189,7 +189,8 @@ class Universe:
     def preset(self, name: str) -> dict:
         rel = self.manifest.get("presets", {}).get(name)
         if not rel:
-            raise EngineError("PRESET_NOT_FOUND", f"preset não encontrado: {name}")
+            raise EngineError("PRESET_NOT_FOUND", f"preset não encontrado em {self.id}: {name} (os do universo: "
+                                                  f"{', '.join(self.manifest.get('presets') or {}) or 'nenhum: engine new sem --preset'})")
         return load_json(self.root / rel)
 
 

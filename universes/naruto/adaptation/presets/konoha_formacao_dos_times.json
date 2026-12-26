@@ -1,0 +1,271 @@
+{
+  "id": "konoha_formacao_dos_times",
+  "name": "Naruto — Konoha, formação dos times (ano 0)",
+  "source": [
+    "canon/history/entry_points.json (a entrada da Parte I)",
+    "canon/history/fila.json (fila_01)",
+    "canon/organizations/clocks.json (N-CRON §RELÓGIOS QUE CORREM SOZINHOS) e organizations.json (AGENDA); cadências da leva 329, provisional"
+  ],
+  "description": "O ponto de entrada da Parte I: o dia em que os times de genin são designados em Konoha, fim da primavera do ano 0 (o calendário escolar: a formatura no fim de março, estimativa; o Exame em 1º de julho é da obra). O mundo já nasce com a vila, Suna, Oto, a Raiz e a Akatsuki com relógio; a fila do cânone conta deste dia.",
+  "start_date": {
+    "year": 0,
+    "season": "primavera",
+    "day": 10,
+    "minute": 480
+  },
+  "default_config": {
+    "origin": "native",
+    "background": null,
+    "starting_power": "definido_na_criacao",
+    "travel": "canonico",
+    "patron": null,
+    "supreme_gifts": [],
+    "blessings": [],
+    "heritage": "off",
+    "pace": "acelerado_total",
+    "world_pace": "realista",
+    "difficulty": "narrativa",
+    "content": {
+      "themes": {
+        "violence": "present",
+        "tragedy": "present"
+      }
+    },
+    "language": "pt-BR",
+    "offline_time": "none",
+    "npc_initiative_every_turns": 3,
+    "canon_regime": "sincronizado"
+  },
+  "seed": {
+    "entities/factions/fac_akatsuki.json": {
+      "id": "fac_akatsuki",
+      "canon_ref": "org_akatsuki",
+      "name": "Akatsuki",
+      "kind": "criminosa",
+      "sovereignty": {
+        "kind": "soberana",
+        "justification": "nove missing-nin de rank S sem vila, com fundos de mercenário"
+      },
+      "agenda": "Capturar as nove Bestas com Cauda, da mais fraca para a mais forte, e reconstituir o Juubi; agora, ainda juntando informação e fundos",
+      "resources": [
+        "nove membros em duplas",
+        "os anéis de selagem",
+        "o Gedō Mazō"
+      ],
+      "members": [],
+      "base": "loc_amegakure",
+      "clocks": [
+        {
+          "id": "clk_rede",
+          "name": "A rede antes da coleta",
+          "segments": 8,
+          "filled": 0,
+          "cadence_days": 110,
+          "next_tick_day": 119,
+          "on_complete": "A coleta das Bestas com Cauda começa (fila_07)"
+        }
+      ],
+      "jurisdiction": {
+        "lei_em": [
+          "loc_amegakure"
+        ],
+        "meios_fora": "fora da Chuva, nenhuma lei: força, recompensas e medo"
+      }
+    },
+    "entities/factions/fac_konoha.json": {
+      "id": "fac_konoha",
+      "canon_ref": "place_pais_do_fogo_konohagakure",
+      "name": "Konohagakure (o Hokage e o conselho)",
+      "kind": "vila_oculta",
+      "sovereignty": {
+        "kind": "vassala",
+        "of": "loc_pais_do_fogo",
+        "note": "a vila serve o Daimyo do Fogo por contrato: missões e defesa pela verba"
+      },
+      "agenda": "Manter a vila forte e o contrato com o Daimyo; formar a nova geração; sediar o Exame Chūnin do verão com as vilas convidadas",
+      "resources": [
+        "o Terceiro Hokage, Hiruzen Sarutobi, e os anciãos Homura e Koharu",
+        "a ANBU, que responde direto ao Hokage",
+        "a mesa de missões e a verba do Daimyo"
+      ],
+      "members": [],
+      "base": "loc_konoha",
+      "clocks": [],
+      "jurisdiction": {
+        "lei_em": [
+          "loc_konoha"
+        ],
+        "meios_fora": "missões e tratados; fora do País do Fogo, só o que o contrato e a diplomacia deixam"
+      }
+    },
+    "entities/factions/fac_otogakure.json": {
+      "id": "fac_otogakure",
+      "canon_ref": "org_otogakure_orochimaru",
+      "name": "Otogakure (Orochimaru)",
+      "kind": "criminosa",
+      "sovereignty": {
+        "kind": "soberana",
+        "justification": "rede de bases sem Daimyo nem legitimidade, que não quer ter"
+      },
+      "agenda": "Aprender todos os jutsu do mundo; o Sharingan; e, neste verão, derrubar Konoha com a ajuda de Suna",
+      "resources": [
+        "bases subterrâneas e laboratórios",
+        "Kabuto",
+        "os Quatro do Som"
+      ],
+      "members": [],
+      "base": "loc_pais_do_som",
+      "clocks": [
+        {
+          "id": "clk_invasao",
+          "name": "A invasão de Konoha com Suna",
+          "segments": 6,
+          "filled": 0,
+          "cadence_days": 20,
+          "next_tick_day": 29,
+          "on_complete": "Oto e Suna estão prontas para atacar Konoha na final do Exame Chūnin (fila_04)"
+        }
+      ],
+      "jurisdiction": {
+        "lei_em": [
+          "loc_pais_do_som"
+        ],
+        "meios_fora": "infiltração, o Selo Amaldiçoado e alianças compradas"
+      }
+    },
+    "entities/factions/fac_raiz.json": {
+      "id": "fac_raiz",
+      "canon_ref": "org_raiz_ne_a_organizacao_de_danzo",
+      "name": "Raiz (a ANBU de Danzō)",
+      "kind": "oculta",
+      "sovereignty": {
+        "kind": "subordinada",
+        "of": "loc_konoha",
+        "note": "oficialmente dissolvida, ativa e crescendo dentro da vila"
+      },
+      "agenda": "Danzō quer ser Hokage e eliminar ameaças internas antes que existam, acumulando poder em silêncio",
+      "resources": [
+        "agentes recolhidos crianças, com a língua selada",
+        "dossiês"
+      ],
+      "members": [],
+      "base": "loc_konoha",
+      "clocks": [
+        {
+          "id": "clk_poder_silencioso",
+          "name": "Poder silencioso de Danzō",
+          "segments": 8,
+          "filled": 0,
+          "cadence_days": 15,
+          "next_tick_day": 24,
+          "on_complete": "Danzō tem dossiês e agentes para pedir ao conselho o que quiser: um posto, uma missão, uma cabeça"
+        }
+      ]
+    },
+    "entities/factions/fac_sunagakure.json": {
+      "id": "fac_sunagakure",
+      "canon_ref": "place_pais_do_vento_sunagakure",
+      "name": "Sunagakure",
+      "kind": "vila_oculta",
+      "sovereignty": {
+        "kind": "vassala",
+        "of": "loc_pais_do_vento",
+        "note": "a vila do Daimyo do Vento, que corta a verba dela"
+      },
+      "agenda": "Sobreviver à asfixia da verba do Daimyo do Vento, que leva as missões para Konoha",
+      "resources": [
+        "Gaara, o jinchūriki do Shukaku",
+        "marionetistas e conselho de anciãos"
+      ],
+      "members": [],
+      "base": "loc_suna",
+      "clocks": [
+        {
+          "id": "clk_asfixia",
+          "name": "Asfixia orçamentária do Daimyo do Vento",
+          "segments": 6,
+          "filled": 0,
+          "cadence_days": 20,
+          "next_tick_day": 29,
+          "on_complete": "Suna aceita o pacto de Orochimaru para invadir Konoha, sem saber que o Kazekage já está morto"
+        }
+      ],
+      "jurisdiction": {
+        "lei_em": [
+          "loc_suna"
+        ],
+        "meios_fora": "missões e tratados"
+      }
+    },
+    "world/locations/loc_amegakure.json": {
+      "id": "loc_amegakure",
+      "canon_ref": "place_paises_e_vilas_menores",
+      "name": "Amegakure",
+      "kind": "vila_oculta",
+      "parent": "loc_pais_da_chuva",
+      "fauna_band": null,
+      "state": "Cidade de torres de metal e canos, industrial e cinzenta, fechada a estrangeiros; quem manda nela é segredo",
+      "changes": []
+    },
+    "world/locations/loc_konoha.json": {
+      "id": "loc_konoha",
+      "canon_ref": "place_pais_do_fogo_konohagakure",
+      "name": "Konohagakure",
+      "kind": "vila_oculta",
+      "parent": "loc_pais_do_fogo",
+      "fauna_band": null,
+      "state": "A Vila Oculta da Folha no fim da primavera do ano 0: a Academia acaba de formar a turma, os times de genin estão sendo designados e a vila se prepara para sediar o Exame Chūnin do verão",
+      "changes": []
+    },
+    "world/locations/loc_pais_da_chuva.json": {
+      "id": "loc_pais_da_chuva",
+      "canon_ref": "place_paises_e_vilas_menores",
+      "name": "País da Chuva",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "Território-tampão entre as três grandes, onde sempre chove; campo de batalha das três guerras",
+      "changes": []
+    },
+    "world/locations/loc_pais_do_fogo.json": {
+      "id": "loc_pais_do_fogo",
+      "canon_ref": "place_pais_do_fogo_konohagakure",
+      "name": "País do Fogo",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "Floresta densa e clima temperado; o país mais rico e populoso do continente, com o Daimyo vaidoso que contrata Konoha para tudo",
+      "changes": []
+    },
+    "world/locations/loc_pais_do_som.json": {
+      "id": "loc_pais_do_som",
+      "canon_ref": "place_paises_e_vilas_menores",
+      "name": "País do Som (dos Campos de Arroz)",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "País pequeno onde Orochimaru montou a rede de bases de Otogakure",
+      "changes": []
+    },
+    "world/locations/loc_pais_do_vento.json": {
+      "id": "loc_pais_do_vento",
+      "canon_ref": "place_pais_do_vento_sunagakure",
+      "name": "País do Vento",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "Deserto absoluto, tempestades de areia e calor letal nas pontas do dia",
+      "changes": []
+    },
+    "world/locations/loc_suna.json": {
+      "id": "loc_suna",
+      "canon_ref": "place_pais_do_vento_sunagakure",
+      "name": "Sunagakure",
+      "kind": "vila_oculta",
+      "parent": "loc_pais_do_vento",
+      "fauna_band": null,
+      "state": "A Vila Oculta da Areia, escondida entre rochas e acessível por uma fenda estreita; o Daimyo do Vento corta a verba e leva as missões para Konoha",
+      "changes": []
+    }
+  }
+}

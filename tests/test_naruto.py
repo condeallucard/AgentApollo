@@ -103,7 +103,7 @@ class InstitutionsTest(unittest.TestCase):
         self.assertGreater(uchiha, hyuga)
 
     def test_queue_is_ordered_and_dated_by_year_only(self):
-        """T-001: a fila tem ano e ordem; o dia não está no cânone, e o World o dá ao agendar."""
+        """T-001: a fila tem ano e ordem; o dia sai do interval no tick (leva 329), nunca de um day fixo no cânone."""
         recs = sorted((r for r in Universe("naruto", REPO / "universes").canon().values() if r.get("type") == "queue_event"),
                       key=lambda r: r["order"])
         self.assertEqual([r["year"] for r in recs], sorted(r["year"] for r in recs))
@@ -351,3 +351,31 @@ class NarutoDailyTrainingTest(NarutoSheetCase):
         self.assert_refused("TRAINING_CEILING", self.c, **self.spend("abilities.disciplines.katon", "B", "treino_medio:katon", "medios", "set"))
         self.play(self.c, **self.spend("stats.attributes.CHAKRA", 1, "treino_medio:katon:tutor:o jōnin do clã", "medios"))
         self.assertEqual(Campaign.open("sonda").character("pc_shin")["stats"]["attributes"]["CHAKRA"], 16)
+
+
+class KonohaEntryTest(SandboxCase):
+    """Leva 329 (auditoria de raso para a campanha de Konoha, PC no lugar do Naruto): sem preset do Naruto, o engine new
+    usava o do MT (PRESET_NOT_FOUND) ou nascia no ano 450 do _template, com a fila inteira vencida e o mundo vazio."""
+
+    with_campaign = False
+
+    def test_konoha_is_born_in_the_year_zero_with_its_world(self):
+        new_campaign("konoha", universe="naruto", pc="pc_shin")
+        c = Campaign.open("konoha")
+        self.assertEqual((c.meta["preset"], c.clock["year"]), ("konoha_formacao_dos_times", 0))
+        self.assertTrue({"fac_akatsuki", "fac_otogakure", "fac_raiz", "fac_sunagakure"} <= set(c.factions()))
+        self.assertIsNotNone(c.location("loc_konoha"))
+        self.assertEqual([e for e in validate_campaign(c).errors], [])
+
+    def test_the_queue_gives_the_day_and_the_naruto_events_are_the_pcs(self):
+        from engine.world import canon_queue_due
+        new_campaign("konoha", universe="naruto", pc="pc_shin")
+        meta = self.root / "campaigns" / "konoha" / "campaign.json"
+        data = json.loads(meta.read_text(encoding="utf-8"))
+        data["config"]["pc_no_lugar_de"] = "char_uzumaki_naruto"
+        meta.write_text(json.dumps(data), encoding="utf-8")
+        c = Campaign.open("konoha")
+        line = canon_queue_due(c, c.today())[0]
+        self.assertIn(f"no dia {c.today()}", line)
+        self.assertIn("é evento do PC", line)
+        self.assertNotIn("chega como notícia", line)

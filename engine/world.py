@@ -1263,6 +1263,19 @@ def quest_deadline(quest: dict, day: int) -> str | None:
     return quest.get("on_fail" if accepted else "on_ignore") or "decidir a consequência pelo estado da quest"
 
 
+def _no_successor(c: Campaign, fid: str, fac: dict, where: str = "") -> str | None:
+    """A facção cujo relógio encheu e não ganhou outro parava para sempre (auditoria da leva 329: as Companhias do don e a
+    baronia do dante, cheias e mudas): o tick cobra o próximo passo até o World dá-lo ou dizer por que ela para (successor).
+    A casa que o PC lidera fica de fora: o passo dela é do jogador."""
+    clocks = [k for k in fac.get("clocks") or [] if k]
+    if not clocks or fac.get("leader") == c.meta.get("player_character") or any(k.get("status") != "complete" for k in clocks) \
+            or any(k.get("successor") for k in clocks):
+        return None
+    return (f"⏰ {fac.get('name', fid)} ({fid}): relógio cheio sem sucessor, a facção parou. O World dá o próximo passo pela "
+            f"agenda dela (um relógio novo com cadence_days e on_complete em {where or f'entities/factions/{fid}.json clocks'}) "
+            f"ou grava no relógio cheio successor com o porquê de ela parar")
+
+
 def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> dict:
     """Prepara (stage) as mudanças do tick e devolve eventos, conhecimento e relatório."""
     events: list[dict] = []
@@ -1298,6 +1311,8 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
                                f"(sem efeito além do que já se vê: um evento world que diga por quê, com --fulfills)")
         if changed:
             c.stage(f"entities/factions/{fid}.json", new)
+        if (line := _no_successor(c, fid, new)):
+            pending.append(line)
 
     # relógios dos poderes do mapa político (a ficha de poder: o on_complete é o "se ninguém impedir")
     pm = c.load_copy("world/political_map.json", {"powers": []})
@@ -1326,6 +1341,10 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
                            f"(sem efeito além do que já se vê: um evento world que diga por quê, com --fulfills)")
     if pchanged:
         c.stage("world/political_map.json", pm)
+    for p in pm.get("powers", []):
+        if not (c.faction(p.get("id") or "") or {}).get("clocks") and (line := _no_successor(c, p.get("id"), {"name": p.get("name"), "clocks": [p.get("clock") or {}]},
+                                                                         where=f"world/political_map powers[{p.get('id')}].clock")):
+            pending.append(line)
 
     # relógios de fios
     threads = c.load_copy("threads.json", {"threads": []})
@@ -1429,6 +1448,36 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
     return {"events": events, "knowledge": knowledge, "report": report, "pending": pending}
 
 
+def _queue_when(c: Campaign, ws: dict, r: dict) -> str:
+    """O dia do evento da fila pelo interval do cânone ({from: <id da fila>|marco, dias: N | "a–b"}): do dia em que o anterior
+    foi agendado, ou do marco (o dia em que a campanha nasceu, campaign.json#start_day). Sem interval legível, o World dá o dia."""
+    iv = r.get("interval") or {}
+    rows = {s.get("canon_queue"): s for s in ws.get("scheduled", []) or [] if s.get("canon_queue")}
+    gone = [q for q in [iv.get("from"), *(r.get("requires") or [])] if (rows.get(q) or {}).get("status") == "cancelled"]
+    if gone:  # o anterior caiu: a data e o próprio evento são decisão do World, com o porquê
+        return (f"só se ainda fizer sentido, porque depende de {', '.join(gone)}, que caiu: cancelled com o porquê, ou o que "
+                f"mudou no lugar dele, com dia e porquê ")
+    base = c.meta.get("start_day") if iv.get("from") == "marco" else (rows.get(iv.get("from")) or {}).get("day")
+    m = re.fullmatch(r"\s*(\d+)\s*(?:[–-]\s*(\d+))?\s*", str(iv.get("dias", "")))
+    if base is None or not m:
+        return "com dia e porquê "
+    lo, hi = int(m[1]), int(m[2] or m[1])
+    if lo == hi:
+        return f"no dia {int(base) + lo} ({iv['from']} + {lo} dias, rules do cânone: interval) "
+    return f"entre os dias {int(base) + lo} e {int(base) + hi} (roll --why 1d{hi - lo + 1}, somar {int(base) + lo - 1}) "
+
+
+def _queue_how(c: Campaign, r: dict) -> str:
+    """Como o evento chega: notícia, ou, quando o protagonista dele é a figura cujo lugar o PC ocupa
+    (config.pc_no_lugar_de), o evento é do PC."""
+    from .validate import pc_took
+    if r.get("protagonist") and r["protagonist"] in pc_took(c):
+        return (f"é evento do PC, no lugar de {r['protagonist']} (config.pc_no_lugar_de): o agendado leva o PC em event.actors e o "
+                f"local, e chega a ele como cena, missão ou convocação, que pode ir ao menu e ser recusada; sem a parte do PC, "
+                f"sai o plausível pelos NPCs e pelo dado, nunca o canônico de graça")
+    return "chega como notícia, nunca como menu ou chamado"
+
+
 def canon_queue_due(c: Campaign, day: int) -> list[str]:
     """Demiurgus T-001 e T-013: a fila datada do cânone (registros ``queue_event``) e os geradores do regime aberto
     (``generator``) do universo. O cânone dá o ano e a ordem, nunca o dia: o tick só lembra o World do que o ano já traz e
@@ -1447,8 +1496,8 @@ def canon_queue_due(c: Campaign, day: int) -> list[str]:
     nxt = [r for r in queue if r["id"] not in have and r.get("year", 0) <= year]
     if regime == "sincronizado" and nxt:
         r = nxt[0]
-        out.append(f"📜 fila do cânone, ano {r.get('year')}: {r['name']} ({r['id']}) ainda não está na agenda: o World a agenda com dia e "
-                   f"porquê (scheduled canon_queue: {r['id']}); chega como notícia, nunca como menu ou chamado; se o estado o tornou "
+        out.append(f"📜 fila do cânone, ano {r.get('year')}: {r['name']} ({r['id']}) ainda não está na agenda: o World a agenda "
+                   f"{_queue_when(c, ws, r)}(scheduled canon_queue: {r['id']}); {_queue_how(c, r)}; se o estado o tornou "
                    f"impossível, o agendado vai sem dia, com status cancelled e o porquê na description, e a fila anda")
     if regime == "aberto":
         clocks = {k.get("generator") for f in c.factions().values() for k in f.get("clocks", []) or []}

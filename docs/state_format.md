@@ -67,6 +67,12 @@
 }
 ```
 
+`start_day` é o dia absoluto em que a campanha nasceu (o marco da fila do cânone). `config.pc_no_lugar_de` (um id do
+cânone ou lista): a figura cujo lugar o PC ocupa (o PC no lugar do Naruto) não existe no mundo (`PC_TOOK_THE_PLACE`), o
+`canon get|search` da mesa a marca 👤 e o evento da fila com `protagonist` dela é do PC. O preset do universo
+(`engine new --preset`; sem ele, o 1º) pode trazer `seed`: `{"entities/factions/<id>.json": {…}, "world/locations/<id>.json":
+{…}}`, o mundo que o ponto de entrada já tem.
+
 `revision` sobe 1 a cada turno aplicado. `counters` guardam o próximo
 número livre de cada série. O agendado não tem contador: o `SCH` sai do maior
 id em `agent_state/world.json#scheduled` (o `schedule` que campanha antiga
@@ -212,7 +218,9 @@ e o `last_image`; o meta que traz `menu` o serve de novo.
 // {"cargo": "<id>"}}] (concessão sem cargo: TENURE_NO_OFFICE, #tenure). Na facção, "insumos" dá as cinco qualidades
 // (engine org; #organization_qualities); na ficha, "bingo": {rank, recompensa_copper, fonte} (rules/social.json#threat_registry);
 // na agenda, "canon_queue": <id da fila do cânone> (o evento que o estado tornou impossível vai sem dia, "status": "cancelled",
-// o porquê na description, e a fila anda) e, no relógio de facção, "generator": <id> (config.canon_regime)
+// o porquê na description, e a fila anda; o queue_event com interval {from: <id da fila>|marco, dias} recebe o dia no tick,
+// e requires lista o que precisa ter acontecido) e, no relógio de facção, "generator": <id> (config.canon_regime); o
+// relógio cheio sem outro ganha um novo ou "successor": "<por que a facção para>" (o tick cobra até lá)
 
 // world/genealogy.json — a Genealogia da Alma: quem o head nomeou (rules/combat.json#outside_powers.names)
 {"head": "pc_…", "named": [{"id": "npc_…", "name": "<o nome dado>", "by": "pc_…", "event": "E…", "bond": "pleno|ar"}],

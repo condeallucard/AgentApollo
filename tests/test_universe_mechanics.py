@@ -329,6 +329,72 @@ class WorldInstitutionsTest(UniverseMechanicsCase):
         ws.write_text(json.dumps(data), encoding="utf-8")
         self.assertIn("fila_b", canon_queue_due(self.reopen(), self.c.today() + 360 * 50)[0])
 
+    def _queue(self, **fields) -> None:
+        path = self.root / "universes" / "mundo_b" / "canon" / "fila.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for e in data["entries"]:
+            e.update(fields.get(e["id"], {}))
+        path.write_text(json.dumps(data), encoding="utf-8")
+        clear_cache()
+
+    def _schedule(self, *rows) -> None:
+        ws = self.root / "campaigns" / "teste" / "agent_state" / "world.json"
+        data = json.loads(ws.read_text(encoding="utf-8"))
+        data.setdefault("scheduled", []).extend(rows)
+        ws.write_text(json.dumps(data), encoding="utf-8")
+
+    def test_queue_interval_gives_the_day(self):
+        """Leva 329: a fila tinha só ano e ordem, e o Mestre inventava o dia de cada evento, um por dia virado; o interval do
+        cânone (do anterior ou do marco) dá o dia, e a faixa vira o dado."""
+        from engine.world import canon_queue_due
+        day = self.c.today()
+        self._queue(fila_b={"interval": {"from": "fila_a", "dias": 30}})
+        self._schedule({"id": "SCH9", "day": day, "canon_queue": "fila_a", "status": "pending"})
+        self.assertIn(f"no dia {day + 30}", canon_queue_due(self.reopen(), day + 360 * 50)[0])
+        self._queue(fila_b={"interval": {"from": "fila_a", "dias": "3–6"}})
+        self.assertIn(f"entre os dias {day + 3} e {day + 6} (roll --why 1d4", canon_queue_due(self.reopen(), day + 360 * 50)[0])
+
+    def test_queue_event_whose_cause_fell_says_so(self):
+        """Leva 329: o evento que dependia de outro (o Sasuke que não desertou) seguia na fila com o mesmo texto."""
+        from engine.world import canon_queue_due
+        self._queue(fila_b={"requires": ["fila_a"]})
+        self._schedule({"id": "SCH9", "canon_queue": "fila_a", "status": "cancelled", "description": "x"})
+        self.assertIn("depende de fila_a, que caiu", canon_queue_due(self.reopen(), self.c.today() + 360 * 50)[0])
+
+    def test_the_pc_in_the_place_of_the_protagonist(self):
+        """Leva 329 (o PC no lugar do Naruto): o evento do protagonista chegava ao PC como notícia do que ele mesmo devia
+        viver, e a figura podia nascer no mundo ao lado dele."""
+        from engine.validate import validate_campaign
+        from engine.world import canon_queue_due
+        self._queue(fila_a={"protagonist": "char_heroi"})
+        self.assertIn("chega como notícia", canon_queue_due(self.c, self.c.today() + 360 * 50)[0])
+        meta = self.root / "campaigns" / "teste" / "campaign.json"
+        data = json.loads(meta.read_text(encoding="utf-8"))
+        data["config"]["pc_no_lugar_de"] = "char_heroi"
+        meta.write_text(json.dumps(data), encoding="utf-8")
+        line = canon_queue_due(self.reopen(), self.c.today() + 360 * 50)[0]
+        self.assertIn("é evento do PC", line)
+        self.assertNotIn("chega como notícia", line)
+        self.edit("npc_carla", lambda ch: ch.update(canon_ref="char_heroi"))
+        self.assertIn("PC_TOOK_THE_PLACE", validate_campaign(self.reopen()).codes())
+
+    def test_a_full_clock_without_successor_is_asked_for(self):
+        """Leva 329 (auditoria das mesas: as Companhias do don e a baronia do dante, relógio cheio e mudas há dezenas de
+        turnos): o tick cobra o próximo passo até o World dá-lo ou gravar o successor."""
+        from engine.world import compute_tick
+        fac = {"id": "fac_x", "name": "Casa X", "agenda": "x", "clocks": [
+            {"id": "k1", "name": "Plano", "segments": 4, "filled": 4, "status": "complete", "cadence_days": 5, "next_tick_day": 1, "on_complete": "y"}]}
+        path = self.root / "campaigns" / "teste" / "entities" / "factions" / "fac_x.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(fac), encoding="utf-8")
+        c = self.reopen()
+        day = c.today()
+        self.assertTrue(any("fac_x" in x and "sem sucessor" in x for x in compute_tick(c, day, day + 1, c.clock)["pending"]))
+        fac["clocks"][0]["successor"] = "a casa se dissolveu"
+        path.write_text(json.dumps(fac), encoding="utf-8")
+        c = self.reopen()
+        self.assertFalse(any("fac_x" in x for x in compute_tick(c, day, day + 1, c.clock)["pending"]))
+
     def test_universe_without_earth_terms_narrates(self):
         """Simulação do Demiurgus (29/11): earth_terms é do MT; sem a chave, todo turno com narração quebrava."""
         from engine import turns

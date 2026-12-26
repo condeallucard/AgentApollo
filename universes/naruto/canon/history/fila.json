@@ -1,6 +1,6 @@
 {
   "category": "history",
-  "description": "A linha canônica como relógio (T-001): os eventos datados por ano e ordem, que chegam como notícia, com ou sem o PC, no regime sincronizado (world/governanca.md XIII-1); a figura da fila ocupa o lugar canônico dela e nunca vira antagonista, aliada ou obsessão do PC por conta do Mestre",
+  "description": "A linha canônica como relógio (T-001): os eventos datados por ano e ordem, que chegam como notícia, com ou sem o PC, no regime sincronizado (world/governanca.md XIII-1); a figura da fila ocupa o lugar canônico dela e nunca vira antagonista, aliada ou obsessão do PC por conta do Mestre; o interval (from: o evento anterior ou o marco do preset; dias fixos, tabela da leva 329, provisional: a obra dá só parte) dá o dia ao tick; protagonist é quem a obra pôs no centro: com o PC no lugar dele (config.pc_no_lugar_de), o evento é do PC; requires: o evento que só existe se o outro aconteceu",
   "defaults": {
     "confidence": "project"
   },
@@ -14,6 +14,20 @@
       "order": 1,
       "source": [
         "N-CRON §PARTE I — ANO 0"
+      ],
+      "interval": {
+        "from": "marco",
+        "dias": 0,
+        "nota": "o preset nasce no dia da designação; o teste dos guizos é no dia seguinte (fandom: Kakashi Hatake!!)"
+      },
+      "provisional": true,
+      "protagonist": "char_uzumaki_naruto",
+      "facts": [
+        {
+          "claim": "o intervalo de 0 dias: o preset nasce no dia da designação; o teste dos guizos é no dia seguinte (fandom: Kakashi Hatake!!); o que a obra não diz vem das cronologias de fãs (deviantart.com thesage2600, tumblr.com fantaspasia)",
+          "source": "OBRA: naruto.fandom.com (Kakashi Hatake!!, Chūnin Exams (Arc), Kazekage Rescue Mission, Tenchi Bridge Reconnaissance Mission)",
+          "confidence": "obra"
+        }
       ]
     },
     {
@@ -25,6 +39,20 @@
       "order": 2,
       "source": [
         "N-CRON §PARTE I — ANO 0"
+      ],
+      "interval": {
+        "from": "fila_01_formacao_dos_times_de_genin",
+        "dias": 30,
+        "nota": "a obra diz só 'várias missões D'; fãs: 15–40 dias"
+      },
+      "provisional": true,
+      "protagonist": "char_uzumaki_naruto",
+      "facts": [
+        {
+          "claim": "o intervalo de 30 dias: a obra diz só 'várias missões D'; fãs: 15–40 dias; o que a obra não diz vem das cronologias de fãs (deviantart.com thesage2600, tumblr.com fantaspasia)",
+          "source": "OBRA: naruto.fandom.com (Kakashi Hatake!!, Chūnin Exams (Arc), Kazekage Rescue Mission, Tenchi Bridge Reconnaissance Mission)",
+          "confidence": "obra"
+        }
       ]
     },
     {
@@ -36,6 +64,20 @@
       "order": 3,
       "source": [
         "N-CRON §PARTE I — ANO 0"
+      ],
+      "interval": {
+        "from": "fila_02_pais_das_ondas",
+        "dias": 70,
+        "nota": "a missão leva ~30 dias (a semana de recuperação de Kakashi e Zabuza é da obra) e a 1ª fase é em 1º de julho, anunciada 7 dias antes (fandom: Chūnin Exams (Arc)); fãs: dia 100 desde a formatura"
+      },
+      "provisional": true,
+      "protagonist": "char_uzumaki_naruto",
+      "facts": [
+        {
+          "claim": "o intervalo de 70 dias: a missão leva ~30 dias (a semana de recuperação de Kakashi e Zabuza é da obra) e a 1ª fase é em 1º de julho, anunciada 7 dias antes (fandom: Chūnin Exams (Arc)); fãs: dia 100 desde a formatura; o que a obra não diz vem das cronologias de fãs (deviantart.com thesage2600, tumblr.com fantaspasia)",
+          "source": "OBRA: naruto.fandom.com (Kakashi Hatake!!, Chūnin Exams (Arc), Kazekage Rescue Mission, Tenchi Bridge Reconnaissance Mission)",
+          "confidence": "obra"
+        }
       ]
     },
     {
@@ -47,6 +89,20 @@
       "order": 4,
       "source": [
         "N-CRON §PARTE I — ANO 0"
+      ],
+      "interval": {
+        "from": "fila_03_exame_chunin_em_konoha",
+        "dias": 35,
+        "nota": "obra: 2ª fase de 5 dias e 'um mês' até a final, onde a invasão acontece"
+      },
+      "provisional": true,
+      "protagonist": "char_uzumaki_naruto",
+      "facts": [
+        {
+          "claim": "o intervalo de 35 dias: obra: 2ª fase de 5 dias e 'um mês' até a final, onde a invasão acontece; o que a obra não diz vem das cronologias de fãs (deviantart.com thesage2600, tumblr.com fantaspasia)",
+          "source": "OBRA: naruto.fandom.com (Kakashi Hatake!!, Chūnin Exams (Arc), Kazekage Rescue Mission, Tenchi Bridge Reconnaissance Mission)",
+          "confidence": "obra"
+        }
       ]
     },
     {
@@ -58,6 +114,20 @@
       "order": 5,
       "source": [
         "N-CRON §PARTE I — ANO 0"
+      ],
+      "interval": {
+        "from": "fila_04_invasao_de_konoha",
+        "dias": 45,
+        "nota": "a obra não soma: funeral em 1–3 dias, saída 3–7 depois, ~3 semanas do Rasengan, a semana da aposta e a volta (fãs: dia 180)"
+      },
+      "provisional": true,
+      "protagonist": "char_uzumaki_naruto",
+      "facts": [
+        {
+          "claim": "o intervalo de 45 dias: a obra não soma: funeral em 1–3 dias, saída 3–7 depois, ~3 semanas do Rasengan, a semana da aposta e a volta (fãs: dia 180); o que a obra não diz vem das cronologias de fãs (deviantart.com thesage2600, tumblr.com fantaspasia)",
+          "source": "OBRA: naruto.fandom.com (Kakashi Hatake!!, Chūnin Exams (Arc), Kazekage Rescue Mission, Tenchi Bridge Reconnaissance Mission)",
+          "confidence": "obra"
+        }
       ]
     },
     {
@@ -69,6 +139,20 @@
       "order": 6,
       "source": [
         "N-CRON §PARTE I — ANO 0"
+      ],
+      "interval": {
+        "from": "fila_05_tsunade_a_quinta_hokage",
+        "dias": 5,
+        "nota": "a obra não diz; fãs: 2–7 dias; o resgate começa no dia seguinte"
+      },
+      "provisional": true,
+      "protagonist": "char_uzumaki_naruto",
+      "facts": [
+        {
+          "claim": "o intervalo de 5 dias: a obra não diz; fãs: 2–7 dias; o resgate começa no dia seguinte; o que a obra não diz vem das cronologias de fãs (deviantart.com thesage2600, tumblr.com fantaspasia)",
+          "source": "OBRA: naruto.fandom.com (Kakashi Hatake!!, Chūnin Exams (Arc), Kazekage Rescue Mission, Tenchi Bridge Reconnaissance Mission)",
+          "confidence": "obra"
+        }
       ]
     },
     {
@@ -80,6 +164,20 @@
       "order": 7,
       "source": [
         "N-CRON §SHIPPUDEN — ANOS +3 a +4"
+      ],
+      "interval": {
+        "from": "fila_06_sasuke_deserta",
+        "dias": 915,
+        "nota": "~2,5 anos de treino (obra), contados da saída, ~15 dias depois do resgate no mangá"
+      },
+      "provisional": true,
+      "protagonist": "char_uzumaki_naruto",
+      "facts": [
+        {
+          "claim": "o intervalo de 915 dias: ~2,5 anos de treino (obra), contados da saída, ~15 dias depois do resgate no mangá; o que a obra não diz vem das cronologias de fãs (deviantart.com thesage2600, tumblr.com fantaspasia)",
+          "source": "OBRA: naruto.fandom.com (Kakashi Hatake!!, Chūnin Exams (Arc), Kazekage Rescue Mission, Tenchi Bridge Reconnaissance Mission)",
+          "confidence": "obra"
+        }
       ]
     },
     {
@@ -91,6 +189,20 @@
       "order": 8,
       "source": [
         "N-CRON §SHIPPUDEN — ANOS +3 a +4"
+      ],
+      "interval": {
+        "from": "fila_07_naruto_volta_a_akatsuki_comeca_a_coleta",
+        "dias": 1,
+        "nota": "obra: o rapto do Gaara é logo na volta (fandom: Kazekage Rescue Mission)"
+      },
+      "provisional": true,
+      "protagonist": "char_uzumaki_naruto",
+      "facts": [
+        {
+          "claim": "o intervalo de 1 dias: obra: o rapto do Gaara é logo na volta (fandom: Kazekage Rescue Mission); o que a obra não diz vem das cronologias de fãs (deviantart.com thesage2600, tumblr.com fantaspasia)",
+          "source": "OBRA: naruto.fandom.com (Kakashi Hatake!!, Chūnin Exams (Arc), Kazekage Rescue Mission, Tenchi Bridge Reconnaissance Mission)",
+          "confidence": "obra"
+        }
       ]
     },
     {
@@ -102,6 +214,20 @@
       "order": 9,
       "source": [
         "N-CRON §SHIPPUDEN — ANOS +3 a +4"
+      ],
+      "interval": {
+        "from": "fila_08_gaara_capturado",
+        "dias": 17,
+        "nota": "obra: ~3 dias até Suna, 3 de extração e 'daqui a 10 dias, ao meio-dia' (fandom: Tenchi Bridge)"
+      },
+      "provisional": true,
+      "protagonist": "char_uzumaki_naruto",
+      "facts": [
+        {
+          "claim": "o intervalo de 17 dias: obra: ~3 dias até Suna, 3 de extração e 'daqui a 10 dias, ao meio-dia' (fandom: Tenchi Bridge); o que a obra não diz vem das cronologias de fãs (deviantart.com thesage2600, tumblr.com fantaspasia)",
+          "source": "OBRA: naruto.fandom.com (Kakashi Hatake!!, Chūnin Exams (Arc), Kazekage Rescue Mission, Tenchi Bridge Reconnaissance Mission)",
+          "confidence": "obra"
+        }
       ]
     },
     {
@@ -124,6 +250,9 @@
       "order": 11,
       "source": [
         "N-CRON §SHIPPUDEN — ANOS +3 a +4"
+      ],
+      "requires": [
+        "fila_06_sasuke_deserta"
       ]
     },
     {
@@ -146,6 +275,9 @@
       "order": 13,
       "source": [
         "N-CRON §SHIPPUDEN — ANOS +3 a +4"
+      ],
+      "requires": [
+        "fila_06_sasuke_deserta"
       ]
     },
     {
@@ -157,7 +289,8 @@
       "order": 14,
       "source": [
         "N-CRON §SHIPPUDEN — ANOS +3 a +4"
-      ]
+      ],
+      "protagonist": "char_uzumaki_naruto"
     },
     {
       "id": "fila_15_danzo_sexto_hokage_interino_a_cupula_dos",
@@ -179,7 +312,8 @@
       "order": 16,
       "source": [
         "N-CRON §SHIPPUDEN — ANOS +3 a +4"
-      ]
+      ],
+      "protagonist": "char_uzumaki_naruto"
     }
   ]
 }

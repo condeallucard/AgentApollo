@@ -118,6 +118,12 @@ def marks_ok(ch: dict) -> bool:
     return isinstance(marks, list) and len([m for m in marks if isinstance(m, str) and m.strip()]) >= 2
 
 
+def pc_took(c: Campaign) -> list[str]:
+    """As figuras do cânone cujo lugar o PC ocupa (config.pc_no_lugar_de: um id ou lista; o PC no lugar do Naruto)."""
+    took = (c.meta.get("config") or {}).get("pc_no_lugar_de") or []
+    return [took] if isinstance(took, str) else list(took)
+
+
 def validate_campaign(c: Campaign) -> Report:
     rep = Report()
     try:
@@ -149,6 +155,12 @@ def validate_campaign(c: Campaign) -> Report:
 
     _validate_clock(c, rep)
     chars = _validate_characters(c, rep)
+    for cid in pc_took(c):  # a figura cujo lugar o PC ocupa não existe no mundo (leva 329)
+        for ch in chars.values():
+            if ch.get("id") != meta["player_character"] and cid in (ch.get("id"), ch.get("canon_ref")):
+                rep.error("PC_TOOK_THE_PLACE", f"{ch.get('id')} é {cid}, cujo lugar o PC ocupa nesta mesa (config.pc_no_lugar_de): "
+                                               f"a figura não existe no mundo; o que ela faria na obra é do PC ou de quem a "
+                                               f"história puser", f"entities/characters/{ch.get('id')}.json")
     if meta["player_character"] not in chars:
         if int(meta.get("revision", 0)) == 0:
             rep.warn("NO_PC_YET", "sessão zero: o PC ainda não foi criado (skill rpg-start-campaign)", "campaign.json")
@@ -840,7 +852,8 @@ def world_layer_gaps(c: Campaign) -> list[str]:
     for p in powers:
         if pc and (c.faction(p.get("id") or "") or {}).get("leader") == pc:
             continue
-        clk =p.get("clock") or next((k for k in (c.faction(p.get("id") or "") or {}).get("clocks", []) if k.get("status") != "complete"), None)
+        own = p.get("clock") if (p.get("clock") or {}).get("status") != "complete" else None  # o cheio não é relógio (R1, leva 329)
+        clk = own or next((k for k in (c.faction(p.get("id") or "") or {}).get("clocks", []) if k.get("status") != "complete"), None)
         miss = [k for k in ("face", "wound") if not p.get(k)] + (["clock"] if not clk else
                [f"clock.{k}" for k in ("name", "segments", "filled", "cadence_days", "next_tick_day", "on_complete") if clk.get(k) in (None, "")])
         if miss:
