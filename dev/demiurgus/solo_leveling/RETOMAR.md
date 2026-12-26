@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 330 no main dos dois repos (RPG 05cc6907, DEV d5f0610): SL-99 a Troca de Sombras atravessa o Vermelho nos dois sentidos e o tropa trocar --tropa <portal> chega à tropa da noite (night_wait); SL-100 a nota da seleção por OOC (test ooc:<turno>); SL-101 a nomeada sem ordem anda na sombra do dono, o set location grava shadow.post, SHADOW_NO_POST e SHADOW_POST_CLOSED avisam, a guarda da tropa na boca é o night_wait e chamar não a tira. CONFERIR na klein: o OOC da leva 330 aplicado (Moon e Bang limpo por ooc:T000278; shadow.post das 9 nomeadas nas bocas SEL14-9, 15 e 21). Seguem da 327 e 325: dano dos dons, calamidade paga pelo coalition --pagar, Castelo 117-125, raide sem o PC, ciclo da casa, volta do governo. Adiadas pelo autor: ligações do dev/mapa.json e post ruim nas redes. Sem vida própria: Lâmina Negra e Monarcas.
-- **Escrito em:** 2026-12-26 22:58 UTC
+- **Próximo passo:** Levas 330 e 331 no main dos dois repos (RPG 34e52233, DEV 584c60a). 331: SL-102 dois portais S no mesmo turno pagam um marco cada (mark_ops encadeia), SL-103 o haul depois do turn reset lê o veio já rolado; o FEAT_UNMARKED do E000570 fechou sem código. 330: a Troca atravessa o Vermelho (tropa trocar --tropa <portal>), nota por OOC (test ooc:<turno>), a nomeada anda na sombra do dono (shadow.post). CONFERIR na klein: o OOC da leva 330 (Moon e Bang limpo por ooc:T000278; shadow.post das 9 nomeadas nas bocas). Seguem da 327 e 325: dano dos dons, calamidade paga pelo coalition --pagar, Castelo 117-125, raide sem o PC, ciclo da casa, volta do governo. Adiadas pelo autor: ligações do dev/mapa.json e post ruim nas redes. Sem vida própria: Lâmina Negra e Monarcas.
+- **Escrito em:** 2026-12-26 23:52 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
