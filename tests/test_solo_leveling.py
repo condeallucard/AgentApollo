@@ -519,6 +519,13 @@ class SlTableTest(SandboxCase):
         c.write_now(f"world/locations/{lid}.json", {**c.location(lid), "hauled": True})
         with self.assertRaises(EngineError):
             portals.haul(c, [lid], tid)
+        # DEV-20261226-SL-103 (klein T000284): o turn reset tira o saque e deixa os dados; o haul de novo lê o veio que já saiu
+        c.write_now(f"world/locations/{lid}.json", {k: v for k, v in c.location(lid).items() if k != "hauled"})
+        data = c.load_copy(f"turns/{tid}.json")
+        data["state_changes"] = [o for o in data["state_changes"] if not str(o.get("reason")).startswith("saque:")]
+        c.write_now(f"turns/{tid}.json", data)
+        again = portals.haul(c, [lid], tid, rng=lambda n: 9)  # outro dado mudaria a conta
+        self.assertEqual((again["net"], len(c.load(f"turns/{tid}.json")["rolls"])), (got["net"], len(data["rolls"])))
 
     def test_distance_does_not_bar_the_player(self):
         """A AGI acima de 40 dá número (a klein, AGI 193, viajava como quem tem 40), e o quadro lista o país e o mundo."""
@@ -824,6 +831,25 @@ class SlTableTest(SandboxCase):
         c.write_now("world/fame.json", {"regions": {}, "marks": [{"id": "s_de_novo@loc_portal_s2", "where": "loc_portal_s2"}]})
         with self.assertRaises(EngineError):
             fame.mark_ops(Campaign.open("sonda"), again)
+        # DEV-20261226-SL-102 (klein T000284): dois portais S no mesmo turno pagam um marco cada, um sobre o outro
+        from engine import turns as turns_mod
+        c.write_now("world/fame.json", {"regions": {}, "marks": []})
+        for lid in ("loc_portal_s2", "loc_portal_s3"):
+            c.write_now(f"world/locations/{lid}.json", {"id": lid, "name": lid, "kind": "portal", "parent": "loc_seul", "rank_real": "S"})
+        c = Campaign.open("sonda")
+        tid = turns_mod.new_turn(c, "as sombras fecham dois", "")[0]
+        for lid in ("loc_portal_s2", "loc_portal_s3"):
+            fame.run_mark(c, "s_de_novo", lid, "entrou só e fechou mais um portal S", None, tid)
+        with self.assertRaises(EngineError):
+            fame.run_mark(c, "s_de_novo", "loc_portal_s3", "entrou só e fechou mais um portal S", None, tid)
+        turn = c.load(f"turns/{tid}.json")
+        last = {o["path"]: o["value"] for o in turn["state_changes"] if o.get("file") == "world/fame.json"}
+        self.assertEqual((last["regions.loc_mundo"]["renome"], [m["id"] for m in last["marks"]]),
+                         (40, ["s_de_novo@loc_portal_s2", "s_de_novo@loc_portal_s3"]))
+        rep = Report()
+        fame.check(c, {**turn, "state_changes": [*turn["state_changes"], *({**shut, "file": f"world/locations/{x}.json"}
+                                                                            for x in ("loc_portal_s2", "loc_portal_s3"))]}, rep)
+        self.assertEqual([e["code"] for e in rep.errors], [])
         with mock.patch.object(type(c.universe), "optional_rules", return_value={}):
             self.assertEqual((coalition.tick(c, 999, ws, [], []), coalition.turn_line(c)), ([], None))
 

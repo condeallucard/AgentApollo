@@ -127,7 +127,7 @@
         "outro": "outro feito que ninguém no mundo tinha feito, com o porquê"
       },
       "repeat": {"s_de_novo": {"renome": 20, "echoes": 1}, "s_com_outros": {"renome": 25, "echoes": 2}},
-      "repeat_rule": "fechar portal S é encerrar uma calamidade internacional, e o mundo sente toda vez (autor 2026-12-17): estes dois pagam de novo, uma vez por portal, o valor de #marks.repeat no mundo e no país. O primeiro sozinho é o s_sozinho; os seguintes, s_de_novo",
+      "repeat_rule": "fechar portal S é encerrar uma calamidade internacional, e o mundo sente toda vez (autor 2026-12-17): estes dois pagam de novo, uma vez por portal (dois portais no mesmo turno, um marco cada, o segundo sobre o primeiro: DEV-20261226-SL-102), o valor de #marks.repeat no mundo e no país. O primeiro sozinho é o s_sozinho; os seguintes, s_de_novo",
       "where": "loc_mundo",
       "renome": 40,
       "country_rule": "o país do feito vai a 100 de renome; o mundo sobe o renome acima. A reputação muda pelo que ele fez com a vitória, pela notícia",

@@ -46,11 +46,21 @@ def turn_line(c: Campaign) -> str | None:
             f"{step['stranger']}. Fato do lugar, sem cota de abordagem (rules/social.json#fame.steps)")
 
 
-def mark_ops(c: Campaign, rec: dict) -> tuple[list[dict], list[str]]:
-    """As operações e as linhas do marco ``{id, place, why, facts}``, sobre o estado anterior ao turno."""
+def mark_ops(c: Campaign, rec: dict, earlier: list | tuple = ()) -> tuple[list[dict], list[str]]:
+    """As operações e as linhas do marco ``{id, place, why, facts}``, sobre o estado anterior ao turno e os marcos que vêm
+    antes dele no mesmo turno (``earlier``; DEV-20261226-SL-102: dois portais S no turno, o segundo apagava o primeiro)."""
     from .opt_in import country_of
+    from .group import ECONOMY
 
-    rule, data = rules(c).get("marks") or {}, c.load(FAME, {}) or {}
+    rule, data, moods = rules(c).get("marks") or {}, copy.deepcopy(c.load(FAME, {}) or {}), {}
+    for i, prev in enumerate(earlier):
+        for o in mark_ops(c, prev, earlier[:i])[0]:
+            if o.get("file") == FAME and o["path"] == "marks":
+                data["marks"] = o["value"]
+            elif o.get("file") == FAME:
+                data.setdefault("regions", {})[o["path"].removeprefix("regions.")] = o["value"]
+            elif o.get("file") == ECONOMY:
+                moods.update(o["value"].get("countries") or {} if o["op"] == "create" else {o["path"].removeprefix("countries."): o["value"]})
     kind, place = (rule.get("kinds") or {}).get(rec.get("id")), rec.get("place")
     if not kind:
         raise EngineError("MARK", f"marco: {' · '.join(f'{k} ({v})' for k, v in (rule.get('kinds') or {}).items()) or 'este universo não tem'}")
@@ -80,8 +90,10 @@ def mark_ops(c: Campaign, rec: dict) -> tuple[list[dict], list[str]]:
             "id": f"MARCO_{mid}_{i}", "day": today + i - 1, "status": "due", "reminder": True, "consequence_of": mid,
             "description": f"O marco «{kind}» mexeu com o mundo, reação {i} de {echoes}: {rule['echo_how']}"}})
     if c.universe.optional_rules("company").get("firm"):  # o feito que o mundo viu levanta o país (autor 2026-12-17)
-        mood = firm.lift(c, country, int(c.universe.rules("company")["firm"]["economy"]["mark"]), f"marco {rec['id']}")
-        ops.append(firm.lift_op(c, country, mood, why))
+        mood = firm.lift(c, country, int(c.universe.rules("company")["firm"]["economy"]["mark"]), f"marco {rec['id']}",
+                         now=(moods.get(country) or {}).get("mood"))
+        ops.append(firm.lift_op(c, country, mood, why) if not (moods and not c.exists(ECONOMY)) else
+                   {"by": "gm", "op": "set", "file": ECONOMY, "path": f"countries.{country}", "value": mood, "reason": why})
         lines.append(f"🌐 a economia de {(c.location(country) or {}).get('name', country)}: {mood['mood']} por causa do feito")
     lines.append(f"🏆 marco gravado: {kind}; {echoes} reações devidas (MARCO_{mid}_1…), cada uma de um país")
     return ops, lines
@@ -96,9 +108,7 @@ def run_mark(c: Campaign, mid: str, place: str | None, why: str | None, facts: s
     if data.get("status") != "proposed":
         raise EngineError("TURN_NOT_PROPOSED", f"só se grava marco em turno proposto ({turn})")
     rec = {"id": mid, "place": place, "why": why, **({"facts": re.findall(r"K\d{4,}", facts)} if facts else {})}
-    if any(m["id"] == mid for m in data.get("fame_marks") or []):
-        raise EngineError("MARK_TWICE", f"{mid} já está neste turno")
-    ops, lines = mark_ops(c, rec)
+    ops, lines = mark_ops(c, rec, data.get("fame_marks") or [])  # o mesmo marco no mesmo lugar recusa ali (MARK_TWICE)
     data.setdefault("fame_marks", []).append(rec)
     data.setdefault("state_changes", []).extend(ops)
     c.write_now(rel, data)
@@ -111,9 +121,9 @@ def check(c: Campaign, turn: dict, rep: Report) -> None:
     if not rule:
         return
     ops, want = turn.get("state_changes") or [], []
-    for rec in turn.get("fame_marks") or []:
+    for i, rec in enumerate(turn.get("fame_marks") or []):
         try:
-            want += mark_ops(c, rec)[0]
+            want += mark_ops(c, rec, (turn.get("fame_marks") or [])[:i])[0]
         except (EngineError, KeyError, TypeError) as exc:
             rep.error("MARK", f"{rec}: {getattr(exc, 'message', exc)}")
 

@@ -230,12 +230,12 @@ def law_cost(c: Campaign, country: str) -> float:
     return own * (1 + civic.lever(c, country, "works"))
 
 
-def lift(c: Campaign, country: str, steps: int, cause: str) -> dict:
-    """O país um ou mais degraus acima (ou abaixo), por uma causa: {mood, since, cause}."""
+def lift(c: Campaign, country: str, steps: int, cause: str, now: str | None = None) -> dict:
+    """O país um ou mais degraus acima (ou abaixo), por uma causa: {mood, since, cause}; ``now``, o humor já movido no turno."""
     from .group import mood_of
 
     ladder = list(c.universe.rules("company")["group"]["macro"]["moods"])[::-1]  # do pior para o melhor
-    at = ladder.index(mood_of(c, country))
+    at = ladder.index(now or mood_of(c, country))
     return {"mood": ladder[max(0, min(len(ladder) - 1, at + steps))], "since": c.today(), "cause": cause}
 
 

@@ -135,13 +135,17 @@ def haul(c: Campaign, places: list[str], turn: str, rng=None) -> dict:
         raise EngineError("HAUL_UNDECLARED", "este universo não tem rules/portals.json#kinds")
     if c.load_copy(turn_rel(c, turn)).get("status") != "proposed":
         raise EngineError("TURN_NOT_PROPOSED", f"só se anexa saque a turno proposto ({turn})")
-    ops_now = {o.get("file"): o for o in c.load(turn_rel(c, turn)).get("state_changes") or [] if o.get("op") == "create"}
+    now = c.load(turn_rel(c, turn))
+    ops_now = {o.get("file"): o for o in now.get("state_changes") or [] if o.get("op") == "create"}
+    sold = {o.get("file") for o in now.get("state_changes") or [] if o.get("path") == "hauled"}
+    # o turn reset tira o saque e deixa os dados (DEV-20261226-SL-103): o veio e a população que já saíram valem de novo
+    kept = [r for r in now.get("rolls") or [] if str(r.get("purpose") or "").startswith(("veio de cristal do ", "população do "))]
     locs = {}
     for lid in dict.fromkeys(places):
         loc = c.location(lid) or (ops_now.get(f"world/locations/{lid}.json") or {}).get("value")
         if not loc or loc.get("kind") != "portal" or loc.get("instant"):
             raise EngineError("HAUL_PLACE", f"{lid}: o saque é de portal registrado (a dungeon do Sistema não tem pedra nem cristal)")
-        if loc.get("hauled"):
+        if loc.get("hauled") or f"world/locations/{lid}.json" in sold:
             raise EngineError("HAUL_TWICE", f"{lid}: o saque já foi vendido")
         if loc.get("rank_real") not in c.universe.rules("economy")["essence_stones"]["by_rank"]:
             raise EngineError("HAUL_PLACE", f"{lid}: sem rank_real na ficha (rules/portals.json#place.fields)")
@@ -151,19 +155,24 @@ def haul(c: Campaign, places: list[str], turn: str, rng=None) -> dict:
     block, _, key = seller["path"].partition(".")
     tax = civic.tax(c, seller["member"] if ((c.character(pc) or {}).get(block) or {}).get(key) else seller["alone"])  # com a lei que passou
     roller, lines, ops, total, rows, veined = rng or dice_mod.default_rng, [], [], 0, [], []
+
+    def roll(dice: str, purpose: str, why: str) -> tuple[str, dict]:
+        if old := next((r for r in kept if r.get("purpose") == purpose), None):
+            kept.remove(old)
+            return old["id"], old
+        rec = _engine_roll(c, dice, purpose, turn, None, roller)
+        rec.pop("_natural", None)
+        return attach_roll(c, turn, {**rec, "why": why}), rec
     for lid, loc in locs.items():
         kind, rank = kind_of(c, lot_of(lid), real=bool(loc.get("measure_faulty"))), loc["rank_real"]
         herd = loc.get("population") or next((int(x) for x in re.findall(r"população (\d+)", str(loc.get("state")))), None)
         if not herd:  # a contagem que ninguém rolou na criação do lugar
-            rec = _engine_roll(c, rules(c)["kinds"]["population_dice"], f"população do {lot_of(lid)}", turn, None, roller)
-            rec.pop("_natural", None)
-            lines.append(f"🎲 {attach_roll(c, turn, {**rec, 'why': 'rules/portals.json#place.fields.population'})} população do {lot_of(lid)}: {rec['total']}")
+            rid, rec = roll(rules(c)["kinds"]["population_dice"], f"população do {lot_of(lid)}", "rules/portals.json#place.fields.population")
+            lines.append(f"🎲 {rid} população do {lot_of(lid)}: {rec['total']}")
             herd = int(rec["total"])
         veins, crystals = 1, 0
         while veins:
-            rec = _engine_roll(c, eco["raid_haul"]["roll"]["dice"], f"veio de cristal do {lot_of(lid)}", turn, None, roller)
-            rec.pop("_natural", None)
-            rid = attach_roll(c, turn, {**rec, "why": "rules/economy.json#raid_haul.roll"})
+            rid, rec = roll(eco["raid_haul"]["roll"]["dice"], f"veio de cristal do {lot_of(lid)}", "rules/economy.json#raid_haul.roll")
             veins += sum(d == 10 for d in rec["dice"]) - 1
             crystals += int(rec["total"])
             lines.append(f"🎲 {rid} veio do {lot_of(lid)}: {rec['total']}")
