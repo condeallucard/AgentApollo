@@ -3980,8 +3980,7 @@
         "listas": "os dados de temperamento, guarda e fetiche saem; as listas viram repertório de ideias; profile.desire.likes do PC passa a ser só lido (o PC nota quem tem)"
       },
       "em_aberto": [
-        "migração das NPCs das mesas (don, dante, klein, giraud) para o formato novo",
-        "plano das levas, nos dois repos (RPG e DEV), em worktree"
+        "leva A (próximo passo)"
       ],
       "numeros": {
         "corpo": {
@@ -4150,6 +4149,19 @@
             "fonte": "desenho do Shippuden com a idade avançada, aceito pelo autor (27/12, \"grava\")"
           }
         }
+      },
+      "plano": {
+        "decidido": "autor, 2026-12-27, pop-up: as seis levas; migração pela ficha curta com o Mestre promovendo; o Claude aplica A–E e revisa o próprio diff; sem piloto cego: o autor testa ele mesmo",
+        "levas": {
+          "A": "a ficha nova: formato (pessoa, marcas, gosto dela, com o PC: escada, íntimo com ele, corpo íntimo; gatilhos; o que mudou; curta|inteira); validate recusa campo faltando, escada que desce, <4 gatilhos ou menos da metade ancorada, íntimo de quem não é adulta; dados novos: marcas pelo povo, início da escada (gosto x faixa de CAR do universo)",
+          "B": "a ficha viva: 🌱 no turn new (gatilhos dos presentes, promover), apply pergunta 'disparou?' na âncora mexida, tick do dia com quem evolui longe do PC, lance 'evoluir' na iniciativa, reflexão sobe a escada, revisão após 5 dias sem disparo",
+          "C": "tirar o velho: 💗 (pc_desire chance, desire_match, taste_words, DESIRE_BODY_MISMATCH), 💞 velho pela escada, dados de temperamento/guarda/fetiche (listas viram repertório); skills, gm/ e docs",
+          "D": "migração das 4 mesas por script com as mesas paradas: nem_nota→nem nota, nota→nota, segura→curiosa, quer→quer, quer+obsessão→quer muito; chest/build → marcas onde o texto diz; log íntimo fica; todas na ficha curta com o texto velho guardado; o Mestre promove (🌱) quando ela aparece",
+          "E": "as canônicas do Naruto (18 + Killer B) em ficha inteira pela pesquisa_voz e pelas marcas; config.age_band = DB3 + 2",
+          "F": "o autor testa jogando (sem piloto cego); replay nas mesas antes de entregar"
+        },
+        "ordem": "A → B → C → D; E pode correr junto da B; cada leva em worktree, nos dois repos (RPG e DEV), teste que reprova e passa, suíte uma vez",
+        "medido": "62 NPCs com a cadeia do desejo (don 19, dante 23, klein 13, giraud 7); a cadeia velha em ~15 arquivos do engine e ~10 de regra/doc"
       }
     }
   ],
