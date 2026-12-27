@@ -3721,7 +3721,36 @@
         "autor, 2026-12-27: o arco com tags fixas (profile.arc) foi recusado: 'não vai resolver'; juntar o diagnóstico antes de propor",
         "autor, 2026-12-27: tirar o PC da ficha não serve (sem ele o Mestre não faz a NPC desejar o PC); o PC fica numa parte própria da ficha, separada de quem ela é"
       ],
-      "diagnostico": "27/12, mostrado ao autor, sem solução ainda: a ficha boa (NARUTO RPG gojo npcs/hinata.md) põe a pessoa primeiro (traço que governa, voz como comportamento, condições dela, fio próprio, mudança escrita com a causa e como piso, íntimo nascido do jogo) e o PC numa parte própria; a gerada (dante npc_magda) põe o rótulo sorteado primeiro, copia o item da lista (fetishes.cheiro), espalha o PC por todos os campos e tem ferida que não aciona nada. Medida: don_asura 10/18 NPCs com o PC em 2+ campos; 25/26 com ferida, 0 com ponto de mudança. Réguas: Pendragon (pares opostos que a ação move), Burning Wheel (crenças escritas testadas pela cena), CK3 (agir contra o traço muda o traço, fora de cena), Blades (desejo e método), Monsterhearts (desejo como fio entre dois), Weiland (ferida → mentira → quer x precisa). Voz: a página de tiques da Narutopedia (How_Troublesome_and_What_a_Drag) para o bordão; transcrições para o jeito"
+      "diagnostico": "27/12, mostrado ao autor, sem solução ainda: a ficha boa (NARUTO RPG gojo npcs/hinata.md) põe a pessoa primeiro (traço que governa, voz como comportamento, condições dela, fio próprio, mudança escrita com a causa e como piso, íntimo nascido do jogo) e o PC numa parte própria; a gerada (dante npc_magda) põe o rótulo sorteado primeiro, copia o item da lista (fetishes.cheiro), espalha o PC por todos os campos e tem ferida que não aciona nada. Medida: don_asura 10/18 NPCs com o PC em 2+ campos; 25/26 com ferida, 0 com ponto de mudança. Réguas: Pendragon (pares opostos que a ação move), Burning Wheel (crenças escritas testadas pela cena), CK3 (agir contra o traço muda o traço, fora de cena), Blades (desejo e método), Monsterhearts (desejo como fio entre dois), Weiland (ferida → mentira → quer x precisa). Voz: a página de tiques da Narutopedia (How_Troublesome_and_What_a_Drag) para o bordão; transcrições para o jeito",
+      "pesquisa_sistemas": {
+        "quando": "2026-12-27, material para o rework (autor: 'não há muitos RPGs como o nosso'); sem solução ainda",
+        "achados": [
+          "Comme il Faut / Prom Week (McCoy, Mateas et al., UCSC): 'física social'; cada personagem tem traços, status e redes (gosta, atraído, respeita) e o que ela QUER fazer sai de ~5.000 regras de volição sobre esse estado; o desejo nasce do estado da pessoa e da relação, não de um sorteio fixo. https://ojs.aaai.org/index.php/AIIDE/article/view/12454 , https://news.ucsc.edu/2012/02/prom-week/",
+          "Versu (Richard Evans e Emily Short): a personagem escolhe a ação pelas próprias crenças e desejos; o diretor quase nunca a sobrepõe, só ajusta desejos; as personagens guardam a conclusão que tiraram umas das outras e notam quando alguém quebra a norma da prática social. https://www.cs.uky.edu/~sgware/reading/papers/evans2014versu.pdf",
+          "Generative Agents (Park et al., UIST 2023): agentes de LLM com fluxo de memória, reflexão (memórias viram conclusões sobre si e os outros) e plano; tirar a reflexão derruba a credibilidade. É o caso mais perto do nosso Mestre: evolução fora de cena = reflexão periódica. https://arxiv.org/abs/2304.03442",
+          "Masks (Magpie): os rótulos são a autoimagem e se movem quando alguém com Influência diz a ela quem ela é; ela aceita (muda) ou resiste (rola). A mudança vem da relação. https://ray-masks-rpg.netlify.app/masks_mechanics",
+          "Pendragon: 13 pares opostos que somam 20 (Casto/Luxurioso…); a ação jogada move o par; Paixões são crenças fortes. https://pendragonwiki.chaosium.com/rules/traits-and-passions.html",
+          "Burning Wheel: Crenças e Instintos escritos; o mestre arma cena que testa a crença; a crença muda e a firmada vira Traço. https://indiegamereadingclub.com/indie-game-reading-club/burning-wheel-2",
+          "Crusader Kings 3: agir contra o traço gera estresse; o estresse repetido troca os traços, fora da vista. https://forum.paradoxplaza.com/forum/threads/ck3-dev-diary-31-a-stressful-situation.1399764/page-7",
+          "Dwarf Fortress: facetas (como age, 0–100) e valores (no que crê) separados e podem se contradizer (valoriza romance, a faceta trava); o romance emerge de socializar, diferença de personalidade e ofício. https://dwarffortresswiki.org/index.php/DF2014:Personality_facet",
+          "Star Crossed (Alex Roberts): atração sobe tirando bloco da torre; a tensão entre o desejo e as razões para não é a mecânica. https://en.wikipedia.org/wiki/Star_Crossed_(game)",
+          "Monsterhearts: o desejo é fio (string) de um sobre o outro. Blades: desejo concreto + método. Weiland: ferida → mentira → quer x precisa."
+        ]
+      },
+      "pesquisa_voz": {
+        "quando": "2026-12-27",
+        "bloqueio": "Narutopedia (fandom, HTTP 402), TV Tropes (403) e Pixiv Encyclopedia (403) recusam leitura automática; MyAnimeList e Wikipedia têm só a biografia rasa",
+        "colhido": {
+          "samui": "tique クール ('cool') registrado na lista de tiques da Narutopedia (pelo trecho de busca); nome = 'frio', calma e de poucas palavras; líder do Time Samui (Atsui, Karui, Omoi); como e quando o 'cool' sai: NÃO confirmado",
+          "sakura": "しゃーんなろー sem sentido fixo ('Hell yeah/Hell no/Droga' pelo contexto); Parte I pela Inner Sakura como humor, depois ela mesma em luta, raro em Shippuden; dublagem EUA 'Cha!'",
+          "killer_b": "fala rimando; fecha a frase com bakayarō konoyarō ('fools, ya fools'), em rap, como carinho",
+          "tsunade": "bebe e aposta ('a Lendária Otária'); o Naruto a chama 綱手のばあちゃん, a Sakura 師匠/綱手様; hemofobia depois de Nawaki e Dan; volta à medicina e aceita ser Hokage pelo Naruto; fala própria: NÃO confirmada",
+          "shizune": "racional, a voz da razão da Tsunade; se exalta de forma cômica com a aposta e o papelório; cuida da Tonton",
+          "kurenai": "inflexível, honesta; 'tipo irmã mais velha'; maternal com a Hinata",
+          "anko": "barulhenta, teimosa, brincalhona como o Naruto, com lado sanguinário (o kunai, o sangue lambido); estuda o terreno antes; ódio e dever com o Orochimaru; dango",
+          "karui": "pavio curto, franca; bateu no Naruto por causa do Sasuke; briga com o Omoi por tudo"
+        }
+      }
     }
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",
