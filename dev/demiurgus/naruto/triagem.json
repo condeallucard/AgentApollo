@@ -3963,7 +3963,15 @@
         "inicio": "dado do engine; chance = quanto o PC bate com o gosto dela + o carisma dele por cima (pesa e pode decidir; quem não gosta do tipo começa mais baixo)",
         "descer": "nunca; a raiva vai para a atitude (hostile→devoted), que segue à parte",
         "como_quer": "o jeito dela de querer e a guarda com causa (ferida ou medo; o que a abre é um gatilho), da vida dela, em palavra de corpo, toque, ritmo e cama; nunca metáfora de ofício (autor: 'conduz como martela é uma descrição horrível para coisa íntima')",
-        "intimo": "o que ela gosta (da vida dela; fetiche só como nota que nasce dela) e o que descobriu com o PC (intimate_review, só cresce)",
+        "intimo": {
+          "diagnostico": "autor, 27/12: 'o com PC tem que ser colocado ainda, nada de íntimo mesmo, nem com as NPCs genéricas, principalmente em relação ao PC'; medido: antes da 1ª cena a ficha genérica não tem nada do íntimo com o PC (desire_line genérica, fetish de lista ou o PC vazado), o intimate e a aresta só nascem depois; corpo íntimo só na hinata.md da gojo",
+          "com_ele": "na criação (ver ficha_curta): o que ela imagina com ele (da vida e da ferida dela + o draw do PC que a acende); o gesto dela em cada degrau (curiosa, quer, quer muito); a primeira vez para ela (onde, quem conduz, o que pede, o que a trava, o que a destrava = gatilho); sozinha pensando nele (fora de cena); o que esconde dele",
+          "corpo_intimo": "autor, 27/12, pop-up: o Mestre escreve na criação, pelas marcas e pelo povo (mamilo, aréola, pelo, lábios, como molha e como goza: rápido/devagar, uma/várias, o som); o que o jogador disser em jogo corrige e fica; só adultas",
+          "depois": "o log da aresta (intimate_review, já existe) + 'o que mudou depois da primeira vez' como piso (a hinata.md da gojo)",
+          "sozinha_sobe": "autor, 27/12, pop-up: sobe a escada pela reflexão do dia, sem cena com o PC, com a linha 'subiu porque'",
+          "exemplo": "Magda refeita (ferida: a casa que a mandou embora): imagina ser escolhida às claras, de dia, na cama da casa dele, porta aberta, ninguém a mandando sair; quer: fica no quarto quando devia sair e diz que não vai embora; primeira vez: conduz no começo, depois quer ser segurada; trava: ser mandada embora de manhã; destrava: ele pedir que fique; sozinha: se toca à noite no quarto dos fundos pensando na voz dele",
+          "furo": "autor, 27/12: 'toda adulta pode ter isso, e tem muito NPC passageiro' (pendente: a ficha curta e a promoção)"
+        },
         "listas": "os dados de temperamento, guarda e fetiche saem; as listas viram repertório de ideias; profile.desire.likes do PC passa a ser só lido (o PC nota quem tem)"
       },
       "em_aberto": [
