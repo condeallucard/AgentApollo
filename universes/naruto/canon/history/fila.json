@@ -167,8 +167,8 @@
       ],
       "interval": {
         "from": "fila_06_sasuke_deserta",
-        "dias": 915,
-        "nota": "~2,5 anos de treino (obra), contados da saída, ~15 dias depois do resgate no mangá"
+        "dias": "45–75",
+        "nota": "os ~2,5 anos de treino da obra comprimidos na mesa (rules/world.json#canon_time, o autor em 27/12: 'máximo de 1 mês e meio a 2 meses e meio')"
       },
       "provisional": true,
       "protagonist": "char_uzumaki_naruto",
@@ -239,7 +239,12 @@
       "order": 10,
       "source": [
         "N-CRON §SHIPPUDEN — ANOS +3 a +4"
-      ]
+      ],
+      "interval": {
+        "from": "fila_09_ponte_tenchi",
+        "dias": "15–30",
+        "nota": "provisional: a obra diz só que a dupla da Akatsuki chega ao País do Fogo depois da Ponte Tenchi"
+      }
     },
     {
       "id": "fila_11_sasuke_mata_orochimaru",
@@ -253,7 +258,12 @@
       ],
       "requires": [
         "fila_06_sasuke_deserta"
-      ]
+      ],
+      "interval": {
+        "from": "fila_10_kakuzu_e_hidan_asuma_morre",
+        "dias": "5–15",
+        "nota": "provisional: na obra corre junto do arco de Hidan e Kakuzu"
+      }
     },
     {
       "id": "fila_12_jiraiya_morre_em_amegakure",
@@ -264,7 +274,12 @@
       "order": 12,
       "source": [
         "N-CRON §SHIPPUDEN — ANOS +3 a +4"
-      ]
+      ],
+      "interval": {
+        "from": "fila_11_sasuke_mata_orochimaru",
+        "dias": "10–20",
+        "nota": "provisional: o Sasuke forma o Hebi e o Jiraiya parte para Amegakure"
+      }
     },
     {
       "id": "fila_13_itachi_sasuke",
@@ -278,7 +293,12 @@
       ],
       "requires": [
         "fila_06_sasuke_deserta"
-      ]
+      ],
+      "interval": {
+        "from": "fila_12_jiraiya_morre_em_amegakure",
+        "dias": "0–3",
+        "nota": "provisional: na obra é quase ao mesmo tempo da morte do Jiraiya"
+      }
     },
     {
       "id": "fila_14_assalto_de_pain",
@@ -290,7 +310,12 @@
       "source": [
         "N-CRON §SHIPPUDEN — ANOS +3 a +4"
       ],
-      "protagonist": "char_uzumaki_naruto"
+      "protagonist": "char_uzumaki_naruto",
+      "interval": {
+        "from": "fila_13_itachi_sasuke",
+        "dias": "20–30",
+        "nota": "provisional: o treino do Modo Sábio no Monte Myōboku"
+      }
     },
     {
       "id": "fila_15_danzo_sexto_hokage_interino_a_cupula_dos",
@@ -301,7 +326,12 @@
       "order": 15,
       "source": [
         "N-CRON §SHIPPUDEN — ANOS +3 a +4"
-      ]
+      ],
+      "interval": {
+        "from": "fila_14_assalto_de_pain",
+        "dias": "3–7",
+        "nota": "provisional: a Cúpula é convocada logo depois do ataque"
+      }
     },
     {
       "id": "fila_16_a_quarta_guerra_mundial_shinobi",
@@ -313,7 +343,12 @@
       "source": [
         "N-CRON §SHIPPUDEN — ANOS +3 a +4"
       ],
-      "protagonist": "char_uzumaki_naruto"
+      "protagonist": "char_uzumaki_naruto",
+      "interval": {
+        "from": "fila_15_danzo_sexto_hokage_interino_a_cupula_dos",
+        "dias": "30–60",
+        "nota": "provisional: a obra fala do preparo das cinco vilas e da Ilha Tartaruga"
+      }
     }
   ]
 }

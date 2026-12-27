@@ -1291,11 +1291,33 @@ def _no_successor(c: Campaign, fid: str, fac: dict, where: str = "") -> str | No
             f"ou grava no relógio cheio successor com o porquê de ela parar")
 
 
+def canon_year(c: Campaign, day: int | None = None) -> float:
+    """O ano do cânone na data. Por padrão é o ano do calendário; no universo com ``rules/world.json#canon_time.by: fila``
+    (a mesa comprime o tempo da obra) é o da fila: o ano do evento da fila agendado, em reta de um agendado ao outro pelo dia,
+    e depois do último, o dele. A era do card, o piso da era, a idade da mesa e o que o mundo já nomeou leem este ano."""
+    day = c.today() if day is None else day
+    cal = c.universe.calendar()
+    if (c.universe.optional_rules("world").get("canon_time") or {}).get("by") != "fila":
+        return day / int(cal["days_per_year"])
+    canon = c.universe.canon()
+    pts = sorted((int(s["day"]), float(canon[s["canon_queue"]].get("year", 0)))
+                 for s in c.load("agent_state/world.json", {}).get("scheduled", []) or []
+                 if s.get("canon_queue") in canon and isinstance(s.get("day"), int) and s.get("status") != "cancelled")
+    if not pts:
+        return float(min((r.get("year", 0) for r in canon.values() if r.get("type") == "queue_event"), default=0))
+    if day <= pts[0][0]:
+        return pts[0][1]
+    for (d0, y0), (d1, y1) in zip(pts, pts[1:]):
+        if d0 <= day < d1:
+            return y0 + (y1 - y0) * (day - d0) / (d1 - d0)
+    return pts[-1][1]
+
+
 def era_floor(c: Campaign, rec: dict, absday: int) -> dict[str, int]:
     """O piso de atributos do personagem canônico na data (leva 331 (N2b), decisão do autor de 2026-12-26: 'sobem aos poucos até a
     era'): entre duas eras com ``piso_atributos``, a reta de uma à outra pelo dia; antes da primeira, nada; depois da última, ela."""
     eras = sorted((e for e in rec.get("eras") or [] if e.get("piso_atributos")), key=lambda e: int(e.get("from_year", 0)))
-    t = absday / int(c.universe.calendar()["days_per_year"])
+    t = canon_year(c, absday)
     out: dict[str, int] = {}
     for a, b in zip(eras, eras[1:] + [None]):
         y0 = int(a["from_year"])
@@ -1606,12 +1628,13 @@ def canon_queue_due(c: Campaign, day: int) -> list[str]:
     gens = [r for r in canon.values() if r.get("type") == "generator"]
     if not queue and not gens:
         return []
-    year = cal_mod.from_absolute(c.universe.calendar(), day)[0]
+    year = int(canon_year(c, day))
     ws = c.load("agent_state/world.json", {})
     have = {s.get("canon_queue") for s in ws.get("scheduled", []) or []}
     out = []
     regime = (c.meta.get("config") or {}).get("canon_regime", "sincronizado")
-    nxt = [r for r in queue if r["id"] not in have and r.get("year", 0) <= year]
+    # o ano só barra o evento sem interval do anterior já agendado: com ele, a ordem e o intervalo dão o dia
+    nxt = [r for r in queue if r["id"] not in have and (r.get("year", 0) <= year or (r.get("interval") or {}).get("from") in have)]
     if regime == "sincronizado" and nxt:
         r = nxt[0]
         out.append(f"📜 fila do cânone, ano {r.get('year')}: {r['name']} ({r['id']}) ainda não está na agenda: o World a agenda "

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from pathlib import PurePosixPath
 
@@ -164,9 +165,10 @@ def validate_campaign(c: Campaign) -> Report:
                                                f"a figura não existe no mundo; o que ela faria na obra é do PC ou de quem a "
                                                f"história puser", f"entities/characters/{ch.get('id')}.json")
     from .canon import table_age
+    from .world import canon_year
 
     for ch in chars.values():  # a idade avançada da mesa (config.canon_age) vale na ficha da canônica
-        if ch.get("canon_ref") and (age := table_age(u, meta.get("config"), ch["canon_ref"], c.clock.get("year"))) \
+        if ch.get("canon_ref") and (age := table_age(u, meta.get("config"), ch["canon_ref"], math.floor(canon_year(c)))) \
                 and (have := c.age_of(ch)) is not None and have < age:
             rep.error("CANON_AGE", f"{ch.get('id')} ({ch['canon_ref']}) tem {have} anos na ficha; nesta mesa a canônica tem {age} "
                                    f"(config.canon_age={meta['config'].get('canon_age')}): o profile.birth segue a idade da mesa",

@@ -445,6 +445,31 @@ class KonohaEntryTest(SandboxCase):
         self.assertIn("é evento do PC", line)
         self.assertNotIn("chega como notícia", line)
 
+    def test_the_table_compresses_the_canon_and_the_era_walks_with_the_queue(self):
+        """Leva 350 (N3, o autor em 27/12: os 2,5 anos da obra são '1 mês e meio a 2 meses e meio' na mesa): o ano do
+        cânone anda pela fila (rules/world.json#canon_time), então o evento do ano 3 vem no ano 0 do calendário pelo
+        interval do anterior, e a era sobe em reta entre os agendados. Antes, a fila parava no ano do calendário."""
+        from engine.world import canon_queue_due, canon_year
+        new_campaign("konoha", universe="naruto", pc="pc_shin")
+        ws = self.root / "campaigns" / "konoha" / "agent_state" / "world.json"
+        data = json.loads(ws.read_text(encoding="utf-8"))
+        data["scheduled"] = [{"id": f"SCH_{q}", "canon_queue": q, "day": d, "status": "done"} for q, d in
+                             (("fila_01_formacao_dos_times_de_genin", 9), ("fila_02_pais_das_ondas", 39),
+                              ("fila_03_exame_chunin_em_konoha", 109), ("fila_04_invasao_de_konoha", 144),
+                              ("fila_05_tsunade_a_quinta_hokage", 185), ("fila_06_sasuke_deserta", 190))]
+        ws.write_text(json.dumps(data), encoding="utf-8")
+        c = Campaign.open("konoha")
+        line = canon_queue_due(c, 200)[0]
+        self.assertIn("fila_07_naruto_volta_a_akatsuki_comeca_a_coleta", line)
+        self.assertIn("entre os dias 235 e 265", line)
+        self.assertEqual(canon_year(c, 190), 0)
+        data["scheduled"].append({"id": "SCH_7", "canon_queue": "fila_07_naruto_volta_a_akatsuki_comeca_a_coleta", "day": 250})
+        ws.write_text(json.dumps(data), encoding="utf-8")
+        c = Campaign.open("konoha")
+        self.assertEqual((canon_year(c, 220), canon_year(c, 260)), (1.5, 3))
+        self.assertLess(c.today(), int(c.universe.calendar()["days_per_year"]))  # tudo isto no ano 0 do calendário
+
+
 class NarutoCanonEraTest(NarutoSheetCase):
     def test_the_canon_npc_rises_to_the_next_era_and_only_the_pc_deviates(self):
         """Leva 331 (N2b; decisão do autor de 26/12, 'sobem aos poucos até a era'): o piso_atributos das 203 eras do
@@ -464,7 +489,13 @@ class NarutoCanonEraTest(NarutoSheetCase):
             ch["stats"]["hp"] = {"current": max(hp_max(c, ch)[:2]), "max": max(hp_max(c, ch)[:2])}
             ch["stats"]["ac"] = ac_derived(c.universe, ch)[0]
             c.write_now(c.character_path(cid), ch)
-        days = 2 * int(c.universe.calendar()["days_per_year"]) - c.today()  # o início do ano 2, a meia reta
+        days = 60  # o ano da obra anda pela fila (leva 350): 2/3 da reta do ano 0 ao 3, o ano 2, a meia reta de DB2 a DB3
+        end = c.today() + days
+        ws = c.root / "agent_state" / "world.json"
+        data = json.loads(ws.read_text(encoding="utf-8"))
+        data["scheduled"] = [{"id": "SCH_6", "canon_queue": "fila_06_sasuke_deserta", "day": end - 40, "status": "done"},
+                             {"id": "SCH_7", "canon_queue": "fila_07_naruto_volta_a_akatsuki_comeca_a_coleta", "day": end + 20}]
+        ws.write_text(json.dumps(data), encoding="utf-8")
         turns_mod.advance_time(Campaign.open("konoha"), 1440 * days)
         c = Campaign.open("konoha")
         self.assertEqual({k: c.character("npc_sasuke")["stats"]["attributes"][k] for k in ("INT", "FOR", "VEL")},

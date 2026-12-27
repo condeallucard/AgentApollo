@@ -18,5 +18,11 @@
         ]
       }
     }
-  ]
+  ],
+  "canon_time": {
+    "source": "decisão do autor de 2026-12-27 (N3, pop-up: 'Também não precisa pular anos. Esse tempo que você deu, aqui no RPG seria máximo de 1 mês e meio a 2 meses e meio. Se ficar corrido depois eu peço para mudar.')",
+    "by": "fila",
+    "rule": "a mesa comprime o tempo da obra: o ano do cânone (a era do card, o piso da era, a idade da mesa, o que o mundo já nomeou) anda pela fila, do ano de um evento agendado ao do outro pelo dia (engine world.canon_year), nunca pelo calendário; os 2,5 anos do salto da obra são de 45 a 75 dias na mesa (canon fila_07 interval)",
+    "note": "o PC envelhece pelo calendário da mesa (meses); as canônicas, pela era da obra"
+  }
 }

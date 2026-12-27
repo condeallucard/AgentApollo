@@ -193,8 +193,8 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
             add("SCREEN", False, f"{', '.join(slips[:3])}: {sc['note']}")
     named = canon_mod.named_terms(c.universe)  # T-072: só o universo com named_from no cânone
     if named and dialogue:
-        from .calendar import from_absolute
-        year = from_absolute(c.universe.calendar(), c.today())[0]
+        from .world import canon_year
+        year = math.floor(canon_year(c))
         early = [f"{t} (nomeado em {y})" for t, y in named if year < y and re.search(rf"\b{re.escape(t)}\b", dialogue, re.I)]
         add("TERM_NOT_YET_NAMED", not early, f"a fala usa o que o mundo ainda não nomeou no ano {year}: {', '.join(early)} "
             f"(canon named_from)" if early else "")
