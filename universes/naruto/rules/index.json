@@ -282,6 +282,14 @@
         "rules/checks.json#contests.sensing",
         "rules/combat.json#conditions.suprimido"
       ]
+    },
+    {
+      "when": "bênção, Deus Exterior, pacote do patrono, criar o reencarnado abençoado, bênção que não aparece, Crescimento Acelerado, Memória de Mil Selos",
+      "see": [
+        "rules/origins.json#traits.origin_blessings",
+        "rules/origins.json#trait_mechanics",
+        "rules/progression.json#training_clock.daily.success_traits"
+      ]
     }
   ]
 }

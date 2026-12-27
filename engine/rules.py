@@ -579,7 +579,16 @@ def training_weeks_due(u: Universe, ch: dict) -> list[tuple[str, int, int]]:
     return out
 
 
-def training_advance(u: Universe, clock: dict | None, dice: list[int], mod: int, factors: list[float] | None = None) -> dict:
+def daily_success_mult(u: Universe, ch: dict | None) -> int:
+    """Quanto vale um sucesso no treino por dia (rules/progression.json#training_clock.daily.success_traits): o maior fator dos
+    traços da ficha (o Crescimento Acelerado: cada sucesso vale dois; decisão do autor de 2026-12-26), 1 sem traço."""
+    table = ((u.rules("progression")["training_clock"].get("daily") or {}).get("success_traits")) or {}
+    own = {t.get("id") for t in ((ch or {}).get("abilities") or {}).get("traits") or [] if isinstance(t, dict)}
+    return max([int(n) for tid, n in table.items() if tid in own] or [1])
+
+
+def training_advance(u: Universe, clock: dict | None, dice: list[int], mod: int, factors: list[float] | None = None,
+                     success_mult: int = 1) -> dict:
     """Relógio depois das semanas roladas: a folga soma (só a positiva leva o fator de #multipliers; falha desconta,
     piso 0) e o marco fecha no limiar."""
     tc = u.rules("progression")["training_clock"]
@@ -589,10 +598,11 @@ def training_advance(u: Universe, clock: dict | None, dice: list[int], mod: int,
         for d in dice:
             if d + mod < int(tc["dc"]) and d != int(dd["natural_medium"]):
                 continue
-            marcos, pend, prog = marcos + 1, pend + 1, prog + 1
-            medios += int(d == int(dd["natural_medium"]) or d + mod >= int(tc["dc"]) + int(dd["margin_medium"]))
-            if prog >= int(dd["successes_per_medium"]):
-                prog, medios = 0, medios + 1
+            for _ in range(max(1, int(success_mult))):  # o sucesso que vale dois conta duas vezes inteiro (#daily.success_traits)
+                marcos, pend, prog = marcos + 1, pend + 1, prog + 1
+                medios += int(d == int(dd["natural_medium"]) or d + mod >= int(tc["dc"]) + int(dd["margin_medium"]))
+                if prog >= int(dd["successes_per_medium"]):
+                    prog, medios = 0, medios + 1
         return {"progress": prog, "marcos": marcos, "pendentes": pend, "medios": medios}
     for i, d in enumerate(dice):
         gain = d + mod - int(tc["dc"])

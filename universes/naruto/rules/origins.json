@@ -103,5 +103,304 @@
     "source": "world/governanca.md XIII-1 (T-002)",
     "default": "off",
     "rule": "opção de sessão zero, desligada de padrão; como liga, o autor decide (T-002)"
+  },
+  "traits": {
+    "origin_blessings": {
+      "source": "NARUTO RPG rules/PATRONO.md §43-2 e NARUTO RPG campaigns/gojo/save/estado/bencaos.json (a versão revista pelo jogador); leva 334 (N2c), decisões do autor de 2026-12-26",
+      "doctrine": "a bênção ENTREGA (RM-05 da mesa gojo): dentro do que ela é, não vira teste, não vira CD, nunca vira bônus num dado; falhar é evento com causa nomeável",
+      "ruler": "o pacote de um Deus Exterior nasce ACIMA do pacote de jinchūriki (reserva descomunal, regeneração, sensor de emoção negativa, escada até escala de vila) em todo eixo: reserva, sobrevivência, escalada, alcance, versatilidade; na criação o Mestre compara item a item e declara o resultado em texto; perdeu em um eixo, sobe na hora. Ao menos uma Maior opera em rank A ou acima; a Suprema opera em S/SS. O abençoado não paga a cruz do jinchūriki: a fatura dele é fama de anomalia, cobiça e a atenção do que enxerga de fora",
+      "no_slot_limit": "sem limite de slots: o conceito manda; o jogador declara o que quer, o Mestre organiza em tiers e propõe PARA CIMA; pacote típico de Mundo Pleno: 2 Maiores + 3 Menores + 1 Suprema, e isso é piso",
+      "tiers": {
+        "minor": "conveniência forte",
+        "major": "vantagem definidora; cada uma vale, sozinha, um pacote de jinchūriki",
+        "supreme": "quebra deliberada de uma regra do mundo, uma ou mais por PC, sem freio: o que se escreve na criação é o conceito (o que ela faz), nunca um limite (decisão do autor de 2026-12-26: 'Suprema com contorno não é suprema'); fica fora só #untouchable"
+      },
+      "untouchable": "o que nem a Suprema toca: ressuscitar quem já morreu (só kinjutsu catastrófico do mundo, com o preço dele), devolver membro ou olho perdido, domínio político (conselho, Daimyō, sucessão, lealdade, opinião pública continuam o jogo difícil); e a conta pública: bênção usada diante de testemunhas gera fama de anomalia (Livro Bingo, Raiz, Akatsuki e Oto reagem ao que é visto)",
+      "grace_free": "Graça Livre e Investidor têm o mesmo teto e a mesma quantidade de bênçãos; a diferença é só a contrapartida",
+      "modes": "cada bênção diz o modo: ativa (o PC escolhe usar; vai ao menu), gatilho (entra quando a condição 'quando' aparece na cena), passiva ('passive': true; aparece na prosa como feito casual, fora do UNUSED_TRAIT)",
+      "mandatory_use": "preferência de jogo, não infração: o Mestre faz a bênção aparecer sempre que couber; registra last_relevant_turn; bênção que não serve, o patrono oferece renegociar para cima ou trocar",
+      "growth": "bênção cresce por uso em risco real e por marco (nova faceta, alcance, estágio), narrado como cena (rules/rewards.json); não substitui treino; intransferível, morre com o abençoado",
+      "minor": [
+        {
+          "id": "olho_do_selo",
+          "name": "Olho do Selo",
+          "effect": "qualquer fūinjutsu aparece como diagrama legível: sabe o que o selo faz antes de tocá-lo",
+          "mode": "gatilho",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "quando": "um selo à vista"
+        },
+        {
+          "id": "corpo_que_nao_cede",
+          "name": "Corpo que Não Cede ao Cansaço",
+          "effect": "qualquer descanso conta como pleno; a exaustão de chakra recupera em metade do tempo",
+          "mode": "passiva",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "passive": true
+        },
+        {
+          "id": "notacao_de_todos_os_paises",
+          "name": "Língua de Todos os Países",
+          "effect": "não há barreira de idioma no mundo de Naruto, então ela entrega NOTAÇÃO: lê e escreve toda cifra de vila, código de campo e escrita de selo de qualquer país",
+          "mode": "gatilho",
+          "source": "NARUTO RPG campaigns/gojo/save/estado/bencaos.json (a versão revista pelo jogador) (correção de 15/09/2026)",
+          "quando": "uma cifra, código de campo ou escrita de selo à vista"
+        },
+        {
+          "id": "mao_de_oficio",
+          "name": "Mão de Ofício",
+          "effect": "forja, veneno, selo escrito e ferramenta sempre um degrau acima do treino",
+          "mode": "passiva",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "passive": true
+        },
+        {
+          "id": "sorte_discreta",
+          "name": "Sorte Discreta",
+          "effect": "1× por sessão, uma falha normal vira sucesso raspado (não em falha crítica)",
+          "mode": "gatilho",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "quando": "falha normal, 1× por sessão"
+        },
+        {
+          "id": "a_voz_nao_grita_mentira",
+          "name": "A Voz Não Grita Mentira",
+          "effect": "sente quando alguém esconde algo importante em conversa direta",
+          "mode": "gatilho",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "quando": "alguém esconde algo importante em conversa direta"
+        },
+        {
+          "id": "os_bichos_nao_temem",
+          "name": "Os Bichos Não Temem",
+          "effect": "ninken, invocações menores e animais simpatizam por padrão; domesticar vira talento natural",
+          "mode": "passiva",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "passive": true
+        },
+        {
+          "id": "sono_antes_da_tempestade",
+          "name": "Sono Antes da Tempestade",
+          "effect": "um fragmento útil em sonho na véspera de um marco grande",
+          "mode": "gatilho",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "quando": "a véspera de um marco grande"
+        }
+      ],
+      "major": [
+        {
+          "id": "manancial",
+          "name": "Manancial",
+          "effect": "a reserva sobe dois degraus da tabela (rules/magic.json#mana_categories), teto descomunal: chakra de jinchūriki sem Bijū e sem a cruz do jinchūriki",
+          "mode": "passiva",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "passive": true
+        },
+        {
+          "id": "controle_absoluto",
+          "name": "Controle Absoluto",
+          "effect": "Controle Perfeito de nascença (stats.mana.control perfeito, ×0,75 no custo); tenketsu visíveis ao toque; nunca falha por controle, só por reserva",
+          "mode": "passiva",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "passive": true
+        },
+        {
+          "id": "selos_prontos",
+          "name": "Selos que Já Nasceram Prontos",
+          "effect": "metade dos selos em tudo, e rank A ou abaixo com uma mão só",
+          "mode": "passiva",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "passive": true
+        },
+        {
+          "id": "memoria_de_mil_selos",
+          "name": "Memória de Mil Selos",
+          "effect": "assistir a um jutsu grava a sequência inteira (selos, ordem, ritmo, forma, carga): gravar é ter o manual, e o treino de aprender ainda corre (train --jutsu --fonte memoria); não é dōjutsu, não se transplanta nem se rouba; não alcança kekkei genkai, hiden de clã nem senjutsu",
+          "mode": "ativa",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "mechanics": {
+            "learn_source": "memoria"
+          }
+        },
+        {
+          "id": "corpo_de_lenda",
+          "name": "Corpo de Lenda",
+          "effect": "Força e Velocidade 26 de nascença, o topo da faixa 'monstro vivo': cada ponto acima de 20 aparece em feito casual, sempre",
+          "mode": "passiva",
+          "source": "NARUTO RPG campaigns/gojo/save/estado/bencaos.json (a versão revista pelo jogador) (corrigida em 14/09/2026: 20 era teto humano, bênção de papel)",
+          "passive": true
+        },
+        {
+          "id": "carne_que_volta",
+          "name": "Carne que Volta",
+          "effect": "regeneração real: ferida grave fecha em minutos, a pequena nem chega a marcar, e a dor vai junto com a ferida; não devolve membro nem olho perdido",
+          "mode": "passiva",
+          "source": "NARUTO RPG campaigns/gojo/save/estado/bencaos.json (a versão revista pelo jogador) (TM-25)",
+          "passive": true
+        },
+        {
+          "id": "portao_sem_rasgo",
+          "name": "Portão sem Rasgo",
+          "effect": "abre até o Sexto Portão sem sequela permanente; a dor, o colapso e os dias de cama da cena continuam; o Oitavo continua matando",
+          "mode": "passiva",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "passive": true
+        },
+        {
+          "id": "protecao_do_patrono",
+          "name": "Proteção do Patrono",
+          "effect": "1× por arco, um golpe que mataria o PC é anulado, e o patrono silencia por semanas depois",
+          "mode": "passiva",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "passive": true
+        },
+        {
+          "id": "crescimento_acelerado",
+          "name": "Crescimento Acelerado",
+          "effect": "todo treino rende em dobro: no treino por dia, cada sucesso vale dois, no atributo, no domínio e no aprendizado de jutsu (rules/progression.json#training_clock.daily.success_traits)",
+          "mode": "passiva",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2; o 'cada sucesso vale dois' é decisão do autor de 2026-12-26",
+          "passive": true
+        },
+        {
+          "id": "voz_dos_contratos",
+          "name": "Voz dos Contratos",
+          "effect": "contrato de invocação com um clã-chefe desde o início, e o chefe atende cedo: NPC pleno, com rancor e agenda",
+          "mode": "ativa",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2"
+        },
+        {
+          "id": "heranca_da_vida_anterior",
+          "name": "Herança da Vida Anterior",
+          "effect": "a maestria suprema de UMA disciplina da vida passada, no corpo novo desde a infância (Reencarnado ou Adaptado)",
+          "mode": "passiva",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "passive": true
+        },
+        {
+          "id": "o_que_ninguem_ve_chegando",
+          "name": "O Que Ninguém Vê Chegando",
+          "effect": "nunca é surpreendido de verdade: emboscada, genjutsu de abertura e ataque pelas costas dão a fração de segundo que ninguém mais tem",
+          "mode": "passiva",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "passive": true
+        },
+        {
+          "id": "bolso_selado",
+          "name": "Bolso Selado",
+          "effect": "não só guarda, TIRA sem ter selado antes: ferramenta, arma, munição, suprimento, roupa, papel, tinta, comida, remédio comum; não sai gente, coisa viva, chakra, o objeto único de alguém nem dinheiro que não é dele",
+          "mode": "ativa",
+          "source": "NARUTO RPG campaigns/gojo/save/estado/bencaos.json (a versão revista pelo jogador) (ampliada, subiu de Menor a Maior)",
+          "mechanics": {
+            "dimensional_storage": true
+          }
+        },
+        {
+          "id": "juventude",
+          "name": "Juventude",
+          "effect": "o corpo para de envelhecer por volta dos 25; não é imortalidade: ferida, veneno e déficit de chakra matam",
+          "mode": "passiva",
+          "source": "NARUTO RPG campaigns/gojo/save/estado/bencaos.json (a versão revista pelo jogador)",
+          "passive": true
+        },
+        {
+          "id": "leitura_do_rastro",
+          "name": "Leitura do Rastro",
+          "effect": "toca um lugar ou objeto e lê o chakra que ficou dos últimos dias: quem passou, que jutsu se usou, a emoção do momento; o oráculo ainda diz se a pista existe, e ele a acha sem teste",
+          "mode": "ativa",
+          "source": "criada pelo Demiurgus, aprovada pelo autor em 2026-12-26 (pop-ups da N2c)"
+        },
+        {
+          "id": "tenketsu_imortais",
+          "name": "Tenketsu Imortais",
+          "effect": "o sistema de chakra não fecha nem se rompe: Jūken, selo de supressão (Gogyō Fūin), veneno de chakra e os Portões não o bloqueiam nem o danificam",
+          "mode": "passiva",
+          "source": "criada pelo Demiurgus, aprovada pelo autor em 2026-12-26 (pop-ups da N2c)",
+          "passive": true
+        },
+        {
+          "id": "fala_com_a_besta",
+          "name": "Fala com a Besta",
+          "effect": "toda Bijū o reconhece e conversa com ele; jinchūriki e Bestas tendem a cooperar, e ele sente onde cada Besta está",
+          "mode": "ativa",
+          "source": "criada pelo Demiurgus, aprovada pelo autor em 2026-12-26 (pop-ups da N2c)"
+        }
+      ],
+      "supreme": [
+        {
+          "id": "chakra_sem_fundo",
+          "name": "Chakra sem Fundo",
+          "effect": "reserva classe Bijū sem Bijū (a da tabela, rules/magic.json#mana_categories.biju, nunca um número copiado aqui) e o refil de patrono a cada troca: o chakra deixa de ser restrição para este PC, em qualquer ritmo; controle e domínio continuam conquistados",
+          "mode": "passiva",
+          "source": "NARUTO RPG campaigns/gojo/save/estado/bencaos.json (a versão revista pelo jogador) (revista em 14/09/2026: 'SEM FUNDO' que entregava um tanque finito era bênção de papel)",
+          "passive": true
+        },
+        {
+          "id": "o_olho_concedido",
+          "name": "O Olho Concedido",
+          "effect": "um dōjutsu que não vem de sangue, dado pela entidade e desenhado na criação com o jogador: divino, sem custo de uso, não desliga, não é transplantável, hereditário nem roubável; arrancar o olho não transfere nada, e o patrono nota quem tentou",
+          "mode": "passiva",
+          "source": "NARUTO RPG campaigns/gojo/save/estado/bencaos.json (a versão revista pelo jogador) (Os Seis Olhos, revistos em 17/09/2026: sem custo)",
+          "passive": true
+        },
+        {
+          "id": "linhagem_forjada",
+          "name": "Linhagem Forjada",
+          "effect": "um kekkei genkai que não existia no mundo: natureza combinada nova, nomeada na criação; o mundo vai querer entender de onde veio",
+          "mode": "ativa",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2"
+        },
+        {
+          "id": "o_nome_que_nao_se_copia",
+          "name": "O Nome que Não se Copia",
+          "effect": "poder conceitual tirado do domínio da entidade, que quebra a física do chakra (negar, roubar, adiantar, apagar, guardar, dividir o espaço): o conceito inteiro, sem freio",
+          "mode": "ativa",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2; o Mugen da gojo (ampliado em 16/09/2026: o contorno escondia um nerf)"
+        },
+        {
+          "id": "mestre_de_todas_as_artes",
+          "name": "Mestre de Todas as Artes",
+          "effect": "começa Especialista em todas as disciplinas, mais uma escola completa; Lendário e Transcendente continuam sendo jornada",
+          "mode": "passiva",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "passive": true
+        },
+        {
+          "id": "a_intervencao",
+          "name": "A Intervenção",
+          "effect": "a morte verdadeira do PC pode ser anulada pela entidade, decisão dela na hora, sem contador de usos; impede a morte, nunca ressuscita depois",
+          "mode": "passiva",
+          "source": "NARUTO RPG rules/PATRONO.md §43-2",
+          "passive": true
+        },
+        {
+          "id": "o_chakra_do_sabio",
+          "name": "O Chakra do Sábio",
+          "effect": "as células do próprio PC valem o que valiam as do Sábio: força vital que fecha ferida grave em segundos sem selo, energia natural sem virar pedra, afinidade com as cinco naturezas e com Yin e Yang desde o berço (abilities.affinity com as cinco: ×0,75 em todas), juntar duas naturezas num kekkei genkai é treinável sem o sangue, e um dōjutsu próprio, estilizado e desenhado com o jogador, desperta nele. As células são DELE: o Mestre nunca diz que vieram de outro (Hashirama, Hagoromo); o mundo que souber vai cobiçá-las como cobiçou as do Hashirama",
+          "mode": "passiva",
+          "source": "criada pelo Demiurgus, aprovada pelo autor em 2026-12-26 (pop-ups da N2c) ('misture as Células de Hashirama com o Chakra do Sábio ... e na verdade é a célula do PC')",
+          "passive": true
+        },
+        {
+          "id": "o_passo_que_nao_existe",
+          "name": "O Passo que Não Existe",
+          "effect": "vai a qualquer lugar que já viu, na hora, sem selo, sem marca, sem custo: o espaço obedece; não é o Hiraishin, que pede marca",
+          "mode": "ativa",
+          "source": "criada pelo Demiurgus, aprovada pelo autor em 2026-12-26 (pop-ups da N2c)"
+        }
+      ]
+    }
+  },
+  "trait_mechanics": {
+    "source": "leva 334 (N2c): o Naruto não tinha vocabulário e toda bênção com número saía TRAIT_MECHANICS; as chaves que o engine lê neste universo",
+    "rule": "traço NOVO entra com mechanics só deste vocabulário ou com narrative_only: true (TRAIT_INCOMPLETE, TRAIT_MECHANICS); a bênção do catálogo já traz a dela",
+    "vocabulary": {
+      "CHAKRA|INT|FOR|VEL|VONT|CAR": "n: soma no atributo efetivo",
+      "ac": "n: soma na CA",
+      "speed_band": "n: sobe faixas de deslocamento",
+      "dimensional_storage": "true: contêiner dimensional (o Bolso Selado)",
+      "learn_source": "texto: o traço é fonte de aprender jutsu (train --jutsu --fonte <texto>; rules/progression.json#training_clock.daily.learn)",
+      "limits": "[{id, means, condition|kills|touch, only?}]: os limites de um poder de outra obra",
+      "gift_limits": "{id: texto}: o que a dádiva viva ainda não faz (origins.json#patron.gift)"
+    }
   }
 }

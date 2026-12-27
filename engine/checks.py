@@ -848,8 +848,10 @@ def run_learn(c: Campaign, actor: str, art: str, days: int, jutsu: str, *, turn:
             raise EngineError("REF", f"tutor inexistente: {tutor}")
         if rec["id"] not in known(t) and R.fold(rec["name"]) not in known(t):
             raise EngineError("TUTOR_RANK", f"{tutor} não sabe {rec['name']} (abilities.techniques): o tutor ensina o que sabe")
-    elif fonte not in learn["sources"]:
-        raise EngineError("JUTSU_NO_SOURCE", f"sem tutor, diga a fonte: --fonte {' ou '.join(learn['sources'])} (TM-27: sem fonte não se aprende)")
+    elif fonte not in learn["sources"] + [m.get("learn_source") for m in (R.trait_mechanics(u, t) for t in (ch.get("abilities") or {}).get("traits") or []
+                                                                           if isinstance(t, dict)) if m.get("learn_source")]:
+        raise EngineError("JUTSU_NO_SOURCE", f"sem tutor, diga a fonte: --fonte {' ou '.join(learn['sources'])}, ou a de um traço "
+                                             f"(mechanics.learn_source; TM-27: sem fonte não se aprende)")
     if clones:
         if not known(ch) & set(learn["clones"]["techniques"]):
             raise EngineError("BAD_ARGS", f"--clones pede {' ou '.join(learn['clones']['techniques'])} na ficha de {actor}")
@@ -868,7 +870,7 @@ def run_learn(c: Campaign, actor: str, art: str, days: int, jutsu: str, *, turn:
         dice += r["dice"]
     path = f"training.{art}.learning.{rec['id']}"
     before = (((ch.get("training") or {}).get(art) or {}).get("learning") or {}).get(rec["id"]) or {}
-    got = learn_successes(dice, mod, dc, mode)
+    got = learn_successes(dice, mod, dc, mode) * R.daily_success_mult(u, ch)
     new = {"name": rec["name"], "rank": rank, "successes": int(before.get("successes", 0)) + got, "needed": need, "mode": mode}
     for r in records:
         attach_roll(c, turn, r)
@@ -945,7 +947,7 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
             rec["training"]["tutor"] = tutor
         records.append(rec)
         dice += rec["dice"]
-    new = R.training_advance(u, clock, dice, mod, factors)
+    new = R.training_advance(u, clock, dice, mod, factors, R.daily_success_mult(u, doc))
     hours = int(((doc.get("training") or {}).get(art) or {}).get("hours") or 0)
     new["hours_at"] = min(hours, int(clock.get("hours_at", 0)) + per * int(weeks))  # semanas consomem as horas de cena
     prov = " · ".join([prov] + ynotes)

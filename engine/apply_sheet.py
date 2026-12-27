@@ -208,7 +208,8 @@ def _check_learning(c: Campaign, rep: Report, rel: str, turn: dict, before: dict
             mine = [r for r in rolls if r["training"]["art"] == art and r["training"]["jutsu"]["id"] == jid]
             want = int((old.get(jid) or {}).get("successes", 0))
             for r in mine:
-                want += learn_successes(r.get("dice") or [], int(r["training"]["weekly_mod"]), int(r["training"]["dc"]), r["training"]["jutsu"]["mode"])
+                want += learn_successes(r.get("dice") or [], int(r["training"]["weekly_mod"]), int(r["training"]["dc"]),
+                                        r["training"]["jutsu"]["mode"]) * R.daily_success_mult(u, before)
             got = new.get(jid) or {}
             if not mine and got != (old.get(jid) or {}):
                 rep.error("TRAINING_CLOCK", f"{rel}: training.{art}.learning.{jid} mudou sem rolagem: anda só pelo engine train --jutsu")
@@ -267,7 +268,7 @@ def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict
             dice = r.get("dice") or []
             factors = R.training_yield(u, before, int(r["training"].get("from_day", c.today())), len(dice),
                                        tutor=bool(r["training"].get("tutor")))[0]
-            clock = R.training_advance(u, clock, dice, mod, factors)
+            clock = R.training_advance(u, clock, dice, mod, factors, R.daily_success_mult(u, before))
         expected = {"progress": int(clock.get("progress", 0)), "marcos": int(clock.get("marcos", 0)),
                     "pendentes": int(clock.get("pendentes", 0)) - spent.get(art, 0)}
         if daily:

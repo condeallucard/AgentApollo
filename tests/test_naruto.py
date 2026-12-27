@@ -542,6 +542,45 @@ class NarutoPostIsNotPowerTest(NarutoSheetCase):
         self.assertEqual(Campaign.open("sonda").load("quests/quest_onda.json")["accepted_by"], "pc_shin")
 
 
+class NarutoBlessingCatalogTest(NarutoDailyTrainingTest):
+    """Leva 334 (N2c; o autor, 26/12: 'veja no Naruto RPG as bênçãos que tem lá ... e me dê mais bênçãos no mínimo 5'): o
+    Naruto não tinha catálogo nem vocabulário, e toda bênção com número saía TRAIT_MECHANICS. Agora a 43-2 entra na versão
+    revista da gojo, com as cinco novas; o Crescimento faz cada sucesso valer dois, e a Memória de Mil Selos é fonte."""
+
+    def grant(self, *ids):
+        sheet = self.c.load_copy(self.c.character_path("pc_shin"))
+        sheet.setdefault("abilities", {})["traits"] = [{"id": i, "name": i, "source": "patrono"} for i in ids]
+        self.c.write_now(self.c.character_path("pc_shin"), sheet)
+
+    def test_the_catalog_carries_every_tier_and_passes_its_own_vocabulary(self):
+        from engine import outside_powers, rules as R
+        u = Universe("naruto", REPO / "universes")
+        ob = u.rules("origins")["traits"]["origin_blessings"]
+        self.assertGreaterEqual((len(ob["minor"]), len(ob["major"]), len(ob["supreme"])), (8, 15, 7))
+        new = [b["id"] for tier in ("minor", "major", "supreme") for b in ob[tier] if "criada" in b["source"]]
+        self.assertGreaterEqual(len(new), 5)
+        for t in R.trait_catalog(u).values():
+            self.assertEqual(outside_powers.trait_issues(u, t)[0], [], t.get("id"))
+        self.assertTrue(all(b["mode"] in ("ativa", "gatilho", "passiva") for tier in ("minor", "major", "supreme") for b in ob[tier]))
+
+    def test_accelerated_growth_makes_each_success_worth_two(self):
+        self.assertEqual(self.train(20)["clock"]["marcos"], 1)
+        self.c = Campaign.open("sonda")
+        self.grant("crescimento_acelerado")
+        self.assertEqual(self.train(20)["clock"]["marcos"], 3)  # 1 de antes + o sucesso que vale dois
+
+    def test_the_thousand_seals_memory_is_a_learning_source(self):
+        from engine.errors import EngineError
+        tid = self.propose(self.c, intent={"type": "training.art"})
+        with self.assertRaises(EngineError) as ctx:
+            checks.run_learn(Campaign.open("sonda"), "pc_shin", "katon", 1, "jutsu_katon_daiendan", turn=tid, fonte="memoria")
+        self.assertEqual(ctx.exception.code, "JUTSU_NO_SOURCE")
+        self.grant("memoria_de_mil_selos", "crescimento_acelerado")
+        res = checks.run_learn(Campaign.open("sonda"), "pc_shin", "katon", 1, "jutsu_katon_daiendan", turn=tid, fonte="memoria",
+                               rng=lambda s: 20)
+        self.assertIn("2/10 sucessos", res["line"])  # sem tutor, B pede 10; o Crescimento conta o sucesso duas vezes
+
+
 class NarutoSuppressionTest(NarutoSheetCase):
     """Leva 333 (o autor, 26/12: 'Supressão é uma coisa treinada no universo de naruto. Se tiver uma falha nisso, temos que
     consertar'): a 32-3 da fonte não veio; a supressão vencida não era estado, e o jutsu sob ela saía sem teste. Agora a
