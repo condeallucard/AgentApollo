@@ -1,0 +1,103 @@
+{
+  "category": "characters",
+  "description": "As figuras míticas que o grupo npcs_figuras_miticas citava sem registro próprio (leva 335): o patrono do cânone (rules/origins.json#patron.native_allowed) precisa de quem exista no cânone",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "char_ootsutsuki_hagoromo",
+      "type": "character",
+      "name": "Ōtsutsuki Hagoromo",
+      "aliases": [
+        "Hagoromo",
+        "o Sábio dos Seis Caminhos",
+        "Rikudō Sennin"
+      ],
+      "summary": "o Sábio dos Seis Caminhos: filho de Kaguya, selou a mãe com Hamura, foi o primeiro jinchūriki (o Jūbi), ensinou o ninshū e dividiu o Jūbi nas nove Bestas; aparece a quem precisa, não a quem procura",
+      "facts": [
+        {
+          "claim": "com Hamura sela Kaguya; a Árvore arrancada vira o Jūbi, que ele sela no próprio corpo: o primeiro jinchūriki do mundo"
+        },
+        {
+          "claim": "ensina o ninshū como forma de as pessoas se entenderem; no leito de morte divide o Jūbi em nove Bestas e escolhe Ashura como sucessor, não Indra"
+        },
+        {
+          "claim": "aparece a quem precisa, não a quem procura; figura mítica: aparição de campanha, nunca de arco"
+        }
+      ],
+      "source": [
+        "N-CRON §ERA MÍTICA",
+        "N-NPC §FIGURAS MÍTICAS",
+        "N-CAN CAN-15"
+      ]
+    },
+    {
+      "id": "char_ashura",
+      "type": "character",
+      "name": "Ashura",
+      "aliases": [
+        "Ōtsutsuki Ashura"
+      ],
+      "summary": "o filho mais novo de Hagoromo, o esforçado: escolhido sucessor no lugar de Indra; a linhagem dele é a dos Senju, e a alma dele se reencarna geração após geração",
+      "facts": [
+        {
+          "claim": "Hagoromo o escolhe sucessor no lugar de Indra, o gênio, que não aceita"
+        },
+        {
+          "claim": "o ódio entre as linhagens de Indra (Uchiha) e Ashura (Senju) se reencarna geração após geração: todo conflito do mundo shinobi é eco disso"
+        }
+      ],
+      "source": [
+        "N-CRON §ERA MÍTICA"
+      ]
+    },
+    {
+      "id": "char_ootsutsuki_kaguya",
+      "type": "character",
+      "name": "Ōtsutsuki Kaguya",
+      "aliases": [
+        "Kaguya"
+      ],
+      "summary": "a origem: comeu o fruto da Árvore Divina e foi a primeira usuária de chakra; governou pelo medo até os filhos a selarem; escala SS; o corpo selado é guardado pela linhagem de Hamura na Lua",
+      "facts": [
+        {
+          "claim": "come o fruto da Árvore Divina, primeira usuária de chakra, governa pelo medo; selada por Hagoromo e Hamura"
+        },
+        {
+          "claim": "o Zetsu Negro é a vontade dela e engana todos, desde antes de todos"
+        },
+        {
+          "claim": "escala SS; figura mítica: aparição de campanha, nunca de arco"
+        }
+      ],
+      "source": [
+        "N-CRON §ERA MÍTICA",
+        "N-NPC §FIGURAS MÍTICAS"
+      ]
+    },
+    {
+      "id": "char_shinigami",
+      "type": "character",
+      "name": "Shinigami",
+      "aliases": [
+        "o Deus da Morte",
+        "Shiki Fūjin"
+      ],
+      "summary": "o Deus da Morte: existe de fato e é invocável por um kinjutsu que custa a alma do conjurador; não é metáfora",
+      "facts": [
+        {
+          "claim": "invocável por kinjutsu, e o preço é a alma do conjurador"
+        },
+        {
+          "claim": "as Bestas o conhecem: é deste cosmos (o limite de conhecimento das Bestas é só o que vem de fora)"
+        }
+      ],
+      "source": [
+        "N-CULT §religião",
+        "N-NPC §FIGURAS MÍTICAS",
+        "NSM §29"
+      ]
+    }
+  ]
+}

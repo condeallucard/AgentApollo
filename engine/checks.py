@@ -870,8 +870,11 @@ def run_learn(c: Campaign, actor: str, art: str, days: int, jutsu: str, *, turn:
         dice += r["dice"]
     path = f"training.{art}.learning.{rec['id']}"
     before = (((ch.get("training") or {}).get(art) or {}).get("learning") or {}).get(rec["id"]) or {}
-    got = learn_successes(dice, mod, dc, mode) * R.daily_success_mult(u, ch)
-    new = {"name": rec["name"], "rank": rank, "successes": int(before.get("successes", 0)) + got, "needed": need, "mode": mode}
+    raw = learn_successes(dice, mod, dc, mode)
+    factor = R.training_yield(u, ch, c.today(), 1)[0][0]  # o fator de #multipliers (Crescimento, infância e alma do reencarnado)
+    got, carry = R.daily_credit(raw * factor, float(before.get("sobra", 0)))
+    new = {"name": rec["name"], "rank": rank, "successes": int(before.get("successes", 0)) + got, "needed": need, "mode": mode,
+           **({"sobra": carry} if carry else {})}
     for r in records:
         attach_roll(c, turn, r)
     data = c.load_copy(turn_rel(c, turn))
@@ -880,7 +883,7 @@ def run_learn(c: Campaign, actor: str, art: str, days: int, jutsu: str, *, turn:
     c.write_now(turn_rel(c, turn), data)
     name = (ch.get("profile") or {}).get("name") or actor
     line = (f"🎲 treino {art} ({rec['name']}, {mode}{', ' + str(clones) + ' clones' if clones else ''}): {total}d20 em pares, "
-            f"{'o maior' if mode == 'tutor' else 'o menor'} de cada par {mod:+d} vs CD {dc} → {got} sucesso(s)\n"
+            f"{'o maior' if mode == 'tutor' else 'o menor'} de cada par {mod:+d} vs CD {dc} → {raw} sucesso(s)" + (f" × {factor:g} = {got}" if factor != 1 else "") + "\n"
             f"🏋️ {name} aprende {rec['name']} ({rank}): {new['successes']}/{need} sucessos"
             f"\n⚙️ {prov} · {rec['name']} rank {rank} (canon {rec['id']}) · {mode}: {need} sucessos "
             f"(rules/progression.json#training_clock.daily.learn)")
@@ -947,7 +950,7 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
             rec["training"]["tutor"] = tutor
         records.append(rec)
         dice += rec["dice"]
-    new = R.training_advance(u, clock, dice, mod, factors, R.daily_success_mult(u, doc))
+    new = R.training_advance(u, clock, dice, mod, factors)
     hours = int(((doc.get("training") or {}).get(art) or {}).get("hours") or 0)
     new["hours_at"] = min(hours, int(clock.get("hours_at", 0)) + per * int(weeks))  # semanas consomem as horas de cena
     prov = " · ".join([prov] + ynotes)

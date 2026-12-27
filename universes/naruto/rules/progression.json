@@ -144,10 +144,7 @@
         },
         "medida": "medida de 2026-12-26 (média de dias, pela CD 20 e o teto de um rank acima do domínio): INT 10 com a arte em D aprende C em 2,4 dias com tutor e 16,7 sem; INT 12 com C aprende B em 3,2 com tutor e 17,8 sem; INT 14 com B aprende A em 4 com tutor e 13,3 sem; INT 18 com A aprende S em 8 com tutor e 24 sem. Com a arte em B ou mais o dado quase sempre passa e a tabela é a conta; os clones dividem os dias por K+1; o que conta é o domínio da ficha, nunca o posto (CAN-29)"
       },
-      "success_traits": {
-        "crescimento_acelerado": 2
-      },
-      "success_traits_note": "decisão do autor de 2026-12-26 (pop-up da N2c, 'Cada sucesso vale dois'): no treino por dia, o fator da bênção multiplica o sucesso (atributo, domínio e aprendizado de jutsu); os outros fatores de #multipliers (a infância e a alma do reencarnado) seguem só no relógio semanal"
+      "factors": "o sucesso do dia vale o produto dos clock_factor de #multipliers que valem para a ficha naquele dia: Crescimento Acelerado ×2, infância do reencarnado ×2, alma do reencarnado ×1,5 (decisões do autor de 2026-12-26, 'Cada sucesso vale dois', e 2026-12-27, 'vale no diário também'); vale no atributo, no domínio e no aprendizado de jutsu; a fração passa ao dia seguinte (clock.sobra, learning.<jutsu>.sobra), nunca se perde"
     },
     "attributes": {
       "espada": [
@@ -157,6 +154,19 @@
       "default": [
         "INT"
       ]
+    }
+  },
+  "multipliers": {
+    "tutor": {
+      "clock_factor": null,
+      "note": "no treino por dia o tutor já entra pela tabela do aprendizado (#training_clock.daily.learn, com tutor) e como fonte do médio (#training_clock.daily.medium_sources): o ×2 do relógio semanal contaria duas vezes"
+    },
+    "reencarnado_alma": {
+      "phase": [
+        "academia",
+        "shinobi"
+      ],
+      "phase_note": "as fases do Naruto (#life_phases) não têm adolescencia nem adulta: a alma vale depois da infância, como no _base; sem isto o train de um reencarnado caía em KeyError (leva 335)"
     }
   }
 }

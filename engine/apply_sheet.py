@@ -206,10 +206,12 @@ def _check_learning(c: Campaign, rep: Report, rel: str, turn: dict, before: dict
         old, new = ((((d.get("training") or {}).get(art) or {}).get("learning") or {}) for d in (before, after))
         for jid in set(old) | set(new):
             mine = [r for r in rolls if r["training"]["art"] == art and r["training"]["jutsu"]["id"] == jid]
-            want = int((old.get(jid) or {}).get("successes", 0))
+            want, carry = int((old.get(jid) or {}).get("successes", 0)), float((old.get(jid) or {}).get("sobra", 0))
             for r in mine:
-                want += learn_successes(r.get("dice") or [], int(r["training"]["weekly_mod"]), int(r["training"]["dc"]),
-                                        r["training"]["jutsu"]["mode"]) * R.daily_success_mult(u, before)
+                raw = learn_successes(r.get("dice") or [], int(r["training"]["weekly_mod"]), int(r["training"]["dc"]),
+                                      r["training"]["jutsu"]["mode"])
+                n, carry = R.daily_credit(raw * R.training_yield(u, before, int(r["training"]["from_day"]), 1)[0][0], carry)
+                want += n
             got = new.get(jid) or {}
             if not mine and got != (old.get(jid) or {}):
                 rep.error("TRAINING_CLOCK", f"{rel}: training.{art}.learning.{jid} mudou sem rolagem: anda só pelo engine train --jutsu")
@@ -268,7 +270,7 @@ def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict
             dice = r.get("dice") or []
             factors = R.training_yield(u, before, int(r["training"].get("from_day", c.today())), len(dice),
                                        tutor=bool(r["training"].get("tutor")))[0]
-            clock = R.training_advance(u, clock, dice, mod, factors, R.daily_success_mult(u, before))
+            clock = R.training_advance(u, clock, dice, mod, factors)
         expected = {"progress": int(clock.get("progress", 0)), "marcos": int(clock.get("marcos", 0)),
                     "pendentes": int(clock.get("pendentes", 0)) - spent.get(art, 0)}
         if daily:

@@ -288,7 +288,15 @@
       "see": [
         "rules/origins.json#traits.origin_blessings",
         "rules/origins.json#trait_mechanics",
-        "rules/progression.json#training_clock.daily.success_traits"
+        "rules/progression.json#training_clock.daily.factors"
+      ]
+    },
+    {
+      "when": "patrono do cânone, opção B, Ōtsutsuki, a Besta como patrono, o Sábio, Indra, Ashura, Kaguya, Shinigami, espírito do antepassado",
+      "see": [
+        "rules/origins.json#patron.option_b",
+        "rules/origins.json#patron.native_allowed",
+        "rules/origins.json#patron.ancestors"
       ]
     }
   ]

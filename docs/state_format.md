@@ -584,6 +584,11 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
 - **Patrono** (SM XI-3): o personagem de `config.patron.id` dispensa
   `profile.race` (o Deus Exterior não está em `rules/races.json`); se
   houver, é texto livre e não gera `UNKNOWN_RACE`.
+- **Patrono do cânone** (`rules/origins.json#patron.native_allowed`, `#patron.ancestors`):
+  `config.patron.canon` = id de cânone da lista (`PATRON_NATIVE`); o antepassado é patrono só
+  do PC do mesmo clã: `profile.clan` (chave de `rules/origins.json#clan.clans`) no PC e, no
+  antepassado criado, `config.patron.ancestor` = id de uma ficha com `status: dead` e o
+  mesmo `profile.clan` (`PATRON_ANCESTOR`).
 - **Dádiva viva** (`rules/origins.json#patron.gift`): `config.patron.gift` = id de um
   traço do PC em `config.supreme_gifts` (`PATRON_GIFT`); `config.patron.refusal_words`;
   no traço, `mechanics.gift_limits` = `{id: texto}`; `npc_decisions[].refused` =

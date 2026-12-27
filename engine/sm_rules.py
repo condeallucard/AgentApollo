@@ -58,10 +58,12 @@ def _native_patron(c: Campaign, rep: Report, patron, pc: dict, where: str) -> No
     if not isinstance(patron, dict):
         return
     rule = c.universe.rules("origins").get("patron", {})
-    native = rule.get("native_allowed") or []
+    anc = rule.get("ancestors") or {}
+    native = (rule.get("native_allowed") or []) + list(anc.get("canon") or {})
     if patron.get("canon") and patron["canon"] not in native:
         rep.error("PATRON_NATIVE", f"patron.canon {patron['canon']!r}: este universo aceita como patrono do cânone só "
-                                   f"{', '.join(native) or 'nenhum'} (rules/origins.json#patron.native_allowed)", where)
+                                   f"{', '.join(native) or 'nenhum'} (rules/origins.json#patron.native_allowed, #patron.ancestors)", where)
+    _ancestor_patron(c, rep, patron, pc, anc, where)
     low = []
     for item in (rule.get("native_ceiling") or {}).get("items") or []:
         node = pc
@@ -72,6 +74,26 @@ def _native_patron(c: Campaign, rep: Report, patron, pc: dict, where: str) -> No
     if low:
         rep.warn("PATRON_BELOW_NATIVE", f"o pacote do patrono fica abaixo do maior pacote nativo: {'; '.join(low)} "
                                         f"(rules/origins.json#patron.native_ceiling: patrono é acima do nativo)", where)
+
+
+def _ancestor_patron(c: Campaign, rep: Report, patron: dict, pc: dict, anc: dict, where: str) -> None:
+    """Leva 335 (NSM §43, Opção B; decisão do autor de 2026-12-27): o espírito de um antepassado é patrono só do PC do mesmo
+    clã (profile.clan): o do cânone pela tabela #patron.ancestors.canon, o criado (config.patron.ancestor) é ficha morta."""
+    mine = (pc.get("profile") or {}).get("clan")
+    canon_clan = (anc.get("canon") or {}).get(patron.get("canon"))
+    if canon_clan and canon_clan != mine:
+        rep.error("PATRON_ANCESTOR", f"patron.canon {patron['canon']!r} é antepassado do clã {canon_clan}, e o PC tem profile.clan "
+                                     f"{mine!r} (rules/origins.json#patron.ancestors)", where)
+    if not patron.get("ancestor"):
+        return
+    if not anc:
+        rep.error("PATRON_ANCESTOR", "patron.ancestor: este universo não tem antepassado patrono (rules/origins.json#patron.ancestors)", where)
+        return
+    a = c.character(patron["ancestor"]) or {}
+    clan = (a.get("profile") or {}).get("clan")
+    if not a or a.get("status") != "dead" or not clan or clan != mine:
+        rep.error("PATRON_ANCESTOR", f"patron.ancestor {patron['ancestor']!r}: o antepassado criado é uma ficha com status dead e o "
+                                     f"mesmo profile.clan do PC ({mine!r}; o dele: {clan!r}) (rules/origins.json#patron.ancestors)", where)
 
 
 # ---------------------------------------------------------------- criação (SM §5-A, §8, XI-1..XI-5)

@@ -15,13 +15,23 @@
     "source": "NSM §43 (source/rules/PATRONO.md) (T-101, T-102)",
     "what": "Opção A: Deus Exterior (de fora do cosmos de chakra); Opção B: camada Ōtsutsuki, entidade do cânone",
     "native_allowed": [
-      "char_otsutsuki_hagoromo",
-      "char_otsutsuki_hamura",
+      "char_ootsutsuki_hagoromo",
+      "char_ootsutsuki_hamura",
       "char_indra",
       "char_ashura",
-      "char_kurama"
+      "char_ootsutsuki_kaguya",
+      "char_shinigami",
+      "biju_shukaku",
+      "biju_matatabi",
+      "biju_isobu",
+      "biju_son_goku",
+      "biju_kokuo",
+      "biju_saiken",
+      "biju_chomei",
+      "biju_gyuki",
+      "biju_kurama"
     ],
-    "native_allowed_note": "patrono nativo do cânone (Besta, ancestral, eco de Indra/Ashura) com o mesmo teto do externo",
+    "native_allowed_note": "patrono nativo do cânone, com o mesmo teto do externo (NSM §43, Opção B: o Sábio, as reencarnações de Indra e Ashura, o Shinigami, as Bestas com Cauda, o clã Ōtsutsuki); leva 335: a lista apontava para ids que não existiam (char_kurama, char_otsutsuki_*), e um patrono do cânone era recusado ou ficava sem registro",
     "native_ceiling": {
       "source": "NSM §43-2, 29 (source/rules/PATRONO.md, LINHAGEM.md): o maior pacote nativo é o jinchūriki",
       "items": [
@@ -33,7 +43,27 @@
         }
       ]
     },
-    "dials": {}
+    "dials": {},
+    "option_b": {
+      "source": "NSM §43, Opção B (source/rules/PATRONO.md): 'o que muda é a VOZ e a origem, nunca o teto'",
+      "package": "o mesmo catálogo e a mesma régua de #traits.origin_blessings (acima do jinchūriki, sem slots, Supremas sem freio); a bênção vem vestida de cânone",
+      "dress": {
+        "chakra": "chakra emprestado: Manancial e Chakra sem Fundo são o chakra da Besta ou do Sábio correndo no PC",
+        "memory": "memória de linhagem: Herança da Vida Anterior e Memória de Mil Selos são a lembrança de Indra, de Ashura ou do antepassado",
+        "technique": "técnica ancestral: Linhagem Forjada e O Nome que Não se Copia são a arte esquecida do clã Ōtsutsuki ou do antepassado"
+      },
+      "voice": "a voz interior do PC é a Besta selada ou o espírito do antepassado: NPC pleno com memória, rancor e agenda, e o conhecimento do cânone (biju_*: não reconhece o que vem de fora do cosmos de chakra)",
+      "bill": "o abençoado do cânone paga a conta do cânone: quem sabe ler o sinal (Akatsuki pela Besta, Zetsu Negro pelos Ōtsutsuki, o clã pelo antepassado) passa a querê-lo; a Besta patrona não tira a cruz do jinchūriki se o PC também for um"
+    },
+    "ancestors": {
+      "source": "NSM §43, Opção B ('o próprio espírito de um antepassado'); decisão do autor de 2026-12-27 ('Canônico ou criado')",
+      "rule": "o antepassado é patrono só do PC do mesmo clã (profile.clan, chave de #clan.clans): o do cânone por config.patron.canon, o criado na sessão zero por config.patron.ancestor (ficha com status dead e o mesmo profile.clan, marcada como criada); PATRON_ANCESTOR",
+      "canon": {
+        "char_senju_hashirama": "senju",
+        "char_senju_tobirama": "senju",
+        "char_uchiha_madara": "uchiha"
+      }
+    }
   },
   "clan": {
     "source": "NSM §31, 31-2 (source/rules/LINHAGEM.md) (T-088, revista: só neste universo); CAN-08, CAN-11",
@@ -256,7 +286,7 @@
         {
           "id": "crescimento_acelerado",
           "name": "Crescimento Acelerado",
-          "effect": "todo treino rende em dobro: no treino por dia, cada sucesso vale dois, no atributo, no domínio e no aprendizado de jutsu (rules/progression.json#training_clock.daily.success_traits)",
+          "effect": "todo treino rende em dobro: no treino por dia, cada sucesso vale dois, no atributo, no domínio e no aprendizado de jutsu (rules/progression.json#multipliers.crescimento_acelerado, #training_clock.daily.factors)",
           "mode": "passiva",
           "source": "NARUTO RPG rules/PATRONO.md §43-2; o 'cada sucesso vale dois' é decisão do autor de 2026-12-26",
           "passive": true

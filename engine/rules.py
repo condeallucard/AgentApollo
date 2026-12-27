@@ -579,31 +579,30 @@ def training_weeks_due(u: Universe, ch: dict) -> list[tuple[str, int, int]]:
     return out
 
 
-def daily_success_mult(u: Universe, ch: dict | None) -> int:
-    """Quanto vale um sucesso no treino por dia (rules/progression.json#training_clock.daily.success_traits): o maior fator dos
-    traços da ficha (o Crescimento Acelerado: cada sucesso vale dois; decisão do autor de 2026-12-26), 1 sem traço."""
-    table = ((u.rules("progression")["training_clock"].get("daily") or {}).get("success_traits")) or {}
-    own = {t.get("id") for t in ((ch or {}).get("abilities") or {}).get("traits") or [] if isinstance(t, dict)}
-    return max([int(n) for tid, n in table.items() if tid in own] or [1])
+def daily_credit(units: float, carry: float = 0.0) -> tuple[int, float]:
+    """Sucessos inteiros de ``units`` (sucessos × fator de #multipliers) mais a sobra de antes, e a nova sobra: o ×1,5 da
+    alma do reencarnado não perde o meio sucesso, ele passa ao dia seguinte (decisão do autor de 2026-12-27)."""
+    whole = int(units + carry + 1e-9)
+    return whole, round(units + carry - whole, 6)
 
 
-def training_advance(u: Universe, clock: dict | None, dice: list[int], mod: int, factors: list[float] | None = None,
-                     success_mult: int = 1) -> dict:
+def training_advance(u: Universe, clock: dict | None, dice: list[int], mod: int, factors: list[float] | None = None) -> dict:
     """Relógio depois das semanas roladas: a folga soma (só a positiva leva o fator de #multipliers; falha desconta,
     piso 0) e o marco fecha no limiar."""
     tc = u.rules("progression")["training_clock"]
     prog, marcos, pend = (int((clock or {}).get(k, 0)) for k in ("progress", "marcos", "pendentes"))
     if tc.get("daily"):  # o dia de treino do universo (Naruto, P-08): sucesso = menor; margem ou natural = médio; N sucessos = médio
-        dd, medios = tc["daily"], int((clock or {}).get("medios", 0))
-        for d in dice:
+        dd, medios, carry = tc["daily"], int((clock or {}).get("medios", 0)), float((clock or {}).get("sobra", 0))
+        for i, d in enumerate(dice):
             if d + mod < int(tc["dc"]) and d != int(dd["natural_medium"]):
                 continue
-            for _ in range(max(1, int(success_mult))):  # o sucesso que vale dois conta duas vezes inteiro (#daily.success_traits)
+            n, carry = daily_credit(factors[i] if factors else 1.0, carry)  # o fator de #multipliers multiplica o sucesso
+            for _ in range(n):
                 marcos, pend, prog = marcos + 1, pend + 1, prog + 1
                 medios += int(d == int(dd["natural_medium"]) or d + mod >= int(tc["dc"]) + int(dd["margin_medium"]))
                 if prog >= int(dd["successes_per_medium"]):
                     prog, medios = 0, medios + 1
-        return {"progress": prog, "marcos": marcos, "pendentes": pend, "medios": medios}
+        return {"progress": prog, "marcos": marcos, "pendentes": pend, "medios": medios, **({"sobra": carry} if carry else {})}
     for i, d in enumerate(dice):
         gain = d + mod - int(tc["dc"])
         prog = max(0, prog + (int(gain * factors[i]) if factors and gain > 0 else gain))  # fator ×1,5: a fração cai

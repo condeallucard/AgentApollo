@@ -581,6 +581,65 @@ class NarutoBlessingCatalogTest(NarutoDailyTrainingTest):
         self.assertIn("2/10 sucessos", res["line"])  # sem tutor, B pede 10; o Crescimento conta o sucesso duas vezes
 
 
+class NarutoReincarnatedDailyTest(NarutoDailyTrainingTest):
+    """Leva 335 (o autor, 27/12: 'Sim, vale no diário também'): os fatores do reencarnado (#multipliers) não valiam no treino
+    por dia, e o da alma pedia fases que o Naruto não tem (KeyError no train). Agora o sucesso do dia vale o produto dos
+    fatores, a fração passa ao dia seguinte, e o tutor fica fora (já está na tabela do aprendizado)."""
+
+    def reincarnate(self):
+        sheet = self.c.load_copy(self.c.character_path("pc_shin"))
+        sheet["profile"]["origin"] = "reincarnated"
+        self.c.write_now(self.c.character_path("pc_shin"), sheet)
+        meta = self.c.load_copy("campaign.json")
+        meta.setdefault("config", {})["background"] = {"previous_life": "engenheiro", "profile": "especialista", "domains": ["engenharia"]}
+        self.c.write_now("campaign.json", meta)
+
+    def test_the_soul_factor_carries_the_half_success_to_the_next_day(self):
+        self.reincarnate()
+        first = self.train(20)["clock"]
+        self.assertEqual((first["marcos"], first.get("sobra")), (1, 0.5))
+        self.c = Campaign.open("sonda")
+        self.assertEqual(self.train(20)["clock"]["marcos"], 3)  # 1,5 + 0,5 de sobra = 2 inteiros
+
+    def test_the_tutor_does_not_double_the_daily_success(self):
+        from engine import rules as R
+        u = Universe("naruto", REPO / "universes")
+        self.assertEqual(R.training_yield(u, self.c.character("pc_shin"), self.c.today(), 1, tutor=True)[0], [1.0])
+
+
+class NarutoCanonPatronTest(unittest.TestCase):
+    """Leva 335 (Opção B, NSM §43): a lista de patronos do cânone apontava para ids que não existiam (char_kurama,
+    char_otsutsuki_*), e Hagoromo, Ashura, Kaguya e o Shinigami não tinham registro. Todo patrono nativo existe no cânone."""
+
+    def test_every_native_patron_is_a_canon_record(self):
+        u = Universe("naruto", REPO / "universes")
+        native = u.rules("origins")["patron"]["native_allowed"]
+        self.assertEqual([x for x in native if not u.canon_get(x)], [])
+        self.assertTrue({"biju_kurama", "char_ootsutsuki_hagoromo", "char_shinigami"} <= set(native))
+        self.assertEqual([x for x in u.rules("origins")["patron"]["ancestors"]["canon"] if not u.canon_get(x)], [])
+
+    def test_an_ancestor_is_patron_only_of_its_own_clan(self):
+        from engine.sm_rules import _ancestor_patron
+        from engine.validate import Report
+
+        class C:  # só o que _ancestor_patron lê
+            def __init__(self, chars):
+                self.chars = chars
+
+            def character(self, cid):
+                return self.chars.get(cid)
+        anc = Universe("naruto", REPO / "universes").rules("origins")["patron"]["ancestors"]
+        senju = {"profile": {"clan": "senju"}}
+        cases = [({"canon": "char_senju_hashirama"}, senju, {}, []),
+                 ({"canon": "char_senju_hashirama"}, {"profile": {"clan": "uchiha"}}, {}, ["PATRON_ANCESTOR"]),
+                 ({"ancestor": "npc_avo"}, senju, {"npc_avo": {"status": "dead", "profile": {"clan": "senju"}}}, []),
+                 ({"ancestor": "npc_avo"}, senju, {"npc_avo": {"status": "active", "profile": {"clan": "senju"}}}, ["PATRON_ANCESTOR"])]
+        for patron, pc, chars, want in cases:
+            rep = Report()
+            _ancestor_patron(C(chars), rep, patron, pc, anc, "campaign.json")
+            self.assertEqual([e["code"] for e in rep.errors], want, patron)
+
+
 class NarutoSuppressionTest(NarutoSheetCase):
     """Leva 333 (o autor, 26/12: 'Supressão é uma coisa treinada no universo de naruto. Se tiver uma falha nisso, temos que
     consertar'): a 32-3 da fonte não veio; a supressão vencida não era estado, e o jutsu sob ela saía sem teste. Agora a

@@ -1341,7 +1341,11 @@ def routine_close(c: Campaign, start_abs: int, end_abs: int, report: list[str]) 
             new = new or c.load_copy(c.character_path(cid))
             rng = seeded(c.meta.get("id"), "rotina", cid, art, days[0], days[-1])
             mod = R.training_mod(u, new, art)[0]
-            clock = R.training_advance(u, t.get("clock") or {}, [rng(20) for _ in days], mod, None, R.daily_success_mult(u, new))
+            try:
+                factors = R.training_yield(u, new, days[0], len(days))[0]
+            except EngineError:  # NPC reencarnado sem profile.birth: a rotina segue sem o fator, o validate cobra a ficha
+                factors = None
+            clock = R.training_advance(u, t.get("clock") or {}, [rng(20) for _ in days], mod, factors)
             attrs, ab = new["stats"]["attributes"], new.setdefault("abilities", {})
             attr = max(tc["attributes"].get(art, tc["attributes"]["default"]), key=lambda a: int(attrs.get(a, 0) or 0))
             gained = []
