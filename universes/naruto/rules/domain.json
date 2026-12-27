@@ -237,5 +237,66 @@
         6
       ]
     }
+  },
+  "investment": {
+    "source": "decisão do autor de 2026-12-27 (pop-up dos furos da varredura: 'A do MT, em ryō (Recomendado)'); a regra é a do MT (rules/domain.json#investment, decisão de 2026-11-13), sem moeda: o capital e a renda em ryō (money.copper)",
+    "rule": "investimento numa linha: o turno grava em investimentos[] da ficha {id, nome, tipo: comum|inovacao, capital_copper} e paga o capital do tesouro ou da bolsa do PC com reason 'investimento:<id>' (INVESTMENT_UNPAID); comprar, contratar, plantar é montagem da pasta, sem turno no meio. Rende a cada fechamento (domain --season), no ritmo do mundo",
+    "comum": {
+      "return_per_year": 0.1,
+      "rule": "o que o mundo ninja também faz (ferraria de ferramentas, casa de chá, pousada, rota de carga entre países): o retorno do mundo sobre o capital, até o teto anti-inflação do domínio, porque há concorrência"
+    },
+    "inovacao": {
+      "rule": "o que o mundo não tem e só o PC traz (banco, imprensa, destilado, rotação de culturas; INNOVATION_NATIVE): {natureza, margem (0–1 do volume por ano: o juro do banco, o lucro da venda; do jogador), pracas: [locais com population, alcançados pelo domínio, por rota ou pela fama do PC]}: o primeiro do mundo leva a fatia inteira. Renda por ano = mín(capital × giro, procura) × margem; procura = Σ PIB das praças × a fatia da natureza. Sem faixa: o teto é a praça. O preço que o mundo já cobra (o agiota a ~40% ao ano, Turim) é âncora da reação do povo, nunca teto. O negócio próprio do PC fora do domínio segue economy.json#business (SM §26)",
+      "copy": "decisão do autor, 2026-11-13: o que o reencarnado inventou ou trouxe (produto, receita, método, instituição, obra escrita, arte) ninguém replica nem abre concorrência, nem quem viu, roubou ou trabalhou com ele. O nativo faz no máximo uma imitação pior, que é fato do mundo (evento, rumor) e não divide a procura nem a margem do original (INNOVATION_COPIED); cópia que vende em concorrência não entra em fio, rumor, evento nem menu, sessão zero inclusa (COPY_THREAT, copy_words; giraud_ashton T000003, 2026-11-22). Ensinar um gesto (origins.json#earth_teaching) não é entregar o produto",
+      "copy_words": [
+        "copia pirata",
+        "copias piratas",
+        "edicao pirata",
+        "edicoes piratas",
+        "livro pirata",
+        "livros piratas",
+        "piratead",
+        "copias baratas",
+        "copias mal feitas",
+        "contrafac"
+      ],
+      "natures": {
+        "credito": {
+          "share": 0.25,
+          "turns": 1,
+          "example": "a casa de crédito da vila: o capital emprestado, a margem é o juro ao ano"
+        },
+        "comida": {
+          "share": 0.575,
+          "turns": 4,
+          "example": "a conserva para missão longa, o lámen novo"
+        },
+        "bebida": {
+          "share": 0.225,
+          "turns": 4,
+          "example": "o saquê novo, o chá de outra terra"
+        },
+        "tecido": {
+          "share": 0.125,
+          "turns": 2,
+          "example": "o tecido de colete que não rasga"
+        },
+        "combustivel_luz": {
+          "share": 0.075,
+          "turns": 4,
+          "example": "a lanterna que não apaga na chuva"
+        },
+        "ferramenta": {
+          "share": 0.05,
+          "turns": 2,
+          "example": "a ferramenta ninja nova, o selo pronto"
+        },
+        "luxo_servico": {
+          "share": 0.05,
+          "turns": 4,
+          "example": "o correio entre vilas, a casa de banho, o seguro da carga"
+        }
+      }
+    }
   }
 }

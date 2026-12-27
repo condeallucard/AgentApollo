@@ -183,7 +183,7 @@
       "base": 60000
     },
     "casa_modesta": {
-      "category": "imóvel",
+      "category": "imoveis",
       "range": [
         2000000,
         2000000
@@ -191,7 +191,7 @@
       "base": 2000000
     },
     "propriedade_de_cla": {
-      "category": "imóvel",
+      "category": "imoveis",
       "range": [
         20000000,
         20000000
@@ -277,6 +277,55 @@
       "base": 15000,
       "effect": "como a dose, com o envenenado forte (2d6 por rodada); só o antídoto do mesmo veneno ou iryō Proficiente o para",
       "effect_source": "rpg_adaptation (Demiurgus, 2026-12-27, N3): decisão do autor no pop-up das ferramentas, 'Efeito, uso único'; a lista é a da NSM §27 (source/rules/DISCIPLINAS.md); o preço pela régua 1 ryō ≈ 10 ienes (§36-4 ①), perto da kunai de 300; o efeito nunca é dano por si: o dano é da escada (rules/ranks.json#spell_damage) ou da arte"
+    },
+    "quarto_de_um_comodo": {
+      "category": "imoveis",
+      "range": [
+        1000000,
+        1000000
+      ],
+      "base": 1000000,
+      "note": "o apartamento do genin sozinho (o do Naruto): pela régua 1 ryō ≈ 10 ienes, o aluguel de ~50 mil ienes"
+    },
+    "agua_odre": {
+      "category": "água",
+      "range": [
+        20,
+        20
+      ],
+      "base": 20,
+      "note": "o odre de água de viagem; no deserto, o preço da região"
     }
+  },
+  "rent": {
+    "source": "decisão do autor de 2026-12-27 (pop-up dos furos da varredura: 'Mensal pela régua (Recomendado)'); a régua 1 ryō ≈ 10 ienes (NSM §36-4 ①)",
+    "per_year": 0.06,
+    "per_year_small": 0.06,
+    "small": [
+      "quarto_de_um_comodo"
+    ],
+    "advance_months": 1,
+    "rule": "aluguel por mês = valor do imóvel × 6% ao ano / 12 (engine price aluguel_<imóvel>): o quarto de um cômodo 5 mil ryō, a casa modesta 10 mil; pago adiantado, cada mês um agendado que debita quem aluga; o preço que o dono pede fica em world/prices.json",
+    "note": "o órfão genin mora com a pensão da vila (o Naruto, na obra): a vila paga o quarto, e o PC paga só se sair dele"
+  },
+  "regional_modifiers": {
+    "source": "decisão do autor de 2026-12-27 (pop-up dos furos da varredura: 'Pelos países da obra (Recomendado)'); o MT tem a mesma tabela (região → categoria → ×)",
+    "pais_do_vento": {
+      "água": 3.0,
+      "comida": 1.3
+    },
+    "pais_da_agua": {
+      "comida": 0.8,
+      "ferramenta ninja": 1.2,
+      "arma": 1.2
+    },
+    "pais_da_terra": {
+      "arma": 0.8,
+      "ferramenta ninja": 0.8
+    },
+    "pais_do_raio": {
+      "arma": 0.9
+    },
+    "note": "o País do Fogo é a base (×1). As Ondas sob o Gatō não são região: são condição do mundo (world/state.json, a do preset), que sai quando a ponte abre"
   }
 }

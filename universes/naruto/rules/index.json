@@ -357,6 +357,30 @@
         "rules/origins.json#sealed_power",
         "rules/combat.json#conditions.manto_bijuu"
       ]
+    },
+    {
+      "when": "investir, investimento, negócio próprio, comprar terra, oficina, casa de chá, pousada, rota de carga, inovação",
+      "see": [
+        "rules/domain.json#investment"
+      ]
+    },
+    {
+      "when": "aluguel, alugar quarto, morar em Konoha, apartamento",
+      "see": [
+        "rules/economy.json#rent"
+      ]
+    },
+    {
+      "when": "construir com Mokuton ou Doton, obra de jutsu, erguer casa, ponte, muralha",
+      "see": [
+        "rules/ranks.json#work_scale"
+      ]
+    },
+    {
+      "when": "preço por país, região, deserto, Suna, Kiri, Iwa, Kumo, bloqueio das Ondas",
+      "see": [
+        "rules/economy.json#regional_modifiers"
+      ]
     }
   ]
 }

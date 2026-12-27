@@ -770,6 +770,25 @@
           "source": "canon fila_07_naruto_volta_a_akatsuki_comeca_a_coleta; o relógio, a agenda e os recursos da facção do preset (NARUTO RPG world/lore-cronologia.md, RELÓGIOS QUE CORREM SOZINHOS; lore-organizacoes.md)"
         }
       ]
+    },
+    "world/state.json": {
+      "conditions": [
+        {
+          "id": "cond_estrangulamento_ondas",
+          "kind": "bloqueio",
+          "scope": "loc_pais_das_ondas",
+          "description": "O Gatō estrangula o mar e a carga do País das Ondas: tudo mais caro até a ponte abrir",
+          "price_modifiers": {
+            "comida": 1.5,
+            "bebida": 1.5,
+            "hospedagem": 1.5,
+            "ferramenta ninja": 1.5,
+            "medicina": 1.5,
+            "água": 1.5
+          },
+          "source": "decisão do autor de 2026-12-27 (pop-up dos furos da varredura: 'Pelos países da obra (Recomendado)'): a ponte que abre leva o preço de volta a ×1 (o World marca expired)"
+        }
+      ]
     }
   }
 }

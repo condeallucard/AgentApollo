@@ -574,6 +574,19 @@ class NarutoBijuLadderTest(NarutoSheetCase):
         self.assertEqual((body["1"], body["9"]), (26, 30))
 
 
+class NarutoEconomyGapsTest(unittest.TestCase):
+    """Leva 353 (os furos da varredura, o autor em 27/12, pop-up: os quatro recomendados): o Naruto não tinha aluguel, escala de
+    obra, preço por país nem investimento, e o engine respondia nada (aluguel_* UNKNOWN_ITEM, --escala sem obra)."""
+
+    def test_rent_region_work_and_investment(self):
+        from engine.rules import price
+        u = Universe("naruto", REPO / "universes")
+        self.assertEqual((price(u, "aluguel_quarto_de_um_comodo"), price(u, "aluguel_casa_modesta")), (5000, 10000))
+        self.assertEqual(price(u, "agua_odre", ["pais_do_vento"]), 3 * price(u, "agua_odre"))
+        self.assertIn("instant", u.rules("ranks")["work_scale"]["A"])
+        self.assertEqual(u.rules("domain")["investment"]["comum"]["return_per_year"], 0.1)
+
+
 class NarutoCanonEraTest(NarutoSheetCase):
     def test_the_canon_npc_rises_to_the_next_era_and_only_the_pc_deviates(self):
         """Leva 331 (N2b; decisão do autor de 26/12, 'sobem aos poucos até a era'): o piso_atributos das 203 eras do

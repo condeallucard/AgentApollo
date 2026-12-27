@@ -87,5 +87,32 @@
     "SS": "escala mitológica: Ōtsutsuki, Juubi, Tsukuyomi Infinito, Rinne Tensei",
     "rule": "Narrar no rank da ficha, nunca abaixo; todo jutsu tem cara, som, cheiro e temperatura (NSM §15)"
   },
-  "elite_from": "A"
+  "elite_from": "A",
+  "work_scale": {
+    "source": "decisão do autor de 2026-12-27 (pop-up dos furos da varredura: 'Pelo rank do jutsu (Recomendado)'); a obra: o Yamato monta as casas da vila na hora, o Hashirama ergueu Konoha",
+    "C": {
+      "instant": "muralha, cômodo, poço",
+      "continuous": "casa: horas"
+    },
+    "B": {
+      "instant": "casa inteira",
+      "continuous": "um bloco de casas: horas"
+    },
+    "A": {
+      "instant": "um bloco de casas, uma ponte",
+      "continuous": "a muralha de um bairro: horas"
+    },
+    "S": {
+      "instant": "um distrito, uma fortaleza",
+      "continuous": "a muralha da vila: horas"
+    },
+    "SS": {
+      "instant": "uma vila inteira",
+      "continuous": "uma floresta, uma cordilheira: horas a 1 dia"
+    },
+    "rules": [
+      "vale para o jutsu de obra (Mokuton, Doton): o rank do jutsu, nunca o do posto",
+      "o chakra é o do rank (rules/magic.json); sem ele, a obra para no meio"
+    ]
+  }
 }
