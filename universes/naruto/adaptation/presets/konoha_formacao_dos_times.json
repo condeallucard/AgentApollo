@@ -16,7 +16,7 @@
   "default_config": {
     "origin": "native",
     "background": null,
-    "starting_power": "definido_na_criacao",
+    "starting_power": "genin",
     "travel": "canonico",
     "patron": null,
     "supreme_gifts": [],

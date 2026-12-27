@@ -13,7 +13,7 @@ import json
 import re
 import unittest
 
-from support import REPO, SandboxCase
+from support import REPO, SandboxCase, create
 
 from engine import canon as canon_mod
 from engine import checks, lookup, magic
@@ -638,6 +638,98 @@ class NarutoCanonPatronTest(unittest.TestCase):
             rep = Report()
             _ancestor_patron(C(chars), rep, patron, pc, anc, "campaign.json")
             self.assertEqual([e["code"] for e in rep.errors], want, patron)
+
+
+class NarutoCreationSmokeTest(SandboxCase):
+    """Leva 336 (o autor, 27/12: 'Pode seguir com a criação 41 e os caminhos 42. Me diga quando estivermos preparados para eu
+    começar a campanha'): a criação da campanha planejada pelo caminho do jogo, Konoha na formação dos times, uma criança
+    jinchūriki da Kyūbi no lugar do Naruto, reencarnada, com patrono e pacote do catálogo; o validate fecha sem erro."""
+
+    with_campaign = False
+    PC = "pc_kaito"
+
+    def sheet(self, c, **over):
+        from engine import validate as V
+        sheet = json.loads((REPO / "universes" / "naruto" / "templates" / "character.json").read_text(encoding="utf-8"))
+        sheet.update({"id": self.PC, "kind": "pc"})
+        sheet["profile"].update({"name": "Kaito", "sex": "m", "birth": {"year": -12, "season": "inverno", "day": 10}, "physically_adult": False,
+                                 "origin": "reincarnated", "appearance": "menino magro de 12 anos, cabelo castanho espetado, três riscos em cada bochecha",
+                                 "personality": "teimoso", "voice": "fala alto", "wants": "ser reconhecido", "wound": "a vila que o odeia"})
+        sheet["stats"]["attributes"] = {"CHAKRA": 18, "INT": 14, "FOR": 12, "VEL": 14, "VONT": 16, "CAR": 12}
+        sheet["stats"]["mana"] = {"current": 7000, "max": 7000, "category": "biju", "control": "ruim"}
+        sheet["abilities"].update({"disciplines": {"ninjutsu": "D"}, "affinity": ["futon"],
+                                   "traits": [{"id": "chakra_sem_fundo", "name": "Chakra sem Fundo", "source": "patrono"},
+                                              {"id": "crescimento_acelerado", "name": "Crescimento Acelerado", "source": "patrono"},
+                                              {"id": "carne_que_volta", "name": "Carne que Volta", "source": "patrono"},
+                                              {"id": "olho_do_selo", "name": "Olho do Selo", "source": "patrono"},
+                                              {"id": "sorte_discreta", "name": "Sorte Discreta", "source": "patrono"},
+                                              {"id": "mao_de_oficio", "name": "Mão de Ofício", "source": "patrono"}]})
+        for t in sheet["abilities"]["traits"]:  # a bênção sem número do vocabulário entra confirmada, como no MT
+            t.update({"narrative_only": True, "last_relevant_turn": None})
+        sheet["guild"]["rank"] = "D"
+        sheet.update(over)
+        sheet["stats"]["hp"] = {"current": V.hp_max(c, sheet)[0], "max": V.hp_max(c, sheet)[0]}
+        sheet["stats"]["ac"] = V.ac_derived(c.universe, sheet)[0]
+        return sheet
+
+    def test_the_planned_campaign_is_created_and_validates(self):
+        from engine import validate as V
+        from engine.validate import validate_campaign
+        new_campaign("estreia", universe="naruto", preset="konoha_formacao_dos_times", pc=self.PC)
+        c = Campaign.open("estreia")
+        patron = {"id": "npc_patrono", "name": "O Que Observa", "domain": "o limiar", "personality": "curioso", "why_this_soul": "a anomalia",
+                  "presence": "ativo", "counterpart": "graca_livre", "intervention": "salva da morte uma vez por arco"}
+        cfg = {"origin": "reincarnated_with_patron", "starting_power": "genin", "lineage": "jinchuriki", "patron": patron,
+               "background": {"previous_life": "engenheiro civil", "profile": "especialista", "domains": ["engenharia"]},
+               "supreme_gifts": ["chakra_sem_fundo"], "pc_no_lugar_de": "char_uzumaki_naruto"}
+        from support import character
+        god = character("npc_patrono", location="loc_konoha")
+        god["profile"]["race"] = "Deus Exterior"
+        god["stats"]["attributes"] = {"CHAKRA": 10, "INT": 10, "FOR": 10, "VEL": 10, "VONT": 10, "CAR": 10}
+        god["stats"]["mana"] = {"current": 10, "max": 10, "category": "civil"}
+        god["stats"]["hp"] = {"current": V.hp_max(c, god)[0], "max": V.hp_max(c, god)[0]}
+        god["stats"]["ac"] = V.ac_derived(c.universe, god)[0]
+        fox = character("npc_kurama", location=None, name="Kurama")
+        fox.update({"canon_ref": "biju_kurama"})
+        fox["profile"]["race"] = None
+        fox["monster"] = {"guild_rank": "S", "species": "biju_kurama", "boss": True,
+                          "stats_reason": "Bijū de nove caudas, escala de vila (NSM §29; canon biju_kurama)"}
+        fox["stats"]["attributes"] = {"CHAKRA": 30, "INT": 18, "FOR": 30, "VEL": 24, "VONT": 26, "CAR": 14}
+        fox["stats"]["mana"] = {"current": 7000, "max": 7000, "category": "biju", "control": "bom"}
+        fox["stats"]["hp"] = {"current": V.hp_max(c, fox)[0], "max": V.hp_max(c, fox)[0]}
+        fox["stats"]["ac"] = V.ac_derived(c.universe, fox)[0]
+        fox["conditions"] = [{"id": "selado", "source": "selo:shiki_fujin", "inside": self.PC, "shares_senses_with": self.PC, "access": "vazamento"}]
+        self.play(c, intent={"type": "creation.setup", "actor": None}, config=cfg,
+                  state_changes=[create("rules", f"entities/characters/{self.PC}.json", self.sheet(c)),
+                                 create("gm", "entities/characters/npc_patrono.json", god),
+                                 create("gm", "entities/characters/npc_kurama.json", fox)])
+        rep = validate_campaign(Campaign.open("estreia"))
+        self.assertEqual([(e["code"], e["message"][:200]) for e in rep.errors], [])
+        # o que sobra é do Mestre na própria criação: o feito casual, a bênção em cena e o creation.world (camadas e fios)
+        self.assertLessEqual({w["code"] for w in rep.warnings}, {"UNUSED_TRAIT", "CASUAL_FEATS_MISSING", "WORLD_LAYERS", "FEW_THREADS"})
+
+    def test_option_b_a_native_with_the_fox_as_patron(self):
+        from engine.validate import validate_campaign
+        from engine import validate as V
+        from support import character
+        new_campaign("estreia", universe="naruto", preset="konoha_formacao_dos_times", pc=self.PC)
+        c = Campaign.open("estreia")
+        fox = character("npc_kurama", location=None, name="Kurama")
+        fox.update({"canon_ref": "biju_kurama", "monster": {"guild_rank": "S", "species": "biju_kurama", "boss": True, "stats_reason": "Bijū (NSM §29)"}})
+        fox["profile"]["race"] = None
+        fox["stats"]["attributes"] = {"CHAKRA": 30, "INT": 18, "FOR": 30, "VEL": 24, "VONT": 26, "CAR": 14}
+        fox["stats"]["mana"] = {"current": 7000, "max": 7000, "category": "biju", "control": "bom"}
+        fox["stats"]["hp"] = {"current": V.hp_max(c, fox)[0], "max": V.hp_max(c, fox)[0]}
+        fox["stats"]["ac"] = V.ac_derived(c.universe, fox)[0]
+        fox["conditions"] = [{"id": "selado", "source": "selo:shiki_fujin", "inside": self.PC, "shares_senses_with": self.PC, "access": "vazamento"}]
+        patron = {"id": "npc_kurama", "canon": "biju_kurama", "name": "Kurama", "domain": "o chakra do ódio", "personality": "rancorosa",
+                  "why_this_soul": "o portador", "presence": "presente", "counterpart": "investidor", "intervention": "o chakra na quase-morte"}
+        sheet = self.sheet(c)
+        sheet["profile"]["origin"] = "native"
+        self.play(c, intent={"type": "creation.setup", "actor": None}, state_changes=[
+            create("rules", f"entities/characters/{self.PC}.json", sheet), create("gm", "entities/characters/npc_kurama.json", fox)],
+            config={"origin": "native", "starting_power": "genin", "lineage": "jinchuriki", "patron": patron, "pc_no_lugar_de": "char_uzumaki_naruto"})
+        self.assertEqual([(e["code"], e["message"][:200]) for e in validate_campaign(Campaign.open("estreia")).errors], [])
 
 
 class NarutoSuppressionTest(NarutoSheetCase):

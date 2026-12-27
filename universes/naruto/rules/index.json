@@ -298,6 +298,16 @@
         "rules/origins.json#patron.native_allowed",
         "rules/origins.json#patron.ancestors"
       ]
+    },
+    {
+      "when": "sessão zero, criar o personagem, diais, ponto de entrada, linhagem, reencarnado, personagem de outra obra, menu visível, refazer o build",
+      "see": [
+        "rules/origins.json#character_creation_steps",
+        "rules/origins.json#mundo_pleno_dials",
+        "rules/origins.json#origins",
+        "rules/origins.json#existing_character_paths",
+        "rules/origins.json#traits.origin_blessings"
+      ]
     }
   ]
 }

@@ -74,5 +74,9 @@
       "source": "world/dados/distancias.json (lore-geografia l.40-45)"
     }
   ],
-  "teleport": "Hiraishin, Kamui e invocação reversa existem e são técnica, nunca transporte de graça"
+  "teleport": "Hiraishin, Kamui e invocação reversa existem e são técnica, nunca transporte de graça",
+  "pc_travel_dial": {
+    "acelerado": 0.25,
+    "acelerado_note": "NSM §40 dial 4 (acelerado: invocação ou espaço-tempo cedo): o multiplicador do reduzido do _base"
+  }
 }

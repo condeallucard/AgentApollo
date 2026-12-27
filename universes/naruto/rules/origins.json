@@ -1,14 +1,78 @@
 {
-  "source": "dm/CRIACAO.md (41, 42), rules/PATRONO.md (43), rules/LINHAGEM.md (29–31)",
+  "source": "dm/CRIACAO.md (41, 42), rules/PATRONO.md (43), rules/LINHAGEM.md (29–31); leva 336: §40 (diais), §41 (menu visível), §42 (os três caminhos)",
   "origins": {
     "native": {
-      "name": "Nativo (de clã ou sem clã)"
+      "name": "Nativo (de clã ou sem clã)",
+      "rule": "nasceu no mundo shinobi, de clã (profile.clan, chave de #clan.clans) ou sem clã; sem metaconhecimento; ganha pertencimento real, história de família e um lugar na política do clã desde o primeiro dia"
     },
     "reincarnated": {
-      "name": "Reencarnado"
+      "name": "Reencarnado",
+      "source": "NARUTO RPG dm/CRIACAO.md §42",
+      "max_per_campaign": 1,
+      "rule": "só existe um por campanha, absoluto: é o que torna a anomalia preciosa para o patrono",
+      "package": [
+        {
+          "id": "mente_adulta",
+          "effect": "mente adulta em corpo de criança: aprende mais rápido e treina com a disciplina que criança não tem (o ×2 da infância e o ×1,5 da alma: rules/progression.json#multipliers)"
+        },
+        {
+          "id": "metaconhecimento",
+          "effect": "lembra a obra, e ela diverge: as datas batem no começo e desviam aos poucos; quanto mais o PC age, menos vale o futuro que ele lembra (#reincarnated.divergence)"
+        },
+        {
+          "id": "antecedente",
+          "effect": "a vida anterior é lente permanente (config.background): entra na narração sem ser pedida; um engenheiro pensa em estrutura, um médico vê o corpo, um militar lê terreno, um professor ensina",
+          "required": true
+        }
+      ],
+      "divergence": "regra de mesa, escopo mundo: o metaconhecimento é real e decadente; o mundo segue o relógio canônico até o PC mexer nele, e o que ele mexeu desvia daí em diante (rules/world.json, o relógio canônico); o Mestre nunca confirma o futuro pelo que o jogador lembra",
+      "forgetting_is_violation": "esquecer o antecedente por arcos é violação de mesa"
     },
     "adapted": {
       "name": "Personagem adaptado (herança de alma, recriação nativa ou híbrido)"
+    },
+    "heritage": {
+      "name": "Personagem adaptado: Herança de Alma (de outra obra)",
+      "source": "NARUTO RPG dm/CRIACAO.md §42",
+      "rule": "a alma anterior era esse personagem; os poderes renascem REEXPRESSOS pela física do chakra (ninjutsu, genjutsu, taijutsu, ranks E–S, custo de chakra, selos); nunca sistema paralelo isento",
+      "protocol": [
+        "pesquisar o cânone da obra-fonte antes de propor (habilidades, custos, limites, estágios, filosofia): o cânone da inspiração é respeitado, não aproximado",
+        "traduzir cada grande poder em UMA disciplina deste sistema (rules/magic.json#disciplines), por efeito e não por nome",
+        "documentar na ficha (abilities.heritage[]): nome → efeito canônico com a fonte → custo → rank atual → estágio destravado"
+      ],
+      "starts_sealed": "começa lacrado: a alma lembra o teto, o corpo começa perto do chão; a jornada é reaprender o próprio auge",
+      "names_are_pc_vocabulary": "os nomes canônicos são do PC; o mundo apelida o que vê com palavras próprias, e a alcunha raramente é o nome real",
+      "untransferable": "nativo nenhum aprende, nem ensinado, nem copiado por Sharingan (rules/origins.json#dojutsu.sharingan: a cópia é do que o corpo executa)",
+      "release_stages": {
+        "contida": {
+          "effect": "uso cotidiano, custo normal, com a aparência da disciplina que o hospeda",
+          "cost_multiplier": 1
+        },
+        "inicial": {
+          "effect_multiplier": 2,
+          "cost_multiplier": 2,
+          "unlock": "marco MÉDIO (rules/progression.json)",
+          "unlock_milestones": [
+            "medio",
+            "maior",
+            "supremo"
+          ],
+          "witnesses_fame": true,
+          "note": "o poder declara a própria natureza; testemunhas = fama de anomalia"
+        },
+        "total": {
+          "rank_bonus": 1,
+          "cost_multiplier": 5,
+          "unlock": "marco MAIOR/SUPREMO numa cena que mereça",
+          "unlock_milestones": [
+            "maior",
+            "supremo"
+          ],
+          "witnesses_fame": true,
+          "exhaustion_condition": "esgotamento_severo",
+          "note": "+ técnica exclusiva do estágio; esgotamento severo ao fim (horas de vulnerabilidade real)"
+        }
+      }
     }
   },
   "patron": {
@@ -63,7 +127,9 @@
         "char_senju_tobirama": "senju",
         "char_uchiha_madara": "uchiha"
       }
-    }
+    },
+    "native_origin": true,
+    "native_origin_note": "NSM §43, Opção B: sem entidade externa, a voz interior do PC é a Besta selada ou o espírito do antepassado; o nativo pode ter patrono do cânone (config.origin native + config.patron completo)"
   },
   "clan": {
     "source": "NSM §31, 31-2 (source/rules/LINHAGEM.md) (T-088, revista: só neste universo); CAN-08, CAN-11",
@@ -116,7 +182,9 @@
     "source": "NSM §29 (source/rules/LINHAGEM.md) (T-086); CAN-15, CAN-16",
     "gains": "reserva Descomunal, regeneração, sensor de emoção negativa, o chakra da Besta",
     "pays": "o ódio da vila, a solidão, a Besta querendo sair",
-    "extraction": "a extração mata o jinchūriki (Uzumaki aguenta um pouco)"
+    "extraction": "a extração mata o jinchūriki (Uzumaki aguenta um pouco)",
+    "record": "leva 336 (a criação da campanha de Konoha): a Besta é ficha própria (entities/characters/npc_<besta>.json, canon_ref biju_<besta>, profile.race null e o bloco monster {guild_rank: S, species: biju_<besta>, boss: true, stats_reason}), com a condição {id: selado, source: selo:<o selo>, inside: <jinchūriki>, shares_senses_with: <jinchūriki>, access: <degrau de #sealed_power.ladder>} (rules/combat.json#conditions.selado): pensa e decide por dentro, sente o que o jinchūriki vive e tem opinião sobre cada decisão dele (NSM §29), não age fora do selo; o degrau muda só por cena (a escada é emocional) e a reserva do jinchūriki é a da Besta à disposição (rules/magic.json#mana_categories.biju)",
+    "config": "config.lineage jinchuriki (#mundo_pleno_dials.lineage); no lugar do Naruto, config.pc_no_lugar_de char_uzumaki_naruto"
   },
   "sealed_power": {
     "source": "NSM §29 (source/rules/LINHAGEM.md) (T-084)",
@@ -432,5 +500,156 @@
       "limits": "[{id, means, condition|kills|touch, only?}]: os limites de um poder de outra obra",
       "gift_limits": "{id: texto}: o que a dádiva viva ainda não faz (origins.json#patron.gift)"
     }
+  },
+  "existing_character_paths": {
+    "source": "NARUTO RPG dm/CRIACAO.md §42",
+    "rule": "personagem de outra obra: o Mestre pesquisa a obra-fonte ANTES de propor, PERGUNTA o caminho e explica a equivalência mecânica",
+    "paths": {
+      "1_heranca_de_alma": "Reencarnado cuja alma era esse personagem (#origins.heritage): o poder, lacrado, e a jornada de reaprender",
+      "2_recriacao_nativa": "nasce no mundo shinobi com a ESSÊNCIA dele (filosofia, estilo, relação com o poder) reconstruída com clã, treino e chakra daqui",
+      "3_hibrido": "nativo com UMA dádiva que emula um traço do original (rules/origins.json#traits.origin_blessings)"
+    },
+    "golden_rule": "a essência acima da conveniência mecânica; nunca encaixar automaticamente",
+    "soul_echo": {
+      "source": "o mesmo mecanismo do MT (o PC cuja alma era outro personagem fala na voz dele)",
+      "state": "config.background.soul = {name, work, voice, kind}",
+      "kinds": {
+        "alma": "a alma anterior era esse personagem (caminho 1)",
+        "inspirada": "alma própria com a personalidade dele"
+      },
+      "default_kind": "alma",
+      "rule": "as falas do PC e as opções do menu saem nessa voz, sem etiqueta; a voz guia como o PC diz e faz o que o jogador escolhe, nunca o faz agir sozinho"
+    }
+  },
+  "mundo_pleno_dials": {
+    "source": "NARUTO RPG core/INVARIANTES.md §40",
+    "rule": "o MUNDO é sempre canônico e roda em profundidade total; só o PERSONAGEM tem diais, registrados no config",
+    "origin": [
+      "native",
+      "reincarnated_with_patron",
+      "reincarnated_no_patron",
+      "heritage"
+    ],
+    "origin_labels": {
+      "native": "Nativo, de clã ou sem clã (profile.clan)",
+      "reincarnated_with_patron": "Reencarnado com patrono (#patron)",
+      "reincarnated_no_patron": "Reencarnado sem patrono",
+      "heritage": "Personagem adaptado (#existing_character_paths)"
+    },
+    "starting_power": [
+      "academia",
+      "genin",
+      "chunin",
+      "jonin",
+      "lenda"
+    ],
+    "starting_power_labels": {
+      "academia": "começa criança, do zero absoluto",
+      "genin": "recém-formado, com um diferencial",
+      "chunin": "chūnin ou tokubetsu jōnin: competente, já viu sangue",
+      "jonin": "elite: assinatura própria, reputação regional",
+      "lenda": "Kage-tier ou missing-nin rank S: a entrada no Livro Bingo já existe; a campanha começa no topo"
+    },
+    "lineage": [
+      "off",
+      "cla_menor",
+      "cla_grande",
+      "kekkei_genkai",
+      "dojutsu",
+      "jinchuriki"
+    ],
+    "lineage_labels": {
+      "off": "sem kekkei genkai",
+      "cla_menor": "clã menor (#clan)",
+      "cla_grande": "clã grande (#clan)",
+      "kekkei_genkai": "kekkei genkai (rules/magic.json#disciplines.kekkei_genkai)",
+      "dojutsu": "dōjutsu (#dojutsu)",
+      "jinchuriki": "jinchūriki (#jinchuriki, #sealed_power): dá a Besta e cobra o ódio da vila"
+    },
+    "lineage_rule": "config.lineage; a escada inteira se mostra na criação, com o que cada degrau dá E cobra (§41 item 4)",
+    "travel": [
+      "canonico",
+      "acelerado"
+    ],
+    "travel_labels": {
+      "canonico": "o mapa é grande e pesa",
+      "acelerado": "invocação ou espaço-tempo cedo (rules/travel.json#pc_travel_dial)"
+    },
+    "heritage": [
+      "off",
+      "on"
+    ],
+    "difficulty": [
+      "narrativa",
+      "alta"
+    ],
+    "difficulty_labels": {
+      "narrativa": "padrão: a tensão vem da vida e da escolha",
+      "alta": "o topo do mundo aparece cedo"
+    },
+    "pace": [
+      "acelerado",
+      "acelerado_total"
+    ],
+    "adult_tone": "tom adulto não é dial: registro único e fixo (policies/content.md)",
+    "posture": [
+      "dúvida sobre poder do PC → generosidade",
+      "dúvida sobre alcance de uma bênção → a favor do jogador; limite novo se negocia fora da cena",
+      "ritmo de arco em dias-semanas; o PC dita o compasso",
+      "zero side quest não pedida; ganchos de 1 linha",
+      "combate abaixo do patamar → narrativo, e a narração celebra",
+      "tensão vem de vida, segredo, escolha, política, corpo, os outros: nunca CD inflada nem mundo escalando",
+      "todo arco entrega ganho registrável"
+    ],
+    "never_changes": "overpower militar não é overpower político (sucessão, conselho, tratados, Daimyō, opinião pública, lealdade); a física do mundo (chakra acaba, corpo quebra, medicina não ressuscita, distância é distância, morte é morte)",
+    "generous_interpretation": "toda dúvida dentro do contorno de um poder resolve a favor do jogador; limite novo se negocia fora da cena, nunca dentro dela"
+  },
+  "character_creation_steps": {
+    "source": "NARUTO RPG dm/CRIACAO.md §41",
+    "modes": {
+      "express": "padrão: build completo proposto em 1 mensagem, no máximo 3–4 perguntas reais, ajuste por cima; rápida em RODADAS, nunca resumida em conteúdo",
+      "passo_a_passo": "o jogador pede e o Mestre conduz bloco a bloco (origem → linhagem → chakra → disciplinas → jutsu → patrono → bênçãos → vínculos → segredo), explicando cada escada e devolvendo as opções ANTES de cada escolha; nunca empurra de volta para o Express"
+    },
+    "visible_menu": [
+      "1. ponto de entrada: os presets do universo (universe.json#presets), com o que cada um abre e fecha",
+      "2. poder inicial (#mundo_pleno_dials.starting_power): academia → genin → chūnin → jōnin → lenda, o que cada um significa em jogo",
+      "3. origem (#mundo_pleno_dials.origin): nativo de clã, sem clã, reencarnado, adaptado (os três caminhos: #existing_character_paths)",
+      "4. linhagem (#mundo_pleno_dials.lineage): a escada inteira, sempre exibida, com o que cada degrau dá E cobra",
+      "5. hiden de clã (#clan): conhecimento de família ou hiden próprio inventado; é saber, não sangue: roubável, extorquível, perdível",
+      "6. herança política: chefia de clã, assento no conselho, casa principal × secundária, casamento como peça",
+      "7. herança de outra obra (#mundo_pleno_dials.heritage) e o caminho",
+      "8. patrono (#patron): Deus Exterior ou camada Ōtsutsuki (#patron.option_b), com os três diais e o que cada combinação entrega",
+      "9. pacote de bênçãos (#traits.origin_blessings): os tiers, o catálogo e a régua do jinchūriki MOSTRADOS",
+      "10. deslocamento e dificuldade",
+      "11. equipamento e patrimônio inicial: armas de clã, pergaminhos herdados, casa, ryō, contrato de invocação",
+      "12. registro adulto, confirmado, com os dois limites (policies/content.md)"
+    ],
+    "menu_rule": "o menu visível é obrigatório nos dois modos: o Mestre EXIBE a escada inteira de cada item, uma linha por degrau, antes ou junto da proposta; entregar um build enxuto sem mostrar o que existia é a violação nº 1 da criação",
+    "flow": [
+      "1. o jogador declara o conceito em 1 mensagem (livre)",
+      "2. o Mestre pesquisa o que precisar (clã, era, obra-fonte, figura que inspira o patrono) ANTES de propor",
+      "3. o Mestre propõe o BUILD COMPLETO (#character_creation_steps.build)",
+      "4. o jogador ajusta por cima; o que não comentar está aceito",
+      "5. no Express, no máximo 3–4 perguntas de decisão real"
+    ],
+    "build": [
+      "nome, idade, vila, posto inicial, clã ou origem",
+      "os atributos preenchidos (rules/attributes.json)",
+      "reserva e controle de chakra (rules/magic.json#mana_categories, #control)",
+      "afinidade e naturezas dominadas",
+      "domínio por disciplina",
+      "jutsu iniciais COM RANK (canon_ref)",
+      "linhagem, kekkei genkai ou dōjutsu, com o conceito escrito",
+      "hiden de clã, se houver, e quem mais no mundo o conhece",
+      "o pacote de bênçãos completo e já dimensionado, nunca 'a gente vê depois'",
+      "o patrono desenhado JUNTO, nunca entregue pronto",
+      "vínculos iniciais (sensei, time, família) já com nome",
+      "o segredo do personagem (todo shinobi tem um)",
+      "patrimônio e equipamento inicial",
+      "o antecedente da vida anterior, se reencarnado",
+      "2–3 alternativas de 1 linha para cada escolha grande"
+    ],
+    "golden_rule": "na proposta, o Mestre ERRA PARA CIMA: propor contido e esperar o jogador reclamar é o anti-padrão; em toda dúvida de poder na criação, a proposta sobe",
+    "reopening": "nas 3 primeiras sessões qualquer item da criação se refaz sem custo narrativo e sem explicação no mundo; depois, por sessão zero nova a pedido do jogador, e o Mestre nunca nega"
   }
 }

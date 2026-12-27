@@ -1,0 +1,47 @@
+{
+  "id": "pc_ou_npc_id",
+  "kind": "pc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "",
+    "race": "race_humano",
+    "sex": "",
+    "birth": {"year": -12, "season": "primavera", "day": 1},
+    "physically_adult": null,
+    "origin": "native",
+    "clan": null,
+    "appearance": "descrição física concreta (obrigatória)",
+    "personality": "",
+    "voice": "como fala, em uma linha",
+    "background": "",
+    "earth_background": null,
+    "wants": "o que quer da vida",
+    "wound": "o que não perdoa / o arrependimento"
+  },
+  "stats": {
+    "attributes": {"CHAKRA": 10, "INT": 10, "FOR": 10, "VEL": 10, "VONT": 10, "CAR": 10},
+    "hp": {"current": 10, "max": 10},
+    "mana": {"current": 60, "max": 60, "category": "baixa", "control": "ruim"},
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "affinity": [],
+    "silent_casting": [],
+    "sword": {"school": null, "rank": null},
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": ["lingua_comum"]
+  },
+  "training": {},
+  "inventory": {"carried": [], "equipped": {}},
+  "money": {"copper": 0},
+  "location": "loc_konoha",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {"rank": null, "completed": {}, "consecutive": 0}
+}
