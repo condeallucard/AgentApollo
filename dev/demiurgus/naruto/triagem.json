@@ -3690,6 +3690,20 @@
       "estado": "feito",
       "decisao": "autor 01/12 delegou ao Demiurgus: como a recomendação",
       "feito": "leva 261"
+    },
+    {
+      "id": "P-08",
+      "tema": "o personagem canônico parece com o do anime: voz, bordão, jeito e a ficha que evolui com a história",
+      "pedido": "autor, 2026-12-27: 'na criação dos personagens canon, anote para fazer uma pesquisa'; erro do Naruto RPG: Samui usava o 'cool' errado, Sakura não dizia 'Shannaro', Killer B não rimava, a Tsunade não parecia; superficial em muitos",
+      "hoje": "91 dos 156 personagens do cânone têm só a linha do databook; nenhum tem voz (bordão, registro, tique de fala) nem o que muda nele com a história",
+      "fazer": [
+        "(1) pesquisa na web, fonte por fonte, da voz de cada um (bordão e quando sai, registro, tique, como trata os outros, o que o faz mudar), começando pelas personagens femininas",
+        "(2) o autor participa: a ficha do canônico se integra ao sistema íntimo da ficha de criação",
+        "(3) mecanismo geral, não do Naruto: a ficha de NPC que evolui com a história (personalidade, intimidade, a timidez que passa) por marcos da trama e cenas jogadas, sem depender do oráculo para cada mudança"
+      ],
+      "limite": "inviolável (AGENTS.md §13; races.json#content_minors): a geração do cânone tem 12 anos no ano 0 e 16–17 em Shippuden; voz e personalidade valem em toda idade, mas a parte íntima da ficha só existe para quem tem 18+ na data da campanha",
+      "estado": "aberta",
+      "quando": "depois das levas 337–340 (Konoha viva e o elenco do ano 0), com o autor"
     }
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",
