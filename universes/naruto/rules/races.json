@@ -29,7 +29,22 @@
       "source": "NSM §29 (rules/LINHAGEM.md): chakra consciente, nove, de uma a nove caudas (CAN-15); decisão do autor de 2026-12-27 ('pode colocar como Bijū já que é somente do Naruto')",
       "pc_availability": "nunca",
       "rule": "só as nove do cânone (canon biju_*), cada uma ficha própria com canon_ref; a demografia nunca a sorteia",
-      "body_scale": false
+      "body_scale": false,
+      "physicals_by_tails": {
+        "source": "decisão do autor de 2026-12-27 (pop-up do N3: 'Por cauda, com preço. Mas lembre que você está fazendo essa regra colocando Naruto como régua. Porque a maioria dos Jinchuriki uma hora conseguia usar a Biju igual Killer B tinha o Oito Caudas. [...] o PC pode ter a Kyubi semelhante ao modo de Killer B e outros Jinchurikis com seus respectivos Biju, que é literalmente podendo se transformar na Biju' e 'Os dois caminhos'); a escada da NSM §29 (source/rules/LINHAGEM.md); as formas pela obra (fandom: Version 1, Version 2, Tailed Beast Transformation, Tailed Beast Chakra Mode); a faixa 26–30 de rules/attributes.json#scale_bands (monstro vivo, Bijū)",
+        "FOR_VEL": {
+          "1": 26,
+          "2": 26,
+          "3": 27,
+          "4": 27,
+          "5": 28,
+          "6": 28,
+          "7": 29,
+          "8": 29,
+          "9": 30
+        },
+        "rule": "FOR e VEL da ficha da Besta (e do jinchūriki na transformação total) pelas caudas; os outros atributos são da pessoa da Besta"
+      }
     }
   },
   "demography": {

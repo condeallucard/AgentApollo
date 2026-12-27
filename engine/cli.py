@@ -1095,6 +1095,8 @@ def cmd_price(args) -> int:
     if table is not None:
         why = ([f"região {k}" for k in kinds] + [f"condição {x.get('id')}" for x in conds])
         lines.append(f"💰 {args.item}: {table} {u.money_label} (rules/economy.json" + (f"; {', '.join(why)}" if why else "") + ")")
+        if eff := ((u.rules("economy").get("items") or {}).get(args.item) or {}).get("effect"):
+            lines.append(f"🧰 o efeito: {eff}")  # a ferramenta de uso único diz o que faz (rules/economy.json#items.<item>.effect)
         lines += _home_lines(u, args.item, table)
     for p in practiced:
         lines.append(f"📒 praticado em {p['region']}: {p['price_copper']} {u.money_label} ({p.get('turn')}; {p.get('basis')})"

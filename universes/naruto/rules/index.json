@@ -331,6 +331,32 @@
         "rules/origins.json#trait_mechanics",
         "rules/combat.json#outside_powers"
       ]
+    },
+    {
+      "when": "Kage Bunshin em combate, clones na luta, Tajū Kage Bunshin, desfazer clones",
+      "see": [
+        "rules/combat.json#conditions.clones"
+      ]
+    },
+    {
+      "when": "Exame Chūnin, prova escrita, Floresta da Morte, preliminares, final, promoção a chūnin",
+      "see": [
+        "rules/guild.json#chunin_exam"
+      ]
+    },
+    {
+      "when": "ferramenta ninja, papel-bomba, bomba de fumaça, clarão, fio de aço, senbon, makibishi, veneno: o efeito",
+      "see": [
+        "rules/economy.json#items",
+        "rules/combat.json#conditions.envenenado"
+      ]
+    },
+    {
+      "when": "jinchūriki, manto da Besta, caudas, Versão 1, Versão 2, transformação em Bijū, modo de chakra, Modo Kurama, Killer B",
+      "see": [
+        "rules/origins.json#sealed_power",
+        "rules/combat.json#conditions.manto_bijuu"
+      ]
     }
   ]
 }

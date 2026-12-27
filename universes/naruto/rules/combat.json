@@ -157,6 +157,34 @@
           "SS": -10
         }
       }
+    },
+    "envenenado": {
+      "source": "rpg_adaptation (Demiurgus, 2026-12-27, N3): decisão do autor no pop-up das ferramentas, 'Efeito, uso único'; a lista é a da NSM §27 (source/rules/DISCIPLINAS.md); o preço pela régua 1 ryō ≈ 10 ienes (§36-4 ①), perto da kunai de 300; o efeito nunca é dano por si: o dano é da escada (rules/ranks.json#spell_damage) ou da arte; a cura pela NSM §24 (Iryō: Aprendiz trata veneno, Proficiente o grave)",
+      "per_turn": "1d6 (forte: 2d6)",
+      "end": "antídoto do mesmo veneno, iryō ninjutsu (Aprendiz o comum, Proficiente o forte) ou o fim da luta com o veneno comum (VONT contra CD mundo:C a cada hora fora dela)"
+    },
+    "clones": {
+      "source": "decisão do autor de 2026-12-27 (pop-up do N3: 'Grupo com teto'); a técnica pela NSM §17 e §28 (source/rules/NINJUTSU.md e DISCIPLINAS.md): clones sólidos que agem e pensam, o chakra dividido por igual (reserva ÷ nº de corpos), a memória que volta ao desfazer, o desmaio de dezenas desfazendo juntos",
+      "enter": "o cast do Kage Bunshin (ou do Tajū) grava no conjurador {id: clones, count: N, chakra_each: <a reserva atual ÷ (N + 1)>, source: <a técnica>}; a mana dele fica com a parte dele (stats.mana.current = chakra_each)",
+      "round": "por rodada atacam com a ficha do conjurador (o mesmo attack, ele mesmo como atacante) até attack_cap pelo domínio de ninjutsu dele; os outros cercam, distraem ou carregam: um alvo cercado fica distraido (conditions.distraido, source: clones)",
+      "attack_cap": {
+        "E": 1,
+        "D": 1,
+        "C": 2,
+        "B": 3,
+        "A": 4,
+        "S": 6,
+        "SS": 8
+      },
+      "hit": "um golpe limpo desfaz um clone (count − 1); o ataque em área desfaz os que estavam nela; o clone nunca tem PV próprio",
+      "dispel": "ao desfazer, a memória e o treino voltam ao conjurador (o treino com clones: engine train --clones); 10 ou mais de uma vez pedem VONT contra CD mundo:C (100 ou mais: mundo:B), e a falha é atordoado e exausto",
+      "end": "op remove conditions[id=clones] quando o último se desfaz ou o conjurador os desfaz"
+    },
+    "manto_bijuu": {
+      "source": "decisão do autor de 2026-12-27 (pop-up do N3: a escada por cauda para todo jinchūriki e os dois caminhos da parceria)",
+      "effect": "o estado da Besta no jinchūriki: os números e o preço de cada degrau em rules/origins.json#sealed_power.steps; o engine soma mechanics no atributo",
+      "enter": "op append conditions {id: manto_bijuu, step, caudas, path?, mechanics: {FOR, VEL}} pela tabela, no turno em que entra (o vazamento pela emoção, o resto pelo degrau da Besta em conditions.selado.access)",
+      "end": "op remove; ao sair do manto completo, a pele descasca (o preço do degrau)"
     }
   }
 }

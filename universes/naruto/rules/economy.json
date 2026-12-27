@@ -154,7 +154,9 @@
         1000,
         1000
       ],
-      "base": 1000
+      "base": 1000,
+      "effect": "explode em ~3 m: o dano do rank C da escada (2d6), nunca o atributo; cada papel a mais no mesmo ponto sobe um rank, até B; armar é ação, e preso à kunai sai com o ataque de arremesso pela ficha; quem está no raio usa a reação normal; uso único",
+      "effect_source": "rpg_adaptation (Demiurgus, 2026-12-27, N3): decisão do autor no pop-up das ferramentas, 'Efeito, uso único'; a lista é a da NSM §27 (source/rules/DISCIPLINAS.md); o preço pela régua 1 ryō ≈ 10 ienes (§36-4 ①), perto da kunai de 300; o efeito nunca é dano por si: o dano é da escada (rules/ranks.json#spell_damage) ou da arte"
     },
     "pergaminho_selo_branco": {
       "category": "ferramenta ninja",
@@ -195,6 +197,86 @@
         20000000
       ],
       "base": 20000000
+    },
+    "shuriken": {
+      "category": "ferramenta ninja",
+      "range": [
+        150,
+        150
+      ],
+      "base": 150,
+      "effect": "arremesso: o dano é a escada do rank da arte (como a kunai, combat.json#weapon_damage); vários de uma vez são um ataque só, a cor do golpe; recuperável depois da luta",
+      "effect_source": "rpg_adaptation (Demiurgus, 2026-12-27, N3): decisão do autor no pop-up das ferramentas, 'Efeito, uso único'; a lista é a da NSM §27 (source/rules/DISCIPLINAS.md); o preço pela régua 1 ryō ≈ 10 ienes (§36-4 ①), perto da kunai de 300; o efeito nunca é dano por si: o dano é da escada (rules/ranks.json#spell_damage) ou da arte"
+    },
+    "senbon_maco_10": {
+      "category": "ferramenta ninja",
+      "range": [
+        300,
+        300
+      ],
+      "base": 300,
+      "effect": "agulhas: dano da arte como a kunai; o acerto num ponto vital pedido (INT pela anatomia) paralisa um membro ou dá a morte aparente de Haku em vez do dano; o maço é de 10",
+      "effect_source": "rpg_adaptation (Demiurgus, 2026-12-27, N3): decisão do autor no pop-up das ferramentas, 'Efeito, uso único'; a lista é a da NSM §27 (source/rules/DISCIPLINAS.md); o preço pela régua 1 ryō ≈ 10 ienes (§36-4 ①), perto da kunai de 300; o efeito nunca é dano por si: o dano é da escada (rules/ranks.json#spell_damage) ou da arte"
+    },
+    "makibishi_saco": {
+      "category": "ferramenta ninja",
+      "range": [
+        200,
+        200
+      ],
+      "base": 200,
+      "effect": "espalha num raio de ~3 m: quem corre por ali perde metade do deslocamento da rodada ou leva 1d4; uso único (o saco)",
+      "effect_source": "rpg_adaptation (Demiurgus, 2026-12-27, N3): decisão do autor no pop-up das ferramentas, 'Efeito, uso único'; a lista é a da NSM §27 (source/rules/DISCIPLINAS.md); o preço pela régua 1 ryō ≈ 10 ienes (§36-4 ①), perto da kunai de 300; o efeito nunca é dano por si: o dano é da escada (rules/ranks.json#spell_damage) ou da arte"
+    },
+    "bomba_de_fumaca": {
+      "category": "ferramenta ninja",
+      "range": [
+        500,
+        500
+      ],
+      "base": 500,
+      "effect": "nuvem de ~5 m pela rodada e a seguinte: ataque à distância para dentro ou de dentro com desvantagem e a fuga sem perseguição a olho; sensor, Byakugan e faro veem através; uso único",
+      "effect_source": "rpg_adaptation (Demiurgus, 2026-12-27, N3): decisão do autor no pop-up das ferramentas, 'Efeito, uso único'; a lista é a da NSM §27 (source/rules/DISCIPLINAS.md); o preço pela régua 1 ryō ≈ 10 ienes (§36-4 ①), perto da kunai de 300; o efeito nunca é dano por si: o dano é da escada (rules/ranks.json#spell_damage) ou da arte"
+    },
+    "bomba_de_luz": {
+      "category": "ferramenta ninja",
+      "range": [
+        800,
+        800
+      ],
+      "base": 800,
+      "effect": "clarão: quem olha testa VONT contra CD mundo:D ou fica atordoado (rules/combat.json#conditions.atordoado); quem fecha os olhos antes, não; uso único",
+      "effect_source": "rpg_adaptation (Demiurgus, 2026-12-27, N3): decisão do autor no pop-up das ferramentas, 'Efeito, uso único'; a lista é a da NSM §27 (source/rules/DISCIPLINAS.md); o preço pela régua 1 ryō ≈ 10 ienes (§36-4 ①), perto da kunai de 300; o efeito nunca é dano por si: o dano é da escada (rules/ranks.json#spell_damage) ou da arte"
+    },
+    "fio_de_aco_10m": {
+      "category": "ferramenta ninja",
+      "range": [
+        500,
+        500
+      ],
+      "base": 500,
+      "effect": "prende: o preso fica sem deslocamento até romper (FOR contra CD mundo:C) ou cortar; a natureza do chakra que corre pelo fio (o Katon do Sasuke) dá o dano do jutsu pelo fio; recuperável",
+      "effect_source": "rpg_adaptation (Demiurgus, 2026-12-27, N3): decisão do autor no pop-up das ferramentas, 'Efeito, uso único'; a lista é a da NSM §27 (source/rules/DISCIPLINAS.md); o preço pela régua 1 ryō ≈ 10 ienes (§36-4 ①), perto da kunai de 300; o efeito nunca é dano por si: o dano é da escada (rules/ranks.json#spell_damage) ou da arte"
+    },
+    "veneno_dose": {
+      "category": "ferramenta ninja",
+      "range": [
+        3000,
+        3000
+      ],
+      "base": 3000,
+      "effect": "na lâmina ou na agulha: o golpe que fere dá a condição envenenado (rules/combat.json#conditions.envenenado); uma dose por golpe",
+      "effect_source": "rpg_adaptation (Demiurgus, 2026-12-27, N3): decisão do autor no pop-up das ferramentas, 'Efeito, uso único'; a lista é a da NSM §27 (source/rules/DISCIPLINAS.md); o preço pela régua 1 ryō ≈ 10 ienes (§36-4 ①), perto da kunai de 300; o efeito nunca é dano por si: o dano é da escada (rules/ranks.json#spell_damage) ou da arte"
+    },
+    "veneno_forte_dose": {
+      "category": "ferramenta ninja",
+      "range": [
+        15000,
+        15000
+      ],
+      "base": 15000,
+      "effect": "como a dose, com o envenenado forte (2d6 por rodada); só o antídoto do mesmo veneno ou iryō Proficiente o para",
+      "effect_source": "rpg_adaptation (Demiurgus, 2026-12-27, N3): decisão do autor no pop-up das ferramentas, 'Efeito, uso único'; a lista é a da NSM §27 (source/rules/DISCIPLINAS.md); o preço pela régua 1 ryō ≈ 10 ienes (§36-4 ①), perto da kunai de 300; o efeito nunca é dano por si: o dano é da escada (rules/ranks.json#spell_damage) ou da arte"
     }
   }
 }

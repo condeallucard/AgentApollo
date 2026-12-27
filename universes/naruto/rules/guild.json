@@ -102,5 +102,33 @@
   "team": {
     "source": "NARUTO RPG world/ORDEM.md §37",
     "rule": "3 genin + 1 jōnin-sensei, montados por balanceamento político e de habilidade, não por amizade; o jōnin-sensei pode reprovar o time inteiro no teste real dele"
+  },
+  "chunin_exam": {
+    "source": "a obra (fandom: Chūnin Exams (Arc)): o Exame de Konoha com Suna e Oto; decisão do autor de 2026-12-27 (pop-up do N3: 'Exame da obra e datas provisórias'); a promoção pela NSM §10 (liderança e julgamento, não força)",
+    "entry": "o time de três inscrito pelo jōnin-sensei; a inscrição é anunciada 7 dias antes (canon fila_03)",
+    "phases": [
+      {
+        "id": "escrita",
+        "days": 1,
+        "rule": "prova escrita de dez questões, a décima anunciada na hora; colar é permitido se não for pego (3 pegos tiram o time); a décima é a coragem de aceitar: INT pela prova, VONT pela décima"
+      },
+      {
+        "id": "floresta_da_morte",
+        "days": 5,
+        "rule": "a 44ª Área de Treino: cada time leva um pergaminho (Céu ou Terra) e precisa dos dois para entrar na torre central em até 5 dias; abrir o pergaminho antes é eliminação; a área tem feras, armadilhas e os outros times, e a morte é aceita no termo assinado"
+      },
+      {
+        "id": "preliminares",
+        "days": 1,
+        "rule": "com times demais na torre, lutas de um contra um sorteadas no dia seguinte, sem pausa, até sobrar a metade"
+      },
+      {
+        "id": "final",
+        "days": 30,
+        "rule": "o torneio um mês depois, diante dos daimyō e dos Kage: o mês é de treino (skip com foco); a luta não precisa ser vencida"
+      }
+    ],
+    "promotion": "a promoção é do julgamento do Hokage e dos convidados pelo que o genin mostrou (liderança, decisão, leitura da luta), nunca da vitória: o vencedor pode não subir e o derrotado pode subir; sem o julgamento, a nomeação",
+    "note": "o Exame da campanha pode ser outro (outra vila sede, outro ano): as fases ficam, o lugar e o elenco mudam"
   }
 }

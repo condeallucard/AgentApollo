@@ -309,6 +309,8 @@ def powers(u: Universe, ch: dict) -> list[tuple[str, dict]]:
     out += [(i.get("name"), i["mechanics"]) for i in inv.get("carried", []) or []
             if isinstance(i, dict) and i.get("id") in worn and isinstance(i.get("mechanics"), dict)]
     out += set_bonuses(u, ch)
+    out += [(x.get("id"), x["mechanics"]) for x in ch.get("conditions") or []  # o estado que dá número (o manto da Besta)
+            if isinstance(x, dict) and isinstance(x.get("mechanics"), dict)]
     out += [(t.get("name"), t["mechanics"]) for t in ch.get("titles") or []
             if isinstance(t, dict) and t.get("active") and isinstance(t.get("mechanics"), dict)]
     return out

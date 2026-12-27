@@ -8,7 +8,9 @@ validate numa mesa do Naruto; e o ponteiro de regra de uma mesa do MT nunca reso
 
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
 import json
 import re
 import unittest
@@ -524,6 +526,52 @@ class NarutoSkipTest(NarutoSheetCase):
         from engine.world import collapse_lines
         self.assertEqual(collapse_lines(["⏰ A: 'x' 1/3", "b", "⏰ A: 'x' 2/3", "b", "⏰ A: 'x' 3/3", "c"]),
                          ["⏰ A: 'x' 1→3/3", "b (×2)", "c"])
+
+
+class NarutoToolsClonesExamTest(unittest.TestCase):
+    """Leva 352 (N3; o autor em 27/12: 'Grupo com teto', 'Efeito, uso único', 'Exame da obra'): a ferramenta tinha preço e
+    nenhum efeito, o Kage Bunshin só existia no treino e o Exame Chūnin era uma linha da promoção."""
+
+    def setUp(self):
+        self.u = Universe("naruto", REPO / "universes")
+
+    def test_every_one_use_tool_says_what_it_does_and_the_price_shows_it(self):
+        from engine.cli import main
+        items = self.u.rules("economy")["items"]
+        tools = [k for k, v in items.items() if v.get("category") == "ferramenta ninja" and k not in ("kunai", "pergaminho_selo_branco")]
+        self.assertGreaterEqual(len(tools), 9)
+        self.assertEqual([k for k in tools if not items[k].get("effect")], [])
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            main(["price", "papel_bomba", "--universe", "naruto"])
+        self.assertIn("🧰 o efeito: explode", buf.getvalue())
+
+    def test_the_clones_fight_with_a_cap_by_rank_and_the_exam_has_its_phases(self):
+        cond = self.u.rules("combat")["conditions"]
+        cap = cond["clones"]["attack_cap"]
+        self.assertEqual([cap[r] for r in ("D", "C", "B", "A", "S")], sorted(cap[r] for r in ("D", "C", "B", "A", "S")))
+        self.assertIn("envenenado", cond)
+        exam = self.u.rules("guild")["chunin_exam"]
+        self.assertEqual([p["id"] for p in exam["phases"]], ["escrita", "floresta_da_morte", "preliminares", "final"])
+        self.assertEqual(next(p["days"] for p in exam["phases"] if p["id"] == "floresta_da_morte"), 5)
+
+
+class NarutoBijuLadderTest(NarutoSheetCase):
+    """Leva 352 (o autor em 27/12: 'você está fazendo essa regra colocando Naruto como régua', e o Killer B se transforma na
+    Besta): a escada só tinha número na parceria; agora cada degrau tem número e preço, a parceria tem os dois caminhos, e a
+    condição que traz mechanics soma no atributo (rules.powers), como o traço."""
+
+    def test_the_cloak_counts_in_the_attribute_and_every_beast_has_its_body(self):
+        from engine.rules import effective_attribute
+        ch = self.c.character("pc_shin")
+        base = effective_attribute(self.c.universe, ch, "VEL")[0]
+        ch["conditions"] = [{"id": "manto_bijuu", "step": "vazamento", "caudas": 2, "mechanics": {"VEL": 4, "FOR": 4}}]
+        self.assertEqual(effective_attribute(self.c.universe, ch, "VEL")[0], base + 4)
+        steps = self.c.universe.rules("origins")["sealed_power"]["steps"]
+        self.assertEqual(set(steps["parceria"]["paths"]), {"modo_de_chakra", "transformacao"})
+        body = self.c.universe.rules("races")["races"]["race_biju"]["physicals_by_tails"]["FOR_VEL"]
+        self.assertEqual([body[str(n)] for n in range(1, 10)], sorted(body[str(n)] for n in range(1, 10)))
+        self.assertEqual((body["1"], body["9"]), (26, 30))
 
 
 class NarutoCanonEraTest(NarutoSheetCase):
