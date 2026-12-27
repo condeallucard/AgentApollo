@@ -3738,17 +3738,201 @@
         ]
       },
       "pesquisa_voz": {
-        "quando": "2026-12-27",
-        "bloqueio": "Narutopedia (fandom, HTTP 402), TV Tropes (403) e Pixiv Encyclopedia (403) recusam leitura automática; MyAnimeList e Wikipedia têm só a biografia rasa",
-        "colhido": {
-          "samui": "tique クール ('cool') registrado na lista de tiques da Narutopedia (pelo trecho de busca); nome = 'frio', calma e de poucas palavras; líder do Time Samui (Atsui, Karui, Omoi); como e quando o 'cool' sai: NÃO confirmado",
-          "sakura": "しゃーんなろー sem sentido fixo ('Hell yeah/Hell no/Droga' pelo contexto); Parte I pela Inner Sakura como humor, depois ela mesma em luta, raro em Shippuden; dublagem EUA 'Cha!'",
-          "killer_b": "fala rimando; fecha a frase com bakayarō konoyarō ('fools, ya fools'), em rap, como carinho",
-          "tsunade": "bebe e aposta ('a Lendária Otária'); o Naruto a chama 綱手のばあちゃん, a Sakura 師匠/綱手様; hemofobia depois de Nawaki e Dan; volta à medicina e aceita ser Hokage pelo Naruto; fala própria: NÃO confirmada",
-          "shizune": "racional, a voz da razão da Tsunade; se exalta de forma cômica com a aposta e o papelório; cuida da Tonton",
-          "kurenai": "inflexível, honesta; 'tipo irmã mais velha'; maternal com a Hinata",
-          "anko": "barulhenta, teimosa, brincalhona como o Naruto, com lado sanguinário (o kunai, o sangue lambido); estuda o terreno antes; ódio e dever com o Orochimaru; dango",
-          "karui": "pavio curto, franca; bateu no Naruto por causa do Sasuke; briga com o Omoi por tudo"
+        "quando": "2026-12-27, Narutopedia lida no navegador do app (o autor passou a verificação da Cloudflare)",
+        "nota": "padrão de fala parafraseado; no máximo um trecho curto de fala por personagem; aparência e corpo não entram aqui (a faixa etária DB3+2 e o formato novo decidem); 'trecho' em português, tradução livre",
+        "personagens": {
+          "samui": {
+            "fonte": "https://naruto.fandom.com/wiki/Samui",
+            "bordao": "クール (kūru, 'cool') é a palavra que ela MAIS diz na vida (a Benihisago a mostra na lâmina como a 'alma da palavra' dela); usa como veredito seco no fim da frase: o que presta é 'cool', o que não presta é 'não cool'",
+            "registro": "madura, calma, quase muda: só fala quando precisa; contraste com o irmão Atsui ('quente') e com Karui e Omoi, barulhentos",
+            "tiques": "autocontrole: segurou o 'cool' a luta inteira contra Kinkaku e Ginkaku, onde o irmão e o Darui falharam; não revida a provocação (o Omoi e os ombros); expressão distante",
+            "trata": "manda no time com uma frase ('não arrumem confusão'); recusa o Naruto por ser desconhecido, sem grosseria",
+            "quer": "cumprir a missão do Raikage, que confia nela por inteiro",
+            "muda": "a obra não dá arco; o que se move nela é a quebra rara da calma",
+            "trecho": "«…Não é cool.» (cap. 527, a Kinkaku e Ginkaku)"
+          },
+          "tsunade": {
+            "fonte": "https://naruto.fandom.com/wiki/Tsunade",
+            "bordao": "frase favorita 一攫千金 (ikkaku senkin, 'uma tacada, mil moedas'); apelido que os outros lhe dão: 伝説のカモ (densetsu no kamo, a Lendária Otária)",
+            "registro": "direta, ríspida, de pavio curto; temida por bater (no Naruto pela imaturidade, no Jiraiya pela safadeza)",
+            "tiques": "bebe sem parar, cochila no serviço, empurra o trabalho; aposta mal e, quando ganha seguido, toma como mau agouro e se prepara para o pior; às vezes aposta no que NÃO quer para o azar impedir",
+            "trata": "o Naruto é o único que pode chamá-la de 'vovó' (ばあちゃん), por saber que é carinho; Jiraiya: amizade funda, nunca correspondeu o romance; Orochimaru: desconfiança eterna; Sakura: discípula pela qual se reconhece; defende a fé nos jovens e se irrita com quem não a tem",
+            "quer": "estar com os que perdeu (Nawaki, Dan); proteger a vila que eles amavam",
+            "teme": "sangue (hemofobia) depois das mortes; perder mais alguém",
+            "muda": "de cínica que acha Hokage 'trabalho de tolo' e abandonou a vila para quem volta a apostar nos sonhos, pelo Naruto (o Rasengan e o sonho de Dan e Nawaki vivo nele); vence o medo de sangue no mesmo passo",
+            "trecho": "«Uma última vez… eu aposto em você.» (ao Naruto)"
+          },
+          "shizune": {
+            "fonte": "https://naruto.fandom.com/wiki/Shizune",
+            "bordao": "frase favorita 花鳥風月 (kachō fūgetsu, a beleza da natureza); piada recorrente: o grito de susto exagerado quando gritam com ela",
+            "registro": "gentil e calma, prática; a voz da razão; se exalta comicamente com cada decisão irracional da Tsunade",
+            "tiques": "cobra o papelório, carrega a Tonton, prende o cabelo para trabalhar; bêbada, confessa insegurança com o corpo e medo de passar da idade de casar",
+            "trata": "a Tsunade é a vida dela, e mesmo assim a contraria e até a denuncia ao Conselho quando acha certo; vira feroz e implacável se alguém insulta a Tsunade; com paciente, firme ('ainda não está curado')",
+            "quer": "cuidar da Tsunade; casar (no anime)",
+            "muda": "sem arco grande; a moral dela é o piso (contra o acordo com Orochimaru)",
+            "trecho": "«Pode parecer curado, mas NÃO está curado!» (ao Naruto)"
+          },
+          "kurenai": {
+            "fonte": "https://naruto.fandom.com/wiki/Kurenai_Y%C5%ABhi",
+            "bordao": "não tem",
+            "registro": "inflexível, honesta, simples; 'tipo irmã mais velha'; cora e inventa desculpa quando pegam ela com o Asuma",
+            "tiques": "aflita com o progresso dos alunos; batom vermelho (trocadilho do nome)",
+            "trata": "protetora e maternal com a Hinata (sabe como o pai a vê e da paixão pelo Naruto); com a filha, dura quando ela erra",
+            "quer": "ver os alunos crescerem; depois, criar a Mirai",
+            "muda": "da namorada escondida do Asuma para viúva e mãe sozinha, capaz e severa, pela morte dele",
+            "trecho": "«Hinata… você desistia fácil. Mas começou a se mudar.»"
+          },
+          "anko": {
+            "fonte": "https://naruto.fandom.com/wiki/Anko_Mitarashi",
+            "bordao": "não tem; a marca é a entrada teatral e a frase de ameaça",
+            "registro": "moleca, brincalhona, rude, impaciente; dá a má notícia sem açúcar",
+            "tiques": "dango e doce em todo tempo livre (quase matou o Naruto por comer o dela); lambe os lábios e o sangue na ameaça; estuda o terreno antes da missão; pesadelo e suor frio do Selo Amaldiçoado",
+            "trata": "assusta o Naruto quando o ouve falar mal dela; com quem sofre (Isaribi), encoraja; o Orochimaru, ódio e dever",
+            "quer": "ser ela a acabar com o Orochimaru, mesmo morrendo",
+            "teme": "o selo e o que ele faz",
+            "muda": "de aluna que idolatrava o Orochimaru para quem o caça, pela marca e pelo abandono; alívio ao saber que saiu por conta própria",
+            "trecho": "«Gente durona como você costuma deixar o sangue nesta floresta.» (ao Naruto)"
+          },
+          "karui": {
+            "fonte": "https://naruto.fandom.com/wiki/Karui",
+            "bordao": "não tem",
+            "registro": "segura de si, franca, teimosa, briguenta, impulsiva; grita",
+            "tiques": "bate primeiro (espancou o Naruto pelo Sasuke e depois se arrependeu, diz o Omoi); briga com o Omoi por tudo, coordenando com ele sem palavra na luta",
+            "trata": "Omoi: antagonismo cômico (ele insinua que ela é reta perto da Samui); Killer B: veneração ('ninguém vence ele!'); Sakura chorando: 'chorar não traz ninguém de volta'",
+            "quer": "vingar o B e a Yugito no Sasuke",
+            "muda": "depois, mãe relaxada da Chōchō, que herda o jeito dela",
+            "trecho": "«Se tem tempo para chorar, me conta o que sabe do Sasuke!»"
+          },
+          "mabui": {
+            "fonte": "https://naruto.fandom.com/wiki/Mabui",
+            "bordao": "não tem",
+            "registro": "calma no aperto, eficiente; muito respeitosa (honorífico até com o Naruto, mais novo)",
+            "tiques": "exasperada com o Raikage que entra pela janela, e lembra que não é a primeira vez",
+            "trata": "secretária do Raikage, cumpre a tarefa na hora",
+            "muda": "a obra não dá arco",
+            "trecho": "não consta fala marcante"
+          },
+          "yugito": {
+            "fonte": "https://naruto.fandom.com/wiki/Yugito_Nii",
+            "bordao": "frase favorita 猫に九生あり (neko ni kyūshō ari, gato tem nove vidas)",
+            "registro": "orgulhosa, firme, decidida; jura pelo próprio nome",
+            "tiques": "toca shamisen; prende Akatsuki com ela num prédio e explode tudo",
+            "trata": "admirada pelos colegas; o B a admirava",
+            "muda": "ganhou confiança pelo trabalho duro",
+            "trecho": "«Juro pelo meu nome, Yugito Nii de Kumogakure, que vou matar vocês!»"
+          },
+          "killer_b": {
+            "fonte": "https://naruto.fandom.com/wiki/Killer_B",
+            "bordao": "「バカヤロー!コノヤロー!」 (bakayarō! konoyarō!, Viz 'Fool! Ya Fool!') ao falar com ou de alguém; rima em rap e escreve as rimas num caderno no meio da luta ou da reunião, mesmo ruins; tira rima do oponente; 'OH YEAH!'",
+            "registro": "orgulhoso, convencido, teimoso; exige 'Senhor Jinchūriki' (人柱力様) e 'Senhor Oito Caudas' (八尾様)",
+            "tiques": "soquinho (fist bump) para falar sem palavras; sonha com férias e fingiu a própria captura para ter uma; leva a 'Garra de Ferro' do irmão",
+            "trata": "o irmão A é o único que ele ouve; respeita talento (Yugito, Sasuke); Gyūki é amigo de conversa; não respeita quem zomba do rap",
+            "quer": "liberdade, férias; proteger os dele",
+            "muda": "pouco; o tom sério aparece quando alguém dele corre perigo, ainda rimado",
+            "trecho": "«Eu flutuo… feito borboleta. E pico feito abelha!» (ao Sasuke)"
+          },
+          "mei": {
+            "fonte": "https://naruto.fandom.com/wiki/Mei_Terum%C4%AB",
+            "bordao": "termina frases com ください (kudasai, 'por favor') e chama os outros Kage de -sama; piada recorrente: entende 'casar', 'idade de casar' e 'velha' onde ninguém disse e ameaça de morte sorrindo (o Ao)",
+            "registro": "gentil, alegre, educada, evita conflito; e flerta (lamenta matar um rapaz bonito)",
+            "tiques": "ameaça com sorriso; intolerância a insulto de idade e aparência (bateu no Ao possuído que a chamou de velha)",
+            "trata": "respeito pelo Gaara; o Ao é o alvo da piada; Chōjūrō, ela o encoraja",
+            "quer": "casar (no sonho do Tsukuyomi, casa com os Kage festejando); o bem de Kiri",
+            "teme": "ficar para trás no amor; pessimista contra o mais forte, mas luta",
+            "muda": "a obra não dá arco; o peso é deixar para trás o 'pesadelo do Quarto Mizukage'",
+            "trecho": "«Cala a boca ou eu te mato.» (ao Ao, sorrindo)"
+          },
+          "konan": {
+            "fonte": "https://naruto.fandom.com/wiki/Konan",
+            "bordao": "palavra favorita 秩序 (chitsujo, 'ordem')",
+            "registro": "séria, calma, estoica; não fala nas reuniões da Akatsuki",
+            "tiques": "origami; a flor de papel no coque desde criança; piercing no lábio",
+            "trata": "lê as emoções do Pain sem ele mostrar; lealdade sem pergunta; ao Jiraiya, mágoa ('você não sabe o que nos aconteceu')",
+            "quer": "a segurança dos dela acima da própria; depois, proteger o Naruto",
+            "muda": "da menina alegre que amava o Yahiko para a 'Anjo de Deus' fria, pelo trauma; e de volta à esperança pelo Naruto, depois da morte do Nagato",
+            "trecho": "«O Nagato acreditou em você, então eu acredito também.»"
+          },
+          "temari": {
+            "fonte": "https://naruto.fandom.com/wiki/Temari",
+            "bordao": "frases favoritas 夕焼けに鎌をとげ ('afie a foice ao pôr do sol') e 一望千里",
+            "registro": "prudente, estoica, direta, fala o que pensa; na Parte I, desdenhosa com veia cruel",
+            "tiques": "com o Shikamaru, a dureza amolece; nega o encontro; cobra que ele leve o serviço a sério",
+            "trata": "irmã mais velha que quer que os irmãos confiem nela; o Shikamaru é o alvo da provocação ('homens são estranhos')",
+            "quer": "que os irmãos a procurem para conselho; revanche com o Shikamaru",
+            "teme": "o Gaara (na Parte I)",
+            "muda": "do medo do Gaara e do desdém pela vida alheia para a diplomata da paz entre as vilas, depois da reforma do Gaara pelo Naruto",
+            "trecho": "«Fragilidade inesperada… homens são estranhos…» (ao Shikamaru)"
+          },
+          "kurotsuchi": {
+            "fonte": "https://naruto.fandom.com/wiki/Kurotsuchi",
+            "bordao": "não tem; fala de rua, informal (じゃねェ, janē, nas falas em japonês)",
+            "registro": "calma e tranquila, audaciosa, sarcástica, confiante até a arrogância",
+            "tiques": "zomba da dor nas costas do avô dizendo que é hora de alguém mais novo; finge maturidade e esconde a empolgação",
+            "trata": "o Ōnoki com deboche e lealdade; chama o Naruto de 'pau-mandado' achando que era mensageiro; briga com o Akatsuchi e o vinga",
+            "quer": "Iwa mais forte que Konoha e Kumo",
+            "muda": "como Kage, mais séria e dura com o fracasso, sem perder o lado moleque",
+            "trecho": "«…não é matar dois coelhos com uma cajadada!?» (ao Ōnoki)"
+          },
+          "fu": {
+            "fonte": "https://naruto.fandom.com/wiki/F%C5%AB",
+            "bordao": "termina frases com っす (-ssu), de menino, moleca; fala de si na 3ª pessoa no bordão",
+            "registro": "alegre, despreocupada, boca grande, imprudente, entediada fácil",
+            "tiques": "acha que vai levar bronca quando chamam; pula na tempestade de areia porque é divertido",
+            "trata": "quer fazer amigos e brincar até com os rivais do exame",
+            "quer": "amigos, diversão, a paz que o Shibuki ensina",
+            "muda": "a obra não dá arco",
+            "trecho": "«No dicionário da Fū não existe a palavra derrota!»"
+          },
+          "sakura": {
+            "fonte": "https://naruto.fandom.com/wiki/Sakura_Haruno",
+            "bordao": "「しゃーんなろー!」 (shannarō) marca a Inner Sakura (内なるサクラ) na Parte I; a Inner some no começo da Parte II, porque ela passa a dizer o que sente; o grito vira dela, em luta",
+            "registro": "educada com autoridade e explosiva com o Naruto (bate quando ele é imaturo); herda da Tsunade a vontade inflexível e o ódio a perder",
+            "tiques": "lado safado escondido enquanto repreende o dos outros; esconde a verdade que acha dolorosa demais",
+            "trata": "o Naruto: amigo mais próximo, modelo, irrita e preocupa; a Ino: rival e amiga; a Tsunade: mestra que idolatra; ameaça quem chama o Naruto de fraco",
+            "quer": "alcançar Naruto e Sasuke; revanche com a Ino",
+            "muda": "da menina insegura com a testa que guardava tudo na Inner para quem diz o que pensa e se arrisca na frente, pelos três anos com a Tsunade",
+            "trecho": "«Agora é a minha vez de ir na frente.»"
+          },
+          "ino": {
+            "fonte": "https://naruto.fandom.com/wiki/Ino_Yamanaka",
+            "bordao": "apelidos da rivalidade: ela é いのぶた (Ino-buta, 'Ino-porca') e chama a Sakura de デコリーン (Dekorīn, 'Testuda'; EUA 'Billboard Brow'); fala por flores (frase favorita 花言葉の数々, os sentidos das flores)",
+            "registro": "confiante, ousada, franca, pavio curto com mania alheia; vaidosa, faz dieta",
+            "tiques": "toma a frente do time; analogias com flores; boba apaixonada quando o Sai é carinhoso",
+            "trata": "o Shikamaru não resiste a ela; a Sakura: rivalidade que virou amizade; o Sai: paixão imediata",
+            "quer": "ser bonita aos olhos dos rapazes; revanche com a Sakura; cuidar do time pelo Asuma",
+            "muda": "da rival amarga pelo Sasuke para a amiga que admira a Sakura, e do Sasuke para o Sai",
+            "trecho": "«Quem você está chamando de porca, testuda?!»"
+          },
+          "hinata": {
+            "fonte": "https://naruto.fandom.com/wiki/Hinata_Hy%C5%ABga",
+            "bordao": "frase favorita 自信 (jishin, 'autoconfiança'); usa honoríficos sempre",
+            "registro": "baixa, educada, tímida; emudece perto do Naruto",
+            "tiques": "foge do confronto por medo de ofender; com o tempo, encara mesmo perdendo (o nindō do Naruto)",
+            "trata": "o Naruto é a motivação; o pai a julgou um caso perdido; o Time 8 a valoriza",
+            "quer": "ser digna do Naruto e do pai; revanche com o Neji, luta com o pai",
+            "muda": "da menina que o pai fez perder a fé em si para quem enfrenta o Pain sabendo que perde; depois do amor correspondido, mais segura e expressiva (ri aberto)",
+            "trecho": "«Eu nunca volto atrás na minha palavra… esse é o meu nindō.»"
+          },
+          "tenten": {
+            "fonte": "https://naruto.fandom.com/wiki/Tenten",
+            "bordao": "frase favorita 百発百中 (hyappatsu hyakuchū, cem tiros, cem acertos)",
+            "registro": "curiosa, observadora, opinativa sobre mulheres na luta; feroz às vezes, gentil com amigo em baixa",
+            "tiques": "exasperada com Guy e Lee; preguiçosa para viagem longa e treino cansada; coleciona arma do mundo inteiro (abre loja); acredita em fantasma",
+            "trata": "defende que menina luta tão bem quanto menino (ao Neji); não suporta gente fraca e indecisa",
+            "quer": "ser lendária como a Tsunade; revanche com a Temari, lutar com a Sakura",
+            "muda": "a obra não dá arco",
+            "trecho": "«Não suporto gente fraca e indecisa!»"
+          },
+          "karin": {
+            "fonte": "https://naruto.fandom.com/wiki/Karin",
+            "bordao": "frase favorita 女の一念、岩をも徹す (o desejo de uma mulher atravessa a rocha)",
+            "registro": "oscila: dura, violenta e crítica, ou muito sedutora; fria na frente dos outros",
+            "tiques": "sente atração pela qualidade do chakra (o do Sasuke a deslumbrava, o do Naruto a acalma, o do Suigetsu dá nojo); guardava a camisa suada do Sasuke; finge loucura presa para enganar os guardas; ajusta os óculos",
+            "trata": "o Suigetsu apanha sempre que zomba; ao Sasuke nega o que sente em público e propõe ficar a sós; perdoa o Sasuke quase na hora",
+            "quer": "ver o Sasuke sorrir para ela com carinho, uma vez",
+            "muda": "da fanática que o defende de tudo para quem diz não se importar depois da facada, e depois para a que fica contente por ele estar feliz; o gênio amansa",
+            "trecho": "«Eu só queria… ver aquele rosto mais uma vez…»"
+          }
         }
       }
     }
