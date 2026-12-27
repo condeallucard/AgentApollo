@@ -11,8 +11,7 @@ Modo JOGO. Protocolo completo: `gm/character_creation.md`.
    ```bash
    python3 -m engine new <id> --universe <u> --preset <entrada> --pc pc_<nome> --title "<título>"
    ```
-   Sem o mundo dito, a 1ª pergunta é ele: `--universe ?` lista os mundos e os presets. Diais e menu são do
-   mundo (`origins.json`). Sem Python: copie `campaigns/_template/`.
+   Sem o mundo dito, `--universe ?` lista mundos e presets; diais e menu são do mundo. Sem Python: copie `campaigns/_template/`.
 
 2. **Criação passo a passo, com proposta** (autor, 2026-11-01; SM XI-2).
    - O jogador declara o conceito em uma mensagem; se não declarou, peça-o
