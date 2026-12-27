@@ -45,6 +45,38 @@ START_DAY = 162000  # K450 Primavera 1 (preset mundo_pleno_v7)
 # pasta só dos sandboxes: no Windows, excluí-la do antivírus corta o exame de cada arquivo novo sem abrir o %TEMP% inteiro
 SANDBOXES = Path(tempfile.gettempdir()) / "rpg-testes"
 _GOLDEN: dict[bool, Path] = {}  # workspace pronto por processo, com e sem a campanha de teste
+# universes/ e agents/ o teste só lê: hard link em vez de cópia (~200 -> ~80 ms por teste com o antivírus, 27/12); a
+# campanha segue copiada, porque o engine escreve nela. O teste que escreve por cima de um link reprova no tearDown.
+_READ_ONLY = ("universes", "agents")
+_LINKED: dict[Path, dict[Path, tuple]] = {}
+
+
+def _sig(f: Path) -> tuple | None:
+    try:
+        st = f.stat()
+    except FileNotFoundError:
+        return None
+    return st.st_size, st.st_mtime_ns
+
+
+def _unlinking(write):
+    def wrapped(self: Path, *a, **kw):
+        try:
+            if self.stat().st_nlink > 1:
+                self.unlink()
+        except FileNotFoundError:
+            pass
+        return write(self, *a, **kw)
+    return wrapped
+
+
+def _link_or_copy(golden: Path, src: str, dst: str) -> None:
+    if Path(src).relative_to(golden).parts[0] in _READ_ONLY:
+        try:
+            return os.link(src, dst)
+        except OSError:  # outro volume ou sistema sem link: a cópia de sempre
+            pass
+    shutil.copy2(src, dst)
 
 
 # ---------------------------------------------------------------- fichas
@@ -240,7 +272,12 @@ class SandboxCase(unittest.TestCase):
             patcher = mock.patch(target, return_value=value)
             patcher.start()
             self.addCleanup(patcher.stop)
-        shutil.copytree(self._golden(), self.root, dirs_exist_ok=True)
+        for name in ("write_text", "write_bytes"):  # o teste que escreve num link ganha o próprio arquivo, sem tocar a base
+            patcher = mock.patch.object(Path, name, _unlinking(getattr(Path, name)))
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        golden = self._golden()
+        shutil.copytree(golden, self.root, dirs_exist_ok=True, copy_function=lambda a, b: _link_or_copy(golden, a, b))
         if self.copy_demo:
             shutil.copytree(REPO / "campaigns" / "demo_roa", self.root / "campaigns" / "demo_roa")
         os.environ["RPG_ROOT"] = str(self.root)
@@ -278,6 +315,7 @@ class SandboxCase(unittest.TestCase):
                 c.write_now("campaign.json", meta)
                 self.play(Campaign.open(CID), **setup_fields())
             _GOLDEN[self.with_campaign] = root
+            _LINKED[root] = {f: _sig(f) for d in _READ_ONLY for f in (root / d).rglob("*") if f.is_file()}
         return _GOLDEN[self.with_campaign]
 
     def tearDown(self) -> None:
@@ -287,6 +325,11 @@ class SandboxCase(unittest.TestCase):
             os.environ["RPG_ROOT"] = self._old_root
         clear_cache()
         shutil.rmtree(self._tmp, ignore_errors=True)
+        golden = _GOLDEN.get(self.with_campaign)
+        if golden and (hit := [f for f, sig in _LINKED[golden].items() if _sig(f) != sig]):
+            del _GOLDEN[self.with_campaign]  # o próximo teste remonta a base intacta
+            raise AssertionError(f"o teste escreveu por cima de {hit[0].relative_to(golden)}, que é um link para a base de "
+                                 f"todos: apague (unlink) antes de escrever (tests/support.py, _link_or_copy)")
 
     # ------------------------------------------------------------ turnos
     def reopen(self) -> Campaign:
