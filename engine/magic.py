@@ -461,6 +461,11 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
             f" → custo {cost} {label} ({current}→{after}) · rank efetivo {effective_rank or '—'}" +
             (f" · dano {damage}" if damage and damage != "narrative" else " · EVENTO NARRATIVO" if narrative else "") +
             (f" · cura: {cure}" if cure else ""))
+    for cond in ch.get("conditions", []) or []:  # a condição que pede um teste a cada cast (o chakra escondido: rules/combat.json#conditions)
+        on = (conds.get(cond.get("id")) or {}).get("on_cast") if isinstance(cond, dict) else None
+        if on:
+            pen = int((on.get("penalty_by_rank") or {}).get(effective_rank or spell_rank, 0))
+            warnings.append(f"{caster} está '{cond['id']}': {on['rule']} (penalidade {pen:+d} pelo rank {effective_rank or spell_rank})")
     return {"line": line, "provenance": "⚙️ " + " · ".join(prov), "cast": rec, "warnings": warnings}
 
 

@@ -69,7 +69,7 @@ class PointerTest(unittest.TestCase):
     # (medido rastreando Universe.rules na suíte inteira); DATA: metadado ou formato, nenhuma cena pede. Chave nova que o
     # GM aplica ganha uma linha no rules/index.json; chave que o engine lê ou cita na recusa já tem caminho sozinha.
     ENGINE = {"attributes": "everyday_impact", "calendar": "id seasons season_labels days_per_season days_per_year minutes_per_day",
-              "domain": "throne_axes delegation military_proportionality", "economy": "acquisitions_gold business",
+              "domain": "throne_axes delegation military_proportionality", "guild": "accept_above", "economy": "acquisitions_gold business",
               "magic": "trace", "narration": "registers earth_terms agency_patterns", "progression": "life_phases",
               "rewards": "feat_rank days turns defer_max_days"}
     DATA = {"attributes": "generation", "calendar": "name year_zero day_periods_source absolute_day_formula suggested_campaign_start",

@@ -275,6 +275,13 @@
         "rules/world.json#recurring",
         "rules/guild.json#quest_card"
       ]
+    },
+    {
+      "when": "suprimir o chakra, esconder a presença, sensor procurando, jutsu sob supressão",
+      "see": [
+        "rules/checks.json#contests.sensing",
+        "rules/combat.json#conditions.suprimido"
+      ]
     }
   ]
 }

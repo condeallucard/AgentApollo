@@ -138,5 +138,25 @@
     "A": "6d8",
     "S": "11d8",
     "SS": "narrative"
+  },
+  "conditions": {
+    "suprimido": {
+      "source": "NARUTO RPG rules/TESTES.md §32-3 (v2.8, do save da gojo, RM-04): a supressão ganha é estado e só cai por rolagem; pedido do autor de 2026-12-26 ('Supressão é uma coisa treinada no universo de naruto. Se tiver uma falha nisso, temos que consertar')",
+      "effect": "o chakra escondido depois de vencer a disputa (check --skill suprimir_chakra contra a percepção de quem procura): vale até ser quebrado, e quem perdeu não sente quem está ali",
+      "enter": "op append conditions {id: suprimido, against: [<quem procurava>]} no turno em que a disputa sai a favor; sai (op remove) só quando o teste do cast ou uma nova procura perde, ou por evidência física que o PC escolheu produzir, registrada (quem soube, o quê, por qual evidência)",
+      "never": "nunca cai por declaração do Mestre; a diferença de 2+ níveis de domínio dispensa o dado só a favor de quem tem os dois níveis, nunca para dizer que o PC foi achado sem rolar; evidência física (barulho, porta aberta) diz que algo aconteceu, não quem",
+      "on_cast": {
+        "rule": "usar jutsu sob supressão é novo teste oposto, suprimir_chakra contra a percepção de quem procura, com a penalidade pelo rank do jutsu (--bonus); perdeu, sai a condição",
+        "penalty_by_rank": {
+          "E": 0,
+          "D": 0,
+          "C": -2,
+          "B": -4,
+          "A": -6,
+          "S": -8,
+          "SS": -10
+        }
+      }
+    }
   }
 }

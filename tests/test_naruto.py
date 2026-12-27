@@ -542,6 +542,21 @@ class NarutoPostIsNotPowerTest(NarutoSheetCase):
         self.assertEqual(Campaign.open("sonda").load("quests/quest_onda.json")["accepted_by"], "pc_shin")
 
 
+class NarutoSuppressionTest(NarutoSheetCase):
+    """Leva 333 (o autor, 26/12: 'Supressão é uma coisa treinada no universo de naruto. Se tiver uma falha nisso, temos que
+    consertar'): a 32-3 da fonte não veio; a supressão vencida não era estado, e o jutsu sob ela saía sem teste. Agora a
+    condição suprimido vale até cair por rolagem, e todo cast sob ela pede o teste com a penalidade do rank."""
+
+    def test_a_jutsu_under_suppression_asks_the_opposed_test_with_the_rank_penalty(self):
+        self.assertFalse(any("suprimido" in w for w in magic.plan_cast(self.c, "pc_shin", "katon", "C")["warnings"]))
+        sheet = self.c.load_copy(self.c.character_path("pc_shin"))
+        sheet["conditions"] = [{"id": "suprimido", "against": ["npc_sensor"]}]
+        self.c.write_now(self.c.character_path("pc_shin"), sheet)
+        warnings = magic.plan_cast(Campaign.open("sonda"), "pc_shin", "katon", "C")["warnings"]
+        self.assertTrue(any("'suprimido'" in w and "penalidade -2" in w for w in warnings), warnings)
+        self.assertIn("suprimido", Universe("naruto", REPO / "universes").rules("combat")["conditions"])
+
+
 class NarutoSourceImportTest(unittest.TestCase):
     """Leva 331 (N2a, auditoria do que não veio do NARUTO RPG): o construtor cortava o lore em 500/700 caracteres (30
     registros, os jōnin e clãs de Konoha paravam em 'INOICHI YAM'), os preços da §36 nunca viraram itens (price kunai:
