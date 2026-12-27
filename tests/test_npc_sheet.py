@@ -1,0 +1,136 @@
+"""A ficha nova da pessoa (rules/social.json#npc_sheet; decisões do autor de 2026-12-27, P-11): as marcas do corpo e o degrau
+da escada pelo dado, a ficha curta e a inteira, o íntimo só em adulta, a escada que só sobe e os gatilhos."""
+
+from __future__ import annotations
+
+import json
+
+from engine import dice as dice_mod
+from engine import turns as turns_mod
+from engine.errors import Report
+from engine.npc_sheet import validate_sheet
+from engine.turns import next_turn_id
+from support import BODY, PC, SandboxCase, character, op
+
+PC_FILE = f"entities/characters/{PC}.json"
+DRAWS = ["estrangeiro", "mais novo"]
+
+
+def person(**over) -> dict:
+    keys = ("governa", "contradicao", "ferida", "crenca", "quer", "metodo", "teme", "voz", "fio", "quem")
+    return {k: f"{k} dela (teste)" for k in keys} | over
+
+
+def with_pc(**over) -> dict:
+    return {"degrau": "nota", "bate": [], "pensa": "acha o PC estranho (teste)", "imagina": "o que ela imagina (teste)",
+            "por_degrau": {k: f"{k} (teste)" for k in ("curiosa", "quer", "quer_muito")},
+            "primeira_vez": {k: f"{k} (teste)" for k in ("onde", "conduz", "pede", "trava", "destrava")},
+            "sozinha": "sozinha (teste)", "esconde": "esconde (teste)", "como_quer": "como quer (teste)"} | over
+
+
+def trig(n: int, anchored: int, fired: int = 0) -> list:
+    out = [{"id": f"G{i}", "horizonte": "meio", "se": "se algo (teste)", "entao": "ela muda (teste)",
+            "estado": "disparou" if i < fired else "pendente"} for i in range(n)]
+    for t in out[fired:fired + anchored]:
+        t["ancora"] = {"kind": "person", "ref": PC}
+    return out
+
+
+class SheetTest(SandboxCase):
+    def want(self, car=10):
+        self.play(intent={"type": "meta.config"}, resolution="mesa", scene={"present": [PC]}, state_changes=[
+            op("gm", "set", PC_FILE, "profile.desire", {"attracted_to": ["f"], "taste": "ruivas", "draws": DRAWS}),
+            op("gm", "set", PC_FILE, "stats.attributes.CAR", car)])
+
+    def sheet(self, cid="npc_x", tier="inteira", **prof) -> dict:
+        ch = character(cid, body=BODY)
+        ch["profile"].update(sheet=tier, person=person(), taste="gosta de quem ri alto (teste)", with_pc=with_pc(),
+                             intimate_body="o corpo íntimo (teste)", triggers=trig(4, 2),
+                             body_scale={"seio": "grande", "quadril": "medio", "coxas": "medio", "cintura": "fina"})
+        ch["profile"].update(prof)
+        return ch
+
+    def codes(self, ch) -> list:
+        rep = Report()
+        validate_sheet(self.reopen(), ch, rep, "teste")
+        return rep.codes()
+
+    def born(self, ch, value):
+        old = dice_mod.default_rng
+        try:
+            dice_mod.default_rng = lambda sides: value
+            c = self.reopen()
+            if c.exists(f"turns/{next_turn_id(c)}.json"):  # o lote da ficha anterior fica proposto: descarta
+                turns_mod.discard_turn(c, next_turn_id(c))
+            turns_mod.new_turn(self.reopen(), "", "")
+            turns_mod.add_pieces(self.reopen(), [["op", "create", ch["id"], json.dumps(ch)], ["set", "intent.type", "creation.npc"]])
+        finally:
+            dice_mod.default_rng = old
+        return {r["kind"]: r for r in dice_mod.read_log(self.reopen().root).values() if r.get("npc") == ch["id"]}
+
+    def test_the_new_sheet_rolls_the_body_and_the_ladder_and_not_the_old_chain(self):
+        self.want(10)
+        logs = self.born(self.sheet(with_pc=with_pc(bate=[])), 1)
+        self.assertEqual(set(logs), {"body_scale", "ladder"})  # sem desire, interest nem temperament
+        self.assertEqual(logs["body_scale"]["marks"], {"seio": "pequeno", "quadril": "pequeno", "coxas": "pequeno", "cintura": "fina"})
+        self.assertEqual((logs["ladder"]["band"], logs["ladder"]["cuts"], logs["ladder"]["step"]), (0, [1, 3, 13, 38], "quer_muito"))
+
+    def test_the_ladder_start_reads_the_taste_row_and_the_charisma_band(self):
+        """Faixa 0, bate 0: 3% quer ou mais; bate 2+: 10%; o d100 alto é nem_nota (nunca menos de 5%)."""
+        self.want(10)
+        for n, (bate, value, step) in enumerate([([], 3, "quer"), ([], 4, "curiosa"), (DRAWS, 10, "quer"), (DRAWS, 96, "nem_nota"),
+                                                 (DRAWS, 45, "nota")]):
+            logs = self.born(self.sheet(f"npc_l{n}", with_pc=with_pc(bate=bate)), value)
+            self.assertEqual(logs["ladder"]["step"], step, (bate, value, logs["ladder"]))
+
+    def test_the_short_and_the_full_sheet_ask_their_fields(self):
+        self.want()
+        short = character("npc_c", body=BODY)
+        short["profile"].update(sheet="curta", person={"quem": "a moça da mesa (teste)", "voz": "baixa (teste)"},
+                                with_pc={"degrau": "nota", "bate": [], "pensa": "olhou duas vezes (teste)"},
+                                body_scale={"seio": "medio", "quadril": "medio", "coxas": "medio", "cintura": "media"})
+        self.assertEqual(self.codes(short), [])
+        self.assertEqual(self.codes(self.sheet()), [])
+        bare = self.sheet(person={"quem": "só isso"}, triggers=None)
+        self.assertIn("SHEET_FIELD", self.codes(bare))
+        self.assertIn("SHEET_DRAW_UNKNOWN", self.codes(self.sheet(with_pc=with_pc(bate=["ruivo"]))))
+
+    def test_the_intimate_never_exists_on_who_is_not_an_adult(self):
+        self.want()
+        young = self.sheet()
+        young["profile"]["birth"]["year"] = self.reopen().clock["year"] - 15
+        self.assertIn("SHEET_INTIMATE_NOT_ADULT", self.codes(young))
+        for key in ("imagina", "por_degrau", "primeira_vez", "sozinha", "como_quer", "degrau", "bate"):
+            young["profile"]["with_pc"].pop(key)
+        young["profile"].pop("intimate_body"), young["profile"].pop("body_scale")
+        self.assertEqual(self.codes(young), [])  # a ficha dela sem o íntimo, só o que pensa do PC
+
+    def test_the_ladder_only_goes_up_and_says_why(self):
+        self.want(10)
+        self.born(self.sheet(with_pc=with_pc(bate=[])), 20)  # faixa 0, bate 0: 20 cai em nota (14–38)
+        up = with_pc(degrau="quer", subiu=[{"turn": "T000002", "para": "quer", "porque": "ele pediu que ela ficasse (teste)"}])
+        self.assertEqual(self.codes(self.sheet(with_pc=up)), [])
+        self.assertIn("LADDER_NO_WHY", self.codes(self.sheet(with_pc=with_pc(degrau="quer"))))
+        self.assertIn("LADDER_DOWN", self.codes(self.sheet(with_pc=with_pc(degrau="nem_nota"))))
+        down = with_pc(degrau="curiosa", subiu=[*up["subiu"], {"turn": "T000003", "para": "curiosa", "porque": "brigaram (teste)"}])
+        self.assertIn("LADDER_DOWN", self.codes(self.sheet(with_pc=down)))
+
+    def test_the_triggers_are_four_to_six_half_anchored_and_never_under_three_pending(self):
+        self.want()
+        for t, ok in [(trig(4, 2), True), (trig(3, 2), False), (trig(7, 4), False), (trig(4, 1), False),
+                      (trig(4, 2, fired=1), True), (trig(4, 1, fired=2), False)]:
+            self.assertEqual("SHEET_TRIGGERS" not in self.codes(self.sheet(triggers=t)), ok, t)
+        lost = trig(4, 2)
+        lost[0]["ancora"] = {"kind": "person", "ref": "npc_ninguem"}
+        self.assertIn("SHEET_ANCHOR_UNKNOWN", self.codes(self.sheet(triggers=lost)))
+
+    def test_the_full_sheet_born_in_a_turn_applies(self):
+        from engine.apply import apply_turn
+
+        self.want(10)
+        self.born(self.sheet(with_pc=with_pc(bate=["estrangeiro"])), 30)
+        c = self.reopen()
+        apply_turn(c, next_turn_id(c))
+        prof = self.char("npc_x")["profile"]
+        self.assertEqual((prof["with_pc"]["degrau"], prof["body_scale"]["seio"]), ("nota", "grande"))  # a marca escrita fica
+        self.assertNotIn("pc_interest", prof)

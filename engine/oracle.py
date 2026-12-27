@@ -75,7 +75,7 @@ def desire_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | Non
     fica no dice/log; a segunda chamada devolve o mesmo registro, então refazer o lote não rola de novo. None: não rola;
     {}: rolaria e ainda não rolou (draw=False, o apply só confere: tudo ou nada)."""
     desire = pc_desire(c)
-    if not desire or ch.get("kind") != "npc" or (ch.get("profile") or {}).get("sex") not in (desire.get("attracted_to") or []) \
+    if not desire or new_sheet(ch) or ch.get("kind") != "npc" or (ch.get("profile") or {}).get("sex") not in (desire.get("attracted_to") or []) \
             or not R.romance_eligible(c.universe, ch, c.age_of(ch))[0] or R.kin_of_pc(c.universe, ch):
         return None
     done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "desire" and r.get("npc") == npc), None)
@@ -113,7 +113,7 @@ def interest_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | N
     from .world import attitude_rose_since, bond_with_pc
 
     desire, pc = pc_desire(c), c.meta.get("player_character")
-    if not desire or ch.get("kind") != "npc" or ch.get("stub") or ch.get("monster") is not None or ch.get("status") == "dead" \
+    if not desire or new_sheet(ch) or ch.get("kind") != "npc" or ch.get("stub") or ch.get("monster") is not None or ch.get("status") == "dead" \
             or (ch.get("profile") or {}).get("sex") not in (desire.get("attracted_to") or []) \
             or not R.romance_eligible(c.universe, ch, c.age_of(ch))[0] or R.kin_of_pc(c.universe, ch):
         return None
@@ -152,6 +152,82 @@ def interest_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | N
                                         "rolled": rolled, "reading": reading, "bond": bond, "rolled_in": next_turn_id(c), **why,
                                         **({"before": last["reading"], "by": "vínculo" if bond > int(last.get("bond", 1)) else "atitude"}
                                            if last else {})})
+
+
+def sheet_rule(c: Campaign) -> dict:
+    return c.universe.rules("social").get("npc_sheet") or {}
+
+
+def new_sheet(ch: dict) -> bool:
+    """A ficha nova da pessoa (rules/social.json#npc_sheet): profile.sheet curta ou inteira."""
+    return isinstance(ch, dict) and (ch.get("profile") or {}).get("sheet") in ("curta", "inteira")
+
+
+def intimate_allowed(c: Campaign, ch: dict) -> bool:
+    """O íntimo da ficha só em adulta de corpo adulto, de raça sem aparência infantil, fora do parentesco próximo do PC."""
+    return R.romance_eligible(c.universe, ch, c.age_of(ch))[0] and not R.kin_of_pc(c.universe, ch)
+
+
+def _grade(z: float, share: list) -> int:
+    from statistics import NormalDist
+
+    p, acc = NormalDist().cdf(z) * 100, 0
+    for i, n in enumerate(share):
+        acc += n
+        if p <= acc:
+            return i
+    return len(share) - 1
+
+
+def body_scale_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | None = None, draw: bool = True) -> dict | None:
+    """As marcas do corpo pelo povo (rules/social.json#npc_sheet.body_scale): 1d100 do corpo cheio e 1d100 por região, no
+    dice/log; a segunda chamada devolve o mesmo registro. None: não rola (canônica, quem não é adulta, sexo sem regiões)."""
+    from statistics import NormalDist
+
+    rule = sheet_rule(c).get("body_scale") or {}
+    regions = (rule.get("by_sex") or {}).get((ch.get("profile") or {}).get("sex"))
+    if not rule or not regions or ch.get("kind") != "npc" or ch.get("canon_ref") or ch.get("stub") or ch.get("monster") is not None \
+            or not R.romance_eligible(c.universe, ch, c.age_of(ch))[0]:
+        return None
+    done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "body_scale" and r.get("npc") == npc), None)
+    if done or not draw:
+        return done or {}
+    z = lambda d: NormalDist().inv_cdf((d - 0.5) / 100)
+    full = dice_mod.roll("1d100", rng=rng)["total"]
+    load, waist = float(rule["load"]), rule["waist"]
+    rolls, marks = {"corpo_cheio": full}, {}
+    for region in regions:
+        d = rolls[region] = dice_mod.roll("1d100", rng=rng)["total"]
+        marks[region] = rule["grades"][_grade(load * z(full) + (1 - load ** 2) ** 0.5 * z(d), rule["share"])]
+    d = rolls["cintura"] = dice_mod.roll("1d100", rng=rng)["total"]
+    wl = float(waist["load"])
+    marks["cintura"] = waist["grades"][_grade(wl * z(full) + (1 - wl ** 2) ** 0.5 * z(d), waist["share"])]
+    return dice_mod.append_log(c.root, {"kind": "body_scale", "npc": npc, "expr": "1d100", "rolls": rolls, "marks": marks})
+
+
+def ladder_start_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | None = None, draw: bool = True) -> dict | None:
+    """O degrau em que ela começa na escada pelo PC (rules/social.json#npc_sheet.ladder.start): a linha é quantos traços do PC
+    o gosto dela pega (profile.with_pc.bate, 0, 1 ou 2+), a coluna é a faixa do CAR dele no universo. None: não rola."""
+    desire, pc = pc_desire(c), c.meta.get("player_character")
+    if not desire or ch.get("kind") != "npc" or ch.get("stub") or ch.get("monster") is not None or ch.get("status") == "dead" \
+            or (ch.get("profile") or {}).get("sex") not in (desire.get("attracted_to") or []) or not intimate_allowed(c, ch):
+        return None
+    done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "ladder" and r.get("npc") == npc), None)
+    if done or not draw:
+        return done or {}
+    start = sheet_rule(c)["ladder"]["start"]
+    bate = min(2, len(((ch.get("profile") or {}).get("with_pc") or {}).get("bate") or []))
+    car = R.effective_attribute(c.universe, c.character(pc), "CAR")[0]
+    band = min(R.band_index(c.universe, car), len(start["curiosa"]) - 1)
+    top = int(start["quer_ou_mais"][str(bate)][band])
+    muito = max(1, round(top * float(start["quer_muito_share"][band])))
+    cur = top + int(start["curiosa"][band])
+    nota = min(cur + int(start["nota"][band]), 100 - int(start["nem_nota_min"]))
+    value = dice_mod.roll("1d100", rng=rng)["total"]
+    step = "quer_muito" if value <= muito else "quer" if value <= top else "curiosa" if value <= cur else \
+        "nota" if value <= nota else "nem_nota"
+    return dice_mod.append_log(c.root, {"kind": "ladder", "npc": npc, "expr": "1d100", "car": car, "band": band, "bate": bate,
+                                        "cuts": [muito, top, cur, nota], "total": value, "step": step})
 
 
 def obsession_roll(c: Campaign, r: dict | None) -> bool:
@@ -266,7 +342,7 @@ def temperament_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] 
     """O temperamento (fixo) e a guarda da NPC pelo dado do engine (rules/social.json#npc_temperament; recado nº 38 D). Como o
     interest_roll: uma vez por NPC, no dice/log. None: não rola; {}: rolaria e não rolou (draw=False). ``new``: a ficha nasce no
     turno; a antiga rola se ainda não tem temperamento e nunca teve cena íntima gravada (essa vem do que a mesa mostrou)."""
-    if not temperament_applies(c, ch):
+    if new_sheet(ch) or not temperament_applies(c, ch):
         return None
     done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "temperament" and r.get("npc") == npc), None)
     if done:

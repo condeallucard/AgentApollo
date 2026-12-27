@@ -328,6 +328,18 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   (`STUB_IN_SCENE`). Na primeira aparição, o mesmo turno completa a ficha
   com um `set` por campo (`profile`, `stats`, `abilities`, `inventory`,
   `location`) e `stub: false`.
+- **Ficha nova da pessoa** (`rules/social.json#npc_sheet`, P-11 de 2026-12-27): `profile.sheet` = `curta` (quem nasce
+  numa fala) ou `inteira` (quem fica). Com ela não rolam o 💗, o 💞 nem o 🌹. A curta tem `person.{quem, voz}`,
+  `body_scale` e `with_pc.{degrau, bate, pensa}`. A inteira tem `person.{governa, contradicao, ferida, crenca, quer,
+  metodo, teme, voz, fio}`, `taste` (o que a atrai, da vida dela), `with_pc` (mais `imagina`, `por_degrau.{curiosa, quer,
+  quer_muito}`, `primeira_vez.{onde, conduz, pede, trava, destrava}`, `sozinha`, `esconde`, `como_quer`),
+  `intimate_body` e `triggers` (4 a 6 `{id, horizonte: perto|meio|longe, se, entao, ancora?: {kind, ref}, estado}`, ao menos
+  metade ancorada, nunca menos de 3 pendentes; `SHEET_TRIGGERS`). `body_scale` (`{seio, quadril, coxas: pequeno|medio|
+  grande|muito_grande, cintura: fina|media|larga}`) e `with_pc.degrau` (`nem_nota → nota → curiosa → quer → quer_muito`) saem
+  do dado do engine no `turn add`; a marca que o Mestre já escreveu fica, e a canônica (`canon_ref`) não rola. `with_pc.bate`
+  lista os traços de `profile.desire.draws` do PC que o gosto dela pega (`SHEET_DRAW_UNKNOWN`). A escada só sobe: o degrau
+  novo leva `{turn, para, porque}` em `with_pc.subiu` (`LADDER_NO_WHY`, `LADDER_DOWN`). Falta de campo é `SHEET_FIELD`. O
+  íntimo e as marcas do corpo nunca existem em quem não é adulta nem na parente próxima do PC (`SHEET_INTIMATE_NOT_ADULT`).
 - **Pessoa** (`policies/npc_conduct.md`, "NPC de vínculo"): `profile.unique`
   (o detalhe que só ela tem, a marca com gatilho; aviso `PERSON_INCOMPLETE` com vínculo ≥ 2),
   `profile.topics` (2–3 assuntos concretos que ela puxa sozinha; aviso

@@ -572,6 +572,20 @@ def _temperament_new(c: Campaign, rel: str, sheet) -> None:
                 sheet["profile"]["fetish_kind"] = kind["fetish_kind"]
 
 
+def _sheet_new(c: Campaign, rel: str, sheet) -> None:
+    """A ficha nova da pessoa nasce com as marcas do corpo e o degrau da escada do dado (rules/social.json#npc_sheet); a
+    marca que o Mestre já escreveu fica (a canônica não rola)."""
+    from .oracle import body_scale_roll, ladder_start_roll, new_sheet
+
+    if not new_sheet(sheet) or c.exists(rel):
+        return
+    npc, prof = rel.rsplit("/", 1)[-1].removesuffix(".json"), sheet["profile"]
+    if roll := body_scale_roll(c, npc, sheet):
+        prof["body_scale"] = {**roll["marks"], **(prof.get("body_scale") or {})}
+    if roll := ladder_start_roll(c, npc, sheet):
+        prof.setdefault("with_pc", {})["degrau"] = roll["step"]
+
+
 def stub_completed(c: Campaign, turn: dict) -> dict:
     """{npc: a ficha como fica} do esboço que o turno completa (op set stub false): é a criação da ficha para os dados do
     gosto, do interesse e do temperamento (achado giraud_ashton T000010: a Serafina saiu do esboço sem 💗, 💞 nem 🌹)."""
@@ -606,6 +620,12 @@ def stub_roll_ops(c: Campaign, turn: dict) -> None:
             got.update(temperament=roll["temperament"], guard=roll["guard"])
             if "fetiche" in temper_list(roll["temperament"]) and (kind := fetish_roll(c, npc)):
                 got["fetish_kind"] = kind["fetish_kind"]
+        from .oracle import body_scale_roll, ladder_start_roll  # a ficha nova (rules/social.json#npc_sheet)
+
+        if (roll := body_scale_roll(c, npc, after)) and not ((after.get("profile") or {}).get("body_scale")):
+            got["body_scale"] = roll["marks"]
+        if roll := ladder_start_roll(c, npc, after):
+            got["with_pc.degrau"] = roll["step"]
         for key, value in got.items():
             if not any(o.get("file") == rel and o.get("path") == f"profile.{key}" for o in ops):
                 ops.append({"by": "rules", "op": "set", "file": rel, "path": f"profile.{key}", "value": value,
@@ -773,6 +793,7 @@ def _op(c: Campaign, turn: dict, a) -> tuple:
             _desire_match(c, rel, op["value"])
             _interest_new(c, rel, op["value"])
             _temperament_new(c, rel, op["value"])
+            _sheet_new(c, rel, op["value"])
     else:
         if not rest:
             raise EngineError("BAD_PIECE", f"{a.kind} <alvo> <caminho> <valor>: falta o caminho")

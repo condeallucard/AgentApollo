@@ -342,6 +342,10 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             rep.error("SCHEMA", "profile.desire_only_pc é true ou false (rules/social.json#npc_temperament.only_pc)", where)
         if prof.get("pc_interest") not in (None, *u.rules("social").get("npc_interest", {}).get("meaning", {})):
             rep.error("SCHEMA", f"profile.pc_interest {prof['pc_interest']!r} não é leitura de rules/social.json#npc_interest", where)
+        if prof.get("sheet") is not None and ch.get("kind") == "npc":  # a ficha nova da pessoa (rules/social.json#npc_sheet)
+            from .npc_sheet import validate_sheet
+
+            validate_sheet(c, ch, rep, where)
         if prof.get("race") and stem != patron_id and u.race(prof["race"]) is None:
             rep.warn("UNKNOWN_RACE", f"raça fora de rules/races.json: {prof['race']}", where)
         if prof.get("social_category") and prof["social_category"] not in u.rules("checks")["social_dc"]:

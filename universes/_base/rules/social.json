@@ -412,6 +412,204 @@
       }
     }
   },
+  "npc_sheet": {
+    "source": "decisões do autor, 2026-12-27 (pop-ups da P-11, dev/demiurgus/naruto/triagem.json): a ficha da pessoa no lugar do 💗, do 💞 e do 🌹; régua: a hinata.md da gojo do NARUTO RPG (a pessoa primeiro, a parte com o PC à parte, o que mudou como piso)",
+    "rule": "Ficha com profile.sheet (curta ou inteira) é a ficha nova: não rola o 💗, o 💞 nem o 🌹; rola as marcas do corpo pelo povo (a canônica, com canon_ref, tem as da obra) e o degrau inicial da escada pelo gosto dela e pelo Carisma do PC. A curta é a de quem nasce numa fala; a inteira, a de quem fica. O íntimo (with_pc.imagina, por_degrau, primeira_vez, sozinha, como_quer e intimate_body) só existe em quem tem 18+, corpo adulto e raça sem aparência infantil, e nunca na parente próxima do PC.",
+    "tiers": {
+      "curta": {
+        "person": [
+          "quem",
+          "voz"
+        ],
+        "with_pc": [
+          "degrau",
+          "bate",
+          "pensa"
+        ]
+      },
+      "inteira": {
+        "person": [
+          "governa",
+          "contradicao",
+          "ferida",
+          "crenca",
+          "quer",
+          "metodo",
+          "teme",
+          "voz",
+          "fio"
+        ],
+        "taste": true,
+        "with_pc": [
+          "degrau",
+          "bate",
+          "pensa",
+          "imagina",
+          "por_degrau",
+          "primeira_vez",
+          "sozinha",
+          "esconde",
+          "como_quer"
+        ],
+        "intimate_body": true,
+        "triggers": true
+      }
+    },
+    "adult_only": {
+      "with_pc": [
+        "imagina",
+        "por_degrau",
+        "primeira_vez",
+        "sozinha",
+        "como_quer"
+      ],
+      "profile": [
+        "intimate_body"
+      ]
+    },
+    "por_degrau": [
+      "curiosa",
+      "quer",
+      "quer_muito"
+    ],
+    "primeira_vez": [
+      "onde",
+      "conduz",
+      "pede",
+      "trava",
+      "destrava"
+    ],
+    "ladder": {
+      "steps": [
+        "nem_nota",
+        "nota",
+        "curiosa",
+        "quer",
+        "quer_muito"
+      ],
+      "rule": "só sobe: o set de profile.with_pc.degrau abaixo do que a ficha tem recusa (LADDER_DOWN); o que sobe leva no mesmo turno a entrada {turn, para, porque} em with_pc.subiu (LADDER_NO_WHY). A raiva vai para a atitude, à parte",
+      "start": {
+        "source": "autor, 2026-12-27, pop-up: a tabela como proposta; a coluna é o índice da faixa do CAR do PC nas scale_bands do universo (0 = gente comum … 6 = além), a linha é quantos traços de profile.desire.draws do PC o Mestre pôs em with_pc.bate (o gosto dela; o engine confere que existem)",
+        "quer_ou_mais": {
+          "0": [
+            3,
+            5,
+            8,
+            10,
+            14,
+            19,
+            24
+          ],
+          "1": [
+            6,
+            10,
+            15,
+            20,
+            28,
+            38,
+            48
+          ],
+          "2": [
+            10,
+            16,
+            24,
+            32,
+            45,
+            60,
+            70
+          ]
+        },
+        "quer_muito_share": [
+          0.25,
+          0.25,
+          0.25,
+          0.34,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "curiosa": [
+          10,
+          12,
+          15,
+          18,
+          20,
+          20,
+          20
+        ],
+        "nota": [
+          25,
+          28,
+          30,
+          30,
+          30,
+          25,
+          25
+        ],
+        "nem_nota_min": 5,
+        "reading": "1d100 baixo é melhor: até quer_ou_mais × quer_muito_share = quer_muito; até quer_ou_mais = quer; mais a curiosa = curiosa; mais a nota (sem passar de 100 − nem_nota_min) = nota; o resto, nem_nota"
+      }
+    },
+    "body_scale": {
+      "source": "autor, 2026-12-27, pop-up: 20/35/30/15 em cada região, para todo povo sem fonte própria; fator de corpo cheio comum às regiões (Istook, 6.300 mulheres: ampulheta ~8%); medido com 100 mil fichas: ampulheta 9,7%, seio muito grande com cintura fina 2,4%",
+      "by_sex": {
+        "f": [
+          "seio",
+          "quadril",
+          "coxas"
+        ]
+      },
+      "grades": [
+        "pequeno",
+        "medio",
+        "grande",
+        "muito_grande"
+      ],
+      "share": [
+        20,
+        35,
+        30,
+        15
+      ],
+      "waist": {
+        "grades": [
+          "fina",
+          "media",
+          "larga"
+        ],
+        "share": [
+          30,
+          45,
+          25
+        ],
+        "load": 0.5
+      },
+      "load": 0.55,
+      "rule": "1d100 do corpo cheio e 1d100 por região, combinados pela carga (o desvio normal de cada um); a cintura sobe com o corpo cheio. O retrato (build, chest, body) segue a marca; a palavra do gosto do PC só se lê"
+    },
+    "triggers": {
+      "source": "autor, 2026-12-27, pop-up: 4 a 6 em 3 horizontes, ao menos metade ancorada, o que dispara é trocado, mínimo de 3 pendentes, revisão por tempo parado; régua de semanas (campanha de 20–30 dias)",
+      "min": 4,
+      "max": 6,
+      "min_pending": 3,
+      "anchored_share": 0.5,
+      "horizons": {
+        "perto": "a cena ou o dia",
+        "meio": "3 a 7 dias (o fio dela)",
+        "longe": "2 a 3 semanas (a ferida e a crença); na canônica, o arco da obra"
+      },
+      "anchor_kinds": [
+        "thread",
+        "quest",
+        "person",
+        "bond",
+        "day",
+        "place",
+        "item"
+      ],
+      "shape": "{id, horizonte, se, entao, ancora?: {kind, ref}, estado: pendente|disparou, turn?}"
+    }
+  },
   "victory_echo": {
     "source": "SM §38-A ('toda vitória gera mudança visível: reações, ofertas, portas, medo, fama — vitória que o mundo ignora = recompensa roubada'); escalas e prazos = rpg_adaptation",
     "consequence_is_not_echo": "Consequência é o que o PC construiu jogando (promoção pela contagem, fama pelo rumor, aliado cultivado, contrato que ele negociou): não conta como eco. Eco é algo que alguém do mundo DÁ ou OFERECE por iniciativa própria em reação ao feito, com motivo de NPC (gratidão, cobiça, aliança, medo) decidido pelo rpg-npc-act. Nunca do patrono (isso é bênção, rpg-patron)",
