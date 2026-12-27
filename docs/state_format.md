@@ -71,7 +71,8 @@
 cânone ou lista): a figura cujo lugar o PC ocupa (o PC no lugar do Naruto) não existe no mundo (`PC_TOOK_THE_PLACE`), o
 `canon get|search` da mesa a marca 👤 e o evento da fila com `protagonist` dela é do PC. O preset do universo
 (`engine new --preset`; sem ele, o 1º) pode trazer `seed`: `{"entities/factions/<id>.json": {…}, "world/locations/<id>.json":
-{…}}`, o mundo que o ponto de entrada já tem.
+{…}}`, o mundo que o ponto de entrada já tem, e `append`: `{"world/political_map.json": {"powers": [...]}, "threads.json":
+{"threads": [...]}}`, itens somados às listas que o `_template` já tem (o mapa político e os fios do cânone).
 
 `revision` sobe 1 a cada turno aplicado. `counters` guardam o próximo
 número livre de cada série. O agendado não tem contador: o `SCH` sai do maior

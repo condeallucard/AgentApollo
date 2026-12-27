@@ -98,6 +98,7 @@ class HeritageTest(SandboxCase):
         luck = [{"id": f"sorte_{n}", "name": f"Sorte de Apeiron: {n}", "kind": "minor", "narrative_only": True} for n in ("o rio", "a ponte")]
         self.play(intent={"type": "meta.config"}, state_changes=[op("rules", "append", PCF, "abilities.traits", t) for t in [sight, *luck]])
         unused = lambda: {w["message"].split("'")[1] for w in validate_campaign(self.reopen()).warnings if w["code"] == "UNUSED_TRAIT"}  # noqa: E731
+        self.play(narrative="Ana espera na beira da estrada.")  # leva 337: o UNUSED_TRAIT só cobra depois do primeiro turno de jogo
         self.assertTrue({"olho", "sorte_o rio"} <= unused())
         self.play(narrative="Ana fecha os olhos; o vislumbre abre um segundo à frente.")
         tid = self.reopen().meta["current"]["turn"]

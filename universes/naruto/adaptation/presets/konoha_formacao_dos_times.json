@@ -427,5 +427,126 @@
       "state": "A Vila Oculta da Areia, escondida entre rochas e acessível por uma fenda estreita; o Daimyo do Vento corta a verba e leva as missões para Konoha",
       "changes": []
     }
+  },
+  "append": {
+    "source": "leva 337 (a estreia de Konoha, pedido do autor de 2026-12-27): o creation.world exige um poder de reino e um de mundo (WORLD_LAYERS) e o mundo aberto pede 3–5 fios (FEW_THREADS); o ponto de entrada já os traz do cânone, e o Mestre soma o que a mesa pedir",
+    "world/political_map.json": {
+      "powers": [
+        {
+          "id": "fac_akatsuki",
+          "name": "Akatsuki",
+          "scale": "mundo",
+          "relation_to_pc": "neutral",
+          "agenda": "capturar as nove Bestas com Cauda e reconstituir o Juubi; agora, juntando informação e fundos",
+          "face": "Pain, o líder que ninguém de fora viu; no campo, duplas de capa negra com nuvens vermelhas",
+          "wound": "Nagato perdeu Yahiko na guerra da Chuva e quer uma paz que só a dor ensina",
+          "source": "o relógio, a agenda e os recursos da facção do preset (NARUTO RPG world/lore-cronologia.md, RELÓGIOS QUE CORREM SOZINHOS; lore-organizacoes.md)"
+        },
+        {
+          "id": "fac_sunagakure",
+          "name": "Sunagakure",
+          "scale": "reino",
+          "relation_to_pc": "neutral",
+          "agenda": "sobreviver à verba que o Daimyo do Vento levou para Konoha",
+          "face": "Rasa, o Quarto Kazekage",
+          "wound": "a humilhação da verba cortada, e o filho que a vila fez arma (Gaara, o jinchūriki do Shukaku)",
+          "source": "o relógio, a agenda e os recursos da facção do preset (NARUTO RPG world/lore-cronologia.md, RELÓGIOS QUE CORREM SOZINHOS; lore-organizacoes.md)"
+        },
+        {
+          "id": "fac_kumogakure",
+          "name": "Kumogakure",
+          "scale": "reino",
+          "relation_to_pc": "neutral",
+          "agenda": "ser a mais forte das cinco e adquirir linhagens das outras vilas",
+          "face": "o Raikage A",
+          "wound": "o caso Hyūga: o enviado morto em Konoha e o corpo exigido em troca, que a Folha nunca esqueceu",
+          "source": "o relógio, a agenda e os recursos da facção do preset (NARUTO RPG world/lore-cronologia.md, RELÓGIOS QUE CORREM SOZINHOS; lore-organizacoes.md)"
+        },
+        {
+          "id": "fac_kirigakure",
+          "name": "Kirigakure",
+          "scale": "reino",
+          "relation_to_pc": "neutral",
+          "agenda": "expurgar os clãs de kekkei genkai; a vila sangra para dentro",
+          "face": "o Quarto Mizukage",
+          "wound": "a Névoa Sangrenta: a vila que mata os próprios filhos de linhagem",
+          "source": "o relógio, a agenda e os recursos da facção do preset (NARUTO RPG world/lore-cronologia.md, RELÓGIOS QUE CORREM SOZINHOS; lore-organizacoes.md)"
+        },
+        {
+          "id": "fac_otogakure",
+          "name": "Otogakure",
+          "scale": "regiao",
+          "relation_to_pc": "neutral",
+          "agenda": "aprender todos os jutsu do mundo, o Sharingan e, neste verão, derrubar Konoha com Suna",
+          "face": "Orochimaru",
+          "wound": "Hiruzen não o fez Hokage e o expulsou da Folha; o corpo envelhece e ele quer não morrer",
+          "source": "o relógio, a agenda e os recursos da facção do preset (NARUTO RPG world/lore-cronologia.md, RELÓGIOS QUE CORREM SOZINHOS; lore-organizacoes.md)"
+        }
+      ]
+    },
+    "threads.json": {
+      "threads": [
+        {
+          "id": "thread_ondas",
+          "title": "A ponte das Ondas",
+          "nature": "aventura",
+          "status": "active",
+          "hook": "o País das Ondas vive estrangulado pelo dinheiro de Gatō, e o construtor Tazuna ergue uma ponte que o livraria",
+          "related": [
+            "fac_gato"
+          ],
+          "source": "canon fila_02_pais_das_ondas; o relógio, a agenda e os recursos da facção do preset (NARUTO RPG world/lore-cronologia.md, RELÓGIOS QUE CORREM SOZINHOS; lore-organizacoes.md)"
+        },
+        {
+          "id": "thread_exame",
+          "title": "O Exame Chūnin do verão",
+          "nature": "politico",
+          "status": "active",
+          "hook": "Konoha sedia o Exame Chūnin de 1º de julho e convida as vilas aliadas; o exame é também feira de armas entre as vilas",
+          "related": [
+            "fac_konoha",
+            "fac_sunagakure",
+            "fac_otogakure"
+          ],
+          "source": "canon fila_03_exame_chunin_em_konoha; NARUTO RPG world/governanca.md XIII-2-B"
+        },
+        {
+          "id": "thread_invasao",
+          "title": "O Som e a Areia contra a Folha",
+          "nature": "politico",
+          "status": "active",
+          "hook": "uma vila nova no País do Som recruta shinobi sem bandeira, e Suna anda sem verba e sem paciência",
+          "related": [
+            "fac_otogakure",
+            "fac_sunagakure",
+            "fac_konoha"
+          ],
+          "source": "canon fila_04_invasao_de_konoha; o relógio, a agenda e os recursos da facção do preset (NARUTO RPG world/lore-cronologia.md, RELÓGIOS QUE CORREM SOZINHOS; lore-organizacoes.md)"
+        },
+        {
+          "id": "thread_raiz",
+          "title": "A Raiz que não existe",
+          "nature": "politico",
+          "status": "active",
+          "hook": "a Raiz foi dissolvida no papel e segue crescendo dentro da vila, com Danzō no conselho",
+          "related": [
+            "fac_raiz",
+            "fac_konoha"
+          ],
+          "source": "o relógio, a agenda e os recursos da facção do preset (NARUTO RPG world/lore-cronologia.md, RELÓGIOS QUE CORREM SOZINHOS; lore-organizacoes.md)"
+        },
+        {
+          "id": "thread_bestas",
+          "title": "As capas de nuvem vermelha",
+          "nature": "cosmico",
+          "status": "active",
+          "hook": "a Akatsuki junta informação e fundos antes de caçar as nove Bestas com Cauda",
+          "related": [
+            "fac_akatsuki"
+          ],
+          "source": "canon fila_07_naruto_volta_a_akatsuki_comeca_a_coleta; o relógio, a agenda e os recursos da facção do preset (NARUTO RPG world/lore-cronologia.md, RELÓGIOS QUE CORREM SOZINHOS; lore-organizacoes.md)"
+        }
+      ]
+    }
   }
 }

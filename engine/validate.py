@@ -19,7 +19,7 @@ from .errors import EngineError, Report
 from . import company, opt_in
 from .knowledge import CONFIDENCE, SOURCES, holder_kind, holder_valid
 from .outside_powers import trait_issues
-from .sm_rules import validate_sm
+from .sm_rules import play_turns, validate_sm
 
 CHAR_STATUS = ("alive", "dead", "missing", "captive", "dissolved")  # dissolved: cópia que se desfez (combat.json#outside_powers.clones_on_cut)
 ATTITUDES = ("hostile", "cold", "neutral", "friendly", "devoted")
@@ -231,6 +231,7 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
     reincarnated = []
     patron = c.meta.get("config", {}).get("patron")
     patron_id = patron.get("id") if isinstance(patron, dict) else None  # o Deus Exterior não tem raça (SM XI-3)
+    played = any(t["play"] for t in play_turns(c))  # na sessão zero nenhuma bênção teve cena ainda: o UNUSED_TRAIT espera o jogo
     for rel in c.listdir("entities/characters"):
         where = rel
         ch = c.load(rel)
@@ -469,7 +470,7 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             if lock is not None and lock not in [f"marco:{t}" for t in tiers]:
                 rep.error("SCHEMA", f"traço '{trait['id']}': locked_until = 'marco:<{'|'.join(tiers)}>' ({lock!r})", where)
             passive = trait.get("passive") or (R.trait_catalog(u).get(trait["id"]) or {}).get("passive")  # origins.json#mandatory_use
-            if trait.get("last_relevant_turn") is None and ch.get("kind") == "pc" and not passive and not lock:
+            if trait.get("last_relevant_turn") is None and ch.get("kind") == "pc" and not passive and not lock and played:
                 rep.warn("UNUSED_TRAIT", f"bênção/traço '{trait.get('id')}' nunca importou em cena (SM XI-4): a narração "
                                          f"com o nome dele, ou o reason trait:{trait.get('id')} na operação que ele causa", where)
         if not ch.get("monster") and isinstance(stats.get("hp"), dict) and all(isinstance(attrs.get(u.role(a)), int) for a in ("VIT", "AGI")):

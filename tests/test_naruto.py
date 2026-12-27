@@ -691,9 +691,7 @@ class NarutoCreationSmokeTest(SandboxCase):
         god["stats"]["ac"] = V.ac_derived(c.universe, god)[0]
         fox = character("npc_kurama", location=None, name="Kurama")
         fox.update({"canon_ref": "biju_kurama"})
-        fox["profile"]["race"] = None
-        fox["monster"] = {"guild_rank": "S", "species": "biju_kurama", "boss": True,
-                          "stats_reason": "Bijū de nove caudas, escala de vila (NSM §29; canon biju_kurama)"}
+        fox["profile"]["race"] = "race_biju"
         fox["stats"]["attributes"] = {"CHAKRA": 30, "INT": 18, "FOR": 30, "VEL": 24, "VONT": 26, "CAR": 14}
         fox["stats"]["mana"] = {"current": 7000, "max": 7000, "category": "biju", "control": "bom"}
         fox["stats"]["hp"] = {"current": V.hp_max(c, fox)[0], "max": V.hp_max(c, fox)[0]}
@@ -705,8 +703,12 @@ class NarutoCreationSmokeTest(SandboxCase):
                                  create("gm", "entities/characters/npc_kurama.json", fox)])
         rep = validate_campaign(Campaign.open("estreia"))
         self.assertEqual([(e["code"], e["message"][:200]) for e in rep.errors], [])
-        # o que sobra é do Mestre na própria criação: o feito casual, a bênção em cena e o creation.world (camadas e fios)
-        self.assertLessEqual({w["code"] for w in rep.warnings}, {"UNUSED_TRAIT", "CASUAL_FEATS_MISSING", "WORLD_LAYERS", "FEW_THREADS"})
+        # leva 337 (o autor, 27/12, 'e também o que foi apontado'): o preset traz o mapa político e os fios do cânone, a bênção
+        # só cobra cena depois do primeiro turno de jogo; sobra o feito casual, que a própria criação escreve
+        self.assertEqual({w["code"] for w in rep.warnings}, {"CASUAL_FEATS_MISSING"})
+        c = Campaign.open("estreia")
+        self.assertEqual({p["scale"] for p in c.load("world/political_map.json")["powers"]} >= {"reino", "mundo"}, True)
+        self.assertEqual(len(c.load("threads.json")["threads"]), 5)
 
     def test_option_b_a_native_with_the_fox_as_patron(self):
         from engine.validate import validate_campaign
@@ -715,8 +717,8 @@ class NarutoCreationSmokeTest(SandboxCase):
         new_campaign("estreia", universe="naruto", preset="konoha_formacao_dos_times", pc=self.PC)
         c = Campaign.open("estreia")
         fox = character("npc_kurama", location=None, name="Kurama")
-        fox.update({"canon_ref": "biju_kurama", "monster": {"guild_rank": "S", "species": "biju_kurama", "boss": True, "stats_reason": "Bijū (NSM §29)"}})
-        fox["profile"]["race"] = None
+        fox["canon_ref"] = "biju_kurama"
+        fox["profile"]["race"] = "race_biju"
         fox["stats"]["attributes"] = {"CHAKRA": 30, "INT": 18, "FOR": 30, "VEL": 24, "VONT": 26, "CAR": 14}
         fox["stats"]["mana"] = {"current": 7000, "max": 7000, "category": "biju", "control": "bom"}
         fox["stats"]["hp"] = {"current": V.hp_max(c, fox)[0], "max": V.hp_max(c, fox)[0]}

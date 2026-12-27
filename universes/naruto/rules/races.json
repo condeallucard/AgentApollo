@@ -1,5 +1,5 @@
 {
-  "source": "o mundo shinobi é humano (CAN-08: clã é sangue, não raça); bijū e invocações são criaturas com ficha, não raça de PC",
+  "source": "o mundo shinobi é humano (CAN-08: clã é sangue, não raça); invocações são criaturas com ficha; a Bijū é raça própria, nunca de PC (decisão do autor de 2026-12-27)",
   "races": {
     "race_humano": {
       "name": "Humano",
@@ -14,6 +14,21 @@
       "childlike_appearance": false,
       "source": "obra",
       "pc_availability": "comum"
+    },
+    "race_biju": {
+      "name": "Bijū",
+      "aliases": [
+        "bijū",
+        "biju",
+        "besta com cauda",
+        "bestas com cauda"
+      ],
+      "bonuses": {},
+      "lifespan_years": null,
+      "childlike_appearance": false,
+      "source": "NSM §29 (rules/LINHAGEM.md): chakra consciente, nove, de uma a nove caudas (CAN-15); decisão do autor de 2026-12-27 ('pode colocar como Bijū já que é somente do Naruto')",
+      "pc_availability": "nunca",
+      "rule": "só as nove do cânone (canon biju_*), cada uma ficha própria com canon_ref; a demografia nunca a sorteia"
     }
   },
   "demography": {

@@ -62,6 +62,15 @@ def new_campaign(cid: str, universe: str = "mushoku_tensei", preset: str | None 
                 raise EngineError("BAD_SEED", f"preset {preset}: seed {rel} fora de {', '.join(SEED_DIRS)} ou já existe no _template")
             (target / rel).parent.mkdir(parents=True, exist_ok=True)
             write_atomic(target / rel, dump_json(value))
+        for rel, lists in ((p.get("append") or {}) if preset else {}).items():  # listas do _template que o ponto de entrada já enche
+            if rel == "source":
+                continue
+            base = load_json(target / rel) if (target / rel).exists() and ".." not in rel else None
+            if not isinstance(base, dict) or not isinstance(lists, dict) or any(not isinstance(base.get(k), list) for k in lists):
+                raise EngineError("BAD_SEED", f"preset {preset}: append {rel} pede um arquivo do _template com as listas {list(lists or {})}")
+            for k, items in lists.items():
+                base[k] += items
+            write_atomic(target / rel, dump_json(base))
         write_atomic(target / "world" / "clock.json", dump_json(clock))
         write_atomic(target / "campaign.json", dump_json(meta))
         dice_mod.generate_pool(target, pool_lines)
