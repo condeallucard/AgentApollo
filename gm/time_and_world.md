@@ -75,7 +75,7 @@ e testemunhas reais (quem estava lá).
 
 1. Declare o período e o foco.
 2. Avance em passos (semana ou mês): `time advance … --kind time.skip`.
-   A cada passo, trate as pendências; o engine para no dia do PC (⏸️).
+   A cada passo, trate as pendências.
 3. Processe **todos os fluxos**: treino (a rotina da ficha soma só;
    fora dela, `--training quem:arte` no `time advance` e no `travel`; o rank
    só sobe com o feito em cena), relógio de treino (`engine train` do que
