@@ -3700,7 +3700,10 @@
         "(1) pesquisa na web, fonte por fonte, da voz de cada um (bordão e quando sai, registro, tique, como trata os outros, o que o faz mudar), começando pelas personagens femininas; com as transcrições e legendas dos episódios (como a Samui diz 'cool' na fala real), guardando o padrão de fala e no máximo um trecho curto por personagem, nunca a transcrição",
         "(2) o autor participa: a ficha do canônico se integra ao sistema íntimo da ficha de criação",
         "(3) mecanismo geral, não do Naruto: a ficha de NPC que evolui com a história (personalidade, intimidade, a timidez que passa) por marcos da trama e cenas jogadas, sem depender do oráculo para cada mudança",
-        "(4) a faixa etária da campanha (autor, 27/12: 'é um ajuste de faixa etária'): mecanismo geral config.age_band; a história segue a data (o ano 0), as adultas do cânone ficam com a idade delas, e todo canônico com menos de 18 na data entra com a idade e a aparência da era adulta que o universo aponta (no Naruto, o autor em 27/12: o visual da era Shippuden, que o DB3 já tem, com o corpo adulto de 18+ e nunca as medidas de 15–16 do databook); o ajuste vale inteiro, na idade, no corpo e em como o mundo o trata, e a ficha nunca traz a versão criança; pede a aparência da era adulta de cada um no cânone"
+        "(4) a faixa etária da campanha (autor, 27/12: 'é um ajuste de faixa etária'): mecanismo geral config.age_band; a história segue a data (o ano 0), as adultas do cânone ficam com a idade delas, e todo canônico com menos de 18 na data entra com a idade e a aparência da era adulta que o universo aponta (no Naruto, o autor em 27/12: o visual da era Shippuden, que o DB3 já tem, com o corpo adulto de 18+ e nunca as medidas de 15–16 do databook); o ajuste vale inteiro, na idade, no corpo e em como o mundo o trata, e a ficha nunca traz a versão criança; pede a aparência da era adulta de cada um no cânone",
+        "(5) rework da ficha de NPC genérica junto com a das canônicas (autor, 27/12: 'o Mestre cria personagem de forma bem ruim', a 'mulher tarada em cheirar roupa de cama' = npc_magda da dante): fetiche, guarda e temperamento presos em lista deixam genérico; evoluir também fora de cena, com pistas na ficha de onde e o que evoluir",
+        "(6) rework do íntimo (autor, 27/12): o sistema íntimo da NPC inteiro (rules/social.json#npc_temperament, #intimate_review, profile.intimate, desire_line, fetish)",
+        "(7) rework do 'se tem o gosto do PC' (autor, 27/12): o desire_match e a chance do 💗 pela raça (rules/social.json#pc_desire, #npc_temperament.pc_likes)"
       ],
       "limite": "inviolável (AGENTS.md §13; races.json#content_minors): a geração do cânone tem 12 anos no ano 0 e 16–17 em Shippuden; voz e personalidade valem em toda idade, mas a parte íntima da ficha só existe para quem tem 18+ na data da campanha",
       "estado": "aberta",
@@ -3709,7 +3712,15 @@
         "NARUTO RPG campaigns/gojo/save/mundo/14-LISTAS-DE-MESA.md (a recalibragem etária da mesa gojo: a geração em 18-19 no início de Shippuden, corpo adulto sempre; o elenco adulto livre, sem o DM fabricar romance)",
         "NARUTO RPG campaigns/gojo/npcs/*.md (as fichas fundas do autor, como hinata.md: base para a ficha do canônico que evolui)",
         "leva 341: o retrato da lore-npcs já está no card (lore: retrato, quer, reage_ao_pc, patamar); a voz e o corpo ficam para esta pendência"
-      ]
+      ],
+      "decidido": [
+        "autor, 2026-12-27: faixa etária = idade do DB3 + 2 (18–19, como a mesa gojo), visual Shippuden e corpo adulto; ninguém abaixo de 18",
+        "autor, 2026-12-27: a pesquisa de voz começa pelas ~20 femininas de mais cena (Tsunade, Shizune, Kurenai, Anko, Samui, Mei, Konan, Yugito, Karui, Mabui, Temari, Sakura, Ino, Hinata, Tenten, Karin, Kurotsuchi, Fū) e o Killer B pela rima",
+        "autor, 2026-12-27: o íntimo das canônicas se decide junto com ele, depois da pesquisa",
+        "autor, 2026-12-27: o arco com tags fixas (profile.arc) foi recusado: 'não vai resolver'; juntar o diagnóstico antes de propor",
+        "autor, 2026-12-27: tirar o PC da ficha não serve (sem ele o Mestre não faz a NPC desejar o PC); o PC fica numa parte própria da ficha, separada de quem ela é"
+      ],
+      "diagnostico": "27/12, mostrado ao autor, sem solução ainda: a ficha boa (NARUTO RPG gojo npcs/hinata.md) põe a pessoa primeiro (traço que governa, voz como comportamento, condições dela, fio próprio, mudança escrita com a causa e como piso, íntimo nascido do jogo) e o PC numa parte própria; a gerada (dante npc_magda) põe o rótulo sorteado primeiro, copia o item da lista (fetishes.cheiro), espalha o PC por todos os campos e tem ferida que não aciona nada. Medida: don_asura 10/18 NPCs com o PC em 2+ campos; 25/26 com ferida, 0 com ponto de mudança. Réguas: Pendragon (pares opostos que a ação move), Burning Wheel (crenças escritas testadas pela cena), CK3 (agir contra o traço muda o traço, fora de cena), Blades (desejo e método), Monsterhearts (desejo como fio entre dois), Weiland (ferida → mentira → quer x precisa). Voz: a página de tiques da Narutopedia (How_Troublesome_and_What_a_Drag) para o bordão; transcrições para o jeito"
     }
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",
