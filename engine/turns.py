@@ -758,6 +758,27 @@ def interest_lines(c: Campaign, turn: dict) -> list[str]:
                        f"{r['answer']} → {r['reading']}{kept}: {(rule.get('meaning') or {}).get(r['reading'], '')}{obs}{why}"
                        + ("; na ficha antiga, é o que já existia e não se mostrou: revela-se daqui em diante, sem retcon"
                           if o.get("op") != "create" and not r.get("before") else ""))
+    return out + sheet_roll_lines(c, turn)
+
+
+def sheet_roll_lines(c: Campaign, turn: dict) -> list[str]:
+    """Os dois dados da ficha nova (rules/social.json#npc_sheet): as marcas do corpo e o degrau em que ela começa."""
+    from .dice import read_log
+
+    logs = {(r.get("kind"), r.get("npc")): r for r in read_log(c.root).values() if r.get("kind") in ("body_scale", "ladder")}
+    out = []
+    for o in turn.get("state_changes") or []:
+        rel = str(o.get("file") or "")
+        if not rel.startswith("entities/characters/") or not (o.get("op") == "create" or o.get("path") in ("stub", "profile.with_pc.degrau")):
+            continue
+        npc = rel.rsplit("/", 1)[-1].removesuffix(".json")
+        if r := logs.get(("body_scale", npc)):
+            marks = " · ".join(f"{k} {v.replace('_', ' ')}" for k, v in r["marks"].items())
+            out.append(f"💗 {npc}: o corpo pelo povo dela, {marks} (d100 {', '.join(f'{k} {v}' for k, v in r['rolls'].items())}): o "
+                       f"retrato (build, chest, body) segue a marca; a que o Mestre já escreveu fica")
+        if r := logs.get(("ladder", npc)):
+            out.append(f"💞 {npc}: começa em {r['step'].replace('_', ' ')} pelo PC (o gosto dela pega {r['bate']} traço(s) dele, CAR "
+                       f"{r['car']} na faixa {r['band']}; d100 {r['total']}, cortes {r['cuts']}): só sobe, com o porquê em with_pc.subiu")
     return out
 
 

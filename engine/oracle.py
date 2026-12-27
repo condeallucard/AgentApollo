@@ -186,7 +186,8 @@ def body_scale_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] |
 
     rule = sheet_rule(c).get("body_scale") or {}
     regions = (rule.get("by_sex") or {}).get((ch.get("profile") or {}).get("sex"))
-    if not rule or not regions or ch.get("kind") != "npc" or ch.get("canon_ref") or ch.get("stub") or ch.get("monster") is not None \
+    if not rule or not regions or (c.universe.race((ch.get("profile") or {}).get("race", "")) or {}).get("body_scale", True) is False \
+            or ch.get("kind") != "npc" or ch.get("canon_ref") or ch.get("stub") or ch.get("monster") is not None \
             or not R.romance_eligible(c.universe, ch, c.age_of(ch))[0]:
         return None
     done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "body_scale" and r.get("npc") == npc), None)

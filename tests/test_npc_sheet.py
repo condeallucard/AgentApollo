@@ -7,6 +7,7 @@ import json
 
 from engine import dice as dice_mod
 from engine import turns as turns_mod
+from engine.campaign import Campaign
 from engine.errors import Report
 from engine.npc_sheet import validate_sheet
 from engine.turns import next_turn_id
@@ -141,7 +142,7 @@ class LiveSheetTest(SandboxCase):
 
     def setUp(self):
         super().setUp()
-        self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[
+        self.play(intent={"type": "meta.config"}, resolution="mesa", scene={"present": [PC]}, state_changes=[
             op("gm", "set", PC_FILE, "profile.desire", {"attracted_to": ["f"], "taste": "ruivas", "draws": DRAWS})])
 
     def put(self, tier="inteira", triggers=None, **prof):
@@ -214,3 +215,27 @@ class LiveSheetTest(SandboxCase):
         self.put()
         self.assertIn("evoluir", [m for m, _ in initiative_moves(self.reopen(), "npc_x", True)])
         self.assertIn("gatilho:G0", motive_refs(self.reopen(), "npc_x"))
+
+
+class DefaultSheetTest(SandboxCase):
+    """A leva C: a mesa nova nasce com config.npc_sheet nova e a NPC nasce na ficha da pessoa; o turn add mostra os dois dados."""
+
+    def test_the_new_table_creates_npcs_on_the_person_sheet_and_shows_the_dice(self):
+        from engine.newcamp import new_campaign
+
+        new_campaign("mesa_nova_p11")
+        self.assertEqual(Campaign.open("mesa_nova_p11").meta["config"]["npc_sheet"], "nova")
+        meta = self.reopen().load_copy("campaign.json")
+        meta["config"]["npc_sheet"] = "nova"
+        self.c.write_now("campaign.json", meta)
+        self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[
+            op("gm", "set", PC_FILE, "profile.desire", {"attracted_to": ["f"], "taste": "ruivas", "draws": DRAWS})])
+        old = character("npc_velha", body=BODY)
+        self.assert_refused("SHEET_REQUIRED", intent={"type": "creation.npc"}, state_changes=[
+            {"by": "gm", "op": "create", "file": "entities/characters/npc_velha.json", "value": old}])
+        ch = SheetTest.sheet(self, "npc_y", "inteira", with_pc=with_pc(bate=["estrangeiro"]))
+        ch["profile"].pop("body_scale")
+        logs = SheetTest.born(self, ch, 30)
+        lines = "\n".join(turns_mod.interest_lines(self.reopen(), self.reopen().load(f"turns/{next_turn_id(self.reopen())}.json")))
+        self.assertIn("💗 npc_y: o corpo pelo povo dela", lines)
+        self.assertIn(f"💞 npc_y: começa em {logs['ladder']['step']}", lines)

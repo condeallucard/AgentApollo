@@ -346,7 +346,10 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   `turn`, a linha em `profile.changed` e um gatilho novo (`TRIGGER_FIRED_NO_CHANGE`). O 🌱 do `turn new` mostra os gatilhos
   de quem está em cena, a promoção da curta e a ficha parada; o tick do dia, o gatilho do dia, a que pensa no PC sozinha (a
   reflexão sobe a escada sem cena) e a revisão; a iniciativa fora de cena ganha o lance `evoluir` (motivo `gatilho:G1`). A
-  cena íntima com quem está na curta espera a inteira (`SHEET_SHORT_INTIMATE`).
+  cena íntima com quem está na curta espera a inteira (`SHEET_SHORT_INTIMATE`). A mesa nova nasce com `config.npc_sheet:
+  "nova"` (o `new_campaign` grava): nela a NPC que nasce (create, ou o esboço que se completa) vem na ficha da pessoa
+  (`SHEET_REQUIRED`), e o `turn add` mostra o 💗 das marcas e o 💞 do degrau. Sem o campo, a mesa segue a cadeia velha até a
+  migração.
 - **Pessoa** (`policies/npc_conduct.md`, "NPC de vínculo"): `profile.unique`
   (o detalhe que só ela tem, a marca com gatilho; aviso `PERSON_INCOMPLETE` com vínculo ≥ 2),
   `profile.topics` (2–3 assuntos concretos que ela puxa sozinha; aviso

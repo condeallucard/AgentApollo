@@ -14,6 +14,11 @@ def _filled(v) -> bool:
     return bool(v.strip()) if isinstance(v, str) else bool(v) if isinstance(v, (dict, list)) else False
 
 
+def body_scaled(c: Campaign, ch: dict) -> bool:
+    """O povo de corpo de gente: a raça com body_scale false (rules/races.json) não tem as marcas."""
+    return (c.universe.race((ch.get("profile") or {}).get("race", "")) or {}).get("body_scale", True) is not False
+
+
 def ladder_applies(c: Campaign, ch: dict) -> bool:
     """A escada pelo PC: NPC de um sexo do profile.desire.attracted_to dele, adulta e fora do parentesco próximo."""
     desire = pc_desire(c)
@@ -39,7 +44,7 @@ def validate_sheet(c: Campaign, ch: dict, rep, where: str) -> None:
     if need.get("intimate_body") and ladder and not _filled(prof.get("intimate_body")):
         missing.append("intimate_body")
     scale = rule.get("body_scale") or {}
-    regions = (scale.get("by_sex") or {}).get(prof.get("sex")) if adult else None
+    regions = (scale.get("by_sex") or {}).get(prof.get("sex")) if adult and body_scaled(c, ch) else None
     if regions and not isinstance(prof.get("body_scale"), dict):
         missing.append("body_scale")
     if missing:
@@ -246,6 +251,24 @@ def _touched(c: Campaign, turn: dict, npc: str, a: dict, before_day: int | None)
     if kind == "day":
         return ref.isdigit() and before_day is not None and before_day < int(ref) <= c.today()
     return False
+
+
+def check_creation(c: Campaign, turn: dict, rep) -> None:
+    """Na mesa com config.npc_sheet nova, a NPC que nasce (create ou o esboço que se completa) vem na ficha da pessoa."""
+    if (c.meta.get("config") or {}).get("npc_sheet") != "nova":
+        return
+    from .oracle import new_sheet
+
+    born = {str(o.get("file")) for o in turn.get("state_changes") or [] if str(o.get("file") or "").startswith("entities/characters/npc_")
+            and (o.get("op") == "create" or (o.get("op") == "set" and o.get("path") == "stub" and not o.get("value")))}
+    patron = (c.meta.get("config") or {}).get("patron")
+    patron = patron.get("id") if isinstance(patron, dict) else None  # o patrono não é gente do mundo (SM XI-3)
+    for rel in sorted(born):
+        ch = c.load(rel, {}) or {}
+        if ch.get("id") != patron and ch.get("kind") == "npc" and not ch.get("stub") and ch.get("monster") is None and not new_sheet(ch):
+            rep.error("SHEET_REQUIRED", f"{rel}: nesta mesa a NPC nasce na ficha da pessoa: profile.sheet curta (quem nasce numa fala: "
+                                        f"person.{{quem, voz}}, with_pc.{{bate, pensa}}; o corpo e o degrau saem do dado) ou inteira "
+                                        f"(quem fica; docs/state_format.md, Ficha nova da pessoa; {RULE})", rel)
 
 
 def check_triggers(c: Campaign, turn: dict, rep) -> None:

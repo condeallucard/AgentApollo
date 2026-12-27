@@ -692,6 +692,8 @@ class NarutoCreationSmokeTest(SandboxCase):
         fox = character("npc_kurama", location=None, name="Kurama")
         fox.update({"canon_ref": "biju_kurama"})
         fox["profile"]["race"] = "race_biju"
+        fox["profile"].update(sex="m", sheet="curta", person={"quem": "a raposa de nove caudas, presa no PC", "voz": "grave, desprezo"},
+                              with_pc={"pensa": "a prisão dele, por enquanto"})  # a mesa nova cria na ficha da pessoa (P-11)
         fox["stats"]["attributes"] = {"CHAKRA": 30, "INT": 18, "FOR": 30, "VEL": 24, "VONT": 26, "CAR": 14}
         fox["stats"]["mana"] = {"current": 7000, "max": 7000, "category": "biju", "control": "bom"}
         fox["stats"]["hp"] = {"current": V.hp_max(c, fox)[0], "max": V.hp_max(c, fox)[0]}
@@ -726,6 +728,8 @@ class NarutoCreationSmokeTest(SandboxCase):
         fox = character("npc_kurama", location=None, name="Kurama")
         fox["canon_ref"] = "biju_kurama"
         fox["profile"]["race"] = "race_biju"
+        fox["profile"].update(sex="m", sheet="curta", person={"quem": "a raposa de nove caudas, presa no PC", "voz": "grave, desprezo"},
+                              with_pc={"pensa": "a prisão dele, por enquanto"})  # a mesa nova cria na ficha da pessoa (P-11)
         fox["stats"]["attributes"] = {"CHAKRA": 30, "INT": 18, "FOR": 30, "VEL": 24, "VONT": 26, "CAR": 14}
         fox["stats"]["mana"] = {"current": 7000, "max": 7000, "category": "biju", "control": "bom"}
         fox["stats"]["hp"] = {"current": V.hp_max(c, fox)[0], "max": V.hp_max(c, fox)[0]}

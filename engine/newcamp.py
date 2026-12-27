@@ -50,6 +50,7 @@ def new_campaign(cid: str, universe: str = "mushoku_tensei", preset: str | None 
         else:
             meta["preset"] = None
             start = None
+        meta.setdefault("config", {})["npc_sheet"] = "nova"  # a ficha da pessoa (rules/social.json#npc_sheet; P-11 de 2026-12-27)
         cal = u.calendar()
         clock = load_json(target / "world" / "clock.json")
         if start:

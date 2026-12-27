@@ -28,7 +28,8 @@
       "childlike_appearance": false,
       "source": "NSM §29 (rules/LINHAGEM.md): chakra consciente, nove, de uma a nove caudas (CAN-15); decisão do autor de 2026-12-27 ('pode colocar como Bijū já que é somente do Naruto')",
       "pc_availability": "nunca",
-      "rule": "só as nove do cânone (canon biju_*), cada uma ficha própria com canon_ref; a demografia nunca a sorteia"
+      "rule": "só as nove do cânone (canon biju_*), cada uma ficha própria com canon_ref; a demografia nunca a sorteia",
+      "body_scale": false
     }
   },
   "demography": {

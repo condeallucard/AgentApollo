@@ -312,6 +312,7 @@ class SandboxCase(unittest.TestCase):
                 c = Campaign.open(CID)
                 meta = c.load_copy("campaign.json")
                 meta["config"]["world_pace"] = "realista"
+                meta["config"].pop("npc_sheet", None)  # a campanha de teste é da ficha velha; os testes da nova a ligam (P-11 leva C)
                 c.write_now("campaign.json", meta)
                 self.play(Campaign.open(CID), **setup_fields())
             _GOLDEN[self.with_campaign] = root
