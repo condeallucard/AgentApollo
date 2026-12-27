@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 350–355 feitas e publicadas nos dois repos (355: a cadeia velha das NPCs apagada, o desejo pelo degrau da ficha nova; o author_profile trocado com o autor). O Naruto está pronto: o autor vai começar a campanha ele mesmo (/novo, MODO JOGO, sem piloto cego). Próximo passo do Dev: os achados que a mesa nova trouxer (dev/achados.md). Pendente fora do Dev: a migração das 4 da dante (T000277) está aplicada e sem commit no checkout. Ler: dev/achados_feitos.md (topo), universes/naruto/rules/.
-- **Escrito em:** 2026-12-27 19:49 UTC
+- **Próximo passo:** Leva 356 feita e publicada (RPG 662d51d9, DEV bcddf88): as seis entradas jogáveis (Alvorada −13, Véspera −12, Sombra −5, Cânone 0, Retorno 3, Guerra 4; engine new --preset), a fila do cânone antes do ano 0 e canon_queue_from, a idade da obra na data (CANON_UNBORN, CANON_AGE, born_year), canon_age sem padrão (CANON_AGE_UNASKED), o Naruto-01 (starting_power do MT com overpower SS e atributo ≥ 26, starting_post à parte, teto divino acima de 30) e o calendar.year_label. A sessão zero do autor no DEV segue: pergunta idade, poder e posto. Pendente do autor: o piso do forte_escala_rapido no Naruto (sem número). Próximo: os achados que a mesa nova trouxer. Pendente fora do Dev: a migração das 4 da dante (T000277) aplicada e sem commit no checkout.
+- **Escrito em:** 2026-12-27 21:35 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
