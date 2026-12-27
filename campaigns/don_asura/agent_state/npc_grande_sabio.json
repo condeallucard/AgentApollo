@@ -29,11 +29,9 @@
     "current_step": 1
   },
   "intentions": [
-    "dizer sem pedido o que importa agora",
-    "trabalhar no que o Don pediu até terminar e devolver o controle",
-    "não decidir o que ele faz"
+    "dizer ao Don o que muda com o Veldora solto na corte"
   ],
-  "mood": "Prisão Infinita analisada; espera o Don acordar para o Relatório",
+  "mood": "o selo aberto; o Relatório do Festival entregue inteiro",
   "trajectory": {
     "procura": "a pergunta do Don e o que ele vai precisar a seguir",
     "evita": "decidir pelo mestre fora do Modo Automático",
@@ -41,12 +39,15 @@
   },
   "wants_checked": 162021,
   "last_decision": {
-    "turn": "T000289",
-    "decision": "Trabalha no sono: analisa a Prisão Infinita até concluir na madrugada do dia 21; sem ameaça à porta, não assume o corpo do Don; nega ao Veldora que fale mais agora",
-    "uses_knowledge": []
+    "turn": "T000296",
+    "decision": "Informa que o rei não está no gabinete, está nos aposentos; sugere que o Dragão apresentado pela Coroa antes do bispo vira hóspede do rei, não prova da Igreja; nega por piada que sente falta de falar com o Veldora no Estômago",
+    "uses_knowledge": [
+      "K2016",
+      "K2012"
+    ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000291",
+  "last_appearance_turn": "T000296",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009
@@ -64,6 +65,13 @@
       "text": "Análise: o Don declarou que responde ao Gustav. O rei liberou a palavra diante de quem ouviu, e a mão se o Gustav levantar a dele.",
       "from_knowledge": [
         "K1229"
+      ]
+    },
+    {
+      "day": 162021,
+      "text": "O dono me deu uma ordem de três palavras e eu a cumpri em três dias. Ele ainda não me deu um nome.",
+      "from_knowledge": [
+        "K2024"
       ]
     }
   ],
@@ -105,8 +113,8 @@
     ]
   },
   "review": {
-    "why": "muda: agora é Raphael; a análise da Prisão Infinita acabou; o Relatório espera o Don acordar",
+    "why": "fica: Raphael; o Relatório foi dado e a Pergunta do Veldora espera o Sim",
     "day": 162021,
-    "turn": "T000290"
+    "turn": "T000299"
   }
 }

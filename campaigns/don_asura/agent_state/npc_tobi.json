@@ -22,5 +22,10 @@
   "reflections": [],
   "wants_checked": 162017,
   "static_decisions": 0,
-  "last_appearance_turn": "T000274"
+  "last_appearance_turn": "T000274",
+  "review": {
+    "why": "fica: pão em casa e a mãe sem dívida",
+    "day": 162021,
+    "turn": "T000293"
+  }
 }

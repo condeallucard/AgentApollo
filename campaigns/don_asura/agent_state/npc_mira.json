@@ -25,5 +25,10 @@
     "decision": "Ouve a Voz no pico e não desce: guarda a memória da Raça Dragão em silêncio",
     "uses_knowledge": []
   },
-  "static_decisions": 0
+  "static_decisions": 0,
+  "review": {
+    "why": "fica: ouviu a Voz no pico; guarda a memória da Raça Dragão em silêncio",
+    "day": 162021,
+    "turn": "T000293"
+  }
 }

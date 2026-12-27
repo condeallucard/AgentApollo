@@ -56,7 +56,29 @@
     "pc_decides": [],
     "fixed": [
       "livre desde o dia 16 da primavera de K450: o Don a dispensou do serviço da Ala do Herdeiro, porque o pai dela, o Lorde Conrad, fica com a casa Redbat; não é da casa do Don (T000258)"
-    ]
+    ],
+    "sheet": "curta",
+    "person": {
+      "quem": "Sobrinha da consorte Cassandra e prima do Príncipe Gustav",
+      "voz": "Rouca e risonha, provocadora"
+    },
+    "with_pc": {
+      "degrau": "quer_muito",
+      "bate": [],
+      "pensa": "Provoca, mente e insiste até a porta da cama dele fechar, e então para de conduzir e se entrega: oferece o corpo, ri rouca e pede que ele mande, que ele segure"
+    },
+    "sheet_day": 162021,
+    "migrated_from": {
+      "interesse_velho": "quer",
+      "leva": "P-11 D, 2026-12-27"
+    },
+    "body_scale": {
+      "quadril": "pequeno",
+      "seio": "pequeno",
+      "cintura": "fina",
+      "coxas": "muito_grande"
+    },
+    "skin_mark": "sarda"
   },
   "stats": {
     "attributes": {

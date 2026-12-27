@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 4,
+      "bond": 5,
       "attitude": "friendly",
       "romance": false,
       "wants": "Servir o mestre e aprender com ele",
@@ -40,8 +40,25 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: serviu a caçada inteira pelo clone e deu ao dono o que achou; é o que ele é"
+        },
+        {
+          "turn": "T000299",
+          "change": 1,
+          "why": "sobe: falhou milhares de vezes no sono para virar Raphael pelo dono, e agora o chama de senhor",
+          "from": 4,
+          "to": 5
         }
       ]
+    },
+    {
+      "to": "npc_veldora",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o indivíduo Veldora sirva ao senhor sem causar dano à casa dele",
+      "wound": "",
+      "last_scene": "T000294",
+      "history": []
     }
   ]
 }

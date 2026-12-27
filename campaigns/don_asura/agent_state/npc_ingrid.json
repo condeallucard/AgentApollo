@@ -33,17 +33,20 @@
   "next_initiative": {
     "day": 162025
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000291",
+  "static_decisions": 2,
+  "last_appearance_turn": "T000296",
   "wants_checked": 162021,
   "last_decision": {
-    "turn": "T000289",
-    "decision": "Na segunda noite dorme por cima da coberta, encostada nele, a mão no peito dele",
-    "uses_knowledge": []
+    "turn": "T000296",
+    "decision": "Ri baixo à palavra privacidade e diz no ouvido do Don que gostou dela, que vai cobrar quando ele voltar do rei",
+    "uses_knowledge": [
+      "K2019",
+      "K1853"
+    ]
   },
   "review": {
-    "why": "fica: dormiu encostada nele; quer ser ela a decidir quando ele acordar",
+    "why": "fica: estava encostada nele quando acordou; quer ser ela a decidir",
     "day": 162021,
-    "turn": "T000290"
+    "turn": "T000293"
   }
 }

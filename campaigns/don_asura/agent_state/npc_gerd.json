@@ -27,5 +27,10 @@
   "reflections": [],
   "static_decisions": 1,
   "last_appearance_turn": "T000273",
-  "wants_checked": 162017
+  "wants_checked": 162017,
+  "review": {
+    "why": "fica: o único Rank S agora é Lorde Demônio; a filial quer os pedidos dele ainda mais, e as cartas às filiais chegam no dia 27",
+    "day": 162021,
+    "turn": "T000293"
+  }
 }

@@ -50,7 +50,29 @@
     "temperament": "fetiche",
     "guard": "nenhuma",
     "fetish_kind": "ser_vista",
-    "desire_line": "Com ele, se mostra de propósito: o botão aberto, o pescoço que cora e não esconde, o corpo parado para ser visto; diz o que quer em voz alta e espera ele mandar. Com os outros, a criada lenta de propósito no corredor."
+    "desire_line": "Com ele, se mostra de propósito: o botão aberto, o pescoço que cora e não esconde, o corpo parado para ser visto; diz o que quer em voz alta e espera ele mandar. Com os outros, a criada lenta de propósito no corredor.",
+    "sheet": "curta",
+    "person": {
+      "quem": "Criada da rouparia há seis anos",
+      "voz": "Macia e arrastada, como quem tem tempo"
+    },
+    "with_pc": {
+      "degrau": "nota",
+      "bate": [],
+      "pensa": "Com ele, se mostra de propósito: o botão aberto, o pescoço que cora e não esconde, o corpo parado para ser visto"
+    },
+    "sheet_day": 162021,
+    "migrated_from": {
+      "interesse_velho": "nota",
+      "leva": "P-11 D, 2026-12-27"
+    },
+    "body_scale": {
+      "quadril": "grande",
+      "seio": "muito_grande",
+      "cintura": "media",
+      "coxas": "medio"
+    },
+    "skin_mark": "sarda"
   },
   "stats": {
     "attributes": {

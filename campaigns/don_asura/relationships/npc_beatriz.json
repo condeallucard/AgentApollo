@@ -38,6 +38,11 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: de passagem nesta sessão, sem cena com ele"
+        },
+        {
+          "turn": "T000299",
+          "change": 0,
+          "why": "fica: uma cena só, o convite segue aberto"
         }
       ],
       "intimate": [

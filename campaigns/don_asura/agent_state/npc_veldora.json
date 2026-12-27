@@ -16,19 +16,21 @@
   ],
   "plan": null,
   "intentions": [
-    "ver os animes enquanto o irmão espera; voltar à Potência quando ele se mexer"
+    "ficar na casa do irmão por enquanto",
+    "ver o mundo de fora quando quiser, e voltar"
   ],
-  "mood": "o selo lido inteiro; quer sair e falar com o irmão",
+  "mood": "livre, com um quarto na casa do irmão e o mundo aberto; acabou de comer pela primeira vez em trezentos anos",
   "wants_checked": 162021,
   "last_decision": {
-    "turn": "T000289",
-    "decision": "Puxa conversa com o Raphael dentro do selo e ri quando ele nega",
+    "turn": "T000296",
+    "decision": "Aceita o quarto separado, desde que não seja longe demais; responde que fica, por enquanto, e que vai ver o mundo também, e volta; bebe o caldo da Dora, a primeira comida em trezentos anos, e quer mais; segue o irmão ao rei rindo baixo pela primeira vez",
     "uses_knowledge": [
-      "K1789"
+      "K2015",
+      "K2011"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000289",
+  "last_appearance_turn": "T000296",
   "trajectory": {
     "procura": "o Don: conversa, as histórias dele e um nome dividido com ele, como irmão de juramento",
     "evita": "ser temido ou deixado falando sozinho de novo",
@@ -44,11 +46,19 @@
       "from_knowledge": [
         "K1230"
       ]
+    },
+    {
+      "day": 162021,
+      "text": "Trezentos anos ninguém me disse que eu podia fazer o que quisesse. O irmão disse no primeiro minuto. Eu, o grande Veldora, fico, e ninguém vai me ver fugir disso.",
+      "from_knowledge": [
+        "K2023"
+      ]
     }
   ],
   "review": {
     "why": "muda: o selo foi lido inteiro; quer sair assim que o Don disser sim",
     "day": 162021,
-    "turn": "T000290"
-  }
+    "turn": "T000299"
+  },
+  "goals_note": "G1 cumprido na saída"
 }

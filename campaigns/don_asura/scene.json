@@ -1,35 +1,31 @@
 {
-  "location": "loc_ala_herdeiro",
+  "location": "loc_palacio_de_prata",
   "time_label": "madrugada do dia 22",
   "present": [
     "pc_don",
-    "npc_grande_sabio",
     "npc_veldora",
-    "npc_mila",
-    "npc_berta",
-    "npc_ingrid",
-    "npc_clara",
-    "npc_dora"
+    "npc_grande_sabio",
+    "npc_rei_aldric"
   ],
-  "situation": "Madrugada do dia 22, no quarto do herdeiro: o Don acordou Lorde Demônio Verdadeiro; a Voz anunciou ao mundo; o Raphael deu o Relatório e perguntou se liberta o Veldora num corpo duplo; a Mila contou os três dias; as cinco no quarto, a guarda da Coroa na porta; sinos de capela tocando fora de hora em Ars",
+  "situation": "O Veldora abre a boca. O rei levanta um dedo, sem olhar para ele, e o Veldora fecha a boca, espantado de ter fechado.",
   "recent": [
-    "O Don pediu ao rei a guarda, as cinco criadas e o Ulf interrogado; deitou, elas chegaram, ele disse Sim e a Voz anunciou o Festival.",
-    "No sono, o Sábio falhou e repetiu milhares de vezes, sacrificou o Degenerado e virou Raphael; a Gula virou Beelzebuth; o Raphael começou a análise do selo.",
     "os três dias do sono do Festival da Colheita",
     "Três dias de sono: o mundo ouviu a Voz; o Ulf só pagou o Dirk; o rei protegeu o sono; a Igreja mandou outro cavaleiro ao Templo; as cinco velaram; o Raphael acabou a análise do selo.",
-    "O Don acordou Lorde Demônio Verdadeiro; a Voz anunciou ao mundo; o Raphael deu o Relatório e perguntou do Veldora; a Mila contou os três dias."
+    "O Don acordou Lorde Demônio Verdadeiro; a Voz anunciou ao mundo; o Raphael deu o Relatório e perguntou do Veldora; a Mila contou os três dias.",
+    "O Don diz Sim ao Raphael para libertar o Veldora, sem vaso: o Veldora faz a própria forma humana; e diz olá a todos no quarto",
+    "O Don apresenta o Veldora às cinco como irmão de nome e morador da casa, dá a ele um quarto separado do seu e o mundo livre, e o leva ao rei ainda de madrugada para apresentar o Dragão da Tempestade à Coroa antes da Igreja"
   ],
-  "last_image": "Um sino de capela toca fora de hora, e outro responde do outro lado de Ars.",
+  "last_image": "O Veldora abre a boca. O rei levanta um dedo, sem olhar para ele, e o Veldora fecha a boca, espantado de ter fechado.",
   "pending_menu": {
     "options": [
-      "Dizer Sim ao Raphael e libertar o Veldora agora, num corpo duplo feito pela Réplica Reforçada.",
-      "Perguntar ao Veldora, pelo selo, que corpo ele quer antes de abrir.",
-      "Descer às celas, ouvir o Ulf da boca dele e dar a sentença com a própria mão.",
-      "Abrir a carta do tio Roland e as listas da Lena antes de sair do quarto."
+      "— Pai, então eu vou ao bispo agora, antes da missa. O Veldora vai comigo.",
+      "Ir à capela do bispo Anselm ainda antes do sol, sozinho, e dizer a ele na cara o que é um Lorde Demônio Verdadeiro antes que o Templo diga.",
+      "Descer às celas com o Veldora, ouvir o Ulf da boca dele e dar a sentença com a própria mão.",
+      "Voltar à Ala do Herdeiro com o Veldora e abrir a carta do tio Roland e as listas da Lena."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000291"
+    "served_turn": "T000296"
   },
   "pending_question": null,
-  "updated_turn": "T000292"
+  "updated_turn": "T000299"
 }

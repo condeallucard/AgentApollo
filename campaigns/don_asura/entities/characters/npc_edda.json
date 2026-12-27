@@ -48,7 +48,28 @@
     "pc_interest": "nota",
     "temperament": "libido_alta",
     "guard": "nenhuma",
-    "desire_line": "O corpo pede antes da cabeça e a boca fala antes dela: diz que o quer no meio do serviço e se arrepende no meio da frase, sem desdizer; cora, aperta as coxas, chega perto demais com a roupa lavada e toca primeiro; quer de novo logo depois."
+    "desire_line": "O corpo pede antes da cabeça e a boca fala antes dela: diz que o quer no meio do serviço e se arrepende no meio da frase, sem desdizer; cora, aperta as coxas, chega perto demais com a roupa lavada e toca primeiro; quer de novo logo depois.",
+    "sheet": "curta",
+    "person": {
+      "quem": "Criada da rouparia do palácio há quatro anos",
+      "voz": "Fina e rápida, sobe no fim da frase quando está com medo de ter falado"
+    },
+    "with_pc": {
+      "degrau": "nota",
+      "bate": [],
+      "pensa": "O corpo pede antes da cabeça e a boca fala antes dela: diz que o quer no meio do serviço e se arrepende no meio da frase, sem desdizer"
+    },
+    "sheet_day": 162021,
+    "migrated_from": {
+      "interesse_velho": "nota",
+      "leva": "P-11 D, 2026-12-27"
+    },
+    "body_scale": {
+      "quadril": "grande",
+      "seio": "muito_grande",
+      "cintura": "fina",
+      "coxas": "medio"
+    }
   },
   "stats": {
     "attributes": {

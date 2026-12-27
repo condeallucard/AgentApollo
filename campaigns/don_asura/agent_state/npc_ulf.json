@@ -12,6 +12,12 @@
       "text": "Vingar a senhora: o herdeiro morto por mão de fora, paga com o ouro dela que ele guardava",
       "priority": 5,
       "status": "failed"
+    },
+    {
+      "id": "G3",
+      "text": "Ser ouvido pelo herdeiro antes da sentença, e morrer de cabeça erguida se for para morrer",
+      "priority": 5,
+      "status": "active"
     }
   ],
   "plan": null,
@@ -35,8 +41,8 @@
   },
   "static_decisions": 0,
   "review": {
-    "day": 162013,
-    "turn": "T000233",
-    "why": "muda: com a Consorte morta (T000254), o Ulf deixa de esperar ordem e paga um espadachim santo para matar o herdeiro (T000278)"
+    "day": 162021,
+    "turn": "T000293",
+    "why": "muda: nas celas, sem a senhora nem o Dirk; quer ser ouvido pelo herdeiro antes da sentença"
   }
 }

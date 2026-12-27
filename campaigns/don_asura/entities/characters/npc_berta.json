@@ -55,7 +55,28 @@
     "temperament": "entrega",
     "guard": "nenhuma",
     "desire_line": "Com ele, e só com ele, espera a ordem e a cumpre na hora, de olhos baixos e a gola aberta; a voz de governanta some e sobra a mulher que quer ser mandada; se ele não manda, ela fica perto até ele mandar. Com os outros, a governanta severa de sempre.",
-    "fetish_kind": "obediencia"
+    "fetish_kind": "obediencia",
+    "sheet": "curta",
+    "person": {
+      "quem": "Governanta do castelo Bluewolf, no norte, há quinze anos",
+      "voz": "Seca e firme, sem uma palavra a mais"
+    },
+    "with_pc": {
+      "degrau": "quer",
+      "bate": [],
+      "pensa": "Com ele, e só com ele, espera a ordem e a cumpre na hora, de olhos baixos e a gola aberta"
+    },
+    "sheet_day": 162021,
+    "migrated_from": {
+      "interesse_velho": "quer",
+      "leva": "P-11 D, 2026-12-27"
+    },
+    "body_scale": {
+      "quadril": "grande",
+      "seio": "muito_grande",
+      "cintura": "media",
+      "coxas": "medio"
+    }
   },
   "stats": {
     "attributes": {

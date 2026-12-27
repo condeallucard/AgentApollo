@@ -21,6 +21,11 @@
           "from": "neutral",
           "attitude": "neutral",
           "why": "fica: conhece o Don só pela Voz (T000207)"
+        },
+        {
+          "turn": "T000299",
+          "change": 0,
+          "why": "fica: no pico, longe de tudo"
         }
       ]
     }

@@ -20,6 +20,10 @@
       "learned": {
         "day": 162013,
         "turn": "T000229"
+      },
+      "retracted": {
+        "turn": "T000297",
+        "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
       }
     },
     {
@@ -128,6 +132,26 @@
       "learned": {
         "day": 162021,
         "turn": "T000291"
+      }
+    },
+    {
+      "belief": "Na estrada da passagem da Cordilheira, o clone do Don aparece diante da caravana do Konrad com a ordem selada do rei; o Konrad cai de joelhos e conta que o Rolf o procurou na feitoria de Ars com prata, pagou para comprar o cristal-isca em nome da caravana e subir junto sem perguntas, dizendo que servia gente que não se diz; que ele sabia para que servia o cristal, calou quando o dragão fechou a passagem e fugiu no dia 12 com medo da forca; e que não sabe para quem o Rolf trabalhava.",
+      "about": [
+        "pc_don",
+        "npc_konrad"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "event": "E000383",
+      "id": "K2037",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000297"
       }
     }
   ]

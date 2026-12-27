@@ -30,5 +30,10 @@
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000051"
+  "last_appearance_turn": "T000051",
+  "review": {
+    "why": "fica: o Príncipe Anunciado virou Lorde Demônio na boca do mundo; a noite com ele vale mais para o salão",
+    "day": 162021,
+    "turn": "T000293"
+  }
 }

@@ -28,17 +28,20 @@
   "next_initiative": {
     "day": 162023
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000291",
+  "static_decisions": 2,
+  "last_appearance_turn": "T000296",
   "wants_checked": 162021,
   "last_decision": {
-    "turn": "T000289",
-    "decision": "Lava o rosto dele duas vezes por dia e troca a camisa dele sozinha, sem deixar as outras ajudarem",
-    "uses_knowledge": []
+    "turn": "T000296",
+    "decision": "Recebe a ordem da casa nova sem pergunta: diz que a roupa de cama do hóspede é dela; fica perto do Don com a gola aberta até ele sair",
+    "uses_knowledge": [
+      "K2018",
+      "K1852"
+    ]
   },
   "review": {
-    "why": "fica: três dias na cabeceira; quer ser mandada por ele quando acordar",
+    "why": "fica: viu ele acordar; quer ser mandada por ele",
     "day": 162021,
-    "turn": "T000290"
+    "turn": "T000293"
   }
 }

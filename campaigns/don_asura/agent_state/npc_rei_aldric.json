@@ -34,24 +34,27 @@
   ],
   "plan": null,
   "intentions": [
-    "a carta ao Conrad com o sinete",
-    "a coroação do herdeiro no verão com as casas dobradas"
+    "falar às casas do hóspede da Coroa antes que a Igreja fale",
+    "deixar a Igreja ao herdeiro"
   ],
-  "mood": "o mundo ouviu Lorde Demônio; o filho dorme e o trono guarda a porta dele",
+  "mood": "o filho acordou Lorde Demônio e trouxe um Dragão Verdadeiro aos aposentos dele antes do sol; tem medo e orgulho na mesma medida",
   "trajectory": {
     "procura": "a coroação do herdeiro no verão, agora sem rival, com as casas que se levantaram por ele; e a Redbat nas mãos do Conrad quando ele responder à rainha",
     "evita": "dar à Redbat um mártir ou uma guerra de casas dentro do palácio; e ser o rei de que o filho já não precisa",
     "oferece": "a lei dele, o conselho, a gaveta do sinete e, ao herdeiro, a palavra livre diante de quem ofende"
   },
-  "last_appearance_turn": "T000285",
+  "last_appearance_turn": "T000296",
   "wants_checked": 162021,
   "next_initiative": {
     "day": 162025
   },
   "last_decision": {
-    "turn": "T000289",
-    "decision": "Protege o sono do filho: diz no salão que o herdeiro dorme por ordem dele e que quem disser Lorde Demônio no palácio responde ao rei; guarda o Ulf para a sentença quando o herdeiro acordar; vai toda noite à porta do quarto",
-    "uses_knowledge": []
+    "turn": "T000296",
+    "decision": "Acordado pelo herdeiro, recebe o Dragão de roupão, sem chamar a guarda; aceita o Veldora como hóspede da Coroa sob a palavra do filho, com uma condição: dentro de Ars, homem; o dragão, longe da cidade; diz que o bispo Anselm proibiu o sermão até ouvir o herdeiro e que quem fala à Igreja é o filho, e ele fala às casas",
+    "uses_knowledge": [
+      "K1607",
+      "K1909"
+    ]
   },
   "static_decisions": 0,
   "reflections": [
@@ -81,19 +84,20 @@
       "day": 162013,
       "text": "A mãe do outro filho mandou o dragão. Eu dou a sentença; ele dá a mão. Assim o trono fica acima dele mais uma manhã.",
       "from_knowledge": []
+    },
+    {
+      "day": 162021,
+      "text": "O filho acordou mais forte que o trono e trouxe o dragão a mim antes de qualquer um. Enquanto ele vier primeiro a mim, a coroa ainda serve a ele.",
+      "from_knowledge": [
+        "K2031"
+      ]
     }
   ],
   "intent": "que nada dê ao filho o toque que ele pôs como condição: conter a Cassandra de fato, não só no papel",
   "reflection": "O primeiro selo do filho foi pão para a estrada do norte, e saiu do caixa da Coroa, não da bolsa dele. Sabe o que é o sinete.",
   "review": {
-    "why": "fica: protegeu o sono do filho; guarda o Ulf e o ouro para a sentença quando o herdeiro acordar",
+    "why": "fica: o filho acordou; guarda o Ulf e o ouro para a sentença",
     "day": 162021,
-    "turn": "T000290"
-  },
-  "stance_vs_pc": {
-    "line": "teme",
-    "text": "um filho mais forte que o trono",
-    "turn": "T000289",
-    "day": 162021
+    "turn": "T000299"
   }
 }

@@ -282,6 +282,10 @@
       "learned": {
         "day": 162018,
         "turn": "T000285"
+      },
+      "retracted": {
+        "turn": "T000297",
+        "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
       }
     },
     {
@@ -364,6 +368,65 @@
       "learned": {
         "day": 162021,
         "turn": "T000291"
+      }
+    },
+    {
+      "belief": "O Don diz olá a todos no quarto; logo depois um vendaval sai de dentro dele, apaga a vela da Clara, derruba a jarra e sacode as janelas, e para de uma vez; no escuro toma forma um homem de uns 2 m, moreno, de cabelo loiro desgrenhado e olhos dourados de fenda, que ri alto, diz que é o grande Veldora, chama o Don de irmão e dá olá a todos; a Mila fecha a gola e fica entre ele e a cama; a Clara se cobre com o xale atrás da coluna da cama; a Berta pergunta quem ele é; a guarda da Coroa bate e a Mila responde pela porta que Sua Alteza acordou e ninguém entra",
+      "about": [
+        "pc_don",
+        "npc_veldora"
+      ],
+      "source": "witnessed",
+      "event": "E000481",
+      "confidence": "high",
+      "id": "K2021",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000294"
+      }
+    },
+    {
+      "belief": "No quarto da Ala do Herdeiro, de madrugada, o Don apresenta o Veldora às cinco como irmão de nome que mora na casa agora; diz ao Veldora que ele fica num quarto separado, pela privacidade dele, e que pode fazer o que quiser do mundo, ir ou ficar; o Veldora fica por enquanto e quer ver o mundo também; a Mila dá a ele o quarto de hóspedes do outro lado do corredor; a Dora lhe dá o caldo e ele bebe tudo",
+      "about": [
+        "pc_don",
+        "npc_veldora"
+      ],
+      "source": "witnessed",
+      "event": "E000482",
+      "confidence": "high",
+      "id": "K2029",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000296"
+      }
+    },
+    {
+      "belief": "No quarto do herdeiro, o Don adormece de uma vez, no meio da frase da Dora e a Voz do Mundo anuncia, ouvida pelo Don e pelas cinco mulheres do quarto, que o Festival da Colheita para a evolução do indivíduo Don Aurel Asura em Lorde Demônio vai começar; a Berta manda que ninguém saia nem fale do que ouviu; o Don fecha os olhos",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "event": "E000462",
+      "id": "K2047",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000297"
       }
     }
   ]

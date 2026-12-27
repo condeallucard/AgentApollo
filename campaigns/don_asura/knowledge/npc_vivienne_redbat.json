@@ -218,6 +218,10 @@
       "learned": {
         "day": 162008,
         "turn": "T000099"
+      },
+      "retracted": {
+        "turn": "T000297",
+        "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
       }
     },
     {
@@ -399,6 +403,10 @@
       "learned": {
         "day": 162008,
         "turn": "T000111"
+      },
+      "retracted": {
+        "turn": "T000297",
+        "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
       }
     },
     {
@@ -1283,6 +1291,47 @@
       "learned": {
         "day": 162021,
         "turn": "T000291"
+      }
+    },
+    {
+      "belief": "Diante do rei e do Don, a Vivienne diz a verdade inteira. Que a tia a mandou à ala na madrugada do dia 3, com o nome da casa, e que a governanta não abriu. Que a tia a mandou de novo, sem o nome dela nem o da casa, para ir à cama dele e tirar dele o que desse. Que levou as três perguntas e a tia não respondeu. E que agora há pouco a tia mandou dizer ao rei que ela foi ver o primo porque quis: isso também é verdade, ela teria ido sozinha, mas não foi sozinha. O rei pergunta uma coisa só: se a tia a mandou matá-lo. Ela diz que não: mandou à cama. O rei diz que uma moça mandada à cama de um príncipe não é sangue, é a corte de sempre; que o que ela disse fica no gabinete; que ele fala com a consorte, a sós, no tempo dele, e que não haverá julgamento diante da corte sem sangue. E que a Vivienne não volta hoje aos aposentos da tia: onde ela fica, o Don decide, e o que acontecer com ela agora é dele.",
+      "about": [
+        "npc_vivienne_redbat",
+        "npc_rei_aldric",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "event": "E000153",
+      "id": "K2041",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000297"
+      }
+    },
+    {
+      "belief": "No gabinete da Ala do Herdeiro, a sós, o Don oferece à Vivienne virar criada da ala, sob a Mila, ou ir para a ala dos Bluewolf; diz que ela está do lado dela e que para ficar do lado dele é preciso lealdade. Ela escolhe ser criada: a ala dos Bluewolf odeia o nome dela, ali é a porta dele; diz que nunca deu lealdade a ninguém porque só a usaram, e que ao príncipe dá. Ela tira a alça, desce a seda até a cintura, põe a mão dele na cintura dela e pede a primeira ordem.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "event": "E000169",
+      "id": "K2042",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000297"
       }
     }
   ]

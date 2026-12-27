@@ -2423,6 +2423,37 @@
         "day": 162021,
         "by": "event"
       }
+    },
+    {
+      "id": "F0157",
+      "statement": "O rei Aldric está acordado no gabinete dele a esta hora da madrugada? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000296",
+        "day": 162021,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0158",
+      "statement": "Na Ala do Herdeiro, o quarto de hóspedes do outro lado do corredor, longe do quarto do Don, fica para o Veldora; a Mila o arruma",
+      "about": [
+        "npc_veldora"
+      ],
+      "tags": [
+        "ala",
+        "veldora"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000296",
+        "day": 162021,
+        "by": "event"
+      }
     }
   ]
 }

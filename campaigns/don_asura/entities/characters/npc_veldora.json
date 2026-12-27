@@ -12,7 +12,7 @@
     "birth": null,
     "physically_adult": true,
     "origin": "native",
-    "appearance": "Preso no Estômago do Don, não tem corpo nem lugar em cena: é uma presença enorme, uma tempestade fechada num punho, que o Grande Sábio sente por dentro. Na forma própria, de antes do selo, é um dragão negro como breu, de dezenas de metros, escamas que engolem a luz, olhos dourados de pupila em fenda e uma aura de vento e trovão que dobra a mata ao redor. Liberto, mora num vaso: um homem alto, de uns 2 m, ombros largos e musculoso, pele morena, cabelo loiro desgrenhado na altura das orelhas e os mesmos olhos dourados.",
+    "appearance": "Liberto, faz o próprio corpo humano com a energia dele, sem vaso: um homem alto, de uns 2 m, ombros largos e musculoso, pele morena, cabelo loiro desgrenhado na altura das orelhas e olhos dourados de pupila em fenda, que brilham no escuro; a roupa sai do mesmo vento, negra e dourada, um casaco comprido aberto no peito. Na forma própria, um dragão negro como breu, de dezenas de metros, escamas que engolem a luz e uma aura de vento e trovão que dobra a mata ao redor.",
     "personality": "Barulhento, vaidoso e infantil: gaba-se da própria força em voz alta e ri alto (Kuhahaha!) para esconder a timidez; odeia ser subestimado; trezentos anos de selo o deixaram faminto de conversa e de alguém que não fuja dele; quando confia, entrega tudo e de uma vez; curioso como criança com o que nunca viu",
     "voice": "Voz grave e trovejante, de quem nunca precisou baixar o tom; fala de si como Eu, o grande Veldora; interrompe, exagera, ri no meio da frase; fica sem jeito e mais baixo quando alguém é gentil com ele",
     "background": "Um dos Dragões Verdadeiros de outro mundo, o Dragão da Tempestade, de classe catástrofe. Depois de devastar uma cidade, um Herói o selou pela Prisão Infinita numa caverna, onde passou trezentos anos sozinho, a aura vazando e chamando monstros. O Deus Exterior que reencarnou o Don pôs esse selo, com ele dentro, no Estômago da alma do menino (retcon aprovado pelo autor em 14/11). Desde então analisa o selo por dentro, como o Grande Sábio o analisa por fora. Não tem parentesco nem laço com o Deus Dragão nem com os dragões deste mundo",
@@ -22,9 +22,9 @@
     "unique": "Quando gosta de alguém, quer dividir um nome com ele, como selo de irmandade",
     "visible_to": [],
     "fixed": [
-      "selado dentro do Don até o Festival (rules/combat.json#conditions.selado); o mundo de MT não tem Dragões Verdadeiros: ele é exceção importada, como o Don",
+      "liberto no Festival (T000294); o mundo de MT não tem Dragões Verdadeiros: ele é exceção importada, como o Don",
       "as irmãs dele (Velzard, Velgrynd) ficam no mundo dele e não vêm a este: existem só na voz do Veldora (gm/raca_dragao.json#irmas)",
-      "liberto, tem as duas formas: o homem do vaso e o dragão negro da tempestade, e troca quando quer, como na obra (decisão do autor 14/11)"
+      "liberto, tem as duas formas: o homem que ele mesmo materializa com a própria energia, sem vaso do Don, e o dragão negro da tempestade, e troca quando quer, como na obra (decisão do autor 14/11; sem vaso pelo jogador no T000294)"
     ],
     "pc_decides": [],
     "topics": [
@@ -81,15 +81,8 @@
     "carried": [],
     "equipped": {}
   },
-  "location": "loc_ala_herdeiro",
-  "conditions": [
-    {
-      "id": "selado",
-      "source": "selo:prisao_infinita",
-      "inside": "pc_don",
-      "shares_senses_with": "pc_don"
-    }
-  ],
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
   "injuries": [],
   "titles": [],
   "guild": {

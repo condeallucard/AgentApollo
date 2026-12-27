@@ -54,7 +54,29 @@
     "temperament": "exibicionista",
     "guard": "nenhuma",
     "desire_line": "Com ele, e só com ele, se mostra de propósito: o decote fundo, o xale que cai, a seda que gruda, a luz posta onde ele vai olhar, e fica parada para ser vista. Desde que ouviu falar dele pensa nele o tempo todo e procura onde ele vai passar. Com os outros, a pupila atrevida e risonha.",
-    "fetish_kind": "ser_vista"
+    "fetish_kind": "ser_vista",
+    "sheet": "curta",
+    "person": {
+      "quem": "Filha da casa Velmar, vassala Bluewolf",
+      "voz": "Clara e risonha, fala rápido quando está nervosa"
+    },
+    "with_pc": {
+      "degrau": "quer",
+      "bate": [],
+      "pensa": "Com ele, e só com ele, se mostra de propósito: o decote fundo, o xale que cai, a seda que gruda, a luz posta onde ele vai olhar, e fica parada para ser vista"
+    },
+    "sheet_day": 162021,
+    "migrated_from": {
+      "interesse_velho": "quer",
+      "leva": "P-11 D, 2026-12-27"
+    },
+    "body_scale": {
+      "seio": "muito_grande",
+      "cintura": "fina",
+      "quadril": "grande",
+      "coxas": "medio"
+    },
+    "skin_mark": "sinal"
   },
   "stats": {
     "attributes": {

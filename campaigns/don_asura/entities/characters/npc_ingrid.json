@@ -56,7 +56,29 @@
     "guard": "nenhuma",
     "desire_line": "Com ele, e só com ele, não espera: vai até onde ele está, pega a mão dele e o leva; diz no ouvido o que vai fazer com o rapaz mais novo antes de fazer, e faz. Desde a Voz pensa nele a toda hora, e não esconde a fome: os olhos voltam para ele em qualquer sala, e ela inventa razão para estar perto. Com os outros, a dama de companhia correta da rainha.",
     "intimate": "Diz o que quer antes e conduz. A boca no seio, no mamilo sensível, a faz gozar mais de uma vez, a frase quebrando, ela em cima. Quando perguntam onde ele goza, pede nos peitos e no rosto dela: quer ver. Olha até o fim e ainda quer ficar olhando.",
-    "pc_decides": []
+    "pc_decides": [],
+    "sheet": "curta",
+    "person": {
+      "quem": "Viúva há dois anos de um cavaleiro vassalo Bluewolf, Harl, vinte anos mais velho",
+      "voz": "Grave e lenta, um riso baixo no fim das frases"
+    },
+    "with_pc": {
+      "degrau": "quer_muito",
+      "bate": [],
+      "pensa": "Com ele, e só com ele, não espera: vai até onde ele está, pega a mão dele e o leva"
+    },
+    "sheet_day": 162021,
+    "migrated_from": {
+      "interesse_velho": "quer",
+      "leva": "P-11 D, 2026-12-27"
+    },
+    "body_scale": {
+      "quadril": "grande",
+      "coxas": "grande",
+      "seio": "muito_grande",
+      "cintura": "fina"
+    },
+    "skin_mark": "pinta"
   },
   "stats": {
     "attributes": {

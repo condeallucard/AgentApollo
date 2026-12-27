@@ -19,20 +19,23 @@
     "evita": "que ele recuse comida",
     "oferece": "comida, a melhor de Ars, e o calor da cozinha"
   },
-  "last_appearance_turn": "T000291",
+  "last_appearance_turn": "T000296",
   "wants_checked": 162021,
   "next_initiative": {
     "day": 162025
   },
   "last_decision": {
-    "turn": "T000289",
-    "decision": "Sobe três vezes por dia com caldo fresco e toma ela mesma quando ele não acorda",
-    "uses_knowledge": []
+    "turn": "T000296",
+    "decision": "Põe a tigela de caldo frio na mão do gigante, porque ninguém recusa comida na frente dela; ri quando ele bebe tudo de uma vez",
+    "uses_knowledge": [
+      "K2021",
+      "K1855"
+    ]
   },
-  "static_decisions": 0,
+  "static_decisions": 2,
   "review": {
-    "why": "fica: o caldo pronto; quer dar de comer ao menino bonito quando ele acordar",
+    "why": "fica: o menino bonito acordou; esquenta o caldo",
     "day": 162021,
-    "turn": "T000290"
+    "turn": "T000293"
   }
 }

@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 2,
+      "bond": 3,
       "attitude": "friendly",
       "romance": false,
       "wants": "Chamá-lo quando quiser, e tê-lo de novo na cozinha se ele ficar.",
@@ -40,6 +40,13 @@
           "turn": "T000202",
           "change": 1,
           "why": "revisão: a cozinha de madrugada e o fogo aceso para ele"
+        },
+        {
+          "turn": "T000299",
+          "change": 1,
+          "why": "sobe: três dias de caldo na cabeceira; o menino bonito acordou e disse olá a ela entre as cinco",
+          "from": 2,
+          "to": 3
         }
       ],
       "intimate": [

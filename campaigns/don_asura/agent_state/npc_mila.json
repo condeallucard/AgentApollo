@@ -30,12 +30,15 @@
     "day": 162024
   },
   "last_decision": {
-    "turn": "T000289",
-    "decision": "Só abre a porta à rainha e ao rei; divide os turnos e não larga as chaves da ala; guarda as listas e a carta do Roland numa gaveta dela",
-    "uses_knowledge": []
+    "turn": "T000296",
+    "decision": "Toma o serviço do quarto do Veldora na hora: diz que o de hóspedes do outro lado do corredor fica pronto antes do sol e que a porta do Don fica como sempre; olha o Don ao dizer privacidade e não esconde o que isso quer dizer para ela",
+    "uses_knowledge": [
+      "K2017",
+      "K1851"
+    ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000291",
+  "static_decisions": 2,
+  "last_appearance_turn": "T000296",
   "reflections": [
     {
       "day": 162013,
@@ -43,11 +46,18 @@
       "from_knowledge": [
         "K1340"
       ]
+    },
+    {
+      "day": 162021,
+      "text": "Um homem novo na ala e a porta dele do outro lado do corredor. Ele disse privacidade olhando para mim. A casa continua minha.",
+      "from_knowledge": [
+        "K2025"
+      ]
     }
   ],
   "review": {
     "day": 162021,
-    "turn": "T000290",
-    "why": "fica: guardou a porta e as chaves os três dias; conta tudo a ele quando acordar"
+    "turn": "T000299",
+    "why": "fica: contou os três dias; segue com as chaves"
   }
 }

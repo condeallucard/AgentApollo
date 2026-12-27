@@ -33,5 +33,10 @@
   "reflections": [],
   "static_decisions": 0,
   "last_appearance_turn": "T000146",
-  "wants_checked": 162011
+  "wants_checked": 162011,
+  "review": {
+    "why": "fica: quer o altar do Portão Velho; a Voz dita Lorde Demônio deixa a Igreja mais nervosa com ele",
+    "day": 162021,
+    "turn": "T000293"
+  }
 }

@@ -51,7 +51,28 @@
     "pc_interest": "quer",
     "temperament": "conduz",
     "guard": "nenhuma",
-    "desire_line": "Conduz: escolhe o pretexto, a sala e a hora, fecha a porta ela mesma, diz o que vai acontecer antes de acontecer e faz no ritmo dela; manda ele sentar, solta a fumaça na direção dele, se despe devagar e decide quando ele pode tocar."
+    "desire_line": "Conduz: escolhe o pretexto, a sala e a hora, fecha a porta ela mesma, diz o que vai acontecer antes de acontecer e faz no ritmo dela; manda ele sentar, solta a fumaça na direção dele, se despe devagar e decide quando ele pode tocar.",
+    "sheet": "curta",
+    "person": {
+      "quem": "Começou como cortesã aos dezessete e aos vinte e oito comprou o salão do antigo dono",
+      "voz": "Grave e lenta, um ronronar de sotaque do sul"
+    },
+    "with_pc": {
+      "degrau": "quer",
+      "bate": [],
+      "pensa": "Conduz: escolhe o pretexto, a sala e a hora, fecha a porta ela mesma, diz o que vai acontecer antes de acontecer e faz no ritmo dela"
+    },
+    "sheet_day": 162021,
+    "migrated_from": {
+      "interesse_velho": "quer",
+      "leva": "P-11 D, 2026-12-27"
+    },
+    "body_scale": {
+      "quadril": "pequeno",
+      "seio": "grande",
+      "cintura": "fina",
+      "coxas": "muito_grande"
+    }
   },
   "stats": {
     "attributes": {

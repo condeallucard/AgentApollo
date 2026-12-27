@@ -1,9 +1,9 @@
 {
   "last_tick": {
     "day": 162021,
-    "minute": 145
+    "minute": 175
   },
-  "turns_since_npc_initiative": 1,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -883,17 +883,17 @@
       "fulfilled_by": "E000474"
     }
   ],
-  "turns_since_offstage_event": 2,
+  "turns_since_offstage_event": 6,
   "turns_since_theme": {
-    "slavery": 51,
-    "violence": 4,
-    "tragedy": 16,
-    "desire_price": 26,
-    "poverty": 38,
-    "crime": 8,
-    "prejudice": 48,
-    "sickness": 0,
-    "ecchi": 10
+    "slavery": 53,
+    "violence": 6,
+    "tragedy": 18,
+    "desire_price": 28,
+    "poverty": 40,
+    "crime": 10,
+    "prejudice": 50,
+    "sickness": 2,
+    "ecchi": 12
   },
   "theme_skips": {
     "violence": 0,
@@ -907,7 +907,9 @@
     "slavery": 0
   },
   "theme_clear": {},
-  "theme_due": [],
+  "theme_due": [
+    "poverty"
+  ],
   "theme_face": {
     "ecchi": 1,
     "crime": 3,

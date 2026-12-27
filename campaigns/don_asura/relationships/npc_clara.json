@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 2,
+      "bond": 3,
       "attitude": "devoted",
       "romance": false,
       "wants": "O Don",
@@ -59,6 +59,13 @@
           "from": "devoted",
           "attitude": "devoted",
           "why": "fica: espera a vela; nada do herdeiro chegou a ela hoje"
+        },
+        {
+          "turn": "T000299",
+          "change": 1,
+          "why": "sobe: três dias de vela na cabeceira dele; ele acordou e ela foi a que disse o nome dele",
+          "from": 2,
+          "to": 3
         }
       ]
     },

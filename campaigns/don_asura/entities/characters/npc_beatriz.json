@@ -52,7 +52,29 @@
     "temperament": "libido_alta",
     "guard": "nenhuma",
     "intimate": "Nomeia o que a mão acha, sem baixar a voz e sem transformar o corpo em prova; acha graça no meio; puxa para dentro e pede a boca no peito enquanto ele está nela; goza assim, uma vez e outra, e toma na boca até ele terminar; depois fica descoberta, diz que gostou, e ainda quer outra.",
-    "desire_line": "Pensa em sexo e deixa ver, sem baixar a voz: comenta, propõe, toca primeiro e acha graça; a respiração sobe, as coxas apertam, e ela não esconde; quer de novo logo depois."
+    "desire_line": "Pensa em sexo e deixa ver, sem baixar a voz: comenta, propõe, toca primeiro e acha graça; a respiração sobe, as coxas apertam, e ela não esconde; quer de novo logo depois.",
+    "sheet": "curta",
+    "person": {
+      "quem": "Viúva do velho Conde Whitestag, que lhe deixou a maior fortuna de Ars fora das grandes casas",
+      "voz": "Arrastada e divertida, de quem acha graça em tudo"
+    },
+    "with_pc": {
+      "degrau": "quer",
+      "bate": [],
+      "pensa": "Pensa em sexo e deixa ver, sem baixar a voz: comenta, propõe, toca primeiro e acha graça"
+    },
+    "sheet_day": 162021,
+    "migrated_from": {
+      "interesse_velho": "quer",
+      "leva": "P-11 D, 2026-12-27"
+    },
+    "body_scale": {
+      "quadril": "grande",
+      "seio": "muito_grande",
+      "cintura": "media",
+      "coxas": "medio"
+    },
+    "skin_mark": "pinta"
   },
   "stats": {
     "attributes": {

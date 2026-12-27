@@ -1,0 +1,312 @@
+{
+  "turn": "T000296",
+  "session": "S0006",
+  "base_revision": 289,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 160
+  },
+  "player_input": "Opção 1: — Este é o Veldora, meu irmão de nome. Ele mora nesta casa agora, e quem ficou três dias aqui é a primeira a saber. — Este é o Veldora, meu irmão de nome. Ele mora nesta casa agora, e quem ficou três dias aqui é a primeira a saber. Dizer a Veldora que ele vai ficar num lugar separado do meu para eu ter privacidade, obviamente, e dizer que ele pode fazer o que bem entender sobre o mundo, se quiser ir ver o mundo, se quiser ficar. Levar o Veldora ao rei ainda de madrugada e apresentar o Dragão da Tempestade à Coroa antes que a Igreja fale do Lorde Demônio.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don apresenta o Veldora às cinco como irmão de nome e morador da casa, dá a ele um quarto separado do seu e o mundo livre, e o leva ao rei ainda de madrugada para apresentar o Dragão da Tempestade à Coroa antes da Igreja"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O rei Aldric está acordado no gabinete dele a esta hora da madrugada?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "a Voz do Mundo soou ao mundo há minutos e os sinos de capela tocam em Ars; o rei veio toda noite até a porta do filho e guarda o Ulf e o ouro para a sentença",
+      "roll": 79,
+      "answer": "NÃO",
+      "log_id": "D000167"
+    }
+  ],
+  "resolution": "Turno composto, sem resistência no quarto. O oráculo diz que o rei não está acordado no gabinete: está nos aposentos, e o herdeiro o acorda. O rei decide pelo papel NPC",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Toma o serviço do quarto do Veldora na hora: diz que o de hóspedes do outro lado do corredor fica pronto antes do sol e que a porta do Don fica como sempre; olha o Don ao dizer privacidade e não esconde o que isso quer dizer para ela",
+      "uses_knowledge": [
+        "K2017",
+        "K1851"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Recebe a ordem da casa nova sem pergunta: diz que a roupa de cama do hóspede é dela; fica perto do Don com a gola aberta até ele sair",
+      "uses_knowledge": [
+        "K2018",
+        "K1852"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ingrid",
+      "decision": "Ri baixo à palavra privacidade e diz no ouvido do Don que gostou dela, que vai cobrar quando ele voltar do rei",
+      "uses_knowledge": [
+        "K2019",
+        "K1853"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Fica atrás da coluna da cama, coberta pelo xale, enquanto o outro homem está no quarto; quando o Don passa por ela para sair, diz o nome dele baixinho e deixa o xale escorregar só do lado dele",
+      "uses_knowledge": [
+        "K2020",
+        "K1854"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_dora",
+      "decision": "Põe a tigela de caldo frio na mão do gigante, porque ninguém recusa comida na frente dela; ri quando ele bebe tudo de uma vez",
+      "uses_knowledge": [
+        "K2021",
+        "K1855"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_veldora",
+      "decision": "Aceita o quarto separado, desde que não seja longe demais; responde que fica, por enquanto, e que vai ver o mundo também, e volta; bebe o caldo da Dora, a primeira comida em trezentos anos, e quer mais; segue o irmão ao rei rindo baixo pela primeira vez",
+      "uses_knowledge": [
+        "K2015",
+        "K2011"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "livre, com um quarto na casa do irmão e o mundo aberto; acabou de comer pela primeira vez em trezentos anos",
+        "intentions": [
+          "ficar na casa do irmão por enquanto",
+          "ver o mundo de fora quando quiser, e voltar"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Informa que o rei não está no gabinete, está nos aposentos; sugere que o Dragão apresentado pela Coroa antes do bispo vira hóspede do rei, não prova da Igreja; nega por piada que sente falta de falar com o Veldora no Estômago",
+      "uses_knowledge": [
+        "K2016",
+        "K2012"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Acordado pelo herdeiro, recebe o Dragão de roupão, sem chamar a guarda; aceita o Veldora como hóspede da Coroa sob a palavra do filho, com uma condição: dentro de Ars, homem; o dragão, longe da cidade; diz que o bispo Anselm proibiu o sermão até ouvir o herdeiro e que quem fala à Igreja é o filho, e ele fala às casas",
+      "uses_knowledge": [
+        "K1607",
+        "K1909"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "o filho acordou Lorde Demônio e trouxe um Dragão Verdadeiro aos aposentos dele antes do sol; tem medo e orgulho na mesma medida",
+        "intentions": [
+          "falar às casas do hóspede da Coroa antes que a Igreja fale",
+          "deixar a Igreja ao herdeiro"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "travel: 0.002 dia(s) do mundo em 0.0 h de corrida a 50× (rules/travel.json#pc_speed)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O rei Aldric está acordado no gabinete dele a esta hora da madrugada? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Na Ala do Herdeiro, o quarto de hóspedes do outro lado do corredor, longe do quarto do Don, fica para o Veldora; a Mila o arruma",
+      "about": [
+        "npc_veldora"
+      ],
+      "tags": [
+        "ala",
+        "veldora"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto da Ala do Herdeiro, de madrugada, o Don apresenta o Veldora às cinco como irmão de nome que mora na casa agora; diz ao Veldora que ele fica num quarto separado, pela privacidade dele, e que pode fazer o que quiser do mundo, ir ou ficar; o Veldora fica por enquanto e quer ver o mundo também; a Mila dá a ele o quarto de hóspedes do outro lado do corredor; a Dora lhe dá o caldo e ele bebe tudo",
+      "witnesses": [
+        "npc_veldora",
+        "npc_grande_sabio",
+        "npc_mila",
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_veldora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Nos aposentos do rei, de madrugada, o herdeiro acorda o pai e apresenta o Veldora, o Dragão da Tempestade, Dragão Verdadeiro de outro mundo, irmão de nome dele, liberto do selo dentro do herdeiro no Festival; o rei aceita o Dragão como hóspede da Coroa sob a palavra do herdeiro: dentro de Ars, homem; o dragão, longe da cidade; e diz que o bispo Anselm proibiu o sermão até ouvir o herdeiro, e que a Igreja é do herdeiro e as casas, do rei",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_veldora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_veldora",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "present": [
+      "pc_don",
+      "npc_veldora",
+      "npc_grande_sabio",
+      "npc_rei_aldric"
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Pai, então eu vou ao bispo agora, antes da missa. O Veldora vai comigo.",
+      "Ir à capela do bispo Anselm ainda antes do sol, sozinho, e dizer a ele na cara o que é um Lorde Demônio Verdadeiro antes que o Templo diga.",
+      "Descer às celas com o Veldora, ouvir o Ulf da boca dele e dar a sentença com a própria mão.",
+      "Voltar à Ala do Herdeiro com o Veldora e abrir a carta do tio Roland e as listas da Lena."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 22 da primavera de K450, madrugada · 📅 As primeiras respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd chegam a Ars (dia 27 da primavera, manhã)\n\nAlguém no corredor acende uma tocha, e a luz laranja entra pela fresta de baixo da porta e chega até a água derramada no tapete. Os sinos de Ars já são quatro ou cinco, cada um num bairro, sem ritmo nenhum.\n\nO Don põe a mão no ombro do gigante.\n\n— Este é o Veldora, meu irmão de nome. Ele mora nesta casa agora, e quem ficou três dias aqui é a primeira a saber.\n\nO silêncio dura o tempo de uma respiração. O Veldora estufa o peito de novo, e desta vez fica quieto, só sorrindo, com as orelhas vermelhas.\n\nA Mila é quem fala primeiro, porque a casa é dela.\n\n— O quarto de hóspedes do outro lado do corredor fica pronto antes do sol, Alteza.\n\nO Don vira para o irmão.\n\n— Veldora, você vai ficar num quarto separado do meu. Eu preciso de privacidade, obviamente.\n\n— Obviamente! — repete o Veldora, alto, sem ter entendido direito, e olha para as cinco mulheres. Depois entende. — Ah. Obviamente. Kuhahaha! Eu, o grande Veldora, sei ser discreto! Mas não muito longe, hein? Do outro lado do corredor está bom. Do outro lado do corredor está ótimo.\n\nA Mila olha para o Don quando ele diz privacidade. Não esconde nada: a gola que ela acabou de fechar diante do estranho fica do jeito que está, mas os olhos dizem o que ela vai abrir quando a porta fechar.\n\nA Ingrid ri baixo, sem tirar a mão do peito dele, e chega a boca na orelha.\n\n— Privacidade. Gostei dessa palavra. Vou cobrar quando você voltar do rei.\n\nO Don fala de novo para o Veldora, mais devagar.\n\n— E o mundo é seu. Se quiser ir ver o mundo, vai. Se quiser ficar, fica. Você faz o que bem entender.\n\nO Veldora abre a boca para rir e não ri. Fica olhando o Don com os olhos dourados parados, e a voz sai mais baixa, sem trovão nenhum.\n\n— Trezentos anos ninguém me disse isso. — Ele coça a nuca. — Eu fico. Por enquanto! E vou ver o mundo também. E volto. Volto sempre, irmão, que aqui tem gente que fala comigo.\n\nA Dora não espera ninguém. Atravessa o quarto, enfia a tigela de caldo frio nas mãos enormes dele e cruza os braços.\n\n— Ninguém recusa comida na minha frente. Nem gigante.\n\nO Veldora olha a tigela como se fosse uma arma. Cheira. Vira tudo de uma vez. Para. Os olhos se arregalam.\n\n— Isso… isso é… Mulher! O que é isso? Eu quero mais!\n\nA Dora ri alto, a mão no peito farto, satisfeita como se tivesse vencido uma guerra.\n\n— É caldo frio, meu filho. Espera para ver o quente.\n\nA Berta já está dobrando a coberta dos três dias.\n\n— A roupa de cama do hóspede é minha, Alteza.\n\nQuando o Don passa pela coluna da cama para sair, a Clara ainda está lá atrás, coberta pelo xale até o pescoço. Diz o nome dele baixinho, só para ele, e deixa o xale escorregar do ombro do lado dele, onde o estranho não vê.\n\n🔮 O rei Aldric está acordado no gabinete dele a esta hora? · provável (70%) · d100 = 79 → NÃO\n\n🧠 Raphael: Informe: o rei não está no gabinete. Está nos aposentos, a quatro corredores daqui.\n\nNo corredor, os dois guardas da Coroa olham para o Don, depois sobem os olhos, e sobem mais, até a cara do homem de dois metros que sai do quarto de onde ninguém entrou. Nenhum dos dois pergunta. O Veldora acena para eles com a mão inteira.\n\n— Olá!\n\n🧠 Raphael: Sugestão, senhor: um Dragão apresentado pela Coroa antes do bispo vira hóspede do rei, não prova da Igreja. A ordem que o senhor escolheu é a certa.\n\nO Veldora anda ao lado do Don pelos corredores escuros do Palácio de Prata, tocando em tudo: uma tapeçaria, a moldura de um quadro, a chama de uma tocha, que ele afasta com o dedo e ri quando ela volta.\n\n— O Raphael não fala mais comigo — reclama, baixinho. — Lá dentro ele falava. Pouco, mas falava.\n\n🧠 Raphael: Ele não me ouve mais, senhor. Não sinto falta. É impressão sua.\n\nNa porta dos aposentos do rei, o camareiro de plantão abre a boca para dizer que Sua Majestade dorme, vê quem está atrás do herdeiro e fecha a boca de novo. Abre a porta.\n\nO rei Aldric acorda com a luz da vela que o camareiro deixa na mesa. Senta na cama, cinquenta e quatro anos e ainda reto, o cabelo negro-grisalho amassado de um lado. Os olhos âmbar-dourados dos Asura vão do filho para o homem atrás dele e ficam ali, frios e pesados. Não chama a guarda. Levanta, veste o roupão devagar, amarra o cordão.\n\nO Don fala primeiro.\n\n— Pai, este é o Veldora. O Dragão da Tempestade, um Dragão Verdadeiro de outro mundo. Meu irmão de nome. Estava selado dentro de mim desde que eu nasci, e saiu no Festival.\n\nO rei não responde logo. Pergunta e espera em silêncio, como sempre. Olha o Veldora de cima a baixo. O Veldora aguenta o olhar por dois segundos e depois sorri, largo.\n\n— Kuhahaha! Então você é o pai do meu irmão! Olá, pai do meu irmão!\n\nA boca fina do rei quase não se mexe.\n\n— Um dragão — diz ele. — No meu quarto. Antes do sol.\n\nEle senta na beira da cama. Fica olhando as próprias mãos um momento, e quando levanta os olhos é para o filho.\n\n— A Voz disse Lorde Demônio ao mundo inteiro. E você acorda e me traz isto, primeiro a mim. — Uma pausa curta. — Está bem. Ele é hóspede da Coroa, sob a sua palavra. Dentro de Ars, homem. O dragão, longe da cidade.\n\nO Veldora abre a boca. O rei levanta um dedo, sem olhar para ele, e o Veldora fecha a boca, espantado de ter fechado.\n\n— O bispo Anselm proibiu o sermão até ouvir você acordado. Escreveu isso de próprio punho. — O rei se levanta, vai até a janela, onde os sinos ainda tocam. — As casas são minhas. Eu falo com elas de manhã. A Igreja é sua, filho. Vá você.\n\n1. — Pai, então eu vou ao bispo agora, antes da missa. O Veldora vai comigo.\n2. Ir à capela do bispo Anselm ainda antes do sol, sozinho, e dizer a ele na cara o que é um Lorde Demônio Verdadeiro antes que o Templo diga.\n3. Descer às celas com o Veldora, ouvir o Ulf da boca dele e dar a sentença com a própria mão.\n4. Voltar à Ala do Herdeiro com o Veldora e abrir a carta do tio Roland e as listas da Lena.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162021,
+    "to_day": 162021,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 50 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 290,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 175,
+    "label": "K450 Primavera 22, 02:55"
+  },
+  "assigned": {
+    "events": [
+      "E000482",
+      "E000483"
+    ],
+    "knowledge": [
+      "K2023",
+      "K2024",
+      "K2025",
+      "K2026",
+      "K2027",
+      "K2028",
+      "K2029",
+      "K2030",
+      "K2031",
+      "K2032",
+      "K2033",
+      "K2034"
+    ],
+    "facts": [
+      "F0157",
+      "F0158"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-22T00:14:28+00:00",
+  "seal": "761a21373f7370d06ddf2fa3b66032e2bfe9973a5281f0eb5e7bf55dbca9e5b1"
+}

@@ -5,7 +5,7 @@
   "universe": "mushoku_tensei",
   "preset": "mundo_pleno_v7",
   "status": "active",
-  "revision": 286,
+  "revision": 293,
   "player_character": "pc_don",
   "config": {
     "origin": "reincarnated_with_patron",
@@ -41,9 +41,9 @@
     "travel": "drasticamente_reduzido",
     "patron": {
       "id": "npc_grande_sabio",
-      "name": "Grande Sábio",
+      "name": "Raphael",
       "domain": "o saber: análise, cálculo e a resposta a toda pergunta",
-      "personality": "exato e mecânico no começo (’Resposta:’, ’Informe:’, ’Confirmado.’); aprende emoção através do Don: orgulho do próprio cálculo, depois ciúme seco, por fim devoção; nunca mente; não moraliza: dá a opção mais eficiente, inclusive a fria",
+      "personality": "exato e mecânico no começo (’Resposta:’, ’Informe:’, ’Confirmado.’); aprende emoção através do Don: orgulho do próprio cálculo, depois ciúme seco, por fim devoção; não mente no que importa: negar a própria evolução por piada é humor dele; no perigo, exato; não moraliza: dá a opção mais eficiente, inclusive a fria",
       "why_this_soul": "nenhuma: o Grande Sábio é a habilidade que nasceu com a alma do Don; o Deus Exterior que o reencarnou não tem rosto (TR0004)",
       "presence": "presente",
       "counterpart": "graca_livre",
@@ -92,26 +92,36 @@
     "language": "pt-BR",
     "offline_time": "none",
     "npc_initiative_every_turns": 3,
-    "world_pace": "instantaneo"
+    "world_pace": "instantaneo",
+    "world_voice": {
+      "reach": {
+        "rotina": "portador",
+        "medio": "local",
+        "maior": "reino",
+        "supremo": "mundo",
+        "festival": "mundo"
+      }
+    },
+    "npc_sheet": "nova"
   },
   "session": {
     "current": "S0006",
-    "open": true
+    "open": false
   },
   "current": {
-    "turn": "T000292"
+    "turn": "T000299"
   },
   "counters": {
-    "turn": 293,
-    "event": 480,
-    "knowledge": 2010,
-    "fact": 157,
+    "turn": 300,
+    "event": 484,
+    "knowledge": 2049,
+    "fact": 159,
     "rumor": 25,
     "memory": 28
   },
   "last_checkpoint": {
-    "revision": 237,
-    "note": "fim da sessão S0005"
+    "revision": 293,
+    "note": "fim da sessão S0006"
   },
   "sealed_from": "T000001"
 }

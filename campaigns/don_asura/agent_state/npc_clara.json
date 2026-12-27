@@ -29,12 +29,15 @@
     "day": 162024
   },
   "last_decision": {
-    "turn": "T000289",
-    "decision": "Acende toda noite uma vela nova do lado do rosto dele",
-    "uses_knowledge": []
+    "turn": "T000296",
+    "decision": "Fica atrás da coluna da cama, coberta pelo xale, enquanto o outro homem está no quarto; quando o Don passa por ela para sair, diz o nome dele baixinho e deixa o xale escorregar só do lado dele",
+    "uses_knowledge": [
+      "K2020",
+      "K1854"
+    ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000291",
+  "static_decisions": 2,
+  "last_appearance_turn": "T000296",
   "stance_vs_pc": {
     "line": "teme",
     "text": "ser vista por outro homem que não o Don",
@@ -42,8 +45,8 @@
     "day": 162002
   },
   "review": {
-    "why": "fica: a vela do lado do rosto dele; quer o olhar dele quando acordar",
+    "why": "fica: viu ele acordar à luz da vela; quer o olhar dele",
     "day": 162021,
-    "turn": "T000290"
+    "turn": "T000293"
   }
 }

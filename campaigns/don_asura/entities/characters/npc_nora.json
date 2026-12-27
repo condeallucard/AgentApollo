@@ -49,7 +49,28 @@
     "temperament": "exibicionista",
     "guard": "nenhuma",
     "intimate": "Ri e manda do começo ao fim: escolhe a vez e o jeito, diz em voz alta o que quer e não baixa a voz por ninguém; goza rápido e alto, gosta de ser vista e ouvida chegando lá, e depois do primeiro ri e pede outra; a ternura vem só depois, quieta e curta, antes de voltar a mandar",
-    "desire_line": "O olhar dos outros a acende: tira a roupa sem pressa e sem se virar, se inclina de propósito para o decote se abrir, chama o Don para olhar e quer que outra veja; ri alto quando o olhar dele fica, e se mostra mais."
+    "desire_line": "O olhar dos outros a acende: tira a roupa sem pressa e sem se virar, se inclina de propósito para o decote se abrir, chama o Don para olhar e quer que outra veja; ri alto quando o olhar dele fica, e se mostra mais.",
+    "sheet": "curta",
+    "person": {
+      "quem": "Camareira-chefe da coroa, criada na aldeia de uma terra da coroa e no palácio há doze anos",
+      "voz": "Alta e calorosa, cheia de 'meu príncipe' e de risadas"
+    },
+    "with_pc": {
+      "degrau": "quer",
+      "bate": [],
+      "pensa": "O olhar dos outros a acende: tira a roupa sem pressa e sem se virar, se inclina de propósito para o decote se abrir, chama o Don para olhar e quer que outra vej"
+    },
+    "sheet_day": 162021,
+    "migrated_from": {
+      "interesse_velho": "quer",
+      "leva": "P-11 D, 2026-12-27"
+    },
+    "body_scale": {
+      "quadril": "grande",
+      "seio": "grande",
+      "cintura": "larga",
+      "coxas": "medio"
+    }
   },
   "stats": {
     "attributes": {

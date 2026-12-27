@@ -55,7 +55,29 @@
     "desire_match": "NÃO",
     "pc_interest": "nota",
     "temperament": "fetiche",
-    "guard": "nenhuma"
+    "guard": "nenhuma",
+    "sheet": "curta",
+    "person": {
+      "quem": "Segunda consorte do Rei Aldric, filha da casa Redbat, mãe do Príncipe Gustav",
+      "voz": "Rouca e baixa, doce na superfície"
+    },
+    "with_pc": {
+      "degrau": "nota",
+      "bate": [],
+      "pensa": "Gustav no trono, e o herdeiro morto ou desonrado antes da coroação de maioridade, no verão"
+    },
+    "sheet_day": 162021,
+    "migrated_from": {
+      "interesse_velho": "nota",
+      "leva": "P-11 D, 2026-12-27"
+    },
+    "body_scale": {
+      "quadril": "pequeno",
+      "seio": "medio",
+      "cintura": "media",
+      "coxas": "grande"
+    },
+    "skin_mark": "pinta"
   },
   "stats": {
     "attributes": {

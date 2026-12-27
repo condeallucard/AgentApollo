@@ -1,0 +1,336 @@
+{
+  "turn": "T000294",
+  "session": "S0006",
+  "base_revision": 287,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 150
+  },
+  "player_input": "Opção 1: Dizer Sim ao Raphael e libertar o Veldora agora, num corpo duplo feito pela Réplica Reforçada. — Dizer sim para Veldora sair. E ele não precisa de corpo meu, ele mesmo consegue ter uma versão humana. Isso é canônico. E dizer Olá para todo mundo.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don diz Sim ao Raphael para libertar o Veldora, sem vaso: o Veldora faz a própria forma humana; e diz olá a todos no quarto"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: o Raphael já tinha lido o selo; a Prisão Infinita sai e o Veldora materializa o corpo humano dele com a própria energia (Dragão Verdadeiro, forma de vida espiritual). O Fator Dragão sobe ao estágio 2 no turno da libertação (gm/festival.json#despertar)",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Confirma que o Veldora não precisa de vaso, retira a sugestão do corpo duplo e abre a Prisão Infinita; depois informa a Percepção Universal, a Forma de Dragão inteira e que o Veldora conteve a aura sozinho",
+      "uses_knowledge": [
+        "K1856",
+        "K1837"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "o selo aberto; o Relatório do Festival entregue inteiro",
+        "intentions": [
+          "dizer ao Don o que muda com o Veldora solto na corte"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_veldora",
+      "decision": "Sai do selo de uma vez; a aura vaza num vendaval e ele a recolhe na hora, porque viu o irmão conter a dele e não quer ser temido; faz o corpo humano e a roupa com a própria energia, ri, chama o Don de irmão e dá olá a todos porque ouviu o olá dele",
+      "uses_knowledge": [
+        "K1857",
+        "K1838"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "livre depois de trezentos anos; quer conversa e ser apresentado",
+        "intentions": [
+          "ser apresentado à casa do irmão",
+          "ver o mundo de fora dos olhos dele"
+        ],
+        "goals_note": "G1 cumprido na saída"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Responde ao olá com a gola aberta e a voz meio tom abaixo; quando o homem aparece, fecha o botão de um gesto, põe-se entre ele e a cama com as chaves, e responde à guarda pela porta que ninguém entra; espera a palavra do Don",
+      "uses_knowledge": [
+        "K1851",
+        "K1846"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Responde ao olá sem fechar a gola; quando o homem aparece, pergunta quem ele é e por onde entrou, na voz de governanta",
+      "uses_knowledge": [
+        "K1852",
+        "K1847"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_ingrid",
+      "decision": "Responde ao olá no ouvido dele com a mão aberta no peito dele e não a tira quando o homem aparece; mede o Veldora de cima a baixo e ri baixo",
+      "uses_knowledge": [
+        "K1853",
+        "K1848"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Diz o nome dele baixinho ao olá; quando a vela apaga e outro homem aparece, puxa o xale até o pescoço e vai para trás da coluna da cama",
+      "uses_knowledge": [
+        "K1854",
+        "K1849"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_dora",
+      "decision": "Ri e chora ao olá do menino bonito; quando o homem aparece, olha para ele e para a tigela e pergunta se esse aí também vai comer",
+      "uses_knowledge": [
+        "K1855",
+        "K1850"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "conditions[id=selado]",
+      "reason": "libertacao:festival:E000479"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "liberto no quarto do Don"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "profile.appearance",
+      "value": "Liberto, faz o próprio corpo humano com a energia dele, sem vaso: um homem alto, de uns 2 m, ombros largos e musculoso, pele morena, cabelo loiro desgrenhado na altura das orelhas e olhos dourados de pupila em fenda, que brilham no escuro; a roupa sai do mesmo vento, negra e dourada, um casaco comprido aberto no peito. Na forma própria, um dragão negro como breu, de dezenas de metros, escamas que engolem a luz e uma aura de vento e trovão que dobra a mata ao redor.",
+      "reason": "libertação: forma humana dele mesmo (jogador, T000294; Dragão Verdadeiro materializa o corpo)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "profile.fixed",
+      "value": [
+        "liberto no Festival (T000294); o mundo de MT não tem Dragões Verdadeiros: ele é exceção importada, como o Don",
+        "as irmãs dele (Velzard, Velgrynd) ficam no mundo dele e não vêm a este: existem só na voz do Veldora (gm/raca_dragao.json#irmas)",
+        "liberto, tem as duas formas: o homem que ele mesmo materializa com a própria energia, sem vaso do Don, e o dragão negro da tempestade, e troca quando quer, como na obra (decisão do autor 14/11; sem vaso pelo jogador no T000294)"
+      ],
+      "reason": "libertação sem vaso (jogador, T000294)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=fator_dragao].stage",
+      "value": 2,
+      "reason": "festival: o Veldora sai do selo (gm/festival.json#despertar)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=fator_dragao].mechanics.form.ac",
+      "value": 8,
+      "reason": "festival: Fator Dragão estágio 2"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=fator_dragao].effect",
+      "value": "O Veldora, o Dragão da Tempestade, Dragão Verdadeiro de outro mundo, dormiu selado no Estômago do Don desde a reencarnação e saiu no Festival (T000294); a aura dele deixou no corpo do Don o que faz de alguém dragão. Estágio 2: a Forma de Dragão inteira quando ele quer (escamas negras como breu no corpo todo, asas de couro negro, chifres e a fenda dourada nos olhos), e nela o vento e o trovão são os da tempestade, no rank da disciplina vento; Percepção Universal: percebe tudo ao redor sem precisar dos olhos, no escuro e pelas costas. Nenhum parentesco nem laço com o Deus Dragão ou com os dragões deste mundo. CA +8 na forma; +10 no estágio 3 (num marco supremo: a escala do Dragão Verdadeiro, o topo do mundo de Tensura; regra imposta não o afeta)",
+      "reason": "festival: Fator Dragão estágio 2"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_veldora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000294",
+        "change": 0,
+        "why": "fica no 5, o topo: o irmão o tirou do selo e não pediu que ele usasse corpo emprestado; é família de nome e agora de casa"
+      },
+      "reason": "revisão do vínculo"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_grande_sabio.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_veldora",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Que o indivíduo Veldora sirva ao senhor sem causar dano à casa dele",
+        "wound": "",
+        "last_scene": "T000294",
+        "history": []
+      },
+      "reason": "laço do Raphael com o Veldora: abriram o selo um de cada lado"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "No quarto da Ala do Herdeiro, o Don diz Sim ao Raphael pelo pensamento e diz que o Veldora faz a própria forma humana, sem vaso; o Raphael confirma e dissolve a Prisão Infinita; a Voz anuncia ao Don a libertação do Veldora e a evolução do Fator Dragão: Forma de Dragão e Percepção Universal",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 9,
+      "world_voice": {
+        "says": "A Prisão Infinita foi anulada. O indivíduo Veldora Tempest foi libertado. O Fator Dragão evoluiu. Forma de Dragão adquirida. Percepção Universal adquirida.",
+        "heard_by": [
+          "pc_don",
+          "npc_veldora"
+        ]
+      },
+      "reward_of": "E000479",
+      "reward": {
+        "category": "bencao_melhoria",
+        "rank": "S",
+        "item": "fator_dragao",
+        "uso_hoje": "a Forma de Dragão inteira e a Percepção Universal desde o despertar"
+      }
+    },
+    {
+      "type": "discovery",
+      "summary": "O Don diz olá a todos no quarto; logo depois um vendaval sai de dentro dele, apaga a vela da Clara, derruba a jarra e sacode as janelas, e para de uma vez; no escuro toma forma um homem de uns 2 m, moreno, de cabelo loiro desgrenhado e olhos dourados de fenda, que ri alto, diz que é o grande Veldora, chama o Don de irmão e dá olá a todos; a Mila fecha a gola e fica entre ele e a cama; a Clara se cobre com o xale atrás da coluna da cama; a Berta pergunta quem ele é; a guarda da Coroa bate e a Mila responde pela porta que Sua Alteza acordou e ninguém entra",
+      "witnesses": [
+        "npc_veldora",
+        "npc_grande_sabio",
+        "npc_mila",
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_veldora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 8
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "— Este é o Veldora, meu irmão de nome. Ele mora nesta casa agora, e quem ficou três dias aqui é a primeira a saber.",
+      "Descer às celas com o Veldora ao lado, ouvir o Ulf da boca dele e dar a sentença com a própria mão.",
+      "Levar o Veldora ao rei ainda de madrugada e apresentar o Dragão da Tempestade à Coroa antes que a Igreja fale do Lorde Demônio.",
+      "Abrir a carta do tio Roland e as listas da Lena com o Veldora lendo por cima do ombro."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 22 da primavera de K450, madrugada · 📅 As primeiras respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd chegam a Ars (dia 27 da primavera, manhã)\n\nO segundo sino de capela ainda está tocando do outro lado de Ars quando o Don responde, de dentro, sem mexer a boca.\n\n*Sim, Raphael. E ele não precisa de corpo meu. Um Dragão Verdadeiro faz a própria forma humana.*\n\n🧠 Raphael: Confirmado, senhor. Um Dragão Verdadeiro é forma de vida espiritual: ele materializa o corpo com a própria energia, na forma que quiser. O vaso fica desnecessário. Retiro a sugestão. Iniciando a abertura da Prisão Infinita.\n\nNo fundo do Estômago, a risada grossa para de uma vez, como quem prende o fôlego.\n\nO Don olha o quarto. Cinco mulheres com três dias de olheira, uma tigela fria, a vela no fim.\n\n— Olá, todo mundo.\n\nA Dora é a primeira a quebrar. Ri e chora junto, com a tigela apertada contra o avental.\n\n— Olá, ele diz! Três dias dormindo e o meu menino bonito acorda e diz olá!\n\nA Ingrid não levanta a mão do peito dele. Abre os dedos devagar em cima do coração, sente a batida nova, e chega a boca perto da orelha dele.\n\n— Olá, Alteza — diz, grave e lenta, e o riso baixo vem no fim. — Passei duas noites aqui sentindo você respirar. Agora quero sentir de outro jeito.\n\nA Berta não diz nada além de um olá curto, de olhos baixos. A gola continua aberta, e ela não faz menção de fechar.\n\nA Clara só diz o nome dele, um sussurro dentro da luz da vela.\n\n— Don.\n\nA Mila está mais perto que todas, ao pé da cama, as chaves numa mão e o botão da gola aberto pela outra. A voz desce meio tom.\n\n— Olá, Alteza. Ainda é madrugada. O senhor pode mandar o que quiser.\n\nÉ aí que o selo cede.\n\n**A Prisão Infinita foi anulada. O indivíduo Veldora Tempest foi libertado. O Fator Dragão evoluiu. Forma de Dragão adquirida. Percepção Universal adquirida.**\n\nSai de dentro do Don como o ar sai de um odre furado, só que é uma tempestade. Um vendaval enche o quarto fechado de uma vez: a vela da Clara apaga, a jarra cai da mesinha e a água se espalha no tapete, as cortinas batem, as folhas da Lena voam da cômoda, e os vidros da janela gritam no caixilho. O ar fica com gosto de chuva e de trovão que ainda não caiu. As cinco sentem na pele, no peito, nos dentes: uma coisa enorme, mais velha que Ars, solta dentro do quarto.\n\nE para. Tão de repente quanto veio. A pressão volta para algum lugar, dobrada e guardada, do jeito que o Don guarda a dele quando passa por humano comum.\n\nNo escuro, ao lado da cama, alguma coisa toma forma. O vento que sobrou se junta, fica denso, vira ombro, braço, peito. Um homem alto, de uns dois metros, largo de ombro e musculoso, de pele morena. O cabelo loiro desgrenhado na altura das orelhas. A roupa sai do mesmo vento, negra e dourada, um casaco comprido aberto no peito. E os olhos, dourados, de pupila em fenda, brilham sozinhos no quarto sem luz.\n\nEle olha as próprias mãos. Abre e fecha os dedos. Depois joga a cabeça para trás.\n\n— Kuhahahahaha! Livre! Trezentos anos! Eu, o grande Veldora, estou livre!\n\nO quarto inteiro treme com a voz. Ele baixa os olhos para o Don, e o trovão some da garganta. Sobra um homem enorme sem saber onde pôr as mãos.\n\n— Irmão.\n\nE logo levanta a cabeça de novo, para as cinco, com o peito estufado.\n\n— E olá para todo mundo também! Eu ouvi! Eu ouço tudo daqui de dentro faz anos!\n\nA Mila fecha o botão da gola num gesto só e põe o corpo entre o estranho e a cama, as chaves fechadas no punho. Não recua. Os olhos dela vão do homem para o Don e ficam lá, esperando a palavra dele.\n\nA Clara puxa o xale até o pescoço e some atrás da coluna da cama, onde a luz que vem dos olhos dele não chega nela.\n\nA Berta endireita as costas, e a governanta volta inteira para a voz.\n\n— Quem é o senhor, e por onde entrou no quarto de Sua Alteza?\n\nA Ingrid não tira a mão do peito do Don. Mede o Veldora de cima a baixo, devagar, e ri baixo.\n\nA Dora olha para o gigante, depois para a tigela fria na mão dela, depois para o gigante de novo.\n\n— Esse aí também vai comer?\n\nDois toques fortes na porta. A voz do guarda da Coroa vem abafada pela madeira.\n\n— Alteza! O que foi isso? A janela da ala inteira…\n\nA Mila responde sem sair do lugar, sem tirar os olhos do Veldora, clara e baixa.\n\n— Está tudo bem. Sua Alteza acordou. Ninguém entra.\n\nUm silêncio do outro lado. Depois:\n\n— Sim, senhora.\n\n🧠 Raphael: Informe: a Percepção Universal está ativa. O senhor percebe tudo ao redor sem precisar dos olhos, no escuro e pelas costas. A Forma de Dragão agora é inteira, quando o senhor quiser. E o indivíduo Veldora conteve a aura sozinho, senhor: aprendeu vendo o senhor conter a sua.\n\nO Don percebe o quarto inteiro sem a vela: a água fria no tapete, o coração da Clara batendo rápido atrás da coluna, a mão da Mila apertando as chaves, o Veldora sorrindo largo e nervoso no escuro, esperando ser apresentado.\n\n1. — Este é o Veldora, meu irmão de nome. Ele mora nesta casa agora, e quem ficou três dias aqui é a primeira a saber.\n2. Descer às celas com o Veldora ao lado, ouvir o Ulf da boca dele e dar a sentença com a própria mão.\n3. Levar o Veldora ao rei ainda de madrugada e apresentar o Dragão da Tempestade à Coroa antes que a Igreja fale do Lorde Demônio.\n4. Abrir a carta do tio Roland e as listas da Lena com o Veldora lendo por cima do ombro.\n5. Outra ação (descreva)",
+  "revision_after": 288,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 160,
+    "label": "K450 Primavera 22, 02:40"
+  },
+  "assigned": {
+    "events": [
+      "E000480",
+      "E000481"
+    ],
+    "knowledge": [
+      "K2010",
+      "K2011",
+      "K2012",
+      "K2013",
+      "K2014",
+      "K2015",
+      "K2016",
+      "K2017",
+      "K2018",
+      "K2019",
+      "K2020",
+      "K2021",
+      "K2022"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-21T02:06:33+00:00",
+  "seal": "8b006199dd034bcdebad4d0d1146b4d5599cf41a49788f9e9bce45fb08653202"
+}

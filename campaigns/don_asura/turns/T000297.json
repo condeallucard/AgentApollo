@@ -1,0 +1,316 @@
+{
+  "turn": "T000297",
+  "session": "S0006",
+  "base_revision": 290,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 175
+  },
+  "player_input": "OOC: leva 199 do Dev (a voz do Raphael só o Don ouve)",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Leva 199: o saber de quem estava perto não traz a fala do Raphael; cada crença trocada pelo que a pessoa viu"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_berta",
+      "retract": "K1537",
+      "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
+    },
+    {
+      "holder": "npc_berta",
+      "item": {
+        "belief": "Nos aposentos dele, o Don abre na mesa o rolo da Lena e lê: no alto, o Lorde Conrad Redbat, cabeça de sangue nas terras, que nunca vem à corte e manda o ouro; embaixo, casa por casa, os votos da nobreza velha que a Cassandra juntou em volta do Gustav nos quatro anos; na margem, na letra da Lena, que se o Conrad renegar a irmã antes do conselho os votos ficam com a Redbat e não caem com ela",
+        "about": [
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000408"
+      }
+    },
+    {
+      "holder": "npc_erik_bluewolf",
+      "retract": "K1222",
+      "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
+    },
+    {
+      "holder": "npc_erik_bluewolf",
+      "item": {
+        "belief": "O Erik espera na ponta do banco da antecâmara da ala do rei, desde o meio da manhã, com a carta lacrada da casa Bluewolf no gibão, sem se anunciar",
+        "about": [
+          "npc_erik_bluewolf"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000334"
+      }
+    },
+    {
+      "holder": "npc_konrad",
+      "retract": "K1435",
+      "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
+    },
+    {
+      "holder": "npc_konrad",
+      "item": {
+        "belief": "Na estrada da passagem da Cordilheira, o clone do Don aparece diante da caravana do Konrad com a ordem selada do rei; o Konrad cai de joelhos e conta que o Rolf o procurou na feitoria de Ars com prata, pagou para comprar o cristal-isca em nome da caravana e subir junto sem perguntas, dizendo que servia gente que não se diz; que ele sabia para que servia o cristal, calou quando o dragão fechou a passagem e fugiu no dia 12 com medo da forca; e que não sabe para quem o Rolf trabalhava.",
+        "about": [
+          "pc_don",
+          "npc_konrad"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000383"
+      }
+    },
+    {
+      "holder": "npc_kurt",
+      "retract": "K0847",
+      "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
+    },
+    {
+      "holder": "npc_kurt",
+      "item": {
+        "belief": "No gabinete, de joelhos diante do rei, o criado Kurt diz ao herdeiro que o próprio Príncipe Gustav o mandou hoje de manhã, antes do sino do conselho, com a carroça à capela do Portão Velho buscar o padre Otto e levá-lo ao mosteiro de Hald até a pergunta do rei passar; que o padre não procurou o Gustav; e que se escondeu na cocheira com medo do Gustav.",
+        "about": [
+          "pc_don",
+          "npc_kurt"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000241"
+      }
+    },
+    {
+      "holder": "npc_rei_aldric",
+      "retract": "K0844",
+      "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
+    },
+    {
+      "holder": "npc_rei_aldric",
+      "item": {
+        "belief": "No gabinete, de joelhos diante do rei, o criado Kurt diz ao herdeiro que o próprio Príncipe Gustav o mandou hoje de manhã, antes do sino do conselho, com a carroça à capela do Portão Velho buscar o padre Otto e levá-lo ao mosteiro de Hald até a pergunta do rei passar; que o padre não procurou o Gustav; e que se escondeu na cocheira com medo do Gustav.",
+        "about": [
+          "pc_don",
+          "npc_kurt"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000241"
+      }
+    },
+    {
+      "holder": "npc_rei_aldric",
+      "retract": "K0536",
+      "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
+    },
+    {
+      "holder": "npc_rei_aldric",
+      "item": {
+        "belief": "Diante do rei e do Don, a Vivienne diz a verdade inteira. Que a tia a mandou à ala na madrugada do dia 3, com o nome da casa, e que a governanta não abriu. Que a tia a mandou de novo, sem o nome dela nem o da casa, para ir à cama dele e tirar dele o que desse. Que levou as três perguntas e a tia não respondeu. E que agora há pouco a tia mandou dizer ao rei que ela foi ver o primo porque quis: isso também é verdade, ela teria ido sozinha, mas não foi sozinha. O rei pergunta uma coisa só: se a tia a mandou matá-lo. Ela diz que não: mandou à cama. O rei diz que uma moça mandada à cama de um príncipe não é sangue, é a corte de sempre; que o que ela disse fica no gabinete; que ele fala com a consorte, a sós, no tempo dele, e que não haverá julgamento diante da corte sem sangue. E que a Vivienne não volta hoje aos aposentos da tia: onde ela fica, o Don decide, e o que acontecer com ela agora é dele.",
+        "about": [
+          "npc_vivienne_redbat",
+          "npc_rei_aldric",
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000153"
+      }
+    },
+    {
+      "holder": "npc_vivienne_redbat",
+      "retract": "K0537",
+      "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
+    },
+    {
+      "holder": "npc_vivienne_redbat",
+      "item": {
+        "belief": "Diante do rei e do Don, a Vivienne diz a verdade inteira. Que a tia a mandou à ala na madrugada do dia 3, com o nome da casa, e que a governanta não abriu. Que a tia a mandou de novo, sem o nome dela nem o da casa, para ir à cama dele e tirar dele o que desse. Que levou as três perguntas e a tia não respondeu. E que agora há pouco a tia mandou dizer ao rei que ela foi ver o primo porque quis: isso também é verdade, ela teria ido sozinha, mas não foi sozinha. O rei pergunta uma coisa só: se a tia a mandou matá-lo. Ela diz que não: mandou à cama. O rei diz que uma moça mandada à cama de um príncipe não é sangue, é a corte de sempre; que o que ela disse fica no gabinete; que ele fala com a consorte, a sós, no tempo dele, e que não haverá julgamento diante da corte sem sangue. E que a Vivienne não volta hoje aos aposentos da tia: onde ela fica, o Don decide, e o que acontecer com ela agora é dele.",
+        "about": [
+          "npc_vivienne_redbat",
+          "npc_rei_aldric",
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000153"
+      }
+    },
+    {
+      "holder": "npc_vivienne_redbat",
+      "retract": "K0591",
+      "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
+    },
+    {
+      "holder": "npc_vivienne_redbat",
+      "item": {
+        "belief": "No gabinete da Ala do Herdeiro, a sós, o Don oferece à Vivienne virar criada da ala, sob a Mila, ou ir para a ala dos Bluewolf; diz que ela está do lado dela e que para ficar do lado dele é preciso lealdade. Ela escolhe ser criada: a ala dos Bluewolf odeia o nome dela, ali é a porta dele; diz que nunca deu lealdade a ninguém porque só a usaram, e que ao príncipe dá. Ela tira a alça, desce a seda até a cintura, põe a mão dele na cintura dela e pede a primeira ordem.",
+        "about": [
+          "pc_don",
+          "npc_vivienne_redbat"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000169"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "retract": "K1851",
+      "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "No quarto do herdeiro, o Don adormece de uma vez, no meio da frase da Dora e a Voz do Mundo anuncia, ouvida pelo Don e pelas cinco mulheres do quarto, que o Festival da Colheita para a evolução do indivíduo Don Aurel Asura em Lorde Demônio vai começar; a Berta manda que ninguém saia nem fale do que ouviu; o Don fecha os olhos",
+        "about": [
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000462"
+      }
+    },
+    {
+      "holder": "npc_berta",
+      "retract": "K1852",
+      "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
+    },
+    {
+      "holder": "npc_berta",
+      "item": {
+        "belief": "No quarto do herdeiro, o Don adormece de uma vez, no meio da frase da Dora e a Voz do Mundo anuncia, ouvida pelo Don e pelas cinco mulheres do quarto, que o Festival da Colheita para a evolução do indivíduo Don Aurel Asura em Lorde Demônio vai começar; a Berta manda que ninguém saia nem fale do que ouviu; o Don fecha os olhos",
+        "about": [
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000462"
+      }
+    },
+    {
+      "holder": "npc_ingrid",
+      "retract": "K1853",
+      "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
+    },
+    {
+      "holder": "npc_ingrid",
+      "item": {
+        "belief": "No quarto do herdeiro, o Don adormece de uma vez, no meio da frase da Dora e a Voz do Mundo anuncia, ouvida pelo Don e pelas cinco mulheres do quarto, que o Festival da Colheita para a evolução do indivíduo Don Aurel Asura em Lorde Demônio vai começar; a Berta manda que ninguém saia nem fale do que ouviu; o Don fecha os olhos",
+        "about": [
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000462"
+      }
+    },
+    {
+      "holder": "npc_clara",
+      "retract": "K1854",
+      "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
+    },
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "No quarto do herdeiro, o Don adormece de uma vez, no meio da frase da Dora e a Voz do Mundo anuncia, ouvida pelo Don e pelas cinco mulheres do quarto, que o Festival da Colheita para a evolução do indivíduo Don Aurel Asura em Lorde Demônio vai começar; a Berta manda que ninguém saia nem fale do que ouviu; o Don fecha os olhos",
+        "about": [
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000462"
+      }
+    },
+    {
+      "holder": "npc_dora",
+      "retract": "K1855",
+      "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
+    },
+    {
+      "holder": "npc_dora",
+      "item": {
+        "belief": "No quarto do herdeiro, o Don adormece de uma vez, no meio da frase da Dora e a Voz do Mundo anuncia, ouvida pelo Don e pelas cinco mulheres do quarto, que o Festival da Colheita para a evolução do indivíduo Don Aurel Asura em Lorde Demônio vai começar; a Berta manda que ninguém saia nem fale do que ouviu; o Don fecha os olhos",
+        "about": [
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000462"
+      }
+    },
+    {
+      "holder": "npc_veldora",
+      "item": {
+        "belief": "Liberto, o Veldora fala com o Raphael só pelo laço da alma com o irmão; não ouve a voz dele por estar perto, como ouvia no Estômago",
+        "about": [
+          "npc_grande_sabio",
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 291,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 175,
+    "label": "K450 Primavera 22, 02:55"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K2035",
+      "K2036",
+      "K2037",
+      "K2038",
+      "K2039",
+      "K2040",
+      "K2041",
+      "K2042",
+      "K2043",
+      "K2044",
+      "K2045",
+      "K2046",
+      "K2047",
+      "K2048"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-22T07:29:24+00:00",
+  "seal": "05e1f73fd13b8cd6027fe79aafa9da28db90ca36d9cf70fb6122410f2dda8cec"
+}

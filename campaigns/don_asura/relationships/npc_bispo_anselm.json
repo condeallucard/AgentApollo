@@ -44,6 +44,11 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: depois da resposta da galeria, nada novo do herdeiro chegou a ele; escreve ao Templo"
+        },
+        {
+          "turn": "T000299",
+          "change": 0,
+          "why": "fica: espera ouvir o herdeiro acordado"
         }
       ]
     },

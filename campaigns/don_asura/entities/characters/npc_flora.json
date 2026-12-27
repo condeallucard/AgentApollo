@@ -51,7 +51,29 @@
     "guard": "nenhuma",
     "intimate": "Devagar para abrir e, aberta, sem freio: só se solta quando se vê olhada com fome, e aí guia as mãos dele sem pedir licença, monta e pede mais; descobriu com o Don o primeiro prazer da vida e, depois do primeiro, não consegue parar; quase não fala, e a voz falha e some quando chega perto; depois fica olhando para ele, e o que a fere é ser tratada como coisa de uma vez só ou como mulher velha",
     "fetish_kind": "elogio",
-    "desire_line": "Calada e direta: olha o Don sem pressa e não desvia; demora as mãos no serviço dele (a toalha, o cabelo, a camisa) e diz, grave e baixo, o que quer; acende quando o olhar dele fica nela com fome, e então não se cobre nem pede desculpa."
+    "desire_line": "Calada e direta: olha o Don sem pressa e não desvia; demora as mãos no serviço dele (a toalha, o cabelo, a camisa) e diz, grave e baixo, o que quer; acende quando o olhar dele fica nela com fome, e então não se cobre nem pede desculpa.",
+    "sheet": "curta",
+    "person": {
+      "quem": "Viúva de um mestre-de-banhos de Ars",
+      "voz": "Grave e baixa, poucas palavras"
+    },
+    "with_pc": {
+      "degrau": "quer",
+      "bate": [],
+      "pensa": "Calada e direta: olha o Don sem pressa e não desvia"
+    },
+    "sheet_day": 162021,
+    "migrated_from": {
+      "interesse_velho": "quer",
+      "leva": "P-11 D, 2026-12-27"
+    },
+    "body_scale": {
+      "quadril": "pequeno",
+      "seio": "muito_grande",
+      "cintura": "media",
+      "coxas": "grande"
+    },
+    "skin_mark": "sarda"
   },
   "stats": {
     "attributes": {

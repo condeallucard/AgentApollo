@@ -54,7 +54,29 @@
     "pc_interest": "nota",
     "temperament": "entrega",
     "guard": "nenhuma",
-    "desire_line": "Quer que o outro conduza e, quando ele conduz, esquece o ensaio: a fita do pulso sai, a respiração acelera, ela pede baixo e rápido que ele diga o que fazer e obedece sem o sorriso ensaiado; a sós com ele, oferece o corpo e espera a mão dele decidir."
+    "desire_line": "Quer que o outro conduza e, quando ele conduz, esquece o ensaio: a fita do pulso sai, a respiração acelera, ela pede baixo e rápido que ele diga o que fazer e obedece sem o sorriso ensaiado; a sós com ele, oferece o corpo e espera a mão dele decidir.",
+    "sheet": "curta",
+    "person": {
+      "quem": "Filha única do Grão-Chanceler Darius Purplebull, criada na corte para casar no topo",
+      "voz": "Doce e ensaiada, ri na hora certa"
+    },
+    "with_pc": {
+      "degrau": "nota",
+      "bate": [],
+      "pensa": "Quer que o outro conduza e, quando ele conduz, esquece o ensaio: a fita do pulso sai, a respiração acelera, ela pede baixo e rápido que ele diga o que fazer e o"
+    },
+    "sheet_day": 162021,
+    "migrated_from": {
+      "interesse_velho": "nota",
+      "leva": "P-11 D, 2026-12-27"
+    },
+    "body_scale": {
+      "quadril": "grande",
+      "seio": "pequeno",
+      "cintura": "media",
+      "coxas": "pequeno"
+    },
+    "skin_mark": "sarda"
   },
   "stats": {
     "attributes": {

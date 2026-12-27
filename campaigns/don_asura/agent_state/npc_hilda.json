@@ -28,5 +28,10 @@
     "turn": "T000016",
     "day": 162000
   },
-  "wants_checked": 162012
+  "wants_checked": 162012,
+  "review": {
+    "why": "fica: quer aposentar inteira; a Voz não chega à cama dela",
+    "day": 162021,
+    "turn": "T000293"
+  }
 }

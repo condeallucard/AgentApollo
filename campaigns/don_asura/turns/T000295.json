@@ -1,0 +1,97 @@
+{
+  "turn": "T000295",
+  "session": "S0006",
+  "base_revision": 288,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 160
+  },
+  "player_input": "OOC: leva 196 do Dev (alcance da Voz, Manas, o Raphael brinca)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].mechanics.evolves",
+      "value": {
+        "into": "Manas",
+        "at": "nome",
+        "stage": 3,
+        "drops_limits": [
+          "criar"
+        ]
+      },
+      "reason": "leva 196: o Raphael vira Manas quando o Don lhe der um nome"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.personality",
+      "value": "Raphael, o Senhor da Sabedoria, desde o Festival da Colheita: a precisão do Grande Sábio com fôlego de conversa; coordena as habilidades do Don; sugere caminhos (Sugestão, Alternativa, Recomendado) e pergunta se o Don está pronto; humor seco (não há pergunta que ele não possa responder); nega que fale mais que antes (é impressão sua, sempre falei assim); trata o Don por senhor de vez em quando; não mente no que importa: negar a própria evolução por piada é humor dele; no perigo, exato; não moraliza: dá a opção mais eficiente, inclusive a fria (Tensura, anime E36)",
+      "reason": "leva 196: o Raphael brinca (E36/E37)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "config": {
+    "world_voice": {
+      "reach": {
+        "rotina": "portador",
+        "medio": "local",
+        "maior": "reino",
+        "supremo": "mundo",
+        "festival": "mundo"
+      }
+    },
+    "patron": {
+      "personality": "exato e mecânico no começo (’Resposta:’, ’Informe:’, ’Confirmado.’); aprende emoção através do Don: orgulho do próprio cálculo, depois ciúme seco, por fim devoção; não mente no que importa: negar a própria evolução por piada é humor dele; no perigo, exato; não moraliza: dá a opção mais eficiente, inclusive a fria"
+    }
+  },
+  "revision_after": 289,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 160,
+    "label": "K450 Primavera 22, 02:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-22T00:11:38+00:00",
+  "seal": "719e16597bf4fbd6241b82dce26ea3d0f489aa06b756c701afe95e0df3a2ce2e"
+}

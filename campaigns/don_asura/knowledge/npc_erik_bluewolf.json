@@ -468,6 +468,10 @@
       "learned": {
         "day": 162012,
         "turn": "T000197"
+      },
+      "retracted": {
+        "turn": "T000297",
+        "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
       }
     },
     {
@@ -1081,6 +1085,25 @@
       "learned": {
         "day": 162021,
         "turn": "T000291"
+      }
+    },
+    {
+      "belief": "O Erik espera na ponta do banco da antecâmara da ala do rei, desde o meio da manhã, com a carta lacrada da casa Bluewolf no gibão, sem se anunciar",
+      "about": [
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "event": "E000334",
+      "id": "K2036",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000297"
       }
     }
   ]

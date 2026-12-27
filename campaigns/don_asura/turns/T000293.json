@@ -1,0 +1,381 @@
+{
+  "turn": "T000293",
+  "session": "S0006",
+  "base_revision": 286,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 150
+  },
+  "player_input": "pente fino da retomada: a Voz do fim do Festival (E000479)",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_anna.json",
+      "path": "review.why",
+      "value": "fica: ouviu a Voz na Ala da Rainha; quer o olhar dele, e Lorde Demônio não muda isso",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_beatriz.json",
+      "path": "review.why",
+      "value": "fica: ouviu a Voz no palacete; o convite dele segue aberto e ela vem quando quiser",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_berta.json",
+      "path": "review.why",
+      "value": "fica: viu ele acordar; quer ser mandada por ele",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_bispo_anselm.json",
+      "path": "review.why",
+      "value": "fica: segue proibindo o sermão até ouvir o herdeiro acordado; a Voz do fim confirma o que ele temia",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_bodo.json",
+      "path": "review.why",
+      "value": "fica: a Voz não mexe na lã nem na guarda",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_clara.json",
+      "path": "review.why",
+      "value": "fica: viu ele acordar à luz da vela; quer o olhar dele",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_cordelia_purplebull.json",
+      "path": "review.why",
+      "value": "fica: a ordem do pai e a vontade dela seguem; Lorde Demônio só pesa mais o casamento",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_darius_purplebull.json",
+      "path": "review.why",
+      "value": "fica: um herdeiro Lorde Demônio é rei mais forte para dever a ele; segue querendo a filha casada",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_dora.json",
+      "path": "review.why",
+      "value": "fica: o menino bonito acordou; esquenta o caldo",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_edda.json",
+      "path": "review.why",
+      "value": "fica: ouviu a Voz na copa; o medo dela é a copa, não o herdeiro",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_erik_bluewolf.json",
+      "path": "review.why",
+      "value": "fica: quer ser o cavaleiro do primo; o primo agora é Lorde Demônio, e ele quer mais ainda",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_flora.json",
+      "path": "review.why",
+      "value": "fica: quer ser desejada por ele de novo; a Voz não muda isso",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_gerd.json",
+      "path": "review.why",
+      "value": "fica: o único Rank S agora é Lorde Demônio; a filial quer os pedidos dele ainda mais, e as cartas às filiais chegam no dia 27",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_greta.json",
+      "path": "review.why",
+      "value": "fica: o recado dele abriu a porta; volta por conta própria quando quiser",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_gustav.json",
+      "path": "review.why",
+      "value": "fica: na estrada da Redbat com o corpo da mãe; a Voz do fim só confirma que a coroa não é dele",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_hans.json",
+      "path": "review.why",
+      "value": "fica: quer que a Redbat nunca saiba que ele falou",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "review.why",
+      "value": "fica: quer aposentar inteira; a Voz não chega à cama dela",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_ingrid.json",
+      "path": "review.why",
+      "value": "fica: estava encostada nele quando acordou; quer ser ela a decidir",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_konrad.json",
+      "path": "review.why",
+      "value": "fica: quer sair vivo das celas; um herdeiro Lorde Demônio o assusta mais",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_kurt.json",
+      "path": "review.why",
+      "value": "fica: quer sair vivo do gabinete e longe do Gustav",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_lena_bluewolf.json",
+      "path": "review.why",
+      "value": "fica: deixou as listas; quer ser a conselheira do primo",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_lorde_bruno.json",
+      "path": "review.why",
+      "value": "fica: levantou-se primeiro pelo herdeiro; a Voz do fim diz que ele escolheu o lado certo",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_lutz.json",
+      "path": "review.why",
+      "value": "fica: quer a parte dele e longe das celas",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_marta.json",
+      "path": "review.why",
+      "value": "fica: quer a estrada quando o braço sarar",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mila.json",
+      "path": "review.why",
+      "value": "fica: contou os três dias; segue com as chaves",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mira.json",
+      "path": "review.why",
+      "value": "fica: ouviu a Voz no pico; guarda a memória da Raça Dragão em silêncio",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_nessa.json",
+      "path": "review.why",
+      "value": "fica: quer ser vista por quem não desvia",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_nora.json",
+      "path": "review.why",
+      "value": "fica: quer o banho com ele, chamado por ela",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_padre_otto.json",
+      "path": "review.why",
+      "value": "fica: quer o altar do Portão Velho; a Voz dita Lorde Demônio deixa a Igreja mais nervosa com ele",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rainha_isolde.json",
+      "path": "review.why",
+      "value": "fica: o filho sem rival e agora Lorde Demônio; espera a lista da Lena e a resposta do Conrad",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "review.why",
+      "value": "fica: o filho acordou; guarda o Ulf e o ouro para a sentença",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_roland_bluewolf.json",
+      "path": "review.why",
+      "value": "fica: a carta dele está na gaveta da Mila; quer o sobrinho rei",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_solange.json",
+      "path": "review.why",
+      "value": "fica: o Príncipe Anunciado virou Lorde Demônio na boca do mundo; a noite com ele vale mais para o salão",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_tobi.json",
+      "path": "review.why",
+      "value": "fica: pão em casa e a mãe sem dívida",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "review.why",
+      "value": "fica: quer a cama dele; a Voz não a assusta",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "review.why",
+      "value": "fica: Raphael; o Relatório foi dado e a Pergunta do Veldora espera o Sim",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_ulf.json",
+      "path": "goals",
+      "value": {
+        "id": "G3",
+        "text": "Ser ouvido pelo herdeiro antes da sentença, e morrer de cabeça erguida se for para morrer",
+        "priority": 5,
+        "status": "active"
+      },
+      "reason": "pente fino: o Ulf espera a sentença nas celas"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_ulf.json",
+      "path": "review.why",
+      "value": "muda: nas celas, sem a senhora nem o Dirk; quer ser ouvido pelo herdeiro antes da sentença",
+      "reason": "pente fino"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162021,
+    "to_day": 162021,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_gerd age fora de cena — lance: avança o próprio plano: Que o único Rank S pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o Don e a neutralidade (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_nora age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: O Don no banho com ela de novo, e desta vez quem chama é ela (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_padre_otto age fora de cena — lance: avança o próprio plano: Não perder o altar do Portão Velho (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Gustav (npc_gustav), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gustav) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 25"
+    ],
+    "events": []
+  },
+  "revision_after": 287,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 150,
+    "label": "K450 Primavera 22, 02:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-21T02:03:07+00:00",
+  "seal": "fc477c9a10a72052d67ebd2e598d7948c24155d540a53db7d661eac8ed06a1cf"
+}

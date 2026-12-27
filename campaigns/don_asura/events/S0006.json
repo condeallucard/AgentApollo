@@ -1905,6 +1905,128 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No quarto da Ala do Herdeiro, o Don diz Sim ao Raphael pelo pensamento e diz que o Veldora faz a própria forma humana, sem vaso; o Raphael confirma e dissolve a Prisão Infinita; a Voz anuncia ao Don a libertação do Veldora e a evolução do Fator Dragão: Forma de Dragão e Percepção Universal",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 9,
+      "world_voice": {
+        "says": "A Prisão Infinita foi anulada. O indivíduo Veldora Tempest foi libertado. O Fator Dragão evoluiu. Forma de Dragão adquirida. Percepção Universal adquirida.",
+        "heard_by": [
+          "pc_don",
+          "npc_veldora"
+        ]
+      },
+      "reward_of": "E000479",
+      "reward": {
+        "category": "bencao_melhoria",
+        "rank": "S",
+        "item": "fator_dragao",
+        "uso_hoje": "a Forma de Dragão inteira e a Percepção Universal desde o despertar"
+      },
+      "id": "E000480",
+      "turn": "T000294",
+      "day": 162021,
+      "minute": 160,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "O Don diz olá a todos no quarto; logo depois um vendaval sai de dentro dele, apaga a vela da Clara, derruba a jarra e sacode as janelas, e para de uma vez; no escuro toma forma um homem de uns 2 m, moreno, de cabelo loiro desgrenhado e olhos dourados de fenda, que ri alto, diz que é o grande Veldora, chama o Don de irmão e dá olá a todos; a Mila fecha a gola e fica entre ele e a cama; a Clara se cobre com o xale atrás da coluna da cama; a Berta pergunta quem ele é; a guarda da Coroa bate e a Mila responde pela porta que Sua Alteza acordou e ninguém entra",
+      "witnesses": [
+        "npc_veldora",
+        "npc_grande_sabio",
+        "npc_mila",
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_veldora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 8,
+      "id": "E000481",
+      "turn": "T000294",
+      "day": 162021,
+      "minute": 160,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto da Ala do Herdeiro, de madrugada, o Don apresenta o Veldora às cinco como irmão de nome que mora na casa agora; diz ao Veldora que ele fica num quarto separado, pela privacidade dele, e que pode fazer o que quiser do mundo, ir ou ficar; o Veldora fica por enquanto e quer ver o mundo também; a Mila dá a ele o quarto de hóspedes do outro lado do corredor; a Dora lhe dá o caldo e ele bebe tudo",
+      "witnesses": [
+        "npc_veldora",
+        "npc_grande_sabio",
+        "npc_mila",
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_veldora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 7,
+      "id": "E000482",
+      "turn": "T000296",
+      "day": 162021,
+      "minute": 175,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Nos aposentos do rei, de madrugada, o herdeiro acorda o pai e apresenta o Veldora, o Dragão da Tempestade, Dragão Verdadeiro de outro mundo, irmão de nome dele, liberto do selo dentro do herdeiro no Festival; o rei aceita o Dragão como hóspede da Coroa sob a palavra do herdeiro: dentro de Ars, homem; o dragão, longe da cidade; e diz que o bispo Anselm proibiu o sermão até ouvir o herdeiro, e que a Igreja é do herdeiro e as casas, do rei",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_veldora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_veldora",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8,
+      "id": "E000483",
+      "turn": "T000296",
+      "day": 162021,
+      "minute": 175,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

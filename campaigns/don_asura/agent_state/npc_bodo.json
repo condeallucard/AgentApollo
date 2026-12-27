@@ -22,5 +22,10 @@
   "reflections": [],
   "wants_checked": 162017,
   "static_decisions": 1,
-  "last_appearance_turn": "T000274"
+  "last_appearance_turn": "T000274",
+  "review": {
+    "why": "fica: a Voz não mexe na lã nem na guarda",
+    "day": 162021,
+    "turn": "T000293"
+  }
 }

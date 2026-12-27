@@ -1,0 +1,1327 @@
+{
+  "turn": "T000298",
+  "session": "S0006",
+  "base_revision": 291,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 175
+  },
+  "player_input": "OOC: migração das fichas para a ficha da pessoa (P-11 leva D)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "mesa: a ficha velha vai à curta; o texto velho fica",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Filha da casa Velmar, vassala Bluewolf",
+        "voz": "Clara e risonha, fala rápido quando está nervosa"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "quer",
+        "bate": [],
+        "pensa": "Com ele, e só com ele, se mostra de propósito: o decote fundo, o xale que cai, a seda que gruda, a luz posta onde ele vai olhar, e fica parada para ser vista"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "quer",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.body_scale",
+      "value": {
+        "seio": "muito_grande",
+        "cintura": "fina",
+        "quadril": "grande",
+        "coxas": "medio"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.skin_mark",
+      "value": "sinal",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Viúva do velho Conde Whitestag, que lhe deixou a maior fortuna de Ars fora das grandes casas",
+        "voz": "Arrastada e divertida, de quem acha graça em tudo"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "quer",
+        "bate": [],
+        "pensa": "Pensa em sexo e deixa ver, sem baixar a voz: comenta, propõe, toca primeiro e acha graça"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "quer",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "grande",
+        "seio": "muito_grande",
+        "cintura": "media",
+        "coxas": "medio"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.skin_mark",
+      "value": "pinta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Governanta do castelo Bluewolf, no norte, há quinze anos",
+        "voz": "Seca e firme, sem uma palavra a mais"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "quer",
+        "bate": [],
+        "pensa": "Com ele, e só com ele, espera a ordem e a cumpre na hora, de olhos baixos e a gola aberta"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "quer",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "grande",
+        "seio": "muito_grande",
+        "cintura": "media",
+        "coxas": "medio"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cassandra_redbat.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cassandra_redbat.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Segunda consorte do Rei Aldric, filha da casa Redbat, mãe do Príncipe Gustav",
+        "voz": "Rouca e baixa, doce na superfície"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cassandra_redbat.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "nota",
+        "bate": [],
+        "pensa": "Gustav no trono, e o herdeiro morto ou desonrado antes da coroação de maioridade, no verão"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cassandra_redbat.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cassandra_redbat.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "nota",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cassandra_redbat.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "pequeno",
+        "seio": "medio",
+        "cintura": "media",
+        "coxas": "grande"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cassandra_redbat.json",
+      "path": "profile.skin_mark",
+      "value": "pinta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Copeira do palácio há dez anos, filha de um cocheiro de Ars",
+        "voz": "Um sussurro"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "quer",
+        "bate": [],
+        "pensa": "Com ele, e só com ele, não espera ser chamada: escolhe onde vai estar quando ele passar, leva o vinho da noite ao quarto dele de camisola fina, põe a vela onde"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "quer",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "pequeno",
+        "seio": "muito_grande",
+        "cintura": "fina",
+        "coxas": "pequeno"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Filha única do Grão-Chanceler Darius Purplebull, criada na corte para casar no topo",
+        "voz": "Doce e ensaiada, ri na hora certa"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "nota",
+        "bate": [],
+        "pensa": "Quer que o outro conduza e, quando ele conduz, esquece o ensaio: a fita do pulso sai, a respiração acelera, ela pede baixo e rápido que ele diga o que fazer e o"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "nota",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "grande",
+        "seio": "pequeno",
+        "cintura": "media",
+        "coxas": "pequeno"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "path": "profile.skin_mark",
+      "value": "sarda",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Cozinheira-chefe da ala leste há oito anos, viúva de um padeiro",
+        "voz": "Cheia e risonha, com 'meu menino bonito' que ela não diz para mais ninguém"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "quer",
+        "bate": [],
+        "pensa": "O desejo vem pelo cuidado: dá de comer ao menino bonito dela com a mão, limpa o canto da boca dele com o polegar, ajeita a gola, puxa a cabeça dele para o colo"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "quer",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "grande",
+        "seio": "muito_grande",
+        "coxas": "grande",
+        "cintura": "fina"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_edda.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_edda.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Criada da rouparia do palácio há quatro anos",
+        "voz": "Fina e rápida, sobe no fim da frase quando está com medo de ter falado"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_edda.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "nota",
+        "bate": [],
+        "pensa": "O corpo pede antes da cabeça e a boca fala antes dela: diz que o quer no meio do serviço e se arrepende no meio da frase, sem desdizer"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_edda.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_edda.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "nota",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_edda.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "grande",
+        "seio": "muito_grande",
+        "cintura": "fina",
+        "coxas": "medio"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Viúva de um mestre-de-banhos de Ars",
+        "voz": "Grave e baixa, poucas palavras"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "quer",
+        "bate": [],
+        "pensa": "Calada e direta: olha o Don sem pressa e não desvia"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "quer",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "pequeno",
+        "seio": "muito_grande",
+        "cintura": "media",
+        "coxas": "grande"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.skin_mark",
+      "value": "sarda",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Filha do cavaleiro Tomas, que tem uma casa na cidade e terras pequenas fora do muro",
+        "voz": "Clara e seca, sem rodeio"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "quer",
+        "bate": [],
+        "pensa": "Quando quer alguém, a mão cuida: ajeita a roupa, demora o toque, beija devagar e pede o carinho de volta"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "quer",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "pequeno",
+        "seio": "pequeno",
+        "cintura": "fina",
+        "coxas": "medio"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Criada da rouparia há vinte anos",
+        "voz": "Baixa e seca, sem pressa, como quem corrige uma dobra"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "nota",
+        "bate": [],
+        "pensa": "Aposentar com as duas mãos inteiras e uma cama que não seja do palácio"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "nota",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "pequeno",
+        "seio": "grande",
+        "cintura": "media",
+        "coxas": "grande"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Viúva há dois anos de um cavaleiro vassalo Bluewolf, Harl, vinte anos mais velho",
+        "voz": "Grave e lenta, um riso baixo no fim das frases"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "quer_muito",
+        "bate": [],
+        "pensa": "Com ele, e só com ele, não espera: vai até onde ele está, pega a mão dele e o leva"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "quer",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "grande",
+        "coxas": "grande",
+        "seio": "muito_grande",
+        "cintura": "fina"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.skin_mark",
+      "value": "pinta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_marta.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_marta.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Tropeira da caravana do mestre Konrad na subida do outono de K449",
+        "voz": "Rouca e direta, de quem grita com mula"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_marta.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "curiosa",
+        "bate": [],
+        "pensa": "Não se cobre por ninguém: troca a camisa no pátio da estalagem na frente da tropa e ri de quem olha"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_marta.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_marta.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "segura",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_marta.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "grande",
+        "seio": "grande",
+        "coxas": "muito_grande",
+        "cintura": "larga"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_marta.json",
+      "path": "profile.skin_mark",
+      "value": "sarda",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Filha de uma lavadeira do palácio",
+        "voz": "Baixa e clara, de quem nunca repete uma ordem"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "quer_muito",
+        "bate": [],
+        "pensa": "Com ele, e só com ele, obcecada e sem freio: toma a iniciativa sem esperar ordem nem convite"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "quer",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "grande",
+        "seio": "muito_grande",
+        "cintura": "fina",
+        "coxas": "pequeno"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.skin_mark",
+      "value": "pinta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mira.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mira.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Mira",
+        "voz": ""
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mira.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "quer",
+        "bate": [],
+        "pensa": ""
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mira.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mira.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "quer",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_nessa.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_nessa.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Criada da rouparia há seis anos",
+        "voz": "Macia e arrastada, como quem tem tempo"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_nessa.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "nota",
+        "bate": [],
+        "pensa": "Com ele, se mostra de propósito: o botão aberto, o pescoço que cora e não esconde, o corpo parado para ser visto"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_nessa.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_nessa.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "nota",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_nessa.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "grande",
+        "seio": "muito_grande",
+        "cintura": "media",
+        "coxas": "medio"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_nessa.json",
+      "path": "profile.skin_mark",
+      "value": "sarda",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_nora.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_nora.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Camareira-chefe da coroa, criada na aldeia de uma terra da coroa e no palácio há doze anos",
+        "voz": "Alta e calorosa, cheia de 'meu príncipe' e de risadas"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_nora.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "quer",
+        "bate": [],
+        "pensa": "O olhar dos outros a acende: tira a roupa sem pressa e sem se virar, se inclina de propósito para o decote se abrir, chama o Don para olhar e quer que outra vej"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_nora.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_nora.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "quer",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_nora.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "grande",
+        "seio": "grande",
+        "cintura": "larga",
+        "coxas": "medio"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_solange.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_solange.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Começou como cortesã aos dezessete e aos vinte e oito comprou o salão do antigo dono",
+        "voz": "Grave e lenta, um ronronar de sotaque do sul"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_solange.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "quer",
+        "bate": [],
+        "pensa": "Conduz: escolhe o pretexto, a sala e a hora, fecha a porta ela mesma, diz o que vai acontecer antes de acontecer e faz no ritmo dela"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_solange.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_solange.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "quer",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_solange.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "pequeno",
+        "seio": "grande",
+        "cintura": "fina",
+        "coxas": "muito_grande"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.sheet",
+      "value": "curta",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.person",
+      "value": {
+        "quem": "Sobrinha da consorte Cassandra e prima do Príncipe Gustav",
+        "voz": "Rouca e risonha, provocadora"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.with_pc",
+      "value": {
+        "degrau": "quer_muito",
+        "bate": [],
+        "pensa": "Provoca, mente e insiste até a porta da cama dele fechar, e então para de conduzir e se entrega: oferece o corpo, ri rouca e pede que ele mande, que ele segure"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.sheet_day",
+      "value": 162021,
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.migrated_from",
+      "value": {
+        "interesse_velho": "quer",
+        "leva": "P-11 D, 2026-12-27"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.body_scale",
+      "value": {
+        "quadril": "pequeno",
+        "seio": "pequeno",
+        "cintura": "fina",
+        "coxas": "muito_grande"
+      },
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.skin_mark",
+      "value": "sarda",
+      "reason": "a ficha curta da pessoa (rules/social.json#npc_sheet; P-11 leva D, o autor aprovou a migração mecânica)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "config": {
+    "npc_sheet": "nova"
+  },
+  "revision_after": 292,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 175,
+    "label": "K450 Primavera 22, 02:55"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-12-27T15:35:03+00:00",
+  "seal": "bfaa0d2891d1fea1553b150a41d7d910b5d2addb67edfc1f782befd6b25387b7"
+}

@@ -9,6 +9,21 @@
     "sex": "f",
     "build": "1,75 m, alta para mulher, corpo longo e forte de quem vive na pedra, ombros retos, costas largas, cintura marcada e quadris largos; seios exagerados, enormes mesmo para o porte dela, pesados e altos, que nenhum pano de viagem disfarça e que sobem devagar quando ela respira fundo para medir alguém",
     "desire_match": "SIM (excepcional)",
-    "pc_interest": "quer"
+    "pc_interest": "quer",
+    "sheet": "curta",
+    "person": {
+      "quem": "Mira",
+      "voz": ""
+    },
+    "with_pc": {
+      "degrau": "quer",
+      "bate": [],
+      "pensa": ""
+    },
+    "sheet_day": 162021,
+    "migrated_from": {
+      "interesse_velho": "quer",
+      "leva": "P-11 D, 2026-12-27"
+    }
   }
 }

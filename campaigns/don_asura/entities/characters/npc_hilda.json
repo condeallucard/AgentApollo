@@ -48,7 +48,28 @@
     "pc_interest": "nota",
     "temperament": "fetiche",
     "guard": "nenhuma",
-    "fetish": "que a peguem pelo nó do avental, por trás, sem uma palavra, com o linho ainda no braço"
+    "fetish": "que a peguem pelo nó do avental, por trás, sem uma palavra, com o linho ainda no braço",
+    "sheet": "curta",
+    "person": {
+      "quem": "Criada da rouparia há vinte anos",
+      "voz": "Baixa e seca, sem pressa, como quem corrige uma dobra"
+    },
+    "with_pc": {
+      "degrau": "nota",
+      "bate": [],
+      "pensa": "Aposentar com as duas mãos inteiras e uma cama que não seja do palácio"
+    },
+    "sheet_day": 162021,
+    "migrated_from": {
+      "interesse_velho": "nota",
+      "leva": "P-11 D, 2026-12-27"
+    },
+    "body_scale": {
+      "quadril": "pequeno",
+      "seio": "grande",
+      "cintura": "media",
+      "coxas": "grande"
+    }
   },
   "stats": {
     "attributes": {

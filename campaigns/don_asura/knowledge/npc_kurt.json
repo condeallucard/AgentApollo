@@ -20,6 +20,10 @@
       "learned": {
         "day": 162009,
         "turn": "T000151"
+      },
+      "retracted": {
+        "turn": "T000297",
+        "reason": "retcon:leva 199, a voz do Raphael só o Don ouve (GIFT_VOICE_LEAK)"
       }
     },
     {
@@ -130,6 +134,26 @@
       "learned": {
         "day": 162021,
         "turn": "T000291"
+      }
+    },
+    {
+      "belief": "No gabinete, de joelhos diante do rei, o criado Kurt diz ao herdeiro que o próprio Príncipe Gustav o mandou hoje de manhã, antes do sino do conselho, com a carroça à capela do Portão Velho buscar o padre Otto e levá-lo ao mosteiro de Hald até a pergunta do rei passar; que o padre não procurou o Gustav; e que se escondeu na cocheira com medo do Gustav.",
+      "about": [
+        "pc_don",
+        "npc_kurt"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "event": "E000241",
+      "id": "K2038",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000297"
       }
     }
   ]

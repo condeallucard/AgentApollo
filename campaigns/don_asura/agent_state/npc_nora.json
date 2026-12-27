@@ -37,5 +37,10 @@
   "last_appearance_turn": "T000191",
   "next_initiative": {
     "day": 162013
+  },
+  "review": {
+    "why": "fica: quer o banho com ele, chamado por ela",
+    "day": 162021,
+    "turn": "T000293"
   }
 }

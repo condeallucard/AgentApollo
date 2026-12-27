@@ -48,7 +48,29 @@
     "pc_interest": "segura",
     "temperament": "exibicionista",
     "guard": "nenhuma",
-    "desire_line": "Não se cobre por ninguém: troca a camisa no pátio da estalagem na frente da tropa e ri de quem olha; com o braço na tipoia, deixa a camisa aberta até o meio do peito e não fecha, nem diante de casa grande"
+    "desire_line": "Não se cobre por ninguém: troca a camisa no pátio da estalagem na frente da tropa e ri de quem olha; com o braço na tipoia, deixa a camisa aberta até o meio do peito e não fecha, nem diante de casa grande",
+    "sheet": "curta",
+    "person": {
+      "quem": "Tropeira da caravana do mestre Konrad na subida do outono de K449",
+      "voz": "Rouca e direta, de quem grita com mula"
+    },
+    "with_pc": {
+      "degrau": "curiosa",
+      "bate": [],
+      "pensa": "Não se cobre por ninguém: troca a camisa no pátio da estalagem na frente da tropa e ri de quem olha"
+    },
+    "sheet_day": 162021,
+    "migrated_from": {
+      "interesse_velho": "segura",
+      "leva": "P-11 D, 2026-12-27"
+    },
+    "body_scale": {
+      "quadril": "grande",
+      "seio": "grande",
+      "coxas": "muito_grande",
+      "cintura": "larga"
+    },
+    "skin_mark": "sarda"
   },
   "stats": {
     "attributes": {

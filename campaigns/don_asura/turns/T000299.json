@@ -1,0 +1,243 @@
+{
+  "turn": "T000299",
+  "session": "S0006",
+  "base_revision": 292,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 175
+  },
+  "player_input": "/sair: revisão do fechamento da sessão S0006",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_grande_sabio.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 5,
+      "reason": "revisão do fechamento: sobe: falhou milhares de vezes no sono para virar Raphael pelo dono, e agora o chama de senhor"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_grande_sabio.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000299",
+        "change": 1,
+        "why": "sobe: falhou milhares de vezes no sono para virar Raphael pelo dono, e agora o chama de senhor",
+        "from": 4,
+        "to": 5
+      },
+      "reason": "revisão do fechamento da S0006"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 3,
+      "reason": "revisão do fechamento: sobe: três dias de vela na cabeceira dele; ele acordou e ela foi a que disse o nome dele"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000299",
+        "change": 1,
+        "why": "sobe: três dias de vela na cabeceira dele; ele acordou e ela foi a que disse o nome dele",
+        "from": 2,
+        "to": 3
+      },
+      "reason": "revisão do fechamento da S0006"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_dora.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 3,
+      "reason": "revisão do fechamento: sobe: três dias de caldo na cabeceira; o menino bonito acordou e disse olá a ela entre as cinco"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_dora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000299",
+        "change": 1,
+        "why": "sobe: três dias de caldo na cabeceira; o menino bonito acordou e disse olá a ela entre as cinco",
+        "from": 2,
+        "to": 3
+      },
+      "reason": "revisão do fechamento da S0006"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000299",
+        "change": 0,
+        "why": "fica: uma cena só, o convite segue aberto"
+      },
+      "reason": "revisão do fechamento da S0006"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000299",
+        "change": 0,
+        "why": "fica: o recado dele abriu a porta; ainda não voltou"
+      },
+      "reason": "revisão do fechamento da S0006"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_bispo_anselm.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000299",
+        "change": 0,
+        "why": "fica: espera ouvir o herdeiro acordado"
+      },
+      "reason": "revisão do fechamento da S0006"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mira.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000299",
+        "change": 0,
+        "why": "fica: no pico, longe de tudo"
+      },
+      "reason": "revisão do fechamento da S0006"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_veldora.json",
+      "path": "reflections",
+      "value": {
+        "day": 162021,
+        "text": "Trezentos anos ninguém me disse que eu podia fazer o que quisesse. O irmão disse no primeiro minuto. Eu, o grande Veldora, fico, e ninguém vai me ver fugir disso.",
+        "from_knowledge": [
+          "K2023"
+        ]
+      },
+      "reason": "reflexão do fechamento da S0006"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_mila.json",
+      "path": "reflections",
+      "value": {
+        "day": 162021,
+        "text": "Um homem novo na ala e a porta dele do outro lado do corredor. Ele disse privacidade olhando para mim. A casa continua minha.",
+        "from_knowledge": [
+          "K2025"
+        ]
+      },
+      "reason": "reflexão do fechamento da S0006"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "reflections",
+      "value": {
+        "day": 162021,
+        "text": "O filho acordou mais forte que o trono e trouxe o dragão a mim antes de qualquer um. Enquanto ele vier primeiro a mim, a coroa ainda serve a ele.",
+        "from_knowledge": [
+          "K2031"
+        ]
+      },
+      "reason": "reflexão do fechamento da S0006"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "reflections",
+      "value": {
+        "day": 162021,
+        "text": "O dono me deu uma ordem de três palavras e eu a cumpri em três dias. Ele ainda não me deu um nome.",
+        "from_knowledge": [
+          "K2024"
+        ]
+      },
+      "reason": "reflexão do fechamento da S0006"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162021,
+    "to_day": 162021,
+    "report": [],
+    "pending": [
+      "⏰ Companhias de Comércio de Asura (fac_companhias_asura): relógio cheio sem sucessor, a facção parou. O World dá o próximo passo pela agenda dela (um relógio novo com cadence_days e on_complete em world/political_map powers[fac_companhias_asura].clock) ou grava no relógio cheio successor com o porquê de ela parar",
+      "Iniciativa vencida: npc_gerd age fora de cena — lance: avança o próprio plano: Que o único Rank S pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o Don e a neutralidade (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_nora age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: O Don no banho com ela de novo, e desta vez quem chama é ela (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_roland_bluewolf age fora de cena — lance: descobre o que não viu: E000424 «No pátio das paradas, debaixo da chuva fina, com as casas na galeria e a guarda Bluewolf inteira em …» (motivo: E000424); grave como ele soube — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada, avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 12"
+    ],
+    "events": []
+  },
+  "revision_after": 293,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 175,
+    "label": "K450 Primavera 22, 02:55"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-12-27T21:41:40+00:00",
+  "seal": "314efe7eb3e9f0d9767eef794ed1ba9c09e71c162b0e855a9fcdafdd7fd8d4d0"
+}
