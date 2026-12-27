@@ -143,12 +143,13 @@ def common_warnings(c: Campaign, cid: str, ch: dict) -> list[str]:
     share, need = float(spec.get("common_share") or 0), int(spec.get("min_sheets") or 0)
     total, fam, img = table_counts(c, cid)
     marks = _marks(ch)
-    if not share or not marks or total < max(need, 1):
+    if not share or not marks or total < max(need, 1) or ch.get("canon_ref"):
         return []
     out = []
     text = R.fold(" ".join(marks) + " " + str((ch.get("profile") or {}).get("body") or ""))
+    rolled = R.fold(str((ch.get("profile") or {}).get("skin_mark") or "")).split(" ")[0]  # a que o dado deu não conta
     for i in spec.get("images") or []:
-        if i in text and img[i] / total > share:
+        if i in text and img[i] / total > share and not (rolled and i.startswith(rolled[:5])):
             out.append(f"«{i}» já está em {img[i]} de {total} fichas com marcas")
     fams = [mark_families(c, m) for m in marks]
     if all(fams) and all(fam[k] / total > share for f in fams for k in f):

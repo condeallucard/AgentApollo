@@ -114,7 +114,18 @@ def canon_mind(u: Universe, cid: str, year: int | None = None) -> str | None:
                                           ("reage_ao_pc", "reage ao PC:"), ("fraqueza", "fraqueza:")) if lore.get(f)]
     if lore and not rec.get("appearance"):
         parts += [f"{k} {rec[f]}" for f, k in (("idade", "idade"), ("altura", "altura"), ("posto", "posto")) if rec.get(f)]
+    person = rec.get("pessoa") or {}  # a voz pesquisada da obra (P-11): bordão, jeito, como trata cada um
+    parts += [f"{k} {person[f]}" for f, k in (("voz", "voz:"), ("tiques", "tiques:"), ("trata", "trata:"), ("quer", "quer:"),
+                                              ("teme", "teme:"), ("gosto", "gosto:"), ("ama_na_obra", "ama na obra:"),
+                                              ("muda", "muda:"), ("trecho", "fala:")) if person.get(f)]
+    if person.get("marcas_da_obra"):  # a canônica leva só as marcas da obra (o autor, 2026-12-27)
+        parts.append("marcas (só as da obra, nenhuma inventada): " + "; ".join(person["marcas_da_obra"]))
     return " · ".join(parts) or None
+
+
+def canon_body(u: Universe, cid: str) -> dict:
+    """O corpo adulto do card (pessoa.corpo_adulto), em graus da escala do corpo; o jogo só o usa na ficha adulta."""
+    return dict(((u.canon_get(cid) or {}).get("pessoa") or {}).get("corpo_adulto") or {})
 
 
 ERA_BACKFILL_YEARS = 2  # antes da primeira era, até 2 anos: a era seguinte com a idade recuada; mais longe, sem era

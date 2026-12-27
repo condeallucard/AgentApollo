@@ -114,6 +114,8 @@ def body_missing(c: Campaign, ch: dict) -> str:
 
 
 def marks_ok(ch: dict) -> bool:
+    if ch.get("canon_ref"):
+        return True  # a canônica leva só as marcas da obra, quantas forem (o autor, 2026-12-27)
     marks = (ch.get("profile") or {}).get("marks")
     return isinstance(marks, list) and len([m for m in marks if isinstance(m, str) and m.strip()]) >= 2
 

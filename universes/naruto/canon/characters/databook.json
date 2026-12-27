@@ -1005,7 +1005,20 @@
       "source": [
         "DB4"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "pessoa": {
+        "voz": "termina frases com っす (-ssu), de menino, moleca; fala de si na 3ª pessoa no bordão; alegre, despreocupada, boca grande, imprudente, entediada fácil",
+        "tiques": "acha que vai levar bronca quando chamam; pula na tempestade de areia porque é divertido",
+        "trata": "quer fazer amigos e brincar até com os rivais do exame",
+        "quer": "amigos, diversão, a paz que o Shibuki ensina",
+        "muda": "a obra não dá arco",
+        "trecho": "«No dicionário da Fū não existe a palavra derrota!»",
+        "marcas_da_obra": [
+          "pele morena, olhos laranja",
+          "presilha laranja no cabelo verde-menta"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/F%C5%AB (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+      }
     },
     {
       "id": "char_gaara",
@@ -1464,6 +1477,21 @@
         "retrato": "controle de chakra perfeito, futura médica de nível Tsunade. Inteligência subestimada por todos, inclusive por ela.",
         "source": "N-NPC §O TIME 7 E A GERAÇÃO NOVA",
         "confidence": "project"
+      },
+      "pessoa": {
+        "voz": "「しゃーんなろー!」 (shannarō) marca a Inner Sakura (内なるサクラ) na Parte I; a Inner some no começo da Parte II, porque ela passa a dizer o que sente; o grito vira dela, em luta; educada com autoridade e explosiva com o Naruto (bate quando ele é imaturo); herda da Tsunade a vontade inflexível e o ódio a perder",
+        "tiques": "lado safado escondido enquanto repreende o dos outros; esconde a verdade que acha dolorosa demais",
+        "trata": "o Naruto: amigo mais próximo, modelo, irrita e preocupa; a Ino: rival e amiga; a Tsunade: mestra que idolatra; ameaça quem chama o Naruto de fraco",
+        "quer": "alcançar Naruto e Sasuke; revanche com a Ino",
+        "muda": "da menina insegura com a testa que guardava tudo na Inner para quem diz o que pensa e se arrisca na frente, pelos três anos com a Tsunade",
+        "trecho": "«Agora é a minha vez de ir na frente.»",
+        "gosto": "o competente e frio (o Sasuke), depois a determinação (o Naruto)",
+        "ama_na_obra": "o Sasuke (história dela; não pesa na escada pelo PC, decisão do autor de 2026-12-27)",
+        "marcas_da_obra": [
+          "testa larga (a 'Testuda' da Academia)",
+          "o Selo da Força de Cem em losango na testa, só a partir da guerra"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Sakura_Haruno (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
       }
     },
     {
@@ -1967,7 +1995,21 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "pessoa": {
+        "voz": "frase favorita 自信 (jishin, 'autoconfiança'); usa honoríficos sempre; baixa, educada, tímida; emudece perto do Naruto",
+        "tiques": "foge do confronto por medo de ofender; com o tempo, encara mesmo perdendo (o nindō do Naruto)",
+        "trata": "o Naruto é a motivação; o pai a julgou um caso perdido; o Time 8 a valoriza",
+        "quer": "ser digna do Naruto e do pai; revanche com o Neji, luta com o pai",
+        "muda": "da menina que o pai fez perder a fé em si para quem enfrenta o Pain sabendo que perde; depois do amor correspondido, mais segura e expressiva (ri aberto)",
+        "trecho": "«Eu nunca volto atrás na minha palavra… esse é o meu nindō.»",
+        "gosto": "a gentileza e o nunca desistir (o Naruto)",
+        "ama_na_obra": "o Naruto (história dela; não pesa na escada pelo PC, decisão do autor de 2026-12-27)",
+        "marcas_da_obra": [
+          "o Byakugan: olhos brancos sem pupila nem traço"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Hinata_Hy%C5%ABga (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+      }
     },
     {
       "id": "char_hyuuga_hizashi",
@@ -2835,7 +2877,22 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "pessoa": {
+        "voz": "frase favorita 女の一念、岩をも徹す (o desejo de uma mulher atravessa a rocha); oscila: dura, violenta e crítica, ou muito sedutora; fria na frente dos outros",
+        "tiques": "sente atração pela qualidade do chakra (o do Sasuke a deslumbrava, o do Naruto a acalma, o do Suigetsu dá nojo); guardava a camisa suada do Sasuke; finge loucura presa para enganar os guardas; ajusta os óculos",
+        "trata": "o Suigetsu apanha sempre que zomba; ao Sasuke nega o que sente em público e propõe ficar a sós; perdoa o Sasuke quase na hora",
+        "quer": "ver o Sasuke sorrir para ela com carinho, uma vez",
+        "muda": "da fanática que o defende de tudo para quem diz não se importar depois da facada, e depois para a que fica contente por ele estar feliz; o gênio amansa",
+        "trecho": "«Eu só queria… ver aquele rosto mais uma vez…»",
+        "gosto": "a qualidade do chakra (quente e claro acalma, escuro dá medo) e o cheiro (guardava a camisa suada do Sasuke)",
+        "ama_na_obra": "o Sasuke (história dela; não pesa na escada pelo PC, decisão do autor de 2026-12-27)",
+        "marcas_da_obra": [
+          "olhos carmesim",
+          "marcas de mordida no peito, no pescoço e nos braços, de quem a morde para se curar, escondidas pela roupa"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Karin (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+      }
     },
     {
       "id": "char_katou_dan",
@@ -3122,6 +3179,27 @@
         "retrato": "papel, calma absoluta, luto permanente.",
         "source": "N-NPC §AKATSUKI",
         "confidence": "project"
+      },
+      "pessoa": {
+        "voz": "palavra favorita 秩序 (chitsujo, 'ordem'); séria, calma, estoica; não fala nas reuniões da Akatsuki",
+        "tiques": "origami; a flor de papel no coque desde criança; piercing no lábio",
+        "trata": "lê as emoções do Pain sem ele mostrar; lealdade sem pergunta; ao Jiraiya, mágoa ('você não sabe o que nos aconteceu')",
+        "quer": "a segurança dos dela acima da própria; depois, proteger o Naruto",
+        "muda": "da menina alegre que amava o Yahiko para a 'Anjo de Deus' fria, pelo trauma; e de volta à esperança pelo Naruto, depois da morte do Nagato",
+        "trecho": "«O Nagato acreditou em você, então eu acredito também.»",
+        "gosto": "quem carrega o sonho de paz (o Yahiko, depois o Naruto)",
+        "ama_na_obra": "o Yahiko, morto (história dela; não pesa na escada pelo PC, decisão do autor de 2026-12-27)",
+        "corpo_adulto": {
+          "seio": "medio",
+          "quadril": "medio",
+          "cintura": "fina"
+        },
+        "marcas_da_obra": [
+          "olhos cinza com sombra lavanda",
+          "piercing labret branco abaixo do lábio",
+          "unhas laranja, flor de papel no coque"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Konan (pesquisa da P-11, 2026-12-27); corpo: leitura do desenho, aceita pelo autor (27/12, \"grava\") ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
       }
     },
     {
@@ -3202,7 +3280,24 @@
       "source": [
         "DB4"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "pessoa": {
+        "voz": "não tem; fala de rua, informal (じゃねェ, janē, nas falas em japonês); calma e tranquila, audaciosa, sarcástica, confiante até a arrogância",
+        "tiques": "zomba da dor nas costas do avô dizendo que é hora de alguém mais novo; finge maturidade e esconde a empolgação",
+        "trata": "o Ōnoki com deboche e lealdade; chama o Naruto de 'pau-mandado' achando que era mensageiro; briga com o Akatsuchi e o vinga",
+        "quer": "Iwa mais forte que Konoha e Kumo",
+        "muda": "como Kage, mais séria e dura com o fracasso, sem perder o lado moleque",
+        "trecho": "«…não é matar dois coelhos com uma cajadada!?» (ao Ōnoki)",
+        "corpo_adulto": {
+          "seio": "medio",
+          "quadril": "medio",
+          "cintura": "fina"
+        },
+        "marcas_da_obra": [
+          "olhos rosados, cílios que sobem nos cantos"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Kurotsuchi (pesquisa da P-11, 2026-12-27); corpo: leitura do desenho, aceita pelo autor (27/12, \"grava\") ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+      }
     },
     {
       "id": "char_kurozuka",
@@ -3441,7 +3536,27 @@
       "source": [
         "DB1"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "pessoa": {
+        "voz": "não tem; a marca é a entrada teatral e a frase de ameaça; moleca, brincalhona, rude, impaciente; dá a má notícia sem açúcar",
+        "tiques": "dango e doce em todo tempo livre (quase matou o Naruto por comer o dela); lambe os lábios e o sangue na ameaça; estuda o terreno antes da missão; pesadelo e suor frio do Selo Amaldiçoado",
+        "trata": "assusta o Naruto quando o ouve falar mal dela; com quem sofre (Isaribi), encoraja; o Orochimaru, ódio e dever",
+        "quer": "ser ela a acabar com o Orochimaru, mesmo morrendo",
+        "teme": "o selo e o que ele faz",
+        "muda": "de aluna que idolatrava o Orochimaru para quem o caça, pela marca e pelo abandono; alívio ao saber que saiu por conta própria",
+        "trecho": "«Gente durona como você costuma deixar o sangue nesta floresta.» (ao Naruto)",
+        "corpo_adulto": {
+          "seio": "grande",
+          "quadril": "grande",
+          "cintura": "media"
+        },
+        "marcas_da_obra": [
+          "olhos castanho-claros sem pupila",
+          "o Selo Amaldiçoado do Céu, três tomoe na base do pescoço, à esquerda",
+          "pingente em forma de presa de cobra"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Anko_Mitarashi (pesquisa da P-11, 2026-12-27); corpo: leitura do desenho, aceita pelo autor (27/12, \"grava\") ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+      }
     },
     {
       "id": "char_mitokado_homura",
@@ -3840,7 +3955,23 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "pessoa": {
+        "voz": "frase favorita 猫に九生あり (neko ni kyūshō ari, gato tem nove vidas); orgulhosa, firme, decidida; jura pelo próprio nome",
+        "tiques": "toca shamisen; prende Akatsuki com ela num prédio e explode tudo",
+        "trata": "admirada pelos colegas; o B a admirava",
+        "muda": "ganhou confiança pelo trabalho duro",
+        "trecho": "«Juro pelo meu nome, Yugito Nii de Kumogakure, que vou matar vocês!»",
+        "corpo_adulto": {
+          "seio": "medio",
+          "quadril": "medio",
+          "cintura": "fina"
+        },
+        "marcas_da_obra": [
+          "olhos escuros, batom vermelho"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Yugito_Nii (pesquisa da P-11, 2026-12-27); corpo: leitura do desenho, aceita pelo autor (27/12, \"grava\") ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+      }
     },
     {
       "id": "char_nishi",
@@ -4306,7 +4437,24 @@
       "source": [
         "DB4"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "pessoa": {
+        "voz": "クール (kūru, 'cool') é a palavra que ela MAIS diz na vida (a Benihisago a mostra na lâmina como a 'alma da palavra' dela); usa como veredito seco no fim da frase: o que presta é 'cool', o que não presta é 'não cool'; madura, calma, quase muda: só fala quando precisa; contraste com o irmão Atsui ('quente') e com Karui e Omoi, barulhentos",
+        "tiques": "autocontrole: segurou o 'cool' a luta inteira contra Kinkaku e Ginkaku, onde o irmão e o Darui falharam; não revida a provocação (o Omoi e os ombros); expressão distante",
+        "trata": "manda no time com uma frase ('não arrumem confusão'); recusa o Naruto por ser desconhecido, sem grosseria",
+        "quer": "cumprir a missão do Raikage, que confia nela por inteiro",
+        "muda": "a obra não dá arco; o que se move nela é a quebra rara da calma",
+        "trecho": "«…Não é cool.» (cap. 527, a Kinkaku e Ginkaku)",
+        "corpo_adulto": {
+          "seio": "muito_grande",
+          "quadril": "grande",
+          "cintura": "fina"
+        },
+        "marcas_da_obra": [
+          "olhos azuis; nenhuma marca na obra"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Samui (pesquisa da P-11, 2026-12-27); corpo: https://naruto.fandom.com/wiki/Samui (Appearance e Part II): figura curvilínea e busto farto; a dor nos ombros que o Omoi atribui aos seios grandes (o comentário é do Omoi, não do Killer B, como eu tinha dito) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+      }
     },
     {
       "id": "char_sarutobi_asuma",
@@ -4941,7 +5089,25 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "pessoa": {
+        "voz": "frase favorita 花鳥風月 (kachō fūgetsu, a beleza da natureza); piada recorrente: o grito de susto exagerado quando gritam com ela; gentil e calma, prática; a voz da razão; se exalta comicamente com cada decisão irracional da Tsunade",
+        "tiques": "cobra o papelório, carrega a Tonton, prende o cabelo para trabalhar; bêbada, confessa insegurança com o corpo e medo de passar da idade de casar",
+        "trata": "a Tsunade é a vida dela, e mesmo assim a contraria e até a denuncia ao Conselho quando acha certo; vira feroz e implacável se alguém insulta a Tsunade; com paciente, firme ('ainda não está curado')",
+        "quer": "cuidar da Tsunade; casar (no anime)",
+        "muda": "sem arco grande; a moral dela é o piso (contra o acordo com Orochimaru)",
+        "trecho": "«Pode parecer curado, mas NÃO está curado!» (ao Naruto)",
+        "gosto": "quer casar; insegura com o corpo e com a idade",
+        "corpo_adulto": {
+          "seio": "medio",
+          "quadril": "medio",
+          "cintura": "media"
+        },
+        "marcas_da_obra": [
+          "olhos ônix; nenhuma marca na obra"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Shizune (pesquisa da P-11, 2026-12-27); corpo: leitura do desenho, aceita pelo autor (27/12, \"grava\") ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+      }
     },
     {
       "id": "char_taiseki",
@@ -5090,7 +5256,27 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "pessoa": {
+        "voz": "frases favoritas 夕焼けに鎌をとげ ('afie a foice ao pôr do sol') e 一望千里; prudente, estoica, direta, fala o que pensa; na Parte I, desdenhosa com veia cruel",
+        "tiques": "com o Shikamaru, a dureza amolece; nega o encontro; cobra que ele leve o serviço a sério",
+        "trata": "irmã mais velha que quer que os irmãos confiem nela; o Shikamaru é o alvo da provocação ('homens são estranhos')",
+        "quer": "que os irmãos a procurem para conselho; revanche com o Shikamaru",
+        "teme": "o Gaara (na Parte I)",
+        "muda": "do medo do Gaara e do desdém pela vida alheia para a diplomata da paz entre as vilas, depois da reforma do Gaara pelo Naruto",
+        "trecho": "«Fragilidade inesperada… homens são estranhos…» (ao Shikamaru)",
+        "gosto": "o preguiçoso que é mais esperto que ela (o Shikamaru)",
+        "ama_na_obra": "o Shikamaru, nascendo (história dela; não pesa na escada pelo PC, decisão do autor de 2026-12-27)",
+        "corpo_adulto": {
+          "seio": "medio",
+          "quadril": "medio",
+          "cintura": "fina"
+        },
+        "marcas_da_obra": [
+          "olhos verdes; nenhuma marca na obra"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Temari (pesquisa da P-11, 2026-12-27); corpo: leitura do desenho, aceita pelo autor (27/12, \"grava\") ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+      }
     },
     {
       "id": "char_tenten",
@@ -5183,7 +5369,20 @@
         "DB3",
         "DB4"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "pessoa": {
+        "voz": "frase favorita 百発百中 (hyappatsu hyakuchū, cem tiros, cem acertos); curiosa, observadora, opinativa sobre mulheres na luta; feroz às vezes, gentil com amigo em baixa",
+        "tiques": "exasperada com Guy e Lee; preguiçosa para viagem longa e treino cansada; coleciona arma do mundo inteiro (abre loja); acredita em fantasma",
+        "trata": "defende que menina luta tão bem quanto menino (ao Neji); não suporta gente fraca e indecisa",
+        "quer": "ser lendária como a Tsunade; revanche com a Temari, lutar com a Sakura",
+        "muda": "a obra não dá arco",
+        "trecho": "«Não suporto gente fraca e indecisa!»",
+        "gosto": "não suporta fraco e indeciso",
+        "marcas_da_obra": [
+          "olhos cinza; nenhuma marca na obra"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Tenten (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+      }
     },
     {
       "id": "char_teuchi",
@@ -5355,6 +5554,26 @@
         "reage_ao_pc": "direta, ríspida, e protetora de um jeito que ela disfarça mal. Confia em quem prova, não em quem promete. Aprova coisas absurdas se o PC assumir o risco na frente dela — e cobra se der errado.",
         "source": "N-NPC §KONOHA — O COMANDO",
         "confidence": "project"
+      },
+      "pessoa": {
+        "voz": "frase favorita 一攫千金 (ikkaku senkin, 'uma tacada, mil moedas'); apelido que os outros lhe dão: 伝説のカモ (densetsu no kamo, a Lendária Otária); direta, ríspida, de pavio curto; temida por bater (no Naruto pela imaturidade, no Jiraiya pela safadeza)",
+        "tiques": "bebe sem parar, cochila no serviço, empurra o trabalho; aposta mal e, quando ganha seguido, toma como mau agouro e se prepara para o pior; às vezes aposta no que NÃO quer para o azar impedir",
+        "trata": "o Naruto é o único que pode chamá-la de 'vovó' (ばあちゃん), por saber que é carinho; Jiraiya: amizade funda, nunca correspondeu o romance; Orochimaru: desconfiança eterna; Sakura: discípula pela qual se reconhece; defende a fé nos jovens e se irrita com quem não a tem",
+        "quer": "estar com os que perdeu (Nawaki, Dan); proteger a vila que eles amavam",
+        "teme": "sangue (hemofobia) depois das mortes; perder mais alguém",
+        "muda": "de cínica que acha Hokage 'trabalho de tolo' e abandonou a vila para quem volta a apostar nos sonhos, pelo Naruto (o Rasengan e o sonho de Dan e Nawaki vivo nele); vence o medo de sangue no mesmo passo",
+        "trecho": "«Uma última vez… eu aposto em você.» (ao Naruto)",
+        "gosto": "quem tem um sonho e o carrega até o fim (o Dan, o Nawaki, o Naruto)",
+        "ama_na_obra": "o Dan, morto; nunca correspondeu o Jiraiya (história dela; não pesa na escada pelo PC, decisão do autor de 2026-12-27)",
+        "corpo_adulto": {
+          "seio": "muito_grande",
+          "quadril": "grande",
+          "cintura": "fina"
+        },
+        "marcas_da_obra": [
+          "o Selo da Força de Cem: um losango violeta na testa"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Tsunade (pesquisa da P-11, 2026-12-27); corpo: https://naruto.fandom.com/wiki/Tsunade (Appearance): na juventude adulta, seios notavelmente grandes e figura curvilínea; o Jiraiya os mede em 106 cm; quando adolescente era reta (a ficha nunca usa essa) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
       }
     },
     {
@@ -6170,7 +6389,21 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "pessoa": {
+        "voz": "apelidos da rivalidade: ela é いのぶた (Ino-buta, 'Ino-porca') e chama a Sakura de デコリーン (Dekorīn, 'Testuda'; EUA 'Billboard Brow'); fala por flores (frase favorita 花言葉の数々, os sentidos das flores); confiante, ousada, franca, pavio curto com mania alheia; vaidosa, faz dieta",
+        "tiques": "toma a frente do time; analogias com flores; boba apaixonada quando o Sai é carinhoso",
+        "trata": "o Shikamaru não resiste a ela; a Sakura: rivalidade que virou amizade; o Sai: paixão imediata",
+        "quer": "ser bonita aos olhos dos rapazes; revanche com a Sakura; cuidar do time pelo Asuma",
+        "muda": "da rival amarga pelo Sasuke para a amiga que admira a Sakura, e do Sasuke para o Sai",
+        "trecho": "«Quem você está chamando de porca, testuda?!»",
+        "gosto": "o bonito e frio; quer homens bonitos brigando por ela",
+        "ama_na_obra": "o Sasuke, depois o Sai (história dela; não pesa na escada pelo PC, decisão do autor de 2026-12-27)",
+        "marcas_da_obra": [
+          "olhos verde-claros, a franja sobre o olho direito"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Ino_Yamanaka (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+      }
     },
     {
       "id": "char_yamanaka_inoichi",
@@ -6410,6 +6643,26 @@
         "retrato": "olhos vermelhos, mestra de genjutsu de Konoha. Firme, discreta, protetora dos alunos.",
         "source": "N-NPC §KONOHA — JONIN E CLÃS",
         "confidence": "project"
+      },
+      "pessoa": {
+        "voz": "não tem; inflexível, honesta, simples; 'tipo irmã mais velha'; cora e inventa desculpa quando pegam ela com o Asuma",
+        "tiques": "aflita com o progresso dos alunos; batom vermelho (trocadilho do nome)",
+        "trata": "protetora e maternal com a Hinata (sabe como o pai a vê e da paixão pelo Naruto); com a filha, dura quando ela erra",
+        "quer": "ver os alunos crescerem; depois, criar a Mirai",
+        "muda": "da namorada escondida do Asuma para viúva e mãe sozinha, capaz e severa, pela morte dele",
+        "trecho": "«Hinata… você desistia fácil. Mas começou a se mudar.»",
+        "gosto": "o homem firme e confiável (o Asuma)",
+        "ama_na_obra": "o Asuma (história dela; não pesa na escada pelo PC, decisão do autor de 2026-12-27)",
+        "corpo_adulto": {
+          "seio": "grande",
+          "quadril": "medio",
+          "cintura": "fina"
+        },
+        "marcas_da_obra": [
+          "olhos vermelhos com um anel a mais na íris",
+          "batom vermelho e sombra roxa"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Kurenai_Y%C5%ABhi (pesquisa da P-11, 2026-12-27); corpo: leitura do desenho, aceita pelo autor (27/12, \"grava\") ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
       }
     },
     {
@@ -6512,6 +6765,144 @@
         "DB1"
       ],
       "confidence": "obra"
+    },
+    {
+      "id": "char_terumi_mei",
+      "type": "character",
+      "name": "Terumī Mei",
+      "aliases": [
+        "Mei Terumī",
+        "Mei"
+      ],
+      "summary": "Mei: vila Kirigakure, a Quinta Mizukage no Shippuden",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 99,
+          "databook": "OBRA",
+          "idade": "31",
+          "vila": "Kirigakure",
+          "posto": "Kage",
+          "altura": "174 cm",
+          "peso": "53 kg"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "Narutopedia (Part II): idade 31, 174 cm, 53 kg, Quinta Mizukage de Kirigakure; https://naruto.fandom.com/wiki/Mei_Terum%C4%AB"
+        }
+      ],
+      "source": [
+        "OBRA"
+      ],
+      "confidence": "obra",
+      "pessoa": {
+        "voz": "termina frases com ください (kudasai, 'por favor') e chama os outros Kage de -sama; piada recorrente: entende 'casar', 'idade de casar' e 'velha' onde ninguém disse e ameaça de morte sorrindo (o Ao); gentil, alegre, educada, evita conflito; e flerta (lamenta matar um rapaz bonito)",
+        "tiques": "ameaça com sorriso; intolerância a insulto de idade e aparência (bateu no Ao possuído que a chamou de velha)",
+        "trata": "respeito pelo Gaara; o Ao é o alvo da piada; Chōjūrō, ela o encoraja",
+        "quer": "casar (no sonho do Tsukuyomi, casa com os Kage festejando); o bem de Kiri",
+        "teme": "ficar para trás no amor; pessimista contra o mais forte, mas luta",
+        "muda": "a obra não dá arco; o peso é deixar para trás o 'pesadelo do Quarto Mizukage'",
+        "trecho": "«Cala a boca ou eu te mato.» (ao Ao, sorrindo)",
+        "gosto": "homem bonito; quer casar; flerta até com inimigo",
+        "corpo_adulto": {
+          "seio": "grande",
+          "quadril": "grande",
+          "cintura": "fina"
+        },
+        "marcas_da_obra": [
+          "olhos verdes, uma franja sobre o olho direito",
+          "batom roxo, unhas azul-escuras"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Mei_Terum%C4%AB (pesquisa da P-11, 2026-12-27); corpo: leitura do desenho, aceita pelo autor (27/12, \"grava\") ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+      }
+    },
+    {
+      "id": "char_karui",
+      "type": "character",
+      "name": "Karui",
+      "aliases": [
+        "Karui Akimichi"
+      ],
+      "summary": "Karui: vila Kumogakure, chūnin do time da Samui",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 99,
+          "databook": "OBRA",
+          "idade": "17",
+          "vila": "Kumogakure",
+          "posto": "Chuunin",
+          "altura": "166 cm",
+          "peso": "47.9 kg"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "Narutopedia (Part II): idade 17, 166 cm, 47,9 kg, chūnin de Kumogakure, time da Samui; https://naruto.fandom.com/wiki/Karui"
+        }
+      ],
+      "source": [
+        "OBRA"
+      ],
+      "confidence": "obra",
+      "pessoa": {
+        "voz": "não tem; segura de si, franca, teimosa, briguenta, impulsiva; grita",
+        "tiques": "bate primeiro (espancou o Naruto pelo Sasuke e depois se arrependeu, diz o Omoi); briga com o Omoi por tudo, coordenando com ele sem palavra na luta",
+        "trata": "Omoi: antagonismo cômico (ele insinua que ela é reta perto da Samui); Killer B: veneração ('ninguém vence ele!'); Sakura chorando: 'chorar não traz ninguém de volta'",
+        "quer": "vingar o B e a Yugito no Sasuke",
+        "muda": "depois, mãe relaxada da Chōchō, que herda o jeito dela",
+        "trecho": "«Se tem tempo para chorar, me conta o que sabe do Sasuke!»",
+        "gosto": "o forte que ela respeita (o B)",
+        "marcas_da_obra": [
+          "pele escura, olhos âmbar",
+          "dois brincos amarelos simples"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Karui (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+      }
+    },
+    {
+      "id": "char_mabui",
+      "type": "character",
+      "name": "Mabui",
+      "summary": "Mabui: vila Kumogakure, jōnin, assistente do Quarto Raikage",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 99,
+          "databook": "OBRA",
+          "idade": "29",
+          "vila": "Kumogakure",
+          "posto": "Jounin",
+          "altura": "165 cm",
+          "peso": "52.4 kg"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "Narutopedia (Part II): idade 29, 165 cm, 52,4 kg, jōnin de Kumogakure, assistente do Quarto Raikage; https://naruto.fandom.com/wiki/Mabui"
+        }
+      ],
+      "source": [
+        "OBRA"
+      ],
+      "confidence": "obra",
+      "pessoa": {
+        "voz": "não tem; calma no aperto, eficiente; muito respeitosa (honorífico até com o Naruto, mais novo)",
+        "tiques": "exasperada com o Raikage que entra pela janela, e lembra que não é a primeira vez",
+        "trata": "secretária do Raikage, cumpre a tarefa na hora",
+        "muda": "a obra não dá arco",
+        "trecho": "não consta fala marcante",
+        "corpo_adulto": {
+          "seio": "medio",
+          "quadril": "medio",
+          "cintura": "fina"
+        },
+        "marcas_da_obra": [
+          "pele escura, olhos verdes"
+        ],
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Mabui (pesquisa da P-11, 2026-12-27); corpo: leitura do desenho, aceita pelo autor (27/12, \"grava\") ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+      }
     }
   ]
 }

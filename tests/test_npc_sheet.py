@@ -59,7 +59,7 @@ class SheetTest(SandboxCase):
     def born(self, ch, value):
         old = dice_mod.default_rng
         try:
-            dice_mod.default_rng = lambda sides: value
+            dice_mod.default_rng = lambda sides: min(value, sides)
             c = self.reopen()
             if c.exists(f"turns/{next_turn_id(c)}.json"):  # o lote da ficha anterior fica proposto: descarta
                 turns_mod.discard_turn(c, next_turn_id(c))
@@ -72,7 +72,7 @@ class SheetTest(SandboxCase):
     def test_the_new_sheet_rolls_the_body_and_the_ladder_and_not_the_old_chain(self):
         self.want(10)
         logs = self.born(self.sheet(with_pc=with_pc(bate=[])), 1)
-        self.assertEqual(set(logs), {"body_scale", "ladder"})  # sem desire, interest nem temperament
+        self.assertEqual(set(logs), {"body_scale", "ladder", "skin_mark"})  # sem desire, interest nem temperament
         self.assertEqual(logs["body_scale"]["marks"], {"seio": "pequeno", "quadril": "pequeno", "coxas": "pequeno", "cintura": "fina"})
         self.assertEqual((logs["ladder"]["band"], logs["ladder"]["cuts"], logs["ladder"]["step"]), (0, [1, 3, 13, 38], "quer_muito"))
 
@@ -239,3 +239,29 @@ class DefaultSheetTest(SandboxCase):
         lines = "\n".join(turns_mod.interest_lines(self.reopen(), self.reopen().load(f"turns/{next_turn_id(self.reopen())}.json")))
         self.assertIn("💗 npc_y: o corpo pelo povo dela", lines)
         self.assertIn(f"💞 npc_y: começa em {logs['ladder']['step']}", lines)
+
+
+class SkinMarkTest(SheetTest):
+    """O autor (2026-12-27, 'todo mundo tem uma pinta'): a marca de pele da ficha nova sai do dado (15%), verruga nunca, a
+    canônica fica só com as marcas da obra e o teto da família cai a 0,15."""
+
+    def test_the_skin_mark_comes_only_from_the_die_and_never_a_wart(self):
+        self.assertEqual(self.born(self.sheet("npc_a"), 15)["skin_mark"]["mark"], "mancha de nascença")  # 15 ≤ 15; o 1d4 dá 4
+        self.assertIsNone(self.born(self.sheet("npc_b"), 16)["skin_mark"]["mark"])
+        spotted = self.sheet(marks=["uma pinta castanha de 2 mm no canto da boca", "fala arrastando o r"])
+        self.assertIn("SKIN_MARK_NO_DIE", self.codes(spotted))
+        spotted["profile"]["skin_mark"] = "pinta"
+        self.assertNotIn("SKIN_MARK_NO_DIE", self.codes(spotted))
+        self.assertNotIn("SKIN_MARK_NO_DIE", self.codes(self.sheet(body="pele clara sem sardas nem pintas, " + BODY)))
+        self.assertIn("SKIN_MARK_WART", self.codes(self.sheet(marks=["verruga de 3 mm no queixo", "fala baixo"], skin_mark="sinal")))
+        canon = self.sheet(marks=["pinta de 2 mm na testa"])
+        canon["canon_ref"] = "char_qualquer"
+        self.assertNotIn("SKIN_MARK_NO_DIE", self.codes(canon))
+
+    def test_the_canon_npc_keeps_only_the_marks_of_the_work(self):
+        from engine.validate import marks_ok
+        ch = character("npc_c", body=BODY, canon_ref="char_qualquer")
+        ch["profile"]["marks"] = ["o selo em losango na testa"]
+        self.assertTrue(marks_ok(ch))
+        ch.pop("canon_ref")
+        self.assertFalse(marks_ok(ch))

@@ -388,9 +388,10 @@
         "tatua",
         "sinal"
       ],
-      "common_share": 0.25,
+      "common_share": 0.15,
       "min_sheets": 8,
-      "rule": "as marcas de famílias diferentes (PORTRAIT_MARKS recusa as 2 da mesma na ficha nova); a recusa e o aviso sugerem as 2 famílias menos usadas na mesa, sem exemplo literal; aviso PORTRAIT_COMMON na ficha nova ou tocada quando uma imagem já está em mais de common_share das fichas com marcas (marks e body), ou quando nenhuma das marcas dela sai de família abaixo disso; mesa com menos de min_sheets fichas com marcas não conta. Nenhuma marca na pele é obrigatória: a pele lisa bem descrita vale"
+      "rule": "as marcas de famílias diferentes (PORTRAIT_MARKS recusa as 2 da mesma na ficha nova); a recusa e o aviso sugerem as 2 famílias menos usadas na mesa, sem exemplo literal; aviso PORTRAIT_COMMON na ficha nova ou tocada quando uma imagem já está em mais de common_share das fichas com marcas (marks e body), ou quando nenhuma das marcas dela sai de família abaixo disso; mesa com menos de min_sheets fichas com marcas não conta. Nenhuma marca na pele é obrigatória: a pele lisa bem descrita vale",
+      "common_share_note": "0,25 → 0,15 em 2026-12-27 (o autor: 'teto mais baixo'); a marca de pele que o dado deu (npc_sheet.skin_mark) não conta; a canônica fica de fora (só as marcas da obra)"
     },
     "applies_to": "NPC adulto sem stub e sem monster (o filtro do BUILD_MISSING), de qualquer sexo",
     "rule": "o turn add que cria NPC dentro do applies_to sem 2 profile.marks recusa (PORTRAIT_MARKS); quem já tem ficha e entra na prosa ou em cena sem elas ganha aviso no apply e no validate, e o Mestre grava as marcas no turno em que a pessoa aparece (a ficha cresce, policies/narration.md §5); o mesmo vale para profile.outfit (OUTFIT_MISSING, a recusa na mesma volta das marcas) e, na raça com lifespan_years diferente do humano ou em quem passou do tempo de vida da raça, profile.apparent_age (aviso APPARENT_AGE_MISSING); e profile.body com o profile.chest (portrait.chest) na NPC de um sexo do profile.desire.attracted_to do PC (BODY_MISSING); a linha do NPC mostra 'aparenta ~N' e a roupa ('veste:') de quem entra em cena e de todos os presentes quando o local muda"

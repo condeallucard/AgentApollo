@@ -587,6 +587,19 @@
       "load": 0.55,
       "rule": "1d100 do corpo cheio e 1d100 por região, combinados pela carga (o desvio normal de cada um); a cintura sobe com o corpo cheio. O retrato (build, chest, body) segue a marca; a palavra do gosto do PC só se lê"
     },
+    "skin_mark": {
+      "source": "o autor (2026-12-27): 'todo mundo tem uma pinta'; nas quatro mesas a pinta, o sinal ou a sarda em 33% das fichas da don, 43% da giraud, 25% da dante, 9% da Klein; decidido: pelo dado, 15%, teto mais baixo e sem verrugas",
+      "share": 15,
+      "kinds": [
+        "pinta",
+        "sinal",
+        "sarda",
+        "mancha de nascença"
+      ],
+      "image": "\\b(?:pintas?|sinal|sinais|sardas?|manchas? de nascenca)\\b",
+      "never": "\\bverrugas?\\b",
+      "rule": "1d100 na ficha nova: até share, ela tem uma marca de pele à vista, do tipo de um segundo dado (profile.skin_mark); sem o dado, a ficha nova não leva pinta, sinal, sarda nem mancha (SKIN_MARK_NO_DIE), e verruga nunca (SKIN_MARK_WART). A cicatriz segue com motivo de vida; a canônica leva só as marcas da obra"
+    },
     "triggers": {
       "source": "autor, 2026-12-27, pop-up: 4 a 6 em 3 horizontes, ao menos metade ancorada, o que dispara é trocado, mínimo de 3 pendentes, revisão por tempo parado; régua de semanas (campanha de 20–30 dias)",
       "min": 4,

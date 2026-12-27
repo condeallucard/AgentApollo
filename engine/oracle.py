@@ -206,6 +206,21 @@ def body_scale_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] |
     return dice_mod.append_log(c.root, {"kind": "body_scale", "npc": npc, "expr": "1d100", "rolls": rolls, "marks": marks})
 
 
+def skin_mark_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | None = None, draw: bool = True) -> dict | None:
+    """A marca de pele à vista (rules/social.json#npc_sheet.skin_mark): 1d100 até share, e o tipo por um segundo dado; no
+    dice/log, a segunda chamada devolve o mesmo registro. None: não rola (canônica, esboço, monstro, sem a regra)."""
+    rule = sheet_rule(c).get("skin_mark") or {}
+    if not rule or ch.get("kind") != "npc" or ch.get("canon_ref") or ch.get("stub") or ch.get("monster") is not None:
+        return None
+    done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "skin_mark" and r.get("npc") == npc), None)
+    if done or not draw:
+        return done or {}
+    value, kinds = dice_mod.roll("1d100", rng=rng)["total"], rule["kinds"]
+    kind = kinds[dice_mod.roll(f"1d{len(kinds)}", rng=rng)["total"] - 1] if value <= int(rule["share"]) else None
+    return dice_mod.append_log(c.root, {"kind": "skin_mark", "npc": npc, "expr": "1d100", "total": value, "share": rule["share"],
+                                        "mark": kind})
+
+
 def ladder_start_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | None = None, draw: bool = True) -> dict | None:
     """O degrau em que ela começa na escada pelo PC (rules/social.json#npc_sheet.ladder.start): a linha é quantos traços do PC
     o gosto dela pega (profile.with_pc.bate, 0, 1 ou 2+), a coluna é a faixa do CAR dele no universo. None: não rola."""

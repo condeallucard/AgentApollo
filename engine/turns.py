@@ -576,16 +576,21 @@ def _temperament_new(c: Campaign, rel: str, sheet) -> None:
 def _sheet_new(c: Campaign, rel: str, sheet) -> None:
     """A ficha nova da pessoa nasce com as marcas do corpo e o degrau da escada do dado (rules/social.json#npc_sheet); a
     marca que o Mestre já escreveu fica (a canônica não rola)."""
-    from .oracle import body_scale_roll, ladder_start_roll, new_sheet
+    from .canon import canon_body
+    from .oracle import body_scale_roll, intimate_allowed, ladder_start_roll, new_sheet, skin_mark_roll
 
     if not new_sheet(sheet) or c.exists(rel):
         return
     npc, prof = rel.rsplit("/", 1)[-1].removesuffix(".json"), sheet["profile"]
     prof.setdefault("sheet_day", c.today())  # o dia em que a ficha nasce: a régua da revisão dos gatilhos
+    if sheet.get("canon_ref") and intimate_allowed(c, sheet) and (body := canon_body(c.universe, sheet["canon_ref"])):
+        prof["body_scale"] = {**body, **(prof.get("body_scale") or {})}  # a canônica adulta: o corpo da obra, sem dado
     if roll := body_scale_roll(c, npc, sheet):
         prof["body_scale"] = {**roll["marks"], **(prof.get("body_scale") or {})}
     if roll := ladder_start_roll(c, npc, sheet):
         prof.setdefault("with_pc", {})["degrau"] = roll["step"]
+    if roll := skin_mark_roll(c, npc, sheet):
+        prof["skin_mark"] = roll["mark"] or False
 
 
 def stub_completed(c: Campaign, turn: dict) -> dict:
@@ -622,12 +627,14 @@ def stub_roll_ops(c: Campaign, turn: dict) -> None:
             got.update(temperament=roll["temperament"], guard=roll["guard"])
             if "fetiche" in temper_list(roll["temperament"]) and (kind := fetish_roll(c, npc)):
                 got["fetish_kind"] = kind["fetish_kind"]
-        from .oracle import body_scale_roll, ladder_start_roll  # a ficha nova (rules/social.json#npc_sheet)
+        from .oracle import body_scale_roll, ladder_start_roll, new_sheet, skin_mark_roll  # a ficha nova (rules/social.json#npc_sheet)
 
         if (roll := body_scale_roll(c, npc, after)) and not ((after.get("profile") or {}).get("body_scale")):
             got["body_scale"] = roll["marks"]
         if roll := ladder_start_roll(c, npc, after):
             got["with_pc.degrau"] = roll["step"]
+        if new_sheet(after) and (roll := skin_mark_roll(c, npc, after)):
+            got["skin_mark"] = roll["mark"] or False
         for key, value in got.items():
             if not any(o.get("file") == rel and o.get("path") == f"profile.{key}" for o in ops):
                 ops.append({"by": "rules", "op": "set", "file": rel, "path": f"profile.{key}", "value": value,
@@ -765,7 +772,7 @@ def sheet_roll_lines(c: Campaign, turn: dict) -> list[str]:
     """Os dois dados da ficha nova (rules/social.json#npc_sheet): as marcas do corpo e o degrau em que ela começa."""
     from .dice import read_log
 
-    logs = {(r.get("kind"), r.get("npc")): r for r in read_log(c.root).values() if r.get("kind") in ("body_scale", "ladder")}
+    logs = {(r.get("kind"), r.get("npc")): r for r in read_log(c.root).values() if r.get("kind") in ("body_scale", "ladder", "skin_mark")}
     out = []
     for o in turn.get("state_changes") or []:
         rel = str(o.get("file") or "")
@@ -779,6 +786,10 @@ def sheet_roll_lines(c: Campaign, turn: dict) -> list[str]:
         if r := logs.get(("ladder", npc)):
             out.append(f"💞 {npc}: começa em {r['step'].replace('_', ' ')} pelo PC (o gosto dela pega {r['bate']} traço(s) dele, CAR "
                        f"{r['car']} na faixa {r['band']}; d100 {r['total']}, cortes {r['cuts']}): só sobe, com o porquê em with_pc.subiu")
+        if r := logs.get(("skin_mark", npc)):
+            out.append(f"🔸 {npc}: marca de pele à vista: " + (f"{r['mark']} (d100 {r['total']} ≤ {r['share']}): com tamanho, cor com "
+                       f"nome e ponto" if r["mark"] else f"nenhuma (d100 {r['total']} > {r['share']}): as marcas dela vêm de "
+                       f"outra família (gesto, voz, cabelo, adorno, roupa, cicatriz com motivo)"))
     return out
 
 

@@ -349,7 +349,11 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   cena íntima com quem está na curta espera a inteira (`SHEET_SHORT_INTIMATE`). A mesa nova nasce com `config.npc_sheet:
   "nova"` (o `new_campaign` grava): nela a NPC que nasce (create, ou o esboço que se completa) vem na ficha da pessoa
   (`SHEET_REQUIRED`), e o `turn add` mostra o 💗 das marcas e o 💞 do degrau. Sem o campo, a mesa segue a cadeia velha até a
-  migração.
+  migração. A marca de pele à vista (pinta, sinal, sarda, mancha de nascença) também sai do dado, em 15% (`profile.skin_mark`,
+  o tipo ou `false`; 🔸 no `turn add`): sem ela a ficha nova recusa a marca (`SKIN_MARK_NO_DIE`), e verruga nunca
+  (`SKIN_MARK_WART`). A canônica (`canon_ref`) leva só as marcas da obra, as do card (`pessoa.marcas_da_obra`), fora das
+  2 marcas e do teto da família (0,15 da mesa); o card traz a voz (`pessoa`) e, na adulta, o corpo (`pessoa.corpo_adulto`),
+  que a ficha copia sem dado.
 - **Pessoa** (`policies/npc_conduct.md`, "NPC de vínculo"): `profile.unique`
   (o detalhe que só ela tem, a marca com gatilho; aviso `PERSON_INCOMPLETE` com vínculo ≥ 2),
   `profile.topics` (2–3 assuntos concretos que ela puxa sozinha; aviso

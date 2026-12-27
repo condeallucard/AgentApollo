@@ -3,7 +3,10 @@ ficha curta e da inteira, o íntimo só em adulta, os gatilhos e a escada que s�
 
 from __future__ import annotations
 
+import re
+
 from . import dice as dice_mod
+from . import rules as R
 from .campaign import Campaign
 from .oracle import intimate_allowed, pc_desire, sheet_rule
 
@@ -17,6 +20,23 @@ def _filled(v) -> bool:
 def body_scaled(c: Campaign, ch: dict) -> bool:
     """O povo de corpo de gente: a raça com body_scale false (rules/races.json) não tem as marcas."""
     return (c.universe.race((ch.get("profile") or {}).get("race", "")) or {}).get("body_scale", True) is not False
+
+
+def _validate_skin(c: Campaign, ch: dict, rep, where: str) -> None:
+    """A marca de pele da ficha nova só pelo dado (npc_sheet.skin_mark); verruga nunca. A canônica tem as marcas da obra."""
+    rule = (c.universe.rules("social").get("npc_sheet") or {}).get("skin_mark") or {}
+    prof = ch.get("profile") or {}
+    if not rule or ch.get("canon_ref"):
+        return
+    neg = re.compile(r"\b(?:sem|nenhum\w*|nada de)\s+(?:\w+\s+){0,2}$")
+    for field in ("marks", "body", "appearance", "build"):
+        text = R.fold(" ; ".join(prof[field]) if isinstance(prof.get(field), list) else str(prof.get(field) or ""))
+        for code, rx in (("SKIN_MARK_WART", rule.get("never")), ("SKIN_MARK_NO_DIE", rule.get("image"))):
+            hit = next((m for m in re.finditer(rx, text) if not neg.search(text[:m.start()])), None) if rx else None
+            if hit and (code == "SKIN_MARK_WART" or not prof.get("skin_mark")):
+                rep.error(code, f"profile.{field} «{hit.group(0)}»: " + ("verruga não entra na ficha" if code == "SKIN_MARK_WART" else
+                          f"a marca de pele da ficha nova sai do dado (profile.skin_mark: {prof.get('skin_mark')!r}); sem ele, as marcas "
+                          f"dela vêm de outra família") + f" ({RULE}.skin_mark)", where)
 
 
 def ladder_applies(c: Campaign, ch: dict) -> bool:
@@ -56,6 +76,7 @@ def validate_sheet(c: Campaign, ch: dict, rep, where: str) -> None:
             rep.error("SHEET_INTIMATE_NOT_ADULT", f"{', '.join(bad + (['body_scale'] if prof.get('body_scale') is not None else []))}: "
                                                   f"o íntimo e as marcas do corpo só em adulta de corpo adulto, fora do "
                                                   f"parentesco próximo do PC ({RULE}.adult_only)", where)
+    _validate_skin(c, ch, rep, where)
     if isinstance(prof.get("body_scale"), dict):
         grades, waist = scale.get("grades") or [], (scale.get("waist") or {}).get("grades") or []
         wrong = [f"{k}={v}" for k, v in prof["body_scale"].items()

@@ -908,3 +908,24 @@ class MestreReachTest(SandboxCase):
         from engine.universe import get_universe
         bad, missing = trait_issues(get_universe("naruto"), {"id": "olho", "name": "Olho", "mechanics": {"copies_on_sight": True}})
         self.assertEqual((bad, missing), ([], []))
+
+
+class CanonPersonCardTest(SandboxCase):
+    """P-11 leva E (2026-12-27): o card canônico traz a voz pesquisada ao Mestre (🎭) e o corpo adulto da obra, que a ficha
+    nova da adulta copia sem dado; quem não é adulta na data não recebe corpo nenhum."""
+
+    with_campaign = False
+
+    def test_the_canon_card_brings_the_voice_and_the_adult_body_only_to_an_adult(self):
+        from support import character
+        from engine import turns as turns_mod
+        new_campaign("cartas", universe="naruto", preset="konoha_formacao_dos_times", pc="pc_x")
+        c = Campaign.open("cartas")
+        self.assertIn("Lendária Otária", canon_mod.canon_mind(c.universe, "char_tsunade", c.clock.get("year")))
+        self.assertIn("só as da obra, nenhuma inventada): o Selo da Força de Cem", canon_mod.canon_mind(c.universe, "char_tsunade", 3))
+        year = int(c.clock.get("year") or 0)
+        for age, body in ((54, {"seio": "muito_grande", "quadril": "grande", "cintura": "fina"}), (16, None)):
+            ch = character("npc_tsunade", canon_ref="char_tsunade", birth=(year - age - 1, "primavera", 1))
+            ch["profile"].update(sex="f", sheet="inteira")
+            turns_mod._sheet_new(c, "entities/characters/npc_tsunade.json", ch)
+            self.assertEqual(ch["profile"].get("body_scale"), body, age)
