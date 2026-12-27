@@ -3967,12 +3967,55 @@
         "listas": "os dados de temperamento, guarda e fetiche saem; as listas viram repertório de ideias; profile.desire.likes do PC passa a ser só lido (o PC nota quem tem)"
       },
       "em_aberto": [
-        "corpo: a distribuição da escala por povo em cada universo (número; medir antes)",
-        "início da escada: a tabela da chance (gosto x carisma) e como o Mestre declara o quanto o PC bate com o gosto dela (o engine não lê texto livre)",
         "o íntimo das canônicas, com o autor",
         "migração das NPCs das mesas (don, dante, klein, giraud) para o formato novo",
         "plano das levas, nos dois repos (RPG e DEV), em worktree"
-      ]
+      ],
+      "numeros": {
+        "corpo": {
+          "decidido": "autor, 2026-12-27, pop-up: 20/35/30/15 (pequeno, médio, grande, muito grande) em cada região, para todo povo sem fonte própria; a canônica tem a marca da obra",
+          "modelo": "fator de corpo cheio comum às regiões (carga 0,55) + ruído; cintura fina/média/larga 30/45/25 com carga 0,5 (medido com 25/40/25/10: ampulheta 7%, o Istook dá ~8%; refazer a simulação com 20/35/30/15)",
+          "antes": "as 4 mesas hoje: 36/62 (58%) com o gosto (seio grande ou mais), 13/62 (21%) excepcional",
+          "fonte": "Istook (6.300 mulheres, ampulheta ~8%) https://www.newswise.com/articles/fashion-designers-ignoring-shapes-of-womens-bodies ; dado de taça sem amostra confiável https://pmc.ncbi.nlm.nih.gov/articles/PMC3711264/table/T3"
+        },
+        "escada_inicio": {
+          "decidido": "autor, 2026-12-27, pop-up: a tabela como proposta",
+          "quer_ou_mais": {
+            "faixas": "índice das scale_bands DO UNIVERSO: 0 comum, 1 treinado, 2 teto humano, 3 sobre-humano, 4 monstro vivo, 5 divindade, 6 além",
+            "bate_0": [
+              3,
+              5,
+              8,
+              10,
+              14,
+              19,
+              24
+            ],
+            "bate_1": [
+              6,
+              10,
+              15,
+              20,
+              28,
+              38,
+              48
+            ],
+            "bate_2+": [
+              10,
+              16,
+              24,
+              32,
+              45,
+              60,
+              70
+            ]
+          },
+          "resto": "quer muito = 1/4 do quer+ nas faixas 0–2, 1/3 na 3, 1/2 da 4 em diante; curiosa 10,12,15,18,20,20,20; nota 25,28,30,30,30,25,(o que sobrar); nem nota nunca abaixo de 5",
+          "bate": "o Mestre nomeia quais traços de profile.desire.draws do PC estão no gosto dela; o engine confere que existem e conta 0, 1, 2+ (decisão do autor, pop-up 27/12)",
+          "replay": "don (CAR 32, faixa 5): hoje 13/19 quer; novo 11,4 esperado se bate 2+, 3,6 se bate 0; script em scratchpad medida_p11.py (refazer no worktree da leva)"
+        },
+        "furo": "o npc_interest.chance de hoje usa os min do MT (8, 14, 18, 21, 26, 30) em todo universo; no Naruto as scale_bands são 1–5, 6–10, 11–15… (CAR 8 = treinado de campo tratado como gente comum); a tabela nova lê o índice da faixa do universo"
+      }
     }
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",
