@@ -3956,7 +3956,23 @@
           "decidido": "autor, 2026-12-27, pop-up: 4–6 em 3 horizontes; as três reposições; ao menos metade ancorada; o autor: os gatilhos servem 'se o Mestre conseguir fazer corretamente'; a reflexão cobre se a NPC age e evolui sem cena com o PC",
           "ritmo": "autor, 2026-12-27: 'a gente quer que seja rápido, em semanas a gente pode ter um longe'; a escada do desejo também sobe em dias, e uma cena forte pode subir um degrau no mesmo dia"
         }
-      }
+      },
+      "com_o_pc": {
+        "estado": "decidido pelo autor em 27/12 (pop-up); não montado",
+        "escada": "5 degraus que só sobem: nem nota → nota → curiosa → quer → quer muito (a apaixonada ou a obcecada pelo jeito dela); sobe em dias, cena forte sobe no mesmo dia, e fora de cena pela reflexão; cada degrau grava 'subiu porque'",
+        "inicio": "dado do engine; chance = quanto o PC bate com o gosto dela + o carisma dele por cima (pesa e pode decidir; quem não gosta do tipo começa mais baixo)",
+        "descer": "nunca; a raiva vai para a atitude (hostile→devoted), que segue à parte",
+        "como_quer": "o jeito dela de querer e a guarda com causa (ferida ou medo; o que a abre é um gatilho), da vida dela, em palavra de corpo, toque, ritmo e cama; nunca metáfora de ofício (autor: 'conduz como martela é uma descrição horrível para coisa íntima')",
+        "intimo": "o que ela gosta (da vida dela; fetiche só como nota que nasce dela) e o que descobriu com o PC (intimate_review, só cresce)",
+        "listas": "os dados de temperamento, guarda e fetiche saem; as listas viram repertório de ideias; profile.desire.likes do PC passa a ser só lido (o PC nota quem tem)"
+      },
+      "em_aberto": [
+        "corpo: a distribuição da escala por povo em cada universo (número; medir antes)",
+        "início da escada: a tabela da chance (gosto x carisma) e como o Mestre declara o quanto o PC bate com o gosto dela (o engine não lê texto livre)",
+        "o íntimo das canônicas, com o autor",
+        "migração das NPCs das mesas (don, dante, klein, giraud) para o formato novo",
+        "plano das levas, nos dois repos (RPG e DEV), em worktree"
+      ]
     }
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",
