@@ -3980,7 +3980,7 @@
         "listas": "os dados de temperamento, guarda e fetiche saem; as listas viram repertório de ideias; profile.desire.likes do PC passa a ser só lido (o PC nota quem tem)"
       },
       "em_aberto": [
-        "leva A (próximo passo)"
+        "leva B (próximo passo): a ficha viva (🌱, disparou?, tick, evoluir, reflexão sobe, revisão de 5 dias, promover curta → inteira)"
       ],
       "numeros": {
         "corpo": {
@@ -4161,7 +4161,10 @@
           "F": "o autor testa jogando (sem piloto cego); replay nas mesas antes de entregar"
         },
         "ordem": "A → B → C → D; E pode correr junto da B; cada leva em worktree, nos dois repos (RPG e DEV), teste que reprova e passa, suíte uma vez",
-        "medido": "62 NPCs com a cadeia do desejo (don 19, dante 23, klein 13, giraud 7); a cadeia velha em ~15 arquivos do engine e ~10 de regra/doc"
+        "medido": "62 NPCs com a cadeia do desejo (don 19, dante 23, klein 13, giraud 7); a cadeia velha em ~15 arquivos do engine e ~10 de regra/doc",
+        "feito": [
+          "A: leva 343, c01452fa (RPG) e eb939318 (DEV), 2026-12-27: formato, marcas e escada pelo dado, validação; as fichas velhas seguem até a C"
+        ]
       }
     }
   ],
