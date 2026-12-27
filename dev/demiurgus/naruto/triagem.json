@@ -4167,14 +4167,17 @@
           "B: leva 344, dc04a42d (RPG) e 495f08e6 (DEV): a ficha viva (🌱, disparou?, promoção, tick, evoluir)",
           "C: leva 345, fc93a83f (RPG) e 81b1965d (DEV): config.npc_sheet nova na mesa nova, SHEET_REQUIRED, 💗 e 💞 no turn add",
           "E: leva 346 (2026-12-27): as 19 canônicas com pessoa (voz pesquisada), marcas_da_obra (a seção Appearance da Narutopedia) e corpo_adulto nas 11 adultas da obra; Mei, Karui e Mabui ganham card; a marca de pele pelo dado (15%), teto da família 0,15, sem verruga",
-          "E2: leva 347 (2026-12-27): o corpo_adulto das 7 da geração jovem (Hinata, Sakura, Ino, Tenten, Karin, Karui, Fū) no card, sem idade de mesa (o autor: 'quem coloca é o Mestre… colocar uma idade prende a uma campanha'); a ficha só o recebe com 18+"
+          "E2: leva 347 (2026-12-27): o corpo_adulto das 7 da geração jovem (Hinata, Sakura, Ino, Tenten, Karin, Karui, Fū) no card, sem idade de mesa (o autor: 'quem coloca é o Mestre… colocar uma idade prende a uma campanha'); a ficha só o recebe com 18+",
+          "sessão zero: leva 348 (99e7f4d2 RPG, e6e15cf0 DEV): config.canon_age (avançada × obra) e canon_regime nos diais do Naruto, o menu visível com a idade, o PC no lugar de, o regime e o desejo do PC; a recusa de --universe lista os mundos",
+          "D: leva 349 (36621a41 RPG, eace6eae DEV), 2026-12-27: as 62 NPCs das 4 mesas na ficha curta por turno meta.config (don T000298, dante T000276, klein T000287, giraud T000074), com config.npc_sheet nova; o degrau do 🌹 velho, o corpo do texto (a palavra e a régua em cm; o que faltava, do dado), a marca de pele escrita vira skin_mark; validate 0 erros nas quatro"
         ],
-        "em_aberto": "D: migrar as 62 NPCs das 4 mesas para a ficha curta, com as mesas paradas (o autor diz quando). A idade avançada (DB3 + 2, nunca abaixo de 18) é da campanha: o Mestre a põe na sessão zero, nunca no card"
+        "em_aberto": "P-11 fechada. O resto do cursor: N3 e os furos da varredura"
       },
       "marcas_de_pele": {
         "decidido": "o autor (2026-12-27): 'todo mundo tem uma pinta'; pelo dado, 15%, teto mais baixo e sem verrugas; no cânone só as marcas canônicas",
         "medida": "pinta, sinal ou sarda: don 22/67 (33%), giraud 6/14 (43%), dante 14/56 (25%), Klein 3/34 (9%); toda ficha com 2+ marcas pela regra"
-      }
+      },
+      "status": "feito"
     }
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",
