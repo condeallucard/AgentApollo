@@ -69,7 +69,8 @@
       "contra": -1,
       "neutro": 0,
       "confirma": 2
-    }
+    },
+    "where": "o governo da vila de abertura (Kage, Daimyō, anciãos, conselho de clãs, pastas) está na ficha da facção: entities/factions/fac_konoha.json#government; o trono do PC vai na ficha do domínio (world/domains/<id>.json#trono, docs/state_format.md)"
   },
   "suzerain": {
     "source": "world/governanca.md XIII-2 (T-011); CAN-27",

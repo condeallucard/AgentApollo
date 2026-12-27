@@ -874,3 +874,33 @@ class NarutoCastCardTest(unittest.TestCase):
         for cid, who in (("summon_sapos", "Jiraiya"), ("summon_lesmas", "Tsunade"), ("summon_ninken", "Kakashi"),
                          ("summon_macacos", "Hiruzen"), ("summon_serpentes", "Orochimaru")):
             self.assertIn(who, " ".join(f["claim"] for f in u.canon_get(cid)["facts"]), cid)
+
+
+class MestreReachTest(SandboxCase):
+    """Leva 342 (o autor: 'tem que chegar ao Mestre, ... é o Mestre que roda a história'): o card do canônico chega à cena
+    (🎭), a busca por assunto acha casamento, Kage e Daimyō e os clãs, e o poder de outra obra tem as mecânicas gerais."""
+
+    def test_the_canon_card_reaches_the_scene(self):
+        from engine import turns
+        from engine.campaign import Campaign
+        new_campaign("sonda", universe="naruto", pc="pc_shin")
+        c = Campaign.open("sonda")
+        turn = {"state_changes": [{"op": "create", "file": "entities/characters/npc_kakashi.json",
+                                   "value": {"id": "npc_kakashi", "kind": "npc", "canon_ref": "char_hatake_kakashi"}}]}
+        lines = turns.canon_look_lines(c, turn)
+        self.assertTrue(any(x.startswith("🎭 npc_kakashi") and "Pedra Memorial" in x and "idade 26" in x for x in lines), lines)
+
+    def test_the_mestre_finds_it_by_subject(self):
+        import subprocess
+        import sys
+        for q, want in (("casamento", "marriage_and_family"), ("virar Hokage", "legitimacy"), ("Daimyō", "legitimacy"),
+                        ("cópia ao ver", "outside_powers"), ("invocação", "clans_canon")):
+            out = subprocess.run([sys.executable, "-m", "engine", "rules", q, "--universe", "naruto"], cwd=REPO, capture_output=True,
+                                 text=True, encoding="utf-8", env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"}).stdout
+            self.assertIn(want, out.split("🔎")[0], q)  # no 📇 da situação, não só no achado solto
+
+    def test_a_naruto_trait_can_copy_on_sight(self):
+        from engine.outside_powers import trait_issues
+        from engine.universe import get_universe
+        bad, missing = trait_issues(get_universe("naruto"), {"id": "olho", "name": "Olho", "mechanics": {"copies_on_sight": True}})
+        self.assertEqual((bad, missing), ([], []))

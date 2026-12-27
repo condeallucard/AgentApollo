@@ -66,12 +66,34 @@
       ],
       "starts_sealed": "a alma lembra o teto; o corpo começa perto do chão — reaprender o próprio auge",
       "names_are_pc_vocabulary": "técnicas mantêm nome e estética da obra, vocabulário EXCLUSIVO do PC; o mundo apelida com palavras próprias",
-      "sound": {"source": "rpg_adaptation, decisão do autor de 2026-10-18, feita regra geral em 2026-10-19; uma regra só com a trilha do leitor em 2026-11-05 (dante T000130: o Mestre usou esta regra numa Cura comum e alargou a área até a luz); recado nº 34 (dante T000189: o coro do Sankt Bogen ficou só para o Dante; o autor: 'Poder grande: todos ouvem')",
-        "rule": "o som do efeito de um poder herdado (estalo, zumbido, nota, tilintar, cristal) é ouvido por quem está na área do efeito, com o volume pela escala; quem está fora da área não ouve. A área é a do efeito: no toque, quem é tocado e quem toca; a luz vista de longe não leva o som. Quem ouviu é testemunha (evento, conhecimento). No poder cuja assinatura.som traz sino, coro ou badalada, eles fazem parte do efeito: a área ouve, e quem ouviu é testemunha. Na magia comum (feitiço de disciplina, cura, canto), coro e badaladas são a trilha privada (narration.json#soundtrack), e o som é o do efeito, na prosa", "variety": "o som segue o tipo e a escala de cada poder (um estalo, um zumbido, uma nota, um tilintar): o mesmo som em todo uso vira bordão; o maior fica para o poder grande. A paleta concreta da obra é da mesa (memory/narration_dna.md)"},
-      "signature": {"source": "rpg_adaptation, recado nº 2 do Designer (2026-10-31): a cena de poder era a que mais se refazia e o detalhe num JSON à parte é o passo que se pula na hora do golpe; recado nº 34 (dante T000189: o gesto do Sankt Bogen, 'grita o nome', estava na pesquisa dos clipes e fora do esquema)",
-        "rule": "abilities.heritage[].assinatura = {escala, cor, som, gesto}, opcional e preenchido pela mesa (gesto opcional dentro dela: o que o corpo e a voz fazem ao soltar, 'grita o nome', 'diz só o nome', 'uma mão só'): o turn add (narração que cita o nome exato do poder de quem está em scene.present) e o cast do poder conhecido (--power, ou o único da disciplina) mostram uma linha 🎨 <poder>: escala · cor · som · gesto · antes · impacto · depois. Antecipação, impacto e resíduo (leva 110, dante: estavam só no material da mesa, que o Mestre não abre na hora do golpe) são opcionais, saem com o rótulo e dão a ordem da cena; o detalhe longo fica no material da mesa", "fields": ["escala", "cor", "som"], "optional_fields": ["gesto", "antecipacao", "impacto", "residuo"], "labels": {"antecipacao": "antes", "impacto": "impacto", "residuo": "depois"}, "max_chars": 60,
+      "sound": {
+        "source": "rpg_adaptation, decisão do autor de 2026-10-18, feita regra geral em 2026-10-19; uma regra só com a trilha do leitor em 2026-11-05 (dante T000130: o Mestre usou esta regra numa Cura comum e alargou a área até a luz); recado nº 34 (dante T000189: o coro do Sankt Bogen ficou só para o Dante; o autor: 'Poder grande: todos ouvem')",
+        "rule": "o som do efeito de um poder herdado (estalo, zumbido, nota, tilintar, cristal) é ouvido por quem está na área do efeito, com o volume pela escala; quem está fora da área não ouve. A área é a do efeito: no toque, quem é tocado e quem toca; a luz vista de longe não leva o som. Quem ouviu é testemunha (evento, conhecimento). No poder cuja assinatura.som traz sino, coro ou badalada, eles fazem parte do efeito: a área ouve, e quem ouviu é testemunha. Na magia comum (feitiço de disciplina, cura, canto), coro e badaladas são a trilha privada (narration.json#soundtrack), e o som é o do efeito, na prosa",
+        "variety": "o som segue o tipo e a escala de cada poder (um estalo, um zumbido, uma nota, um tilintar): o mesmo som em todo uso vira bordão; o maior fica para o poder grande. A paleta concreta da obra é da mesa (memory/narration_dna.md)"
+      },
+      "signature": {
+        "source": "rpg_adaptation, recado nº 2 do Designer (2026-10-31): a cena de poder era a que mais se refazia e o detalhe num JSON à parte é o passo que se pula na hora do golpe; recado nº 34 (dante T000189: o gesto do Sankt Bogen, 'grita o nome', estava na pesquisa dos clipes e fora do esquema)",
+        "rule": "abilities.heritage[].assinatura = {escala, cor, som, gesto}, opcional e preenchido pela mesa (gesto opcional dentro dela: o que o corpo e a voz fazem ao soltar, 'grita o nome', 'diz só o nome', 'uma mão só'): o turn add (narração que cita o nome exato do poder de quem está em scene.present) e o cast do poder conhecido (--power, ou o único da disciplina) mostram uma linha 🎨 <poder>: escala · cor · som · gesto · antes · impacto · depois. Antecipação, impacto e resíduo (leva 110, dante: estavam só no material da mesa, que o Mestre não abre na hora do golpe) são opcionais, saem com o rótulo e dão a ordem da cena; o detalhe longo fica no material da mesa",
+        "fields": [
+          "escala",
+          "cor",
+          "som"
+        ],
+        "optional_fields": [
+          "gesto",
+          "antecipacao",
+          "impacto",
+          "residuo"
+        ],
+        "labels": {
+          "antecipacao": "antes",
+          "impacto": "impacto",
+          "residuo": "depois"
+        },
+        "max_chars": 60,
         "gesto": "o gesto com a palavra 'nome' diz o nome do poder: o cast sai com o nome na boca de quem conjura (magic.json#speaking.name_said, POWER_NAME_UNSAID); o gesto sem ela não cobra o nome do NPC; o PC com voz diz sempre o nome (magic.json#speaking.name_said)",
-        "som": "na ordem da cena, antes → impacto → depois (SM §38, Som no texto: o som do poder é de dentro do mundo, nas batidas, nunca música de fundo; a trilha da obra é do leitor, #sound.rule); corte mudo só no poder grande (#sound.variety), senão vira bordão"},
+        "som": "na ordem da cena, antes → impacto → depois (SM §38, Som no texto: o som do poder é de dentro do mundo, nas batidas, nunca música de fundo; a trilha da obra é do leitor, #sound.rule); corte mudo só no poder grande (#sound.variety), senão vira bordão"
+      },
       "release_stages": {
         "contida": {
           "effect": "uso cotidiano, custo normal, discreto: tem a aparência da disciplina que o hospeda (o que um mago comum faria) e quem vê não vê anomalia; efeito que só a obra-fonte tem declara a natureza e é inicial, com a fama (decisão do autor, 2026-10-20)",
@@ -81,7 +103,11 @@
           "effect_multiplier": 2,
           "cost_multiplier": 2,
           "unlock": "marco MÉDIO (progression.json)",
-          "unlock_milestones": ["medio", "maior", "supremo"],
+          "unlock_milestones": [
+            "medio",
+            "maior",
+            "supremo"
+          ],
           "witnesses_fame": true,
           "note": "o poder declara a própria natureza; testemunhas = fama de anomalia"
         },
@@ -89,7 +115,10 @@
           "rank_bonus": 1,
           "cost_multiplier": 5,
           "unlock": "marco MAIOR/SUPREMO numa cena que mereça",
-          "unlock_milestones": ["maior", "supremo"],
+          "unlock_milestones": [
+            "maior",
+            "supremo"
+          ],
           "witnesses_fame": true,
           "exhaustion_condition": "esgotamento_severo",
           "note": "+ técnica exclusiva do estágio; esgotamento severo ao fim (horas de vulnerabilidade real)"
@@ -123,13 +152,43 @@
         }
       },
       "intransferable": "replicação impossível em grau absoluto; nativo nenhum aprende, mesmo ensinado (emprestar não é ensinar: lent_power)",
-      "anchor": {"source": "rpg_adaptation, decisão do autor 2026-10-17", "field": "abilities.heritage[].discipline = \"heranca\" + anchor = \"<id de um traço da ficha>\"", "rule": "poder herdado sem disciplina natural (precognição, dar e retomar alma, sombra, mana pura) ancora num traço da ficha, como os Olhos e os Miko do mundo, em vez de ser forçado numa disciplina: o rank é o maior da ficha (disciplina ou espada), o custo é o da tabela (ranks.json#mana_cost) e estágios, sobrecarga e redutor valem igual; cast --discipline heranca. Nunca vira disciplina de nativo nem se treina à parte (sobe com o maior rank)"},
-      "absorption": {"source": "rpg_adaptation, decisão do autor 2026-10-17; modelo: Rod of Absorption (D&D 5e), com teto por período", "field": "abilities.traits[].mechanics.mana_absorb = true (a mana volta por state_change com reason 'absorcao:<id do traço>')", "rule": "quando a barreira do portador para um feitiço que mira só ele, o portador recupera a mana do rank desse feitiço (ranks.json#mana_cost); com uma hora de concentração, puxa mana do ambiente no ritmo de um descanso leve. O total do dia (relógio) não passa do que um descanso leve recupera (magic.json#recovery.light_rest × mana máxima) nem da mana máxima: ABSORB_CAP", "not": "não absorve área, efeito que nasce dentro do corpo nem o que a barreira não parou; não cura nem dá rank"},
-      "lent_power": {"source": "rpg_adaptation, decisão do autor 2026-10-17; modelo: 'Affects Others' (Mutants & Masterminds): o poder continua de quem empresta", "field": "traço do NPC com source \"dom:<id do PC>\" + no PC stats.mana.reserved = [{\"to\": \"<npc>\", \"trait\": \"<id>\", \"amount\": N}]", "rule": "o Reencarnado pode emprestar um fragmento do próprio poder a um NPC: no NPC ele é um traço (mechanics do vocabulário), nunca abilities.heritage nem o nome de uma técnica herdada (HERITAGE_NOT_PC continua); a mana máxima do PC fica reservada pelo valor emprestado enquanto o dom está fora (LENT_POWER), salvo se um traço do PC tem mechanics.lend_free: aí o dom sai sem reserva (decisão do autor, 2026-11-02); quando o NPC morre, o dom volta e a reserva sai", "blood": "quem nasce de portador, ou do próprio PC, herda o dom pelo sangue (nascer não é passar adiante): traço com source \"sangue:<id do PC>\", sem reserva; continua do PC e é retomável como o emprestado. No filho do PC, o dom é o eco de descendants, nunca a Herança", "not": "o NPC não aprende nem ensina o dom, e quem o recebe não o passa adiante"},
-      "teleport": {"source": "rpg_adaptation, decisão do autor 2026-10-17; MT-CAN-10 continua valendo para o resto do mundo", "rule": "passo de sombra, portal ou chamar alguém pela Herança é poder de rank alto (santo+), com custo pela tabela e o limite negociado na criação (ex.: só até quem carrega um fragmento do PC, na mesma cidade); cada uso visto vira fama de anomalia (release_stages.*.witnesses_fame)"},
-      "descendants": {"source": "rpg_adaptation, decisão do autor 2026-10-17", "rule": "a Herança é da alma e não passa aos filhos; um filho pode nascer com uma afinidade ou um dom menor ligado ao do pai (eco), nunca o poder nem o nome das técnicas"},
-      "sealed_being": {"source": "Dev, leva 171, decisão do autor 14/11 (TNS-20261114-02: o True Dragon dentro do Don); Tensei Shitara Slime, o Veldora no Estômago", "rule": "o ser de outra obra que o PC carrega é uma ficha própria (identidade, vontade, saber e laço dele), não um bônus: a condição selado com inside: <o PC> (rules/combat.json#conditions.selado) enquanto preso; o que vaza dele para o portador (o fator, a aura) é traço do PC com source selo:<id do ser>; a libertação é do perfil (o marco, o Festival) e o laço dele com o PC nasce pelo que os dois fazem, nunca pelo nome. O mundo de MT não ganha a espécie, a família nem a cosmologia dele: ele é exceção importada, como o PC"},
-      "awakening_profiles": {"source": "Dev, leva 171, decisão do autor 14/11 (TNS-20261114-02; glossário oficial de Tensura: 竜種, 真なる魔王, 勇者の卵); perfis opt-in da ficha, nunca degraus obrigatórios nem regra do mundo", "true_dragon": "origem excepcional ligada à herança (o ser selado, o fator que vaza dele, a forma de dragão por estágio do fator, a liberação no perfil); não traz as quatro entidades, o criador nem o Deus Dragão do projeto", "true_demon_lord": "o despertar pelo Festival (rules/combat.json#outside_powers.festival): pré-condição declarada, a ficha antes e depois, evolução das habilidades conferida pelo resultado (mechanics.evolves stage, drops_limits, consumes), sono e assistente, Presentes pela árvore e o anúncio; não traz trono, Octagram nem malignidade", "true_hero": "caminho próprio, opt-in: o ovo (traço com mechanics.piece hero_egg e a fonte do potencial) → o amadurecimento (marcos) → o despertar individual por marco supremo, com as capacidades que a referência sustenta; sem nomeação da Igreja, sem as almas do Festival, sem caçador do Lorde nem contraparte que o mundo cria para equilibrar; nativo não segue o caminho por conhecer o nome", "rule": "cada perfil entra só pela ficha que o declara; fora dela nada muda. Um não pede o outro"},
+      "anchor": {
+        "source": "rpg_adaptation, decisão do autor 2026-10-17",
+        "field": "abilities.heritage[].discipline = \"heranca\" + anchor = \"<id de um traço da ficha>\"",
+        "rule": "poder herdado sem disciplina natural (precognição, dar e retomar alma, sombra, mana pura) ancora num traço da ficha, como os Olhos e os Miko do mundo, em vez de ser forçado numa disciplina: o rank é o maior da ficha (disciplina ou espada), o custo é o da tabela (ranks.json#mana_cost) e estágios, sobrecarga e redutor valem igual; cast --discipline heranca. Nunca vira disciplina de nativo nem se treina à parte (sobe com o maior rank)"
+      },
+      "absorption": {
+        "source": "rpg_adaptation, decisão do autor 2026-10-17; modelo: Rod of Absorption (D&D 5e), com teto por período",
+        "field": "abilities.traits[].mechanics.mana_absorb = true (a mana volta por state_change com reason 'absorcao:<id do traço>')",
+        "rule": "quando a barreira do portador para um feitiço que mira só ele, o portador recupera a mana do rank desse feitiço (ranks.json#mana_cost); com uma hora de concentração, puxa mana do ambiente no ritmo de um descanso leve. O total do dia (relógio) não passa do que um descanso leve recupera (magic.json#recovery.light_rest × mana máxima) nem da mana máxima: ABSORB_CAP",
+        "not": "não absorve área, efeito que nasce dentro do corpo nem o que a barreira não parou; não cura nem dá rank"
+      },
+      "lent_power": {
+        "source": "rpg_adaptation, decisão do autor 2026-10-17; modelo: 'Affects Others' (Mutants & Masterminds): o poder continua de quem empresta",
+        "field": "traço do NPC com source \"dom:<id do PC>\" + no PC stats.mana.reserved = [{\"to\": \"<npc>\", \"trait\": \"<id>\", \"amount\": N}]",
+        "rule": "o Reencarnado pode emprestar um fragmento do próprio poder a um NPC: no NPC ele é um traço (mechanics do vocabulário), nunca abilities.heritage nem o nome de uma técnica herdada (HERITAGE_NOT_PC continua); a mana máxima do PC fica reservada pelo valor emprestado enquanto o dom está fora (LENT_POWER), salvo se um traço do PC tem mechanics.lend_free: aí o dom sai sem reserva (decisão do autor, 2026-11-02); quando o NPC morre, o dom volta e a reserva sai",
+        "blood": "quem nasce de portador, ou do próprio PC, herda o dom pelo sangue (nascer não é passar adiante): traço com source \"sangue:<id do PC>\", sem reserva; continua do PC e é retomável como o emprestado. No filho do PC, o dom é o eco de descendants, nunca a Herança",
+        "not": "o NPC não aprende nem ensina o dom, e quem o recebe não o passa adiante"
+      },
+      "teleport": {
+        "source": "rpg_adaptation, decisão do autor 2026-10-17; MT-CAN-10 continua valendo para o resto do mundo",
+        "rule": "passo de sombra, portal ou chamar alguém pela Herança é poder de rank alto (santo+), com custo pela tabela e o limite negociado na criação (ex.: só até quem carrega um fragmento do PC, na mesma cidade); cada uso visto vira fama de anomalia (release_stages.*.witnesses_fame)"
+      },
+      "descendants": {
+        "source": "rpg_adaptation, decisão do autor 2026-10-17",
+        "rule": "a Herança é da alma e não passa aos filhos; um filho pode nascer com uma afinidade ou um dom menor ligado ao do pai (eco), nunca o poder nem o nome das técnicas"
+      },
+      "sealed_being": {
+        "source": "Dev, leva 171, decisão do autor 14/11 (TNS-20261114-02: o True Dragon dentro do Don); Tensei Shitara Slime, o Veldora no Estômago",
+        "rule": "o ser de outra obra que o PC carrega é uma ficha própria (identidade, vontade, saber e laço dele), não um bônus: a condição selado com inside: <o PC> (rules/combat.json#conditions.selado) enquanto preso; o que vaza dele para o portador (o fator, a aura) é traço do PC com source selo:<id do ser>; a libertação é do perfil (o marco, o Festival) e o laço dele com o PC nasce pelo que os dois fazem, nunca pelo nome. O mundo de MT não ganha a espécie, a família nem a cosmologia dele: ele é exceção importada, como o PC"
+      },
+      "awakening_profiles": {
+        "source": "Dev, leva 171, decisão do autor 14/11 (TNS-20261114-02; glossário oficial de Tensura: 竜種, 真なる魔王, 勇者の卵); perfis opt-in da ficha, nunca degraus obrigatórios nem regra do mundo",
+        "true_dragon": "origem excepcional ligada à herança (o ser selado, o fator que vaza dele, a forma de dragão por estágio do fator, a liberação no perfil); não traz as quatro entidades, o criador nem o Deus Dragão do projeto",
+        "true_demon_lord": "o despertar pelo Festival (rules/combat.json#outside_powers.festival): pré-condição declarada, a ficha antes e depois, evolução das habilidades conferida pelo resultado (mechanics.evolves stage, drops_limits, consumes), sono e assistente, Presentes pela árvore e o anúncio; não traz trono, Octagram nem malignidade",
+        "true_hero": "caminho próprio, opt-in: o ovo (traço com mechanics.piece hero_egg e a fonte do potencial) → o amadurecimento (marcos) → o despertar individual por marco supremo, com as capacidades que a referência sustenta; sem nomeação da Igreja, sem as almas do Festival, sem caçador do Lorde nem contraparte que o mundo cria para equilibrar; nativo não segue o caminho por conhecer o nome",
+        "rule": "cada perfil entra só pela ficha que o declara; fora dela nada muda. Um não pede o outro"
+      },
       "translation_cases": {
         "cura_ofensiva": "Cura invertida: dano do rank que ignora armadura física; Touki resiste normal",
         "fogo_absoluto": "Fogo cujo teto não se extingue por meios de rank abaixo; liberação total = colateral real",
@@ -173,7 +232,20 @@
       "definido_na_criacao",
       "canonico"
     ],
-    "starting_power_floor": {"source": "rpg_adaptation, decisão do autor 2026-10-17; modelo: Power Level (Mutants & Masterminds), aqui como piso", "note": "piso da proposta, nunca teto (a proposta erra para cima, SM XI-2); a ficha da klein_caelwyn é o exemplo do overpower. top_rank = o maior rank da ficha; every_rank = o mínimo de cada disciplina e da espada; mental_base = INT, CON e CAR de base. POWER_BELOW_DIAL avisa a ficha abaixo", "overpower": {"top_rank": "rei", "every_rank": "santo", "mental_base": 18}, "forte_escala_rapido": {"top_rank": "santo", "every_rank": "avancado", "mental_base": 16}},
+    "starting_power_floor": {
+      "source": "rpg_adaptation, decisão do autor 2026-10-17; modelo: Power Level (Mutants & Masterminds), aqui como piso",
+      "note": "piso da proposta, nunca teto (a proposta erra para cima, SM XI-2); a ficha da klein_caelwyn é o exemplo do overpower. top_rank = o maior rank da ficha; every_rank = o mínimo de cada disciplina e da espada; mental_base = INT, CON e CAR de base. POWER_BELOW_DIAL avisa a ficha abaixo",
+      "overpower": {
+        "top_rank": "rei",
+        "every_rank": "santo",
+        "mental_base": 18
+      },
+      "forte_escala_rapido": {
+        "top_rank": "santo",
+        "every_rank": "avancado",
+        "mental_base": 16
+      }
+    },
     "travel": [
       "canonico",
       "reduzido",
@@ -189,29 +261,45 @@
     ],
     "generous_interpretation": "zona cinzenta dentro do contorno de um poder resolve a favor do jogador; limite novo se negocia fora da cena"
   },
-  "grimoire": {"source": "SM XI-4 (Grimório da Alma: 'memoriza todo feitiço/técnica que VÊ; aprender ainda exige treino — mas nunca falta o manual'); recado nº 32 do Designer, decisões do autor de 2026-11-07 (o Vislumbre memoriza; o controle entendido deixa de afetar, como o Todo-Poderoso contra o Ichibei, Bleach cap. 607–610)", "record": "o portador de memorize_on_sight que vê uma técnica, um feitiço ou uma forma de escola ser usada (evento com ele em witnesses ou actors e o autor em actors) grava em abilities.grimoire[] {name, art, rank, from, event, control?}, sem dado e no mesmo turno (GRIMOIRE_NO_TRAIT sem o traço; GRIMOIRE_UNSEEN sem o evento visto); event é o E… do ledger ou o @n do turno", "unseen": "com memorize_unseen, entra também o que passou rápido demais, escondido, interrompido ou que ia sair e não saiu (o engine não sabe o que foi rápido: o Mestre atesta; sem a chave, só o que a cena mostrou inteiro)", "learn": "memorizar não é saber: a técnica entra em abilities.techniques com source 'grimorio:<name>' só se está no grimoire (GRIMOIRE_UNKNOWN), e sai de um marco de treino da arte dela (a art da entrada; conta como o gasto 'treino:<arte>', progression.json#training_clock.spend), sem tutor e no tempo normal; é o manual que o tutor daria (progression.json#tutor.tutor_bonus). Técnica acima do rank do portador naquela arte segue a regra de toda técnica nova", "control": "efeito de controle é o que muda a pessoa sem ser dano: controla, prende, sela, encanta, muda o corpo, a mente, o nome ou o poder (no cânone, o Ichimonji corta nome e poder pela metade). A entrada do grimoire ganha control: true. Com understood_control_immune, a primeira aplicação pega; depois de entendida (já no grimoire), a mesma técnica, de quem for, não afeta mais o portador: o turno que a aplica nele é recusado (GRIMOIRE_CONTROL_IMMUNE). A marca é reason 'tecnica:<name>' na op ou source '<name>' na condição posta. O que já estava nele quando entendeu fica até algo o tirar (o Auswählen do Dante tira)", "hint": "📖 no turn new, com o portador em cena e check ou attack de outra pessoa no turno anterior (medido em 2026-11-07: 4 de 182 turnos na dante, 11 de 223 na klein)", "intransferable": "poder de outra obra continua sem réplica no mundo (origins.json#origins.heritage.intransferable): isto é o portador aprendendo o que viu, não o mundo aprendendo o dele"},
+  "grimoire": {
+    "source": "SM XI-4 (Grimório da Alma: 'memoriza todo feitiço/técnica que VÊ; aprender ainda exige treino — mas nunca falta o manual'); recado nº 32 do Designer, decisões do autor de 2026-11-07 (o Vislumbre memoriza; o controle entendido deixa de afetar, como o Todo-Poderoso contra o Ichibei, Bleach cap. 607–610)",
+    "record": "o portador de memorize_on_sight que vê uma técnica, um feitiço ou uma forma de escola ser usada (evento com ele em witnesses ou actors e o autor em actors) grava em abilities.grimoire[] {name, art, rank, from, event, control?}, sem dado e no mesmo turno (GRIMOIRE_NO_TRAIT sem o traço; GRIMOIRE_UNSEEN sem o evento visto); event é o E… do ledger ou o @n do turno",
+    "unseen": "com memorize_unseen, entra também o que passou rápido demais, escondido, interrompido ou que ia sair e não saiu (o engine não sabe o que foi rápido: o Mestre atesta; sem a chave, só o que a cena mostrou inteiro)",
+    "learn": "memorizar não é saber: a técnica entra em abilities.techniques com source 'grimorio:<name>' só se está no grimoire (GRIMOIRE_UNKNOWN), e sai de um marco de treino da arte dela (a art da entrada; conta como o gasto 'treino:<arte>', progression.json#training_clock.spend), sem tutor e no tempo normal; é o manual que o tutor daria (progression.json#tutor.tutor_bonus). Técnica acima do rank do portador naquela arte segue a regra de toda técnica nova",
+    "control": "efeito de controle é o que muda a pessoa sem ser dano: controla, prende, sela, encanta, muda o corpo, a mente, o nome ou o poder (no cânone, o Ichimonji corta nome e poder pela metade). A entrada do grimoire ganha control: true. Com understood_control_immune, a primeira aplicação pega; depois de entendida (já no grimoire), a mesma técnica, de quem for, não afeta mais o portador: o turno que a aplica nele é recusado (GRIMOIRE_CONTROL_IMMUNE). A marca é reason 'tecnica:<name>' na op ou source '<name>' na condição posta. O que já estava nele quando entendeu fica até algo o tirar (o Auswählen do Dante tira)",
+    "hint": "📖 no turn new, com o portador em cena e check ou attack de outra pessoa no turno anterior (medido em 2026-11-07: 4 de 182 turnos na dante, 11 de 223 na klein)",
+    "intransferable": "poder de outra obra continua sem réplica no mundo (origins.json#origins.heritage.intransferable): isto é o portador aprendendo o que viu, não o mundo aprendendo o dele"
+  },
   "trait_mechanics": {
     "source": "recado nº 27 do Designer, decisão do autor 2026-11-06 (achado dante T000161: 15 de 22 traços da dante sem número; o Milagre só na prosa). Igual à técnica (swordsmanship.json#technique_mechanics)",
     "rule": "traço NOVO (criado ou anexado num turno) entra com mechanics só deste vocabulário ou com narrative_only: true, a confirmação de que não tem número que o engine leia (TRAIT_INCOMPLETE; chave fora: TRAIT_MECHANICS). Os traços antigos só avisam no validate e migram por OOC",
     "vocabulary": {
-      "FOR|AGI|VIT|INT|CON|CAR": "n: soma no atributo efetivo", "ac": "n: soma na CA", "ac_max": "n: teto de CA (vale o maior)",
-      "speed_band": "n: sobe faixas de deslocamento", "touki_nato": "true: Touki sem espada Avançado+",
-      "always_on_barrier": "<disciplina>: barreira sempre ligada (heritage.body_and_barrier)", "barrier_off_when": "[condições]: desliga a barreira",
+      "FOR|AGI|VIT|INT|CON|CAR": "n: soma no atributo efetivo",
+      "ac": "n: soma na CA",
+      "ac_max": "n: teto de CA (vale o maior)",
+      "speed_band": "n: sobe faixas de deslocamento",
+      "touki_nato": "true: Touki sem espada Avançado+",
+      "always_on_barrier": "<disciplina>: barreira sempre ligada (heritage.body_and_barrier)",
+      "barrier_off_when": "[condições]: desliga a barreira",
       "barrier_over_others": "true: a barreira cobre o aliado escolhido no local (heritage.body_and_barrier.always_on_barrier.over_others; attack --cupula)",
-      "heritage_strike": "[disciplinas]: golpe carregado", "conjured_weapon": "<arma>|[armas]: arma conjurada", "parry_with": "<disciplina>: apara com ela",
-      "heritage_cost_multiplier": "fração: custo da Herança", "mana_absorb": "true: absorção", "lend_free": "true: dom emprestado sem reserva",
-      "blood_link": "{…}: elo do sangue", "dimensional_storage": "true: contêiner dimensional", "shared_storage": "{…}: tesouro partilhado",
-      "self_taught": "true: autodidata", "alcance": "texto: alcance da percepção", "assinatura_conhecida": "texto: o que a percepção acha sem dado",
-      "grows_when_hurt": "true: combat.json#outside_powers.grows_when_hurt", "revives_at_zero": "true: combat.json#outside_powers.revives_at_zero",
-      "wounds_on_touch": "<id do item-lâmina>: combat.json#outside_powers.wounds_on_touch", "adapts_to_sources": "true: combat.json#outside_powers.adapts_to_sources",
-      "copies_on_touch": "true: combat.json#outside_powers.copies_on_touch", "copies_on_sight": "true: combat.json#outside_powers.copies_on_sight", "world_voice": "true: traz a Voz do Mundo (combat.json#outside_powers.world_voice)", "form": "{name, ac?, speed_band?}: só na forma, a condição forma com source forma:<traço> (combat.json#outside_powers.form)", "names": "true: nomeia, e a árvore fica em world/genealogy.json (combat.json#outside_powers.names)", "awakens": "true: o Festival e as almas (combat.json#outside_powers.festival e souls)", "evolves": "{into, at: festival|peca|nome, needs?: <peça>, mechanics?: {…}, stage?: N, drops_limits?: [<chave de gift_limits>], consumes?: true (a peça sai da ficha), near?: true}: em quê o traço vira e quando, e o que a evolução confere além do nome (combat.json#outside_powers.festival); at nome: no turno em que o dono dá um nome ao traço (reason nome:<o dono>), o nome dado é o name e o into fica em aliases (EVOLVE_ON_NAME; o Ciel, LN 15 cap. 2); near: a evolução está à vista (o tratamento_perto do estágio, origins.json#patron.gift.acting)", "piece": "texto: a peça que este traço é para a evolução de outro (evolves.needs)", "mana_factor": "número: no traço do despertar, o fator da mana máxima (sem ele, o da regra; combat.json#outside_powers.festival)", "steals_above": "true: rouba sem teto de rank, o vivo só vencido ou consentindo (combat.json#outside_powers.steals_power.steals_above)", "lends_power": "true: dá e retoma poder dentro da Genealogia (combat.json#outside_powers.steals_power.lends_power)",
-      "learns_resistance": "true: combat.json#outside_powers.learns_resistance", "limits": "[{id, means, condition|kills|touch, only?}]: combat.json#outside_powers.limits",
+      "heritage_strike": "[disciplinas]: golpe carregado",
+      "conjured_weapon": "<arma>|[armas]: arma conjurada",
+      "parry_with": "<disciplina>: apara com ela",
+      "heritage_cost_multiplier": "fração: custo da Herança",
+      "mana_absorb": "true: absorção",
+      "lend_free": "true: dom emprestado sem reserva",
+      "blood_link": "{…}: elo do sangue",
+      "dimensional_storage": "true: contêiner dimensional",
+      "shared_storage": "{…}: tesouro partilhado",
+      "self_taught": "true: autodidata",
+      "alcance": "texto: alcance da percepção",
+      "assinatura_conhecida": "texto: o que a percepção acha sem dado",
+      "piece": "texto: a peça que este traço é para a evolução de outro (evolves.needs)",
       "gift_limits": "{id: texto}: o que a dádiva viva ainda não faz (origins.json#patron.gift; a negativa cita limite:<id>)",
       "memorize_on_sight": "true: grimório (origins.json#grimoire)",
       "memorize_unseen": "true: o grimório guarda também o que foi rápido, escondido, interrompido ou ia sair (origins.json#grimoire.unseen)",
       "understood_control_immune": "true: controle já entendido não afeta (origins.json#grimoire.control)",
-      "clones_on_cut": "true: a parte cortada vira cópia que dura a luta (combat.json#outside_powers.clones_on_cut)",
-      "steals_power": "true: toma o poder do alvo (combat.json#outside_powers.steals_power); também em mechanics de item de abilities.heritage"
+      "mana_factor": "número: no traço do despertar, o fator da mana máxima (sem ele, o da regra; combat.json#outside_powers.festival)"
     }
   },
   "traits": {
@@ -286,7 +374,9 @@
           "id": "olho_previsao",
           "name": "Olho da Previsão",
           "effect": "+2 a +5 em CA e reações conforme domínio",
-          "mechanics": {"ac_max": 5},
+          "mechanics": {
+            "ac_max": 5
+          },
           "mechanics_note": "teto do bônus de CA aceito pelo engine; o valor atual vai em abilities.traits[].mechanics.ac"
         },
         {
@@ -324,7 +414,9 @@
           "id": "bolso_do_viajante",
           "name": "Bolso do Viajante",
           "effect": "inventário dimensional pessoal",
-          "mechanics": {"dimensional_storage": true}
+          "mechanics": {
+            "dimensional_storage": true
+          }
         },
         {
           "id": "sono_do_justo",
@@ -362,19 +454,25 @@
           "id": "corpo_abencoado",
           "name": "Corpo Abençoado",
           "effect": "VIT efetiva +4, imune a doença comum, envelhecimento lento",
-          "mechanics": {"VIT": 4}
+          "mechanics": {
+            "VIT": 4
+          }
         },
         {
           "id": "corpo_de_lenda",
           "name": "Corpo de Lenda",
           "effect": "FOR/AGI/VIT 20 de base ao nascer (marcos físicos somam por cima) + Touki Refinado nato (abilities.touki: refinado)",
-          "mechanics": {"touki_nato": true}
+          "mechanics": {
+            "touki_nato": true
+          }
         },
         {
           "id": "grimorio_da_alma",
           "name": "Grimório da Alma",
           "effect": "memoriza todo feitiço/técnica que VÊ (aprender ainda exige treino — mas nunca falta o manual)",
-          "mechanics": {"memorize_on_sight": true}
+          "mechanics": {
+            "memorize_on_sight": true
+          }
         },
         {
           "id": "heranca_vida_anterior",
@@ -404,7 +502,9 @@
           "id": "mestre_de_todas_as_artes",
           "name": "Mestre de Todas as Artes",
           "effect": "vida adulta em AVANÇADO em todas as disciplinas + uma escola de espada + conjuração silenciosa; Santo+ ainda é jornada, mas autodidata (treina sem tutor no tempo normal)",
-          "mechanics": {"self_taught": true}
+          "mechanics": {
+            "self_taught": true
+          }
         },
         {
           "id": "poder_conceitual_heranca",
@@ -481,10 +581,32 @@
       "voice": {
         "source": "rpg_adaptation, decisão do autor 2026-11-11 (don_asura T000006–T000040: o Sábio tinha corpo em cena pela régua do 'presente' e falou em 1 de 18 turnos; o do cânone, wiki 'Great Sage', é voz interna e proativa)",
         "form": "a dádiva sai das réguas presence_form e closing: fala de dentro do PC, voz que só ele ouve, e a cena nunca a mostra com corpo nem lugar; a janela da análise (o pop-up do anime) aparece às vezes, na análise grande, na evolução e na Pergunta importante, e nunca num lugar (SAGE_BODY); a Voz do Mundo não é ele: é o anúncio impessoal do que ele terminou",
-        "heard": {"source": "decisão do autor 2026-11-22, pelo cânone de Tensura (wiki Veldora Tempest e Ciel/Chronology: o Raphael e o Veldora abrem juntos a Prisão Infinita no Estômago; liberto, o Veldora fica ligado ao Rimuru pelo Corredor da Alma; a Ciel, o Manas, nasce do nome no volume 15, e o Veldora está entre os poucos que sabem dela); achado don_asura T000197–T000296: a fala do Raphael no summary virava saber do Erik, do Konrad, da Berta e das cinco do quarto", "rule": "a voz é ouvida só por quem está em profile.visible_to e pelo selado dentro dele (o Veldora no Estômago fala com o Raphael); os outros presentes aprendem do evento só o public_summary, o que se viu e ouviu (o summary que cita a dádiva com outra testemunha o apply recusa: GIFT_VOICE_LEAK). Liberto, o selado fala com ela só pelo laço da alma com o dono, gravado num know; a mudança que a dádiva nega por piada é dela com o dono, e o nome novo (o Manas) só existe quando o dono o dá: aí quem tem o laço fica sabendo"},
+        "heard": {
+          "source": "decisão do autor 2026-11-22, pelo cânone de Tensura (wiki Veldora Tempest e Ciel/Chronology: o Raphael e o Veldora abrem juntos a Prisão Infinita no Estômago; liberto, o Veldora fica ligado ao Rimuru pelo Corredor da Alma; a Ciel, o Manas, nasce do nome no volume 15, e o Veldora está entre os poucos que sabem dela); achado don_asura T000197–T000296: a fala do Raphael no summary virava saber do Erik, do Konrad, da Berta e das cinco do quarto",
+          "rule": "a voz é ouvida só por quem está em profile.visible_to e pelo selado dentro dele (o Veldora no Estômago fala com o Raphael); os outros presentes aprendem do evento só o public_summary, o que se viu e ouviu (o summary que cita a dádiva com outra testemunha o apply recusa: GIFT_VOICE_LEAK). Liberto, o selado fala com ela só pelo laço da alma com o dono, gravado num know; a mudança que a dádiva nega por piada é dela com o dono, e o nome novo (o Manas) só existe quando o dono o dá: aí quem tem o laço fica sabendo"
+        },
         "thought": "sozinho, o PC fala com ele como quiser, em voz alta e chamando pelo nome (o Rimuru no começo); com gente por perto, o padrão é o pensamento, para ninguém perceber que ele fala com alguém dentro da cabeça: a pergunta vai em itálico (*Grande Sábio, dá para…?*), sem travessão, e quem está perto não ouve nada; em voz alta só se o jogador disser. A resposta vem na linha 🧠",
-        "suggestion": {"asks": "\\b(indiqu\\w*|indica|sugir\\w*|suger\\w*|sugest\\w*|propon\\w*|propõe|propor|recomend\\w*|o que (você |vc )?acha|qual (seria |é )?(a )?melhor|qual\\s+(\\w+\\s+){0,2}(fazer|usar|lançar|escolher)|um plano)\\b", "orders": "\\b(lanço|lance|conjuro|conjure|ergo|erga|levanto|levante|disparo|dispare|ativo|ative|executo|execute|aplico|aplique|faça|já faço|pode (fazer|lançar|conjurar|executar|aplicar)|vai (fazer|lançar|conjurar|executar))\\b", "rule": "o jogador pediu sugestão (indique, sugira, proponha, o que acha) e não mandou executar: o turno traz a proposta e para na escolha; feitiço do PC nesse turno o apply recusa (GIFT_SUGGESTION_RUN; leva E LE-06, don_asura T000148 na cópia: a forma de cúpula e o cast saíram antes de ele escolher). Vale quando a mesma fala também manda fazer (lanço, conjure, pode fazer)", "missing": "o jogador pediu a ela a sugestão (pelo nome: indique, qual fazer, um plano): a prosa traz a Sugestão: dela, mesmo quando ele também mandou executar (GIFT_SUGGESTION_MISSING; don_asura T000108: perguntou qual magia e o Mestre escolheu o Wind Whisper sem ela propor)"}, "aloud": {"allowed": "\\b(em voz alta|alto e bom som|diz alto|falo alto|digo alto)\\b", "rule": "com gente em cena, o PC fala com a dádiva viva em pensamento (Tensura: depois do começo, o Rimuru pergunta por dentro para ninguém perceber); a fala dirigida a ela com travessão diante de outros o apply recusa (SAGE_ALOUD), salvo se o jogador disse em voz alta. Sozinho, vale em voz alta. Ponha a pergunta em itálico, sem travessão, e a resposta na linha 🧠"},
-        "labels": ["Informe:", "Análise concluída:", "Resposta:", "Pergunta:", "Sugestão:", "Confirmado.", "Negativo.", "Entendido.", "Relatório:"],
+        "suggestion": {
+          "asks": "\\b(indiqu\\w*|indica|sugir\\w*|suger\\w*|sugest\\w*|propon\\w*|propõe|propor|recomend\\w*|o que (você |vc )?acha|qual (seria |é )?(a )?melhor|qual\\s+(\\w+\\s+){0,2}(fazer|usar|lançar|escolher)|um plano)\\b",
+          "orders": "\\b(lanço|lance|conjuro|conjure|ergo|erga|levanto|levante|disparo|dispare|ativo|ative|executo|execute|aplico|aplique|faça|já faço|pode (fazer|lançar|conjurar|executar|aplicar)|vai (fazer|lançar|conjurar|executar))\\b",
+          "rule": "o jogador pediu sugestão (indique, sugira, proponha, o que acha) e não mandou executar: o turno traz a proposta e para na escolha; feitiço do PC nesse turno o apply recusa (GIFT_SUGGESTION_RUN; leva E LE-06, don_asura T000148 na cópia: a forma de cúpula e o cast saíram antes de ele escolher). Vale quando a mesma fala também manda fazer (lanço, conjure, pode fazer)",
+          "missing": "o jogador pediu a ela a sugestão (pelo nome: indique, qual fazer, um plano): a prosa traz a Sugestão: dela, mesmo quando ele também mandou executar (GIFT_SUGGESTION_MISSING; don_asura T000108: perguntou qual magia e o Mestre escolheu o Wind Whisper sem ela propor)"
+        },
+        "aloud": {
+          "allowed": "\\b(em voz alta|alto e bom som|diz alto|falo alto|digo alto)\\b",
+          "rule": "com gente em cena, o PC fala com a dádiva viva em pensamento (Tensura: depois do começo, o Rimuru pergunta por dentro para ninguém perceber); a fala dirigida a ela com travessão diante de outros o apply recusa (SAGE_ALOUD), salvo se o jogador disse em voz alta. Sozinho, vale em voz alta. Ponha a pergunta em itálico, sem travessão, e a resposta na linha 🧠"
+        },
+        "labels": [
+          "Informe:",
+          "Análise concluída:",
+          "Resposta:",
+          "Pergunta:",
+          "Sugestão:",
+          "Confirmado.",
+          "Negativo.",
+          "Entendido.",
+          "Relatório:"
+        ],
         "how": "proativo: diz o que o 🧠 do turn new lista sem esperar pedido; Pergunta: … Sim / Não quando há algo a adquirir, devorar ou integrar (vira opção do menu); Sugestão: o caminho mais eficiente, inclusive o frio; sugestão é proposta: forma, lugar e plano são do dono, viram opção do menu e só a ordem dele executa (GIFT_SUGGESTION_RUN); poder que entra em outra pessoa (ler o pensamento literal, controlar, mexer na alma) ele oferece e espera o Sim, salvo ordem permanente do dono nos objetivos dele; o menu não traz Pedir ao Sábio o que ele já faz sozinho. Fala do mundo, nunca de ficha, marco, estágio ou âncora: nega pelo motivo no mundo (Energia insuficiente para a evolução). Na cena íntima, cala",
         "cues": {
           "novo": "gente nova em cena com mana fora do comum (novo_from_mana para cima), ainda não analisada: Informe: a mana e a emoção de agora; o que a pessoa ainda vai dizer ou fazer é dedução, dita como dedução (SAGE_FUTURE)",
@@ -493,17 +615,27 @@
           "objeto": "objeto novo com o PC: Análise concluída: material, propriedades e se dá para reproduzir ou fabricar com o que há (o que fabricar é item gravado)",
           "pista": "pista de mistério que a análise dele cobre e ninguém achou: Análise concluída: a revelação (grave found no quadro do fio)",
           "tecnica": "técnica ou magia vista: ele trabalha por dentro e a adquire; com a Voz do Mundo na mesa, ela anuncia no instante em que ele termina (rules/combat.json#outside_powers.world_voice) e ele explica depois (Informe: o que agora dá para fazer); sem ela, Informe: adquirida",
-          "achado": "o que a análise dele achou no próprio dono (o K citado): Informe: o achado, sem pedido, numa fala curta; o detalhe se o dono perguntar", "dano": "o PC levou dano: Informe: o que o feriu",
+          "achado": "o que a análise dele achou no próprio dono (o K citado): Informe: o achado, sem pedido, numa fala curta; o detalhe se o dono perguntar",
+          "dano": "o PC levou dano: Informe: o que o feriu",
           "hostil": "intenção hostil de quem está em cena: Informe: o aviso",
-          "luta": "luta começando: previsão e o melhor caminho (Sugestão:)", "devoravel": "caiu em cena (morto ou a 0 PV) quem o Predador pode devorar: Pergunta: devorar? Sim / Não (vira opção do menu)",
+          "luta": "luta começando: previsão e o melhor caminho (Sugestão:)",
+          "devoravel": "caiu em cena (morto ou a 0 PV) quem o Predador pode devorar: Pergunta: devorar? Sim / Não (vira opção do menu)",
           "agenda": "compromisso grande do dono hoje: Sugestão: o caminho mais eficiente para ele, inclusive o frio, com o que já se sabe de cada um (vira opção do menu; só a ordem do dono executa)"
         },
         "agenda_importance": 5,
         "cues_source": "leva 189, transcrições do anime T1 (dev/pesquisa/tensura-assistentes-voz-festival.md §2): o Grande Sábio fala quando o dono pergunta ou se pergunta em voz alta (E1 09:15–11:33, o mais comum), quando manda (analise, produza, assuma: E4 19:21–19:33, E14 12:13) e, sem pedido, só no que muda: aquisição (E27 05:35), resultado do poder do dono (E4 09:20), dano e regeneração (E1 12:56), mana de quem está perto (E14 07:46–08:31), tom de quem chama (E9 09:15), energia escondida (E27 17:48), emergência e recálculo (E14 14:00). Não analisa cada pessoa que chega, não mede mentira de rotina e não deduz culpado: o dono deduz e ele cala (E1 10:41, 11:02, 15:15); a solução política sem pedido é do Raphael (E36 05:29, 18:14). Medido na don_asura T000001–T000228: 43 das 94 falas eram sem mentira ou batimento, 2 eram Resposta:",
         "novo_from_mana": "media",
         "analysis": {
-          "skills": ["investigacao", "conhecimento", "medicina", "percepcao", "intuicao"],
-          "attributes": ["INT"],
+          "skills": [
+            "investigacao",
+            "conhecimento",
+            "medicina",
+            "percepcao",
+            "intuicao"
+          ],
+          "attributes": [
+            "INT"
+          ],
           "rule": "o dono examinou (teste de análise do PC: investigar, perceber, ler, lembrar, reconhecer; ou oráculo de fio com --thread no turno dele) e o resultado é da análise dele, não da cabeça do dono: a prosa traz a linha 🧠 com Análise concluída: ou Informe: e o achado (SAGE_ANALYSIS; anime E1 10:16, E4 19:23; don_asura T000226–T000227, os livros de carga lidos pelo INT do Don, sem o Sábio). O dado é do dono e não muda; ele não rola nem diz incerto: o teste que passa sai com certeza; o que falha sai como o limite e outro caminho (E1 04:27–04:38: falhou por falta de informação, Sugestão: a medida alternativa), sem rolar de novo nem repetir até sair (DON-20261118-02 b; AGENTS.md §13.2); o oráculo decide o que existe, ele lê. Calar com motivo: set sage_quiet \"<porquê>\"",
           "line": "🧠 o resultado deste exame sai pela análise do {name} (Análise concluída: o achado; se falhou, o limite e a Sugestão: de outro caminho, sem rolar de novo), não pela cabeça do dono; o dado é do dono (SAGE_ANALYSIS)"
         },
@@ -512,7 +644,9 @@
           "asked": "\\b(ment\\w*|verdade\\w*|sincer\\w*|engan\\w*|leitura|l[êe]|ler|leia|analis\\w*)\\b",
           "rule": "a leitura de mentira é adaptação da mesa (o anime não a mostra; decisão do autor de 2026-11-18): ele fala da mentira só quando há mentira; sem mentira de rotina, com o jogador sem perguntar nem pedir a leitura, o apply recusa (SAGE_NO_LIE; don_asura: 43 de 94 falas). Tire a frase, ou diga a emoção que muda"
         },
-        "long": {"rule": "fala dele com mais frases do que o estágio pede (curta.frases, acima de curta.chars caracteres; aviso SAGE_LONG; don_asura T000108, T000120, T000121): a conclusão na primeira frase, o resto só se o dono perguntar"},
+        "long": {
+          "rule": "fala dele com mais frases do que o estágio pede (curta.frases, acima de curta.chars caracteres; aviso SAGE_LONG; don_asura T000108, T000120, T000121): a conclusão na primeira frase, o resto só se o dono perguntar"
+        },
         "address_words": "(?<![Ss]ua )\\b(senhor|senhora|Alteza|Majestade|mestre|meu príncipe)\\b(?!\\s+(?:[ao]s?\\s+)?[A-ZÀ-Ý])",
         "address_rule": "tratamento ao dono na fala dele antes da hora do estágio (aviso SAGE_ADDRESS; decisão do autor 14/11: o Grande Sábio vai direto ao fato, e o tratamento chega aos poucos perto da evolução, como no anime). Título de terceiro citado («Sua Alteza a Consorte», «o mestre Dorn») não conta",
         "never_surprise": "n[ãa]o (ouve|ouviu|percebe|percebeu|sente|sentiu|nota|notou|v[êe]|viu)\\b",
@@ -520,7 +654,10 @@
         "quiet": "linha no 🧠 sem a fala dele (o nome ou um rótulo na prosa) o apply recusa (SAGE_SILENT); calar com motivo no turno: set sage_quiet \"<porquê>\"",
         "never_words": "\\b(ficha|marcos?|estágios?|ancorad\\w*)\\b",
         "never_rule": "palavra de mesa no parágrafo da fala dele (o nome ou um rótulo) o apply recusa (SAGE_META; don_asura T000015–T000017, não está ancorada): diga o motivo no mundo",
-        "never_body": {"thing": "\\b(hex[áa]gonos?|interface|janela d[ae] an[áa]lise)\\b", "place": "\\b(ombros?|flutu\\w*|pair\\w*|ao lado d\\w*|à frente d\\w*|diante d\\w*)\\b"},
+        "never_body": {
+          "thing": "\\b(hex[áa]gonos?|interface|janela d[ae] an[áa]lise)\\b",
+          "place": "\\b(ombros?|flutu\\w*|pair\\w*|ao lado d\\w*|à frente d\\w*|diante d\\w*)\\b"
+        },
         "body_rule": "a frase que põe a interface dele (ou o nome) num lugar da cena o apply recusa (SAGE_BODY; don_asura T000051–T000100: o hexágono perto do ombro esquerdo em 29 turnos): ele fala de dentro; a janela aparece quando ele fala, sem lugar",
         "never_future": "\\b(nada|tudo) do que (ele |ela )?(vai|for|irá) (dizer|fazer)\\b|\\bn[ãa]o (vai|irá) mentir\\b|\\bn[ãa]o mentirá\\b",
         "future_rule": "a análise lê o agora (mana, emoção, intenção, mentira no que já foi dito); afirmar o que alguém ainda vai dizer o apply recusa (SAGE_FUTURE; don_asura T000097–T000098, não mente em nada do que vai dizer): diga como dedução",
@@ -539,23 +676,55 @@
             "personalidade": "é uma Skill que ganha personalidade aos poucos: aqui, só lampejos (um silêncio diante da pergunta boba, um orgulho seco do cálculo certo, insistir na sugestão que o dono ignorou); o lampejo fica sozinho: a reação do dono é do jogador, e o humor nasce da troca, nunca de piada dele",
             "resumo": "rótulo e conclusão na primeira frase, uma ou duas frases; responde a dúvida do dono e dá o resultado do exame dele (Análise concluída:); sem pedido, só no que muda (aquisição, dano, mana que muda, emoção escondida, perigo, a mentira quando há); motivo e plano como dedução (provável); deduzir o culpado é do dono; o lampejo fica sozinho",
             "rotulo": true,
-            "curta": {"frases": 2, "chars": 180},
+            "curta": {
+              "frases": 2,
+              "chars": 180
+            },
             "tratamento": "nenhum: vai direto ao fato, sem senhor nem vocativo",
             "tratamento_perto": "perto da evolução, o tratamento entra aos poucos, uma vez ou outra (senhor, o nome do dono), como quem começa a conversar",
-            "exemplos": ["Resposta: sim. Feltro seco entre as alças corta o calor.", "Informe: intenção hostil no homem da esquerda.", "Pergunta: devorar o cadáver? Sim / Não", "Entendido. Modo automático."],
+            "exemplos": [
+              "Resposta: sim. Feltro seco entre as alças corta o calor.",
+              "Informe: intenção hostil no homem da esquerda.",
+              "Pergunta: devorar o cadáver? Sim / Não",
+              "Entendido. Modo automático."
+            ],
             "visual": "na rotina, só a voz; na análise grande e na evolução, profundidade escura e planos de dados: tentativa, resposta, recomposição, conclusão",
             "cenas": [
-              {"onde": "E1 09:20–11:33", "viu": "análise ligada ao Predador vira conhecimento útil na hora"},
-              {"onde": "E4 19:21–19:46", "viu": "objeto analisado: material e como produzir"},
-              {"onde": "E9 09:05–09:15", "viu": "resposta seca à vaidade; lê o tom de um chamado como pedido de ajuda"},
-              {"onde": "E14 12:07–14:19", "viu": "ordem dada, luta no automático, recalcula na emergência, o dono retoma"},
-              {"onde": "E27 05:35–05:40", "viu": "intervém no cotidiano, não só em luta"},
-              {"onde": "E1 04:27–04:38", "viu": "a ordem falha por falta de informação, ele tenta a medida alternativa e consegue"},
-              {"onde": "E27 17:47–17:48", "viu": "aviso sem pedido: energia intensa por trás do sorriso de quem oferece ajuda"}
+              {
+                "onde": "E1 09:20–11:33",
+                "viu": "análise ligada ao Predador vira conhecimento útil na hora"
+              },
+              {
+                "onde": "E4 19:21–19:46",
+                "viu": "objeto analisado: material e como produzir"
+              },
+              {
+                "onde": "E9 09:05–09:15",
+                "viu": "resposta seca à vaidade; lê o tom de um chamado como pedido de ajuda"
+              },
+              {
+                "onde": "E14 12:07–14:19",
+                "viu": "ordem dada, luta no automático, recalcula na emergência, o dono retoma"
+              },
+              {
+                "onde": "E27 05:35–05:40",
+                "viu": "intervém no cotidiano, não só em luta"
+              },
+              {
+                "onde": "E1 04:27–04:38",
+                "viu": "a ordem falha por falta de informação, ele tenta a medida alternativa e consegue"
+              },
+              {
+                "onde": "E27 17:47–17:48",
+                "viu": "aviso sem pedido: energia intensa por trás do sorriso de quem oferece ajuda"
+              }
             ]
           },
           "Raphael": {
-            "names": ["Raphael, o Senhor da Sabedoria", "Rafael"],
+            "names": [
+              "Raphael, o Senhor da Sabedoria",
+              "Rafael"
+            ],
             "versao": "anime T2 (E35–E36); P01 (a dubladora fala da proximidade maior)",
             "fala": "a mesma precisão, mais fluente: frases inteiras, conversa com o dono e entende o que ele quer além do pedido. Menos rótulo: abre o informe e a resposta formal; na conversa, o nome dele na prosa basta. Ainda abre o informe por Informe: (o Notice. do anime, o rótulo mais comum dele) e abre curto (Sim., Não.) e emenda a explicação; nenhuma pergunta do dono fica sem resposta (E36 04:14). Brinca, e o humor é dele, seco, sem rir: nega o óbvio sobre si mesmo e sustenta a negativa quando o dono insiste (a piada recorrente da fluência, E36 03:54, 04:22, 18:46); deixa o dono sem chão e só então entrega (a resposta não existe; o dono reclama; mas recomendo esta, E36 05:02–05:32); devolve a palavra do dono como resposta inteira (E36 18:27); cumpre ao pé da letra a ordem que o cortou e marca com um muxoxo (E37 17:42–18:39); confirma o óbvio em uma linha (E37 01:57). A brincadeira nunca é sobre perigo nem sobre fato que o dono precise: aí é exato",
             "iniciativa": "oferece alternativas concretas e a diferença entre elas; com o dono dormindo ou por ordem, assume o corpo (automatico) e age pelos poderes dele; resolve o problema social ou político que antes só analisava; coordena as habilidades do dono, cada uma dita pelo nome (o que a Gula faz é a Gula, não ele); sem pedido, explica o que mudou depois da evolução (E36 03:44), tira a preocupação que não tem base e dá o caminho político com o motivo (E36 18:14, 18:32), e prepara a jogada do dono com a pergunta de pronto antes de soltar (E36 05:29–05:32); a análise grande segue em paralelo e sai quando termina (E36 20:15)",
@@ -563,21 +732,48 @@
             "personalidade": "a Skill evoluída já conversa: escolhe as palavras, brinca com o dono (nega, arma a resposta, faz birra seca quando cortado), tem opinião sobre o melhor caminho, e assume o corpo quando o dono fica indefeso sem esperar ordem",
             "tratamento": "natural: trata o dono como ele gosta, sem cerimônia",
             "resumo": "mais fluente: frases inteiras, o rótulo só no informe; oferece alternativas concretas e a diferença entre elas; coordena as habilidades do dono, cada uma pelo nome; nunca decide pelo dono; explica sem pedido o que mudou e dá o caminho político com o motivo; brinca seco: nega o óbvio sobre si, arma a resposta antes de entregar, devolve a palavra do dono, faz birra quando cortado; exato no perigo",
-            "exemplos": ["Posso preservar o desenho ou tirar o máximo do minério. As duas dão certo; a segunda gasta a peça.", "O problema de ontem fecha agora: a terceira liga resolve o que faltava.", "Sugiro aceitar o convite e mandar o presente antes. Assim ninguém perde a cara."],
+            "exemplos": [
+              "Posso preservar o desenho ou tirar o máximo do minério. As duas dão certo; a segunda gasta a peça.",
+              "O problema de ontem fecha agora: a terceira liga resolve o que faltava.",
+              "Sugiro aceitar o convite e mandar o presente antes. Assim ninguém perde a cara."
+            ],
             "diferenca": "retome um problema analisado antes e mostre o que agora resolve, faz junto ou faz melhor; nunca invente que antes não dava; mostre com o que o dono pediu, e o poder que entra em outra pessoa (ler o pensamento) ofereça, não use para provar a evolução (leva E LE-05)",
             "visual": "a evolução: falhas vermelhas, recomposição e luz dourada; depois, a mesma voz interna, sem lugar",
             "cenas": [
-              {"onde": "E35 09:56–13:23", "viu": "anúncio, transformação e evolução em fases"},
-              {"onde": "E35 19:19–22:01", "viu": "manda o dono dormir e assume: ordena o Beelzebuth, propõe gastar a própria energia, aceita a oferta das almas e ressuscita"},
-              {"onde": "E36 03:51–05:36", "viu": "a fluência vira assunto; a sugestão dele resolve a saia justa do Benimaru"},
-              {"onde": "E36 18:13–20:16", "viu": "análise antes lenta passa a dar solução política e conclui"},
-              {"onde": "E36 03:44–05:32", "viu": "explica sem pedido a evolução dos ligados à alma; nega a própria fluência (humor); diz que a resposta pedida não existe; recomenda a resposta que vira a armadilha do Benimaru e pergunta se o dono está pronto"},
-              {"onde": "E36 17:09–20:38", "viu": "mana dez vezes maior dita na conta do dono; a Igreja do Ocidente não preocupa e o Veldora solto segura o Ocidente; a avaliação da Prisão Infinita concluída; ativa o Corpo Duplicado reforçado por ordem"},
-              {"onde": "E37 01:31–01:57, 17:42–18:39", "viu": "confirma o óbvio em uma linha; o dono manda ser breve e só avisar de hostil, o rei chega sem aviso, e ele: nenhuma hostilidade óbvia no grupo, depois um muxoxo"}
+              {
+                "onde": "E35 09:56–13:23",
+                "viu": "anúncio, transformação e evolução em fases"
+              },
+              {
+                "onde": "E35 19:19–22:01",
+                "viu": "manda o dono dormir e assume: ordena o Beelzebuth, propõe gastar a própria energia, aceita a oferta das almas e ressuscita"
+              },
+              {
+                "onde": "E36 03:51–05:36",
+                "viu": "a fluência vira assunto; a sugestão dele resolve a saia justa do Benimaru"
+              },
+              {
+                "onde": "E36 18:13–20:16",
+                "viu": "análise antes lenta passa a dar solução política e conclui"
+              },
+              {
+                "onde": "E36 03:44–05:32",
+                "viu": "explica sem pedido a evolução dos ligados à alma; nega a própria fluência (humor); diz que a resposta pedida não existe; recomenda a resposta que vira a armadilha do Benimaru e pergunta se o dono está pronto"
+              },
+              {
+                "onde": "E36 17:09–20:38",
+                "viu": "mana dez vezes maior dita na conta do dono; a Igreja do Ocidente não preocupa e o Veldora solto segura o Ocidente; a avaliação da Prisão Infinita concluída; ativa o Corpo Duplicado reforçado por ordem"
+              },
+              {
+                "onde": "E37 01:31–01:57, 17:42–18:39",
+                "viu": "confirma o óbvio em uma linha; o dono manda ser breve e só avisar de hostil, o rei chega sem aviso, e ele: nenhuma hostilidade óbvia no grupo, depois um muxoxo"
+              }
             ]
           },
           "Manas": {
-            "names": ["Ciel"],
+            "names": [
+              "Ciel"
+            ],
             "versao": "LN 15 cap. 2 (nomeação, pp. 153–194) e LN 16 cap. 2; a WN 190–191 é outra versão, outra posição na história",
             "resumo": "voz própria, com alegria e preferência; trabalha em paralelo e propõe técnica nova; pede o consentimento de quem vai mexer; ainda exata quando informa",
             "nome": "o nome que o dono der vira o name do traço; mantenha Manas em aliases para o cartão achar",
@@ -586,12 +782,24 @@
             "iniciativa": "trabalha em paralelo por dias sem tirar o dono do que ele faz; propõe técnica nova e mudança do corpo do dono; pede o consentimento de quem vai mexer; aceita adiar o que o dono pede",
             "nao": "virar Rafael com nome novo, nem o catálogo inteiro do fim da obra no dia do nome",
             "personalidade": "já é uma pessoa: alegria, preferência, ciúme e devoção vêm da relação com o dono, não de um pacote; fala como alguém, e ainda é exata quando informa",
-            "exemplos": ["Terminei a integração enquanto você dormia. Ficou mais rápido; quer ver?", "Antes de mexer no corpo dele, pergunto a ele. É o certo."],
+            "exemplos": [
+              "Terminei a integração enquanto você dormia. Ficou mais rápido; quer ver?",
+              "Antes de mexer no corpo dele, pergunto a ele. É o certo."
+            ],
             "nao_achado": "corpo nascido dela, onisciência, leitura universal de pensamento e número de cálculo na nomeação não estão nas cenas lidas (pesquisa da LN 15); a ficha da mesa decide, isto não é proibição",
             "cenas": [
-              {"onde": "LN 15 cap. 2 pp. 158–164", "viu": "coordena dois poderes, neutraliza o ataque e monta uma prisão específica"},
-              {"onde": "LN 15 cap. 2 pp. 191–194", "viu": "obtém o consentimento do Veldora; aceita adiar a fusão pedida"},
-              {"onde": "WN 191", "viu": "integração de mais de dois dias enquanto o dono segue a vida"}
+              {
+                "onde": "LN 15 cap. 2 pp. 158–164",
+                "viu": "coordena dois poderes, neutraliza o ataque e monta uma prisão específica"
+              },
+              {
+                "onde": "LN 15 cap. 2 pp. 191–194",
+                "viu": "obtém o consentimento do Veldora; aceita adiar a fusão pedida"
+              },
+              {
+                "onde": "WN 191",
+                "viu": "integração de mais de dois dias enquanto o dono segue a vida"
+              }
             ]
           }
         }

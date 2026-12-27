@@ -1,7 +1,12 @@
 {
   "source": "rpg_adaptation, Demiurgus T-017 (2026-11-28): regra do engine sem mundo, subida das regras do MT; todo universo herda e o universo só troca números e nomes",
   "initiative": "d20 + mod(AGI) + bônus de escola",
-  "actions": ["principal", "movimento", "bonus", "reacao"],
+  "actions": [
+    "principal",
+    "movimento",
+    "bonus",
+    "reacao"
+  ],
   "physical_attack": "d20 + mod(FOR ou AGI) + bônus de rank da escola/arte vs CA",
   "nonlethal": {
     "source": "rpg_adaptation",
@@ -12,27 +17,47 @@
   "scale_resolution": "ranks.json#scale_resolution — 2+ ranks acima = narrativo, sem dados",
   "elite_duel": {
     "source": "SM §34",
-    "phases": ["leitura (Intuição ou INT oposto)", "abertura", "escalada", "decisão (clash final)"],
+    "phases": [
+      "leitura (Intuição ou INT oposto)",
+      "abertura",
+      "escalada",
+      "decisão (clash final)"
+    ],
     "clash_margin_through": 5,
     "clash_below_margin": "anulação mútua e onda de choque (a área paga)",
     "decision_is_final": true
   },
   "mass_battle": {
     "source": "SM §34",
-    "layers": ["estratégica (INT dos comandantes)", "tática (1–2 momentos em cena)", "consequência (mortos com nome, mapa, tratados)"],
-    "morale": {"roll": "2d6 + liderança", "vs": "pressão/baixas", "broken": "debandada"}
+    "layers": [
+      "estratégica (INT dos comandantes)",
+      "tática (1–2 momentos em cena)",
+      "consequência (mortos com nome, mapa, tratados)"
+    ],
+    "morale": {
+      "roll": "2d6 + liderança",
+      "vs": "pressão/baixas",
+      "broken": "debandada"
+    }
   },
   "composite_turn": {
     "source": "SM §34 — turno composto",
     "asked_by": "o jogador: manda 3–5 ações ou escolhe a opção de menu que as junta (o GM pode oferecê-la); o GM nunca compõe por conta própria (decisão do autor, 2026-10-28)",
     "allowed_when": "todas as sub-ações são de baixo risco relativo ao PC e nenhuma contém decisão em aberto",
-    "stops_when": ["uma sub-ação revela informação que muda as outras", "surge decisão moral/estratégica real ou cena de vínculo", "a CD se aproxima do patamar real do PC"]
+    "stops_when": [
+      "uma sub-ação revela informação que muda as outras",
+      "surge decisão moral/estratégica real ou cena de vínculo",
+      "a CD se aproxima do patamar real do PC"
+    ]
   },
   "critical": {
     "source": "rpg_adaptation",
     "note": "O SM não define crítico de arma; padrão d20 (decisão do autor 2026-10-04). Ferimento grave por crítico brutal segue em #death.grave_wounds",
     "rule": "ataque com grau critical_success (checks.json#degrees: só o 20 natural): dados de dano em dobro, modificador não; dano fixo (desarmado sem escola) dobra a base",
-    "by_band": {"com sobra": 0.5, "escala": 1},
+    "by_band": {
+      "com sobra": 0.5,
+      "escala": 1
+    },
     "by_band_note": "rpg_adaptation, decisão do autor 2026-10-10: a faixa da folga do golpe (checks.json#margin_bands, ou a distância de rank sem dado) soma essa fração dos dados de dano — 'com sobra' +½ (arredondado para cima, somando os grupos, no tipo do maior grupo), 'escala' e o 20 natural dobram; não somam entre si. Margem 10+ como crítico fazia o Santo critar 35–58% (CA não cresce com o rank); com +½, Santo com Estilo tira 50 em média e nunca cai em ≤ 2 golpes (arquivo/playtest:dev/playtest/margem_bench.py; replay: dano médio 48, duelo de 3–5 golpes)"
   },
   "defense": {
@@ -56,19 +81,74 @@
     "withdraw": "recuar: ação principal; sai do corpo a corpo sem ataque de oportunidade"
   },
   "conditions": {
-    "queimando": {"per_turn": "1d6", "end": "ação para apagar; fogo Rei+ não apaga por meios comuns", "per_turn_source": "rpg_adaptation"},
-    "congelando": {"per_turn": "-1 AGI", "end": "AGI 0 = imobilizado"},
-    "sangrando": {"per_turn": "1d4", "end": "cura ou torniquete; VIT testa", "per_turn_source": "rpg_adaptation"},
-    "atordoado": {"effect": "perde a próxima ação", "end": "o Mestre tira a condição (op remove conditions[id=atordoado]) no turno da ação perdida; o attack de quem está atordoado recusa (STUNNED) até lá"},
-    "exausto": {"effect": "desvantagem em tudo", "trigger": "mana < 25% ou Touki esgotado"},
-    "medo": {"effect": "não avança; foge se piorar"},
-    "distraido": {"effect": "ataca com desvantagem e apara ou esquiva com desvantagem (o engine aplica no attack)", "enter": "quem distrai (invocação, aliado, isca) ocupa o alvo: op append conditions {id: distraido, source: <traço ou id de quem distrai>}; gravada no turno antes do attack, vale nele, como a zona (DEV-20261201-SL-13)", "end": "quem distrai some, cai, para de manter ou se afasta: op remove", "source": "decisão do autor 2026-12-01 (DEV-20261201-SL-11, klein T000017/T000018): a distração do soldadinho sem efeito de regra; desvantagem como a condição distraída do D&D 5e (Help) e do PF2e (off-guard)"},
-    "dormindo": {"effect": "não percebe nem reage; acordar gasta a ação; traço com mechanics.barrier_off_when ['dormindo'] desliga a barreira", "end": "barulho, dor, ser sacudido ou o sono que acaba; quem age, vê ou decide acorda no mesmo turno (ASLEEP_ACTS)", "source": "rpg_adaptation"},
-    "esgotamento_severo": {"effect": "desvantagem em tudo, sem liberação nem sobrecarga; horas de vulnerabilidade real", "trigger": "fim da liberação total da Herança", "blocks": ["release", "overcharge"], "source": "SM XI-5"},
-    "forma": {"source": "decisão do autor 2026-11-11 (plano Tensura §5)", "effect": "o portador na forma do traço (source forma:<traço>): vale o mechanics.form dele (outside_powers.form)", "end": "quando ele quer, por op remove"},
-    "automatico": {"source": "Tensei Shitara Slime: o Rimuru passa o corpo ao Grande Sábio contra o Geld (E14, 12:07–14:19) e o Raphael toma o corpo com ele dormindo no Festival (E35, 19:19–22:01); decisão do autor 2026-11-14 (TNS-20261113-08/09)", "effect": "o corpo do portador age pelo assistente (source automatico:<traço>, goal: o objetivo): o portador entra em actors com a ficha dele, mesmo dormindo (sem ASLEEP_ACTS), e quem decide é o assistente, só para o goal", "end": "goal cumprido ou o portador retoma (op remove)", "rule": "#outside_powers.auto_mode"},
-    "selado": {"source": "Tensei Shitara Slime: o Veldora preso 300 anos pela Prisão Infinita de um Herói e, dentro do Estômago do Rimuru, analisando o selo por dentro enquanto o Grande Sábio o analisa por fora; libertado depois da evolução, num corpo-réplica (perfil oficial ten-sura.com/character/veldora); Dev, leva 171, decisão do autor 14/11 (o True Dragon dentro do Don); leva 174, os sentidos do portador (DEV-20261114-03)", "effect": "o ser preso por um selo, dentro de alguém (inside: <id do portador>), de um objeto ou de um lugar: pensa e decide por dentro (npc_decisions, o saber dele), mas não age, não vê nem ouve fora do selo (SEALED_ACTS em actors ou witnesses); com shares_senses_with: <portador> na condição (o portador abriu os sentidos para ele, como o Veldora que assiste pelo Rimuru) entra em witnesses dos eventos em que o portador está, e só ali, sem agir; a ficha fica com location null enquanto está dentro de alguém", "enter": "op append conditions {id: selado, source: selo:<o que selou>, inside?: <portador>}; abrir os sentidos: op set conditions[id=selado].shares_senses_with <portador> (fechar: op remove do campo), por ordem do portador", "end": "op remove com reason libertacao:<o que abriu o selo>, no mesmo turno o corpo dele (location e a forma: o próprio ou o vaso, a réplica que o portador dá)"},
-    "contido": {"source": "decisão do autor 2026-11-06 (recado nº 27; achado dante T000161)", "effect": "um poder de outra obra parado pelo próprio limite (congelado inteiro, preso, a lâmina parada sem ser ferida, os nervos cortados em camadas): o portador não age pela via contida até sair", "enter": "só pelo limite declarado no traço (mechanics.limits[].condition) e mirado por quem SABE aquele limite: op append conditions {id: contido, limit: <traço>:<limite>} com reason limite:<quem age>:<traço>:<limite> (LIMIT_REASON, LIMIT_UNKNOWN; #outside_powers.limits)", "never_by_damage": "dano nunca contém: o Milagre devolve o PV, e o dano não é limite"},
+    "queimando": {
+      "per_turn": "1d6",
+      "end": "ação para apagar; fogo Rei+ não apaga por meios comuns",
+      "per_turn_source": "rpg_adaptation"
+    },
+    "congelando": {
+      "per_turn": "-1 AGI",
+      "end": "AGI 0 = imobilizado"
+    },
+    "sangrando": {
+      "per_turn": "1d4",
+      "end": "cura ou torniquete; VIT testa",
+      "per_turn_source": "rpg_adaptation"
+    },
+    "atordoado": {
+      "effect": "perde a próxima ação",
+      "end": "o Mestre tira a condição (op remove conditions[id=atordoado]) no turno da ação perdida; o attack de quem está atordoado recusa (STUNNED) até lá"
+    },
+    "exausto": {
+      "effect": "desvantagem em tudo",
+      "trigger": "mana < 25% ou Touki esgotado"
+    },
+    "medo": {
+      "effect": "não avança; foge se piorar"
+    },
+    "distraido": {
+      "effect": "ataca com desvantagem e apara ou esquiva com desvantagem (o engine aplica no attack)",
+      "enter": "quem distrai (invocação, aliado, isca) ocupa o alvo: op append conditions {id: distraido, source: <traço ou id de quem distrai>}; gravada no turno antes do attack, vale nele, como a zona (DEV-20261201-SL-13)",
+      "end": "quem distrai some, cai, para de manter ou se afasta: op remove",
+      "source": "decisão do autor 2026-12-01 (DEV-20261201-SL-11, klein T000017/T000018): a distração do soldadinho sem efeito de regra; desvantagem como a condição distraída do D&D 5e (Help) e do PF2e (off-guard)"
+    },
+    "dormindo": {
+      "effect": "não percebe nem reage; acordar gasta a ação; traço com mechanics.barrier_off_when ['dormindo'] desliga a barreira",
+      "end": "barulho, dor, ser sacudido ou o sono que acaba; quem age, vê ou decide acorda no mesmo turno (ASLEEP_ACTS)",
+      "source": "rpg_adaptation"
+    },
+    "esgotamento_severo": {
+      "effect": "desvantagem em tudo, sem liberação nem sobrecarga; horas de vulnerabilidade real",
+      "trigger": "fim da liberação total da Herança",
+      "blocks": [
+        "release",
+        "overcharge"
+      ],
+      "source": "SM XI-5"
+    },
+    "forma": {
+      "source": "decisão do autor 2026-11-11 (plano Tensura §5)",
+      "effect": "o portador na forma do traço (source forma:<traço>): vale o mechanics.form dele (outside_powers.form)",
+      "end": "quando ele quer, por op remove"
+    },
+    "automatico": {
+      "source": "Tensei Shitara Slime: o Rimuru passa o corpo ao Grande Sábio contra o Geld (E14, 12:07–14:19) e o Raphael toma o corpo com ele dormindo no Festival (E35, 19:19–22:01); decisão do autor 2026-11-14 (TNS-20261113-08/09)",
+      "effect": "o corpo do portador age pelo assistente (source automatico:<traço>, goal: o objetivo): o portador entra em actors com a ficha dele, mesmo dormindo (sem ASLEEP_ACTS), e quem decide é o assistente, só para o goal",
+      "end": "goal cumprido ou o portador retoma (op remove)",
+      "rule": "#outside_powers.auto_mode"
+    },
+    "selado": {
+      "source": "Tensei Shitara Slime: o Veldora preso 300 anos pela Prisão Infinita de um Herói e, dentro do Estômago do Rimuru, analisando o selo por dentro enquanto o Grande Sábio o analisa por fora; libertado depois da evolução, num corpo-réplica (perfil oficial ten-sura.com/character/veldora); Dev, leva 171, decisão do autor 14/11 (o True Dragon dentro do Don); leva 174, os sentidos do portador (DEV-20261114-03)",
+      "effect": "o ser preso por um selo, dentro de alguém (inside: <id do portador>), de um objeto ou de um lugar: pensa e decide por dentro (npc_decisions, o saber dele), mas não age, não vê nem ouve fora do selo (SEALED_ACTS em actors ou witnesses); com shares_senses_with: <portador> na condição (o portador abriu os sentidos para ele, como o Veldora que assiste pelo Rimuru) entra em witnesses dos eventos em que o portador está, e só ali, sem agir; a ficha fica com location null enquanto está dentro de alguém",
+      "enter": "op append conditions {id: selado, source: selo:<o que selou>, inside?: <portador>}; abrir os sentidos: op set conditions[id=selado].shares_senses_with <portador> (fechar: op remove do campo), por ordem do portador",
+      "end": "op remove com reason libertacao:<o que abriu o selo>, no mesmo turno o corpo dele (location e a forma: o próprio ou o vaso, a réplica que o portador dá)"
+    },
+    "contido": {
+      "source": "decisão do autor 2026-11-06 (recado nº 27; achado dante T000161)",
+      "effect": "um poder de outra obra parado pelo próprio limite (congelado inteiro, preso, a lâmina parada sem ser ferida, os nervos cortados em camadas): o portador não age pela via contida até sair",
+      "enter": "só pelo limite declarado no traço (mechanics.limits[].condition) e mirado por quem SABE aquele limite: op append conditions {id: contido, limit: <traço>:<limite>} com reason limite:<quem age>:<traço>:<limite> (LIMIT_REASON, LIMIT_UNKNOWN; #outside_powers.limits)",
+      "never_by_damage": "dano nunca contém: o Milagre devolve o PV, e o dano não é limite"
+    },
     "controlado": {
       "source": "rpg_adaptation (D&D 5e/BG3: Hold Person testa no fim do turno, Dominate a cada dano; decisão do autor 2026-11-02, recado nº 10, achado dante_silbern T000040–T000042; números em arquivo/playtest:dev/playtest/controle_bench.py)",
       "enter": "quem controla não rola contra a CA: o alvo resiste, check --actor <alvo> --attr VIT (corpo) ou --skill vontade (mente) --dc passive:<quem controla>:<ATR do poder>:<arte> --vs <quem controla> (CD = 10 + mod + bônus do rank da arte; poder de traço usa a arte da ficha que o move). Quem resiste soma o bônus de ataque: pessoa, mod + rank (--rank-of); monstro, o da tabela do rank no lugar dos dois (--rank-of monstro, monster_by_rank.attack). A escala dá a vantagem. Atributo do alvo: mente (dominar, encantar, ordenar) a Vontade, a Sabedoria do D&D: --skill vontade dá o atributo do universo (checks.json#skills.vontade; MT CON, SL PER; DEV-20261201-SL-14); corpo (prender, paralisar, mover à força) VIT, a Constituição do D&D. Nunca CAR (correção do autor, 2026-11-02). Na ficha: conditions[id=controlado…, source]",
@@ -95,7 +175,12 @@
     "note": "O SM dá recuperação de mana (magic.json#recovery) e cura mágica (magic.json#healing_table), mas não recuperação natural de PV; números de outros sistemas, na escala do PV do SM §6",
     "full_sleep": "1 + mod(VIT) PV (mínimo 1) por noite de sono pleno",
     "full_day_rest": "o dobro do sono pleno por dia inteiro de repouso acamado",
-    "first_aid": {"attribute": "INT", "dc": 10, "effect": "estabiliza quem está 'morrendo' (vira 'estabilizado'); não devolve PV", "check": "--dc rule:combat#hp_recovery.first_aid.dc"},
+    "first_aid": {
+      "attribute": "INT",
+      "dc": 10,
+      "effect": "estabiliza quem está 'morrendo' (vira 'estabilizado'); não devolve PV",
+      "check": "--dc rule:combat#hp_recovery.first_aid.dc"
+    },
     "stabilized": "'estabilizado' (3 sucessos no teste de morte ou primeiros socorros): inconsciente a 0 PV; acorda com 1 PV após 1d4 horas",
     "grave_wounds": "ferimento grave (injuries) não fecha com repouso: exige cura do rank da tabela (magic.json#healing_table)",
     "magic_heal": "a cura mágica devolve o PV da ferida que o rank dela fecha (magic.json#healing_table): o dano daquele golpe, inc com reason cura:<id do cast>; ferida acima do rank fica, e o que não é ferida (cansaço, mana) não volta por ela (costume da dante T000191 e da klein T000013); a PV 0 ('morrendo'), a cura abaixo de healing_table.stands_up_from do universo só estabiliza (tira 'morrendo', põe 'estabilizado', sem PV); do rank em diante devolve o PV e põe de pé; sem a chave, toda cura levanta (MT). Decisão do autor 2026-12-01 (DEV-20261201-SL-12, klein T000020)"
@@ -112,5 +197,163 @@
     },
     "troop_density": 2,
     "monster_area": "o monstro que tem golpe em área (o sopro, a onda) o declara na ficha: monster.area {name, shape, size, damage?, dc?}; sem damage, o do rank; sem dc, a CD de ameaça do rank. Quem não tem, golpeia um por vez"
+  },
+  "outside_powers": {
+    "source": "recado nº 27 do Designer e decisões do autor de 2026-11-06 (achado dante T000161: o Milagre só na prosa, o golpe seguinte igual). Opt-in da ficha, como a barreira sempre ligada: o traço declara a chave em mechanics. Números medidos em arquivo/playtest:dev/playtest/leva92_sim.py",
+    "grows_when_hurt": {
+      "step_hp_fraction": 0.25,
+      "dice_fraction_per_step": 0.25,
+      "attack_per_step": 1,
+      "rule": "o dano levado NESTE encontro (world/encounter.json ativo; o dano inteiro de cada golpe, não só o PV que havia) vira degraus: 1 a cada step_hp_fraction do PV máximo; cada degrau soma dice_fraction_per_step dos dados do golpe e +attack_per_step no acerto, sem teto. O encontro fechado zera (volta à forma da ficha). O rank da escala não muda (ranks.json#potency)",
+      "canon": "Bleach caps. 655, 667–668 (Gerard: o ferido vira tamanho e força)"
+    },
+    "revives_at_zero": {
+      "rule": "a regeneração (não é ressurreição: não traz morto de volta): o dano nunca derruba enquanto a alma está inteira; o golpe que levaria o PV a 0 o refaz ao máximo no mesmo turno (op inc +N --reason renasce:<traço>), e os degraus ficam. O que perde se refaz: a ficha não ganha injuries (MIRACLE_REGROWS). PV 0 sem renasce: MIRACLE_REVIVES. Só sai da luta pelo limite (condição contido) ou morre pelo limite kills (LIMIT_ONLY)"
+    },
+    "wounds_on_touch": {
+      "factor_num": 3,
+      "factor_den": 2,
+      "rule": "valor = id do item-lâmina, carregado. Quem toca a lâmina leva ⌈1,5 × o dano do PRÓPRIO contato⌉ no corpo, sem dado de resistência e com qualquer resultado do dado: em toda apara do portador (quem golpeia toca; o dano é o golpe dele, rolado se foi aparado) e em toda apara contra o golpe do portador com a lâmina (quem apara toca; o dano é o golpe da arma DELE). Golpe no corpo, sem apara, não toca. Reason roll:<ids>*3/2. O portador contido, ou quem para a lâmina sem feri-la sabendo o limite (--sem-ferir K####), não aciona",
+      "why_own_blow": "a ficha diz 'maior que o dano À LÂMINA', e o dano à lâmina é a força de quem a toca; com o golpe do portador, aparar custaria mais que não aparar (crítica do Dev aceita pelo Designer e pelo autor, 06/11)",
+      "canon": "Bleach caps. 667–668 (Kenpachi); cap. 671 (a lâmina congelada por Hitsugaya)"
+    },
+    "adapts_to_sources": {
+      "factor_den": 2,
+      "rule": "a fonte que fere o portador (quem + o meio: arma, disciplina ou monstro) fica gravada em abilities.traits[id=<traço>].adapted; dela em diante fere à metade (arredonda para baixo), para sempre, sem acumular. Reason roll:<ids>/2",
+      "canon": "Bleach caps. 635–644 (Pernida)"
+    },
+    "learns_resistance": {
+      "source": "Tensei Shitara Slime (o Grande Sábio analisa o dano levado: as resistências do Rimuru, vol. 1–2); decisão do autor 2026-11-11 (plano Tensura §1.1)",
+      "factor_den": 2,
+      "types": [
+        "fogo",
+        "agua",
+        "terra",
+        "vento",
+        "golpe_divino",
+        "corte",
+        "impacto",
+        "perfuracao",
+        "veneno",
+        "doenca",
+        "dor",
+        "controle"
+      ],
+      "by_means": {
+        "adaga": "corte",
+        "espada_curta": "corte",
+        "espada": "corte",
+        "machado": "corte",
+        "montante": "corte",
+        "lanca": "perfuracao",
+        "arco": "perfuracao",
+        "desarmado": "impacto",
+        "cajado": "impacto",
+        "improvisada": "impacto",
+        "monstro": "impacto"
+      },
+      "rule": "o tipo que fere o portador pela primeira vez (a disciplina do golpe, ou a arma pela tabela by_means) fica em abilities.traits[id=<traço>].resisted[] = {type, stage: resistencia, turn}, gravado pelo attack (reason resiste:<traço>); dele em diante fere à metade (para baixo). stage anulacao não fere e só vem do Festival (reason festival:<E…>; RESIST_STAGE). À mão (veneno, doença, dor, controle): tipo fora de types é RESIST_TYPE; sem dano nem condição no portador no mesmo turno, RESIST_UNSEEN"
+    },
+    "copies_on_sight": {
+      "source": "Tensei Shitara Slime (o Grande Sábio aprende o que analisa); decisão do autor 2026-11-11 (plano Tensura §1)",
+      "rule": "a cópia do copies_on_touch pela análise, sem toque: rank de espada ou de disciplina com reason copia:<id> até o rank de <id> (COPY_ABOVE), técnica com source copia:<id> que <id> tem (COPY_UNKNOWN); <id> no conhecimento do portador (knowledge com about <id>), ou COPY_UNSEEN"
+    },
+    "names": {
+      "source": "Tensei Shitara Slime (wiki Name e Tempest wolf; LN vol. 2 e 11): o nome de mestre para subordinado gasta mana na medida da força de quem recebe, e o laço de alma desce pela árvore; decisão do autor 2026-11-11 (plano Tensura §2)",
+      "cost_factor": 5,
+      "rule": "quem tem o traço com mechanics.names nomeia: world/genealogy.json = {head, named: [{id, name, by, event, bond: pleno|ar}], groups: [{id, leader, count, kind, form, bond, event}]}. O grupo que entra pelo líder leva a npc_decision dele; sem ela, NAME_UNWANTED. Laço pleno custa cost_factor × ranks.json#mana_cost do maior rank do nomeado (sem rank, o primeiro), por op inc stats.mana.current com reason nome:<id>; acima da mana atual, o nomeador fica dormindo um dia (source nome:<id>); acima da máxima, a parte que passou sai da máxima para sempre (inc stats.mana.max, reason nome:<id>); sem isso, NAME_COST. Laço ar (em massa, pelas magículas do ar) não custa e exige traço mana_absorb: o laço é fraco, sem fala à distância; o grupo nomeado em massa tem o head como líder. O nomeado ganha no mesmo turno um traço com source nome:<quem nomeou> e o ganho em mechanics (a forma nova é o nome do traço; a raça da ficha não muda); traço sem a árvore, ou o contrário, GENEALOGY_MISMATCH. Grupo com líder fora da árvore: GENEALOGY_ORPHAN; grupo que entra ou cresce sem evento do turno com o líder ou o head em actors: GENEALOGY_UNSEEN. O laço é a lealdade: membro da árvore hostil ao head é GENEALOGY_BETRAYAL (discorda e recusa, não age contra); para sair, o head o tira de named. Nome trocado entre iguais, sem mestre (o Tempest do Rimuru e do Veldora), não é Genealogia: sem árvore, custo nem lealdade, e o ganho vai num traço com source protecao:<quem dá o nome>. Quem do grupo fala com o head ou age por motivo próprio ganha ficha pela regra dos anéis (social.json), e nomeá-lo depois soma o ganho individual"
+    },
+    "form": {
+      "source": "Tensei Shitara Slime (o Rimuru assume a forma do que analisou: Mimetismo; o corpo dracônico pelo Fator Dragão, wiki True Dragon); decisão do autor 2026-11-11 (plano Tensura §5)",
+      "rule": "mechanics.form = {name, ac?, speed_band?}: vale só enquanto o portador está na forma, a condição {id: forma, source: forma:<traço>} na ficha dele (entra e sai quando ele quer, por op; a ação de mudar é dele). Na forma, a CA do golpe que ele leva soma ac (o attack mostra a linha) e o deslocamento conta speed_band como o de traço. Condição forma sem traço com mechanics.form: FORM_NO_TRAIT"
+    },
+    "from_analysis": {
+      "source": "Tensei Shitara Slime (o Grande Sábio analisa o devorado e o Rimuru ganha o que ele tinha: o Fator Dragão do Veldora no Estômago, wiki True Dragon); decisão do autor 2026-11-11 (plano Tensura §5)",
+      "rule": "traço novo com source analise:<item ou ficha> nasce da análise: quem o ganha tem traço com mechanics.copies_on_sight e carrega o item (o que está no Estômago conta) ou tem a ficha no knowledge dele (about); sem isso, FACTOR_UNSEEN. Nasce no estágio 1 no turno em que a análise conclui; o estágio seguinte sobe por recompensa (BLESSING_STAGE)"
+    },
+    "auto_mode": {
+      "source": "Tensei Shitara Slime: E14 (o dono manda, o Grande Sábio luta no automático, recalcula na emergência e o dono retoma) e E35 (o Raphael diz ao dono que durma e deixe o resto com ele; ordena o Beelzebuth, propõe gastar a própria energia, aceita a oferta das almas e ressuscita); decisão do autor 2026-11-14 (a Manas também controla o corpo do dono)",
+      "what": "a dádiva viva (config.patron.gift) ou traço com mechanics.auto_mode",
+      "rule": "o assistente assume o corpo do portador por op append conditions {id: automatico, source: automatico:<traço>, goal: <objetivo>}: pela ordem do portador acordado (a fala do jogador dá o goal) ou por conta própria quando o portador fica vulnerável: dorme, desmaia, está morrendo, atordoado, controlado ou preso, ou um golpe chega mais rápido do que ele reage (E35: o Benimaru vê o corpo do Rimuru tomar a forma humana e andar sozinho sob o Raphael). O goal é proteger o portador ou terminar o que ele começou; nunca um objetivo novo de vida. No sono do Festival, só para a fase que pede o corpo (o devorar, a ressurreição: E35 19:19–22:01, ele manda o dono dormir e assume) ou para proteger o portador; o resto do sono ele trabalha por dentro, sem o corpo (autor 21/11). Com o portador acordado e livre, só por ordem dele. Enquanto dura, o portador fica em actors e o attack, o cast e os poderes saem da ficha dele (a do assistente não tem corpo); a decisão é do assistente, pelo goal, e a voz dele narra o que faz. Dormindo, o portador sabe o que o corpo fez quando acorda, pelo assistente. Sai quando o goal acaba ou o portador retoma (op remove). Sem o traço: AUTO_NO_TRAIT; sem goal: AUTO_GOAL"
+    },
+    "world_voice": {
+      "source": "Tensei Shitara Slime: glossário oficial (世界の言葉: informa aquisições e evoluções ao envolvido) e o E35 do anime; decisão do autor de 13/11 (dev/pesquisa/tensura-assistentes-voz-festival.md §3.4)",
+      "what": "traço com mechanics.world_voice: o poder importado traz a Voz do Mundo; sem ele a Voz não existe (SM §39 erro 20, gm/canon_and_sources.md)",
+      "rule": "canal próprio, não o assistente: o assistente trabalha por dentro e, no instante em que termina, a Voz anuncia, impessoal, sem nome nem rótulo dele («Confirmado. <o que foi adquirido ou concluído>.»); depois o assistente explica ao dono o que agora dá para fazer. No evento: world_voice {says, heard_by}; o says vai na prosa como está (WORLD_VOICE_UNSAID); quem ouve ganha o saber do anúncio, nunca o cálculo nem os segredos do assistente. Traço ou heritage novo do portador pede o anúncio no mesmo turno (WORLD_VOICE_MISSING). Quem ouve além do portador e o alcance (marco, Festival) são regra da mesa; a fama corre pelo feito (rules/social.json#victory_echo.feat)",
+      "reach": {
+        "source": "rpg_adaptation, achado don_asura T000285 (o anúncio do Festival saiu só no quarto; a TR0001 manda o mundo inteiro), autor 21/11",
+        "rule": "heard_by aceita, além de ids, \"mundo\" (todo vivo com ficha) e \"local:<loc>\" (todo vivo com ficha que está nesse lugar ou dentro dele). A mesa que declara config.world_voice.reach {rotina|medio|maior|supremo|festival: um dos levels} tem o alcance mínimo conferido pelo marco do turno (reason marco:<tamanho>:…) ou pelo Festival (reason ou source festival:<E…>): abaixo dele, WORLD_VOICE_REACH. O local vale o level do kind dele (kinds; os outros kinds valem local)",
+        "levels": [
+          "portador",
+          "local",
+          "reino",
+          "mundo"
+        ],
+        "kinds": {
+          "reino": "reino",
+          "continente": "reino",
+          "mundo": "mundo",
+          "plano": "mundo",
+          "face": "mundo"
+        }
+      }
+    },
+    "festival": {
+      "source": "Tensei Shitara Slime (wiki Harvest Festival e Awakening; LN vol. 5, 6 e 14): a Iniciação, 3 dias de sono irresistível em que nem as defesas valem, e o despertar com os Presentes pela árvore; decisão do autor 2026-11-11 (plano Tensura §3)",
+      "milestones": [
+        "maior",
+        "supremo"
+      ],
+      "souls": 10000,
+      "days": 3,
+      "mana_factor": 3,
+      "souls_pieces": {
+        "source": "Tensei Shitara Slime (o Rimuru ganha o Impiedoso no meio da matança do exército de Falmuth, colhendo as almas, LN vol. 5 e anime ep. 35); decisão do autor 2026-11-15",
+        "pieces": [
+          "impiedade"
+        ],
+        "rule": "o traço com mechanics.piece de pieces entra na ficha só no turno em que as almas do portador chegam a souls pelas mortes do turno (op inc stats.souls --reason almas:<E…>, de abaixo para souls ou mais), com o portador em actors do evento das mortes; as que só os nomeados colhem não contam. Fora disso, PIECE_BEFORE_SOULS"
+      },
+      "rule": "só quem tem traço com mechanics.awakens. A Iniciação: op append conditions {id: dormindo, source: festival:<E…>} por uma porta, (a) reason marco:<maior|supremo>:<feito> no turno ou (b) stats.souls ≥ souls, consumidas no turno (op inc stats.souls -souls --reason festival:<E…>); sem porta, FESTIVAL_DOOR. O engine carimba since_day e o retrato da ficha (before: estágios, mana máxima, resistências, formas dos grupos). Dormindo, não age (ASLEEP_ACTS), e a barreira, a forma, a resistência e a adaptação não valem; a Proteção do Patrono vale (é graça, não defesa). Fases (decisão do autor 13/11, E35): o anúncio, a reconstrução do corpo, a aquisição e a conclusão podem vir cada uma num turno do sono, com reason festival:<E…>, e o mundo age entre elas pelo que sabe (papel World); o assistente com ficha própria trabalha no sono (analisa, grava o que achou, faz a fase), com o portador fora de actors e witnesses (ASLEEP_ACTS), e conta ao portador quando ele acorda; com a Voz do Mundo (mechanics.world_voice), cada fase é dita por ela (world_voice.of: o portador, que dorme fora de actors). O despertar é o turno que tira o sono, days depois (FESTIVAL_EARLY), e confere contra o retrato tudo o que veio desde a Iniciação (FESTIVAL_INCOMPLETE): cada evolução que a ficha declara (mechanics.evolves {into, at: festival, needs?, mechanics?}: set name <into> e as mechanics), só se a peça está na ficha (needs = mechanics.piece de outro traço; a peça pode ser sacrificada nela); sem declaração, nenhuma (TNS-04, autor 14/11); um traço novo com source festival:<E…> e mechanics.revives_at_zero (a regeneração); mana máxima × mechanics.mana_factor desse traço (o perfil do despertar), sem ele × mana_factor da regra; resistência por efeito: ao menos uma sobe a anulacao ou um tipo novo entra sem golpe (as outras ficam), cada uma dita no anúncio (RESIST_UNSAID); com a Voz, ela anuncia a conclusão no turno do despertar. A evolução declarada que vai esperar (a do Festival sem a peça, a da peça que ainda não veio) o jogador sabe antes de iniciar, por quem o portador ouve, e a condição grava waits (FESTIVAL_PIECE_MISSING). A evolução at: peca vem no turno em que a peça chega (EVOLVE_ON_PIECE). O Festival conta como a recompensa de um estágio de cada traço, numa fase ou no despertar (BLESSING_STAGE). Pela árvore (FESTIVAL_GIFT_MISSING): cada nomeado com ficha ganha um traço com source presente:<o E da Iniciação>, o desejo dele (profile.wants e a decisão do papel NPC), e cada grupo sobe uma forma (form nova). O evento do despertar é feito (feat: true com feat_rank e o portador em actors): o eco e a fama correm pelo feito; o despertar é a recompensa dele (reward_of o próprio evento, category corpo). Ressurreição, fase opcional (não é a regeneração): o morto cuja alma o portador guardou (soul_kept_by: <o portador>, gravado na morte) volta no sono ou no despertar por set status alive --reason ressurreicao:festival:<E…>, com as almas pagas pelo peso dele (op inc <o portador> stats.souls -<peso> --reason ressurreicao:<o morto>); sem isso, FESTIVAL_REVIVE. O equipamento que sobe um grau vai na prosa e no effect do item (não há escala de grau de item)"
+    },
+    "souls": {
+      "source": "Tensei Shitara Slime (wiki Harvest Festival: conta a energia das almas, não o número; os subordinados colhem pelo mestre); decisão do autor 2026-11-11 (plano Tensura §3: pessoa comum 1, cada rank acima ×10)",
+      "weight": {
+        "base": 1,
+        "per_rank": 10
+      },
+      "rule": "stats.souls de quem tem traço com mechanics.awakens sobe só por op inc (set na primeira vez) com reason almas:<E…>, num turno com evento em que ele ou um nomeado dele está em actors, até as mortes do turno: cada ficha que passou a status dead pesa base × per_rank^(a posição do maior rank dela em ranks.json, iniciante 1; sem rank, 0; monstro, ficha com bloco monster, 0: só gente pesa, como na obra, decisão do autor 2026-11-15, DEV-20261115-05) e cada morador a menos na population de um lugar, 1. Devorar Almas: o que ele devora e morre conta igual. Sem isso, SOULS_UNSEEN"
+    },
+    "copies_on_touch": {
+      "rule": "o traço copia pelo toque: rank de espada ou de disciplina com reason copia:<id> até o rank de <id> na ficha (acima: COPY_ABOVE; sem o traço: COPY_NO_TRAIT), e técnica com source copia:<id> que <id> tem (COPY_UNKNOWN). Substitui o feito de demonstração só nessa cópia"
+    },
+    "clones_on_cut": {
+      "source": "Bleach (Pernida: o dedo cortado vira cópia com todos os poderes, uma pupila só e sem a runa Hagal); recado nº 32 do Designer, decisão do autor 2026-11-07 ('dura a luta')",
+      "rule": "o golpe que corta uma parte do portador (o GM atesta) cria uma cópia pelo turn add clone <portador> <parte>: ficha <portador>_copia<n> com clone_of, a mesma ficha de poder (atributos, ranks, traços, técnicas, herança), PV cheio e a marca da cópia no appearance, no encontro (o lado do portador) e na cena na hora, com reason corte:<parte>. A parte volta no portador (revives_at_zero: a ficha não ganha injuries). A cópia tem os mesmos traços, inclusive este. Sem o traço: CLONE_NO_TRAIT; ficha que não é a do portador: CLONE_SHEET; fora de encontro ativo: CLONE_OUTSIDE (a parte só volta). Quando o encontro fecha, toda cópia viva se desfaz no mesmo turno (status dissolved, fora da cena e do encontro; o turn add põe as ops, o apply recusa sem elas: CLONE_DISSOLVED)",
+      "mark": "uma pupila só e sem a runa Hagal",
+      "canon": "Bleach (Pernida contra Mayuri)"
+    },
+    "steals_power": {
+      "source": "Bleach cap. 608, ep. 392 (Sankt Altar: o Ichibei perde o Preto e o cabelo fica branco); recado nº 32 do Designer, decisão do autor 2026-11-07",
+      "rule": "no mesmo turno: o poder sai da ficha do alvo (traço, item de herança, técnica ou o rank de uma disciplina) com reason sankt_altar:<portador> e entra na do portador com source (ou reason, no rank) 'sankt_altar:<alvo>' e o event; o rank do poder tomado é igual ou menor que o do portador na disciplina do dom que rouba (acima: STEAL_ABOVE); tirar de um sem pôr no outro, ou o contrário, recusa (STEAL_HALF); sem o dom: STEAL_NO_TRAIT. O alvo perde até alguém devolver; o que é do portador pode repassar pelo dom que já tem (a Distribuição da Alma do Dante). A marca da perda vai para o appearance do alvo quando a cena a mostra",
+      "steals_above": "mechanics.steals_above (a Gula, do Festival; Tensei Shitara Slime, wiki Beelzebuth: isola energia muito maior que a do usuário): sem teto de rank (sem STEAL_ABOVE), mas o vivo resiste: só o morto, quem caiu a 0 PV ou está numa condição de subdued, ou quem se entrega (npc_decisions[] dele com consent: true; o Veldora se entregou); sem isso, PREDATION_RESISTED. Até o Festival, o Predador toma até o rank dele",
+      "subdued": [
+        "morrendo",
+        "dormindo",
+        "contido",
+        "controlado",
+        "atordoado"
+      ],
+      "lends_power": "mechanics.lends_power (Receber e Fornecer da Gula, pelo Corredor da Alma): o portador dá a um nomeado da árvore dele (world/genealogy.json#named) um traço, técnica ou herança que ele tem, com source fornece:<portador>, e retoma por op remove quando quer. Fora da árvore ou sem o traço: LEND_OUTSIDE; poder que ele não tem: LEND_UNKNOWN",
+      "rank_of_power": "técnica e item de herança: o rank dele (o da disciplina dele no alvo, se não tem); disciplina: o rank que o alvo tinha; traço sem rank: o maior rank do alvo (o poder dele inteiro)",
+      "canon": "Bleach cap. 608 (Ichibei)"
+    },
+    "limits": {
+      "rule": "lista {id, means, condition|kills|touch[, only]} do limite que a ficha aprovada tem; o mundo não ganha limite novo por prudência. condition: a condição que o limite põe no portador; kills: a única morte (only = quem pode); touch: para a lâmina sem acionar o traço",
+      "basis": "sem regra nova: é o SM XI-5 que já vale para poder de outra obra (NOMES CANÔNICOS SÃO DO PC; INTRANSFERÍVEL: 'NPCs veem, temem, apelidam; jamais replicam'), em origins.json#origins.heritage.names_are_pc_vocabulary e #intransferable. O autor, 2026-11-06: 'o que vem de fora não pode ser entendido aqui. É uma vantagem'; aqui só a garantia no ponto de uso",
+      "learn": "o fato de UM limite é knowledge item com limit: \"<portador>:<traço>:<limite>\", e só se adquire vendo AQUELE limite funcionar na frente (witnessed, com event) ou ouvindo de quem já o sabe (told, via quem tem o mesmo fato); o portador e o PC o têm de origem (canon). Deduzir, rumor, documento ou magia não dão o fato (LIMIT_FACT_SOURCE); testemunhar a luta não basta",
+      "apply": "o limite só vale mirado de propósito por quem sabe, com o meio no rank (o GM atesta): reason limite:<quem age>:<traço>:<limite> (LIMIT_REASON) e o fato no knowledge de quem age (LIMIT_UNKNOWN); por acaso não conta"
+    },
+    "lifted": "leva 342 (2026-12-27): sobe do MT ao _base sem mudar o sentido; o personagem de outra obra existe em todo universo"
   }
 }

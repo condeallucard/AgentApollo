@@ -266,7 +266,7 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
 {
   "id": "pc_rudi",
   "kind": "pc",
-  "canon_ref": null,  // o personagem da obra: o nome dele sem canon_ref recusa (CANON_UNLINKED); o turn add mostra o retrato do card (🪞 appearance, age, height) para o profile copiar, e o card sem retrato avisa (CANON_NO_LOOK: pesquisar antes de inventar)
+  "canon_ref": null,  // o personagem da obra: o nome dele sem canon_ref recusa (CANON_UNLINKED); o turn add mostra o retrato do card (🪞 appearance, age, height) para o profile copiar, e o card sem retrato avisa (CANON_NO_LOOK: pesquisar antes de inventar); o card com lore (patamar, quer, reage ao PC) sai numa linha 🎭 para a ficha e o agent_state copiarem, porque o papel NPC só lê a ficha
   "status": "alive",
   "profile": {
     "name": "Rudi",

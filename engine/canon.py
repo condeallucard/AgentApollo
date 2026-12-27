@@ -95,13 +95,26 @@ def canon_members(u: Universe, org_id: str) -> list[dict]:
             and any(isinstance(r, dict) and r.get("to") == org_id for r in rec.get("relations") or [])]
 
 
-def canon_look(u: Universe, cid: str) -> str | None:
+def canon_look(u: Universe, cid: str, year: int | None = None) -> str | None:
     """O retrato do card da obra (appearance, idade, altura) que a ficha copia; None quando o card não o tem
-    (DEV-20261203-SL-38: o Choi de 44 anos e terno azul saiu da cabeça do Mestre)."""
-    rec = u.canon_get(cid) or {}
+    (DEV-20261203-SL-38: o Choi de 44 anos e terno azul saiu da cabeça do Mestre). Com o ano, a idade da era (era_of)."""
+    rec = era_of(u.canon_get(cid) or {}, year)
     if not rec.get("appearance"):
         return None
     return " · ".join([rec["appearance"]] + [f"{k} {rec[f]}" for f, k in (("age", "idade"), ("height", "altura")) if rec.get(f)])
+
+
+def canon_mind(u: Universe, cid: str, year: int | None = None) -> str | None:
+    """O que o card diz da pessoa além do corpo (lore: patamar, retrato, quer, reage_ao_pc, fraqueza; a idade e a altura da
+    era), para o papel NPC decidir como a obra o escreveu (leva 342: o Kakashi do Naruto chegava à cena sem nada do card).
+    O retrato do lore não é aparência (o da Sakura é o controle de chakra): o CANON_NO_LOOK segue pedindo a pesquisa."""
+    rec = era_of(u.canon_get(cid) or {}, year)
+    lore = rec.get("lore") or {}
+    parts = [f"{k} {lore[f]}" for f, k in (("patamar", "patamar"), ("retrato", "retrato:"), ("quer", "quer:"),
+                                          ("reage_ao_pc", "reage ao PC:"), ("fraqueza", "fraqueza:")) if lore.get(f)]
+    if lore and not rec.get("appearance"):
+        parts += [f"{k} {rec[f]}" for f, k in (("idade", "idade"), ("altura", "altura"), ("posto", "posto")) if rec.get(f)]
+    return " · ".join(parts) or None
 
 
 ERA_BACKFILL_YEARS = 2  # antes da primeira era, até 2 anos: a era seguinte com a idade recuada; mais longe, sem era

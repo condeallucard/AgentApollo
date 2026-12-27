@@ -469,7 +469,8 @@
       "aranhas",
       "insetos",
       "as invocações de Pain"
-    ]
+    ],
+    "clans_canon": "os clãs do cânone com território, chefe, dom, elenco e signatário: canon/creatures/invocacoes.json (canon get summon_sapos|summon_lesmas|summon_serpentes|summon_macacos|summon_ninken|summon_outros)"
   },
   "kinjutsu": {
     "source": "NSM §28 (source/rules/DISCIPLINAS.md) (T-081); CAN-35",

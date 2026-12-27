@@ -18,7 +18,14 @@
       "reino (soberano: legitimidade pela régua, domain.json#legitimacy)"
     ],
     "rule": "o jogador escolhe um degrau de cada. A fama nasce de 1 a 3 feitos de antes: evento com happened (a data narrada), no lugar, com o público, e o rumor dele com started_day no passado (já entregue: quem mora lá sabe); o renome por região sai de social.json#fame.gain pelo público que ouviu, e o epíteto é do mundo (FAME_UNSOURCED vale na criação). O domínio nasce com a ficha inteira (gm/domain.md): população no piso da escala, renda pelo PIB, soberania no mapa político e trono pela régua. Mesa que já começou liga isto por um turno creation.posicao, que só toca os arquivos em files e os títulos do PC (POSITION_SCOPE): nada do que foi jogado se reescreve",
-    "files": ["world/fame.json", "world/rumors.json", "world/domains/", "world/political_map.json", "world/locations/", "knowledge/"]
+    "files": [
+      "world/fame.json",
+      "world/rumors.json",
+      "world/domains/",
+      "world/political_map.json",
+      "world/locations/",
+      "knowledge/"
+    ]
   },
   "patron": {
     "design": {
@@ -43,7 +50,10 @@
         "presente": "conversável quando invocado, dentro da paciência e personalidade dele; opina, provoca, aconselha",
         "binding": true
       },
-      "visibility": {"source": "rpg_adaptation, decisão do autor 2026-10-17", "rule": "o patrono só o PC vê e ouve, em qualquer presença: evento em que ele age (actors) com outra testemunha é PATRON_HIDDEN. Mostrá-lo a alguém é marco e parte do segredo do Reencarnado, só a pedido do jogador: config.patron.revealed_to = [{id, marco: \"<medio|maior|supremo>:<o que aconteceu>\"}] (PATRON_REVEAL)"},
+      "visibility": {
+        "source": "rpg_adaptation, decisão do autor 2026-10-17",
+        "rule": "o patrono só o PC vê e ouve, em qualquer presença: evento em que ele age (actors) com outra testemunha é PATRON_HIDDEN. Mostrá-lo a alguém é marco e parte do segredo do Reencarnado, só a pedido do jogador: config.patron.revealed_to = [{id, marco: \"<medio|maior|supremo>:<o que aconteceu>\"}] (PATRON_REVEAL)"
+      },
       "presence_form": {
         "source": "rpg_adaptation: o SM XI-3 dá o quanto o patrono aparece (dial 1) e permite aparição material (dial 3), mas não a forma de cada nível; régua de mesa pedida pelo jogador (achado klein_caelwyn T000081/T000089: o patrono 'presente' virou voz dentro da cabeça, que é a forma do 'ativo')",
         "distante": "fora de cena: só marco e quase-morte o trazem; no resto, sinal mudo (um reflexo, um cheiro, uma moeda que cai do lado certo)",
@@ -73,7 +83,9 @@
     },
     "unasked_offer": {
       "source": "rpg_adaptation, decisão do autor (achado klein_caelwyn T000129–T000130): o SM XI-3 diz o que o patrono pode dar, não com que frequência oferece sem ser pedido; o patrono de graça jogado no mínimo virou só comentário. Livre com mínimo e uma válvula (decisão do autor de 2026-10-19; sem teto, porque a passageira não vira estoque); 'how' e o nome na prosa: leva 45 (2026-10-27; a bênção listada como gatilho de fala fazia do mínimo uma fala a cada 9 turnos)",
-      "counterparts": ["graca_livre"],
+      "counterparts": [
+        "graca_livre"
+      ],
       "rule": "ele oferece sem pedido quando quiser, na personalidade dele, uma bênção pequena passageira: do tipo de asked_blessings.small, dura no máximo a cena ou o dia, não vira item, carga nem bônus guardado e não acumula. Grave como evento com 'blessing': {'size': 'pequena'|'grande', 'what': …} e o patrono em 'actors'. Mínimo: passados silence_warning_turns[presence] turnos sem bênção (PATRON_STINGY no validate), a próxima cena em que ele aparece, agindo ou só presente, traz uma, ou o apply recusa; se nenhuma cabe sem forçar, adia-se UMA vez com motivo (turno: blessing_deferred), sem zerar a contagem, e na aparição seguinte a recusa não tem válvula; aparecer é estar na prosa: mentions, evento, decisão em cena ou o nome dele no texto",
       "how": "a pequena sem pedido não é gatilho de fala: entra pelo ato, na hora em que serve e no meio da cena (sorte e percepção vêm mudas, e o PC percebe; informação, numa fala curta, só o que ela é), nunca no fecho (patron.closing)"
     },
@@ -86,11 +98,36 @@
     },
     "closing": {
       "source": "rpg_adaptation, decisão do autor (2026-10-27, leva 45): 'ou o patrono fica longe demais, ou perto demais'. O dial juntava estar em cena e falar em cena; medido nos últimos 40 turnos, o patrono nos 2–3 últimos parágrafos em 25 de 28 turnos de jogo da klein (e o NPC que mais decide, 25 de 78) e 7 de 29 da dante. Régua: os companheiros de Baldur's Gate 3, sempre junto e comentando só o que toca os valores ou o assunto deles",
-      "presences": ["ativo", "presente"],
+      "presences": [
+        "ativo",
+        "presente"
+      ],
       "window": 5,
       "limit": 3,
       "paragraphs": 2,
       "rule": "PATRON_CLOSING (auditoria da narração, no turn add e no engine narration): o nome do patrono no fecho em 'limit' dos 'window' turnos de jogo até este. O fecho é o último parágrafo de prosa; o anterior entra (até 'paragraphs') só quando o último é fala sem sujeito, a dele. Calado antes da linha do mundo não fecha (achado dante T000138–T000139). Aviso, não recusa"
     }
+  },
+  "trait_mechanics": {
+    "vocabulary": {
+      "grows_when_hurt": "true: combat.json#outside_powers.grows_when_hurt",
+      "revives_at_zero": "true: combat.json#outside_powers.revives_at_zero",
+      "wounds_on_touch": "<id do item-lâmina>: combat.json#outside_powers.wounds_on_touch",
+      "adapts_to_sources": "true: combat.json#outside_powers.adapts_to_sources",
+      "copies_on_touch": "true: combat.json#outside_powers.copies_on_touch",
+      "copies_on_sight": "true: combat.json#outside_powers.copies_on_sight",
+      "world_voice": "true: traz a Voz do Mundo (combat.json#outside_powers.world_voice)",
+      "form": "{name, ac?, speed_band?}: só na forma, a condição forma com source forma:<traço> (combat.json#outside_powers.form)",
+      "names": "true: nomeia, e a árvore fica em world/genealogy.json (combat.json#outside_powers.names)",
+      "awakens": "true: o Festival e as almas (combat.json#outside_powers.festival e souls)",
+      "evolves": "{into, at: festival|peca|nome, needs?: <peça>, mechanics?: {…}, stage?: N, drops_limits?: [<chave de gift_limits>], consumes?: true (a peça sai da ficha), near?: true}: em quê o traço vira e quando, e o que a evolução confere além do nome (combat.json#outside_powers.festival); at nome: no turno em que o dono dá um nome ao traço (reason nome:<o dono>), o nome dado é o name e o into fica em aliases (EVOLVE_ON_NAME; o Ciel, LN 15 cap. 2); near: a evolução está à vista (o tratamento_perto do estágio, origins.json#patron.gift.acting)",
+      "steals_above": "true: rouba sem teto de rank, o vivo só vencido ou consentindo (combat.json#outside_powers.steals_power.steals_above)",
+      "lends_power": "true: dá e retoma poder dentro da Genealogia (combat.json#outside_powers.steals_power.lends_power)",
+      "learns_resistance": "true: combat.json#outside_powers.learns_resistance",
+      "limits": "[{id, means, condition|kills|touch, only?}]: combat.json#outside_powers.limits",
+      "clones_on_cut": "true: a parte cortada vira cópia que dura a luta (combat.json#outside_powers.clones_on_cut)",
+      "steals_power": "true: toma o poder do alvo (combat.json#outside_powers.steals_power); também em mechanics de item de abilities.heritage"
+    },
+    "vocabulary_lifted": "leva 342 (2026-12-27): sobe do MT ao _base sem mudar o sentido; o personagem de outra obra existe em todo universo; cada chave lê combat.json#outside_powers"
   }
 }

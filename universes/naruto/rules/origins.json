@@ -519,6 +519,11 @@
       },
       "default_kind": "alma",
       "rule": "as falas do PC e as opções do menu saem nessa voz, sem etiqueta; a voz guia como o PC diz e faz o que o jogador escolhe, nunca o faz agir sozinho"
+    },
+    "outside_mechanics": {
+      "source": "NARUTO RPG dm/CRIACAO.md §42 (a reexpressão pela física do chakra); decisão do autor de 2026-12-27 (pop-up: 'Reexpressão mais as mecânicas gerais')",
+      "rule": "o poder de outra obra renasce reexpresso: jutsu com rank E–S, custo de chakra e selos, aprendido e lançado como qualquer técnica (rules/magic.json). O que o jutsu por uso não expressa (sempre ligado, cópia ao ver ou ao tocar, crescer apanhando, reviver no zero, adaptar-se) vai em mechanics do traço com as chaves gerais (rules/origins.json#trait_mechanics.vocabulary, combat.json#outside_powers): o número é do engine, o nome e a forma são do chakra",
+      "never": "nem só uma nem só a outra por prudência: a técnica que tem cast vai como jutsu; a propriedade que vale sem cast vai como mecânica"
     }
   },
   "mundo_pleno_dials": {

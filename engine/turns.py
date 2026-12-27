@@ -520,13 +520,19 @@ def race_lines(c: Campaign, turn: dict) -> list[str]:
 
 def canon_look_lines(c: Campaign, turn: dict) -> list[str]:
     """O retrato do card da obra para cada ficha que o turno cria com canon_ref (DEV-20261203-SL-38): a ficha o copia."""
-    from .canon import canon_look
+    from .canon import canon_look, canon_mind
 
     out = []
     for o in turn.get("state_changes") or []:
         rel, v = str(o.get("file") or ""), o.get("value")
-        if o.get("op") == "create" and rel.startswith("entities/characters/") and isinstance(v, dict) and v.get("canon_ref")                 and v.get("kind") != "pc" and (look := canon_look(c.universe, v["canon_ref"])):
-            out.append(f"🪞 {rel.rsplit('/', 1)[-1].removesuffix('.json')}: o retrato sai do card {v['canon_ref']}: {look}")
+        if o.get("op") == "create" and rel.startswith("entities/characters/") and isinstance(v, dict) and v.get("canon_ref") \
+                and v.get("kind") != "pc":
+            who = rel.rsplit('/', 1)[-1].removesuffix('.json')
+            if look := canon_look(c.universe, v["canon_ref"], c.clock.get("year")):
+                out.append(f"🪞 {who}: o retrato sai do card {v['canon_ref']}: {look}")
+            if mind := canon_mind(c.universe, v["canon_ref"], c.clock.get("year")):
+                out.append(f"🎭 {who}: a pessoa do card {v['canon_ref']}, que a ficha copia (profile; o quer e o reage ao PC no "
+                           f"agent_state: goals e trajectory), porque o papel NPC só lê a ficha: {mind}")
     return out
 
 

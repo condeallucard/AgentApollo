@@ -120,7 +120,8 @@
     {
       "when": "invocação, kuchiyose, contrato, sapo, chefe da invocação",
       "see": [
-        "rules/magic.json#summon_contract"
+        "rules/magic.json#summon_contract",
+        "rules/magic.json#summon_contract.clans_canon"
       ]
     },
     {
@@ -307,6 +308,28 @@
         "rules/origins.json#origins",
         "rules/origins.json#existing_character_paths",
         "rules/origins.json#traits.origin_blessings"
+      ]
+    },
+    {
+      "when": "casamento, casar, cônjuge, costume, clã grande, poligamia, segunda esposa, filhos, família do PC, aval do chefe do clã",
+      "see": [
+        "rules/social.json#marriage_and_family"
+      ]
+    },
+    {
+      "when": "virar Hokage, Kage, Daimyō, nomeação, emergência, golpe, ruptura, fundar vila, legitimidade, trono, governo da vila, conselho de anciãos, conselho de clãs, aval do Daimyō",
+      "see": [
+        "rules/domain.json#legitimacy",
+        "rules/domain.json#suzerain",
+        "rules/domain.json#tenure"
+      ]
+    },
+    {
+      "when": "poder de outra obra, herança de alma, reexpressão, sempre ligado, cópia ao ver, crescer apanhando, reviver, poder que não é jutsu",
+      "see": [
+        "rules/origins.json#existing_character_paths",
+        "rules/origins.json#trait_mechanics",
+        "rules/combat.json#outside_powers"
       ]
     }
   ]
