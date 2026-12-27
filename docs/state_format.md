@@ -340,6 +340,13 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   lista os traços de `profile.desire.draws` do PC que o gosto dela pega (`SHEET_DRAW_UNKNOWN`). A escada só sobe: o degrau
   novo leva `{turn, para, porque}` em `with_pc.subiu` (`LADDER_NO_WHY`, `LADDER_DOWN`). Falta de campo é `SHEET_FIELD`. O
   íntimo e as marcas do corpo nunca existem em quem não é adulta nem na parente próxima do PC (`SHEET_INTIMATE_NOT_ADULT`).
+  A ficha viva: `profile.sheet_day` (o dia em que nasceu, do engine) e `profile.changed` (`[{turn, line}]`, o que mudou nela e
+  por quê, um piso). O turno que mexe numa âncora (fio, quest, a pessoa ou o vínculo, o lugar com ela, o item, o dia) leva no
+  topo `triggers_checked: [{npc, id, fired}]` (`TRIGGER_UNCHECKED`); `fired: true` pede o gatilho em `estado: disparou` com
+  `turn`, a linha em `profile.changed` e um gatilho novo (`TRIGGER_FIRED_NO_CHANGE`). O 🌱 do `turn new` mostra os gatilhos
+  de quem está em cena, a promoção da curta e a ficha parada; o tick do dia, o gatilho do dia, a que pensa no PC sozinha (a
+  reflexão sobe a escada sem cena) e a revisão; a iniciativa fora de cena ganha o lance `evoluir` (motivo `gatilho:G1`). A
+  cena íntima com quem está na curta espera a inteira (`SHEET_SHORT_INTIMATE`).
 - **Pessoa** (`policies/npc_conduct.md`, "NPC de vínculo"): `profile.unique`
   (o detalhe que só ela tem, a marca com gatilho; aviso `PERSON_INCOMPLETE` com vínculo ≥ 2),
   `profile.topics` (2–3 assuntos concretos que ela puxa sozinha; aviso

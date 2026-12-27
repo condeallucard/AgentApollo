@@ -381,6 +381,9 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     k_ids = auto_k + _apply_knowledge(c, turn.get("knowledge_changes", []), rep, turn, end_abs, event_ids, k_index)
     _check_npc_decisions(c, turn, rep, event_ids, end_abs, k_index)
     check_npc_shape(c, turn, rep)  # depois das decisões: o agent_state do turno já está no stage
+    from .npc_sheet import check_triggers
+
+    check_triggers(c, turn, rep)  # a ficha viva (rules/social.json#npc_sheet.triggers)
     _check_ties(c, turn, rep, original_docs)
     f_ids, f_index = _apply_facts(c, turn, rep, end_abs)
     _resolve_truth_refs(c, rep, event_ids, f_index)

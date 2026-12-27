@@ -614,7 +614,9 @@ def motive_refs(c: Campaign, npc: str) -> set[str]:
     linked = linked_npcs(c, npc)
     refs |= set(linked) | {f for f in linked.values() if f}
     pc = c.meta.get("player_character")
-    wants = ((c.character(npc) or {}).get("profile") or {}).get("pc_interest") in WANTS_PC
+    prof = (c.character(npc) or {}).get("profile") or {}
+    wants = prof.get("pc_interest") in WANTS_PC or wants_pc(c.character(npc) or {})
+    refs |= {f"gatilho:{t['id']}" for t in prof.get("triggers") or [] if isinstance(t, dict) and t.get("estado") == "pendente"}
     toward = bond_with_pc(c, npc) is not None or st.get("stance_vs_pc") or wants  # recado nº 35 do Designer
     return refs | ({pc} if toward else set()) | ({"desejo"} if wants else set())  # o desejo dela é motivo (leva 133)
 
@@ -777,11 +779,17 @@ WANTS_PC = ("quer", "segura")  # rules/social.json#npc_interest.reading: as duas
 NOTHING = ("nada", "nada visível: o plano anda sem rastro que chegue ao PC agora")
 
 
+def wants_pc(ch: dict) -> bool:
+    """Quer o PC: o 💞 quer da ficha velha, ou o degrau quer/quer_muito da ficha nova (rules/social.json#npc_sheet.ladder)."""
+    prof = ch.get("profile") or {}
+    return prof.get("pc_interest") == "quer" or (prof.get("with_pc") or {}).get("degrau") in ("quer", "quer_muito")
+
+
 def move_weights(c: Campaign, npc: str) -> dict:
     """Os pesos dos lances (rules/social.json#npc_initiative.moves); a NPC que quer o PC usa moves_if_wants_pc (leva 133)."""
     ni = c.universe.rules("social").get("npc_initiative") or {}
     weights = dict(ni.get("moves") or {})
-    if ((c.character(npc) or {}).get("profile") or {}).get("pc_interest") == "quer":
+    if wants_pc(c.character(npc) or {}):
         weights.update(ni.get("moves_if_wants_pc") or {})
     return weights
 
@@ -896,10 +904,17 @@ def initiative_moves(c: Campaign, npc: str, away: bool = False) -> list[tuple[st
         why = f"a stance ({against['line']}: {against.get('text')}, {against.get('turn')})" if against else f"a aresta {mine['attitude']}"
         eligible.append(("dramatica", f"situação dramática com o PC ({pc}) por {why}: confronto, súplica, rivalidade ou recusa "
                                       f"aberta, pelo que ele quer (motivo: {pc})"))
+    pend = [t for t in ((c.character(npc) or {}).get("profile") or {}).get("triggers") or [] if isinstance(t, dict) and t.get("estado") == "pendente"]
+    if pend and ((c.character(npc) or {}).get("profile") or {}).get("sheet") == "inteira":  # a ficha viva (rules/social.json#npc_sheet)
+        from .npc_sheet import trigger_text
+
+        t = pend[int(c.today()) % len(pend)]
+        eligible.append(("evoluir", f"anda pelo gatilho dela {trigger_text(t)}: faz o que a leva até lá, longe do PC; se o mundo o "
+                                    f"dispara, grave a mudança (triggers_checked fired true, profile.changed) (motivo: gatilho:{t['id']})"))
     if away:
         return eligible
     if (bond_with_pc(c, npc) or 0) >= int((rules.get("cast_rotation") or {}).get("bond_at_least", 2)) \
-            or ((c.character(npc) or {}).get("profile") or {}).get("pc_interest") == "quer":  # rules/social.json#npc_interest
+            or wants_pc(c.character(npc) or {}):  # rules/social.json#npc_interest e #npc_sheet.ladder
         eligible.append(("procura_pc", f"procura o PC pelo que quer dele (motivo: {pc})"))
     return eligible + [NOTHING]
 
@@ -914,7 +929,7 @@ def initiative_due(c: Campaign, day: int, minute: int) -> list[tuple[str, bool]]
     periods = c.universe.calendar().get("day_periods", {})
     present = set(c.load("scene.json", {}).get("present", []))
     bonds = bond_npcs(c) | {cid for cid, ch in c.characters().items()  # a que quer o PC anda como a de vínculo (npc_interest)
-                            if ch.get("kind") == "npc" and (ch.get("profile") or {}).get("pc_interest") == "quer"}
+                            if ch.get("kind") == "npc" and wants_pc(ch)}
     due, seen = [], set()
     gone = out_of_cast(c)  # fora do elenco ativo: sem iniciativa fora de cena (rules/social.json#cast_rotation.drop_after_days)
     for rel in c.listdir("agent_state"):
@@ -1540,6 +1555,9 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
                            f"(`domain <c> {dom.get('id')} --season --turn T…` + evento de domínio + relatórios das pastas)")
     pending += canon_queue_due(c, end_abs)
     if end_abs > start_abs:
+        from .npc_sheet import tick_lines
+
+        pending += tick_lines(c, start_abs, end_abs)  # a ficha viva anda sem o PC (rules/social.json#npc_sheet)
         routine_close(c, start_abs, end_abs, report)
         era_rise(c, end_abs, report)
     from .gifts import night_line

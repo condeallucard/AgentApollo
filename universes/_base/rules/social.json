@@ -607,8 +607,11 @@
         "place",
         "item"
       ],
-      "shape": "{id, horizonte, se, entao, ancora?: {kind, ref}, estado: pendente|disparou, turn?}"
-    }
+      "shape": "{id, horizonte, se, entao, ancora?: {kind, ref}, estado: pendente|disparou, turn?}",
+      "stale_days": 5,
+      "checked": "o turno que mexe numa âncora (fio, quest, a pessoa ou o vínculo, o lugar com ela, o item, o dia) leva triggers_checked [{npc, id, fired}]: false é 'não disparou'; true pede o gatilho em disparou com o turn, a linha {turn, line} em profile.changed e um gatilho novo (TRIGGER_UNCHECKED, TRIGGER_FIRED_NO_CHANGE). O tick do dia lista o gatilho do dia, a que pensa no PC sozinha (a reflexão sobe a escada sem cena) e a ficha parada há stale_days"
+    },
+    "promote": "a curta vira a inteira quando a escada chega em quer, quando ela ganha vínculo ou um fio passa por ela, ou quando volta à cena em outro dia (o 🌱 do turn new avisa); a cena íntima com quem está na curta espera a inteira no mesmo turno (SHEET_SHORT_INTIMATE). Decisão do autor, 2026-12-27"
   },
   "victory_echo": {
     "source": "SM §38-A ('toda vitória gera mudança visível: reações, ofertas, portas, medo, fama — vitória que o mundo ignora = recompensa roubada'); escalas e prazos = rpg_adaptation",
@@ -672,7 +675,8 @@
       "descoberta": 2,
       "dramatica": 2,
       "procura_pc": 1,
-      "nada": 1
+      "nada": 1,
+      "evoluir": 2
     },
     "moves_if_wants_pc": {
       "procura_pc": 3
@@ -684,7 +688,8 @@
     "seeks": "objetivo de procurar gente, objeto ou lugar leva goals[].seeks = {\"what\": \"…\", \"where\": \"<local>\"}, gravado pelo GM (o engine não adivinha pelo texto). A linha do avanço lembra o AGENTS §8: o oráculo diz se existe, na faixa pelo tamanho do lugar (rules/domain.json#population_floor) e pelo que se procura; o check de quem procura diz se acha. O achado vem concreto (nome, ofício, rank observado, o que a pessoa quer)",
     "offstage_note": "rpg_adaptation, decisão do autor (2026-10-21, pop-up): a cada 8 turnos de cena sem evento longe do PC (nenhum evento do turno nem do tick sem o PC em actors e witnesses), o apply nomeia o NPC ausente com motivo próprio que decidiu há mais tempo para dar um passo no próprio plano, longe do PC, com o vetor que leva a notícia até ele. Não cala em cena cheia nem em combate (L4D: a ameaça fica fora do ritmo). Replay: N=8 dispara 12 vezes nos 162 turnos de cena da klein e 2 nos 67 da dante (os dois buracos reais dela); N=6, 17 e 3; N=11, 6 e 0",
     "rule": "NPC que age com 'initiative': true sem gravar 'next_initiative' tem a próxima iniciativa empurrada, se a atual já venceu ou não existe, para o dia do ciclo dele: fase = md5(id) mod intervalo, dentro da janela [dia do turno + P - P//2, dia do turno + P + P//2] (P = default_interval_days). Quem age no seu dia volta em P exatos; o elenco se divide em P turmas em vez de vencer todo no mesmo dia. A data gravada pelo GM sempre vence",
-    "spread_note": "Escolhido por simulação (arquivo/playtest:dev/playtest/iniciativa_fase_sim.py; P 2/3/5/7, elenco 5–150, ticks diários e saltos de 2–10 dias): desvio fixo 0..2 ou 0..4 somado ao intervalo espaça menos e corta o ritmo do mundo vivo (NPCs agem 33–66% menos com P=3); desvio aleatório centrado mantém o ritmo mas deixa aglomerados (10 de 13 no mesmo dia); a fase mantém o ritmo (período médio = P), é justa entre NPCs e fica perto do mínimo possível, teto(N/P). Salto de P dias ou mais vence todos de uma vez (inevitável: todos tiveram tempo de agir); no ciclo seguinte já se reespalham. Elenco grande pesa N/P por dia em qualquer esquema"
+    "spread_note": "Escolhido por simulação (arquivo/playtest:dev/playtest/iniciativa_fase_sim.py; P 2/3/5/7, elenco 5–150, ticks diários e saltos de 2–10 dias): desvio fixo 0..2 ou 0..4 somado ao intervalo espaça menos e corta o ritmo do mundo vivo (NPCs agem 33–66% menos com P=3); desvio aleatório centrado mantém o ritmo mas deixa aglomerados (10 de 13 no mesmo dia); a fase mantém o ritmo (período médio = P), é justa entre NPCs e fica perto do mínimo possível, teto(N/P). Salto de P dias ou mais vence todos de uma vez (inevitável: todos tiveram tempo de agir); no ciclo seguinte já se reespalham. Elenco grande pesa N/P por dia em qualquer esquema",
+    "moves_evoluir_note": "decisão do autor, 2026-12-27 (P-11): a NPC de ficha inteira com gatilho pendente anda por ele fora de cena, sem depender do PC; o gatilho se escolhe pelo dia, entre os pendentes"
   },
   "npc_contest": {
     "source": "rpg_adaptation, decisões do autor (2026-10-22, pop-up)",

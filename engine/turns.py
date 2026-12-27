@@ -168,7 +168,8 @@ TURN_SKELETON = {"player_input", "intent", "relevant", "consulted", "resolution"
                  "content_flags", "narrative"}
 TURN_OPTIONAL = {"theme_skip", "exposed", "content_participants", "skip_requested", "event_amend", "config", "round", "rounds",
                  "blessing_deferred", "reward_deferred", "sage_quiet", "adopt", "register", "domain_reports", "domain_seasons",
-                 "company_cycles", "group_moves", "fame_marks", "house_moves", "civic_moves", "coalition_moves"}
+                 "company_cycles", "group_moves", "fame_marks", "house_moves", "civic_moves", "coalition_moves",
+                 "triggers_checked"}
 WHERE = re.compile(r"\b(state_changes|npc_decisions|knowledge_changes|facts|rumors)\[(\d+)\]|\bevento (\d+)\b")
 
 
@@ -580,6 +581,7 @@ def _sheet_new(c: Campaign, rel: str, sheet) -> None:
     if not new_sheet(sheet) or c.exists(rel):
         return
     npc, prof = rel.rsplit("/", 1)[-1].removesuffix(".json"), sheet["profile"]
+    prof.setdefault("sheet_day", c.today())  # o dia em que a ficha nasce: a régua da revisão dos gatilhos
     if roll := body_scale_roll(c, npc, sheet):
         prof["body_scale"] = {**roll["marks"], **(prof.get("body_scale") or {})}
     if roll := ladder_start_roll(c, npc, sheet):

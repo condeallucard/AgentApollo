@@ -67,6 +67,10 @@ def validate_sheet(c: Campaign, ch: dict, rep, where: str) -> None:
     if unknown:
         rep.error("SHEET_DRAW_UNKNOWN", f"with_pc.bate {unknown}: só traços de profile.desire.draws do PC ({draws}) ({RULE}.ladder.start)",
                   where)
+    changed = prof.get("changed")
+    if changed is not None and not (isinstance(changed, list) and all(isinstance(e, dict) and _filled(e.get("turn")) and _filled(e.get("line"))
+                                                                         for e in changed)):
+        rep.error("SCHEMA", f"profile.changed é [{{turn, line}}]: o que mudou nela e por quê, um piso ({RULE}.triggers)", where)
     _validate_ladder(c, ch, wpc, rep, where, rule)
     if tier == "inteira":
         _validate_triggers(c, prof.get("triggers"), rep, where, rule.get("triggers") or {})
@@ -122,3 +126,150 @@ def _validate_triggers(c: Campaign, trig, rep, where: str, rule: dict) -> None:
     if pending and sum(1 for t in pending if t.get("ancora")) < float(rule.get("anchored_share", 0.5)) * len(pending):
         rep.error("SHEET_TRIGGERS", f"só {sum(1 for t in pending if t.get('ancora'))} de {len(pending)} gatilhos pendentes ancorados no "
                                     f"estado: ao menos metade ({RULE}.triggers)", where)
+
+
+# ---------------------------------------------------------------- a ficha viva (leva B)
+import json as _json  # noqa: E402
+
+INTIMATE = {"intimidade", "sexual"}
+HOW = "set triggers_checked '[{\"npc\": \"<id>\", \"id\": \"G1\", \"fired\": false}]' (fired true: o gatilho vira disparou com o turn, uma linha em profile.changed e um novo no lugar)"
+
+
+def live_sheets(c: Campaign) -> dict:
+    from .oracle import new_sheet
+
+    return {cid: ch for cid, ch in c.characters().items() if ch.get("kind") == "npc" and ch.get("status") != "dead" and new_sheet(ch)}
+
+
+def _turn_day(c: Campaign, tid) -> int | None:
+    t = c.load(f"turns/{tid}.json", {}) if tid else {}
+    return (t.get("clock_after") or t.get("clock_before") or {}).get("absolute_day")
+
+
+def last_change_day(c: Campaign, ch: dict) -> int:
+    """O último dia em que a ficha andou: o nascimento (profile.sheet_day), o gatilho que disparou, o degrau que subiu, a mudança."""
+    prof = ch.get("profile") or {}
+    tids = [t.get("turn") for t in prof.get("triggers") or [] if isinstance(t, dict) and t.get("estado") == "disparou"]
+    tids += [e.get("turn") for e in ((prof.get("with_pc") or {}).get("subiu") or []) + (prof.get("changed") or []) if isinstance(e, dict)]
+    days = [int(d) for d in [prof.get("sheet_day"), *(_turn_day(c, t) for t in tids)] if d is not None]
+    return max(days) if days else c.today()
+
+
+def trigger_text(t: dict) -> str:
+    a = t.get("ancora")
+    return f"{t['id']} ({t['horizonte']}) se {t['se']} → {t['entao']}" + (f" [âncora {a['kind']} {a['ref']}]" if a else "")
+
+
+def promote_reason(c: Campaign, npc: str, ch: dict) -> str | None:
+    """Por que a ficha curta vira a inteira (decisão do autor, 2026-12-27): 'quer' ou mais, vínculo ou fio, outro dia em cena."""
+    prof = ch.get("profile") or {}
+    if prof.get("sheet") != "curta":
+        return None
+    if (prof.get("with_pc") or {}).get("degrau") in ("quer", "quer_muito"):
+        return f"a escada em {prof['with_pc']['degrau']}"
+    bonds = [e.get("to") for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges", []) or [] if int(e.get("bond") or 0) >= 1]
+    if bonds:
+        return f"vínculo com {bonds[0]}"
+    if npc in _json.dumps(c.load("threads.json", {"threads": []}), ensure_ascii=False):
+        return "um fio passa por ela"
+    today, born = c.today(), prof.get("sheet_day")
+    if born is not None and int(born) < today and npc in (c.load("scene.json", {}).get("present") or []):
+        return "voltou à cena em outro dia"
+    return None
+
+
+def sheet_lines(c: Campaign) -> list[str]:
+    """O 🌱 do turn new: os gatilhos pendentes de quem está em cena, a promoção da curta e a revisão do gatilho parado."""
+    stale = int((sheet_rule(c).get("triggers") or {}).get("stale_days") or 5)
+    out, present = [], c.load("scene.json", {}).get("present") or []
+    for npc in present:
+        ch = c.character(npc) or {}
+        from .oracle import new_sheet
+
+        if ch.get("kind") != "npc" or not new_sheet(ch):
+            continue
+        prof, name = ch.get("profile") or {}, (ch.get("profile") or {}).get("name") or npc
+        pend = [t for t in prof.get("triggers") or [] if isinstance(t, dict) and t.get("estado") == "pendente"]
+        if pend:
+            out.append(f"🌱 {name} · {(prof.get('with_pc') or {}).get('degrau') or '—'}: " + " · ".join(trigger_text(t) for t in pend)
+                       + f"; o turno que mexe numa âncora pede {HOW} (TRIGGER_UNCHECKED)")
+        if why := promote_reason(c, npc, ch):
+            out.append(f"🌱 Promover {name} à ficha inteira ({why}): pessoa, gosto, o íntimo com o PC, o corpo íntimo e 4 a 6 "
+                       f"gatilhos (rules/social.json#npc_sheet.tiers); a cena íntima com ela espera a ficha (SHEET_SHORT_INTIMATE)")
+        if prof.get("sheet") == "inteira" and (gap := c.today() - last_change_day(c, ch)) >= stale:
+            out.append(f"🌱 {name}: {gap} dias sem gatilho disparar nem a ficha andar: reveja os gatilhos dela pelo que o mundo fez")
+    return out
+
+
+def tick_lines(c: Campaign, start_abs: int, end_abs: int) -> list[str]:
+    """O que o dia que virou pede da ficha viva, com ou sem o PC: o gatilho do dia, a reflexão sozinha e a revisão."""
+    stale = int((sheet_rule(c).get("triggers") or {}).get("stale_days") or 5)
+    out = []
+    for npc, ch in sorted(live_sheets(c).items()):
+        prof, name = ch.get("profile") or {}, (ch.get("profile") or {}).get("name") or npc
+        for t in prof.get("triggers") or []:
+            a = t.get("ancora") if isinstance(t, dict) else None
+            if t.get("estado") == "pendente" and a and a.get("kind") == "day" and str(a.get("ref")).isdigit() \
+                    and start_abs < int(a["ref"]) <= end_abs:
+                out.append(f"🌱 {name}: chegou o dia do gatilho {trigger_text(t)}: disparou? (fora de cena também: turno world.* com "
+                           f"triggers_checked)")
+        wpc = prof.get("with_pc") or {}
+        if ladder_applies(c, ch) and wpc.get("degrau") in ("curiosa", "quer") and _filled(wpc.get("sozinha")):
+            out.append(f"🌱 {name}, sozinha, pensa no PC ({wpc['degrau']}): {wpc['sozinha']}; a reflexão do dia pode subir a escada "
+                       f"(with_pc.degrau + subiu {{turn, para, porque}}), sem cena com ele")
+        if prof.get("sheet") == "inteira" and end_abs - last_change_day(c, ch) >= stale:
+            out.append(f"🌱 {name}: {end_abs - last_change_day(c, ch)} dias sem a ficha andar: reveja os gatilhos dela pelo que o "
+                       f"mundo fez (rules/social.json#npc_sheet.triggers)")
+    return out
+
+
+def _touched(c: Campaign, turn: dict, npc: str, a: dict, before_day: int | None) -> bool:
+    """O turno mexe na âncora. shortcut: casa o id no texto das ops; a âncora que só o sentido pega fica com o 🌱 e o Mestre."""
+    kind, ref, ops = a.get("kind"), str(a.get("ref")), turn.get("state_changes") or []
+    dump = lambda o: _json.dumps(o, ensure_ascii=False)  # noqa: E731
+    if kind == "thread":
+        return any(o.get("file") == "threads.json" and ref in dump(o) for o in ops)
+    if kind == "quest":
+        return any(o.get("file") == f"quests/{ref}.json" for o in ops)
+    if kind in ("person", "bond"):
+        parts = set(turn.get("content_participants") or [])  # a cena íntima dela com a âncora (o PC está sempre nela)
+        return any((o.get("file") == f"relationships/{npc}.json" and ref in dump(o))
+                   or (o.get("file") == f"relationships/{ref}.json" and npc in dump(o)) for o in ops) \
+            or (npc in parts and (ref in parts or ref == c.meta.get("player_character")))
+    if kind == "place":
+        scene = turn.get("scene") or {}
+        return (scene.get("location") == ref and npc in (scene.get("present") or [])) or any(
+            o.get("file") == f"entities/characters/{npc}.json" and o.get("path") == "location" and o.get("value") == ref for o in ops)
+    if kind == "item":
+        return any(o.get("file", "").startswith("entities/characters/") and "inventory" in str(o.get("path") or dump(o)) and ref in dump(o)
+                   for o in ops)
+    if kind == "day":
+        return ref.isdigit() and before_day is not None and before_day < int(ref) <= c.today()
+    return False
+
+
+def check_triggers(c: Campaign, turn: dict, rep) -> None:
+    """No apply (estado já no stage): a âncora mexida pede a resposta do gatilho no turno (TRIGGER_UNCHECKED), o disparado pede a
+    mudança (TRIGGER_FIRED_NO_CHANGE), e a cena íntima com a ficha curta espera a inteira (SHEET_SHORT_INTIMATE)."""
+    checked = {(str(x.get("npc")), str(x.get("id"))): bool(x.get("fired")) for x in turn.get("triggers_checked") or [] if isinstance(x, dict)}
+    before_day = (turn.get("clock_before") or {}).get("absolute_day")
+    intimate = bool(set(turn.get("content_flags") or []) & INTIMATE)
+    for npc, ch in live_sheets(c).items():
+        prof = ch.get("profile") or {}
+        where = f"entities/characters/{npc}.json"
+        if intimate and npc in (turn.get("content_participants") or []) and prof.get("sheet") == "curta":
+            rep.error("SHEET_SHORT_INTIMATE", f"{npc} está na ficha curta: no mesmo turno, a ficha inteira (profile.sheet inteira, com "
+                                              f"pessoa, gosto, o íntimo com o PC, o corpo íntimo e os gatilhos; {RULE}.tiers)", where)
+        for t in prof.get("triggers") or []:
+            if not isinstance(t, dict) or not t.get("ancora"):
+                continue
+            now = t.get("estado") == "disparou" and t.get("turn") == turn.get("turn")
+            if not (t.get("estado") == "pendente" or now) or not _touched(c, turn, npc, t["ancora"], before_day):
+                continue
+            if (npc, str(t.get("id"))) not in checked:
+                rep.error("TRIGGER_UNCHECKED", f"o turno mexe na âncora do gatilho {npc} {trigger_text(t)}: disparou? {HOW}", where)
+            elif checked[(npc, str(t.get("id")))] and not (now and any(e.get("turn") == turn.get("turn") for e in prof.get("changed") or []
+                                                                         if isinstance(e, dict))):
+                rep.error("TRIGGER_FIRED_NO_CHANGE", f"{npc} {t['id']} disparou: o gatilho vira estado disparou com turn {turn.get('turn')}, "
+                                                     f"a linha {{turn, line}} em profile.changed (o que mudou e por quê, um piso) e um "
+                                                     f"gatilho novo de quem ela virou ({RULE}.triggers)", where)

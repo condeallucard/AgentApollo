@@ -287,6 +287,9 @@ def cmd_turn_new(args) -> int:
     text += "".join(f"\n{line}" for line in npcs)
     text += "".join(f"\n{line}" for line in turns.interest_lines(c, c.load(f"turns/{tid}.json")))  # o dado já rolou, antes da prosa
     text += "".join(f"\n{line}" for line in turns.temperament_lines(c, c.load(f"turns/{tid}.json")))  # rules/social.json#npc_temperament
+    from .npc_sheet import sheet_lines
+
+    text += "".join(f"\n{line}" for line in sheet_lines(c))  # a ficha viva (rules/social.json#npc_sheet)
     place = place_lines(c)  # quem vive no lugar e não está na cena (lugar vivo)
     text += "".join(f"\n{line}" for line in place)
     cited = cited_lines(c, args.input or "")  # quem a fala do jogador traz de fora da cena

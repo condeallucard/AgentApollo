@@ -134,3 +134,83 @@ class SheetTest(SandboxCase):
         prof = self.char("npc_x")["profile"]
         self.assertEqual((prof["with_pc"]["degrau"], prof["body_scale"]["seio"]), ("nota", "grande"))  # a marca escrita fica
         self.assertNotIn("pc_interest", prof)
+
+
+class LiveSheetTest(SandboxCase):
+    """A ficha viva (leva B): o 🌱, o 'disparou?' na âncora, a promoção da curta e o tick sem o PC."""
+
+    def setUp(self):
+        super().setUp()
+        self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[
+            op("gm", "set", PC_FILE, "profile.desire", {"attracted_to": ["f"], "taste": "ruivas", "draws": DRAWS})])
+
+    def put(self, tier="inteira", triggers=None, **prof):
+        ch = SheetTest.sheet(self, "npc_x", tier, **prof)
+        if tier == "curta":
+            for k in ("governa", "contradicao", "ferida", "crenca", "quer", "metodo", "teme", "fio"):
+                ch["profile"]["person"].pop(k)
+            for k in ("imagina", "por_degrau", "primeira_vez", "sozinha", "esconde", "como_quer"):
+                ch["profile"]["with_pc"].pop(k)
+            ch["profile"].pop("triggers"), ch["profile"].pop("intimate_body"), ch["profile"].pop("taste")
+        elif triggers is not None:
+            ch["profile"]["triggers"] = triggers
+        ch["profile"]["sheet_day"] = self.reopen().today()
+        self.play(intent={"type": "creation.npc"}, resolution="ficha", state_changes=[
+            {"by": "gm", "op": "create", "file": "entities/characters/npc_x.json", "value": ch}])
+        return ch
+
+    def place_triggers(self):
+        t = trig(4, 1)
+        t[1]["ancora"] = {"kind": "place", "ref": "loc_vila"}
+        return t
+
+    def test_the_anchor_touched_asks_if_the_trigger_fired(self):
+        self.put(triggers=self.place_triggers())
+        here = {"location": "loc_vila", "present": [PC, "npc_x"]}
+        self.assert_refused("TRIGGER_UNCHECKED", scene=here)
+        self.assert_refused("TRIGGER_FIRED_NO_CHANGE", scene=here, triggers_checked=[{"npc": "npc_x", "id": "G1", "fired": True}])
+        self.play(scene=here, triggers_checked=[{"npc": "npc_x", "id": "G1", "fired": False}])
+        tid = next_turn_id(self.reopen())
+        fired = self.place_triggers()
+        fired[1].update(estado="disparou", turn=tid)
+        fired.append({"id": "G9", "horizonte": "longe", "se": "se outra coisa (teste)", "entao": "ela muda (teste)", "estado": "pendente",
+                      "ancora": {"kind": "person", "ref": PC}})
+        rel = "entities/characters/npc_x.json"
+        self.play(scene=here, triggers_checked=[{"npc": "npc_x", "id": "G1", "fired": True}], state_changes=[
+            op("gm", "set", rel, "profile.triggers", fired),
+            op("gm", "set", rel, "profile.changed", [{"turn": tid, "line": "deixou de esconder a cicatriz porque ele viu (teste)"}])])
+        self.assertEqual(self.char("npc_x")["profile"]["triggers"][1]["estado"], "disparou")
+
+    def test_the_short_sheet_waits_for_the_full_one_before_the_intimate_scene(self):
+        self.put("curta")
+        self.assert_refused("SHEET_SHORT_INTIMATE", scene={"present": [PC, "npc_x"]}, content_flags=["intimidade"],
+                            content_participants=["npc_x"])
+
+    def test_the_turn_new_shows_the_triggers_and_the_promotion(self):
+        from engine.npc_sheet import sheet_lines
+
+        self.put("curta", with_pc=with_pc(degrau="quer"))
+        self.play(scene={"present": [PC, "npc_x"]})
+        lines = "\n".join(sheet_lines(self.reopen()))
+        self.assertIn("Promover", lines)
+        self.assertIn("a escada em quer", lines)
+
+    def test_the_day_tick_lists_the_living_sheet_without_the_pc(self):
+        from engine.npc_sheet import tick_lines
+
+        today = self.reopen().today()
+        t = trig(4, 2)
+        t[2]["ancora"] = {"kind": "day", "ref": str(today + 1)}
+        self.put(triggers=t, with_pc=with_pc(degrau="curiosa"))
+        lines = "\n".join(tick_lines(self.reopen(), today, today + 6))
+        self.assertIn("chegou o dia do gatilho G2", lines)
+        self.assertIn("sozinha, pensa no PC", lines)
+        self.assertIn("dias sem a ficha andar", lines)
+        self.assertNotIn("dias sem", "\n".join(tick_lines(self.reopen(), today, today + 1)))
+
+    def test_the_full_sheet_with_a_pending_trigger_can_evolve_off_scene(self):
+        from engine.world import initiative_moves, motive_refs
+
+        self.put()
+        self.assertIn("evoluir", [m for m, _ in initiative_moves(self.reopen(), "npc_x", True)])
+        self.assertIn("gatilho:G0", motive_refs(self.reopen(), "npc_x"))
