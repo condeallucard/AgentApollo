@@ -353,16 +353,17 @@ class NarrationAuditTest(SandboxCase):
 
     def test_stub_completed_in_the_turn_rolls_like_a_new_sheet(self):
         """Achado giraud_ashton T000010: a Serafina era esboço, o turno completou a ficha com op set por campo e stub false, e o
-        turn add não rolou 💗, 💞 nem 🌹; gravar o desire_match depois era recusado. O esboço que sai no turno rola como a ficha
-        nova, o 💗 sai no turn add, e o apply aceita só o valor do dado."""
+        turn add não rolou os dados dela. O esboço que sai no turno rola como a ficha nova (leva 355: as marcas do corpo, o
+        degrau e a marca de pele; a cadeia velha saiu), as linhas 💗 e 💞 saem no turn add, e refazer o lote não rola de novo."""
         alone = {"location": "loc_vila", "time_label": "manhã", "present": [PC], "situation": "praça vazia", "last_image": "o poço"}
-        self.play(intent={"type": "meta.config"}, resolution="mesa", scene=alone, state_changes=[  # Bruno e Carla rolariam 💞 com dado real
+        self.play(intent={"type": "meta.config"}, resolution="mesa", scene=alone, state_changes=[
             op("gm", "set", f"entities/characters/{PC}.json", "profile.desire", {"attracted_to": ["f"], "taste": "ruivas"})])
         stub = {"id": "npc_sera", "kind": "npc", "stub": True, "status": "alive", "profile": {"name": "Sera"}, "location": "loc_vila"}
         self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[
             {"by": "gm", "op": "create", "file": "entities/characters/npc_sera.json", "value": stub}])
         full = character("npc_sera", name="Sera", body="pele clara, ventre macio, pelos ruivos")
-        full["profile"].update(sex="f", build="1,70 m, forte de trabalho, ombros largos, cintura marcada")
+        full["profile"].update(sex="f", build="1,70 m, forte de trabalho, ombros largos, cintura marcada", sheet="curta",
+                               person={"quem": "lavadeira do poço", "voz": "baixa"}, with_pc={"bate": [], "pensa": "quem é ele"})
         rel = "entities/characters/npc_sera.json"
         old = oracle.dice_mod.default_rng
         oracle.dice_mod.default_rng = lambda sides: sides
@@ -375,15 +376,16 @@ class NarrationAuditTest(SandboxCase):
             oracle.dice_mod.default_rng = old
         rolled = {o["path"]: o["value"] for o in self.c.load(f"turns/{tid}.json")["state_changes"]
                   if o["file"] == rel and o.get("by") == "rules"}
-        self.assertEqual(set(rolled) & {"profile.desire_match", "profile.pc_interest", "profile.temperament", "profile.guard"},
-                         {"profile.desire_match", "profile.pc_interest", "profile.temperament", "profile.guard"})
-        self.assertEqual(len([o for o in self.c.load(f"turns/{tid}.json")["state_changes"] if o.get("path") == "profile.desire_match"]), 1)
-        self.assertTrue(any(line.startswith("💗 npc_sera") for line in turns.desire_lines(self.reopen(), self.c.load(f"turns/{tid}.json"))))
+        self.assertEqual(set(rolled) & {"profile.body_scale", "profile.with_pc.degrau", "profile.desire_match", "profile.temperament"},
+                         {"profile.body_scale", "profile.with_pc.degrau"})
+        self.assertEqual(len([o for o in self.c.load(f"turns/{tid}.json")["state_changes"] if o.get("path") == "profile.with_pc.degrau"]), 1)
+        lines = turns.sheet_roll_lines(self.reopen(), self.c.load(f"turns/{tid}.json"))
+        self.assertTrue(any(line.startswith("💞 npc_sera") for line in lines), lines)
+        self.assertIn("💗", report.get("sheet") and report["sheet"][0] or "💗")
         apply_turn(self.reopen(), tid)
         prof = self.reopen().character("npc_sera")["profile"]
-        self.assertEqual(prof["desire_match"], rolled["profile.desire_match"])
-        self.assertEqual(prof["temperament"], rolled["profile.temperament"])
-        self.assertIsNotNone(report)
+        self.assertEqual(prof["with_pc"]["degrau"], rolled["profile.with_pc.degrau"])
+        self.assertNotIn("temperament", prof)
 
     def test_npc_of_the_pc_desire_is_born_with_the_body_under_the_clothes(self):
         """Recado nº 36 do Designer (dante T000218: as aréolas da Frida gravadas no build, o corpo vestido; 18 de 19 adultas da
@@ -771,11 +773,14 @@ class NarrationAuditTest(SandboxCase):
         """Recado nº 40 B (o autor, 2026-11-09: «25 cm» e «melões pequenos» não geram visual; o vício é repetir a mesma coisa):
         a prosa reescreve o corpo a cada cena. PORTRAIT_COPY recusa 5+ trechos de 5 palavras iguais à ficha (a Liesel do
         T000259 da dante, 12, descrita antes do nome), iguais às frases do corpo dela na última aparição e a régua (cm) na
-        prosa; na primeira aparição da adulta SIM, só os seios nomeados (PORTRAIT_FIRST_LOOK). Os dois parágrafos do DEV
+        prosa; na primeira aparição da adulta do attracted_to com as marcas do corpo, só os seios nomeados (PORTRAIT_FIRST_LOOK). Os dois parágrafos do DEV
         (fixture, nunca regra) passam."""
         c = self.reopen()
+        pc = c.character(PC)
+        pc["profile"]["desire"] = {"attracted_to": ["f"]}  # a adulta do attracted_to com as marcas do corpo (leva 355)
+        c.write_now(f"entities/characters/{PC}.json", pc)
         liesel = character("npc_liesel", name="Liesel", location="loc_vila", birth=(410, "verao", 3), body="pele clara")
-        liesel["profile"].update(desire_match="SIM", build=(
+        liesel["profile"].update(body_scale={"seio": "muito_grande"}, build=(
             "1,72 m, magra de cintura e de ombros largos de quem puxou arado; seios pesados e altos, que tomam a frente inteira "
             "do corpete de couro amarrado, que ele mal segura, e que balançam no passo comprido dela pelo sulco; quadril estreito"),
             chest=dict(CHEST, shape="altos e pesados, de base larga, que tomam a frente inteira do corpete de couro amarrado e "

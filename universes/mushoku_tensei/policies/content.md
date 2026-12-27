@@ -32,7 +32,7 @@
      inocente (amizade, a promessa de infância); qualquer desenvolvimento
      romântico espera a vida adulta dos envolvidos.
 3. **NPC com vontade própria.** O NPC quer, provoca, recua ou muda de ideia
-   pelo que ele é e sabe (ficha, 💞, 🌹); o engine não cobra aceite para a
+   pelo que ele é e sabe (ficha, 💞 do degrau); o engine não cobra aceite para a
    cena (decisão do autor, 2026-11-22).
 4. **Temas pesados com peso e sem gratuidade.** Escravidão, guerra, pobreza
    e perda aparecem com detalhe concreto e sem sermão.

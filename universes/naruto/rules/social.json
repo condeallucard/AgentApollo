@@ -25,12 +25,6 @@
       "source": "NARUTO RPG world/ORDEM.md §11-B: C=50k │ B=200k │ A=1M │ S=5M+ (Itachi valia dezenas de milhões; Kakuzu vivia disso); a recompensa é por cabeça, paga pela casa de recompensas, não pela vila do caçador"
     }
   },
-  "pc_desire": {
-    "chance": {
-      "race_humano": "incerto"
-    },
-    "chance_note": "no Naruto toda NPC é humana: a humana rola com 50% (incerto), a frequência de uma rua mista do MT; vale no 💗 do corpo e no dado do gosto do PC (#npc_temperament.pc_likes). Decisão do autor, 2026-11-30 (pop-up: 'aplicar isso no Naruto também. Só o MT fica igual')"
-  },
   "marriage_and_family": {
     "source": "NARUTO RPG world/lore-cultura.md §4 (clã, herança e casamento); poligamia: regra de mesa criada, decisão do autor de 2026-12-27 ('Cânone + poligamia'), a obra não fala dela (o 'ato de restauração do clã' é fanfic)",
     "customs": {

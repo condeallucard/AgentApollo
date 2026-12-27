@@ -272,7 +272,7 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
     "name": "Rudi",
     "race": "race_humano",  // povo concreto de rules/races.json (RACE_NOT_CONCRETE); no NPC novo, sem raça ou só o filtro ("nao_humana", "adulta"), o turn add rola pela demografia do lugar (rules/races.json#demography) e a prosa que o apresenta diz a raça (RACE_NOT_NARRATED), salvo a mais comum do lugar; o lugar pode ser criado no mesmo lote, e o appearance pode vir no lote seguinte, depois do 🎲
     "sex": "m",  // m ou f; outro (andrógino, sem sexo) pede "grammatical_gender": "m"|"f", o gênero da prosa (o 🫂 o mostra; SEX_TREATMENT_UNSET)
-    "desire": {"attracted_to": ["f"], "taste": "as palavras do jogador", "taste_words": ["extremamente grande"], "taste_words_by_band": {"SIM (excepcional)": ["enorme", "imens", "descomuna", "fora do comum"]}, "draws": ["estrangeiro", "mais novo"]},  // só no PC: rules/social.json#pc_desire (draws: #npc_interest.draws); a NPC nova ganha profile.desire_match do dado do engine no turn add; taste_words na ficha de outro só ao lado da forma e na prosa uma vez por pessoa no trecho (TASTE_WORD_BARE, TASTE_WORD_REPEAT); a ficha de outro nem na prosa (TASTE_WORD)
+    "desire": {"attracted_to": ["f"], "taste": "as palavras do jogador", "taste_words": ["extremamente grande"], "draws": ["estrangeiro", "mais novo"]},  // só no PC: rules/social.json#pc_desire (draws: #pc_desire.draws, o with_pc.bate da ficha nova); taste_words na ficha de outro só ao lado da forma e na prosa uma vez por pessoa no trecho (TASTE_WORD_BARE, TASTE_WORD_REPEAT); a ficha de outro nem na prosa (TASTE_WORD)
     "birth": {"year": 433, "season": "inverno", "day": 3},
     "physically_adult": null,
     "origin": "native",
@@ -329,7 +329,7 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   com um `set` por campo (`profile`, `stats`, `abilities`, `inventory`,
   `location`) e `stub: false`.
 - **Ficha nova da pessoa** (`rules/social.json#npc_sheet`, P-11 de 2026-12-27): `profile.sheet` = `curta` (quem nasce
-  numa fala) ou `inteira` (quem fica). Com ela não rolam o 💗, o 💞 nem o 🌹. A curta tem `person.{quem, voz}`,
+  numa fala) ou `inteira` (quem fica). Desde a leva 355 a cadeia velha (o 💗 do gosto, o 💞 pelo CAR, o 🌹) não existe: o desejo é o degrau. A curta tem `person.{quem, voz}`,
   `body_scale` e `with_pc.{degrau, bate, pensa}`. A inteira tem `person.{governa, contradicao, ferida, crenca, quer,
   metodo, teme, voz, fio}`, `taste` (o que a atrai, da vida dela), `with_pc` (mais `imagina`, `por_degrau.{curiosa, quer,
   quer_muito}`, `primeira_vez.{onde, conduz, pede, trava, destrava}`, `sozinha`, `esconde`, `como_quer`),
@@ -348,32 +348,27 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   reflexão sobe a escada sem cena) e a revisão; a iniciativa fora de cena ganha o lance `evoluir` (motivo `gatilho:G1`). A
   cena íntima com quem está na curta espera a inteira (`SHEET_SHORT_INTIMATE`). A mesa nova nasce com `config.npc_sheet:
   "nova"` (o `new_campaign` grava): nela a NPC que nasce (create, ou o esboço que se completa) vem na ficha da pessoa
-  (`SHEET_REQUIRED`), e o `turn add` mostra o 💗 das marcas e o 💞 do degrau. Sem o campo, a mesa segue a cadeia velha até a
-  migração. A marca de pele à vista (pinta, sinal, sarda, mancha de nascença) também sai do dado, em 15% (`profile.skin_mark`,
+  (`SHEET_REQUIRED`), e o `turn add` mostra o 💗 das marcas e o 💞 do degrau. Sem o campo, a ficha velha nasce sem dado
+  nenhum. A marca de pele à vista (pinta, sinal, sarda, mancha de nascença) também sai do dado, em 15% (`profile.skin_mark`,
   o tipo ou `false`; 🔸 no `turn add`): sem ela a ficha nova recusa a marca (`SKIN_MARK_NO_DIE`), e verruga nunca
   (`SKIN_MARK_WART`). A canônica (`canon_ref`) leva só as marcas da obra, as do card (`pessoa.marcas_da_obra`), fora das
   2 marcas e do teto da família (0,15 da mesa); o card traz a voz (`pessoa`) e, na adulta, o corpo (`pessoa.corpo_adulto`),
   que a ficha copia sem dado. A ficha que veio da cadeia velha (`profile.migrated_from`, leva D) guarda o texto dela: o
   degrau saiu do 🌹 velho (segura → curiosa, quer com obsessão → quer muito), o corpo do texto (o que ele não dizia, do dado),
-  a marca de pele já escrita vira o `skin_mark`, e a verruga já escrita fica.
+  a marca de pele já escrita vira o `skin_mark`, e a verruga já escrita fica; o temperamento e o fetiche dela seguem como
+  texto que o 🫂 mostra ("da ficha velha"), sem dado. O desejo pelo PC é o degrau: quer e quer_muito ganham a linha 💗 do 🫂,
+  a `trajectory.procura` ao chegar (`INTEREST_NO_TRAJECTORY`), o `topics` na decisão (`NPC_NO_TOPICS`) e o `DESIRE_UNSHOWN`
+  (na 3ª decisão em cena com o PC sem `--motive desejo`; no quer_muito, a obcecada, já na 1ª).
 - **Pessoa** (`policies/npc_conduct.md`, "NPC de vínculo"): `profile.unique`
   (o detalhe que só ela tem, a marca com gatilho; aviso `PERSON_INCOMPLETE` com vínculo ≥ 2),
   `profile.topics` (2–3 assuntos concretos que ela puxa sozinha; aviso
-  `NPC_NO_TOPICS` quando está em cena com `unique` e sem eles; recusa na decisão em cena com o PC de quem tem vínculo ≥ 2,
-  `desire_match` SIM ou `pc_interest` quer/segura), `profile.stance` (`{admira, nao_suporta, teme}`, até 3 linhas, cada
+  `NPC_NO_TOPICS` quando está em cena com `unique` e sem eles; recusa na decisão em cena com o PC de quem tem vínculo ≥ 2
+  ou o degrau quer/quer_muito), `profile.stance` (`{admira, nao_suporta, teme}`, até 3 linhas, cada
   uma uma coisa que alguém faz ou é; a NPC nova com ficha nasce com uma, `STANCE_MISSING`; `rules/social.json#npc_stance`),
-  `profile.pc_interest` (quer, segura, nota, nem_nota: só o dado do engine grava, `rules/social.json#npc_interest`; rola de
-  novo quando o vínculo com o PC sobe, e nunca desce; quem quer ou segura e decide em cena com o PC sem `--motive desejo`
-  ganha `DESIRE_UNSHOWN`, já na 1ª decisão sem guarda, na 3ª com guarda), `profile.desire_only_pc` (true: o temperamento,
-  o fetiche e o desejo dela são só com o PC; o 🫂 o diz), `profile.fetish_kind` (1d3 tipos do dado, em lista; a ficha velha tem um em texto),
   `profile.kin_of_pc` (o parentesco com o PC: `mae`, `irma`, `prima`… da lista `rules/social.json#kinship.close` não rolam
-  gosto, interesse nem temperamento, e desejo com o PC recusa `CONTENT_KIN`; `prima_segunda`, `parente_afim` rolam;
+  a escada nem as marcas do corpo, e desejo com o PC recusa `CONTENT_KIN`; `prima_segunda`, `parente_afim` rolam;
   `profile.kin_romance: true` é a liberação do autor, por meta.retcon),
-  `profile.desire_line` (toda NPC com temperamento: como ele aparece nela, concreto, pelo
-  `rules/social.json#npc_temperament.shows`, sem contradizer a `personality`, e da vida dela, não da tabela:
-  `#npc_temperament.own_line`; `TEMPERAMENT_LINE`),
-  `profile.fetish_kind` (o tipo do fetiche, só do dado do engine: `npc_temperament.fetishes`, `FETISH_ROLL_OVERRIDE`;
-  o detalhe dela vai em `profile.fetish`),
+  `profile.desire_line` (na ficha velha: como o desejo aparece nela, concreto; o 🫂 a mostra no lugar do gesto do degrau),
   `profile.flaw` (opcional), `profile.intimate` (como é no íntimo; aviso
   `INTIMATE_UNDEFINED` em cena íntima), `profile.build` (o corpo vestido do
   NPC adulto: compleição e proporção, uma linha, o grau em forma e sem a palavra do gosto; aviso `BUILD_MISSING` na
@@ -387,11 +382,7 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   ventre, pelos; a pele sem marca também é resposta), `profile.chest` (`{shape, size, areolae, nipples}`: o peito pelas quatro
   perguntas, o tamanho e as aréolas pela régua (cm ou mãos) e pela proporção no corpo dela, nunca por objeto (o
   `BODY_MISSING` recusa, também na ficha antiga que aparece num turno fora de meta; `portrait.chest.her_body`); na NPC do filtro do `BODY_MISSING`; `rules/narration.json#portrait.chest`),
-  `profile.temperament` (1d3 distintos do dado, em lista; a ficha velha tem um em texto; depois da cena íntima, soma ou troca com reason `cena:<turno>`, `#npc_temperament.evolves`) e `profile.guard` (só o dado do engine grava, `rules/social.json#npc_temperament`, e só na NPC de
-  um sexo do `profile.desire.attracted_to` do PC: fora dele, `TEMPERAMENT_OFF_RULE` pede `op remove`; o 🌹 e o 🫂 dizem o
-  rótulo no gênero gramatical da ficha, `forms`: tímida, tímido; a NPC que já teve
-  cena íntima, pelo que a mesa mostrou), `profile.guard_line` (como o temperamento aparece com a guarda) e `profile.fetish`
-  (qual; os dois cobrados no turno do dado, `TEMPERAMENT_LINE`), `profile.fixed` (lista curta do que a narração nunca
+  `profile.fixed` (lista curta do que a narração nunca
   contradiz: "sem mãos", "olhos sempre fechados"; também a posição, gravada
   no mesmo turno do fato que a muda (herdeiro, título, cargo, casamento) no
   `fixed` de quem ela toca: "herdeiro da casa: Hans (F0092)"; o `turn new` e o recap a

@@ -616,7 +616,7 @@ def motive_refs(c: Campaign, npc: str) -> set[str]:
     refs |= set(linked) | {f for f in linked.values() if f}
     pc = c.meta.get("player_character")
     prof = (c.character(npc) or {}).get("profile") or {}
-    wants = prof.get("pc_interest") in WANTS_PC or wants_pc(c.character(npc) or {})
+    wants = wants_pc(c.character(npc) or {})
     refs |= {f"gatilho:{t['id']}" for t in prof.get("triggers") or [] if isinstance(t, dict) and t.get("estado") == "pendente"}
     toward = bond_with_pc(c, npc) is not None or st.get("stance_vs_pc") or wants  # recado nº 35 do Designer
     return refs | ({pc} if toward else set()) | ({"desejo"} if wants else set())  # o desejo dela é motivo (leva 133)
@@ -776,14 +776,12 @@ def ceiling_over(c: Campaign) -> tuple[list[int], int, int]:
     return loads, top, next((i for i, k in enumerate(loads) if k < top), len(loads))
 
 
-WANTS_PC = ("quer", "segura")  # rules/social.json#npc_interest.reading: as duas que querem o PC
 NOTHING = ("nada", "nada visível: o plano anda sem rastro que chegue ao PC agora")
 
 
 def wants_pc(ch: dict) -> bool:
-    """Quer o PC: o 💞 quer da ficha velha, ou o degrau quer/quer_muito da ficha nova (rules/social.json#npc_sheet.ladder)."""
-    prof = ch.get("profile") or {}
-    return prof.get("pc_interest") == "quer" or (prof.get("with_pc") or {}).get("degrau") in ("quer", "quer_muito")
+    """Quer o PC: o degrau quer ou quer_muito da ficha (rules/social.json#npc_sheet.ladder)."""
+    return ((ch.get("profile") or {}).get("with_pc") or {}).get("degrau") in ("quer", "quer_muito")
 
 
 def move_weights(c: Campaign, npc: str) -> dict:
@@ -804,7 +802,7 @@ def initiative_move(c: Campaign, npc: str, away: bool = False) -> tuple[str, str
     weights = move_weights(c, npc)
     moves = initiative_moves(c, npc, away)
     seek = next((m for m in moves if m[0] == "procura_pc"), None)
-    if seek and obsessed(c, npc):  # a obcecada não sorteia (rules/social.json#npc_interest.obsession)
+    if seek and obsessed(c, npc):  # a obcecada (quer_muito) não sorteia (rules/social.json#npc_interest.obsession)
         return seek
     pool = [m for m in moves for _ in range(int(weights.get(m[0], 1)))]
     if not pool:

@@ -40,72 +40,9 @@ def _check_offscreen_violence(c: Campaign, turn: dict, rep: Report, flags: set) 
                                     "testemunhas, para que as consequências existam (policies/content.md §1.5)")
 
 
-AUTHOR_RETCON = re.compile(r"^retcon:autor:\s*\S")
-
-
-def author_way(path: str) -> str:
-    """O caminho da troca a pedido, dito na recusa (DEV-20261212-SL-75, klein T000214: o Mestre não sabia que o /retcon do
-    autor troca o dado e o jogador ficou sem resposta)."""
-    return (f". A pedido do autor (o jogador da mesa), a troca existe: turno meta.retcon com op set {path} <valor da tabela> "
-            f"--reason 'retcon:autor:<o pedido, nas palavras dele>'; o dado fica no log (rules/social.json#pc_desire.author_override)")
-
-
-def author_override(c: Campaign, turn: dict, o: dict, rep: Report, paths: tuple) -> bool:
-    """A troca do autor no campo do dado (achado dante T000255: Greta narrada com o gosto contra o NÃO excepcional): só num
-    meta.retcon, com op set no caminho exato e reason 'retcon:autor:<motivo>'. O dado fica no dice/log, a troca no ledger
-    (rules/social.json#pc_desire.author_override). True: a op é a troca (o valor fora da regra vira erro aqui)."""
-    if not (o.get("path") in paths and str((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon") and o.get("op") == "set"
-            and AUTHOR_RETCON.match(str(o.get("reason") or ""))):
-        return False
-    social = c.universe.rules("social")
-    allowed = {"profile.desire_match": list(social["pc_desire"]["bands"]),
-               "profile.pc_interest": sorted(set(social["npc_interest"]["reading"].values())),
-               "profile.temperament": list(social["npc_temperament"]["temperaments"]),
-               "profile.guard": list(social["npc_temperament"].get("guards") or {}),
-               "profile.fetish_kind": list(social["npc_temperament"].get("fetishes") or {})}.get(o.get("path"))
-    if allowed is None:
-        return False
-    value = o.get("value")  # o fetish_kind e o temperamento podem juntar tipos (a Mila: cheiro e obediência; leva 136; leva 242)
-    if not (value in allowed or (o.get("path") in ("profile.fetish_kind", "profile.temperament") and isinstance(value, list) and value
-                                 and all(v in allowed for v in value))):
-        rep.error("AUTHOR_OVERRIDE_VALUE", f"{o.get('file')}: {o.get('path')} {o.get('value')!r} fora da regra ({', '.join(allowed)})")
-    return True
-
-
-def author_overrides(c: Campaign) -> set[tuple[str, str]]:
-    """(file, path) que o autor já trocou num meta.retcon aplicado: o dado do dice/log não volta por cima da troca no turno
-    seguinte (achado dante_silbern T000262: a guarda da Magda); e a evolução gravada pela cena íntima (reason 'cena:', leva 242)."""
-    out = set()
-    for rel in c.listdir("turns"):
-        t = c.load(rel)
-        if t.get("status") != "applied":
-            continue
-        retcon = str((t.get("intent") or {}).get("type") or "").startswith("meta.retcon")
-        out |= {(o.get("file"), o.get("path")) for o in t.get("state_changes") or [] if o.get("op") == "set" and (
-            (retcon and AUTHOR_RETCON.match(str(o.get("reason") or "")))
-            or (o.get("path") in EVOLVES and str(o.get("reason") or "").startswith("cena:")))}
-    return out
-
-
-EVOLVES = ("profile.temperament", "profile.fetish_kind")
-
-
-def scene_evolves(c: Campaign, turn: dict, npc: str, o: dict) -> bool:
-    """Leva 242 (decisão do autor, 2026-11-30: 'ele evolui e ainda pode mudar o fetiche'): depois de cena íntima gravada, ou
-    nesta, o temperamento e o fetiche somam ou trocam pelo que a cena mostrou: op set com reason 'cena:<turno>'; o dado
-    fica no dice/log e não volta por cima (author_overrides)."""
-    from .oracle import intimate_history
-
-    if o.get("path") not in EVOLVES or o.get("op") != "set" or not str(o.get("reason") or "").startswith("cena:"):
-        return False
-    here = npc in (turn.get("content_participants") or []) and set(turn.get("content_flags") or []) & {"intimidade", "sexual"}
-    return bool(here) or intimate_history(c, npc)
-
-
 def check_desire(c: Campaign, turn: dict, rep: Report) -> None:
-    """O desejo do PC (rules/social.json#pc_desire; recado nº 18 do Designer): a cena romântica do PC respeita o attracted_to,
-    e o corpo do gosto na NPC nova é o do dado do engine, nunca o do Mestre. Roda antes das operações (a ficha ainda não existe)."""
-    from .oracle import desire_roll, pc_desire
+    """O desejo do PC (rules/social.json#pc_desire; recado nº 18 do Designer): a cena romântica do PC respeita o attracted_to."""
+    from .oracle import pc_desire
 
     desire, pc = pc_desire(c), c.meta.get("player_character")
     intent = turn.get("intent") or {}
@@ -117,177 +54,6 @@ def check_desire(c: Campaign, turn: dict, rep: Report) -> None:
             rep.error("DESIRE_ORIENTATION", f"cena romântica, íntima ou sexual do PC com {', '.join(off)}, fora do profile.desire.attracted_to "
                                             f"({', '.join(desire.get('attracted_to') or [])}): o NPC pode desejar quem quiser, mas a cena "
                                             f"não vira romance com o PC (rules/social.json#pc_desire)")
-    from .turns import stub_completed
-
-    completed = stub_completed(c, turn)
-    for o in turn.get("state_changes") or []:
-        rel = str(o.get("file") or "")
-        if not rel.startswith("entities/characters/"):
-            continue
-        npc, value = rel.rsplit("/", 1)[-1].removesuffix(".json"), o.get("value")
-        if o.get("op") == "create" and isinstance(value, dict) and not c.exists(rel):
-            roll = desire_roll(c, npc, value, draw=False)  # o dado sai no turn add (op create), antes da prosa
-            got = (value.get("profile") or {}).get("desire_match")
-            if roll == {}:
-                rep.error("DESIRE_ROLL_OVERRIDE", f"{npc}: NPC nova do sexo do profile.desire do PC sem o dado do engine: crie a ficha "
-                                                  f"com o turn add (op create {npc} …), que rola e grava o profile.desire_match antes "
-                                                  f"da prosa (rules/social.json#pc_desire)")
-            elif (roll or {}).get("answer") != got:
-                rep.error("DESIRE_ROLL_OVERRIDE", f"{npc}: profile.desire_match {got!r}, e o dado do engine deu "
-                                                  f"{(roll or {}).get('answer')!r}: só o engine grava o campo (rules/social.json#pc_desire)")
-        elif author_override(c, turn, o, rep, ("profile.desire_match",)):
-            continue
-        elif o.get("path") == "profile.desire_match" and npc in completed:  # o esboço que sai no turno (achado giraud T000010)
-            roll = desire_roll(c, npc, completed[npc], draw=False)
-            if (roll or {}).get("answer") != value:
-                rep.error("DESIRE_ROLL_OVERRIDE", f"{npc}: profile.desire_match {value!r}, e o dado do engine deu "
-                                                  f"{(roll or {}).get('answer')!r}: o turn add rola o esboço que sai (op set stub false)")
-        elif "desire_match" in str(o.get("path") or "") or (isinstance(value, dict) and "desire_match" in value):
-            rep.error("DESIRE_ROLL_OVERRIDE", f"{npc}: profile.desire_match é do dado do engine na criação da ficha; o Mestre não o "
-                                              f"troca nem o grava depois (rules/social.json#pc_desire)" + author_way("profile.desire_match"))
-
-
-def check_interest(c: Campaign, turn: dict, rep: Report) -> None:
-    """O interesse da NPC pelo PC é o do dado do engine (rules/social.json#npc_interest; recado nº 35 do Designer): na ficha
-    nova pelo create do turn add, na antiga pela op que o turn new ou o turn add gravam. Roda antes das operações."""
-    from .dice import read_log
-    from .oracle import interest_roll
-
-    log = {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == "interest"}
-    how = "pelo turn new ou turn add, que rolam e gravam o profile.pc_interest antes da prosa (rules/social.json#npc_interest)"
-    touched = set()
-    for o in turn.get("state_changes") or []:
-        rel = str(o.get("file") or "")
-        if not rel.startswith("entities/characters/"):
-            continue
-        npc, value = rel.rsplit("/", 1)[-1].removesuffix(".json"), o.get("value")
-        if o.get("op") == "create" and isinstance(value, dict) and not c.exists(rel):
-            touched.add(npc)
-            roll, got = interest_roll(c, npc, value, draw=False, new=True), (value.get("profile") or {}).get("pc_interest")
-            if roll == {}:
-                rep.error("INTEREST_ROLL_OVERRIDE", f"{npc}: NPC nova do sexo do profile.desire do PC sem o dado do interesse: crie a "
-                                                    f"ficha {how}")
-            elif (roll or {}).get("reading") != got:
-                rep.error("INTEREST_ROLL_OVERRIDE", f"{npc}: profile.pc_interest {got!r}, e o dado do engine deu "
-                                                    f"{(roll or {}).get('reading')!r}: só o engine grava o campo")
-        elif author_override(c, turn, o, rep, ("profile.pc_interest",)):
-            touched.add(npc)
-        elif o.get("path") == "profile.pc_interest" or "pc_interest" in str(o.get("path") or "") or (
-                isinstance(value, dict) and "pc_interest" in value):
-            touched.add(npc)
-            if o.get("path") != "profile.pc_interest" or (log.get(npc) or {}).get("reading") != value:
-                rep.error("INTEREST_ROLL_OVERRIDE", f"{npc}: profile.pc_interest é do dado do engine ({(log.get(npc) or {}).get('reading')!r}); "
-                                                    f"o Mestre não o troca nem o grava" + author_way("profile.pc_interest"))
-    pc = c.meta.get("player_character")
-    present = set(c.load("scene.json", {}).get("present") or []) | set((turn.get("scene") or {}).get("present") or [])
-    mine = author_overrides(c) if pc in present else set()
-    for npc in sorted(present - touched) if pc in present else []:
-        ch = c.character(npc)
-        if ch and (f"entities/characters/{npc}.json", "profile.pc_interest") not in mine and interest_roll(c, npc, ch, draw=False) == {}:
-            rep.error("INTEREST_ROLL_OVERRIDE", f"{npc} está em cena com o PC e o dado do interesse ainda não rolou (ou o vínculo "
-                                                f"subiu desde o último): monte o turno {how}")
-
-
-TEMPER_PATHS = ("profile.temperament", "profile.guard")
-
-
-def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
-    """O temperamento e a guarda da NPC são os do dado do engine (rules/social.json#npc_temperament; recado nº 38 D), como o
-    pc_interest. A que já teve cena íntima gravada não rola: o Mestre os grava pelo que a mesa mostrou. A ficha criada sem o
-    turn add (sem o dado) rola na primeira cena com o PC. Roda antes das operações."""
-    from .dice import read_log
-    from .oracle import intimate_history, temper_list, temperament_applies, temperament_roll
-
-    rule = c.universe.rules("social").get("npc_temperament") or {}
-    if not rule:
-        return
-    log = {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == "temperament"}
-    how = "pelo turn new ou turn add, que rolam e gravam os dois antes da prosa (rules/social.json#npc_temperament)"
-    from .turns import stub_completed
-
-    completed = stub_completed(c, turn)
-    for o in turn.get("state_changes") or []:
-        rel = str(o.get("file") or "")
-        if not rel.startswith("entities/characters/"):
-            continue
-        npc, value, r = rel.rsplit("/", 1)[-1].removesuffix(".json"), o.get("value"), None
-        if o.get("op") == "create" and isinstance(value, dict) and not c.exists(rel):
-            prof = value.get("profile") or {}
-            if prof.get("temperament") is None and prof.get("guard") is None:
-                continue  # sem o dado na criação: rola na primeira cena com o PC
-            r = temperament_roll(c, npc, value, draw=False, new=True)
-            if (temper_list(prof.get("temperament")), prof.get("guard")) != (temper_list((r or {}).get("temperament")), (r or {}).get("guard")):
-                rep.error("TEMPERAMENT_ROLL_OVERRIDE", f"{npc}: profile.temperament/guard {prof.get('temperament')!r}/{prof.get('guard')!r}, "
-                                                       f"e o dado do engine deu {(r or {}).get('temperament')!r}/{(r or {}).get('guard')!r}: "
-                                                       f"crie a ficha {how}")
-        elif author_override(c, turn, o, rep, TEMPER_PATHS + ("profile.fetish_kind",)):
-            continue
-        elif scene_evolves(c, turn, npc, o):
-            table = (rule.get("fetishes") if o.get("path") == "profile.fetish_kind" else rule.get("temperaments")) or {}
-            if not temper_list(value) or any(v not in table for v in temper_list(value)):
-                rep.error("TEMPERAMENT_ROLL_OVERRIDE", f"{npc}: {o.get('path')} {value!r} pela cena: um id ou lista de ids de "
-                                                       f"{', '.join(table)} (rules/social.json#npc_temperament.evolves)")
-        elif o.get("path") == "profile.fetish_kind" and o.get("op") != "remove":
-            from .oracle import fetish_roll, fetish_shown
-
-            r = fetish_roll(c, npc, draw=False)
-            kinds = (rule.get("fetishes") or {}) if rule else {}
-            shown = not r and fetish_shown(c, npc) and bool(value) and all(
-                isinstance(v, str) and v in kinds for v in (value if isinstance(value, list) else [value]))
-            if temper_list((r or {}).get("fetish_kind")) != temper_list(value) and not shown:  # a que já teve cena íntima: pelo que a mesa mostrou
-                rep.error("FETISH_ROLL_OVERRIDE", f"{npc}: profile.fetish_kind é do dado do engine ({(r or {}).get('fetish_kind')!r}), "
-                                                  f"que o turn new ou o turn add rolam na cena com o PC; o detalhe dela vai em "
-                                                  f"profile.fetish (rules/social.json#npc_temperament.fetishes)" + author_way("profile.fetish_kind"))
-        elif o.get("path") in TEMPER_PATHS or str(o.get("path") or "").startswith(("profile.temperament.", "profile.guard.")) or (
-                o.get("path") in ("profile", None, "") and isinstance(value, dict) and ({"temperament", "guard"} & set(value))):
-            if not temperament_applies(c, completed.get(npc) or c.character(npc) or {}):  # achado dante_silbern T000241 (decisão do autor, 2026-11-09)
-                if not (o.get("op") == "remove" and o.get("path") in TEMPER_PATHS):  # o que rolou fora da regra só sai
-                    rep.error("TEMPERAMENT_ROLL_OVERRIDE", f"{npc}: fora do 🌹 (só a NPC adulta de um sexo do "
-                                                           f"profile.desire.attracted_to do PC tem temperamento e guarda); o que "
-                                                           f"já rolou sai com op remove (TEMPERAMENT_OFF_RULE)")
-                continue
-            r = log.get(npc)
-            key = str(o.get("path") or "").removeprefix("profile.")
-            if r and o.get("path") in TEMPER_PATHS and (temper_list(r.get(key)) == temper_list(value) if key == "temperament"
-                                                         else r.get(key) == value):
-                continue
-            if not r and o.get("path") in TEMPER_PATHS and intimate_history(c, npc) and temper_list(value) and \
-                    all(v in (rule.get("temperaments") if key == "temperament" else rule.get("guards") or {}) for v in temper_list(value)) \
-                    and (key == "temperament" or not isinstance(value, list)):
-                continue  # a que já teve cena íntima: pelo que a mesa mostrou, sem dado (recado nº 38 D9)
-            rep.error("TEMPERAMENT_ROLL_OVERRIDE", f"{npc}: profile.{key or 'temperament'} é do dado do engine "
-                                                   f"({(r or {}).get(key)!r}); o Mestre só o grava, pelo que a mesa mostrou, na NPC que "
-                                                   f"já teve cena íntima e nunca rolou" + author_way(f"profile.{key or 'temperament'}"))
-
-
-def check_temperament_lines(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
-    """Com guarda, profile.guard_line (como o temperamento aparece com ela); com fetiche, profile.fetish (qual). Cobrados no
-    turno de jogo que grava os dois (recado nº 38 D4; o turn add deixa pendente o lote que acabou de rolar) e, no ponto de
-    uso, na cena com desejo de quem ainda não os tem (o dado que saiu num turno meta, o OOC de mesa, não trava o OOC)."""
-    def need(prof: dict) -> list[str]:
-        return (["profile.desire_line (como o temperamento aparece nela, concreto, pelo shows, sem contradizer a personality)"]
-                if prof.get("temperament") and not str(prof.get("desire_line") or "").strip() else []) \
-            + (["profile.guard_line (como o temperamento aparece com a guarda: a tímida exibicionista)"]
-               if prof.get("guard") not in (None, "nenhuma") and not str(prof.get("guard_line") or "").strip() else []) \
-            + ([f"profile.fetish (o detalhe dela no tipo {prof.get('fetish_kind') or 'do dado'}, nunca o ofício; pode ser o traço do PC do 💞, e ele inteiro só na obcecada)"]
-               if "fetiche" in temper_list(prof.get("temperament")) and not str(prof.get("fetish") or "").strip() else [])
-
-    intent = turn.get("intent") or {}
-    rolled = [] if str(intent.get("type") or "").startswith("meta.") else [
-        str(o.get("file")) for o in turn.get("state_changes") or [] if str(o.get("file") or "").startswith("entities/characters/")
-        and (o.get("op") == "create" or o.get("path") in TEMPER_PATHS)]
-    if set(turn.get("content_flags") or []) & {"romance", "intimidade", "sexual"}:
-        rolled += [f"entities/characters/{w}.json" for w in [*(intent.get("targets") or []), *(turn.get("content_participants") or [])]]
-    from .oracle import temper_list, temperament_applies
-
-    for rel in dict.fromkeys(rolled):
-        sheet = c.load(rel, {}) or {}
-        prof = sheet.get("profile") or {}
-        miss = need(prof)
-        if miss and prof.get("temperament") and temperament_applies(c, sheet):  # fora da regra, sai (TEMPERAMENT_OFF_RULE)
-            npc = rel.rsplit("/", 1)[-1].removesuffix(".json")
-            rep.error("TEMPERAMENT_LINE", f"{npc}: {prof.get('temperament')} com guarda {prof.get('guard')}: grave {' e '.join(miss)} "
-                                          f"neste turno; costuma ser o traço único dela (rules/social.json#npc_temperament)", rel)
 
 
 def _check_romance_flag(c: Campaign, turn: dict, rep: Report, flags: set) -> None:
@@ -960,7 +726,7 @@ def _check_race_said(c: Campaign, turn: dict, rep: Report, introduced: list[str]
             continue
         if not R.race_said(c.universe, race, text):
             rep.error("RACE_NOT_NARRATED", f"{who} ({ch['profile'].get('name')}) aparece pela primeira vez e a prosa não diz a raça: "
-                                           f"diga-a na narrative ({', '.join(R.race_words(c.universe, race))}); a linha 💗 é mecânica, "
+                                           f"diga-a na narrative ({', '.join(R.race_words(c.universe, race))}); a linha do engine é mecânica, "
                                            f"não cena (rules/races.json#races.{race}.aliases)")
 
 
@@ -1049,7 +815,6 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
 
     before = set((load_json(c.root / "scene.json") if (c.root / "scene.json").exists() else {}).get("present") or [])
     looks = [m for m in introduced if m in here and m not in before] if c.meta.get("player_character") in here else []
-    check_roll_lines(c, turn, rep, looks)  # 💗 💞 🌹 chegam ao jogador (achado dante T000252; recado nº 39 I)
     check_first_look(c, turn, rep, looks)  # idade, altura e o peito na primeira aparição (recado nº 39 A)
     check_pc_speech(c, turn, rep)  # a fala que o jogador deu vai em travessão (don_asura T000008)
     check_pc_silent_menu(c, turn, rep)
@@ -1534,50 +1299,6 @@ def _play_turn(turn: dict) -> bool:
     return bool(str(turn.get("narrative") or "").strip()) and not str((turn.get("intent") or {}).get("type") or "").startswith("meta.")
 
 
-def check_desire_body(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
-    """O corpo escrito segue o 💗 (achado dante T000249; recado nº 39 I): a palavra do gosto (profile.desire.taste_words) no
-    build ou no chest em todo SIM, nenhuma no NÃO (rules/social.json#pc_desire). Recusa na ficha nova ou tocada, aviso na
-    que está em cena no turno de jogo. O grau da faixa, quando o PC o tem (profile.desire.taste_words_by_band), também se
-    confere: o SIM (excepcional) com UMA das palavras do grau, que o Mestre varia (achado klein T000158, DEV-20261205-SL-49;
-    autor: 'Não precisa ser literal, interprete')."""
-    from .oracle import pc_desire
-
-    desire = pc_desire(c) or {}
-    words = [R.fold(w) for w in desire.get("taste_words") or [] if str(w).strip()]
-    if not words:
-        return
-    by_band = {b: [R.fold(w) for w in ws if str(w).strip()] for b, ws in (desire.get("taste_words_by_band") or {}).items()}
-
-    def wrong(prof: dict) -> str | None:
-        band, hit = str(prof.get("desire_match") or ""), [w for w in words if w in _body_text(prof)]
-        need = by_band.get(band)  # o vocabulário do grau substitui a palavra do gosto nesta faixa
-        if band.startswith("SIM") and not hit and not need:
-            return f"o 💗 deu {band}, e o corpo não tem a palavra do gosto («{words[0]}»), ao lado da forma"
-        if need and not any(w in _body_text(prof) for w in need):
-            return (f"o 💗 deu {band}, e o corpo não diz o grau: uma das palavras de profile.desire.taste_words_by_band "
-                    f"({', '.join('«' + w + '»' for w in need[:4])}...), variando de uma NPC para outra")
-        if band.startswith("NÃO") and hit:
-            return f"o 💗 deu {band}, e o corpo tem «{hit[0]}»: o NÃO tira o grau do gosto"
-        return None
-
-    touched = set()
-    for rel, before in sorted(originals.items()):
-        if not rel.startswith("entities/characters/"):
-            continue
-        new = (c.load(rel, {}) or {}).get("profile") or {}
-        old = (before or {}).get("profile") or {}
-        if _body_text(new) != _body_text(old) or new.get("desire_match") != old.get("desire_match"):
-            touched.add(rel.rsplit("/", 1)[-1].removesuffix(".json"))
-            # a altura acrescentada ao build (o texto velho inteiro dentro do novo) não é retrato novo: avisa (recado nº 39 G4)
-            grown = before is not None and new.get("desire_match") == old.get("desire_match") and new.get("chest") == old.get("chest") \
-                and all(str(old.get(k) or "") in str(new.get(k) or "") for k in BODY_TEXT)
-            if why := wrong(new):
-                (rep.warn if grown else rep.error)("DESIRE_BODY_MISMATCH", f"{rel}: {why} (rules/social.json#pc_desire)", rel)
-    for npc in sorted(_in_scene(c, turn) - touched) if _play_turn(turn) else []:
-        if why := wrong((c.character(npc) or {}).get("profile") or {}):
-            rep.warn("DESIRE_BODY_MISMATCH", f"{npc} aparece e {why}: grave o corpo na faixa (rules/social.json#pc_desire)")
-
-
 def _keys(c: Campaign, npc: str) -> list[str]:
     name = str(((c.character(npc) or {}).get("profile") or {}).get("name") or "")
     return [npc] + [R.fold(w) for w in re.split(r"[\s,()]+", name) if len(w) >= 4]  # «Princesa Hilda»: qualquer palavra
@@ -1587,58 +1308,19 @@ def _shown(c: Campaign, text, npc: str, emoji: str) -> bool:
     return any(ln.lstrip().startswith(emoji) and any(k in R.fold(ln) for k in _keys(c, npc)) for ln in str(text or "").splitlines())
 
 
-ROLL_LINES = (("desire", "💗", "desire_match"), ("interest", "💞", "pc_interest"), ("temperament", "🌹", "temperament"))
-
-
-def check_roll_lines(c: Campaign, turn: dict, rep: Report, looks: list[str]) -> None:
-    """As linhas do dado chegam ao jogador (achado dante T000249, T000252: «não vi rolagem»; recado nº 39 I; decisão do autor,
-    2026-11-09): a 💗 que o jogador nunca viu, na cena em que a NPC está; a 💞 e a 🌹 no turno de jogo em que rolam ou em que
-    a NPC aparece pela primeira vez com o PC. Só a ficha que tem o campo. Numa recusa só, com as linhas prontas."""
-    from .dice import read_log
-    from .oracle import temper_label
-    from .turns import interest_lines, temperament_lines
-
-    if not _play_turn(turn):
-        return
-    logs = {kind: {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == kind} for kind, _, _ in ROLL_LINES}
-    here = _in_scene(c, turn)
-    rolled = {line.split(":", 1)[0].split(" ", 1)[1] for line in interest_lines(c, turn) + temperament_lines(c, turn)}
-    past = None
-    lines = []
-    for kind, emoji, field in ROLL_LINES:
-        for npc in sorted(here):
-            r, prof = logs[kind].get(npc), (c.character(npc) or {}).get("profile") or {}
-            if not r or prof.get(field) is None or _shown(c, turn["narrative"], npc, emoji):
-                continue
-            # a ficha vence o log: a troca do autor (meta.retcon) não volta como o dado velho (achado don_asura T000056)
-            rolled_value = {"desire": r.get("answer"), "interest": r.get("reading"),
-                            "temperament": f"{temper_label(c, prof, r.get('temperament'))}, guarda {r.get('guard')}"}[kind]
-            sheet = f"{temper_label(c, prof, prof.get('temperament'))}, guarda {prof.get('guard')}" if kind == "temperament" else prof.get(field)
-            moved = f"«{emoji} {npc}: {sheet} (da ficha; o dado {r.get('id')} deu {rolled_value})»" if sheet != rolled_value else None
-            if kind == "desire":
-                if past is None:
-                    past = [c.load(rel).get("narrative") for rel in c.listdir("turns") if c.load(rel).get("status") == "applied"]
-                if any(_shown(c, t, npc, emoji) for t in past):
-                    continue
-                lines.append(moved or f"«💗 {npc}: d100 {r['total']} contra {r['chance']}% → {r['answer']}»")
-            elif npc in rolled or npc in looks:
-                lines.append(moved or (f"«💞 {npc}: d100 {r['total']} → {r['reading']}»" if kind == "interest"
-                                       else f"«🌹 {npc}: {temper_label(c, prof, r['temperament'])}, guarda {r['guard']}»"))
-    if lines:  # numa recusa só: a cena com cinco pendentes dava cinco erros e cinco 📚 iguais (simulação da leva 123)
-        rep.error("DESIRE_LINE_UNSHOWN", f"o jogador não viu o dado: ponha na narração, uma por linha (o turn add as imprime; o nome "
-                                         f"no lugar do id, se quiser), {' '.join(lines)} (rules/social.json#pc_desire)")
-
-
 AGE_SAID = re.compile(r"\banos\b|aparenta|beirando|na casa dos|\buns? \d{2}\b|\bidade\b")
 HEIGHT_SAID = re.compile(r"\d[,.]\d{1,2}\s?m\b|\bmais alt|\bmais baix|\baltura\b|\bpalmos?\b")
 
 
 def check_first_look(c: Campaign, turn: dict, rep: Report, looks: list[str]) -> None:
     """A primeira aparição da pessoa adulta com o PC traz a idade e a altura na prosa (recado nº 39 A: na dante, a idade saía
-    em 9 de 30 e a altura em 8); na adulta do gosto (desire_match SIM), também os seios nomeados. A janela é de 900
+    em 9 de 30 e a altura em 8); na adulta de um sexo do attracted_to do PC, com as marcas do corpo da ficha nova e o peito
+    gravado, também os seios nomeados (leva 355: era o SIM do 💗 velho). A janela é de 900
     caracteres antes e depois da primeira menção pelo nome (PORTRAIT_FIRST_LOOK): o retrato que vem antes do nome conta
     (don_asura T000158, «um homem humano de cinquenta e seis anos» e só depois «— Gerd»; DEV-20261115-03). Comparação e palavra da ficha não se cobram mais:
     empurravam a cópia (recado nº 40 B; a qualidade fica com a regra e com o PORTRAIT_COPY)."""
+    from .oracle import pc_desire
+
     if not _play_turn(turn):
         return
     text = str(turn.get("narrative") or "")
@@ -1651,7 +1333,8 @@ def check_first_look(c: Campaign, turn: dict, rep: Report, looks: list[str]) -> 
         win = low[max(0, at - 900):at + 900]
         need = [w for w, rx in (("a idade (número ou faixa; na raça que vive mais, a real e a aparente)", AGE_SAID),
                                 ("a altura (metro, ou comparada à do PC)", HEIGHT_SAID)) if not rx.search(win)]
-        if str(prof.get("desire_match") or "").startswith("SIM") and prof.get("chest") and not re.search(r"\bseios?\b", win):
+        if prof.get("chest") and prof.get("body_scale") and prof.get("sex") in ((pc_desire(c) or {}).get("attracted_to") or []) \
+                and not re.search(r"\bseios?\b", win):
             need.append("os seios (pela luz, pela roupa e pelo gesto da cena; a régua fica na ficha)")
         if need:
             rep.error("PORTRAIT_FIRST_LOOK", f"{npc} aparece pela primeira vez com o PC e a prosa não traz {'; '.join(need)} "

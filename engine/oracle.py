@@ -70,90 +70,6 @@ def taste_cues(c: Campaign) -> tuple:
     return ((pc_desire(c) or {}).get("taste_words") or [], set(R.fold((pc.get("profile") or {}).get("name") or "").split()))
 
 
-def desire_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | None = None, draw: bool = True) -> dict | None:
-    """O corpo do gosto do PC numa NPC nova (rules/social.json#pc_desire; recado nº 18 do Designer): o dado é do engine e
-    fica no dice/log; a segunda chamada devolve o mesmo registro, então refazer o lote não rola de novo. None: não rola;
-    {}: rolaria e ainda não rolou (draw=False, o apply só confere: tudo ou nada)."""
-    desire = pc_desire(c)
-    if not desire or new_sheet(ch) or ch.get("kind") != "npc" or (ch.get("profile") or {}).get("sex") not in (desire.get("attracted_to") or []) \
-            or not R.romance_eligible(c.universe, ch, c.age_of(ch))[0] or R.kin_of_pc(c.universe, ch):
-        return None
-    done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "desire" and r.get("npc") == npc), None)
-    if done or not draw:
-        return done or {}
-    chances = c.universe.rules("social")["pc_desire"]["chance"]
-    likelihood = chances.get(ch["profile"].get("race"), chances["default"])
-    chance = R.oracle_chance(c.universe, likelihood)
-    value = dice_mod.roll("1d100", rng=rng)["total"]
-    return dice_mod.append_log(c.root, {"kind": "desire", "npc": npc, "expr": "1d100", "likelihood": likelihood, "chance": chance,
-                                        "total": value, "answer": R.oracle_answer(c.universe, chance, value)})
-
-
-def interest_unmarked(c: Campaign, npc: str) -> bool:
-    """A ficha antiga rola sem o desejo pelo PC já mostrado (rules/social.json#npc_interest): nenhuma aresta com romance,
-    nunca em content_participants de turno aplicado. O vínculo e o wants não barram mais (decisão do autor, 2026-11-11: na
-    dante, 11 adultas de vínculo antigo nunca rolavam)."""
-    pc = c.meta.get("player_character")
-    mine = [e for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges", []) or [] if e.get("to") == pc]
-    back = [e for e in (c.load(f"relationships/{pc}.json", {}) or {}).get("edges", []) or [] if e.get("to") == npc]
-    if any(e.get("romance") for e in mine + back):
-        return False
-    return not any(npc in (c.load(rel).get("content_participants") or []) for rel in c.listdir("turns")
-                   if c.load(rel).get("status") == "applied")
-
-
-def interest_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | None = None, draw: bool = True,
-                  new: bool = False) -> dict | None:
-    """O interesse da NPC pelo PC pelo CAR efetivo dele (rules/social.json#npc_interest; recado nº 35 do Designer). Como o
-    desire_roll: o dado é do engine, no dice/log. None: não rola; {}: rolaria e não rolou (draw=False). ``new``: a ficha
-    nasce no turno. Rola de novo quando o vínculo com o PC passa do que tinha no último dado, até o 'quer'; a leitura nunca
-    desce (decisão do autor, 2026-11-11: «não descer sem motivo»); a atitude que sobe numa revisão também rola (leva 149). O
-    registro guarda o vínculo e o turno do dado (rolled_in: o campo turn é o do ROLL_HIDDEN)."""
-    from .turns import next_turn_id
-    from .world import attitude_rose_since, bond_with_pc
-
-    desire, pc = pc_desire(c), c.meta.get("player_character")
-    if not desire or new_sheet(ch) or ch.get("kind") != "npc" or ch.get("stub") or ch.get("monster") is not None or ch.get("status") == "dead" \
-            or (ch.get("profile") or {}).get("sex") not in (desire.get("attracted_to") or []) \
-            or not R.romance_eligible(c.universe, ch, c.age_of(ch))[0] or R.kin_of_pc(c.universe, ch):
-        return None
-    rule = c.universe.rules("social")["npc_interest"]
-    order = list(rule["meaning"])[::-1]  # do nem_nota ao quer: a ordem da regra
-    done = [r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "interest" and r.get("npc") == npc]
-    last, bond = (done[-1] if done else None), bond_with_pc(c, npc) or 0
-    sheet = (ch.get("profile") or {}).get("pc_interest")
-    if last:  # o piso é o maior entre o dado e a ficha: a troca do autor também não desce (a Nora da don_asura)
-        floor = max(last["reading"], sheet, key=lambda r: order.index(r) if r in order else -1)
-        last = {**last, "reading": floor} if floor != last["reading"] else last
-        # shortcut: o dado de antes da leva 135 não guardou o vínculo; conta como 1 (a primeira subida, para 2, rola de novo)
-        # a atitude que subiu numa revisão depois do dado também rola (rules/social.json#attitude_review, leva 149)
-        if floor == order[-1] or (bond <= int(last.get("bond", 1)) and not attitude_rose_since(c, npc, last.get("rolled_in"))):
-            return last
-    elif not new and ((ch.get("profile") or {}).get("pc_interest") or not interest_unmarked(c, npc)):
-        return None
-    if not draw:
-        return {}
-    car = R.effective_attribute(c.universe, c.character(pc), "CAR")[0]
-    band = [b for b in rule["chance"] if car >= int(b["min"])][-1]
-    chance, frac = R.oracle_chance(c.universe, band["likelihood"]), band.get("exceptional_fraction")
-    value = dice_mod.roll("1d100", rng=rng)["total"]
-    answer = R.oracle_answer(c.universe, chance, value, frac)
-    rolled = rule["reading"][answer]
-    reading = max(rolled, last["reading"], key=order.index) if last else rolled
-    why, draws = {}, [str(d) for d in desire.get("draws") or [] if str(d).strip()]  # o porquê (#npc_interest.draws, leva 246)
-    if reading in ("quer", "segura") and not obsession_roll(c, {"answer": answer, "total": value, "chance": chance}):
-        if last and last.get("draw"):  # o traço sorteado fica nos dados seguintes
-            why = {"draw": last["draw"]}
-        elif draws:
-            i = (dice_mod.roll(f"1d{len(draws)}", rng=rng)["total"] - 1) % len(draws)
-            why = {"draw": draws[i], "draw_expr": f"1d{len(draws)} → {i + 1}"}
-    return dice_mod.append_log(c.root, {"kind": "interest", "npc": npc, "expr": "1d100", "car": car, "likelihood": band["likelihood"],
-                                        "chance": chance, "exceptional_fraction": frac, "total": value, "answer": answer,
-                                        "rolled": rolled, "reading": reading, "bond": bond, "rolled_in": next_turn_id(c), **why,
-                                        **({"before": last["reading"], "by": "vínculo" if bond > int(last.get("bond", 1)) else "atitude"}
-                                           if last else {})})
-
-
 def sheet_rule(c: Campaign) -> dict:
     return c.universe.rules("social").get("npc_sheet") or {}
 
@@ -246,18 +162,10 @@ def ladder_start_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int]
                                         "cuts": [muito, top, cur, nota], "total": value, "step": step})
 
 
-def obsession_roll(c: Campaign, r: dict | None) -> bool:
-    """O dado do interesse na fatia do excepcional comum do oráculo (rules/social.json#npc_interest.obsession)."""
-    frac = int(R.oracle_rules(c.universe).get("exceptional_fraction", 5))
-    return bool(r) and r.get("answer") == "SIM (excepcional)" and int(r["total"]) <= max(1, int(r["chance"]) // frac)
-
-
 def obsessed(c: Campaign, npc: str) -> bool:
-    """A obcecada: o último dado do interesse dela na fatia, e só enquanto a ficha diz 'quer' (a troca do autor vence o dado)."""
-    if ((c.character(npc) or {}).get("profile") or {}).get("pc_interest") != "quer":
-        return False
-    return obsession_roll(c, next((x for x in reversed(list(dice_mod.read_log(c.root).values()))
-                                   if x.get("kind") == "interest" and x.get("npc") == npc), None))
+    """A obcecada é a do degrau quer_muito (rules/social.json#npc_sheet.ladder; leva 355: o dado velho do interesse saiu, e as 7
+    obcecadas das mesas eram as 7 de quer_muito)."""
+    return (((c.character(npc) or {}).get("profile") or {}).get("with_pc") or {}).get("degrau") == "quer_muito"
 
 
 def intimate_history(c: Campaign, npc: str) -> bool:
@@ -270,136 +178,10 @@ def intimate_history(c: Campaign, npc: str) -> bool:
     return False
 
 
-def fetish_shown(c: Campaign, npc: str) -> bool:
-    """O fetiche que a mesa já mostrou: profile.fetish já escrito na ficha ou cena íntima gravada. Não rola o tipo: o Mestre o
-    grava pelo que está lá (achado don_asura T000056: a Clara «ser vista pelo príncipe» virou obediência pelo dado)."""
-    return bool(str(((c.character(npc) or {}).get("profile") or {}).get("fetish") or "").strip()) or intimate_history(c, npc)
-
-
-def temperament_applies(c: Campaign, ch: dict) -> bool:
-    """A NPC adulta e romance_eligible de um sexo do profile.desire.attracted_to do PC, com ou sem o gosto dele
-    (rules/social.json#npc_temperament). Decisão do autor, 2026-11-09 (achado dante_silbern T000241: Gerard, Rolf e Pernida
-    rolaram, e o Dante só tem romance com mulheres): quem não pode ter romance com o PC não rola; sem desire, ninguém."""
-    desire = pc_desire(c) or {}
-    return ch.get("kind") == "npc" and not ch.get("stub") and ch.get("monster") is None and not ch.get("clone_of") \
-            and ch.get("status") != "dead" and (ch.get("profile") or {}).get("sex") in (desire.get("attracted_to") or []) \
-            and R.romance_eligible(c.universe, ch, c.age_of(ch))[0] and not R.kin_of_pc(c.universe, ch)
-
-
 def grammatical_gender(prof: dict) -> str | None:
     """m ou f: o profile.sex, ou o profile.grammatical_gender de quem não é m nem f (Pernida); None sem nenhum dos dois."""
     sex, gram = prof.get("sex"), prof.get("grammatical_gender")
     return sex if sex in ("m", "f") else gram if gram in ("m", "f") else None
-
-
-def temperament_form(c: Campaign, prof: dict, key: str | None) -> str:
-    """O rótulo do temperamento ou da guarda no gênero gramatical da ficha (rules/social.json#npc_temperament.forms; decisão
-    do autor, 2026-11-09: 'para homens não deveria sair tímida, e sim tímido'). Sem gênero gravado, o id sem sublinhado."""
-    forms = (c.universe.rules("social").get("npc_temperament") or {}).get("forms") or {}
-    return (forms.get(grammatical_gender(prof) or "") or {}).get(key or "") or str(key or "").replace("_", " ")
-
-
-def temper_list(value) -> list[str]:
-    """O temperamento ou o tipo de fetiche como lista: o texto da ficha velha (um só) ou a lista do dado 1d3 (leva 242)."""
-    return [v for v in (value if isinstance(value, list) else [value]) if v]
-
-
-def temper_label(c: Campaign, prof: dict, value) -> str:
-    """Os rótulos no gênero gramatical da ficha, separados por vírgula."""
-    return ", ".join(temperament_form(c, prof, k) for k in temper_list(value))
-
-
-def _distinct(table: list[str], rng: Callable[[int], int] | None, seed: str | None = None) -> tuple[list[str], list[list]]:
-    """1d3 itens distintos da tabela (decisão do autor, 2026-11-30: 'limitar em um é quase capar o NPC'): (quais, [[dado, valor]]).
-    ``seed``: o item que o gosto do PC já deu (leva 243), que conta como um dos 1d3."""
-    n = (dice_mod.roll("1d3", rng=rng)["total"] - 1) % 3 + 1
-    pool, got, dice = [x for x in table if x != seed], [seed] if seed else [], [["1d3", n]]
-    while len(got) < n and pool:
-        t = (dice_mod.roll(f"1d{len(pool)}", rng=rng)["total"] - 1) % len(pool) + 1  # o rng fixo de teste pode passar do lado
-        dice.append([f"1d{len(pool)}", t])
-        got.append(pool.pop(t - 1))
-    return got, dice
-
-
-def likes_roll(c: Campaign, ch: dict, rng: Callable[[int], int] | None) -> dict | None:
-    """Leva 243 (decisão do autor, 2026-11-30): a NPC partilha um gosto do PC? d100 na chance do 💗 pela raça
-    (rules/social.json#pc_desire.chance); no SIM, um item das listas dele (profile.desire.likes), sorteado. None: sem listas."""
-    likes = (pc_desire(c) or {}).get("likes") or {}
-    options = list(likes.get("temperaments") or []) + [f"fetiche:{k}" for k in likes.get("fetishes") or []]
-    if not options:
-        return None
-    chances = c.universe.rules("social")["pc_desire"]["chance"]
-    likelihood = chances.get((ch.get("profile") or {}).get("race"), chances["default"])
-    chance = R.oracle_chance(c.universe, likelihood)
-    value = dice_mod.roll("1d100", rng=rng)["total"]
-    out = {"likelihood": likelihood, "chance": chance, "total": value, "answer": R.oracle_answer(c.universe, chance, value)}
-    if out["answer"].startswith("SIM"):
-        i = (dice_mod.roll(f"1d{len(options)}", rng=rng)["total"] - 1) % len(options)
-        out.update(pick=options[i], pick_expr=f"1d{len(options)} → {i + 1}")
-    return out
-
-
-def roll_text(r: dict) -> str:
-    """'1d3 → 2; 1d7 → 4; 1d6 → 1' do dado de 1d3 (leva 242), ou o 'expr → total' do log velho."""
-    return "; ".join(f"{e} → {t}" for e, t in r["dice"]) if r.get("dice") else f"{r.get('expr')} → {r.get('total')}"
-
-
-def guard_table(c: Campaign, temperament, race: str) -> dict[str, int]:
-    """Os pesos da guarda sem os pares proibidos para essa NPC (qualquer dos temperamentos dela): as outras chances se redistribuem."""
-    rule = c.universe.rules("social")["npc_temperament"]
-    temps = temper_list(temperament)
-    banned = {f["guard"] for f in rule.get("forbidden") or []
-              if ("temperament" not in f or f["temperament"] in temps) and f.get("race", race) == race}
-    return {k: int(v["weight"]) for k, v in rule["guards"].items() if k not in banned}
-
-
-def temperament_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | None = None, draw: bool = True,
-                     new: bool = False) -> dict | None:
-    """O temperamento (fixo) e a guarda da NPC pelo dado do engine (rules/social.json#npc_temperament; recado nº 38 D). Como o
-    interest_roll: uma vez por NPC, no dice/log. None: não rola; {}: rolaria e não rolou (draw=False). ``new``: a ficha nasce no
-    turno; a antiga rola se ainda não tem temperamento e nunca teve cena íntima gravada (essa vem do que a mesa mostrou)."""
-    if new_sheet(ch) or not temperament_applies(c, ch):
-        return None
-    done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "temperament" and r.get("npc") == npc), None)
-    if done:
-        return done
-    if not new and ((ch.get("profile") or {}).get("temperament") or intimate_history(c, npc)):
-        return None
-    if not draw:
-        return {}
-    rule = c.universe.rules("social")["npc_temperament"]
-    temps = list(rule["temperaments"])
-    likes = likes_roll(c, ch, rng)
-    pick = (likes or {}).get("pick")
-    picked, dice = _distinct(temps, rng, "fetiche" if str(pick or "").startswith("fetiche:") else pick)
-    table = guard_table(c, picked, (ch.get("profile") or {}).get("race") or "")
-    g = (dice_mod.roll(f"1d{sum(table.values())}", rng=rng)["total"] - 1) % sum(table.values()) + 1
-    acc, guard = 0, None
-    for k, w in table.items():
-        acc += w
-        if g <= acc:
-            guard = k
-            break
-    return dice_mod.append_log(c.root, {"kind": "temperament", "npc": npc, "expr": "+".join(e for e, _ in dice),
-                                        "total": [t for _, t in dice], "dice": dice, "temperament": picked,
-                                        **({"likes": likes} if likes else {}), "guard_expr": f"1d{sum(table.values())}", "guard_total": g,
-                                        "guard": guard, "guard_table": table})
-
-
-def fetish_roll(c: Campaign, npc: str, rng: Callable[[int], int] | None = None, draw: bool = True) -> dict | None:
-    """O tipo do fetiche pelo dado do engine (rules/social.json#npc_temperament.fetishes; leva 133), uma vez por NPC, no
-    dice/log (kind fetish). None: sem lista; {}: rolaria e não rolou (draw=False)."""
-    done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "fetish" and r.get("npc") == npc), None)
-    kinds = list((c.universe.rules("social").get("npc_temperament") or {}).get("fetishes") or {})
-    if done or not kinds:
-        return done
-    if not draw:
-        return {}
-    temper = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "temperament" and r.get("npc") == npc), {})
-    pick = str(((temper.get("likes") or {}).get("pick")) or "")  # o gosto do PC que saiu no 🌹 é um dos tipos (leva 243)
-    picked, dice = _distinct(kinds, rng, pick.removeprefix("fetiche:") if pick.startswith("fetiche:") else None)
-    return dice_mod.append_log(c.root, {"kind": "fetish", "npc": npc, "expr": "+".join(e for e, _ in dice),
-                                        "total": [t for _, t in dice], "dice": dice, "fetish_kind": picked})
 
 
 def demography_at(c: Campaign, lid: str | None) -> str | None:

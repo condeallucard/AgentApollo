@@ -37,7 +37,7 @@ from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_
                            _check_mystery_means, _fulfill_scheduled, _resolve_truth_refs)
 from .portrait import check_portrait_touched
 from .apply_narrative import (_check_combat_round, check_pc_never, _check_mentions_and_content, _check_menu_day, _check_menu_edge, _check_menu_repeat, _check_menu_tags, check_time_span, _patron_id, check_consequence_lines,
-                               check_desire, check_desire_body, check_interest, check_prose_tics, check_taste_word, check_temperament, check_temperament_lines)
+                               check_desire, check_prose_tics, check_taste_word)
 from .apply_npc import (_appeared_before, _check_agenda_met, _check_arrivals, _check_schedule_reach, _check_event_scene, _check_npc_decisions, _check_private_scene, _check_ties,
                         _last_unmarked_npc, check_npc_shape,
                         _offstage_line)
@@ -298,9 +298,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     civic.check(c, turn, rep)  # a palavra do PC na lei e o contrato do governo (rules/civic.json)
     fame.check(c, turn, rep)  # o marco: o feito que ninguém tinha feito (rules/social.json#fame.marks)
     company.check_cycles(c, turn, rep)  # o ciclo da empresa do PC (rules/company.json#cycle)
-    check_desire(c, turn, rep)
-    check_interest(c, turn, rep)
-    check_temperament(c, turn, rep)  # o temperamento e a guarda do dado (recado nº 38 D)
+    check_desire(c, turn, rep)  # a cena romântica do PC no attracted_to (rules/social.json#pc_desire)
     check_rewards(c, turn, rep)
     _apply_config(c, turn, rep)
     _routine_training(c, turn, rep)
@@ -330,14 +328,12 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_quest_scale(c, turn, rep, original_docs)
     _check_feat_marked(c, turn, rep, original_docs)
     check_consequence_lines(c, turn, rep, original_docs)  # 🤝 e 💧 na prosa (recado nº 37 A)
-    check_desire_body(c, turn, rep, original_docs)  # o corpo segue o 💗 (achado dante T000249)
     check_prose_tics(c, turn, rep)  # a frase de sempre (auditoria don_asura T000106–T000130)
     from .lookup import table_due
 
     for line in table_due(c, turn):  # o material da mesa que o turno tocou e a entrega que ele promete (TNS-20261114-01)
         rep.warn("TABLE_DUE", f"📎 o turno toca o material da mesa, e a entrega dele falta ({line}); se o momento dele não chegou, siga")
     check_taste_word(c, turn, rep, original_docs)  # o rótulo do gosto ao lado da forma e uma vez por pessoa no trecho (recado nº 38 A)
-    check_temperament_lines(c, turn, rep, original_docs)  # a guarda com a linha, o fetiche com o qual (recado nº 38 D4)
     check_portrait_touched(c, turn, rep, original_docs)  # a ficha tocada: o peito e as famílias (recado nº 38 B e C)
     _check_marriages(c, turn, rep, original_docs)
     _check_encounter_opening(c, turn, rep, original_docs)

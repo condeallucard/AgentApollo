@@ -156,8 +156,12 @@ class LiveSheetTest(SandboxCase):
         elif triggers is not None:
             ch["profile"]["triggers"] = triggers
         ch["profile"]["sheet_day"] = self.reopen().today()
+        wants = [{"by": "gm", "op": "create", "file": "agent_state/npc_x.json", "value": {
+            "npc": "npc_x", "goals": [], "plan": None, "intentions": [], "mood": None, "next_initiative": None, "last_decision": None,
+            "reflections": [], "trajectory": {"procura": "o PC (teste)", "evita": "—", "oferece": "—"}}}] \
+            if ch["profile"]["with_pc"].get("degrau") in ("quer", "quer_muito") else []  # INTEREST_NO_TRAJECTORY (leva 355)
         self.play(intent={"type": "creation.npc"}, resolution="ficha", state_changes=[
-            {"by": "gm", "op": "create", "file": "entities/characters/npc_x.json", "value": ch}])
+            {"by": "gm", "op": "create", "file": "entities/characters/npc_x.json", "value": ch}] + wants)
         return ch
 
     def place_triggers(self):
@@ -236,7 +240,7 @@ class DefaultSheetTest(SandboxCase):
         ch = SheetTest.sheet(self, "npc_y", "inteira", with_pc=with_pc(bate=["estrangeiro"]))
         ch["profile"].pop("body_scale")
         logs = SheetTest.born(self, ch, 30)
-        lines = "\n".join(turns_mod.interest_lines(self.reopen(), self.reopen().load(f"turns/{next_turn_id(self.reopen())}.json")))
+        lines = "\n".join(turns_mod.sheet_roll_lines(self.reopen(), self.reopen().load(f"turns/{next_turn_id(self.reopen())}.json")))
         self.assertIn("💗 npc_y: o corpo pelo povo dela", lines)
         self.assertIn(f"💞 npc_y: começa em {logs['ladder']['step']}", lines)
 

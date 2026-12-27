@@ -111,6 +111,6 @@ def return_text(res: dict) -> str:
     if res["edited_outside"]:
         out.append(f"⚠️ Editado por fora do engine: {', '.join(res['edited_outside'])} (STATE_EDITED_OUTSIDE no próximo turn new)")
     out.append("Revise contra a ficha e o que a cena mostrou, e corrija pelo turno ou pelo fix: o íntimo e o desejo (intimate, "
-               "desire_line; temperamento, fetiche e desire_match são do dado), o vínculo (sobe um por vez), o conhecimento de quem "
+               "desire_line, o with_pc e o degrau, que só sobe), o vínculo (sobe um por vez), o conhecimento de quem "
                "não viu e a narração que falta no estado.")
     return "\n".join(out)

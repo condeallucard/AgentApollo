@@ -162,15 +162,13 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
         if worn:
             line += f"\n{worn}"
         prof, pc = ch.get("profile") or {}, c.meta.get("player_character")
-        if pc in present:  # o que ela sente e pensa do PC (recado nº 35 do Designer; rules/social.json#npc_interest)
-            from .dice import read_log
-            from .oracle import obsessed
-
-            seen = {"quer": "quer o PC", "segura": "quer o PC, e algo a segura", "nota": "nota o PC"}.get(prof.get("pc_interest"))
-            seen = f"{seen}, obcecada" if obsessed(c, cid) else seen  # rules/social.json#npc_interest.obsession
-            draw = next((r.get("draw") for r in reversed(list(read_log(c.root).values()))
-                         if r.get("kind") == "interest" and r.get("npc") == cid), None) if prof.get("pc_interest") in ("quer", "segura") else None
-            seen = f"{seen}, pelo traço: {draw}" if draw and seen and "obcecada" not in seen else seen  # #npc_interest.draws (leva 246)
+        if pc in present:  # o que ela sente e pensa do PC (rules/social.json#npc_sheet.ladder; leva 355: o degrau no lugar do 💞 velho)
+            wpc = prof.get("with_pc") if isinstance(prof.get("with_pc"), dict) else {}
+            step = wpc.get("degrau")
+            seen = {"quer_muito": "quer muito o PC, obcecada", "quer": "quer o PC", "curiosa": "curiosa pelo PC",
+                    "nota": "nota o PC"}.get(step)
+            seen = f"{seen}, pelo traço: {', '.join(wpc['bate'])}" if seen and wpc.get("bate") else seen
+            seen = f"{seen}; pensa: {wpc['pensa']}" if seen and str(wpc.get("pensa") or "").strip() else seen
             stance = prof.get("stance") if isinstance(prof.get("stance"), dict) else {}
             traj = st.get("trajectory") if isinstance(st.get("trajectory"), dict) else {}
             bits = ([seen] if seen else []) + [f"{w} {stance[k]}" for k, w in (("admira", "admira"), ("nao_suporta", "não suporta"),
@@ -185,22 +183,24 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
                 due = review_at and b["scenes"] >= review_at
                 bits.insert(0, f"vínculo {bond_label(c, b['bond'])} · revisto {b['since'] or 'nunca'} · {b['scenes']} cena(s) desde"
                                + (" · revise neste turno (history change 0 = fica, ±1 com o inc; BOND_STALE)" if due else ""))
-            temper = temperament_bit(c, cid, ch, b["bond"] if b else None)  # a guarda no estado de agora (recado nº 38 D6)
-            if temper:
-                bits.append(temper)
+            old = [x for x in (" ".join(prof["temperament"]) if isinstance(prof.get("temperament"), list) else prof.get("temperament"),
+                               prof.get("fetish")) if str(x or "").strip()] if prof.get("migrated_from") else []
+            if old:  # o texto da ficha velha, que nada rola mais (leva 355)
+                bits.append("da ficha velha: " + "; ".join(str(x) for x in old))
             if bits:
                 line += "\n      com o PC: " + " · ".join(bits)
                 stanced = stanced or bool(stance)
             if close := intimate_bit(c, cid, prof):
                 line += f"\n      no íntimo: {close}"
             terms = pc_terms(c, cid)  # o limite que o jogador disse (rules/social.json#npc_interest.pc_terms; leva 269)
-            if prof.get("pc_interest") in ("quer", "segura") and terms != "nao":  # rules/social.json#npc_interest (leva 133)
+            if step in ("quer", "quer_muito") and terms != "nao":  # rules/social.json#npc_interest (leva 133; o degrau desde a 355)
                 from .oracle import grammatical_gender
 
                 # linha própria e no imperativo: dentro do «com o PC» virava descrição que o Mestre não aplicava (leva 136)
-                lead = ("age primeiro, sem esperar o PC pedir nem convidar (sem guarda)" if prof.get("pc_interest") == "quer"
-                        and prof.get("guard") in (None, "nenhuma") else "na medida da guarda")
-                shows = f"aparece nesta cena, explícito (gesto, olhar, palavra, corpo); {lead}"
+                lead = ("age primeiro, sem esperar o PC pedir nem convidar; pensa nele a toda hora" if step == "quer_muito"
+                        else "no jeito dela, com o passo do degrau")
+                gesture = str((wpc.get("por_degrau") or {}).get(step) or prof.get("desire_line") or "").strip()
+                shows = f"aparece nesta cena, explícito (gesto, olhar, palavra, corpo); {lead}" + (f": {gesture}" if gesture else "")
                 if terms:  # o limite do jogador troca o 'aparece e age' (rules/social.json#npc_interest.pc_terms)
                     shows = f"segue no limite que o jogador disse ({terms}): {c.universe.rules('social')['npc_interest']['pc_terms']['values'][terms]}"
                 line += (f"\n      💗 o desejo {'dele' if grammatical_gender(prof) == 'm' else 'dela'} {shows}; "
@@ -429,43 +429,6 @@ def intimate_bit(c: Campaign, cid: str, prof: dict) -> str | None:
         return None
     head = str(prof.get("intimate") or "").strip() or "profile.intimate não escrito"
     return head + "".join(f" · com o PC ({e.get('turn')}): {e['line']}" for e in found)
-
-
-def temperament_bit(c: Campaign, cid: str, ch: dict, bond) -> str | None:
-    """O temperamento e a guarda no estado de agora, pelo vínculo com o PC (rules/social.json#npc_temperament.opens), ou o
-    pedido de gravá-los pela história na NPC que já teve cena íntima e nunca rolou (recado nº 38 D)."""
-    from .oracle import fetish_shown, grammatical_gender, intimate_history, temper_label, temper_list, temperament_applies, temperament_form
-
-    rule, prof = c.universe.rules("social").get("npc_temperament") or {}, ch.get("profile") or {}
-    temper, guard = prof.get("temperament"), prof.get("guard")
-    temps = temper_list(temper)
-    if not rule or not temperament_applies(c, ch):
-        return None
-    if not temper:
-        return ("temperamento e guarda: grave pelo que a mesa já mostrou, sem dado (set profile.temperament e profile.guard; "
-                "rules/social.json#npc_temperament)") if intimate_history(c, cid) else None
-    kind = prof.get("fetish_kind")
-    kinds = "; ".join(filter(None, ((rule.get("fetishes") or {}).get(k) for k in (kind if isinstance(kind, list) else [kind] if kind else []))))
-    fetish = ": ".join(x for x in (kinds, prof.get("fetish")) if x)
-    out = f"temperamento {temper_label(c, prof, temper)}" + (f" ({fetish})" if "fetiche" in temps and fetish else "")
-    if prof.get("desire_only_pc"):  # rules/social.json#npc_temperament.only_pc (leva 136)
-        pcp = (c.character(c.meta.get("player_character")) or {}).get("profile") or {}
-        out += f" · só com {'ela' if grammatical_gender(pcp) == 'f' else 'ele'}, o PC: com os outros, a postura de sempre"
-    if "fetiche" in temps and not kind and fetish_shown(c, cid):  # não rola: o tipo vem do que a mesa já mostrou
-        out += f" · grave profile.fetish_kind pelo que a mesa mostrou ({', '.join(rule.get('fetishes') or {})})"
-    if guard and guard != "nenhuma":
-        level = bond if isinstance(bond, int) else 0
-        state = [o for o in rule.get("opens") or [] if level >= int(o["min"])][-1:]
-        word = ((state[0].get("state_m") if grammatical_gender(prof) == "m" else None) or state[0]["state"]) if state else ""
-        pc = (c.character(c.meta.get("player_character")) or {}).get("profile") or {}
-        them = "com ela" if grammatical_gender(pc) == "f" else "com ele"  # o PC (o rótulo no gênero da ficha: decisão de 2026-11-09)
-        out += f" · guarda {temperament_form(c, prof, guard)}" + (f": {word} {them}, vínculo {level} ({state[0]['meaning']})" if state else "")
-        out += f"; {prof['guard_line']}" if str(prof.get("guard_line") or "").strip() else ""
-    line = str(prof.get("desire_line") or "").strip()  # o dela, senão o shows de cada temperamento (leva 133; leva 242)
-    shows = "; ".join(filter(None, ((rule.get("shows") or {}).get(t) for t in temps)))
-    out += f" — {line}" if line else (f" — em cena: {shows} (grave profile.desire_line: como aparece "
-                                      f"{'nele' if grammatical_gender(prof) == 'm' else 'nela'})" if shows else "")
-    return out
 
 
 SUPERSEDE_WORDS = 5  # medido (leva 193): don_asura 4 avisos, todos memórias velhas de verdade; dante_silbern 0

@@ -11,7 +11,7 @@ from .campaign import Campaign
 from .errors import Report
 from .knowledge import knowledge_ids, knowledge_of, who_knows
 from .memory import pc_terms, shown_memories
-from .world import forgotten_offstage, initiative_move, motive_refs, next_initiative_day, review_line, unrecorded_ties, wants_review
+from .world import forgotten_offstage, initiative_move, wants_pc, motive_refs, next_initiative_day, review_line, unrecorded_ties, wants_review
 from .apply_memory import _resolve_event
 from .apply_narrative import _patron_id
 
@@ -152,16 +152,17 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
         if d.get("checked"):
             state["wants_checked"] = end_abs
         prof, ni = ch.get("profile") or {}, c.universe.rules("social").get("npc_interest") or {}
-        # pela guarda (decisão do autor, 2026-11-11, leva 136): a sem guarda avisa já na 1ª decisão sem o desejo
-        after = int((ni.get("desire_unshown_by_guard") or {}).get(prof.get("guard"), ni.get("desire_unshown_after") or 0))
-        if (after and prof.get("pc_interest") in ("quer", "segura") and c.meta.get("player_character") in present
+        # o quer_muito avisa já na 1ª decisão sem o desejo (era a sem guarda; leva 355: o degrau no lugar da guarda)
+        step = (prof.get("with_pc") or {}).get("degrau")
+        after = int((ni.get("desire_unshown_by_step") or {}).get(step, ni.get("desire_unshown_after") or 0))
+        if (after and wants_pc(ch) and c.meta.get("player_character") in present
                 and npc in present and "desejo" not in [str(m) for m in d.get("motive") or []] and not pc_terms(c, npc)
                 and desire_silence(c, npc, after - 1) >= after - 1):
-            line = str(prof.get("desire_line") or "").strip() or "sem profile.desire_line: grave como o temperamento aparece nela"
-            rep.warn("DESIRE_UNSHOWN", f"{where}: {npc} quer o PC e decidiu em cena com ele sem o desejo ({after} seguida(s), "
-                                       f"guarda {prof.get('guard') or '—'}): "
-                                       f"mostre-o nesta decisão, explícito (gesto, olhar, palavra, corpo), na medida da guarda, e "
-                                       f"cite --motive desejo; {line} (rules/social.json#npc_interest)")
+            line = str(((prof.get("with_pc") or {}).get("por_degrau") or {}).get(step) or prof.get("desire_line") or "").strip() \
+                or "sem with_pc.por_degrau: grave o gesto dela nesse degrau"
+            rep.warn("DESIRE_UNSHOWN", f"{where}: {npc} quer o PC ({str(step).replace('_', ' ')}) e decidiu em cena com ele sem o "
+                                       f"desejo ({after} seguida(s)): mostre-o nesta decisão, explícito (gesto, olhar, palavra, corpo), "
+                                       f"e cite --motive desejo; {line} (rules/social.json#npc_interest)")
         if d.get("stance"):  # a linha da profile.stance que move a decisão (rules/social.json#npc_stance; recado nº 35)
             line = ((c.load(f"entities/characters/{npc}.json", {}).get("profile") or {}).get("stance") or {}).get(d["stance"])
             if not line:
@@ -253,27 +254,27 @@ def check_npc_shape(c: Campaign, turn: dict, rep: Report) -> None:
                                         f"{'em texto solto' if traj else 'ausente'}: na mesma decisão, --agent-state "
                                         f"'{{\"trajectory\": {{\"procura\": \"…\", \"evita\": \"…\", \"oferece\": \"…\"}}}}' (o texto velho "
                                         f"vira as três linhas) ou \"não definida\" (policies/npc_conduct.md, Trajetória)")
-    need = {"quer": "procura", "segura": "evita"}
-    for o in ops:
+    for o in ops:  # a que chega ao quer (o dado da ficha nova ou o degrau que sobe) diz o que procura no PC (leva 355)
         npc = str(o.get("file") or "").rsplit("/", 1)[-1].removesuffix(".json")
-        got = (o.get("value") or {}).get("profile", {}).get("pc_interest") if o.get("op") == "create" and isinstance(o.get("value"), dict) \
-                else o.get("value") if o.get("path") == "profile.pc_interest" else None
-        if got in need:
+        value = o.get("value")
+        got = ((value.get("profile") or {}).get("with_pc") or {}).get("degrau") if o.get("op") == "create" and isinstance(value, dict) \
+            else value.get("degrau") if o.get("path") == "profile.with_pc" and isinstance(value, dict) \
+            else value if o.get("path") == "profile.with_pc.degrau" else None
+        if got in ("quer", "quer_muito"):
             traj = (c.load(f"agent_state/{npc}.json", {}) or {}).get("trajectory")
-            if not (isinstance(traj, dict) and str(traj.get(need[got]) or "").strip()):
-                rep.error("INTEREST_NO_TRAJECTORY", f"{npc}: o dado do interesse deu {got}; no mesmo turno, agent_state.trajectory."
-                                                    f"{need[got]} diz {'o que ela procura no PC e como, pela personalidade' if got == 'quer' else 'o que a segura, pelo estado'} "
-                                                    f"(op set agent_state/{npc} trajectory '{{\"procura\": \"…\", \"evita\": \"…\", \"oferece\": \"…\"}}'; "
-                                                    f"rules/social.json#npc_interest)")
+            if not (isinstance(traj, dict) and str(traj.get("procura") or "").strip()):
+                rep.error("INTEREST_NO_TRAJECTORY", f"{npc} está no degrau {got.replace('_', ' ')} pelo PC; no mesmo turno, "
+                                                    f"agent_state.trajectory.procura diz o que ela procura no PC e como, pela pessoa "
+                                                    f"(op set agent_state/{npc} trajectory '{{\"procura\": \"…\", \"evita\": \"…\", \"oferece\": \"…\"}}', ou, na que "
+                                                    f"nasce no turno, op create agent_state/{npc} com a trajectory; rules/social.json#npc_interest)")
     present = set((turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present") or [])
     for d in turn.get("npc_decisions") or [] if pc in present else []:
         npc = d.get("npc")
         prof = (c.load(f"entities/characters/{npc}.json", {}) or {}).get("profile") or {}
         topics = [t for t in prof.get("topics") or [] if isinstance(t, str) and t.strip()] if isinstance(prof.get("topics"), list) else []
-        hot = (bond_with_pc(c, npc) or 0) >= 2 or str(prof.get("desire_match") or "").startswith("SIM") \
-                or prof.get("pc_interest") in need
+        hot = (bond_with_pc(c, npc) or 0) >= 2 or wants_pc({"profile": prof})
         if npc in present and npc != patron and hot and len(topics) < 2:
-            rep.error("NPC_NO_TOPICS", f"{npc} decide em cena com o PC, pesa com ele (vínculo ≥ 2, corpo do gosto ou interesse) e não "
+            rep.error("NPC_NO_TOPICS", f"{npc} decide em cena com o PC, pesa com ele (vínculo ≥ 2 ou o quer da escada) e não "
                                        f"tem 2–3 profile.topics: grave os assuntos que ela puxa sozinha (ofício, opinião, preocupação) "
                                        f"antes da conversa (policies/npc_conduct.md, 'Assunto próprio')")
 

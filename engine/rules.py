@@ -866,15 +866,15 @@ def oracle_misuse(u: Universe, question: str, why: str | None, names: set[str] =
                                       f"hora muda o quanto, não o se, e o porquê não desmente a cena já narrada. Ao oráculo vai só "
                                       f"o específico, como provavel ('a que passa é uma mulher sozinha?'); quem vem à cena ganha "
                                       f"ficha e o interesse dela sai pelo "
-                                      f"engine com o CAR do PC (o 💞, rules/social.json#npc_interest), ou a decisão pelo papel NPC "
+                                      f"engine com o CAR do PC (o 💞 do degrau, rules/social.json#npc_sheet.ladder), ou a decisão pelo papel NPC "
                                       f"(rpg-npc-act) (rules/checks.json#oracle.reaction_note)")
     skip = "|".join(map(re.escape, rules.get("intimate_not_before", [])))
     if hit := next((w for w in rules.get("intimate_words", []) if re.search(
             rf"\b{re.escape(w)}\b" + (rf"(?!\s+(?:{skip})\b)" if skip else ""), folded)), None):
         return "ORACLE_IS_INTIMATE", (f"'{hit}': como alguém goza (ritmo, um orgasmo ou vários, sensibilidade) não é fato do "
-                                      f"oráculo. É o profile.intimate da ficha, que você escreve pela libido, pelo temperamento e "
+                                      f"oráculo. É o profile.intimate da ficha, que você escreve pela libido, pelo jeito e "
                                       f"pela vida dela, sem desmentir o que a ficha e as cenas já disseram; sem ficha, crie a "
-                                      f"pessoa antes da cena (rules/social.json#npc_temperament.own_line; "
+                                      f"pessoa antes da cena (rules/social.json#npc_sheet; "
                                       f"rules/checks.json#oracle.intimate_note)")
     for rb in rules.get("ruled_by", []):  # o que o universo responde por tabela (leva 270, DEV-20261202-SL-30)
         # a pergunta perde o acento no fold; a palavra também (a 'pedra de essência' da leva 300 nunca casava; leva 305)
@@ -917,7 +917,7 @@ def oracle_misuse(u: Universe, question: str, why: str | None, names: set[str] =
 
 def oracle_answer(u: Universe, chance: int, value: int, frac: int | None = None) -> str:
     """SIM/NÃO; extremos = excepcional; perto do limite (margin_band) = 'SIM, mas' / 'NÃO, mas' (checks.json#oracle).
-    ``frac``: a fração do excepcional de uma regra que a troca (social.json#npc_interest.chance)."""
+    ``frac``: a fração do excepcional de uma regra que a troca."""
     rules = oracle_rules(u)
     frac, band = int(frac or rules.get("exceptional_fraction", 5)), int(rules.get("margin_band", 0))
     if value <= chance:

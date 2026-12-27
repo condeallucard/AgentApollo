@@ -285,8 +285,6 @@ def cmd_turn_new(args) -> int:
     text += "".join(f"\n{line}" for line in fixed)
     npcs = npc_lines(c)  # o que cada NPC quer e lembra, como o PC já vai (rules/social.json#npc_in_scene)
     text += "".join(f"\n{line}" for line in npcs)
-    text += "".join(f"\n{line}" for line in turns.interest_lines(c, c.load(f"turns/{tid}.json")))  # o dado já rolou, antes da prosa
-    text += "".join(f"\n{line}" for line in turns.temperament_lines(c, c.load(f"turns/{tid}.json")))  # rules/social.json#npc_temperament
     from .npc_sheet import sheet_lines
 
     text += "".join(f"\n{line}" for line in sheet_lines(c))  # a ficha viva (rules/social.json#npc_sheet)
@@ -337,9 +335,7 @@ def cmd_turn_add(args) -> int:
     text += res["signatures"]
     text += res["look"]  # o retrato do card da obra (canon_ref) que a ficha copia
     text += res["race"]  # a raça do NPC novo: o dado da demografia ou a escolha do Mestre (rules/races.json#demography)
-    text += res["desire"]  # o dado do corpo do gosto, antes da prosa (rules/social.json#pc_desire)
-    text += res["interest"]  # o dado do interesse pelo PC, antes da prosa (rules/social.json#npc_interest)
-    text += res["temperament"]  # o temperamento e a guarda da NPC, antes da prosa (rules/social.json#npc_temperament)
+    text += res["sheet"]  # os dados da ficha nova, antes da prosa: 💗 as marcas do corpo, 💞 o degrau (rules/social.json#npc_sheet)
     text += res["domain"]  # a primeira cena num domínio do PC: a pauta e os tratados com a data (recado nº 37 B4)
     if res["npcs_entering"]:  # quem entra na cena neste turno: o 🫂 do turn new não o mostrou
         text.append("🫂 Entram na cena (decida pelo que cada um quer e lembra; o K vai em --uses):")

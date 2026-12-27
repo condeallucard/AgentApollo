@@ -121,7 +121,6 @@ def _character(cid, kind, name, race, birth, base, hp, mana, location, disciplin
                     "marks": [f"detalhe próprio de {cid} (teste)", f"outro detalhe de {cid} (teste)"],
                     "outfit": f"roupa de {cid} (teste)",  # recado nº 33
                     "stance": {"nao_suporta": f"quem mente para {cid} (teste)"},  # recado nº 35
-                    # o dado do temperamento e da guarda pede a linha e o qual (TEMPERAMENT_LINE; recado nº 38 D)
                     "guard_line": f"como {cid} convive com a guarda (teste)", "fetish": f"o fetiche de {cid} (teste)",
                     "desire_line": f"como o temperamento aparece em {cid} (teste)",
                     "earth_background": None, "wants": "", "wound": ""},
@@ -252,8 +251,6 @@ class SandboxCase(unittest.TestCase):
     review_bonds = False  # o Bruno do fixture anda com a Ana sem revisão de vínculo: só o teste do BOND_STALE liga a recusa
     review_attitudes = False  # e sem revisão de atitude: só o teste do ATTITUDE_STALE liga a recusa (e a linha do turn new)
     review_intimate = False  # nem do íntimo: só o teste do INTIMATE_STALE liga a recusa (e a linha do turn new)
-    # o dado do temperamento soma ops ao turn new e gasta o rng fixo dos testes: só os testes dele o ligam (recado nº 38 D)
-    roll_temperament = False
     # os prazos da tabela (rumor, migração, estação) no realista; o preset é instantâneo: só os testes do ritmo o ligam
     world_pace = "realista"
 
@@ -266,8 +263,7 @@ class SandboxCase(unittest.TestCase):
             ([] if self.review_wants else [("engine.apply_npc.wants_review", None), ("engine.memory.wants_review", None)]) + \
             ([] if self.review_bonds else [("engine.apply._check_bond_review", None)]) + \
             ([] if self.review_attitudes else [("engine.world.attitude_due", {})]) + \
-            ([] if self.review_intimate else [("engine.world.intimate_due", {})]) + \
-            ([] if self.roll_temperament else [("engine.turns.temperament_ops", None), ("engine.turns._temperament_new", None)])
+            ([] if self.review_intimate else [("engine.world.intimate_due", {})])
         for target, value in patches:
             patcher = mock.patch(target, return_value=value)
             patcher.start()

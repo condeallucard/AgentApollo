@@ -149,24 +149,12 @@
   },
   "pc_desire": {
     "source": "projeto (decisão do autor, 2026-11-02; recado nº 18 do Designer, v4)",
-    "rule": "profile.desire {attracted_to: [sexos do profile.sex], taste: as palavras do jogador, likes: o que ele gosta numa NPC (#npc_temperament.pc_likes), draws: os traços dele que atraem a NPC (#npc_interest.draws)} na ficha do PC; mulher trans se grava com o sex dela. Romance, intimidade ou sexo do PC com NPC fora do attracted_to é recusado (DESIRE_ORIENTATION); o NPC deseja quem quiser. Cada NPC nova, romance_eligible e de um sexo do attracted_to, ganha do dado do engine, no turn add que a cria e sem o Mestre chamar, profile.desire_match: a resposta do oráculo na chance da raça, gravada também no dice/log; valor do Mestre diferente do dado é recusado (DESIRE_ROLL_OVERRIDE). Quem já tem ficha não rola. O apply confere a faixa no build e no chest (DESIRE_BODY_MISMATCH): palavra do gosto em todo SIM, nenhuma no NÃO",
-    "chance": {
-      "race_humano": "improvavel",
-      "default": "incerto"
+    "rule": "profile.desire {attracted_to: [sexos do profile.sex], taste: as palavras do jogador, draws: os traços dele que atraem a NPC (#pc_desire.draws)} na ficha do PC; mulher trans se grava com o sex dela. Romance, intimidade ou sexo do PC com NPC fora do attracted_to é recusado (DESIRE_ORIENTATION); o NPC deseja quem quiser. O gosto do PC só se lê: o corpo da NPC são as marcas pelo povo (#npc_sheet.body_scale), nunca um dado do gosto dele (leva 355, decisão do autor de 2026-12-27 (pop-up: 'Apagar e migrar as 4'): a cadeia velha (o 💗 do gosto pela raça, o 💞 pelo CAR, o 🌹 de temperamento, guarda e fetiche) saiu; o que fica lê o degrau da ficha nova (#npc_sheet.ladder))",
+    "draws": {
+      "source": "decisão do autor, 2026-11-30 (pop-up, leva 246; DEV-20261130-SL-03 da klein_orleans: «a NPC pode gostar do PC, ter fetiche e obsessão por ele por motivos dele»)",
+      "rule": "profile.desire.draws do PC: 2–5 traços dele que atraem, nas palavras do jogador na sessão zero (estrangeiro, mais novo, a pele, o sotaque, o rank). A ficha nova cita em with_pc.bate os que pegam nela (só estes: SHEET_DRAW_UNKNOWN), e o degrau inicial sobe com eles (#npc_sheet.ladder.start); o 🫂 os diz ao lado do degrau"
     },
-    "chance_note": "regra de mundo do autor, camada projeto: humana rola com 30%, toda outra raça adulta com 50% (elfa, anã, bestial, demônio, mestiça e as demais); o cânone não fala de proporção por raça. Raça de aparência infantil não rola (romance_eligible)",
-    "bands": {
-      "SIM (excepcional)": "extraordinário: o gosto no extremo, mesmo para a raça dela, o corpo que a rua inteira nota vestida; na humana, a rara entre as humanas",
-      "SIM": "tem o gosto",
-      "SIM, mas": "tem, mas algo o encobre na hora (armadura, roupa de trabalho, capa, escuro)",
-      "NÃO, mas": "o traço perto do grau do gosto, sem chegar",
-      "NÃO": "sem o gosto no grau dele: o corpo que ela tiver, pela raça e pela vida dela, e o traço pode estar nele em grau comum; o NÃO não é o contrário do gosto",
-      "NÃO (excepcional)": "longe do gosto"
-    },
-    "line": "o build tem o gosto (profile.desire.taste) no grau da faixa, com forma e um traço só dela (portrait.trait_families); gente da cidade, nunca prêmio nem preço. O dado decide o corpo; o que sente e quer é dela (rpg-npc-act)",
-    "author_override": "a troca do autor contra o dado (achado dante T000255): turno meta.retcon com op set no caminho exato (profile.desire_match, profile.pc_interest, profile.temperament, profile.guard), valor da tabela da regra e reason retcon:autor:<motivo>; o dado fica no dice/log e a troca no ledger. Fora disso, DESIRE_, INTEREST_ e TEMPERAMENT_ROLL_OVERRIDE recusam",
-    "taste_words": "profile.desire.taste_words: as palavras do gosto (dante: [\"extremamente grande\"]); na ficha de outro, só ao lado da forma (TASTE_WORD_BARE); na prosa, uma vez por pessoa em 3 aparições (TASTE_WORD_REPEAT); o validate as pede quando há taste (TASTE_WORDS_MISSING).",
-    "taste_words_by_band": "opcional, profile.desire.taste_words_by_band {faixa: [palavras]}: o grau do gosto por faixa do 💗 quando o jogador o diz: um vocabulário, não uma frase (klein: {\"SIM (excepcional)\": [\"enorme\", \"imens\", \"descomuna\", \"gigant\", \"fora do comum\", \"muito alem\", ...]}); basta uma, e o Mestre varia de NPC para NPC (autor: 'Não precisa ser literal, interprete'); o apply recusa o corpo da faixa sem nenhuma (DESIRE_BODY_MISMATCH). Decisão do autor 2026-12-05 (DEV-20261205-SL-49: o SIM (excepcional) saiu menor que o SIM)"
+    "taste_words": "profile.desire.taste_words: as palavras do gosto (dante: [\"extremamente grande\"]); na ficha de outro, só ao lado da forma (TASTE_WORD_BARE); na prosa, uma vez por pessoa em 3 aparições (TASTE_WORD_REPEAT); o validate as pede quando há taste (TASTE_WORDS_MISSING)."
   },
   "kinship": {
     "source": "decisão do autor, 2026-11-12 (pop-up da leva 147, a Rainha Isolde da don_asura: «com Don, nada, ela é só mãe»; a sessão zero só mandava perguntar)",
@@ -195,213 +183,21 @@
       "prima_terceira",
       "parente_afim"
     ],
-    "rule": "O parente próximo de sangue do PC (profile.kin_of_pc em 'close'; prima e primo são os de 1º grau) não rola gosto, interesse nem temperamento, e conteúdo de desejo dele com o PC recusa CONTENT_KIN. Com o resto do mundo, nada muda (a rainha segue mulher do rei). Prima de 2º grau em diante e parente por casamento (far_examples) rolam como qualquer NPC. O autor libera um caso por meta.retcon com profile.kin_romance: true. O corpo de quem é parente continua na ficha e na primeira aparição, como de qualquer adulta: profile.body e o build vestido, sem as quatro perguntas do profile.chest (o BODY_MISSING não as cobra do parente próximo)"
-  },
-  "npc_temperament": {
-    "source": "projeto (decisão do autor, 2026-11-08: 'pessoas carinhosas, pessoas com fetiche, pessoas com desejos, pessoas com vontade alta de sexo [...] e pessoas que sejam exibicionistas'; recado nº 38 D do Designer). Cânone (obra): a maldição da Elinalise exige relações frequentes; a raça bestial tem estação de acasalamento. Régua: Monsterhearts (o movimento de sexo de cada tipo); 'pouco interesse' é desejo responsivo (Basson; Nagoski, Come As You Are)",
-    "rule": "Toda NPC adulta e romance_eligible de um sexo do profile.desire.attracted_to do PC (sem profile.desire, ninguém rola), com ou sem o gosto do PC, ganha do dado do engine, sem o Mestre chamar, profile.temperament (1d3 distintos, em lista; #count) e profile.guard: a nova no turn add que a cria; a que já existe, uma vez, no turno em que está no scene.present com o PC. Gravado no dice/log (kind temperament); valor do Mestre diferente do dado é recusado (TEMPERAMENT_ROLL_OVERRIDE). A que já teve cena íntima gravada (content_participants de turno com intimidade ou sexual) não rola: o Mestre grava os dois pelo que a mesa mostrou, sem contradizer o passado. Com guarda, profile.guard_line diz como o temperamento aparece com a guarda (a tímida exibicionista); com fetiche, profile.fetish_kind sai do dado (fetishes, 1d3 tipos em lista) e profile.fetish diz o detalhe dela nele (a que já tem profile.fetish escrito não rola o tipo: o Mestre o grava pelo que a ficha diz), nunca o ofício; pode ancorar no traço do PC que o 💞 sorteou (#npc_interest.draws), e o PC inteiro só na obcecada (#npc_interest.obsession); toda NPC com temperamento tem profile.desire_line, como o temperamento aparece nela (shows), sem contradizer a personality; sem eles, o apply recusa (TEMPERAMENT_LINE). A guarda abre com o vínculo (opens) e o 🫂 mostra o estado de agora. A linha 🌹 e o 🫂 dizem o rótulo no gênero gramatical da ficha (forms: tímida, tímido). Desejo nunca é preço nem castigo; só adultos. Inexperiência não é temperamento: é fato da ficha",
-    "count": "leva 242 (decisão do autor, 2026-11-30: 'limitar em um é quase capar o NPC'): 1d3 temperamentos distintos e, com fetiche, 1d3 tipos distintos, em lista; a guarda proibida por qualquer um deles sai da tabela (#forbidden). A ficha velha, com um só em texto, fica como está",
-    "pc_likes": "leva 243 (decisão do autor, 2026-11-30: 'opções para o Jogador escolher preferências de adulto'): na sessão zero o jogador diz o que gosta numa NPC na intimidade, em profile.desire.likes {temperaments: [ids de #temperaments], fetishes: [ids de #fetishes], free: 'o que não está nas listas'}, várias escolhas, uma pergunta por mensagem, sem escolher por ele. Cada NPC que rola o 🌹 rola antes, uma vez, d100 na chance do 💗 pela raça dela (#pc_desire.chance): no SIM, um item das listas dele, sorteado, é um dos 1d3 (o fetiche dá o temperamento fetiche e o tipo); no NÃO, o dado de sempre. O free é só para o Mestre (o dado não o lê). O desejo é dela, nunca prêmio",
-    "evolves": "leva 242 (decisão do autor, 2026-11-30: 'ele evolui e ainda pode mudar o fetiche'): depois de cena íntima gravada com ela, ou nesta, o Mestre soma ou troca temperamento e tipo de fetiche pelo que a cena mostrou: op set em profile.temperament ou profile.fetish_kind (id ou lista de ids das tabelas) com reason 'cena:<turno>'; o dado fica no dice/log e não volta por cima. Sem cena íntima, vale o dado (TEMPERAMENT_ROLL_OVERRIDE, FETISH_ROLL_OVERRIDE)",
-    "temperaments": {
-      "carinhosa": "o desejo vem pelo cuidado, pelo toque e pela ternura",
-      "libido_alta": "quer muito e quer sempre; o corpo pede antes da cabeça",
-      "fetiche": "tem um fetiche (profile.fetish)",
-      "exibicionista": "gosta de ser vista; o olhar dos outros a acende",
-      "conduz": "gosta de conduzir: decide o ritmo, o lugar e o quê",
-      "entrega": "gosta de se entregar: que o outro conduza",
-      "curiosa": "quer provar o que não conhece"
-    },
-    "shows": {
-      "carinhosa": "toca enquanto cuida: ajeita a roupa dele, demora a mão, beija devagar, pede carinho de volta; na cama quer o corpo inteiro junto e o olhar",
-      "libido_alta": "pensa em sexo e deixa ver: comenta, propõe, toca primeiro, cria a ocasião de ficar a sós e quer de novo logo depois; o corpo dá sinal (a respiração, o calor, as coxas que se apertam) e ela não o esconde",
-      "fetiche": "o fetiche dela (profile.fetish_kind e profile.fetish) entra na cena: ela o procura, o pede ou o provoca, e é nele que se acende",
-      "exibicionista": "mostra o corpo de propósito, não só a roupa: troca de roupa com a porta aberta, se despe devagar sabendo que é vista, deixa a toalha cair, gosta de ser olhada no ato e de que alguém possa ver; a roupa fina é só o começo",
-      "conduz": "toma a frente: chama, diz onde e como, puxa pela mão, decide o ritmo e o que vem, e dá a ordem",
-      "entrega": "oferece-se e quer ser conduzida: diz que faz o que ele quiser, se deixa despir e mover, pede que ele mande",
-      "curiosa": "pergunta, propõe o que nunca fez e diz o quê; quer experimentar, e o novo a acende"
-    },
-    "own_line": "o temperamento e a guarda são o piso, não a pessoa: profile.desire_line, profile.intimate e profile.fetish saem da vida dela (ferida, ofício, história) e puxam um fio ou objetivo que a história move; traço de povo só com fonte (canon get race_*), nunca costume inventado (achado DEV-20261124-03 e adendo, giraud_ashton T000050–T000053)",
-    "shows_note": "decisão do autor, 2026-11-11 (leva 133: 'exibicionista não está se exibindo de verdade, está usando roupa mais fina'; 'quem tem libido alta não fica de fato com libido alta'): o que cada temperamento faz em cena, no estado da guarda (opens); vai no 🫂 e é a base do profile.desire_line",
-    "fetishes": {
-      "cordas": "ser amarrada: os pulsos presos, a corda na pele, não poder se mexer",
-      "palmada": "a palmada: a mão aberta nas nádegas, o ardor e a marca",
-      "cabelo": "ter o cabelo puxado: a mão fechada na nuca, a cabeça puxada para trás",
-      "mordida": "a boca com dente: mordida no pescoço, no ombro, a marca que fica no dia seguinte",
-      "palavra_suja": "a palavra suja: ouvir e dizer o que vão fazer, sem rodeio",
-      "risco": "o risco de ser pega: o lugar quase público, a porta sem tranca, gente do outro lado",
-      "venda": "os olhos vendados: não ver, só sentir onde vem o toque",
-      "pes": "os pés: que os toquem, beijem, que ela os use",
-      "cheiro": "o cheiro do corpo: o suor, a roupa usada, o pescoço depois do trabalho",
-      "uniforme": "a roupa de ofício: a farda, o hábito, o avental de serviço, nela ou nele",
-      "provocar_negar": "provocar e negar: levar o outro até a beira e parar, ou ser levada e não ganhar ainda",
-      "oral": "a boca: de joelhos, ou ele de joelhos diante dela",
-      "forca": "a força e o tamanho do outro: ser erguida, prensada na parede, segura pelos pulsos",
-      "obediencia": "a ordem: obedecer a cada palavra, ou dar cada uma e ser obedecida",
-      "elogio": "o elogio no ato: ouvir que é linda, que é boa, que é dele, enquanto acontece",
-      "seios": "os seios: que os olhem, apertem, beijem; é por eles que ela se acende",
-      "ser_vista": "ser vista por quem a deseja: a roupa fina, a luz posta onde o outro vai olhar, o tecido que cai devagar; é esse olhar, não o de qualquer um, que a acende"
-    },
-    "only_pc": "profile.desire_only_pc true: o temperamento, o fetiche e o desejo dela são só com o PC; com os outros, a postura de sempre (educada, contida, o ofício). O 🫂 o diz. Decisão do autor, 2026-11-11 (leva 136: «como a ficha coloca que isso é só com o PC?»; a Mila da don_asura, a Clara, a Magda da dante tinham «só para ele» só na prosa do fetish)",
-    "fetish_kind_list": "o profile.fetish_kind do dado é um tipo; o do autor (meta.retcon, retcon:autor) e o da que já teve cena íntima podem juntar tipos numa lista, [\"cheiro\", \"obediencia\"] (leva 136)",
-    "fetishes_note": "decisão do autor, 2026-11-11 (leva 133: 'tem uns fetiches nada a ver também, muito evitativos ou de modelo bonzinho; tem uma que tem fetiche em nó'): o tipo sai do dado do engine (profile.fetish_kind, no dice/log, kind fetish) e o Mestre grava em profile.fetish o detalhe dela dentro do tipo; o PC inteiro não é fetiche, é a pessoa que ela quer, salvo na obcecada; um traço dele pode ser (leva 246, #npc_interest.draws); régua: as práticas mais citadas em Lehmiller, Tell Me What You Want (2018)",
-    "forms": {
-      "note": "o rótulo na saída pelo gênero gramatical da ficha (profile.sex m|f, ou profile.grammatical_gender): o id fica o mesmo (decisão do autor, 2026-11-09: 'para homens não deveria sair tímida, e sim tímido')",
-      "f": {
-        "carinhosa": "carinhosa",
-        "libido_alta": "libido alta",
-        "fetiche": "fetiche",
-        "exibicionista": "exibicionista",
-        "conduz": "conduz",
-        "entrega": "entrega",
-        "curiosa": "curiosa",
-        "nenhuma": "nenhuma",
-        "timida": "tímida",
-        "reservada": "reservada",
-        "pouco_interesse": "pouco interesse"
-      },
-      "m": {
-        "carinhosa": "carinhoso",
-        "libido_alta": "libido alta",
-        "fetiche": "fetiche",
-        "exibicionista": "exibicionista",
-        "conduz": "conduz",
-        "entrega": "entrega",
-        "curiosa": "curioso",
-        "nenhuma": "nenhuma",
-        "timida": "tímido",
-        "reservada": "reservado",
-        "pouco_interesse": "pouco interesse"
-      },
-      "meaning_m": {
-        "exibicionista": "gosta de ser visto; o olhar dos outros o acende"
-      }
-    },
-    "guards": {
-      "nenhuma": {
-        "weight": 64,
-        "meaning": "sem guarda: o temperamento aparece como é"
-      },
-      "timida": {
-        "weight": 12,
-        "meaning": "tímida: cora, se esconde, custa a dizer"
-      },
-      "reservada": {
-        "weight": 12,
-        "meaning": "reservada: guarda para si o que sente, mostra pouco"
-      },
-      "pouco_interesse": {
-        "weight": 12,
-        "meaning": "pouco interesse: desejo responsivo, não começa, mas responde quando o vínculo é alto"
-      }
-    },
-    "forbidden": [
-      {
-        "guard": "pouco_interesse",
-        "temperament": "libido_alta"
-      },
-      {
-        "guard": "pouco_interesse",
-        "temperament": "exibicionista"
-      },
-      {
-        "guard": "pouco_interesse",
-        "race": "race_bestial",
-        "why": "o desejo é normal para eles"
-      }
-    ],
-    "opens": [
-      {
-        "min": 0,
-        "state": "inteira",
-        "state_m": "inteiro",
-        "meaning": "o temperamento aparece só em sinais, nunca em ato"
-      },
-      {
-        "min": 3,
-        "state": "abrindo",
-        "meaning": "com o PC, a sós, mostra; ainda não toma a iniciativa"
-      },
-      {
-        "min": 4,
-        "state": "à vontade",
-        "meaning": "às vezes toma a iniciativa"
-      },
-      {
-        "min": 5,
-        "state": "aberta",
-        "state_m": "aberto",
-        "meaning": "com o PC, o temperamento aparece inteiro; a guarda fica só com os outros"
-      }
-    ],
-    "opens_note": "pelo vínculo dela com o PC (bond_levels); o vínculo caiu, a guarda fecha de novo"
+    "rule": "O parente próximo de sangue do PC (profile.kin_of_pc em 'close'; prima e primo são os de 1º grau) não rola a escada nem as marcas do corpo (#npc_sheet), e conteúdo de desejo dele com o PC recusa CONTENT_KIN. Com o resto do mundo, nada muda (a rainha segue mulher do rei). Prima de 2º grau em diante e parente por casamento (far_examples) rolam como qualquer NPC. O autor libera um caso por meta.retcon com profile.kin_romance: true. O corpo de quem é parente continua na ficha e na primeira aparição, como de qualquer adulta: profile.body e o build vestido, sem as quatro perguntas do profile.chest (o BODY_MISSING não as cobra do parente próximo)"
   },
   "npc_interest": {
-    "source": "projeto (decisão do autor, 2026-11-08; recado nº 35 do Designer); régua: Monsterhearts, 'Turn Someone On' (a atração acontece com a personagem, e ela não a escolhe)",
-    "rule": "O 'à primeira vista' da NPC pelo PC, pelo dado do engine e sem o Mestre chamar: rola a NPC adulta, romance_eligible e de um sexo do profile.desire.attracted_to do PC (o filtro do pc_desire; PC sem desire não rola ninguém). A nova, no turn add que a cria; a que já existe, no turno em que está no scene.present com o PC, se o desejo por ele não se mostrou (nenhuma aresta com romance, nunca em content_participants). Rola de novo quando o vínculo com o PC passa do que tinha no último dado, até o quer, e a leitura nunca desce: o dado menor deixa a de antes (decisão do autor, 2026-11-11: «não descer sem motivo»; o 💞 diz o dado e o que ficou). Gravado no dice/log (kind interest) e em profile.pc_interest; valor do Mestre diferente do dado é recusado (INTEREST_ROLL_OVERRIDE). Quer: no turno do dado, agent_state.trajectory.procura diz o que ela procura nele e como, pela personalidade (TRAJECTORY_SHAPE); ela entra no ciclo de iniciativa e o procura_pc fica elegível sem o vínculo. Segura: trajectory.evita diz o que a segura (dever, lealdade, medo, timidez, outra pessoa, pelo estado). Quer e segura: o desejo aparece em cena, explícito (gesto, olhar, palavra, corpo), na medida da guarda; o 🫂 diz como, e a decisão que ele move leva --motive desejo (DESIRE_UNSHOWN: desire_unshown_after). Na ficha antiga, o interesse que sai é o que já existia e não se mostrou: revela-se daqui em diante, sem retcon. Interesse não é romance: a aresta romance é o que se diz ou mostra em cena, e o vínculo sobe só por cena (bond_rules). Desejo nunca é preço nem castigo; só adultos. A aversão nunca sai do dado, só da profile.stance",
-    "chance": [
-      {
-        "min": 0,
-        "likelihood": "quase_impossivel"
-      },
-      {
-        "min": 8,
-        "likelihood": "improvavel"
-      },
-      {
-        "min": 14,
-        "likelihood": "incerto"
-      },
-      {
-        "min": 18,
-        "likelihood": "provavel"
-      },
-      {
-        "min": 21,
-        "likelihood": "provavel",
-        "exceptional_fraction": 4
-      },
-      {
-        "min": 26,
-        "likelihood": "provavel",
-        "exceptional_fraction": 3
-      },
-      {
-        "min": 30,
-        "likelihood": "provavel",
-        "exceptional_fraction": 2
-      }
-    ],
-    "chance_note": "pelo CAR efetivo do PC; os min são os de attributes.json#scale_bands (abaixo de 8, sem faixa: quase_impossivel, decisão do Designer, 2026-11-08). A fração do 'age' no topo (4 e 3) é só desta regra e não muda o oráculo. Sandbox do Designer (design/pesquisa/interesse-npc.md, 100 mil rolagens por faixa): age 2%, 6%, 10%, 14%, 17%, 23%. A faixa 30 (fração 2, 35% de quer) é decisão do autor, 2026-11-11 (pop-up: o CAR 34 da don_asura valia o mesmo que 26); fica no 30 que ele escolheu, não no 31 da escala",
+    "source": "projeto (decisão do autor, 2026-11-08; recado nº 35 do Designer); régua: Monsterhearts, 'Turn Someone On' (a atração acontece com a personagem, e ela não a escolhe); leva 355, decisão do autor de 2026-12-27 (pop-up: 'Apagar e migrar as 4'): a cadeia velha (o 💗 do gosto pela raça, o 💞 pelo CAR, o 🌹 de temperamento, guarda e fetiche) saiu; o que fica lê o degrau da ficha nova (#npc_sheet.ladder)",
+    "rule": "o desejo da NPC pelo PC é o degrau dela (profile.with_pc.degrau, #npc_sheet.ladder), que só sobe: o 🫂 o mostra com o que ela pensa e o gesto do degrau (with_pc.por_degrau); a de quer ou quer_muito em cena com o PC ganha a linha 💗 'o desejo dela aparece nesta cena' e, ao chegar ao quer, a trajetória.procura no mesmo turno (INTEREST_NO_TRAJECTORY)",
     "obsession": {
-      "source": "decisão do autor, 2026-11-12 (pop-up, leva 148; don_asura T000065: «se os SIM excepcionais fossem mais obcecados»). Medido: no CAR 30+ o 'quer' sai em 35% (10 de 24 NPCs das mesas); na fatia comum, 7 de 10",
-      "rule": "o 'quer' cujo d100 cai no excepcional comum do oráculo (≤ chance/checks.json#oracle.exceptional_fraction) é obsessão; a fatia a mais do CAR alto fica 'quer'. Lido do dado, enquanto a ficha diz 'quer'",
+      "source": "decisão do autor, 2026-11-12 (pop-up, leva 148; don_asura T000065: «se os SIM excepcionais fossem mais obcecados»). Medido: no CAR 30+ o 'quer' sai em 35% (10 de 24 NPCs das mesas); na fatia comum, 7 de 10; leva 355, decisão do autor de 2026-12-27 (pop-up: 'Apagar e migrar as 4'): a cadeia velha (o 💗 do gosto pela raça, o 💞 pelo CAR, o 🌹 de temperamento, guarda e fetiche) saiu; o que fica lê o degrau da ficha nova (#npc_sheet.ladder) (as 7 obcecadas das mesas eram as 7 de quer_muito)",
+      "rule": "a obcecada é a do degrau quer_muito: o procura em toda iniciativa e o 🫂 diz que pensa nele a toda hora",
       "line": "obcecada: pensa nele a toda hora e o procura em toda iniciativa (o lance é sempre procura_pc); a fixação é nele inteiro, não num traço, e a entrega é maior: larga o que for por ele e faz o que ele pedir; o profile.fetish dela pode ser ele inteiro (leva 246)"
     },
-    "draws": {
-      "source": "decisão do autor, 2026-11-30 (pop-up, leva 246; DEV-20261130-SL-03 da klein_orleans: «a NPC pode gostar do PC, ter fetiche e obsessão por ele por motivos dele»)",
-      "rule": "profile.desire.draws do PC: 2–5 traços dele que atraem, nas palavras do jogador na sessão zero (estrangeiro, mais novo, a pele, o sotaque, o rank). No dado do 💞 que dá quer ou segura, fora a obcecada (fixada nele inteiro, #obsession), o engine sorteia 1dN um deles, grava no dice/log (draw) e o 💞 e o 🫂 o dizem: é o porquê dela, que o Mestre escreve no trajectory.procura pela personalidade dela (o que no traço a acende) e pode ancorar o profile.fetish. O traço sorteado fica nos dados seguintes. Sem draws, o porquê é do Mestre, pela ficha do PC. Desejo nunca é preço nem castigo; só adultos"
-    },
-    "reading": {
-      "SIM (excepcional)": "quer",
-      "SIM, mas": "segura",
-      "SIM": "nota",
-      "NÃO, mas": "nem_nota",
-      "NÃO": "nem_nota",
-      "NÃO (excepcional)": "nem_nota"
-    },
-    "meaning": {
-      "quer": "quer o PC: apaixonada ou quer a noite, e a personalidade decide qual e como; trajectory.procura no turno do dado",
-      "segura": "quer, e algo a segura: trajectory.evita diz o quê, pelo estado",
-      "nota": "nota o PC: colore a conversa, sem lance",
-      "nem_nota": "nem nota: o resto se conquista por cena, e o vínculo que sobe rola de novo (bond_rules)"
-    },
     "desire_unshown_after": 3,
-    "desire_unshown_by_guard": {
-      "nenhuma": 1
+    "desire_unshown_by_step": {
+      "quer_muito": 1
     },
-    "desire_unshown_by_guard_note": "decisão do autor, 2026-11-11 (pop-up, leva 136): pela guarda; a sem guarda avisa já na 1ª decisão em cena com o PC sem o desejo (na don_asura, a Mila: 10 de 11 decisões eram reação, «recebe», «obedece», «mostra a casa»); as outras guardas seguem no desire_unshown_after",
-    "desire_note": "decisão do autor, 2026-11-11 (pop-up, leva 133: 'o desejo realmente não aparece, está muito comportado'). Medido na dante, T000113 em diante: das 46 decisões das NPCs com temperamento desde 2026-11-08, 5 traziam o desejo (fetiche 0 de 12, exibicionista 0 de 3). Aviso, não recusa: a NPC que quer o PC (quer, segura) e decide em cena com ele desire_unshown_after vezes seguidas sem --motive desejo",
+    "desire_note": "decisão do autor, 2026-11-11 (pop-up, leva 133: 'o desejo realmente não aparece, está muito comportado'). Medido na dante, T000113 em diante: das 46 decisões das NPCs com temperamento desde 2026-11-08, 5 traziam o desejo (fetiche 0 de 12, exibicionista 0 de 3). Aviso, não recusa: a NPC que quer o PC (quer, quer_muito) e decide em cena com ele desire_unshown_after vezes seguidas sem --motive desejo; desde a leva 355, o quer_muito avisa já na 1ª (era a sem guarda)",
     "pc_terms": {
       "source": "decisão do autor, 2026-12-02 (pop-up, leva 269; achado DEV-20261202-SL-28, klein_orleans T000077–T000078: 'eu disse que não era relacionamento. Já está forçado isso'). O romance:false não serve de limite: na don_asura 14 NPCs têm romance:false e 💗 e seguem atrás do PC",
       "field": "relationships/<npc>.json edges[to=PC].pc_terms",
@@ -694,7 +490,7 @@
     "moves_if_wants_pc": {
       "procura_pc": 3
     },
-    "moves_if_wants_pc_note": "decisão do autor, 2026-11-11 (pop-up, leva 133): a NPC que quer o PC (profile.pc_interest quer) procura o PC com o peso do avanço do plano",
+    "moves_if_wants_pc_note": "decisão do autor, 2026-11-11 (pop-up, leva 133): a NPC que quer o PC (degrau quer ou quer_muito, #npc_sheet.ladder; leva 355) procura o PC com o peso do avanço do plano",
     "discovery_days": 30,
     "moves_note": "rpg_adaptation, decisão do autor (2026-10-22, pop-up): a iniciativa vencida fora de cena sorteia o lance, pelos pesos, só entre os que o estado do NPC sustenta, e o lance traz o motivo que o GM cita. avanco: o passo ativo do plano; sem plano, o objetivo ativo parado há mais tempo (o último turno em que uma decisão dele o citou em --motive; desempate: priority), e só sem objetivo a 1ª intenção, que é do momento (decisão do autor, 2026-10-26) (só o incerto no mundo, como a estrada, gente de fora ou o prazo, é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si, como a própria gente e a bolsa, é do papel NPC, sem dado: don_asura T000093, o Roland rolou INT para contar os próprios homens); contato: alguém ligado por relação ou facção (o engine nomeia quem agiu por último no mundo); descoberta: o evento mais importante dos últimos discovery_days sobre alguém ligado que ele não viu nem sabe; procura_pc: vínculo com o PC em cast_rotation.bond_at_least, ou npc_interest quer; dramatica: relação hostil ou vínculo negativo com outro NPC, ou com o PC pela reação da stance gravada (npc_stance) ou aresta dela cold/hostile; nada: sempre (a carta vazia do L4D). Sorteio fixo por NPC e data da iniciativa (md5). O lance sorteado que contraria o que o NPC quer (o escondido que tira 'contato') cede ao próximo que o estado sustenta, na ordem da lista, que a linha já traz; o GM diz por quê na decisão (decisão do autor, 2026-10-23; Dungeon World, 'think offscreen'). O engine nunca inventa motivo: Apocalypse World e Dungeon World limitam os lances da ameaça pelo impulso dela, e justificativa escrita depois sai plausível e falsa (Turpin et al., NeurIPS 2023). Iniciativa fora de cena sem motivo (--uses K, --motive objetivo/intenção/plano/evento/facção/ligado) é recusada (NPC_NO_MOTIVE: 50 de 61 no histórico da klein, 0 de 21 no da dante); sem vetor para a notícia chegar ao PC (rumor, testemunha além dele, alguém que fica sabendo, agendado), aviso NPC_NO_VECTOR (23 de 61 e 5 de 21), salvo o lance nada",
     "in_scene": "rpg_adaptation, recado nº 26 do Designer (2026-11-06; achado dante_silbern T000159: Gerard e Pernida fora de cena em 7 de 51 turnos, e o G3 deles, recomendar candidatos, nunca virava lance): a iniciativa vencida em cena traz o mesmo avanço de fora de cena (o objetivo parado há mais tempo), para o NPC agir pelo que quer e não só reagir ao PC. Com o 🏠 do initiative_ceiling, em combate ou onde a cena não comporta o objetivo, o avanço roda fora de cena quando a cena acabar (scene_cast.companion)",

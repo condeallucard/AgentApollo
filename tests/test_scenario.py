@@ -114,7 +114,7 @@ class CombatScenarioTest(SandboxCase):
 
 class AllChecksOn:
     """Revisão da leva 129 (P2): a SandboxCase desliga quatro travas por padrão; aqui todas ligadas, no fluxo real."""
-    strict_rolls = review_wants = review_bonds = roll_temperament = True
+    strict_rolls = review_wants = review_bonds = True
 
 
 class CombatAllChecksTest(AllChecksOn, CombatScenarioTest):
@@ -123,7 +123,7 @@ class CombatAllChecksTest(AllChecksOn, CombatScenarioTest):
 
 class BuilderAllChecksTest(AllChecksOn, SandboxCase):
     def turn(self, text, kind, pieces, rng=None):
-        """turn new → turn add → apply, como o Mestre faz; o rng fixa o dado do temperamento."""
+        """turn new → turn add → apply, como o Mestre faz; o rng fixa os dados."""
         with mock.patch.object(dice_mod, "default_rng", rng or scripted(1)):
             tid, _ = turns.new_turn(self.reopen(), text, kind)
             turns.add_pieces(self.reopen(), pieces)
@@ -133,13 +133,12 @@ class BuilderAllChecksTest(AllChecksOn, SandboxCase):
         c = self.reopen()
         pc = c.character(PC)
         pc["profile"].update(sex="m", desire={"attracted_to": ["f"], "taste": "ruivas"})
-        c.write_now(PCF, pc)  # o PC que deseja: a NPC nova rola o temperamento
+        c.write_now(PCF, pc)  # o PC que deseja
         # consulta: o dado sem a linha 🎲 e a decisão sem conferir o que o NPC quer são recusados no lote
         with mock.patch("engine.dice.default_rng", lambda sides: sides):  # o interesse do Bruno no dado máximo: nem nota (era 1 em 4)
             tid, _ = turns.new_turn(self.reopen(), "procuro com o Bruno o rastro do lobo", "social.talk")
         roll = checks.run_roll(self.reopen(), "1d20", turn=tid, rng=scripted(12), purpose="Bruno lembra?")
-        c, t = self.reopen(), self.reopen().load(f"turns/{tid}.json")  # o 💞/🌹 que o turn new rolou: o turn add os imprime
-        said = "Bruno coça a barba.\n" + "\n".join([roll["line"]] + turns.interest_lines(c, t) + turns.temperament_lines(c, t))
+        said = "Bruno coça a barba.\n" + roll["line"]
         dec = 'npc npc_bruno "conta do lobo na mata"'
         for pieces, code in ((["set narrative 'Bruno coça a barba.'"], "ROLLS_UNSHOWN"), ([dec], "NPC_WANTS_UNCHECKED")):
             with self.assertRaises(ValidationFailed) as ctx:
@@ -147,12 +146,12 @@ class BuilderAllChecksTest(AllChecksOn, SandboxCase):
             self.assertIn(code, ctx.exception.report.codes())
         turns.add_pieces(self.reopen(), [dec + " --checked", ["set", "narrative", said]])
         apply_turn(self.reopen(), tid)
-        # NPC nova pelo montador: o dado dá o temperamento e a guarda
+        # NPC nova pelo montador, na ficha velha: nada rola mais nela (leva 355: a cadeia velha saiu)
         gerda = character("npc_gerda", name="Gerda")
         gerda["profile"].update(body=BODY, chest=dict(CHEST))
         self.turn("", "creation.npc", [["op", "create", "npc_gerda", json.dumps(gerda)]], rng=(lambda it: lambda sides: 1 if sides == 3 else it(sides))(scripted(4, 70)))  # o 1d3 da quantidade dá 1 (leva 242)
         prof = self.reopen().character("npc_gerda")["profile"]
-        self.assertEqual((prof["temperament"], prof["guard"]), (["exibicionista"], "timida"))
+        self.assertNotIn("temperament", prof)
         # vínculo: cenas novas com Bruno até a revisão ser cobrada, e a revisão pelo montador
         for loc in ("loc_mata", "loc_fittoa", "loc_roa", "loc_ars", "loc_vila") * 2:
             tid = self.propose(scene={"location": loc, "present": [PC, "npc_bruno"]})

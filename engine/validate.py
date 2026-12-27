@@ -293,26 +293,10 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
         elif isinstance(desire, dict) and desire.get("taste_words") is not None and not (
                 isinstance(desire["taste_words"], list) and all(isinstance(w, str) and w.strip() for w in desire["taste_words"])):
             rep.error("SCHEMA", "profile.desire.taste_words é lista de palavras (rules/social.json#pc_desire)", where)
-        if isinstance(desire, dict) and (tb := desire.get("taste_words_by_band")) is not None:
-            bands = c.universe.rules("social")["pc_desire"]["bands"]
-            if not isinstance(tb, dict) or any(b not in bands or not isinstance(ws, list) or not all(isinstance(w, str) and w.strip()
-                                                                                                    for w in ws) for b, ws in tb.items()):
-                rep.error("SCHEMA", f"profile.desire.taste_words_by_band é {{faixa: [palavras]}}, faixa ∈ {list(bands)} "
-                                    f"(rules/social.json#pc_desire.taste_words_by_band)", where)
-        likes = desire.get("likes") if isinstance(desire, dict) else None
-        if likes is not None:  # leva 243: o que o PC gosta numa NPC (rules/social.json#npc_temperament.pc_likes)
-            temper = u.rules("social").get("npc_temperament") or {}
-            ok = isinstance(likes, dict) and set(likes) <= {"temperaments", "fetishes", "free"} and isinstance(likes.get("free", ""), str)
-            for key, table in (("temperaments", temper.get("temperaments") or {}), ("fetishes", temper.get("fetishes") or {})):
-                ok = ok and isinstance(likes.get(key, []), list) and all(v in table for v in likes.get(key, []))
-            if not ok:
-                rep.error("SCHEMA", f"profile.desire.likes é {{temperaments: [{', '.join(temper.get('temperaments') or {})}], "
-                                    f"fetishes: [{', '.join(temper.get('fetishes') or {})}], free: \"o que não está nas listas\"}} "
-                                    f"(rules/social.json#npc_temperament.pc_likes)", where)
         draws = desire.get("draws") if isinstance(desire, dict) else None
         if draws is not None and not (isinstance(draws, list) and all(isinstance(d, str) and d.strip() for d in draws)):
             rep.error("SCHEMA", "profile.desire.draws é lista dos traços do PC que atraem, nas palavras do jogador "
-                                "([\"estrangeiro\", \"mais novo\"]; rules/social.json#npc_interest.draws)", where)
+                                "([\"estrangeiro\", \"mais novo\"]; rules/social.json#pc_desire.draws)", where)
         if desire is None and (taste := _taste_words(c)):  # a ficha velha com o rótulo sozinho: o apply recusa só a que o lote toca
             from .portrait import bare_label
 
@@ -325,20 +309,6 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                                                                                      .get("chest") or {}).get("fields") or {})
                                       and all(isinstance(v, str) for v in chest.values())):
             rep.error("SCHEMA", "profile.chest é {shape, size, areolae, nipples: \"texto\"} (rules/narration.json#portrait.chest)", where)
-        temper = u.rules("social").get("npc_temperament") or {}  # recado nº 38 D
-        from .oracle import temper_list
-
-        if any(t not in (temper.get("temperaments") or {}) for t in temper_list(prof.get("temperament"))) or \
-                prof.get("guard") not in (None, *(temper.get("guards") or {})):
-            rep.error("SCHEMA", f"profile.temperament {prof.get('temperament')!r} / profile.guard {prof.get('guard')!r}: os ids de "
-                                f"rules/social.json#npc_temperament", where)
-        if temper and (prof.get("temperament") or prof.get("guard")) and ch.get("kind") == "npc":
-            from .oracle import temperament_applies  # achado dante_silbern T000241 (decisão do autor, 2026-11-09)
-            if not temperament_applies(c, ch) and ch.get("status") != "dead":  # a morta guarda a ficha (DON-20261119-02, T000254)
-                extra = [k for k in ("temperament", "guard", "guard_line", "fetish") if prof.get(k) is not None]
-                rep.warn("TEMPERAMENT_OFF_RULE", f"profile.{', profile.'.join(extra)} numa ficha fora do 🌹 (só a NPC adulta de um "
-                                                 f"sexo do profile.desire.attracted_to do PC rola): tire com op remove em cada "
-                                                 f"campo, sem retcon (rules/social.json#npc_temperament)", where)
         stance = prof.get("stance")  # recado nº 35 do Designer (policies/npc_conduct.md, Ficha de vários lados)
         if stance is not None and not (isinstance(stance, dict) and stance and set(stance) <= {"admira", "nao_suporta", "teme"}
                                        and all(isinstance(t, str) and t.strip() for t in stance.values())):
@@ -350,10 +320,6 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
         bands = [b["id"] for b in (u.rules("social").get("public_reach") or {}).get("bands") or []]
         if prof.get("public_band") is not None and prof["public_band"] not in bands:
             rep.error("SCHEMA", f"profile.public_band é uma de {bands} (rules/social.json#public_reach.npc_own_band)", where)
-        if prof.get("desire_only_pc") not in (None, True, False):
-            rep.error("SCHEMA", "profile.desire_only_pc é true ou false (rules/social.json#npc_temperament.only_pc)", where)
-        if prof.get("pc_interest") not in (None, *u.rules("social").get("npc_interest", {}).get("meaning", {})):
-            rep.error("SCHEMA", f"profile.pc_interest {prof['pc_interest']!r} não é leitura de rules/social.json#npc_interest", where)
         if prof.get("sheet") is not None and ch.get("kind") == "npc":  # a ficha nova da pessoa (rules/social.json#npc_sheet)
             from .npc_sheet import validate_sheet
 
