@@ -243,7 +243,7 @@ def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict
             spent[art] = spent.get(art, 0) + max(0, o["value"])
     from .grimoire import learned_art
 
-    daily = u.rules("progression")["training_clock"].get("daily") or {}
+    daily = R.training_daily(u, c.meta.get("config") or {}, after) or {}
     learning = _check_learning(c, rep, rel, turn, before, after) if daily.get("learn") else set()
     for t in (after.get("abilities") or {}).get("techniques", []) or []:  # técnica nova com origem no treino (ou no Grimório)
         if isinstance(t, dict) and t.get("name") not in old_tech and str(t.get("source") or "").startswith(("treino:", "grimorio:")):

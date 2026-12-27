@@ -969,7 +969,7 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
     medios = f", médios {new['medios']}" if "medios" in new else ""
     line = (f"{rolled}\n🏋️ {(ch.get('profile') or {}).get('name') or actor} treina {art} por {weeks} {span}(s) → progresso {new['progress']}, "
             f"marcos {new['marcos']} ({gained:+d}), pendentes {new['pendentes']}{medios}\n⚙️ {prov} (ficha {actor}; rules/progression.json#training_clock)")
-    daily = u.rules("progression")["training_clock"].get("daily")
+    daily = R.training_daily(u, c.meta.get("config") or {}, doc)
     if daily and new.get("medios") and art == "controle":
         order = list(u.rules("magic")["control"]["multipliers"])
         now = ((doc.get("stats") or {}).get("mana") or {}).get("control")

@@ -21,6 +21,7 @@ from .domain import check_seasons
 from .sm_rules import check_reward_overdue, check_rewards
 from .magic import check_casts
 from . import grimoire
+from . import rules as R
 from . import festival, genealogy
 from . import outside_powers as outside
 from .narration import _prose, free_line, soundtrack_line_warning, unseen_rolls
@@ -621,8 +622,6 @@ def _stamp_review(c: Campaign, turn: dict, day: int) -> None:
 def _sync_patron_name(c: Campaign, meta: dict, originals: dict) -> None:
     """O patrono que é dádiva leva o nome do traço dela quando ele evolui: o config.patron, o 🧠 e o recap ficavam com o nome
     velho (achado don_asura T000286–T000292: o Raphael como «Patrono: Grande Sábio»)."""
-    from . import rules as R
-
     patron = (meta.get("config") or {}).get("patron")
     rel = c.character_path(meta.get("player_character") or "")
     gift = R.patron_gift(c.character(meta.get("player_character") or ""), patron)
@@ -837,7 +836,11 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
             promotions.append(("espada", (ab_new.get("sword") or {}).get("rank"), (ab_old.get("sword") or {}).get("rank")))
             # /retcon aprovado corrige a ficha: 'retcon:<motivo>' dispensa o feito (como em DEATH_PERMANENT)
             by_retcon = intent_type.startswith("meta.retcon") and any(r.startswith("retcon:") for r in reasons)
+            daily = R.training_daily(u, c.meta.get("config") or {}, after) or {}
             for disc, rank, old in promotions:
+                if daily.get("medium_domain_max") and _rank_or_none(u, rank) is not None \
+                        and u.rank_index(rank) <= u.rank_index(daily["medium_domain_max"]) and f"treino_medio:{disc}" in reasons:
+                    continue  # o médio já sobe até ali (o dial que tira o teto do treino é a fonte: progression.json#daily.dial_ceiling)
                 new_i, old_i = _rank_or_none(u, rank), _rank_or_none(u, old)
                 if before is not None and new_i is not None and new_i >= santo and new_i > (old_i or 0) and not by_retcon \
                         and not outside.copy_reasons(reasons):  # a cópia pelo toque tem o teto dela (COPY_ABOVE)

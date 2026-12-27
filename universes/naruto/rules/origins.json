@@ -576,7 +576,7 @@
     ],
     "starting_power_labels": {
       "overpower": "acima de tudo que existe no mundo na data: toda disciplina SS e todo atributo na escala SS (26 ou mais, stats.ceiling com o porquê 'overpower da sessão zero')",
-      "forte_escala_rapido": "forte desde o começo e sobe rápido; o piso é do jogador e do Mestre na proposta",
+      "forte_escala_rapido": "forte desde o começo, sem piso, e o treino diário não tem teto até SS e atributo 30 (rules/progression.json#training_clock.daily.dial_ceiling)",
       "definido_na_criacao": "o jogador e o Mestre fixam o poder na proposta, sem piso",
       "canonico": "o poder que a origem e o posto dariam na obra"
     },

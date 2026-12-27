@@ -15,6 +15,13 @@ from .errors import EngineError
 from .universe import Universe
 
 
+def training_daily(u: Universe, cfg: dict, ch: dict) -> dict | None:
+    """O treino por dia do universo; o dial de poder do PC pode trocar o teto (training_clock.daily.dial_ceiling)."""
+    daily = u.rules("progression")["training_clock"].get("daily")
+    lift = ((daily or {}).get("dial_ceiling") or {}).get(cfg.get("starting_power")) if ch.get("kind") == "pc" else None
+    return {**daily, **lift} if daily and lift else daily
+
+
 def modifier(u: Universe, value: int) -> int:
     m = u.rules("attributes")["modifier"]
     return math.floor((int(value) - int(m["base"])) / int(m["divisor"]))

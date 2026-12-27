@@ -108,6 +108,14 @@
         "gatilho",
         "preco"
       ],
+      "dial_ceiling": {
+        "forte_escala_rapido": {
+          "minor_attribute_max": 30,
+          "medium_attribute_max": 30,
+          "medium_domain_max": "SS",
+          "source": "decisão do autor, 2026-12-27 (pop-up 'Treino sem teto'): o forte_escala_rapido começa sem piso, mas deve chegar ao SS; só o PC com esse dial sobe o atributo até 30 e o domínio até SS pelo treino diário, e o próprio dial é a fonte (sem marco nem fonte no médio); acima de 20 a ficha leva stats.ceiling {max: 30, why: 'dial forte_escala_rapido'} (attributes.json#ceiling); ~2–3 semanas de treino de um jōnin a SS"
+        }
+      },
       "learn": {
         "source": "NARUTO RPG rules/PROGRESSAO.md TM-27 (aprender técnica custa tempo + fonte: tutor, pergaminho ou demonstração lida; A+ é transmitida: sem fonte, não se aprende) com a decisão do autor de 2026-12-26 (N2b, pop-up: tabela X; 'A em 16 dias é metade de uma campanha. Tem que ser muito menos'; 'porque só aprende com tutor? Rank S o cara que solta isso já consegue fazer manipulação')",
         "rule": "engine train --jutsu <id|nome> --days N (--tutor <quem sabe> | --fonte pergaminho|demonstracao) [--clones K]: cada dia é um teste da arte (d20 + atributo + domínio contra a CD do treino); com tutor, vantagem; sem, desvantagem; os sucessos somam em training.<arte>.learning.<jutsu> até a tabela; aí o jutsu entra em abilities.techniques com canon_ref e source 'treino:<arte>'",

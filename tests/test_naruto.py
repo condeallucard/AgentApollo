@@ -419,6 +419,23 @@ class NarutoDailyTrainingTest(NarutoSheetCase):
         self.play(self.c, **self.spend("stats.attributes.CHAKRA", 1, "treino_medio:katon:tutor:o jōnin do clã", "medios"))
         self.assertEqual(Campaign.open("sonda").character("pc_shin")["stats"]["attributes"]["CHAKRA"], 16)
 
+    def test_the_fast_dial_trains_without_ceiling_up_to_ss(self):
+        """O autor, 2026-12-27: forte_escala_rapido 'sem piso, de propósito, mas deve chegar ao SS' (pop-up: treino sem teto)."""
+        meta = self.c.load_copy("campaign.json")
+        meta["config"]["starting_power"] = "forte_escala_rapido"
+        self.c.write_now("campaign.json", meta)
+        sheet = self.c.load_copy(self.PCF)
+        sheet["abilities"]["disciplines"]["katon"] = "S"
+        self.c.write_now(self.PCF, sheet)
+        res = self.train(20, 20)
+        self.assertIn("sobe um degrau até SS", res["line"])
+        self.c = Campaign.open("sonda")
+        self.play(self.c, **self.spend("stats.attributes.CHAKRA", 1, "treino:katon", "pendentes"))  # 14 → 15
+        self.play(Campaign.open("sonda"), **self.spend("stats.attributes.CHAKRA", 1, "treino:katon", "pendentes"))  # 16, sem fonte
+        self.play(Campaign.open("sonda"), **self.spend("abilities.disciplines.katon", "SS", "treino_medio:katon", "medios", "set"))
+        pc = Campaign.open("sonda").character("pc_shin")
+        self.assertEqual((pc["stats"]["attributes"]["CHAKRA"], pc["abilities"]["disciplines"]["katon"]), (16, "SS"))
+
 
 class KonohaEntryTest(SandboxCase):
     """Leva 329 (auditoria de raso para a campanha de Konoha, PC no lugar do Naruto): sem preset do Naruto, o engine new
