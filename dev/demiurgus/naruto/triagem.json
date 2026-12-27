@@ -3970,7 +3970,8 @@
           "depois": "o log da aresta (intimate_review, já existe) + 'o que mudou depois da primeira vez' como piso (a hinata.md da gojo)",
           "sozinha_sobe": "autor, 27/12, pop-up: sobe a escada pela reflexão do dia, sem cena com o PC, com a linha 'subiu porque'",
           "exemplo": "Magda refeita (ferida: a casa que a mandou embora): imagina ser escolhida às claras, de dia, na cama da casa dele, porta aberta, ninguém a mandando sair; quer: fica no quarto quando devia sair e diz que não vai embora; primeira vez: conduz no começo, depois quer ser segurada; trava: ser mandada embora de manhã; destrava: ele pedir que fique; sozinha: se toca à noite no quarto dos fundos pensando na voz dele",
-          "furo": "autor, 27/12: 'toda adulta pode ter isso, e tem muito NPC passageiro' (pendente: a ficha curta e a promoção)"
+          "furo": "resolvido com o autor, 27/12 (pop-up): duas fichas. A curta ao nascer (quem é em 1–2 linhas, voz, marcas e retrato, degrau da escada pelo dado, uma linha do que pensa do PC). Vira a inteira quando a escada chega em 'quer' ou mais, quando ela volta à cena em outro dia, ou quando ganha vínculo ou fio; o turn new avisa '🌱 promover', e a cena íntima com quem está na curta é recusada pelo apply até a ficha inteira, no mesmo turno (a cena espera a ficha, nunca é barrada). Medido: don 1 de 42 e dante 2 de 54 NPCs com ficha em até 3 turnos; quem só passa já fica em_volta, sem ficha (social.json#scene_cast)",
+          "oficio_do_desejo": "autor, 27/12: 'lembre que prostituição existe no mundo também, e também cortesãs, acompanhantes, concubinas' (pendente)"
         },
         "listas": "os dados de temperamento, guarda e fetiche saem; as listas viram repertório de ideias; profile.desire.likes do PC passa a ser só lido (o PC nota quem tem)"
       },
