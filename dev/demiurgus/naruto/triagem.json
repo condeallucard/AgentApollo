@@ -3980,7 +3980,6 @@
         "listas": "os dados de temperamento, guarda e fetiche saem; as listas viram repertório de ideias; profile.desire.likes do PC passa a ser só lido (o PC nota quem tem)"
       },
       "em_aberto": [
-        "marca de escala de cada canônica (o autor confirma; geração jovem pelo Shippuden com a idade avançada)",
         "migração das NPCs das mesas (don, dante, klein, giraud) para o formato novo",
         "plano das levas, nos dois repos (RPG e DEV), em worktree"
       ],
@@ -4036,10 +4035,120 @@
           "autor, 2026-12-27: o corpo da geração no ajuste de idade é o do Shippuden, com a idade avançada (DB3 + 2, nunca abaixo de 18), sempre descrito como corpo adulto; a fonte citada é o Shippuden; a marca de cada uma o autor confirma (pendente)"
         ],
         "gosto_da_obra": "tabela mostrada ao autor em 27/12: Tsunade quem carrega um sonho até o fim; Shizune quer casar, insegura; Kurenai o firme e confiável; Karui o forte que respeita; Mei homem bonito, casar, flerte; Konan quem carrega o sonho de paz; Temari o preguiçoso mais esperto que ela; Karin a qualidade do chakra (quente e claro), a camisa suada do Sasuke; Sakura o competente e frio, depois a determinação, lado safado escondido; Ino o bonito e frio, homens brigando por ela; Hinata gentileza e nunca desistir; Tenten não suporta fraco e indeciso; Anko e Samui: a obra não diz",
-        "corpo_adultas": "das adultas do cânone a marca vem da obra: Tsunade muito grande, Samui grande, Karui pequeno (a piada do Omoi), Kurenai grande (o ciúme da Shizune)",
         "ajuste_de_idade": {
           "quem": "abaixo de 18 no ano 0: Sakura, Ino, Hinata (DB3 16 → 18), Tenten (17 → 19), Temari (19 → 21), Karin (16 → 18), Kurotsuchi, Karui e Fū (sem DB3 com idade: 18)",
           "regra": "DB3 + 2, nunca abaixo de 18; o corpo é o do Shippuden com a idade avançada, descrito como adulto; o autor confirma a marca de cada uma"
+        },
+        "marcas": {
+          "decidido": "autor, 2026-12-27: 'confere as três na Narutopedia e grava'; escala pequeno/médio/grande/muito grande; corpo adulto na data da campanha",
+          "tsunade": {
+            "seio": "muito grande",
+            "quadril_bunda": "grande",
+            "cintura": "fina",
+            "fonte": "https://naruto.fandom.com/wiki/Tsunade (Appearance): na juventude adulta, seios notavelmente grandes e figura curvilínea; o Jiraiya os mede em 106 cm; quando adolescente era reta (a ficha nunca usa essa)"
+          },
+          "samui": {
+            "seio": "muito grande",
+            "quadril_bunda": "grande",
+            "cintura": "fina",
+            "fonte": "https://naruto.fandom.com/wiki/Samui (Appearance e Part II): figura curvilínea e busto farto; a dor nos ombros que o Omoi atribui aos seios grandes (o comentário é do Omoi, não do Killer B, como eu tinha dito)"
+          },
+          "karui": {
+            "seio": "pequeno",
+            "quadril_bunda": "médio",
+            "cintura": "fina",
+            "fonte": "https://naruto.fandom.com/wiki/Karui (Appearance): reta no Part II, a piada do Omoi; adulta, a obra dá figura mais feminina (a era seguinte; a ficha pode evoluir para lá)"
+          },
+          "mei": {
+            "seio": "grande",
+            "quadril_bunda": "grande",
+            "cintura": "fina",
+            "fonte": "leitura do desenho, aceita pelo autor (27/12, \"grava\")"
+          },
+          "kurenai": {
+            "seio": "grande",
+            "quadril_bunda": "médio",
+            "cintura": "fina",
+            "fonte": "leitura do desenho, aceita pelo autor (27/12, \"grava\")"
+          },
+          "anko": {
+            "seio": "grande",
+            "quadril_bunda": "grande",
+            "cintura": "média",
+            "fonte": "leitura do desenho, aceita pelo autor (27/12, \"grava\")"
+          },
+          "shizune": {
+            "seio": "médio",
+            "quadril_bunda": "médio",
+            "cintura": "média",
+            "fonte": "leitura do desenho, aceita pelo autor (27/12, \"grava\")"
+          },
+          "konan": {
+            "seio": "médio",
+            "quadril_bunda": "médio",
+            "cintura": "fina",
+            "fonte": "leitura do desenho, aceita pelo autor (27/12, \"grava\")"
+          },
+          "yugito": {
+            "seio": "médio",
+            "quadril_bunda": "médio",
+            "cintura": "fina",
+            "fonte": "leitura do desenho, aceita pelo autor (27/12, \"grava\")"
+          },
+          "mabui": {
+            "seio": "médio",
+            "quadril_bunda": "médio",
+            "cintura": "fina",
+            "fonte": "leitura do desenho, aceita pelo autor (27/12, \"grava\")"
+          },
+          "temari": {
+            "seio": "médio",
+            "quadril_bunda": "médio",
+            "cintura": "fina",
+            "fonte": "leitura do desenho, aceita pelo autor (27/12, \"grava\")"
+          },
+          "kurotsuchi": {
+            "seio": "médio",
+            "quadril_bunda": "médio",
+            "cintura": "fina",
+            "fonte": "leitura do desenho, aceita pelo autor (27/12, \"grava\")"
+          },
+          "fu": {
+            "seio": "médio",
+            "quadril_bunda": "médio",
+            "cintura": "fina",
+            "fonte": "leitura do desenho, aceita pelo autor (27/12, \"grava\")"
+          },
+          "hinata": {
+            "seio": "muito grande",
+            "quadril_bunda": "grande",
+            "cintura": "fina",
+            "fonte": "desenho do Shippuden com a idade avançada, aceito pelo autor (27/12, \"grava\")"
+          },
+          "ino": {
+            "seio": "grande",
+            "quadril_bunda": "médio",
+            "cintura": "fina",
+            "fonte": "desenho do Shippuden com a idade avançada, aceito pelo autor (27/12, \"grava\")"
+          },
+          "tenten": {
+            "seio": "médio",
+            "quadril_bunda": "médio",
+            "cintura": "fina",
+            "fonte": "desenho do Shippuden com a idade avançada, aceito pelo autor (27/12, \"grava\")"
+          },
+          "karin": {
+            "seio": "médio",
+            "quadril_bunda": "grande",
+            "cintura": "fina",
+            "fonte": "desenho do Shippuden com a idade avançada, aceito pelo autor (27/12, \"grava\")"
+          },
+          "sakura": {
+            "seio": "pequeno",
+            "quadril_bunda": "médio",
+            "cintura": "fina",
+            "fonte": "desenho do Shippuden com a idade avançada, aceito pelo autor (27/12, \"grava\")"
+          }
         }
       }
     }
