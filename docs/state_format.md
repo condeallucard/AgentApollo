@@ -353,7 +353,9 @@ Sem a chave nas regras do universo, estes campos são recusados no `validate`:
   o tipo ou `false`; 🔸 no `turn add`): sem ela a ficha nova recusa a marca (`SKIN_MARK_NO_DIE`), e verruga nunca
   (`SKIN_MARK_WART`). A canônica (`canon_ref`) leva só as marcas da obra, as do card (`pessoa.marcas_da_obra`), fora das
   2 marcas e do teto da família (0,15 da mesa); o card traz a voz (`pessoa`) e, na adulta, o corpo (`pessoa.corpo_adulto`),
-  que a ficha copia sem dado.
+  que a ficha copia sem dado. A ficha que veio da cadeia velha (`profile.migrated_from`, leva D) guarda o texto dela: o
+  degrau saiu do 🌹 velho (segura → curiosa, quer com obsessão → quer muito), o corpo do texto (o que ele não dizia, do dado),
+  a marca de pele já escrita vira o `skin_mark`, e a verruga já escrita fica.
 - **Pessoa** (`policies/npc_conduct.md`, "NPC de vínculo"): `profile.unique`
   (o detalhe que só ela tem, a marca com gatilho; aviso `PERSON_INCOMPLETE` com vínculo ≥ 2),
   `profile.topics` (2–3 assuntos concretos que ela puxa sozinha; aviso

@@ -254,6 +254,8 @@ class SkinMarkTest(SheetTest):
         self.assertNotIn("SKIN_MARK_NO_DIE", self.codes(spotted))
         self.assertNotIn("SKIN_MARK_NO_DIE", self.codes(self.sheet(body="pele clara sem sardas nem pintas, " + BODY)))
         self.assertIn("SKIN_MARK_WART", self.codes(self.sheet(marks=["verruga de 3 mm no queixo", "fala baixo"], skin_mark="sinal")))
+        self.assertNotIn("SKIN_MARK_WART", self.codes(self.sheet(marks=["verruga de 3 mm no queixo", "fala baixo"], skin_mark="sinal",
+                                                                  migrated_from={"leva": "P-11 D"})))  # o texto velho fica
         canon = self.sheet(marks=["pinta de 2 mm na testa"])
         canon["canon_ref"] = "char_qualquer"
         self.assertNotIn("SKIN_MARK_NO_DIE", self.codes(canon))

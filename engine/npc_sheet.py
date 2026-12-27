@@ -33,6 +33,8 @@ def _validate_skin(c: Campaign, ch: dict, rep, where: str) -> None:
         text = R.fold(" ; ".join(prof[field]) if isinstance(prof.get(field), list) else str(prof.get(field) or ""))
         for code, rx in (("SKIN_MARK_WART", rule.get("never")), ("SKIN_MARK_NO_DIE", rule.get("image"))):
             hit = next((m for m in re.finditer(rx, text) if not neg.search(text[:m.start()])), None) if rx else None
+            if hit and code == "SKIN_MARK_WART" and prof.get("migrated_from"):
+                continue  # a ficha que veio da cadeia velha guarda o texto dela (P-11 leva D): a verruga já escrita fica
             if hit and (code == "SKIN_MARK_WART" or not prof.get("skin_mark")):
                 rep.error(code, f"profile.{field} «{hit.group(0)}»: " + ("verruga não entra na ficha" if code == "SKIN_MARK_WART" else
                           f"a marca de pele da ficha nova sai do dado (profile.skin_mark: {prof.get('skin_mark')!r}); sem ele, as marcas "
