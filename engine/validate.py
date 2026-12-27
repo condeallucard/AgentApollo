@@ -163,6 +163,14 @@ def validate_campaign(c: Campaign) -> Report:
                 rep.error("PC_TOOK_THE_PLACE", f"{ch.get('id')} é {cid}, cujo lugar o PC ocupa nesta mesa (config.pc_no_lugar_de): "
                                                f"a figura não existe no mundo; o que ela faria na obra é do PC ou de quem a "
                                                f"história puser", f"entities/characters/{ch.get('id')}.json")
+    from .canon import table_age
+
+    for ch in chars.values():  # a idade avançada da mesa (config.canon_age) vale na ficha da canônica
+        if ch.get("canon_ref") and (age := table_age(u, meta.get("config"), ch["canon_ref"], c.clock.get("year"))) \
+                and (have := c.age_of(ch)) is not None and have < age:
+            rep.error("CANON_AGE", f"{ch.get('id')} ({ch['canon_ref']}) tem {have} anos na ficha; nesta mesa a canônica tem {age} "
+                                   f"(config.canon_age={meta['config'].get('canon_age')}): o profile.birth segue a idade da mesa",
+                      f"entities/characters/{ch.get('id')}.json")
     if meta["player_character"] not in chars:
         if int(meta.get("revision", 0)) == 0:
             rep.warn("NO_PC_YET", "sessão zero: o PC ainda não foi criado (skill rpg-start-campaign)", "campaign.json")

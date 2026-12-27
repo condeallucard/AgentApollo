@@ -37,13 +37,23 @@ def merge_rules(low: Any, high: Any) -> Any:
     return out
 
 
+def worlds_line(root: Path | None = None) -> str:
+    """Os mundos jogáveis (pasta com universe.json e ponto de entrada), com o nome e os presets: a sessão zero os oferece."""
+    out = []
+    for m in sorted((root or universes_dir()).glob("*/universe.json")):
+        data = load_json(m)
+        if data.get("presets"):
+            out.append(f"{m.parent.name} ({data.get('name') or m.parent.name}; pontos de entrada: {', '.join(data['presets'])})")
+    return "; ".join(out) or "nenhum"
+
+
 class Universe:
     def __init__(self, uid: str, root: Path | None = None):
         self.id = uid
         self.root = (root or universes_dir()) / uid
         manifest = self.root / "universe.json"
         if not manifest.exists():
-            raise EngineError("UNIVERSE_NOT_FOUND", f"universo não encontrado: {uid}")
+            raise EngineError("UNIVERSE_NOT_FOUND", f"universo não encontrado: {uid}; os mundos: {worlds_line(root)}")
         self.manifest = load_json(manifest)
         self._rules: dict[str, Any] = {}
         self._canon: dict[str, dict] | None = None

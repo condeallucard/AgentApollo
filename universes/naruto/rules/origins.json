@@ -584,6 +584,31 @@
       "off",
       "on"
     ],
+    "canon_age": [
+      "avancada",
+      "obra"
+    ],
+    "canon_age_labels": {
+      "avancada": "a geração jovem com a idade avançada: quem está abaixo de 18 na data vai à idade do DB3 + 2, nunca abaixo de 18, com o corpo adulto do Shippuden (o romance e o íntimo abrem, como em toda adulta)",
+      "obra": "a idade da obra na data do início: quem é menor fica menor, fora de romance, sensualidade e íntimo (policies/content.md)"
+    },
+    "canon_age_rule": {
+      "source": "o autor, 2026-12-27 (P-11: 'idade do DB3 + 2'; 'quem coloca é o Mestre, colocar uma idade prende a uma campanha'): a idade é da campanha, nunca do card",
+      "avancada": {
+        "under": 18,
+        "databook": "DB3",
+        "plus": 2,
+        "floor": 18
+      }
+    },
+    "canon_regime": [
+      "sincronizado",
+      "aberto"
+    ],
+    "canon_regime_labels": {
+      "sincronizado": "a história da obra anda pela fila do cânone (o Exame Chūnin, a invasão, a guerra chegam na data) até o PC desviar",
+      "aberto": "sem fila: os geradores do cânone viram relógios de facção, e o mundo segue o próprio rumo desde o início"
+    },
     "difficulty": [
       "narrativa",
       "alta"
@@ -627,7 +652,11 @@
       "9. pacote de bênçãos (#traits.origin_blessings): os tiers, o catálogo e a régua do jinchūriki MOSTRADOS",
       "10. deslocamento e dificuldade",
       "11. equipamento e patrimônio inicial: armas de clã, pergaminhos herdados, casa, ryō, contrato de invocação",
-      "12. registro adulto, confirmado, com os dois limites (policies/content.md)"
+      "12. idade das canônicas (#mundo_pleno_dials.canon_age): avançada (a geração jovem adulta, DB3 + 2, nunca abaixo de 18) × a da obra na data; recomendação: avançada",
+      "13. o PC no lugar de um canônico (config.pc_no_lugar_de: o id do card; a figura deixa de existir e o que ela faria na obra é do PC)",
+      "14. o cânone (#mundo_pleno_dials.canon_regime): sincronizado × aberto",
+      "15. o desejo do PC (profile.desire: attracted_to, taste, likes, draws; rules/social.json#pc_desire): a escada de cada NPC lê os traços dele",
+      "16. registro adulto, confirmado, com os dois limites (policies/content.md)"
     ],
     "menu_rule": "o menu visível é obrigatório nos dois modos: o Mestre EXIBE a escada inteira de cada item, uma linha por degrau, antes ou junto da proposta; entregar um build enxuto sem mostrar o que existia é a violação nº 1 da criação",
     "flow": [
@@ -653,7 +682,9 @@
       "o segredo do personagem (todo shinobi tem um)",
       "patrimônio e equipamento inicial",
       "o antecedente da vida anterior, se reencarnado",
-      "2–3 alternativas de 1 linha para cada escolha grande"
+      "2–3 alternativas de 1 linha para cada escolha grande",
+      "o desejo (profile.desire) e como luta (profile.combat_style), nas palavras do jogador",
+      "a descrição física concreta do PC"
     ],
     "golden_rule": "na proposta, o Mestre ERRA PARA CIMA: propor contido e esperar o jogador reclamar é o anti-padrão; em toda dúvida de poder na criação, a proposta sobe",
     "reopening": "nas 3 primeiras sessões qualquer item da criação se refaz sem custo narrativo e sem explicação no mundo; depois, por sessão zero nova a pedido do jogador, e o Mestre nunca nega"

@@ -34,7 +34,8 @@
     "language": "pt-BR",
     "offline_time": "none",
     "npc_initiative_every_turns": 3,
-    "canon_regime": "sincronizado"
+    "canon_regime": "sincronizado",
+    "canon_age": "avancada"
   },
   "seed": {
     "entities/factions/fac_akatsuki.json": {

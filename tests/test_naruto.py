@@ -934,3 +934,34 @@ class CanonPersonCardTest(SandboxCase):
             ch["profile"].update(sex="f", sheet="inteira")
             turns_mod._sheet_new(c, "entities/characters/npc_hinata.json", ch)
             self.assertEqual(ch["profile"].get("body_scale"), body, age)
+
+
+class CanonAgeDialTest(SandboxCase):
+    """Sessão zero (o autor, 2026-12-27: 'coloque a opção na sessão zero'): o dial config.canon_age leva a geração jovem à
+    idade da mesa, sem tocar no card; a ficha canônica mais nova recusa; a recusa do universo lista os mundos."""
+
+    with_campaign = False
+
+    def test_the_dial_ages_the_young_generation_in_the_table_and_never_in_the_card(self):
+        from support import character
+        from engine.canon import table_age
+        from engine.errors import EngineError
+        u = Universe("naruto")
+        self.assertEqual([table_age(u, {"canon_age": "avancada"}, i, 0) for i in ("char_hyuuga_hinata", "char_temari", "char_tsunade")],
+                         [18, 21, None])
+        self.assertIsNone(table_age(u, {"canon_age": "obra"}, "char_hyuuga_hinata", 0))
+        self.assertNotIn("idade_na_mesa", u.canon_get("char_hyuuga_hinata"))
+        new_campaign("idade", universe="naruto", preset="konoha_formacao_dos_times", pc="pc_x")
+        c = Campaign.open("idade")
+        self.assertEqual(c.meta["config"]["canon_age"], "avancada")
+        year = int(c.clock.get("year") or 0)
+        young = character("npc_hinata", canon_ref="char_hyuuga_hinata", location=None, birth=(year - 13, "primavera", 1))
+        c.write_now("entities/characters/npc_hinata.json", young)
+        self.assertIn("CANON_AGE", validate_campaign(Campaign.open("idade")).codes())
+        young["profile"]["birth"] = {"year": year - 19, "season": "primavera", "day": 1}
+        c.write_now("entities/characters/npc_hinata.json", young)
+        self.assertNotIn("CANON_AGE", validate_campaign(Campaign.open("idade")).codes())
+        with self.assertRaises(EngineError) as err:
+            Universe("nenhum")
+        for world in ("mushoku_tensei", "naruto", "solo_leveling"):
+            self.assertIn(world, err.exception.message)

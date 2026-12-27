@@ -123,6 +123,22 @@ def canon_mind(u: Universe, cid: str, year: int | None = None) -> str | None:
     return " · ".join(parts) or None
 
 
+def table_age(u: Universe, cfg: dict, cid: str, year: int | None) -> int | None:
+    """A idade da canônica nesta mesa pelo dial config.canon_age (rules/origins.json#mundo_pleno_dials.canon_age_rule): quem
+    está abaixo de ``under`` na data vai à idade do databook ``databook`` + ``plus``, nunca abaixo de ``floor``. None: a da
+    obra vale (sem o dial, adulta, ou sem idade conhecida). A idade é da campanha, nunca do card (o autor, 2026-12-27)."""
+    spec = ((u.rules("origins").get("mundo_pleno_dials") or {}).get("canon_age_rule") or {}).get((cfg or {}).get("canon_age"))
+    rec = u.canon_get(cid) or {}
+    known = [(int(e["from_year"]), int(e["idade"])) for e in rec.get("eras") or [] if str(e.get("idade", "")).isdigit()]
+    if not spec or not known or year is None:
+        return None
+    start, age = min(known)
+    if age - (start - year) >= int(spec["under"]):
+        return None
+    base = [int(e["idade"]) for e in rec["eras"] if e.get("databook") == spec.get("databook") and str(e.get("idade", "")).isdigit()]
+    return max(base[0] + int(spec.get("plus", 0)) if base else 0, int(spec["floor"]))
+
+
 def canon_body(u: Universe, cid: str) -> dict:
     """O corpo adulto do card (pessoa.corpo_adulto), em graus da escala do corpo; o jogo só o usa na ficha adulta."""
     return dict(((u.canon_get(cid) or {}).get("pessoa") or {}).get("corpo_adulto") or {})
