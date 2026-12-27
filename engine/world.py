@@ -9,6 +9,8 @@ e NPC), nunca do engine.
 
 from __future__ import annotations
 
+from .calendar import year_text
+
 import copy
 import math
 import functools
@@ -647,7 +649,7 @@ def domain_first_scene(c: Campaign, place: str | None) -> str | None:
         deals = []
         for t in d.get("tratados") or []:
             y, s, day = cal_mod.from_absolute(cal, int(t["dia"])) if isinstance(t.get("dia"), int) else (None, None, None)
-            when = f"K{y} {cal.get('season_labels', {}).get(s, s)} {day}" if y is not None else "sem data"
+            when = f"{year_text(cal, y)} {cal.get('season_labels', {}).get(s, s)} {day}" if y is not None else "sem data"
             deals.append(f"com {t.get('com')} ({when}): {t.get('termos')}")
         return (f"📎 Primeira cena em {d.get('nome') or rel} (domínio do PC). Pauta aberta: {'; '.join(d.get('problemas_abertos') or []) or '—'}. "
                 f"Tratados: {' | '.join(deals) or 'nenhum'}. A primeira cena serve à fundação; o que um tratado resolveu vale desde "
@@ -1290,6 +1292,35 @@ def _no_successor(c: Campaign, fid: str, fac: dict, where: str = "") -> str | No
             f"ou grava no relógio cheio successor com o porquê de ela parar")
 
 
+def canon_queue(c: Campaign) -> list[dict]:
+    """A fila do cânone (registros ``queue_event``, por ano e ordem) a partir do ponto de entrada da mesa: o preset diz em
+    ``canon_queue_from.id`` o primeiro evento que ainda não aconteceu; o que vem antes dele é passado e nunca se agenda.
+    Sem o campo, a fila inteira (leva 356: a Alvorada e a Véspera punham a Terceira Guerra na mesa do ano 0)."""
+    queue = sorted((r for r in c.universe.canon().values() if r.get("type") == "queue_event"),
+                   key=lambda r: (r.get("year", 0), r.get("order", 0)))
+    start = _queue_entry(c).get("id")
+    ids = [r["id"] for r in queue]
+    return queue[ids.index(start):] if start in ids else queue
+
+
+def _queue_entry(c: Campaign) -> dict:
+    preset = c.meta.get("preset")
+    if not preset:
+        return {}
+    try:
+        return c.universe.preset(preset).get("canon_queue_from") or {}
+    except Exception:  # preset apagado do universo: a fila inteira, como antes
+        return {}
+
+
+def _queue_interval(c: Campaign, r: dict) -> dict:
+    """O interval do evento; o primeiro do ponto de entrada conta do marco (o dia em que a mesa nasce), com os dias do preset."""
+    entry = _queue_entry(c)
+    if entry.get("id") == r.get("id"):
+        return {"from": "marco", "dias": entry.get("dias", 0), "nota": entry.get("nota") or "o ponto de entrada da mesa (preset)"}
+    return r.get("interval") or {}
+
+
 def canon_year(c: Campaign, day: int | None = None) -> float:
     """O ano do cânone na data. Por padrão é o ano do calendário; no universo com ``rules/world.json#canon_time.by: fila``
     (a mesa comprime o tempo da obra) é o da fila: o ano do evento da fila agendado, em reta de um agendado ao outro pelo dia,
@@ -1303,7 +1334,7 @@ def canon_year(c: Campaign, day: int | None = None) -> float:
                  for s in c.load("agent_state/world.json", {}).get("scheduled", []) or []
                  if s.get("canon_queue") in canon and isinstance(s.get("day"), int) and s.get("status") != "cancelled")
     if not pts:
-        return float(min((r.get("year", 0) for r in canon.values() if r.get("type") == "queue_event"), default=0))
+        return float(next((r.get("year", 0) for r in canon_queue(c)), 0))
     if day <= pts[0][0]:
         return pts[0][1]
     for (d0, y0), (d1, y1) in zip(pts, pts[1:]):
@@ -1668,7 +1699,7 @@ def skip_queue_rows(c: Campaign, start_abs: int, end_abs: int) -> list[dict]:
     if (c.meta.get("config") or {}).get("canon_regime", "sincronizado") != "sincronizado":
         return []
     canon = c.universe.canon()
-    queue = sorted((r for r in canon.values() if r.get("type") == "queue_event"), key=lambda r: (r.get("year", 0), r.get("order", 0)))
+    queue = canon_queue(c)
     rows = {x.get("canon_queue"): x for x in c.load("agent_state/world.json", {}).get("scheduled", []) or [] if x.get("canon_queue")}
     log = read_log(c.root).values()
     pc, took = c.meta.get("player_character"), pc_took(c)
@@ -1676,7 +1707,7 @@ def skip_queue_rows(c: Campaign, start_abs: int, end_abs: int) -> list[dict]:
     for r in queue:
         if r["id"] in rows:
             continue
-        iv = r.get("interval") or {}
+        iv = _queue_interval(c, r)
         prev = rows.get(iv.get("from")) or {}
         base = c.meta.get("start_day") if iv.get("from") == "marco" else prev.get("day")
         m = re.fullmatch(r"\s*(\d+)\s*(?:[–-]\s*(\d+))?\s*", str(iv.get("dias", "")))
@@ -1727,7 +1758,7 @@ def skip_stop(c: Campaign, start_abs: int, end_abs: int, new_rows: list[dict]) -
 def _queue_when(c: Campaign, ws: dict, r: dict) -> str:
     """O dia do evento da fila pelo interval do cânone ({from: <id da fila>|marco, dias: N | "a–b"}): do dia em que o anterior
     foi agendado, ou do marco (o dia em que a campanha nasceu, campaign.json#start_day). Sem interval legível, o World dá o dia."""
-    iv = r.get("interval") or {}
+    iv = _queue_interval(c, r)
     rows = {s.get("canon_queue"): s for s in ws.get("scheduled", []) or [] if s.get("canon_queue")}
     gone = [q for q in [iv.get("from"), *(r.get("requires") or [])] if (rows.get(q) or {}).get("status") == "cancelled"]
     if gone:  # o anterior caiu: a data e o próprio evento são decisão do World, com o porquê
@@ -1760,7 +1791,7 @@ def canon_queue_due(c: Campaign, day: int) -> list[str]:
     ainda não está na agenda (``scheduled[].canon_queue``) nem no relógio (``clocks[].generator``); quem agenda dá a data e o
     porquê, e chega como notícia, nunca como menu nem chamado. Sem os registros no universo (o MT), nada."""
     canon = c.universe.canon()
-    queue = sorted((r for r in canon.values() if r.get("type") == "queue_event"), key=lambda r: (r.get("year", 0), r.get("order", 0)))
+    queue = canon_queue(c)
     gens = [r for r in canon.values() if r.get("type") == "generator"]
     if not queue and not gens:
         return []
@@ -1770,7 +1801,7 @@ def canon_queue_due(c: Campaign, day: int) -> list[str]:
     out = []
     regime = (c.meta.get("config") or {}).get("canon_regime", "sincronizado")
     # o ano só barra o evento sem interval do anterior já agendado: com ele, a ordem e o intervalo dão o dia
-    nxt = [r for r in queue if r["id"] not in have and (r.get("year", 0) <= year or (r.get("interval") or {}).get("from") in have)]
+    nxt = [r for r in queue if r["id"] not in have and (r.get("year", 0) <= year or _queue_interval(c, r).get("from") in have)]
     if regime == "sincronizado" and nxt:
         r = nxt[0]
         out.append(f"📜 fila do cânone, ano {r.get('year')}: {r['name']} ({r['id']}) ainda não está na agenda: o World a agenda "

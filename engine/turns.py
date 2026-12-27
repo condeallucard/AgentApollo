@@ -7,6 +7,8 @@ estas funções; o agente sem Python segue o mesmo formato à mão
 
 from __future__ import annotations
 
+from .calendar import year_text
+
 import argparse
 import contextlib
 import math
@@ -520,7 +522,7 @@ def race_lines(c: Campaign, turn: dict) -> list[str]:
 
 def canon_look_lines(c: Campaign, turn: dict) -> list[str]:
     """O retrato do card da obra para cada ficha que o turno cria com canon_ref (DEV-20261203-SL-38): a ficha o copia."""
-    from .canon import canon_look, canon_mind, table_age
+    from .canon import canon_look, canon_mind, table_age, work_age
     from .world import canon_year
 
     cy = math.floor(canon_year(c))  # o ano da obra na mesa (rules/world.json#canon_time), não o do calendário
@@ -535,6 +537,9 @@ def canon_look_lines(c: Campaign, turn: dict) -> list[str]:
             if age := table_age(c.universe, c.meta.get("config"), v["canon_ref"], cy):
                 out.append(f"🎂 {who}: nesta mesa tem {age} anos (config.canon_age={c.meta['config']['canon_age']}: a idade da obra "
                            f"avançada, corpo adulto); o profile.birth segue, e o card fica como está")
+            elif (age := work_age(c.universe, v["canon_ref"], cy)) is not None and age < 18:
+                out.append(f"🎂 {who}: no ano {cy} tem {age} anos (a idade da obra na data): menor, fora de romance, sensualidade e "
+                           f"íntimo (policies/content.md); o profile.birth segue esta idade")
             if mind := canon_mind(c.universe, v["canon_ref"], cy):
                 out.append(f"🎭 {who}: a pessoa do card {v['canon_ref']}, que a ficha copia (profile; o quer e o reage ao PC no "
                            f"agent_state: goals e trajectory), porque o papel NPC só lê a ficha: {mind}")
@@ -1252,7 +1257,7 @@ def header_line(c: Campaign, turn: dict) -> str:
                 pass  # op que não se aplica: o dry run do lote já a recusa
     agenda = sorted((s for s in world.get("scheduled", []) or []
                      if s.get("agenda") and s.get("status") in ("pending", "due") and int(s.get("day", -1)) >= today), key=lambda s: int(s["day"]))[:4]
-    line = f"📍 {place} · 🕰️ Dia {clock['day']} da {season} de K{clock['year']}, {period}"
+    line = f"📍 {place} · 🕰️ Dia {clock['day']} da {season} de {year_text(c.universe.calendar(), clock['year'])}, {period}"
     return line + (" · 📅 " + " · ".join(f"{'📦 ' if s.get('order') else ''}{s.get('description')} ({_when(cal, today, s)})" for s in agenda) if agenda else "")
 
 

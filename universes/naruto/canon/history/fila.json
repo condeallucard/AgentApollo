@@ -6,6 +6,167 @@
   },
   "entries": [
     {
+      "id": "fila_p01_ponte_kannabi",
+      "type": "queue_event",
+      "name": "Ponte Kannabi",
+      "summary": "ano −13: o Time Minato destrói a ponte de suprimento de Iwa; Obito é esmagado, dá o Sharingan esquerdo ao Kakashi e é dado como morto, e Madara o resgata; no mesmo front, Minato aniquila sozinho mil shinobi de Iwa com o Hiraishin e Iwa emite ordem de fuga ao vê-lo",
+      "year": -13,
+      "order": -9,
+      "source": [
+        "N-CRON §ERA DAS TRÊS GUERRAS"
+      ],
+      "interval": {
+        "from": "marco",
+        "dias": "3–10",
+        "nota": "provisional: a missão sai logo depois da promoção do Kakashi a jōnin"
+      },
+      "provisional": true,
+      "protagonist": "char_uchiha_obito"
+    },
+    {
+      "id": "fila_p02_rin_morre",
+      "type": "queue_event",
+      "name": "Rin morre no Chidori de Kakashi",
+      "summary": "ano −13: Kiri sequestra Rin e sela nela o Três Caudas para soltá-la em Konoha; ela se joga no Chidori de Kakashi para não destruir a vila; Obito assiste e desiste do mundo",
+      "year": -13,
+      "order": -8,
+      "source": [
+        "N-CRON §ERA DAS TRÊS GUERRAS"
+      ],
+      "interval": {
+        "from": "fila_p01_ponte_kannabi",
+        "dias": "15–30",
+        "nota": "provisional: meses na obra, comprimidos por a régua do rules/world.json#canon_time (2,5 anos da obra = 45–75 dias de mesa, ~18–30 dias por ano)"
+      },
+      "provisional": true,
+      "protagonist": "char_nohara_rin"
+    },
+    {
+      "id": "fila_p03_minato_quarto_hokage",
+      "type": "queue_event",
+      "name": "Minato, o Quarto Hokage; a guerra acaba",
+      "summary": "ano −13: Minato Namikaze é nomeado Quarto Hokage e a Terceira Guerra acaba; Hiruzen volta à aposentadoria e Orochimaru, preterido, guarda a mágoa",
+      "year": -13,
+      "order": -7,
+      "source": [
+        "N-CRON §ERA DAS TRÊS GUERRAS"
+      ],
+      "interval": {
+        "from": "fila_p02_rin_morre",
+        "dias": "10–20",
+        "nota": "provisional: a régua do rules/world.json#canon_time (2,5 anos da obra = 45–75 dias de mesa, ~18–30 dias por ano)"
+      },
+      "provisional": true,
+      "protagonist": "char_namikaze_minato"
+    },
+    {
+      "id": "fila_p04_orochimaru_deserta",
+      "type": "queue_event",
+      "name": "Orochimaru é flagrado e deserta",
+      "summary": "ano −12: Orochimaru é flagrado em experimentos humanos; Hiruzen não consegue matá-lo e ele deserta (Danzō o protegeu, e a dívida volta)",
+      "year": -12,
+      "order": -6,
+      "source": [
+        "N-CRON §A DÉCADA QUE DEFINE TUDO"
+      ],
+      "interval": {
+        "from": "fila_p03_minato_quarto_hokage",
+        "dias": "10–20",
+        "nota": "provisional: a fonte diz ano −13/−12; a régua do rules/world.json#canon_time (2,5 anos da obra = 45–75 dias de mesa, ~18–30 dias por ano)"
+      },
+      "provisional": true,
+      "protagonist": "char_orochimaru"
+    },
+    {
+      "id": "fila_p05_ataque_da_kyuubi",
+      "type": "queue_event",
+      "name": "O ataque da Kyuubi",
+      "summary": "ano −12, 10 de outubro: Kushina dá à luz Naruto e o parto enfraquece o selo; o mascarado invade a barreira, toma o recém-nascido, extrai Kurama e o solta na vila; centenas morrem; Minato sela metade de Kurama em si e a outra em Naruto, e ele e Kushina morrem; Hiruzen reassume; o conselho passa a vigiar o clã Uchiha",
+      "year": -12,
+      "order": -5,
+      "source": [
+        "N-CRON §A DÉCADA QUE DEFINE TUDO"
+      ],
+      "interval": {
+        "from": "fila_p04_orochimaru_deserta",
+        "dias": "15–30",
+        "nota": "provisional; a obra: 10 de outubro do ano −12"
+      },
+      "provisional": true,
+      "protagonist": "char_namikaze_minato"
+    },
+    {
+      "id": "fila_p06_incidente_hyuga",
+      "type": "queue_event",
+      "name": "O incidente Hyūga",
+      "summary": "ano −9: Kumogakure assina a paz com Konoha e na mesma noite tenta raptar Hinata (3 anos) pelo Byakugan; Hiashi mata o embaixador; Kumo exige o corpo e Hizashi morre no lugar do irmão",
+      "year": -9,
+      "order": -4,
+      "source": [
+        "N-CRON §A DÉCADA QUE DEFINE TUDO"
+      ],
+      "interval": {
+        "from": "fila_p05_ataque_da_kyuubi",
+        "dias": "54–90",
+        "nota": "provisional: 3 anos da obra por a régua do rules/world.json#canon_time (2,5 anos da obra = 45–75 dias de mesa, ~18–30 dias por ano)"
+      },
+      "provisional": true,
+      "protagonist": "char_hyuuga_hizashi"
+    },
+    {
+      "id": "fila_p07_shisui_e_o_golpe",
+      "type": "queue_event",
+      "name": "Shisui morre; o golpe Uchiha amadurece",
+      "summary": "ano −5: o clã Uchiha de Fugaku marca o golpe; Shisui tenta dissolvê-lo com o Kotoamatsukami, Danzō rouba um olho dele, Shisui entrega o outro a Itachi e se joga no rio",
+      "year": -5,
+      "order": -3,
+      "source": [
+        "N-CRON §A DÉCADA QUE DEFINE TUDO"
+      ],
+      "interval": {
+        "from": "fila_p06_incidente_hyuga",
+        "dias": "72–120",
+        "nota": "provisional: 4 anos da obra por a régua do rules/world.json#canon_time (2,5 anos da obra = 45–75 dias de mesa, ~18–30 dias por ano)"
+      },
+      "provisional": true,
+      "protagonist": "char_uchiha_itachi"
+    },
+    {
+      "id": "fila_p08_massacre_uchiha",
+      "type": "queue_event",
+      "name": "O massacre Uchiha",
+      "summary": "ano −5: diante da escolha de Danzō, Itachi (13) mata o clã numa noite, poupa Sasuke (7) e o marca com o Tsukuyomi; deserta como rank S e entra na Akatsuki como espião; Hiruzen encobre; a Polícia Uchiha acaba",
+      "year": -5,
+      "order": -2,
+      "source": [
+        "N-CRON §A DÉCADA QUE DEFINE TUDO"
+      ],
+      "interval": {
+        "from": "fila_p07_shisui_e_o_golpe",
+        "dias": "1–7",
+        "nota": "provisional: na obra, dias depois da morte do Shisui"
+      },
+      "provisional": true,
+      "protagonist": "char_uchiha_itachi"
+    },
+    {
+      "id": "fila_p09_a_akatsuki_se_arma",
+      "type": "queue_event",
+      "name": "A Akatsuki se arma; Orochimaru funda Otogakure",
+      "summary": "anos −4 a −1: Pain e o 'Madara' de máscara viram a Akatsuki em caçada de Bestas; Orochimaru deixa a organização e funda Otogakure no País do Som",
+      "year": -3,
+      "order": -1,
+      "source": [
+        "N-CRON §A DÉCADA QUE DEFINE TUDO"
+      ],
+      "interval": {
+        "from": "fila_p08_massacre_uchiha",
+        "dias": "36–60",
+        "nota": "provisional: 2 anos da obra por a régua do rules/world.json#canon_time (2,5 anos da obra = 45–75 dias de mesa, ~18–30 dias por ano)"
+      },
+      "provisional": true
+    },
+    {
       "id": "fila_01_formacao_dos_times_de_genin",
       "type": "queue_event",
       "name": "Formação dos times de genin",
@@ -16,9 +177,9 @@
         "N-CRON §PARTE I — ANO 0"
       ],
       "interval": {
-        "from": "marco",
-        "dias": 0,
-        "nota": "o preset nasce no dia da designação; o teste dos guizos é no dia seguinte (fandom: Kakashi Hatake!!)"
+        "from": "fila_p09_a_akatsuki_se_arma",
+        "dias": "54–90",
+        "nota": "provisional: os anos −3 a 0 por a régua do rules/world.json#canon_time (2,5 anos da obra = 45–75 dias de mesa, ~18–30 dias por ano); no ponto de entrada Cânone o preset conta do marco (canon_queue_from)"
       },
       "provisional": true,
       "protagonist": "char_uzumaki_naruto",

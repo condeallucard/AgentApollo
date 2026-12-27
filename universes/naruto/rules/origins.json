@@ -569,19 +569,47 @@
       "heritage": "Personagem adaptado (#existing_character_paths)"
     },
     "starting_power": [
+      "overpower",
+      "forte_escala_rapido",
+      "definido_na_criacao",
+      "canonico"
+    ],
+    "starting_power_labels": {
+      "overpower": "acima de tudo que existe no mundo na data: toda disciplina SS e todo atributo na escala SS (26 ou mais, stats.ceiling com o porquê 'overpower da sessão zero')",
+      "forte_escala_rapido": "forte desde o começo e sobe rápido; o piso é do jogador e do Mestre na proposta",
+      "definido_na_criacao": "o jogador e o Mestre fixam o poder na proposta, sem piso",
+      "canonico": "o poder que a origem e o posto dariam na obra"
+    },
+    "starting_power_floor": {
+      "source": "Naruto-01 (o autor, 2026-12-27: 'poder inicial tem nada a ver com o Rank'; 'overpower é isso, disciplinas e atributos SS'); o formato do MT (mundo_pleno_dials.starting_power_floor); SS do atributo = a faixa 26–30 de rules/attributes.json#scale_bands (Ōtsutsuki, Bijū)",
+      "note": "piso da proposta, nunca teto (a proposta erra para cima). top_rank = o maior rank da ficha; every_rank = o mínimo de cada disciplina; attr_base = o mínimo de todo atributo, acima do teto humano pelo stats.ceiling {max, why: 'overpower da sessão zero'} (rules/attributes.json#ceiling). POWER_BELOW_DIAL avisa a ficha abaixo. Só o overpower tem piso decidido",
+      "overpower": {
+        "top_rank": "SS",
+        "every_rank": "SS",
+        "attr_base": 26
+      }
+    },
+    "starting_post": [
       "academia",
       "genin",
       "chunin",
+      "tokubetsu_jonin",
       "jonin",
-      "lenda"
+      "anbu",
+      "kage",
+      "sem_vila"
     ],
-    "starting_power_labels": {
-      "academia": "começa criança, do zero absoluto",
-      "genin": "recém-formado, com um diferencial",
-      "chunin": "chūnin ou tokubetsu jōnin: competente, já viu sangue",
-      "jonin": "elite: assinatura própria, reputação regional",
-      "lenda": "Kage-tier ou missing-nin rank S: a entrada no Livro Bingo já existe; a campanha começa no topo"
+    "starting_post_labels": {
+      "academia": "estudante da Academia",
+      "genin": "recém-formado, num time de três com jōnin-sensei",
+      "chunin": "chūnin: lidera esquadra, já viu sangue",
+      "tokubetsu_jonin": "jōnin especial de uma arte",
+      "jonin": "jōnin: lidera time e missão A",
+      "anbu": "a força secreta do Kage, de máscara",
+      "kage": "o Kage da vila (o canônico do posto deixa a cadeira: config.pc_no_lugar_de)",
+      "sem_vila": "missing-nin ou nunca teve vila: o Livro Bingo, o mercenário, o andarilho"
     },
+    "starting_post_rule": "o posto é o título na vila, nunca a força (CAN-29; Naruto-01): qualquer poder com qualquer posto; o posto dá a mesa de missões, o soldo e quem manda no PC",
     "lineage": [
       "off",
       "cla_menor",
@@ -620,7 +648,7 @@
       "obra": "a idade da obra na data do início: quem é menor fica menor, fora de romance, sensualidade e íntimo (policies/content.md)"
     },
     "canon_age_rule": {
-      "source": "o autor, 2026-12-27 (P-11: 'idade do DB3 + 2'; 'quem coloca é o Mestre, colocar uma idade prende a uma campanha'): a idade é da campanha, nunca do card",
+      "source": "dial da sessão zero, sem padrão (o autor, 2026-12-27: 'isso é uma coisa para EU ESCOLHER na sessão zero ... se for menor de 18 simplesmente não tem intimidade'); o DB3 + 2 é a escolha do autor para a mesa dele, nunca regra do universo",
       "avancada": {
         "under": 18,
         "databook": "DB3",
@@ -669,7 +697,8 @@
     },
     "visible_menu": [
       "1. ponto de entrada: os presets do universo (universe.json#presets), com o que cada um abre e fecha",
-      "2. poder inicial (#mundo_pleno_dials.starting_power): academia → genin → chūnin → jōnin → lenda, o que cada um significa em jogo",
+      "2. poder inicial (#mundo_pleno_dials.starting_power): overpower → forte_escala_rapido → definido_na_criacao → canonico, com o piso de cada (#starting_power_floor); não é o posto",
+      "2b. posto inicial (#mundo_pleno_dials.starting_post): academia, genin, chūnin, tokubetsu jōnin, jōnin, ANBU, Kage, sem vila; título, nunca força (#starting_post_rule)",
       "3. origem (#mundo_pleno_dials.origin): nativo de clã, sem clã, reencarnado, adaptado (os três caminhos: #existing_character_paths)",
       "4. linhagem (#mundo_pleno_dials.lineage): a escada inteira, sempre exibida, com o que cada degrau dá E cobra",
       "5. hiden de clã (#clan): conhecimento de família ou hiden próprio inventado; é saber, não sangue: roubável, extorquível, perdível",
@@ -679,7 +708,7 @@
       "9. pacote de bênçãos (#traits.origin_blessings): os tiers, o catálogo e a régua do jinchūriki MOSTRADOS",
       "10. deslocamento e dificuldade",
       "11. equipamento e patrimônio inicial: armas de clã, pergaminhos herdados, casa, ryō, contrato de invocação",
-      "12. idade das canônicas (#mundo_pleno_dials.canon_age): avançada (a geração jovem adulta, DB3 + 2, nunca abaixo de 18) × a da obra na data; recomendação: avançada",
+      "12. idade das canônicas (#mundo_pleno_dials.canon_age): da obra na data × avançada (a geração jovem adulta, DB3 + 2, nunca abaixo de 18); pergunta sempre, sem recomendação: o jogador escolhe; na da obra, quem é menor de 18 na data fica fora de romance, sensualidade e íntimo",
       "13. o PC no lugar de um canônico (config.pc_no_lugar_de: o id do card; a figura deixa de existir e o que ela faria na obra é do PC)",
       "14. o cânone (#mundo_pleno_dials.canon_regime): sincronizado × aberto",
       "15. o desejo do PC (profile.desire: attracted_to, taste, likes, draws; rules/social.json#pc_desire): a escada de cada NPC lê os traços dele",

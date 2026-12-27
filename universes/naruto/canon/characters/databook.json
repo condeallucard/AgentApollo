@@ -2066,7 +2066,9 @@
       "source": [
         "DB1"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "born_year": -41,
+      "born_year_source": "obra (a idade canônica; leva 356): gêmeo do Hiashi (o card do Hiashi: 28 no ano −13)"
     },
     {
       "id": "char_hyuuga_hoheto",
@@ -3220,7 +3222,9 @@
           "unhas laranja, flor de papel no coque"
         ],
         "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Konan (pesquisa da P-11, 2026-12-27); corpo: leitura do desenho, aceita pelo autor (27/12, \"grava\") ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
-      }
+      },
+      "born_year": -32,
+      "born_year_source": "obra (a idade canônica; leva 356): da idade do Nagato e do Yahiko, os três órfãos de Ame"
     },
     {
       "id": "char_kosuke",
@@ -3713,7 +3717,9 @@
         "reage_ao_pc": "com CONVERSA antes de violência. Nagato quer ser entendido. É o único vilão do cânone convertido por argumento.",
         "source": "N-NPC §AKATSUKI",
         "confidence": "project"
-      }
+      },
+      "born_year": -32,
+      "born_year_source": "obra (a idade canônica; leva 356): 35 anos ao morrer no assalto de Pain (ano 3)"
     },
     {
       "id": "char_namiashi_raidou",
@@ -3772,7 +3778,9 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "born_year": -36,
+      "born_year_source": "obra (a idade canônica; leva 356): morre aos 24 na noite da Kyuubi (ano −12)"
     },
     {
       "id": "char_nara_shikaku",
@@ -4064,7 +4072,9 @@
       "source": [
         "DB2"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "born_year": -26,
+      "born_year_source": "obra (a idade canônica; leva 356): colega de time do Kakashi e do Obito, da mesma turma"
     },
     {
       "id": "char_ootsutsuki_hamura",
@@ -5872,7 +5882,9 @@
         "quer": "um mundo de sonho onde Rin não morreu.",
         "source": "N-NPC §AKATSUKI",
         "confidence": "project"
-      }
+      },
+      "born_year": -26,
+      "born_year_source": "obra (a idade canônica; leva 356): mesma idade do Kakashi (13 na Ponte Kannabi, ano −13); o databook dá 13, a idade da 'morte'"
     },
     {
       "id": "char_uchiha_sasuke",
@@ -6132,7 +6144,9 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "born_year": -36,
+      "born_year_source": "obra (a idade canônica; leva 356): morre aos 24 na noite da Kyuubi (ano −12)"
     },
     {
       "id": "char_uzumaki_naruto",
@@ -6254,7 +6268,9 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "born_year": -32,
+      "born_year_source": "obra (a idade canônica; leva 356): da idade do Nagato e da Konan"
     },
     {
       "id": "char_yakushi_kabuto",

@@ -16,7 +16,6 @@
   "default_config": {
     "origin": "native",
     "background": null,
-    "starting_power": "genin",
     "travel": "canonico",
     "patron": null,
     "supreme_gifts": [],
@@ -34,8 +33,7 @@
     "language": "pt-BR",
     "offline_time": "none",
     "npc_initiative_every_turns": 3,
-    "canon_regime": "sincronizado",
-    "canon_age": "avancada"
+    "canon_regime": "sincronizado"
   },
   "seed": {
     "entities/factions/fac_akatsuki.json": {
@@ -649,6 +647,70 @@
       "state": "a cidade civil e rica do Daimyō, sem shinobi visíveis",
       "changes": [],
       "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "entities/factions/fac_iwagakure.json": {
+      "id": "fac_iwagakure",
+      "canon_ref": "place_pais_da_terra_iwagakure",
+      "name": "Iwagakure (o Terceiro Tsuchikage)",
+      "kind": "vila_oculta",
+      "sovereignty": {
+        "kind": "vassala",
+        "of": "loc_pais_da_terra",
+        "note": "a vila serve o Daimyo da Terra; quem decide é Ōnoki"
+      },
+      "agenda": "Ficar forte sem guerra aberta e vender serviço a quem pagar, a Akatsuki inclusive",
+      "resources": [
+        "Ōnoki, o Terceiro Tsuchikage, e o Jinton",
+        "as divisões de explosão e de terra",
+        "o Quatro e o Cinco Caudas (Rōshi, Han)"
+      ],
+      "members": [],
+      "base": "loc_iwagakure",
+      "clocks": [
+        {
+          "id": "clk_contratos",
+          "name": "Os contratos da Pedra",
+          "segments": 6,
+          "filled": 0,
+          "cadence_days": 20,
+          "next_tick_day": 29,
+          "on_complete": "Iwa aceita um serviço sujo de quem paga; a Folha fica sabendo tarde",
+          "source": "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN); os relógios e as cadências são do preset (rpg_adaptation, provisional, no molde da leva 329)"
+        }
+      ],
+      "jurisdiction": {
+        "lei_em": [
+          "loc_iwagakure",
+          "loc_pais_da_terra"
+        ],
+        "meios_fora": "missões, tratados e a guerra quando o tratado não basta"
+      },
+      "government": {
+        "kage": "char_oonoki",
+        "source": "NARUTO RPG world/lore-organizacoes.md e lore-npcs.md (OS OUTROS KAGE)"
+      }
+    },
+    "world/locations/loc_pais_da_terra.json": {
+      "id": "loc_pais_da_terra",
+      "name": "País da Terra",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "Montanhas rochosas e vales de pedra ao norte e a oeste; o Daimyo da Terra é o mais pobre das cinco grandes, e a vila sustenta o país",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN)",
+      "canon_ref": "place_pais_da_terra_iwagakure"
+    },
+    "world/locations/loc_iwagakure.json": {
+      "id": "loc_iwagakure",
+      "name": "Iwagakure",
+      "kind": "vila_oculta",
+      "parent": "loc_pais_da_terra",
+      "fauna_band": null,
+      "state": "A Vila Oculta da Pedra, talhada nos picos; Ōnoki, o Terceiro Tsuchikage, governa desde antes da Segunda Guerra",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN)",
+      "canon_ref": "place_pais_da_terra_iwagakure"
     }
   },
   "append": {
@@ -704,6 +766,16 @@
           "face": "Orochimaru",
           "wound": "Hiruzen não o fez Hokage e o expulsou da Folha; o corpo envelhece e ele quer não morrer",
           "source": "o relógio, a agenda e os recursos da facção do preset (NARUTO RPG world/lore-cronologia.md, RELÓGIOS QUE CORREM SOZINHOS; lore-organizacoes.md)"
+        },
+        {
+          "id": "fac_iwagakure",
+          "name": "Iwagakure",
+          "scale": "reino",
+          "relation_to_pc": "neutral",
+          "agenda": "Ficar forte sem guerra aberta e vender serviço a quem pagar, a Akatsuki inclusive",
+          "face": "Ōnoki, o Terceiro Tsuchikage",
+          "wound": "a guerra perdida para o Relâmpago Amarelo de Konoha",
+          "source": "NARUTO RPG world/lore-organizacoes.md e lore-npcs.md (OS OUTROS KAGE)"
         }
       ]
     },
@@ -790,5 +862,10 @@
         }
       ]
     }
+  },
+  "canon_queue_from": {
+    "id": "fila_01_formacao_dos_times_de_genin",
+    "dias": 0,
+    "nota": "o preset nasce no dia da designação; o teste dos guizos é no dia seguinte (fandom: Kakashi Hatake!!)"
   }
 }

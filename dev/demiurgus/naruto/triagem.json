@@ -2892,7 +2892,8 @@
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
       },
       "feito": "leva C: canon/history/entry_points.json; AgentApollo 6054c4e2; AgentApollo-Dev 22790bf",
-      "leva_331": "leva 331 (N2a): o construtor cortava o lore em 500/700 caracteres (30 registros); restaurado da fonte, sem cortar"
+      "leva_331": "leva 331 (N2a): o construtor cortava o lore em 500/700 caracteres (30 registros); restaurado da fonte, sem cortar",
+      "leva_356": "leva 356: a 'feita' era a tabela colada num registro e um preset só; refeita com um registro por era, os cinco presets que faltavam, a fila antes do ano 0 e canon_queue_from; o teste agora abre cada era pelo engine new"
     },
     {
       "id": "T-112",

@@ -842,7 +842,10 @@ def check_levels(c: Campaign, ch: dict, rep: Report, where: str) -> None:
         own = str(((ch.get("troop") if isinstance(ch.get("troop"), dict) else None) or
                    (ch.get("shadow") if isinstance(ch.get("shadow"), dict) else None) or {}).get("owner") or "")
         extension = bool(levels and own.startswith("pc_"))
+        # acima do exception_max só a origem divina do PC (Naruto, o autor em 2026-12-27: 'acima de 30 seria para reencarnação divina')
+        divine = ch.get("kind") == "pc" and (c.meta.get("config") or {}).get("origin") in (ceiling.get("divine_origins") or [])
         top = int(ceiling["leveled_max"]) if leveled or extension else \
+            int(exc["max"]) if divine and exc.get("why") and isinstance(exc.get("max"), int) else \
             min(int(exc.get("max", 0)), int(ceiling["exception_max"])) if exc.get("why") and exc.get("max") else int(ceiling["max"])
         over = [f"{a} {v}" for a, v in attrs.items() if isinstance(v, int) and v > top]
         if leveled:  # o nível sobe o atributo; a base de quem nasce segue o teto humano

@@ -632,7 +632,8 @@ def _sync_patron_name(c: Campaign, meta: dict, originals: dict) -> None:
 
 # ---------------------------------------------------------------- diais
 CONFIG_ENUMS = {"origin": "origin", "starting_power": "starting_power", "travel": "travel",
-                "difficulty": "difficulty", "pace": "pace", "canon_age": "canon_age", "canon_regime": "canon_regime"}
+                "difficulty": "difficulty", "pace": "pace", "canon_age": "canon_age", "canon_regime": "canon_regime",
+                "starting_post": "starting_post"}
 
 
 def _apply_config(c: Campaign, turn: dict, rep: Report) -> None:

@@ -620,6 +620,10 @@ class NarutoCanonEraTest(NarutoSheetCase):
         base = self.c.load_copy(self.c.character_path("pc_shin"))
         new_campaign("konoha", universe="naruto", pc="pc_shin")
         c = Campaign.open("konoha")
+        meta = c.load_copy("campaign.json")
+        meta["config"]["canon_age"] = "avancada"  # a escolha da sessão zero (leva 356: o preset não a traz)
+        c.write_now("campaign.json", meta)
+        c = Campaign.open("konoha")
         c.write_now(c.character_path("pc_shin"), base)
         for cid, extra in (("npc_sasuke", {}), ("npc_sasuke_desviado", {"canon_era": False}), ("npc_sasuke_morto", {"status": "dead"})):
             ch = json.loads(json.dumps(base))
@@ -851,9 +855,9 @@ class NarutoCreationSmokeTest(SandboxCase):
         c = Campaign.open("estreia")
         patron = {"id": "npc_patrono", "name": "O Que Observa", "domain": "o limiar", "personality": "curioso", "why_this_soul": "a anomalia",
                   "presence": "ativo", "counterpart": "graca_livre", "intervention": "salva da morte uma vez por arco"}
-        cfg = {"origin": "reincarnated_with_patron", "starting_power": "genin", "lineage": "jinchuriki", "patron": patron,
+        cfg = {"origin": "reincarnated_with_patron", "starting_post": "genin", "lineage": "jinchuriki", "patron": patron,
                "background": {"previous_life": "engenheiro civil", "profile": "especialista", "domains": ["engenharia"]},
-               "supreme_gifts": ["chakra_sem_fundo"], "pc_no_lugar_de": "char_uzumaki_naruto"}
+               "supreme_gifts": ["chakra_sem_fundo"], "pc_no_lugar_de": "char_uzumaki_naruto", "canon_age": "obra"}
         from support import character
         god = character("npc_patrono", location="loc_konoha")
         god["profile"]["race"] = "Deus Exterior"
@@ -915,7 +919,7 @@ class NarutoCreationSmokeTest(SandboxCase):
         sheet["profile"]["origin"] = "native"
         self.play(c, intent={"type": "creation.setup", "actor": None}, state_changes=[
             create("rules", f"entities/characters/{self.PC}.json", sheet), create("gm", "entities/characters/npc_kurama.json", fox)],
-            config={"origin": "native", "starting_power": "genin", "lineage": "jinchuriki", "patron": patron, "pc_no_lugar_de": "char_uzumaki_naruto"})
+            config={"origin": "native", "starting_post": "genin", "lineage": "jinchuriki", "patron": patron, "pc_no_lugar_de": "char_uzumaki_naruto"})
         self.assertEqual([(e["code"], e["message"][:200]) for e in validate_campaign(Campaign.open("estreia")).errors], [])
 
 
@@ -1127,7 +1131,11 @@ class CanonAgeDialTest(SandboxCase):
         self.assertNotIn("idade_na_mesa", u.canon_get("char_hyuuga_hinata"))
         new_campaign("idade", universe="naruto", preset="konoha_formacao_dos_times", pc="pc_x")
         c = Campaign.open("idade")
-        self.assertEqual(c.meta["config"]["canon_age"], "avancada")
+        self.assertNotIn("canon_age", c.meta["config"])  # leva 356: pergunta da sessão zero, sem padrão no preset
+        meta = c.load_copy("campaign.json")
+        meta["config"]["canon_age"] = "avancada"
+        c.write_now("campaign.json", meta)
+        c = Campaign.open("idade")
         year = int(c.clock.get("year") or 0)
         young = character("npc_hinata", canon_ref="char_hyuuga_hinata", location=None, birth=(year - 13, "primavera", 1))
         c.write_now("entities/characters/npc_hinata.json", young)
@@ -1139,3 +1147,83 @@ class CanonAgeDialTest(SandboxCase):
             Universe("nenhum")
         for world in ("mushoku_tensei", "naruto", "solo_leveling"):
             self.assertIn(world, err.exception.message)
+
+
+class NarutoEntryPointsTest(SandboxCase):
+    """Leva 356 (o autor, 2026-12-27: 'as coisas do Naruto RPG não foram trazidas ... Mal tem os pontos de entrada. Só tem 1'):
+    as seis eras da fonte viraram um bloco de texto e um preset só; agora cada entrada do cânone abre a era dela pelo engine new,
+    a fila do cânone começa no evento da entrada (o que vem antes é passado) e a idade da obra na data guarda quem não nasceu
+    e quem é criança. A idade avançada é escolha da sessão zero, nunca padrão do preset."""
+
+    with_campaign = False
+
+    def test_every_entry_point_opens_its_era_with_the_queue_from_the_entry(self):
+        from engine.calendar import label as cal_label
+        from engine.world import canon_queue, canon_year
+        u = Universe("naruto")
+        entries = sorted((r for r in u.canon().values() if r.get("type") == "entry_point"), key=lambda r: r["year"])
+        self.assertEqual([r["name"] for r in entries], ["ALVORADA", "VÉSPERA", "SOMBRA", "CÂNONE", "RETORNO", "GUERRA"])
+        for r in entries:
+            p = u.preset(r["preset"])
+            self.assertFalse({"canon_age", "starting_power", "starting_post"} & set(p["default_config"]), r["preset"])
+            cid = "e_" + r["id"]
+            new_campaign(cid, universe="naruto", preset=r["preset"], pc="pc_x")
+            c = Campaign.open(cid)
+            self.assertEqual(canon_queue(c)[0]["id"], p["canon_queue_from"]["id"], r["preset"])
+            self.assertEqual(canon_year(c), r["year"], r["preset"])
+            self.assertTrue(cal_label(u.calendar(), c.clock).startswith(f"ano {r['year']} "), r["preset"])  # era "K-13"
+            self.assertEqual([e["code"] for e in validate_campaign(c).errors], [], r["preset"])
+
+    def test_the_old_eras_know_who_is_unborn_and_who_is_a_child(self):
+        from support import character
+        from engine.canon import work_age
+        u = Universe("naruto")
+        self.assertEqual(work_age(u, "char_uchiha_obito", -13), 13)  # o databook dá 13, a idade da 'morte': o born_year vence
+        self.assertEqual(work_age(u, "char_uchiha_itachi", -5), 12)
+        self.assertLessEqual(work_age(u, "char_uzumaki_naruto", -13), 0)
+        new_campaign("alvorada", universe="naruto", preset="naruto_alvorada_terceira_guerra", pc="pc_x")
+        c = Campaign.open("alvorada")
+        c.write_now("entities/characters/npc_naruto.json", character("npc_naruto", canon_ref="char_uzumaki_naruto", location=None,
+                                                                    birth=(-30, "primavera", 1)))
+        self.assertIn("CANON_UNBORN", validate_campaign(Campaign.open("alvorada")).codes())
+        new_campaign("sombra", universe="naruto", preset="naruto_sombra_golpe_uchiha", pc="pc_x")
+        c = Campaign.open("sombra")
+        itachi = character("npc_itachi", canon_ref="char_uchiha_itachi", location=None, birth=(-5 - 19, "primavera", 1))
+        c.write_now("entities/characters/npc_itachi.json", itachi)
+        self.assertIn("CANON_AGE", validate_campaign(Campaign.open("sombra")).codes())  # menor na obra não vira adulto sem o dial
+        itachi["profile"]["birth"] = {"year": -5 - 13, "season": "primavera", "day": 1}
+        c.write_now("entities/characters/npc_itachi.json", itachi)
+        self.assertNotIn("CANON_AGE", validate_campaign(Campaign.open("sombra")).codes())
+
+    def test_power_and_post_are_two_dials_and_overpower_is_ss(self):
+        """Naruto-01 (o autor, 2026-12-27: 'poder inicial tem nada a ver com o Rank'; 'overpower é isso, disciplinas e atributos
+        SS'; 'acima de 30 seria para reencarnação divina')."""
+        from engine import opt_in
+        from engine.errors import Report
+        from support import character
+        u = Universe("naruto")
+        dials = u.rules("origins")["mundo_pleno_dials"]
+        self.assertEqual(dials["starting_power"], ["overpower", "forte_escala_rapido", "definido_na_criacao", "canonico"])
+        self.assertIn("genin", dials["starting_post"])
+        self.assertEqual(dials["starting_power_floor"]["overpower"], {"top_rank": "SS", "every_rank": "SS", "attr_base": 26})
+        new_campaign("teto", universe="naruto", preset="konoha_formacao_dos_times", pc="pc_x")
+        c = Campaign.open("teto")
+        meta = c.load_copy("campaign.json")
+        meta["config"]["starting_power"] = "overpower"
+        meta["revision"] = 1  # a criação já aplicada: a conferência da sessão zero só roda daí
+        c.write_now("campaign.json", meta)
+        self.PC = "pc_x"
+        sheet = NarutoCreationSmokeTest.sheet(self, c)
+        sheet["abilities"]["traits"] = []
+        c.write_now(c.character_path("pc_x"), sheet)
+        rep = validate_campaign(Campaign.open("teto"))
+        codes = {w["code"] for w in rep.errors + rep.warnings}
+        self.assertIn("CANON_AGE_UNASKED", codes)  # a idade é pergunta da sessão zero, sem padrão
+        self.assertIn("POWER_BELOW_DIAL", codes)  # ninjutsu C e atributo humano abaixo do SS
+        c = Campaign.open("teto")
+        god = {"id": "pc_x", "kind": "pc", "stats": {"attributes": {"CHAKRA": 32}, "ceiling": {"max": 32, "why": "overpower"}}}
+        for origin, refused in (("native", True), ("reincarnated_with_patron", False)):
+            c.meta["config"]["origin"] = origin
+            rep = Report()
+            opt_in.check_levels(c, god, rep, "pc")
+            self.assertEqual("ATTRIBUTE_CEILING" in rep.codes(), refused, origin)

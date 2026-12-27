@@ -1,14 +1,137 @@
 {
   "category": "history",
-  "description": "Pontos de entrada da campanha por era: o que cada uma abre e fecha (T-111; sessão zero)",
+  "description": "Pontos de entrada da campanha por era: cada um com o ano, o preset jogável (universe.json#presets) e o que abre e fecha (T-111, refeito na leva 356)",
   "defaults": {
     "confidence": "project"
   },
   "entries": [
     {
-      "id": "entry_pontos_de_entrada_da_campanha",
+      "id": "entry_alvorada",
       "type": "entry_point",
-      "name": "PONTOS DE ENTRADA DA CAMPANHA",
+      "name": "ALVORADA",
+      "year": -13,
+      "preset": "naruto_alvorada_terceira_guerra",
+      "summary": "ALVORADA (ano -13): Terceira Guerra: Konoha joga crianças na fronteira, Minato ainda não é Hokage, Kakashi tem 13 e é jōnin, os Sannin no auge",
+      "ideal_for": "PC adulto veterano, PC criança-soldado, o tom mais brutal do cânone",
+      "facts": [
+        {
+          "claim": "o mundo neste momento: Terceira Guerra: Konoha joga crianças na fronteira, Minato ainda não é Hokage, Kakashi tem 13 e é jōnin, os Sannin no auge"
+        },
+        {
+          "claim": "ideal para: PC adulto veterano, PC criança-soldado, o tom mais brutal do cânone"
+        },
+        {
+          "claim": "a fonte dá '~−25 a −15'; o preset segue a idade do Kakashi nos cards (Kannabi no ano −13)"
+        }
+      ],
+      "source": [
+        "N-CRON §PONTOS DE ENTRADA DA CAMPANHA"
+      ]
+    },
+    {
+      "id": "entry_vespera",
+      "type": "entry_point",
+      "name": "VÉSPERA",
+      "year": -12,
+      "preset": "naruto_vespera_noite_da_kyuubi",
+      "summary": "VÉSPERA (ano -12): paz recente e podre: Minato é o Quarto Hokage, Kushina grávida, Obito vivo e escondido; a Kyuubi ataca em 10 de outubro",
+      "ideal_for": "o PC que pode MUDAR essa noite",
+      "facts": [
+        {
+          "claim": "o mundo neste momento: paz recente e podre: Minato é o Quarto Hokage, Kushina grávida, Obito vivo e escondido; a Kyuubi ataca em 10 de outubro"
+        },
+        {
+          "claim": "ideal para: o PC que pode MUDAR essa noite"
+        }
+      ],
+      "source": [
+        "N-CRON §PONTOS DE ENTRADA DA CAMPANHA"
+      ]
+    },
+    {
+      "id": "entry_sombra",
+      "type": "entry_point",
+      "name": "SOMBRA",
+      "year": -5,
+      "preset": "naruto_sombra_golpe_uchiha",
+      "summary": "SOMBRA (ano -5): Konoha vigia o clã Uchiha e o golpe está sendo planejado; Itachi tem 12 e está na ANBU, Sasuke tem 7; o massacre é iminente",
+      "ideal_for": "campanha política pura",
+      "facts": [
+        {
+          "claim": "o mundo neste momento: Konoha vigia o clã Uchiha e o golpe está sendo planejado; Itachi tem 12 e está na ANBU, Sasuke tem 7; o massacre é iminente"
+        },
+        {
+          "claim": "ideal para: campanha política pura"
+        }
+      ],
+      "source": [
+        "N-CRON §PONTOS DE ENTRADA DA CAMPANHA"
+      ]
+    },
+    {
+      "id": "entry_canone",
+      "type": "entry_point",
+      "name": "CÂNONE",
+      "year": 0,
+      "preset": "konoha_formacao_dos_times",
+      "summary": "CÂNONE (ano 0): Parte I: o Time 7 se forma, Orochimaru prepara a invasão, a Akatsuki ainda dorme",
+      "ideal_for": "jornada do zero, PC genin",
+      "facts": [
+        {
+          "claim": "o mundo neste momento: Parte I: o Time 7 se forma, Orochimaru prepara a invasão, a Akatsuki ainda dorme"
+        },
+        {
+          "claim": "ideal para: jornada do zero, PC genin"
+        }
+      ],
+      "source": [
+        "N-CRON §PONTOS DE ENTRADA DA CAMPANHA"
+      ]
+    },
+    {
+      "id": "entry_retorno",
+      "type": "entry_point",
+      "name": "RETORNO",
+      "year": 3,
+      "preset": "naruto_retorno_shippuden",
+      "summary": "RETORNO (ano 3): Shippuden: a Akatsuki caça jinchūriki, Tsunade é Hokage, Sasuke está com Orochimaru",
+      "ideal_for": "PC chūnin ou jōnin, ritmo alto",
+      "facts": [
+        {
+          "claim": "o mundo neste momento: Shippuden: a Akatsuki caça jinchūriki, Tsunade é Hokage, Sasuke está com Orochimaru"
+        },
+        {
+          "claim": "ideal para: PC chūnin ou jōnin, ritmo alto"
+        }
+      ],
+      "source": [
+        "N-CRON §PONTOS DE ENTRADA DA CAMPANHA"
+      ]
+    },
+    {
+      "id": "entry_guerra",
+      "type": "entry_point",
+      "name": "GUERRA",
+      "year": 4,
+      "preset": "naruto_guerra_quarta_guerra",
+      "summary": "GUERRA (ano 4): Quarta Guerra Mundial Shinobi: a Aliança Shinobi contra a Akatsuki e o Edo Tensei",
+      "ideal_for": "PC de elite, escala máxima",
+      "facts": [
+        {
+          "claim": "o mundo neste momento: Quarta Guerra Mundial Shinobi: a Aliança Shinobi contra a Akatsuki e o Edo Tensei"
+        },
+        {
+          "claim": "ideal para: PC de elite, escala máxima"
+        }
+      ],
+      "source": [
+        "N-CRON §PONTOS DE ENTRADA DA CAMPANHA"
+      ]
+    },
+    {
+      "id": "entry_regra_de_divergencia",
+      "type": "rule",
+      "name": "Regra de divergência",
       "summary": "A ERA é fixa (linha canônica). O PONTO DE ENTRADA é escolhido na criação, junto com o dial de Poder Inicial (Sistema, seção 40). Cada entrada muda quem está vivo, quem manda e o que ainda não aconteceu.",
       "facts": [
         {
@@ -16,9 +139,6 @@
         },
         {
           "claim": "REGRA DE DIVERGÊNCIA: a partir do ponto de entrada, a linha canônica é PRESSÃO, não roteiro. Os eventos abaixo QUEREM acontecer nas datas indicadas — e acontecem se ninguém interferir. Ação do PC desvia a linha permanentemente, e o desvio é registrado no save como [DIVERGÊNCIA]. O DM nunca força um evento de volta ao trilho."
-        },
-        {
-          "claim": "---"
         }
       ],
       "source": [

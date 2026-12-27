@@ -4,6 +4,7 @@
   "source": "rpg_adaptation — o cânone conta por era (world/lore-cronologia.md); ano 0 = a Parte I começa (DB1: a geração com 12)",
   "year_zero": "ano 0: a Parte I começando (DB1)",
   "notation": "ano N",
+  "year_label": "ano {year}",
   "seasons": [
     "primavera",
     "verao",

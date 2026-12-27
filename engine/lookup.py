@@ -8,6 +8,8 @@ o índice de situações rules/index.json); nada aqui cita um universo ou uma ca
 
 from __future__ import annotations
 
+from .calendar import year_text
+
 import json
 import math
 import os
@@ -712,7 +714,7 @@ def _when(cal: dict, day) -> str:
     if day is None:
         return "?"
     y, s, d = cal_mod.from_absolute(cal, int(day))
-    return f"K{y} {cal.get('season_labels', {}).get(s, s)} {d}"
+    return f"{year_text(cal, y)} {cal.get('season_labels', {}).get(s, s)} {d}"
 
 
 def find_text(res: dict) -> str:

@@ -164,15 +164,24 @@ def validate_campaign(c: Campaign) -> Report:
                 rep.error("PC_TOOK_THE_PLACE", f"{ch.get('id')} é {cid}, cujo lugar o PC ocupa nesta mesa (config.pc_no_lugar_de): "
                                                f"a figura não existe no mundo; o que ela faria na obra é do PC ou de quem a "
                                                f"história puser", f"entities/characters/{ch.get('id')}.json")
-    from .canon import table_age
+    from .canon import table_age, work_age
     from .world import canon_year
 
+    cy = math.floor(canon_year(c))
     for ch in chars.values():  # a idade avançada da mesa (config.canon_age) vale na ficha da canônica
-        if ch.get("canon_ref") and (age := table_age(u, meta.get("config"), ch["canon_ref"], math.floor(canon_year(c)))) \
-                and (have := c.age_of(ch)) is not None and have < age:
+        if not ch.get("canon_ref") or ch.get("id") == meta["player_character"]:
+            continue
+        where = f"entities/characters/{ch.get('id')}.json"
+        if (age := table_age(u, meta.get("config"), ch["canon_ref"], cy)) and (have := c.age_of(ch)) is not None and have < age:
             rep.error("CANON_AGE", f"{ch.get('id')} ({ch['canon_ref']}) tem {have} anos na ficha; nesta mesa a canônica tem {age} "
-                                   f"(config.canon_age={meta['config'].get('canon_age')}): o profile.birth segue a idade da mesa",
-                      f"entities/characters/{ch.get('id')}.json")
+                                   f"(config.canon_age={meta['config'].get('canon_age')}): o profile.birth segue a idade da mesa", where)
+        elif not age and (obra := work_age(u, ch["canon_ref"], cy)) is not None:
+            if obra <= 0:  # leva 356: antes do ano 0 a geração jovem ainda não existe
+                rep.error("CANON_UNBORN", f"{ch.get('id')} ({ch['canon_ref']}) ainda não nasceu no ano {cy} (a idade da obra na data "
+                                          f"dá {obra}): a figura não existe nesta era", where)
+            elif obra < 18 and (have := c.age_of(ch)) is not None and have > obra + 1:
+                rep.error("CANON_AGE", f"{ch.get('id')} ({ch['canon_ref']}) tem {have} anos na ficha; no ano {cy} a obra lhe dá {obra}: "
+                                       f"menor de 18 só fica adulto pelo dial config.canon_age escolhido na sessão zero", where)
     if meta["player_character"] not in chars:
         if int(meta.get("revision", 0)) == 0:
             rep.warn("NO_PC_YET", "sessão zero: o PC ainda não foi criado (skill rpg-start-campaign)", "campaign.json")

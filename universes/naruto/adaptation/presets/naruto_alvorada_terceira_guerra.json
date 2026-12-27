@@ -1,0 +1,793 @@
+{
+  "id": "naruto_alvorada_terceira_guerra",
+  "name": "Naruto — Alvorada: a Terceira Guerra (ano −13)",
+  "source": [
+    "canon/history/entry_points.json (ALVORADA)",
+    "canon/history/fila.json",
+    "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN)",
+    "NARUTO RPG world/lore-organizacoes.md e lore-npcs.md (OS OUTROS KAGE)",
+    "leva 356: os pontos de entrada que faltavam (o autor, 2026-12-27: 'as cinco')"
+  ],
+  "description": "O fim da Terceira Guerra Mundial Shinobi: Konoha joga crianças na fronteira de Kusa, Kakashi (13) acaba de virar jōnin, Minato é o Relâmpago Amarelo e os Sannin estão no auge. A fila conta da ponte de Kannabi. Nesta era Naruto, Sasuke e a geração dele ainda não nasceram (CANON_UNBORN). Ano: a tabela da fonte diz '~−25 a −15', mas a idade do Kakashi nos cards dá a Ponte Kannabi no ano −13; o preset segue os cards.",
+  "start_date": {
+    "year": -13,
+    "season": "primavera",
+    "day": 20,
+    "minute": 480
+  },
+  "canon_queue_from": {
+    "id": "fila_p01_ponte_kannabi",
+    "dias": "3–10",
+    "nota": "provisional: a missão sai logo depois da promoção do Kakashi"
+  },
+  "default_config": {
+    "origin": "native",
+    "background": null,
+    "travel": "canonico",
+    "patron": null,
+    "supreme_gifts": [],
+    "blessings": [],
+    "heritage": "off",
+    "pace": "acelerado_total",
+    "world_pace": "realista",
+    "difficulty": "narrativa",
+    "content": {
+      "themes": {
+        "violence": "present",
+        "tragedy": "present"
+      }
+    },
+    "language": "pt-BR",
+    "offline_time": "none",
+    "npc_initiative_every_turns": 3,
+    "canon_regime": "sincronizado"
+  },
+  "seed": {
+    "entities/factions/fac_konoha.json": {
+      "id": "fac_konoha",
+      "canon_ref": "place_pais_do_fogo_konohagakure",
+      "name": "Konohagakure (o Hokage e o conselho)",
+      "kind": "vila_oculta",
+      "sovereignty": {
+        "kind": "vassala",
+        "of": "loc_pais_do_fogo",
+        "note": "a vila serve o Daimyo do Fogo por contrato: missões e defesa pela verba"
+      },
+      "agenda": "Ganhar a Terceira Guerra sem sangrar até o fim: segurar a frente de Kusa contra Iwa, cortar a ponte de suprimento de Kannabi e escolher quem sucede o Terceiro",
+      "resources": [
+        "o Terceiro Hokage, Hiruzen Sarutobi, velho e cansado de guerra",
+        "Minato Namikaze, o Relâmpago Amarelo, candidato a Quarto",
+        "crianças graduadas cedo e mandadas à fronteira",
+        "os três Sannin, no auge"
+      ],
+      "members": [],
+      "base": "loc_konoha",
+      "clocks": [
+        {
+          "id": "clk_sucessao",
+          "name": "A sucessão do Terceiro",
+          "segments": 4,
+          "filled": 0,
+          "cadence_days": 7,
+          "next_tick_day": -4654,
+          "on_complete": "O Daimyo e o conselho escolhem o Quarto Hokage (fila_p03): Minato, se ninguém mudar a balança; Orochimaru guarda a mágoa",
+          "source": "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN); os relógios e as cadências são do preset (rpg_adaptation, provisional, no molde da leva 329)"
+        }
+      ],
+      "jurisdiction": {
+        "lei_em": [
+          "loc_konoha"
+        ],
+        "meios_fora": "missões e tratados; fora do País do Fogo, só o que o contrato e a diplomacia deixam"
+      },
+      "government": {
+        "source": "NARUTO RPG world/governanca.md XIII-2 e XIII-2-A (a ficha da vila); só os nomes do cânone, os números da vila são da mesa (o cânone não os dá); a era: NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN)",
+        "kage": "char_sarutobi_hiruzen",
+        "suzerain": "o Daimyō do Fogo: assina o orçamento e pode demitir o Hokage; rico, vaidoso, contrata Konoha para tudo",
+        "elders": [
+          "char_mitokado_homura",
+          "char_utatane_koharu",
+          "char_shimura_danzou"
+        ],
+        "elders_note": "o conselho freia o Hokage; Danzō quer a cadeira e comanda a Raiz; a sucessão é Minato ou Orochimaru",
+        "clan_council": {
+          "hyuga": "char_hyuuga_hiashi",
+          "uchiha": "Fugaku Uchiha (a Polícia Militar)",
+          "nara": "char_nara_shikaku",
+          "akimichi": "char_akimichi_chouza",
+          "yamanaka": "char_yamanaka_inoichi"
+        },
+        "clan_council_note": "o Uchiha ainda senta no conselho e manda na Polícia; a vila precisa de todo clã na guerra",
+        "offices": {
+          "anbu": "responde direto ao Hokage",
+          "missoes": "a mesa de missões vira mesa de guerra",
+          "frente": "a divisão de Kusa, no norte do Fogo"
+        },
+        "economy": "XIII-2-B: a vila fica com ~2/3 do pagamento da missão; Konoha tem efetivo grande, orçamento farto e Daimyō generoso",
+        "rule": "o Kage não é rei: Daimyō acima, anciãos que freiam, clãs que se compram e quatro vilas rivais olhando (XIII-2)"
+      },
+      "clocks_note": "a fonte não dá relógio próprio a Konoha (lore-cronologia, RELÓGIOS QUE CORREM SOZINHOS): a pressão de dentro é a Raiz (fac_raiz), a de fora são as outras vilas e a fila do cânone"
+    },
+    "entities/factions/fac_raiz.json": {
+      "id": "fac_raiz",
+      "canon_ref": "org_raiz_ne_a_organizacao_de_danzo",
+      "name": "Raiz (a ANBU de Danzō)",
+      "kind": "oculta",
+      "sovereignty": {
+        "kind": "subordinada",
+        "of": "loc_konoha",
+        "note": "ativa e oficial na guerra, sob Danzō"
+      },
+      "agenda": "Danzō quer ser Hokage e vencer a guerra pela sombra: alianças sujas com Hanzō e olhos de linhagem",
+      "resources": [
+        "agentes recolhidos crianças, com a língua selada",
+        "o acordo secreto com Hanzō de Ame"
+      ],
+      "members": [],
+      "base": "loc_konoha",
+      "clocks": [
+        {
+          "id": "clk_pacto_hanzo",
+          "name": "O pacto de Danzō com Hanzō",
+          "segments": 6,
+          "filled": 0,
+          "cadence_days": 10,
+          "next_tick_day": -4651,
+          "on_complete": "Hanzō e Danzō armam a cilada contra a Akatsuki de Yahiko em Ame",
+          "source": "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN); os relógios e as cadências são do preset (rpg_adaptation, provisional, no molde da leva 329)"
+        }
+      ],
+      "jurisdiction": {
+        "lei_em": [
+          "loc_konoha"
+        ],
+        "meios_fora": "a ANBU dele e os acordos que o Hokage não assinou"
+      }
+    },
+    "entities/factions/fac_iwagakure.json": {
+      "id": "fac_iwagakure",
+      "canon_ref": "place_pais_da_terra_iwagakure",
+      "name": "Iwagakure (o Terceiro Tsuchikage)",
+      "kind": "vila_oculta",
+      "sovereignty": {
+        "kind": "vassala",
+        "of": "loc_pais_da_terra",
+        "note": "a vila serve o Daimyo da Terra; quem decide é Ōnoki"
+      },
+      "agenda": "Invadir o País do Fogo por Kusagakure e esmagar a Folha antes que a guerra acabe",
+      "resources": [
+        "Ōnoki, o Terceiro Tsuchikage, e o Jinton",
+        "as divisões de explosão e de terra",
+        "o Quatro e o Cinco Caudas (Rōshi, Han)"
+      ],
+      "members": [],
+      "base": "loc_iwagakure",
+      "clocks": [
+        {
+          "id": "clk_frente_kusa",
+          "name": "A ofensiva de Iwa por Kusa",
+          "segments": 6,
+          "filled": 0,
+          "cadence_days": 5,
+          "next_tick_day": -4656,
+          "on_complete": "Iwa rompe a frente de Kusa se a ponte de Kannabi segue de pé: mil homens no Fogo",
+          "source": "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN); os relógios e as cadências são do preset (rpg_adaptation, provisional, no molde da leva 329)"
+        }
+      ],
+      "jurisdiction": {
+        "lei_em": [
+          "loc_iwagakure",
+          "loc_pais_da_terra"
+        ],
+        "meios_fora": "missões, tratados e a guerra quando o tratado não basta"
+      },
+      "government": {
+        "kage": "char_oonoki",
+        "source": "NARUTO RPG world/lore-organizacoes.md e lore-npcs.md (OS OUTROS KAGE)"
+      }
+    },
+    "entities/factions/fac_sunagakure.json": {
+      "id": "fac_sunagakure",
+      "canon_ref": "place_pais_do_vento_sunagakure",
+      "name": "Sunagakure (o Quarto Kazekage)",
+      "kind": "vila_oculta",
+      "sovereignty": {
+        "kind": "vassala",
+        "of": "loc_pais_do_vento",
+        "note": "a vila do Daimyo do Vento"
+      },
+      "agenda": "Sobreviver à guerra com marionetes e veneno, sem verba e sem o Terceiro Kazekage, que sumiu",
+      "resources": [
+        "Rasa, o Quarto Kazekage, e o Pó de Ouro",
+        "Sasori da Areia Vermelha e as marionetes humanas",
+        "Chiyo e o conselho"
+      ],
+      "members": [],
+      "base": "loc_suna",
+      "clocks": [
+        {
+          "id": "clk_sumico",
+          "name": "O sumiço do Terceiro Kazekage",
+          "segments": 4,
+          "filled": 0,
+          "cadence_days": 15,
+          "next_tick_day": -4646,
+          "on_complete": "Suna conclui que o Terceiro morreu e caça um culpado fora da vila; ninguém pensa no Sasori",
+          "source": "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN); os relógios e as cadências são do preset (rpg_adaptation, provisional, no molde da leva 329)"
+        }
+      ],
+      "jurisdiction": {
+        "lei_em": [
+          "loc_suna"
+        ],
+        "meios_fora": "missões e tratados"
+      },
+      "government": {
+        "kage": "char_rasa_quarto_kazekage",
+        "source": "NARUTO RPG world/lore-organizacoes.md e lore-npcs.md (OS OUTROS KAGE)"
+      }
+    },
+    "entities/factions/fac_kumogakure.json": {
+      "id": "fac_kumogakure",
+      "canon_ref": "place_pais_do_raio_kumogakure",
+      "name": "Kumogakure (o Terceiro Raikage)",
+      "kind": "vila_oculta",
+      "sovereignty": {
+        "kind": "vassala",
+        "of": "loc_pais_do_raio",
+        "note": "a vila do Daimyo do Raio; o Raikage governa sem conselho que o freie"
+      },
+      "agenda": "Vencer a guerra pela força bruta e trazer para casa as linhagens das outras vilas",
+      "resources": [
+        "o Terceiro Raikage, de corpo invulnerável",
+        "A, o filho, e o Oito Caudas (Killer B)",
+        "o Dois Caudas (Yugito)"
+      ],
+      "members": [],
+      "base": "loc_kumogakure",
+      "clocks": [
+        {
+          "id": "clk_ultimo_raikage",
+          "name": "A última batalha do Terceiro Raikage",
+          "segments": 4,
+          "filled": 0,
+          "cadence_days": 12,
+          "next_tick_day": -4649,
+          "on_complete": "O Terceiro Raikage cai segurando um exército sozinho por três dias; A assume como Quarto",
+          "source": "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN); os relógios e as cadências são do preset (rpg_adaptation, provisional, no molde da leva 329)"
+        }
+      ],
+      "jurisdiction": {
+        "lei_em": [
+          "loc_kumogakure",
+          "loc_pais_do_raio"
+        ],
+        "meios_fora": "missões, tratados e a aquisição de linhagens alheias"
+      },
+      "government": {
+        "kage": "char_a_third_raikage",
+        "source": "NARUTO RPG world/lore-organizacoes.md e lore-npcs.md (OS OUTROS KAGE)"
+      }
+    },
+    "entities/factions/fac_kirigakure.json": {
+      "id": "fac_kirigakure",
+      "canon_ref": "place_pais_da_agua_kirigakure",
+      "name": "Kirigakure",
+      "kind": "vila_oculta",
+      "sovereignty": {
+        "kind": "vassala",
+        "of": "loc_pais_da_agua",
+        "note": "a vila serve o Daimyo da Água; quem a conduz é o Mizukage"
+      },
+      "agenda": "Sangrar Konoha por dentro: uma Besta presa numa médica da Folha, solta dentro da vila",
+      "resources": [
+        "os Sete Espadachins da Névoa",
+        "o Três Caudas, Isobu, à espera de um vaso",
+        "caçadores-nin"
+      ],
+      "members": [],
+      "base": "loc_kirigakure",
+      "clocks": [
+        {
+          "id": "clk_vaso",
+          "name": "O vaso de Isobu",
+          "segments": 4,
+          "filled": 0,
+          "cadence_days": 6,
+          "next_tick_day": -4653,
+          "on_complete": "Kiri sequestra Rin Nohara e sela nela o Três Caudas (fila_p02)",
+          "source": "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN); os relógios e as cadências são do preset (rpg_adaptation, provisional, no molde da leva 329)"
+        }
+      ],
+      "jurisdiction": {
+        "lei_em": [
+          "loc_kirigakure",
+          "loc_pais_da_agua"
+        ],
+        "meios_fora": "caçadores-nin e os Sete Espadachins"
+      },
+      "government": {
+        "kage": null,
+        "kage_note": "o Mizukage da guerra (a obra não dá o nome); Yagura sobe ao posto depois da guerra",
+        "source": "NARUTO RPG world/lore-organizacoes.md e lore-npcs.md (OS OUTROS KAGE)"
+      }
+    },
+    "entities/factions/fac_akatsuki.json": {
+      "id": "fac_akatsuki",
+      "canon_ref": "org_akatsuki",
+      "name": "Akatsuki (a de Yahiko)",
+      "kind": "politica",
+      "sovereignty": {
+        "kind": "soberana",
+        "justification": "órfãos de Ame em armas, sem vila e sem Daimyo"
+      },
+      "agenda": "Acabar com a guerra no País da Chuva pelo diálogo: Yahiko, Nagato e Konan pregam a paz com as armas que Jiraiya ensinou",
+      "resources": [
+        "Yahiko, o líder",
+        "Nagato e o Rinnegan escondido",
+        "Konan e o papel"
+      ],
+      "members": [],
+      "base": "loc_amegakure",
+      "clocks": [
+        {
+          "id": "clk_cilada",
+          "name": "A cilada de Hanzō",
+          "segments": 6,
+          "filled": 0,
+          "cadence_days": 12,
+          "next_tick_day": -4647,
+          "on_complete": "Hanzō e Danzō chamam a Akatsuki para negociar e a cercam; Yahiko morre na mão de Nagato, e a Akatsuki vira a de Pain",
+          "source": "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN); os relógios e as cadências são do preset (rpg_adaptation, provisional, no molde da leva 329)"
+        }
+      ],
+      "jurisdiction": {
+        "lei_em": [
+          "loc_amegakure"
+        ],
+        "meios_fora": "o povo de Ame que a segue"
+      }
+    },
+    "world/locations/loc_amegakure.json": {
+      "id": "loc_amegakure",
+      "canon_ref": "place_paises_e_vilas_menores",
+      "name": "Amegakure",
+      "kind": "vila_oculta",
+      "parent": "loc_pais_da_chuva",
+      "fauna_band": null,
+      "state": "Cidade de torres de metal e canos sob chuva eterna, palco das três guerras; Hanzō da Salamandra governa e a Akatsuki de Yahiko prega a paz nas ruas",
+      "changes": []
+    },
+    "world/locations/loc_kirigakure.json": {
+      "id": "loc_kirigakure",
+      "canon_ref": "place_pais_da_agua_kirigakure",
+      "name": "Kirigakure",
+      "kind": "vila_oculta",
+      "parent": "loc_pais_da_agua",
+      "fauna_band": null,
+      "state": "A Vila Oculta da Névoa em guerra; dos portões só saem os Espadachins e os caçadores",
+      "changes": []
+    },
+    "world/locations/loc_konoha.json": {
+      "id": "loc_konoha",
+      "canon_ref": "place_pais_do_fogo_konohagakure",
+      "name": "Konohagakure",
+      "kind": "vila_oculta",
+      "parent": "loc_pais_do_fogo",
+      "fauna_band": null,
+      "state": "A Vila Oculta da Folha em guerra, na primavera do ano −13: a Academia gradua crianças cedo para a fronteira, a Torre vira quartel e a Pedra Memorial ganha nomes toda semana",
+      "changes": []
+    },
+    "world/locations/loc_kumogakure.json": {
+      "id": "loc_kumogakure",
+      "canon_ref": "place_pais_do_raio_kumogakure",
+      "name": "Kumogakure",
+      "kind": "vila_oculta",
+      "parent": "loc_pais_do_raio",
+      "fauna_band": null,
+      "state": "A Vila Oculta da Nuvem, entre pilares de rocha ligados por pontes; o Raikage governa sem conselho que o freie",
+      "changes": []
+    },
+    "world/locations/loc_pais_da_agua.json": {
+      "id": "loc_pais_da_agua",
+      "canon_ref": "place_pais_da_agua_kirigakure",
+      "name": "País da Água",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "Arquipélago frio sob névoa quase permanente; o País da Água manda à guerra a Névoa e os Sete Espadachins",
+      "changes": []
+    },
+    "world/locations/loc_pais_da_chuva.json": {
+      "id": "loc_pais_da_chuva",
+      "canon_ref": "place_paises_e_vilas_menores",
+      "name": "País da Chuva",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "Território-tampão entre as três grandes, onde sempre chove; campo de batalha das três guerras",
+      "changes": []
+    },
+    "world/locations/loc_pais_das_ondas.json": {
+      "id": "loc_pais_das_ondas",
+      "canon_ref": "place_paises_e_vilas_menores",
+      "name": "País das Ondas",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "Ilha pobre e sem vila oculta, de pescadores; a guerra passa longe",
+      "changes": []
+    },
+    "world/locations/loc_pais_do_fogo.json": {
+      "id": "loc_pais_do_fogo",
+      "canon_ref": "place_pais_do_fogo_konohagakure",
+      "name": "País do Fogo",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "Floresta densa e clima temperado; o país mais rico e populoso do continente, com o Daimyo vaidoso que contrata Konoha para tudo",
+      "changes": []
+    },
+    "world/locations/loc_pais_do_raio.json": {
+      "id": "loc_pais_do_raio",
+      "canon_ref": "place_pais_do_raio_kumogakure",
+      "name": "País do Raio",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "Montanhas altíssimas e clima elétrico; a potência mais militarista das cinco",
+      "changes": []
+    },
+    "world/locations/loc_pais_do_som.json": {
+      "id": "loc_pais_do_som",
+      "canon_ref": "place_paises_e_vilas_menores",
+      "name": "País do Som (dos Campos de Arroz)",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "País pequeno, de arrozais e montanha, sem vila oculta",
+      "changes": []
+    },
+    "world/locations/loc_pais_do_vento.json": {
+      "id": "loc_pais_do_vento",
+      "canon_ref": "place_pais_do_vento_sunagakure",
+      "name": "País do Vento",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "Deserto absoluto, tempestades de areia e calor letal nas pontas do dia",
+      "changes": []
+    },
+    "world/locations/loc_suna.json": {
+      "id": "loc_suna",
+      "canon_ref": "place_pais_do_vento_sunagakure",
+      "name": "Sunagakure",
+      "kind": "vila_oculta",
+      "parent": "loc_pais_do_vento",
+      "fauna_band": null,
+      "state": "A Vila Oculta da Areia em guerra, sem o Terceiro Kazekage; Rasa governa e Sasori faz marionetes de gente",
+      "changes": []
+    },
+    "world/locations/loc_konoha_portao.json": {
+      "id": "loc_konoha_portao",
+      "name": "Portão principal de Konoha",
+      "kind": "portao",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "o portão grande com o posto de guarda permanente; Izumo e Kotetsu de turno, entediados, anotam quem entra e sai",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE",
+      "people": [
+        "char_kamizuki_izumo",
+        "char_hagane_kotetsu"
+      ]
+    },
+    "world/locations/loc_monumento_hokage.json": {
+      "id": "loc_monumento_hokage",
+      "name": "Monumento Hokage",
+      "kind": "marco",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "os rostos dos três primeiros Hokage na rocha; o quarto ainda não foi esculpido",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_torre_hokage.json": {
+      "id": "loc_torre_hokage",
+      "name": "Torre Hokage",
+      "kind": "sede_de_governo",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "o gabinete do Terceiro, cheio de mapas de frente e listas de mortos; o Pergaminho Proibido guardado",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_academia_ninja.json": {
+      "id": "loc_academia_ninja",
+      "name": "Academia Ninja",
+      "kind": "escola",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "a Academia de tempo de guerra: forma aos 10, 11 anos, e a turma vai direto para a frente",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_campo_de_treino_3.json": {
+      "id": "loc_campo_de_treino_3",
+      "name": "Campo de Treino 3",
+      "kind": "campo_de_treino",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "o campo dos três troncos, onde o Time Minato treina entre uma missão e outra",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_floresta_da_morte.json": {
+      "id": "loc_floresta_da_morte",
+      "name": "Floresta da Morte (Campo 44)",
+      "kind": "campo_de_treino",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "o campo 44, cercado e trancado: floresta gigante com feras e insetos, a torre no centro; a segunda fase do Exame Chūnin acontece aqui",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_bairro_uchiha.json": {
+      "id": "loc_bairro_uchiha",
+      "name": "Bairro Uchiha",
+      "kind": "bairro",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "o bairro do clã Uchiha no centro da vila, com o quartel da Polícia Militar e as lojas da família; o clã ainda é o braço da lei",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_complexo_hyuga.json": {
+      "id": "loc_complexo_hyuga",
+      "name": "Complexo Hyūga",
+      "kind": "bairro",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "muros altos e portões próprios; a casa principal e a secundária, com a política interna que a vila finge não ver",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_hospital_central.json": {
+      "id": "loc_hospital_central",
+      "name": "Hospital Central de Konoha",
+      "kind": "hospital",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "o hospital da vila e do corpo médico",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_tortura_e_interrogatorio.json": {
+      "id": "loc_tortura_e_interrogatorio",
+      "name": "Departamento de Tortura e Interrogatório",
+      "kind": "instituicao",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "o departamento de Ibiki Morino; o que sai de uma cabeça aqui vai à Torre",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE",
+      "people": [
+        "char_morino_ibiki"
+      ]
+    },
+    "world/locations/loc_qg_anbu.json": {
+      "id": "loc_qg_anbu",
+      "name": "QG da ANBU",
+      "kind": "instituicao",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "o quartel da ANBU, que responde direto ao Hokage; entrada só de quem é dela",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_memorial_dos_caidos.json": {
+      "id": "loc_memorial_dos_caidos",
+      "name": "Memorial dos Caídos",
+      "kind": "marco",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "a pedra com os nomes dos mortos em serviço, crescendo toda semana de guerra",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_banhos_publicos.json": {
+      "id": "loc_banhos_publicos",
+      "name": "Banhos públicos de Konoha",
+      "kind": "banho",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "os banhos da vila, de civis e shinobi",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_distrito_comercial.json": {
+      "id": "loc_distrito_comercial",
+      "name": "Distrito comercial civil",
+      "kind": "bairro",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "lojas, ferreiros de armas ninja, mercado e casas de chá; Konoha é uma cidade, e a maioria dela não é shinobi",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_vale_do_fim.json": {
+      "id": "loc_vale_do_fim",
+      "name": "Vale do Fim",
+      "kind": "marco",
+      "parent": "loc_pais_do_fogo",
+      "fauna_band": null,
+      "state": "as estátuas colossais de Hashirama e Madara de frente uma para a outra, a cachoeira entre elas; a fronteira com o País do Som",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_templo_do_fogo.json": {
+      "id": "loc_templo_do_fogo",
+      "name": "Templo do Fogo",
+      "kind": "templo",
+      "parent": "loc_pais_do_fogo",
+      "fauna_band": null,
+      "state": "os monges guerreiros que guardam selos antigos; reverenciados, politicamente irrelevantes",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_capital_do_daimyo.json": {
+      "id": "loc_capital_do_daimyo",
+      "name": "Capital do Daimyō do Fogo",
+      "kind": "cidade",
+      "parent": "loc_pais_do_fogo",
+      "fauna_band": null,
+      "state": "a cidade civil e rica do Daimyō, sem shinobi visíveis",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_pais_da_terra.json": {
+      "id": "loc_pais_da_terra",
+      "name": "País da Terra",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "Montanhas rochosas e vales de pedra ao norte e a oeste; o Daimyo da Terra é o mais pobre das cinco grandes, e a vila sustenta o país",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN)",
+      "canon_ref": "place_pais_da_terra_iwagakure"
+    },
+    "world/locations/loc_iwagakure.json": {
+      "id": "loc_iwagakure",
+      "name": "Iwagakure",
+      "kind": "vila_oculta",
+      "parent": "loc_pais_da_terra",
+      "fauna_band": null,
+      "state": "A Vila Oculta da Pedra, talhada nos picos; Ōnoki, o Terceiro Tsuchikage, governa desde antes da Segunda Guerra",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN)",
+      "canon_ref": "place_pais_da_terra_iwagakure"
+    },
+    "world/locations/loc_pais_da_grama.json": {
+      "id": "loc_pais_da_grama",
+      "name": "País da Grama",
+      "kind": "pais",
+      "parent": null,
+      "fauna_band": null,
+      "state": "País pequeno entre o Fogo e a Terra; a guerra entra por aqui, e Kusagakure apanha das duas",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN)",
+      "canon_ref": "place_paises_e_vilas_menores"
+    },
+    "world/locations/loc_ponte_kannabi.json": {
+      "id": "loc_ponte_kannabi",
+      "name": "Ponte Kannabi",
+      "kind": "ponte",
+      "parent": "loc_pais_da_grama",
+      "fauna_band": null,
+      "state": "a ponte de madeira sobre o desfiladeiro, rota de suprimento de Iwa para a frente; a floresta em volta é de Iwa",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN)"
+    }
+  },
+  "append": {
+    "source": "leva 356: o creation.world pede um poder de reino e um de mundo (WORLD_LAYERS) e 3–5 fios (FEW_THREADS); a era já os traz",
+    "world/political_map.json": {
+      "powers": [
+        {
+          "id": "fac_iwagakure",
+          "name": "Iwagakure",
+          "scale": "reino",
+          "relation_to_pc": "neutral",
+          "agenda": "Invadir o País do Fogo por Kusagakure e esmagar a Folha antes que a guerra acabe",
+          "face": "Ōnoki, o Terceiro Tsuchikage",
+          "wound": "a guerra de atrito, que levou os filhos de todas as vilas, e o Relâmpago Amarelo que ninguém de Iwa consegue ver",
+          "source": "NARUTO RPG world/lore-organizacoes.md e lore-npcs.md (OS OUTROS KAGE)"
+        },
+        {
+          "id": "fac_kumogakure",
+          "name": "Kumogakure",
+          "scale": "reino",
+          "relation_to_pc": "neutral",
+          "agenda": "vencer pela força e trazer linhagens para casa",
+          "face": "o Terceiro Raikage",
+          "wound": "a guerra que vai matar o Raikage",
+          "source": "NARUTO RPG world/lore-organizacoes.md e lore-npcs.md (OS OUTROS KAGE)"
+        },
+        {
+          "id": "fac_kirigakure",
+          "name": "Kirigakure",
+          "scale": "reino",
+          "relation_to_pc": "neutral",
+          "agenda": "sangrar Konoha por dentro com uma Besta presa",
+          "face": "os Sete Espadachins",
+          "wound": "uma vila que manda os filhos se matarem na formatura",
+          "source": "NARUTO RPG world/lore-organizacoes.md e lore-npcs.md (OS OUTROS KAGE)"
+        },
+        {
+          "id": "fac_akatsuki",
+          "name": "Akatsuki (a de Yahiko)",
+          "scale": "mundo",
+          "relation_to_pc": "neutral",
+          "agenda": "acabar com as guerras da Chuva pelo diálogo",
+          "face": "Yahiko",
+          "wound": "três órfãos de Ame que o mundo inteiro usou de campo de batalha",
+          "source": "NARUTO RPG world/lore-organizacoes.md e lore-npcs.md (OS OUTROS KAGE)"
+        }
+      ]
+    },
+    "threads.json": {
+      "threads": [
+        {
+          "id": "thread_kannabi",
+          "title": "A ponte de Kannabi",
+          "nature": "aventura",
+          "status": "active",
+          "hook": "Iwa abastece a ofensiva por uma ponte em Kusa; o Time Minato recebe a missão de destruí-la",
+          "related": [
+            "fac_iwagakure",
+            "fac_konoha"
+          ],
+          "source": "canon fila_p01_ponte_kannabi"
+        },
+        {
+          "id": "thread_sucessao",
+          "title": "Quem sucede o Terceiro",
+          "nature": "politico",
+          "status": "active",
+          "hook": "o Terceiro quer passar o chapéu; Minato é o favorito, Orochimaru acha que é dele e Danzō quer a cadeira",
+          "related": [
+            "fac_konoha",
+            "fac_raiz"
+          ],
+          "source": "canon fila_p03_minato_quarto_hokage"
+        },
+        {
+          "id": "thread_isobu",
+          "title": "A Besta sem vaso",
+          "nature": "politico",
+          "status": "active",
+          "hook": "Kiri procura onde selar o Três Caudas; uma médica da Folha seria a arma perfeita",
+          "related": [
+            "fac_kirigakure"
+          ],
+          "source": "canon fila_p02_rin_morre"
+        },
+        {
+          "id": "thread_ame",
+          "title": "A paz de Yahiko",
+          "nature": "politico",
+          "status": "active",
+          "hook": "na Chuva, um grupo de órfãos armados prega a paz; Hanzō não gosta de quem o povo escuta",
+          "related": [
+            "fac_akatsuki",
+            "fac_raiz"
+          ],
+          "source": "NARUTO RPG world/lore-cronologia.md (PONTOS DE ENTRADA, ERA DAS TRÊS GUERRAS, A DÉCADA QUE DEFINE TUDO, SHIPPUDEN)"
+        }
+      ]
+    },
+    "world/state.json": {
+      "conditions": []
+    }
+  }
+}

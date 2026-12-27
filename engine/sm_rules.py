@@ -191,6 +191,10 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
                 rep.error("HERITAGE_SCHEMA", f"{p['name']}: disciplina {p['discipline']} sem rank na ficha — o poder herdado É magia deste "
                                              f"mundo, com rank atual documentado (SM XI-5)", c.character_path(pc["id"]))
     _power_floor(c, rep, cfg, pc)
+    if c.universe.rules("origins").get("mundo_pleno_dials", {}).get("canon_age") and not cfg.get("canon_age"):
+        rep.warn("CANON_AGE_UNASKED", "a idade das canônicas (rules/origins.json#mundo_pleno_dials.canon_age) é pergunta da sessão "
+                                      "zero, sem padrão: o jogador escolhe obra ou avançada (creation.* com config.canon_age); na da "
+                                      "obra, menor de 18 fica fora do íntimo", "campaign.json")
     _heritage_exclusive(c, rep, chars, pc)
     _lent_power(c, rep, chars, pc)
 
@@ -238,7 +242,11 @@ def _power_floor(c: Campaign, rep: Report, cfg: dict, pc: dict) -> None:
     low += [f"{k}={r} < {floor['every_rank']}" for k, r in arts.items() if u.rank_index(r) < u.rank_index(floor["every_rank"])]
     attrs = (pc.get("stats") or {}).get("attributes") or {}
     mental = [a for a in (u.role("INT"), u.role("CON"), u.role("CAR")) if a]
-    low += [f"{a} {attrs.get(a)} < {floor['mental_base']}" for a in mental if int(attrs.get(a) or 0) < floor["mental_base"]]
+    if "mental_base" in floor:
+        low += [f"{a} {attrs.get(a)} < {floor['mental_base']}" for a in mental if int(attrs.get(a) or 0) < floor["mental_base"]]
+    if "attr_base" in floor:  # todo atributo do universo (Naruto-01: o overpower é atributo SS)
+        low += [f"{a} {attrs.get(a)} < {floor['attr_base']}" for a in u.rules("attributes").get("attributes") or {}
+                if int(attrs.get(a) or 0) < floor["attr_base"]]
     if low:
         rep.warn("POWER_BELOW_DIAL", f"{pc['id']} abaixo do piso do dial '{cfg.get('starting_power')}': {'; '.join(low)} — a proposta "
                                      f"erra para cima (rules/origins.json#mundo_pleno_dials.starting_power_floor; SM XI-2)",

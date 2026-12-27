@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from .calendar import year_text
+
 import json
 import re
 
@@ -722,7 +724,7 @@ def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], cl
     for ev in c.load(ev_rel, {"events": []}).get("events", []):
         if ev.get("id") in event_ids and int(ev.get("importance", 0)) >= 6:
             year, season, day = cal_mod.from_absolute(cal, int(ev["day"]))
-            when = ev.get("happened") or f"K{year} {cal.get('season_labels', {}).get(season, season)} {day}"
+            when = ev.get("happened") or f"{year_text(cal, year)} {cal.get('season_labels', {}).get(season, season)} {day}"
             off = " [fora de cena]" if ev.get("offscreen") else ""
             arc = f"🏛️ Marco de arco ({ev['arc_milestone']}): " if ev.get("arc_milestone") else ""  # progression.json#arc_milestone
             lines.append(f"- {when}{off}: {arc}{ev['summary']} ({ev['id']})")
@@ -866,6 +868,6 @@ def _amend_events(c: Campaign, turn: dict, rep: Report) -> None:
         if a["field"] == "arc_milestone" and a["value"]:  # o marco que chega depois ganha a linha dele; a antiga fica (recado nº 31)
             cal = c.universe.calendar()
             year, season, day = cal_mod.from_absolute(cal, int(ev["day"]))
-            when = ev.get("happened") or f"K{year} {cal.get('season_labels', {}).get(season, season)} {day}"
+            when = ev.get("happened") or f"{year_text(cal, year)} {cal.get('season_labels', {}).get(season, season)} {day}"
             c.append_text("memory/chronicle.md", f"- {when}: 🏛️ Marco de arco ({a['value']}): {ev['summary']} ({ev['id']})\n",
                           header="# Crônica da campanha\n\n")

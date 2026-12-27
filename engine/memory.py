@@ -647,7 +647,7 @@ def recap_text(data: dict) -> str:
         lines.append(f"📢 Fama devida (rules/social.json#fame.due): {d['label']}")
     cfg = data.get("config") or {}
     lines.append("⚙️ CONFIG: " + " · ".join(f"{k}={cfg.get(k)}" + (" (rules/narration.json#pace)" if k == "pace" and data.get("pace_rule") else "")
-                                         for k in ("origin", "starting_power", "travel", "heritage", "pace", "difficulty", "canon_age", "canon_regime")
+                                         for k in ("origin", "starting_power", "starting_post", "travel", "heritage", "pace", "difficulty", "canon_age", "canon_regime")
                                          if k in cfg))
     tone = data.get("content_tone") or {"themes": []}
     lines.append(" · ".join(["🔞 tom adulto, sem nível (policies/content.md §2)"] + [

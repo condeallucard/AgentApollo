@@ -62,12 +62,12 @@
     {
       "min": 26,
       "max": 30,
-      "category": "monstro vivo (Ōtsutsuki, Bijū)"
+      "category": "monstro vivo (Ōtsutsuki, Bijū); o atributo SS começa aqui (acima de 25)"
     },
     {
       "min": 31,
       "max": null,
-      "category": "divindade encarnada"
+      "category": "divindade encarnada: só a reencarnação divina (#ceiling.divine_origins)"
     }
   ],
   "databook_scale": "os números 1–5 do databook ×4 são o piso do canônico (world/PERSONAGENS-DATABOOK.md)",
@@ -131,6 +131,10 @@
     "max": 20,
     "exception_max": 30,
     "leveled_max": 30,
-    "rule": "20 é o teto humano, de toda ficha, PC e NPC; acima, só com stats.ceiling {max, why} na ficha, o porquê dito: os Portões, o Senjutsu, a linhagem do Sábio, o corpo da Besta (race_biju, 26–30), o Ōtsutsuki, a bênção do PC; até 30. Os sobre-humanos são poucos na obra (Hashirama, Madara, Gai no 8º Portão). O manto, o modo e o portão aberto são estado (conditions com mechanics), nunca a ficha"
+    "rule": "20 é o teto humano, de toda ficha, PC e NPC; acima, só com stats.ceiling {max, why} na ficha, o porquê dito: os Portões, o Senjutsu, a linhagem do Sábio, o corpo da Besta (race_biju, 26–30), o Ōtsutsuki, a bênção do PC; até 30. Os sobre-humanos são poucos na obra (Hashirama, Madara, Gai no 8º Portão). O manto, o modo e o portão aberto são estado (conditions com mechanics), nunca a ficha",
+    "divine_origins": [
+      "reincarnated_with_patron"
+    ],
+    "divine_note": "o autor, 2026-12-27 (Naruto-01): atributo SS é acima de 25; até 30 é monstro (Ōtsutsuki, Bijū); acima de 30 só a reencarnação divina: o PC com config.origin em divine_origins e stats.ceiling {max, why} passa do exception_max"
   }
 }

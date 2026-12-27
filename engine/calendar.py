@@ -58,11 +58,16 @@ def advance(cal: dict, clock: dict, minutes: int) -> dict:
     return new
 
 
+def year_text(cal: dict, year) -> str:
+    """O ano no rótulo do universo (rules/calendar.json#year_label; o MT, K450): o Naruto saía 'K-13' (leva 356)."""
+    return cal.get("year_label", "K{year}").format(year=year)
+
+
 def label(cal: dict, clock: dict) -> str:
     names = cal.get("season_labels", {})
     minute = int(clock.get("minute", 0))
     return (
-        f"K{clock['year']} {names.get(clock['season'], clock['season'])} {clock['day']}, "
+        f"{year_text(cal, clock['year'])} {names.get(clock['season'], clock['season'])} {clock['day']}, "
         f"{minute // 60:02d}:{minute % 60:02d}"
     )
 
