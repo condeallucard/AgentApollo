@@ -3699,7 +3699,8 @@
       "fazer": [
         "(1) pesquisa na web, fonte por fonte, da voz de cada um (bordão e quando sai, registro, tique, como trata os outros, o que o faz mudar), começando pelas personagens femininas; com as transcrições e legendas dos episódios (como a Samui diz 'cool' na fala real), guardando o padrão de fala e no máximo um trecho curto por personagem, nunca a transcrição",
         "(2) o autor participa: a ficha do canônico se integra ao sistema íntimo da ficha de criação",
-        "(3) mecanismo geral, não do Naruto: a ficha de NPC que evolui com a história (personalidade, intimidade, a timidez que passa) por marcos da trama e cenas jogadas, sem depender do oráculo para cada mudança"
+        "(3) mecanismo geral, não do Naruto: a ficha de NPC que evolui com a história (personalidade, intimidade, a timidez que passa) por marcos da trama e cenas jogadas, sem depender do oráculo para cada mudança",
+        "(4) a faixa etária da campanha (autor, 27/12: 'é um ajuste de faixa etária'): mecanismo geral config.age_band; a história segue a data (o ano 0), as adultas do cânone ficam com a idade delas, e todo canônico com menos de 18 na data entra com a idade e a aparência da era adulta que o universo aponta (no Naruto, The Last: 19); o ajuste vale inteiro, na idade, no corpo e em como o mundo o trata, e a ficha nunca traz a versão criança; pede a aparência da era adulta de cada um no cânone"
       ],
       "limite": "inviolável (AGENTS.md §13; races.json#content_minors): a geração do cânone tem 12 anos no ano 0 e 16–17 em Shippuden; voz e personalidade valem em toda idade, mas a parte íntima da ficha só existe para quem tem 18+ na data da campanha",
       "estado": "aberta",

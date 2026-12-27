@@ -709,6 +709,13 @@ class NarutoCreationSmokeTest(SandboxCase):
         c = Campaign.open("estreia")
         self.assertEqual({p["scale"] for p in c.load("world/political_map.json")["powers"]} >= {"reino", "mundo"}, True)
         self.assertEqual(len(c.load("threads.json")["threads"]), 5)
+        # leva 339: Konoha viva, os lugares da lore-geografia dentro da vila e o governo da XIII-2-A só com gente do cânone
+        inside = [c.load(r) for r in c.listdir("world/locations") if c.load(r).get("parent") == "loc_konoha"]
+        self.assertGreaterEqual({x["id"] for x in inside}, {"loc_academia_ninja", "loc_torre_hokage", "loc_campo_de_treino_3",
+                                                             "loc_floresta_da_morte", "loc_bairro_uchiha", "loc_ichiraku"})
+        gov = c.load("entities/factions/fac_konoha.json")["government"]
+        ids = [gov["kage"], *gov["elders"], *gov["clan_council"].values()] + [p for x in inside for p in x.get("people", [])]
+        self.assertEqual([i for i in ids if i not in c.universe.canon()], [])
 
     def test_option_b_a_native_with_the_fox_as_patron(self):
         from engine.validate import validate_campaign

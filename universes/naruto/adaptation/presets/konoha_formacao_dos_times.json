@@ -169,7 +169,36 @@
           "loc_konoha"
         ],
         "meios_fora": "missões e tratados; fora do País do Fogo, só o que o contrato e a diplomacia deixam"
-      }
+      },
+      "government": {
+        "source": "NARUTO RPG world/governanca.md XIII-2 e XIII-2-A (a ficha da vila); só os nomes do cânone, os números da vila são da mesa (o cânone não os dá)",
+        "kage": "char_sarutobi_hiruzen",
+        "suzerain": "o Daimyō do Fogo: assina o orçamento e pode demitir o Hokage; rico, vaidoso, contrata Konoha para tudo",
+        "elders": [
+          "char_mitokado_homura",
+          "char_utatane_koharu",
+          "char_shimura_danzou"
+        ],
+        "elders_note": "o conselho de anciãos freia o Hokage; Danzō senta nele e, por baixo, comanda a Raiz (fac_raiz)",
+        "clan_council": {
+          "hyuga": "char_hyuuga_hiashi",
+          "nara": "char_nara_shikaku",
+          "akimichi": "char_akimichi_chouza",
+          "yamanaka": "char_yamanaka_inoichi",
+          "aburame": "char_aburame_shibi",
+          "inuzuka": "char_inuzuka_tsume"
+        },
+        "clan_council_note": "o apoio dos clãs se compra todo dia; o Uchiha não tem mais assento desde o ano −5",
+        "offices": {
+          "anbu": "responde direto ao Hokage",
+          "tortura_e_interrogatorio": "char_morino_ibiki",
+          "academia": "char_umino_iruka (instrutor da turma que se forma)",
+          "missoes": "a mesa de missões na Torre"
+        },
+        "economy": "XIII-2-B: a vila fica com ~2/3 do pagamento da missão; Konoha tem efetivo grande, orçamento farto e Daimyō generoso",
+        "rule": "o Kage não é rei: Daimyō acima, anciãos que freiam, clãs que se compram e quatro vilas rivais olhando (XIII-2)"
+      },
+      "clocks_note": "a fonte não dá relógio próprio a Konoha (lore-cronologia, RELÓGIOS QUE CORREM SOZINHOS): a pressão de dentro é a Raiz (fac_raiz), a de fora são as outras vilas e a fila do cânone"
     },
     "entities/factions/fac_kumogakure.json": {
       "id": "fac_kumogakure",
@@ -426,6 +455,199 @@
       "fauna_band": null,
       "state": "A Vila Oculta da Areia, escondida entre rochas e acessível por uma fenda estreita; o Daimyo do Vento corta a verba e leva as missões para Konoha",
       "changes": []
+    },
+    "world/locations/loc_konoha_portao.json": {
+      "id": "loc_konoha_portao",
+      "name": "Portão principal de Konoha",
+      "kind": "portao",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "o portão grande com o posto de guarda permanente; Izumo e Kotetsu de turno, entediados, anotam quem entra e sai",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE",
+      "people": [
+        "char_kamizuki_izumo",
+        "char_hagane_kotetsu"
+      ]
+    },
+    "world/locations/loc_monumento_hokage.json": {
+      "id": "loc_monumento_hokage",
+      "name": "Monumento Hokage",
+      "kind": "marco",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "os rostos dos três primeiros Hokage e do Quarto esculpidos na rocha ao fundo do vale, na ordem",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_torre_hokage.json": {
+      "id": "loc_torre_hokage",
+      "name": "Torre Hokage",
+      "kind": "sede_de_governo",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "o gabinete do Terceiro, o arquivo, a sala do conselho, a mesa de missões e, guardado, o Pergaminho Proibido de Selamento",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_academia_ninja.json": {
+      "id": "loc_academia_ninja",
+      "name": "Academia Ninja",
+      "kind": "escola",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "a Academia acaba de formar a turma; Iruka e os instrutores designam os times de genin",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE",
+      "people": [
+        "char_umino_iruka"
+      ]
+    },
+    "world/locations/loc_campo_de_treino_3.json": {
+      "id": "loc_campo_de_treino_3",
+      "name": "Campo de Treino 3",
+      "kind": "campo_de_treino",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "o campo dos três troncos, o de Kakashi; os campos de treino de Konoha são numerados",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_floresta_da_morte.json": {
+      "id": "loc_floresta_da_morte",
+      "name": "Floresta da Morte (Campo 44)",
+      "kind": "campo_de_treino",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "o campo 44, cercado e trancado: floresta gigante com feras e insetos, a torre no centro; a segunda fase do Exame Chūnin acontece aqui",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_bairro_uchiha.json": {
+      "id": "loc_bairro_uchiha",
+      "name": "Bairro Uchiha",
+      "kind": "bairro",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "um canto isolado da vila; desde o massacre do ano −5, bairro fantasma que ninguém visita, e Sasuke o único Uchiha que mora em Konoha",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_complexo_hyuga.json": {
+      "id": "loc_complexo_hyuga",
+      "name": "Complexo Hyūga",
+      "kind": "bairro",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "muros altos e portões próprios; a casa principal e a secundária, com a política interna que a vila finge não ver",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_hospital_central.json": {
+      "id": "loc_hospital_central",
+      "name": "Hospital Central de Konoha",
+      "kind": "hospital",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "o hospital da vila e do corpo médico",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_tortura_e_interrogatorio.json": {
+      "id": "loc_tortura_e_interrogatorio",
+      "name": "Departamento de Tortura e Interrogatório",
+      "kind": "instituicao",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "o departamento de Ibiki Morino; o que sai de uma cabeça aqui vai à Torre",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE",
+      "people": [
+        "char_morino_ibiki"
+      ]
+    },
+    "world/locations/loc_qg_anbu.json": {
+      "id": "loc_qg_anbu",
+      "name": "QG da ANBU",
+      "kind": "instituicao",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "o quartel da ANBU, que responde direto ao Hokage; entrada só de quem é dela",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_memorial_dos_caidos.json": {
+      "id": "loc_memorial_dos_caidos",
+      "name": "Memorial dos Caídos",
+      "kind": "marco",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "a pedra com os nomes dos mortos em serviço; Kakashi vem aqui toda manhã",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_ichiraku.json": {
+      "id": "loc_ichiraku",
+      "name": "Ichiraku Ramen",
+      "kind": "restaurante",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "a barraca de ramen de Teuchi, balcão de poucos bancos e cortina de pano",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE",
+      "people": [
+        "char_teuchi"
+      ]
+    },
+    "world/locations/loc_banhos_publicos.json": {
+      "id": "loc_banhos_publicos",
+      "name": "Banhos públicos de Konoha",
+      "kind": "banho",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "os banhos da vila, de civis e shinobi",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_distrito_comercial.json": {
+      "id": "loc_distrito_comercial",
+      "name": "Distrito comercial civil",
+      "kind": "bairro",
+      "parent": "loc_konoha",
+      "fauna_band": null,
+      "state": "lojas, ferreiros de armas ninja, mercado e casas de chá; Konoha é uma cidade, e a maioria dela não é shinobi",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_vale_do_fim.json": {
+      "id": "loc_vale_do_fim",
+      "name": "Vale do Fim",
+      "kind": "marco",
+      "parent": "loc_pais_do_fogo",
+      "fauna_band": null,
+      "state": "as estátuas colossais de Hashirama e Madara de frente uma para a outra, a cachoeira entre elas; a fronteira com o País do Som",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_templo_do_fogo.json": {
+      "id": "loc_templo_do_fogo",
+      "name": "Templo do Fogo",
+      "kind": "templo",
+      "parent": "loc_pais_do_fogo",
+      "fauna_band": null,
+      "state": "os monges guerreiros que guardam selos antigos; reverenciados, politicamente irrelevantes",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
+    },
+    "world/locations/loc_capital_do_daimyo.json": {
+      "id": "loc_capital_do_daimyo",
+      "name": "Capital do Daimyō do Fogo",
+      "kind": "cidade",
+      "parent": "loc_pais_do_fogo",
+      "fauna_band": null,
+      "state": "a cidade civil e rica do Daimyō, sem shinobi visíveis",
+      "changes": [],
+      "source": "NARUTO RPG world/lore-geografia.md, PAÍS DO FOGO — KONOHAGAKURE"
     }
   },
   "append": {
