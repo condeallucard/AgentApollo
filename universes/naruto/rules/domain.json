@@ -50,8 +50,26 @@
     ]
   },
   "legitimacy": {
-    "source": "CAN-27, CAN-29",
-    "rule": "o Kage é escolhido pelo conselho e aprovado pelo Daimyō; o posto é título"
+    "source": "CAN-27, CAN-29; world/governanca.md XIII-2 (as quatro rotas); pesos: decisão do autor de 2026-12-27 (pop-up, 'Rotas da XIII-2' e 'O aval de quem está acima')",
+    "rule": "o Kage é escolhido pelo conselho e aprovado pelo Daimyō; o posto é título. Cânone: o Daimyō do Fogo nomeou Danzō candidato depois de Pain, à espera do conselho de jōnin; o Raikage pediu ao Daimyō do Raio o aval para Kumo entrar na Aliança, e os cinco Daimyō a aprovaram (anime, Shippuden 217–218)",
+    "right": {
+      "nomeacao": 2,
+      "sangue": 2,
+      "emergencia": 1,
+      "fundacao": 0,
+      "ruptura": -1
+    },
+    "right_note": "nomeação: o Kage anterior indica, o conselho aprova, o Daimyō confirma; sangue: herdeiro do Daimyō ou do clã; emergência: o interino (Danzō); fundação: vila nova, cresce com anos e tratados; ruptura: golpe, a legitimidade nunca vem",
+    "endorsement": {
+      "field": "aval",
+      "default": "neutro",
+      "note": "quem está acima: para o Kage, o Daimyō (assina a verba e pode demitir); para o Daimyō, a vila oculta do país"
+    },
+    "aval": {
+      "contra": -1,
+      "neutro": 0,
+      "confirma": 2
+    }
   },
   "suzerain": {
     "source": "world/governanca.md XIII-2 (T-011); CAN-27",

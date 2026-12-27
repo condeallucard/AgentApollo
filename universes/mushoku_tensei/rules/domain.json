@@ -2,17 +2,47 @@
   "source": "SM §24-A, §30, §30-A, §30-B, §30-C",
   "population_floor": {
     "source": "SM §24-A — fonte única (auditoria D1); piso obrigatório, na dúvida para cima",
-    "aldeia": [50, 500],
-    "vila_grande": [500, 3000],
-    "cidade_pequena": [5000, 20000],
-    "cidade_media": [20000, 80000],
-    "cidade_grande": [80000, 300000],
-    "capital_continental": [300000, null],
+    "aldeia": [
+      50,
+      500
+    ],
+    "vila_grande": [
+      500,
+      3000
+    ],
+    "cidade_pequena": [
+      5000,
+      20000
+    ],
+    "cidade_media": [
+      20000,
+      80000
+    ],
+    "cidade_grande": [
+      80000,
+      300000
+    ],
+    "capital_continental": [
+      300000,
+      null
+    ],
     "ars": "topo absoluto — casa de milhão",
-    "reino_pequeno": [100000, 500000],
-    "reino_medio": [500000, 2000000],
-    "grande_reino": [2000000, 8000000],
-    "asura": [10000000, null]
+    "reino_pequeno": [
+      100000,
+      500000
+    ],
+    "reino_medio": [
+      500000,
+      2000000
+    ],
+    "grande_reino": [
+      2000000,
+      8000000
+    ],
+    "asura": [
+      10000000,
+      null
+    ]
   },
   "household": {
     "source": "rpg_adaptation (decisão do autor, 2026-10-27). Molde: o padrão de vida do Pendragon e do D&D 5e (a casa sustenta quem é dela) e o Resources do Burning Wheel (o que passa disso se pede); na klein, a mesada do Klein foi decisão do Gerhardt",
@@ -20,14 +50,46 @@
   },
   "gdp": {
     "source": "SM §30-B",
-    "per_capita_gold_per_year": {"pobre": [0.3, 0.8], "mediano": [0.8, 2], "prospero": [2, 5], "potencia": [5, 15]},
-    "tax_share": [0.10, 0.25],
-    "example": {"population": 30000, "per_capita": 3, "annual_production_gold": 90000}
+    "per_capita_gold_per_year": {
+      "pobre": [
+        0.3,
+        0.8
+      ],
+      "mediano": [
+        0.8,
+        2
+      ],
+      "prospero": [
+        2,
+        5
+      ],
+      "potencia": [
+        5,
+        15
+      ]
+    },
+    "tax_share": [
+      0.1,
+      0.25
+    ],
+    "example": {
+      "population": 30000,
+      "per_capita": 3,
+      "annual_production_gold": 90000
+    }
   },
   "fazenda": {
     "source": "SM §30-A-2 (Ministério da Fazenda: banco central, crédito, papel-moeda com lastro, dívida pública)",
-    "bank_fields": {"nome": "texto", "moeda": "{nome, emitido_copper ≥ 0, lastro}", "reservas_copper": "≥ 0", "reserva_minima": "0–1",
-                    "depositos_copper": "≥ 0", "emprestimos_copper": "≥ 0", "juros_estacao": "0–1", "confianca": "0–100"},
+    "bank_fields": {
+      "nome": "texto",
+      "moeda": "{nome, emitido_copper ≥ 0, lastro}",
+      "reservas_copper": "≥ 0",
+      "reserva_minima": "0–1",
+      "depositos_copper": "≥ 0",
+      "emprestimos_copper": "≥ 0",
+      "juros_estacao": "0–1",
+      "confianca": "0–100"
+    },
     "monopoly": "mundo pré-científico: só o PC reencarnado cria banco central, crédito estruturado e papel-moeda; facção ou domínio nativo nunca replica o princípio, só vê o resultado (MONOPOLY_REPLICATED; SM §5-A, §30-A-2)",
     "money_trail": "tesouro e reservas mudam com reason (domain_season:, banco:, causa:, tributo:…) — ouro não nasce de decreto (TREASURY_UNSOURCED; SM §24 anti-inflação)",
     "reserve_rule": "emitir notas ou captar depósitos exige reservas ≥ reserva_minima × (emitido + depósitos) no fim do turno (BANK_RESERVE); reserva abaixo disso é má gestão — causa legítima de corrida (aviso BANK_UNDER_RESERVED)",
@@ -37,12 +99,23 @@
   "legitimacy": {
     "source": "SM §30 (régua entre tronos: há quanto tempo governa, sangue ou direito reconhecido, apoio da religião de Milis, tratados)",
     "rule": "medida, nunca escrita: trono {desde_ano, direito, milis, dinastia} na ficha do domínio (ou no poder do mapa, com reconhecimento 0–2); o engine soma os insumos e mostra no domain. A aceitação de cada facção continua sendo o relation_to_pc do mapa",
-    "years": [[1, 0], [6, 1], [21, 2]], "years_else": 3, "dynasty": 3,
-    "right": {"conquista": 0, "aclamacao": 1, "eleicao": 1, "sangue": 2},
-    "milis": {"hostil": -1, "neutra": 0, "uncao": 2},
-    "recognition": {"scales": ["reino", "mundo"], "points": [0, 1, 2]},
-    "max": 9, "weights_source": "rpg_adaptation",
-    "note": "o SM dá os insumos e nenhum número; os pesos são de mesa (decisão do autor, 2026-11-02): anos no trono < 1 → 0, 1–5 → 1, 6–20 → 2, mais ou dinastia → 3; reconhecimento = poderes de escala reino ou mundo com tratado (1 → 1, 2+ → 2). No j3, Thalmark mede 3 de 9 (aclamado) e a unção de Milis o levaria a 5"
+    "right": {
+      "conquista": 0,
+      "aclamacao": 1,
+      "eleicao": 1,
+      "sangue": 2
+    },
+    "milis": {
+      "hostil": -1,
+      "neutra": 0,
+      "uncao": 2
+    },
+    "note": "o SM dá os insumos e nenhum número; os pesos são de mesa (decisão do autor, 2026-11-02): anos no trono < 1 → 0, 1–5 → 1, 6–20 → 2, mais ou dinastia → 3; reconhecimento = poderes de escala reino ou mundo com tratado (1 → 1, 2+ → 2). No j3, Thalmark mede 3 de 9 (aclamado) e a unção de Milis o levaria a 5",
+    "endorsement": {
+      "field": "milis",
+      "default": "neutra",
+      "note": "o eixo de aval do MT é a Igreja de Milis"
+    }
   },
   "sources": {
     "source": "rpg_adaptation",
@@ -53,19 +126,61 @@
   "investment": {
     "source": "rpg_adaptation, decisão do autor 2026-11-13 (achado Fama e Domínio instantâneos: na dante, comprar os grãos custou um monte de turnos). Régua: o Naruto RPG do autor ('sem teto do DM — o teto é estrutura': praça × volume × margem); a melhoria comum na faixa do Pendragon (vinha £30 → £1–3/ano) e do moinho medieval, que só rendia muito com o monopólio (Langdon, Mills in the Medieval Economy); a procura pela cesta de Phelps Brown–Hopkins (comida 57,5%, bebida 22,5%, combustível e luz 7,5%, tecido 12,5%) e o crédito pela moeda em circulação na Inglaterra de 1300 (~1/4 do PIB, Mayhew)",
     "rule": "investimento numa linha: o turno grava em investimentos[] da ficha {id, nome, tipo: comum|inovacao, capital_copper} e paga o capital do tesouro ou da bolsa do PC com reason 'investimento:<id>' (INVESTMENT_UNPAID); comprar, contratar, plantar é montagem da pasta, sem turno no meio. Rende a cada fechamento (domain --season), no ritmo do mundo",
-    "comum": {"return_per_year": 0.10, "rule": "o que os nativos também fazem (lavoura, moinho, estrada, oficina): o retorno do mundo sobre o capital, até o teto anti-inflação do domínio, porque há concorrência"},
+    "comum": {
+      "return_per_year": 0.1,
+      "rule": "o que os nativos também fazem (lavoura, moinho, estrada, oficina): o retorno do mundo sobre o capital, até o teto anti-inflação do domínio, porque há concorrência"
+    },
     "inovacao": {
       "rule": "o que o mundo não tem e só o PC reencarnado traz (banco, imprensa, destilado, rotação de culturas; INNOVATION_NATIVE): {natureza, margem (0–1 do volume por ano: o juro do banco, o lucro da venda; do jogador), pracas: [locais com population, alcançados pelo domínio, por rota ou pela fama do PC]}: o primeiro do mundo leva a fatia inteira. Renda por ano = mín(capital × giro, procura) × margem; procura = Σ PIB das praças × a fatia da natureza. Sem faixa: o teto é a praça. O preço que o mundo já cobra (o agiota a ~40% ao ano, Turim) é âncora da reação do povo, nunca teto. O negócio próprio do PC fora do domínio segue economy.json#business (SM §26)",
       "copy": "decisão do autor, 2026-11-13: o que o reencarnado inventou ou trouxe (produto, receita, método, instituição, obra escrita, arte) ninguém replica nem abre concorrência, nem quem viu, roubou ou trabalhou com ele. O nativo faz no máximo uma imitação pior, que é fato do mundo (evento, rumor) e não divide a procura nem a margem do original (INNOVATION_COPIED); cópia que vende em concorrência não entra em fio, rumor, evento nem menu, sessão zero inclusa (COPY_THREAT, copy_words; giraud_ashton T000003, 2026-11-22). Ensinar um gesto (origins.json#earth_teaching) não é entregar o produto",
-      "copy_words": ["copia pirata", "copias piratas", "edicao pirata", "edicoes piratas", "livro pirata", "livros piratas", "piratead", "copias baratas", "copias mal feitas", "contrafac"],
+      "copy_words": [
+        "copia pirata",
+        "copias piratas",
+        "edicao pirata",
+        "edicoes piratas",
+        "livro pirata",
+        "livros piratas",
+        "piratead",
+        "copias baratas",
+        "copias mal feitas",
+        "contrafac"
+      ],
       "natures": {
-        "credito": {"share": 0.25, "turns": 1, "example": "banco: o capital emprestado, a margem é o juro ao ano"},
-        "comida": {"share": 0.575, "turns": 4, "example": "moinho novo, conserva, açúcar"},
-        "bebida": {"share": 0.225, "turns": 4, "example": "destilado, cerveja de lúpulo"},
-        "tecido": {"share": 0.125, "turns": 2, "example": "tear, tinta nova"},
-        "combustivel_luz": {"share": 0.075, "turns": 4, "example": "vela, lampião, carvão"},
-        "ferramenta": {"share": 0.05, "turns": 2, "example": "arado de ferro, adubo"},
-        "luxo_servico": {"share": 0.05, "turns": 4, "example": "imprensa, correio, seguro, vidro"}
+        "credito": {
+          "share": 0.25,
+          "turns": 1,
+          "example": "banco: o capital emprestado, a margem é o juro ao ano"
+        },
+        "comida": {
+          "share": 0.575,
+          "turns": 4,
+          "example": "moinho novo, conserva, açúcar"
+        },
+        "bebida": {
+          "share": 0.225,
+          "turns": 4,
+          "example": "destilado, cerveja de lúpulo"
+        },
+        "tecido": {
+          "share": 0.125,
+          "turns": 2,
+          "example": "tear, tinta nova"
+        },
+        "combustivel_luz": {
+          "share": 0.075,
+          "turns": 4,
+          "example": "vela, lampião, carvão"
+        },
+        "ferramenta": {
+          "share": 0.05,
+          "turns": 2,
+          "example": "arado de ferro, adubo"
+        },
+        "luxo_servico": {
+          "share": 0.05,
+          "turns": 4,
+          "example": "imprensa, correio, seguro, vidro"
+        }
       }
     }
   }

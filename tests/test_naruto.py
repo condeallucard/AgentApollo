@@ -820,3 +820,33 @@ class ConductRulesLiftedTest(unittest.TestCase):
         self.assertEqual(set(fam["customs"]), {"cla_grande", "shinobi_comum", "civil"})
         self.assertEqual(set(fam["polygamy_customs"]), set(fam["customs"]))
         self.assertNotIn("milis", fam["customs"])  # o costume do MT não vaza
+
+
+class NarutoThroneTest(unittest.TestCase):
+    """Leva 340 (o autor, 27/12: 'veja se o PC pode virar um Daimyō, Hokage'): no Naruto a régua de legitimidade só tinha
+    texto, e todo trono era recusado (SCHEMA) e o domain quebraria (KeyError). Agora o direito é a rota da XIII-2 e o eixo de
+    aval é quem está acima (o Daimyō para o Kage), com os anos, a dinastia e o reconhecimento do _base."""
+
+    class _Camp:
+        def __init__(self, u):
+            self.universe, self.clock = u, {"year": 3}
+
+        def load(self, rel, default=None):
+            return default
+
+    def test_the_routes_and_the_daimyo_weigh(self):
+        from engine import domain as dom_mod
+        from engine.universe import get_universe
+        c = self._Camp(get_universe("naruto"))
+        score = lambda **t: dom_mod.legitimacy(c, dict({"desde_ano": 3}, **t))["pontos"]  # noqa: E731
+        self.assertEqual(score(direito="nomeacao", aval="confirma"), 4)  # Kakashi: o conselho e o Daimyō
+        self.assertEqual(score(direito="emergencia"), 1)  # Danzō, candidato à espera do conselho
+        self.assertEqual(score(direito="ruptura", aval="contra"), -2)  # o golpe: a legitimidade nunca vem
+        self.assertEqual(dom_mod.legitimacy(c, {"desde_ano": -10, "direito": "fundacao"})["pontos"], 2)  # a vila nova cresce com os anos
+
+    def test_the_mt_keeps_milis(self):
+        from engine import domain as dom_mod
+        from engine.universe import get_universe
+        c = self._Camp(get_universe("mushoku_tensei"))
+        r = dom_mod.legitimacy(c, {"desde_ano": 3, "direito": "conquista", "milis": "uncao"})
+        self.assertEqual((r["pontos"], r["insumos"]["milis"]), (2, 2))

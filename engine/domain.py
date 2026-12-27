@@ -186,9 +186,12 @@ def legitimacy(c: Campaign, trono, tratados=None) -> dict | None:
         scales = {p.get("id"): p.get("scale") for p in c.load("world/political_map.json", {"powers": []}).get("powers", [])}
         rec = len({x.get("com") for x in tratados if scales.get(x.get("com")) in t["recognition"]["scales"]})
     points = t["recognition"]["points"]
+    axis = t.get("endorsement") or {}  # o eixo de aval é do universo (rules/domain.json#legitimacy.endorsement)
     insumos = {"anos": t["dynasty"] if trono.get("dinastia") else next((p for lim, p in t["years"] if years < lim), t["years_else"]),
-               "direito": t["right"].get(trono.get("direito"), 0), "milis": t["milis"].get(trono.get("milis", "neutra"), 0),
+               "direito": t["right"].get(trono.get("direito"), 0),
                "reconhecimento": points[min(rec, len(points) - 1)]}
+    if axis.get("field"):
+        insumos[axis["field"]] = t.get(axis["field"], {}).get(trono.get(axis["field"], axis.get("default")), 0)
     return {"pontos": sum(insumos.values()), "de": t["max"], "insumos": insumos}
 
 

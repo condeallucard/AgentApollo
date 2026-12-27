@@ -357,9 +357,9 @@ class EngineWorldWordsTest(unittest.TestCase):
     VOCAB = (r"stats\.mana|\.get\(\"mana\"\)|\[\"mana\"\]|\"mana\":|mana_cost|mana_categories|MANA_|mana_pressure|"
              r"\bmana\.(current|max|control|stock|category)|\bguild_rank\w*")
     COMPAT = {"apply.py": 9, "apply_domain.py": 7, "apply_memory.py": 8, "apply_narrative.py": 3, "apply_npc.py": 1,
-              "apply_sheet.py": 18, "checks.py": 7, "cli.py": 18, "combat.py": 26, "domain.py": 8, "festival.py": 4,
+              "apply_sheet.py": 18, "checks.py": 7, "cli.py": 18, "combat.py": 26, "domain.py": 5, "festival.py": 4,
               "genealogy.py": 9, "grimoire.py": 7, "magic.py": 23, "memory.py": 3, "narration.py": 4, "newcamp.py": 1,
-              "outside_powers.py": 2, "rules.py": 17, "sm_rules.py": 18, "universe.py": 2, "validate.py": 38, "world.py": 6}
+              "outside_powers.py": 2, "rules.py": 17, "sm_rules.py": 14, "universe.py": 2, "validate.py": 38, "world.py": 6}
 
     @classmethod
     def count(cls, text: str) -> int:

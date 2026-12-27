@@ -439,10 +439,13 @@ def _domain_governance(c: Campaign, d: dict, rep: Report, rel: str, chars: dict)
     _investments(c, d, rep, rel, rules)
     lg = rules.get("legitimacy") or {}
     trono = d.get("trono")
+    axis = (lg.get("endorsement") or {}).get("field")  # o eixo de aval do universo
+    vals = lg.get(axis, {}) if axis else {}
     if trono is not None and not (isinstance(trono, dict) and isinstance(trono.get("desde_ano"), int)
-                                  and trono.get("direito") in lg.get("right", {}) and trono.get("milis", "neutra") in lg.get("milis", {})):
-        rep.error("SCHEMA", f"trono exige desde_ano (inteiro), direito ∈ {list(lg.get('right', {}))}, milis ∈ {list(lg.get('milis', {}))} "
-                            f"e dinastia opcional (rules/domain.json#legitimacy)", rel)
+                                  and trono.get("direito") in lg.get("right", {})
+                                  and (not axis or trono.get(axis, lg["endorsement"].get("default")) in vals)):
+        rep.error("SCHEMA", f"trono exige desde_ano (inteiro), direito ∈ {list(lg.get('right', {}))}"
+                            + (f", {axis} ∈ {list(vals)}" if axis else "") + " e dinastia opcional (rules/domain.json#legitimacy)", rel)
     fontes = d.get("fontes") or []
     if any(not isinstance(f, dict) for f in fontes):
         rep.warn("DOMAIN_SOURCES", "fonte da renda em texto: a petição ou a política sobre ela não tem conta; grave "

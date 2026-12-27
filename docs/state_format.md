@@ -212,6 +212,8 @@ e o `last_image`; o meta que traz `menu` o serve de novo.
 // knowledge e os títulos do PC (POSITION_SCOPE; rules/origins.json#starting_position)
 {"id": "dom_vale", "nome": "…", "escala": "condado", "escala_populacao": "cidade_media", "populacao": 30000, "capital": "loc_…", "prosperidade": "prospero", "tesouro_copper": 0, "renda_estacao": 0, "despesa_estacao": 0, "ministros": [], "sentimento": {}, "mesadas": [{"para": "pc_…", "copper": 400, "decidido": "T… pelo chefe: …"}],
  "trono": {"desde_ano": 449, "direito": "conquista|aclamacao|eleicao|sangue", "milis": "hostil|neutra|uncao", "dinastia": false},
+// o direito e o eixo de aval são do universo (rules/domain.json#legitimacy.right e .endorsement): no MT o eixo é "milis", no Naruto
+// "aval" (contra|neutro|confirma) e o direito é a rota da XIII-2 (nomeacao|sangue|emergencia|fundacao|ruptura)
  "fontes": [{"nome": "pedágio", "renda_estacao_copper": 0, "regiao": "loc_…"}],
  "instituicoes": [{"id": "inst_…", "nome": "…", "tipo": "arquivo", "dono": "npc_…", "custo_estacao_copper": 0, "ganha": [], "perde": ["npc_…"], "eixos": ["legitimidade"], "regra": "TR…", "maturacao": 2, "estado": "nova", "regioes": ["loc_…"], "fonte": "<nome da fonte>", "fundo": {"saldo_copper": 0, "entrada_estacao_copper": 0, "saidas": [], "garantidor": "tesouro"}}]}
 // só no universo que declara a regra (Demiurgus leva D): "suserano": {"id", "verba_estacao_copper"} (a verba entra na
