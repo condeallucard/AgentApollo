@@ -3949,11 +3949,12 @@
           "como muda: os gatilhos, o que já mudou (linha 'mudou X porque Y', piso), a reflexão fora de cena"
         ],
         "gatilhos": {
-          "criacao": "4 a 6, em 3 horizontes: perto (dias), meio (semanas, o fio dela), longe (a campanha: a ferida e a crença); canônica: o longe vem do arco da obra",
+          "criacao": "4 a 6, em 3 horizontes na régua da campanha de semanas (20–30 dias, máx. 56): perto = a cena ou o dia; meio = 3 a 7 dias (o fio dela); longe = 2 a 3 semanas (a ferida e a crença, a mudança grande); canônica: o longe vem do arco da obra",
           "forma": "frase concreta ('se X → ela Y') + âncora opcional no estado (fio/quest, pessoa, vínculo com alguém, dia, lugar, item); ao menos metade ancorada",
           "lembrete": "turn new mostra 🌱 dos presentes (com ou sem o PC); o apply que mexe numa âncora pede 'disparou? mudou o quê' (linha ou 'não disparou'); o tick do dia lista quem teve âncora mexida ou fio andando longe do PC, e o Mestre grava a mudança sem cena com o PC; a iniciativa fora de cena ganha o lance 'evoluir'",
-          "reposicao": "o que dispara é trocado por um novo a partir de quem ela virou; menos de 3 pendentes pede um novo; muitos dias sem disparo pedem a revisão dos gatilhos",
-          "decidido": "autor, 2026-12-27, pop-up: 4–6 em 3 horizontes; as três reposições; ao menos metade ancorada; o autor: os gatilhos servem 'se o Mestre conseguir fazer corretamente'; a reflexão cobre se a NPC age e evolui sem cena com o PC"
+          "reposicao": "o que dispara é trocado por um novo a partir de quem ela virou; menos de 3 pendentes pede um novo; muitos dias sem disparo pedem a revisão dos gatilhos; 'muitos dias' = 5 dias sem disparo (provisório, medir)",
+          "decidido": "autor, 2026-12-27, pop-up: 4–6 em 3 horizontes; as três reposições; ao menos metade ancorada; o autor: os gatilhos servem 'se o Mestre conseguir fazer corretamente'; a reflexão cobre se a NPC age e evolui sem cena com o PC",
+          "ritmo": "autor, 2026-12-27: 'a gente quer que seja rápido, em semanas a gente pode ter um longe'; a escada do desejo também sobe em dias, e uma cena forte pode subir um degrau no mesmo dia"
         }
       }
     }
