@@ -414,7 +414,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
                                 f"(o recap e a retomada partem dela)")
     tick = None
     if end_abs > start_abs or (intent.get("type") or "").startswith("world."):
-        tick = compute_tick(c, start_abs, end_abs, clock_after)
+        tick = compute_tick(c, start_abs, end_abs, clock_after, skip=intent.get("type") == "time.skip")
     elif minutes and not external.current(c):  # horas sem virar o dia: só o agendado e a iniciativa com período (calendar.json#day_periods) vencem
         tick = scheduled_tick(c, end_abs, clock_after, int(clock_before.get("minute", 0)))
         tick = tick if tick["report"] or tick["pending"] else None

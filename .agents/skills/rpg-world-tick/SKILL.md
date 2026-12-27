@@ -24,9 +24,9 @@ Protocolo completo: `gm/time_and_world.md`. Contrato: `agents/world.md`.
 4. **Trajetórias de vínculo**: passou meio dia ou mais, ao menos uma
    `agent_state.trajectory` do elenco presente anda (no skip, todas), com
    `set` no agent state e a mudança na prosa (`policies/npc_conduct.md`).
-5. **Time skip**: avance em passos (semana/mês), processe todos os fluxos
-   (treino, atributos, finanças, vínculos sem subir nível, família,
-   mundo, fama) e **interrompa** se surgir decisão do jogador.
+5. **Time skip**: o engine agenda a fila, para no dia do PC (⏸️) e faz o
+   recorrente em bloco (🗂️); processe treino, vínculos sem subir nível,
+   família, mundo e fama, e interrompa se surgir decisão do jogador.
    `/skip <período> foco treino` roda o relógio da arte:
    `engine train <c> … --weeks N --turn T…`
    (um d20 por semana; o marco que fechar fica pendente até o jogador escolher

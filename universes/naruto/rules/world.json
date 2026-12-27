@@ -16,6 +16,20 @@
         "in": [
           "D"
         ]
+      },
+      "skip_block": {
+        "source": "decisão do autor de 2026-12-27 (pop-up do skip: 'Em bloco, por foco'; o downtime do Blades in the Dark e do Xanathar's, a fase de inverno do Pendragon)",
+        "rank_path": "guild.rank",
+        "complication": {
+          "every_days": 30,
+          "die": "1d6",
+          "on": [
+            1
+          ],
+          "rule": "o World a dá pelo estado (a missão que deu errado, um ferido, um cliente que mentiu, um inimigo novo, o rumor do time): evento offscreen com o porquê, ou a cena que chega ao menu; nunca punição"
+        },
+        "fame": "a fama das missões do skip pela vila e pelos clientes (rules/social.json#fame.gain, pelo público que soube)",
+        "note": "no time.skip as designações que vencem saem feitas, com o pagamento de cada uma rolado na faixa do rank e somado; o PC fora da vila no skip não recebe a designação: o Mestre avança o tempo como time.travel, ou o skip para antes"
       }
     }
   ],

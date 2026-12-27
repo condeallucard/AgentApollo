@@ -1784,11 +1784,31 @@ def advance_time(c: Campaign, minutes: int, kind: str = "world.tick", note: str 
     turn["intent"]["summary"] = note or f"Passagem de tempo ({minutes} min)"
     turn["memory"]["episodic"] = note or f"Passagem de tempo: {minutes // per_day} dia(s), {minutes % per_day} min"
     turn["time"]["advance_minutes"] = minutes
+    stop = None
+    if kind == "time.skip":  # o skip agenda a fila que atravessa e para no primeiro dia do PC (world.skip_stop)
+        from .world import skip_queue_rows, skip_stop
+
+        start = c.today()
+        end = start + (int(c.clock.get("minute", 0)) + minutes) // per_day
+        rows = skip_queue_rows(c, start, end)
+        if (stop := skip_stop(c, start, end, rows)) and stop[0] == start:
+            raise EngineError("SKIP_TODAY", f"o skip não passa de hoje: {stop[1]} é do PC e está pendente hoje; jogue-o (cena, "
+                                            f"menu ou recusa registrada) e então siga com o skip")
+        if stop:
+            minutes = (stop[0] - start) * per_day
+            turn["time"]["advance_minutes"] = minutes
+            rows = [x for x in rows if x["day"] <= stop[0]]
+            turn["memory"]["episodic"] += f" O skip parou no dia {stop[0]}, {end - stop[0]} dia(s) antes do pedido: {stop[1]}."
+        turn["state_changes"] = [{"by": "world", "op": "append", "file": "agent_state/world.json", "path": "scheduled",
+                                  "value": x, "reason": "a fila do cânone que o skip atravessa (world.skip_queue_rows)"} for x in rows]
     if training:
-        turn["state_changes"] = training_ops(c, training, minutes // per_day, hours_per_day)
+        turn["state_changes"] = turn.get("state_changes", []) + training_ops(c, training, minutes // per_day, hours_per_day)
     c.write_now(rel, turn)
     try:
-        return apply_turn(c, tid)
+        res = apply_turn(c, tid)
     except BaseException:
         c.remove_now(rel)
         raise
+    if stop:
+        res["skip_stop"] = {"day": stop[0], "why": stop[1], "asked_until": end}
+    return res

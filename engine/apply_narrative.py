@@ -407,7 +407,8 @@ def _check_skip_flows(c: Campaign, turn: dict, rep: Report) -> None:
         for f, p in touched)]
     if review and unseen:  # Demiurgus T-024: o caráter anda pela trajetória em período e skip (rules/social.json#sheet_change_line)
         missing.append(f"ficha de {', '.join(unseen)} ({', '.join(review)}: o que o tempo com o PC mudou nela, com a linha 🌱)")
-    if (f"entities/characters/{c.meta.get('player_character')}.json", "money.copper") not in touched:
+    paid = any(str(ln).startswith("🗂️") for ln in (turn.get("world_tick") or {}).get("report") or [])  # o bloco do skip
+    if (f"entities/characters/{c.meta.get('player_character')}.json", "money.copper") not in touched and not paid:
         missing.append("finanças do PC (renda − custo de vida, money.copper)")
     if not turn.get("rumors") and not any(f == "world/fame.json" for f, _ in touched):
         missing.append("fama e rumor")

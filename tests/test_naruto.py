@@ -470,6 +470,62 @@ class KonohaEntryTest(SandboxCase):
         self.assertLess(c.today(), int(c.universe.calendar()["days_per_year"]))  # tudo isto no ano 0 do calendário
 
 
+class NarutoSkipTest(NarutoSheetCase):
+    """Leva 351 (o autor em 27/12: 'temos que fazer o nosso Skip melhorar'): o skip de 900 dias de Konoha passava pelo Exame, pela
+    invasão e pela deserção sem parar, a fila parada no 1º evento, e deixava 360 pendências iguais da designação do time."""
+
+    def konoha(self):
+        base = self.c.load_copy(self.c.character_path("pc_shin"))
+        base["guild"]["rank"], base["location"] = "D", "loc_konoha"
+        new_campaign("konoha", universe="naruto", pc="pc_shin")
+        root = self.root / "campaigns" / "konoha"
+        meta = json.loads((root / "campaign.json").read_text(encoding="utf-8"))
+        meta["config"]["pc_no_lugar_de"] = "char_uzumaki_naruto"
+        (root / "campaign.json").write_text(json.dumps(meta), encoding="utf-8")
+        c = Campaign.open("konoha")
+        c.write_now(c.character_path("pc_shin"), base)
+        return c
+
+    def played(self, c, *queue):
+        ws = c.root / "agent_state" / "world.json"
+        data = json.loads(ws.read_text(encoding="utf-8"))
+        data["scheduled"] += [{"id": f"SCH_{q}", "canon_queue": q, "day": c.today(), "status": "done"} for q in queue]
+        ws.write_text(json.dumps(data), encoding="utf-8")
+
+    def test_the_skip_stops_at_the_pcs_canon_event_and_does_the_missions_in_a_block(self):
+        from engine import turns as turns_mod
+        c = self.konoha()
+        self.played(c, "fila_01_formacao_dos_times_de_genin")
+        money = c.character("pc_shin")["money"]["copper"]
+        start = c.today()
+        res = turns_mod.advance_time(Campaign.open("konoha"), 900 * 1440, kind="time.skip", note="o treino")
+        c = Campaign.open("konoha")
+        self.assertEqual((res["skip_stop"]["day"], c.today()), (start + 30, start + 30))  # a Onda: fila_01 + 30 dias
+        row = next(x for x in c.load("agent_state/world.json")["scheduled"] if x.get("canon_queue") == "fila_02_pais_das_ondas")
+        self.assertEqual((row["event"]["actors"], row["waits_pc"]), (["pc_shin"], True))
+        tick = res["world_tick"]
+        block = [ln for ln in tick["report"] if ln.startswith("🗂️ designação")]
+        self.assertEqual(len(block), 1)
+        self.assertFalse([p for p in tick["pending"] if "designação do time genin disparou" in p])
+        n = int(re.search(r"(\d+) vezes", block[0])[1])
+        self.assertGreaterEqual(n, 10)
+        self.assertGreater(c.character("pc_shin")["money"]["copper"], money + 5000 * n - 1)
+        self.assertEqual(len([ln for ln in tick["report"] if ln.startswith("⏰ Companhia Gatō")]), 1)  # 1→3/3, uma linha
+
+    def test_the_skip_refuses_to_pass_the_pcs_event_of_today(self):
+        from engine import turns as turns_mod
+        from engine.errors import EngineError
+        c = self.konoha()
+        with self.assertRaises(EngineError) as e:
+            turns_mod.advance_time(c, 30 * 1440, kind="time.skip")
+        self.assertEqual(e.exception.code, "SKIP_TODAY")
+
+    def test_collapse_keeps_one_line_per_repeat(self):
+        from engine.world import collapse_lines
+        self.assertEqual(collapse_lines(["⏰ A: 'x' 1/3", "b", "⏰ A: 'x' 2/3", "b", "⏰ A: 'x' 3/3", "c"]),
+                         ["⏰ A: 'x' 1→3/3", "b (×2)", "c"])
+
+
 class NarutoCanonEraTest(NarutoSheetCase):
     def test_the_canon_npc_rises_to_the_next_era_and_only_the_pc_deviates(self):
         """Leva 331 (N2b; decisão do autor de 26/12, 'sobem aos poucos até a era'): o piso_atributos das 203 eras do

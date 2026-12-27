@@ -278,7 +278,7 @@ class WorldLayersTest(SandboxCase):
         self.assertEqual((clk["filled"], clk["status"]), (2, "complete"))
         self.assertTrue(any("pot_asura" in p for p in res["world_tick"]["pending"]))
         self.assertEqual([r for r in res["world_tick"]["report"] if r.startswith("⏰ pot_asura")],
-                         ["⏰ pot_asura: 'Votos comprados' 1/2", "⏰ pot_asura: 'Votos comprados' 2/2"])  # cada passo, não o fim 2×
+                         ["⏰ pot_asura: 'Votos comprados' 1→2/2"])  # de onde a onde (leva 351, collapse_lines), não o fim 2×
         self.assertIn("o conselho muda de mãos", self.reopen().load_text("memory/chronicle.md"))
 
 

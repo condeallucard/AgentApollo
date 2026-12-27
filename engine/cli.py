@@ -434,6 +434,9 @@ def cmd_apply(args) -> int:
     if tick:
         lines += [f"   {r}" for r in tick["report"]]
         lines += [f"   ▶ pendente: {p}" for p in tick["pending"]]
+    if st := res.get("skip_stop"):
+        lines.append(f"⏸️  o skip parou no dia {st['day']} ({st['asked_until'] - st['day']} dia(s) antes do pedido): {st['why']}; "
+                     f"jogue o que é do PC e, se o jogador quiser, siga com time advance --kind time.skip")
     return _out(args, True, dict(res), "\n".join(lines), warnings=res.get("warnings"))
 
 
@@ -914,6 +917,9 @@ def cmd_time_advance(args) -> int:
     lines = [f"⏭️  {cal_mod.label(c.universe.calendar(), c.clock)} ({res['turn']}, rev {res['revision']})"]
     lines += [f"   {r}" for r in tick["report"]] or ["   (nada venceu)"]
     lines += [f"   ▶ pendente: {p}" for p in tick["pending"]]
+    if st := res.get("skip_stop"):
+        lines.append(f"⏸️  o skip parou no dia {st['day']} ({st['asked_until'] - st['day']} dia(s) antes do pedido): {st['why']}; "
+                     f"jogue o que é do PC e, se o jogador quiser, siga com time advance --kind time.skip")
     return _out(args, True, dict(res), "\n".join(lines), warnings=res.get("warnings"))
 
 

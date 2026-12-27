@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import copy
 import math
+import functools
 import hashlib
 import json
 import re
@@ -1410,8 +1411,9 @@ def routine_close(c: Campaign, start_abs: int, end_abs: int, report: list[str]) 
             report.append(f"🏋️ {(ch.get('profile') or {}).get('name') or cid} treinou fora de cena (rotina, dado semeado): {'; '.join(said)}")
 
 
-def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> dict:
-    """Prepara (stage) as mudanças do tick e devolve eventos, conhecimento e relatório."""
+def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict, skip: bool = False) -> dict:
+    """Prepara (stage) as mudanças do tick e devolve eventos, conhecimento e relatório. ``skip``: o turno time.skip, em que o
+    recorrente com skip_block se resolve em bloco (skip_block)."""
     events: list[dict] = []
     knowledge: list[dict] = []
     report: list[str] = []
@@ -1525,6 +1527,8 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
     # eventos agendados
     ws = c.load_copy("agent_state/world.json", {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []})
     opt_in.recurring(c, ws, start_abs, end_abs, report)
+    if skip:
+        skip_block(c, ws, start_abs, end_abs, report, pending)
     before_rec = {s.get("id") for s in ws.get("scheduled", []) if s.get("recurring") and s.get("status") == "done"}
     _fire_scheduled(c, ws, end_abs, int(end_clock.get("minute", 0)), events, report, pending)
     pending += opt_in.recurring_pending(c, [s["recurring"] for s in ws.get("scheduled", [])
@@ -1585,7 +1589,141 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
     from .gifts import night_line
     if end_abs > start_abs and (pair := night_line(c, end_abs)):
         report.append(pair)
-    return {"events": events, "knowledge": knowledge, "report": report, "pending": pending}
+    return {"events": events, "knowledge": knowledge, "report": collapse_lines(report), "pending": collapse_lines(pending)}
+
+
+def collapse_lines(lines: list[str]) -> list[str]:
+    """O tick de muitos dias repetia a mesma linha (o skip de 900 dias deu 360 iguais e 8 ⏰ do mesmo relógio): a igual vira
+    uma com (×N), e o mesmo relógio que andou vários segmentos, uma linha de/até. A ordem é a da primeira vez."""
+    out: list[str] = []
+    seen: dict[str, int] = {}
+    count: dict[str, int] = {}
+    for ln in lines:
+        m = re.fullmatch(r"(⏰ .+) (\d+)/(\d+)", ln)
+        key = f"{m[1]}/{m[3]}" if m else ln
+        if key in seen:
+            count[key] += 1
+            if m:
+                out[seen[key]] = re.sub(r"(\d+)(?:→\d+)?/(\d+)$", lambda x: f"{x[1]}→{m[2]}/{x[2]}", out[seen[key]])
+            continue
+        seen[key], count[key] = len(out), 1
+        out.append(ln)
+    return [ln + (f" (×{count[k]})" if count[k] > 1 and not re.search(r"→\d+/\d+$", ln) else "")
+            for k, ln in zip(seen, out)]
+
+
+def skip_block(c: Campaign, ws: dict, start_abs: int, end_abs: int, report: list[str], pending: list[str]) -> None:
+    """O recorrente com ``skip_block`` (rules/world.json#recurring) se resolve em bloco no time.skip (decisão do autor de
+    2026-12-27, o downtime do Blades in the Dark e do Xanathar's): as vezes que ele vence no skip saem feitas, o pagamento de
+    cada uma rolado na faixa do rank do PC (economy.json#quest_rewards) e somado no dinheiro dele, e uma complicação rolada a
+    cada every_days, que fica pendente para o World. O dado vai ao dice/log uma vez por janela (a recusa refeita não rola outra)."""
+    from .dice import append_log, read_log, roll
+    from .opt_in import world_rules
+
+    pc_id = c.meta.get("player_character")
+    pc = c.character(pc_id) or {}
+    for rule in world_rules(c).get("recurring") or []:
+        b = rule.get("skip_block")
+        rows = [x for x in ws.get("scheduled", []) or [] if x.get("recurring") == rule["id"] and x.get("status") == "pending"
+                and start_abs < int(x.get("day", 0)) <= end_abs]
+        if not b or not rows:
+            continue
+        key = f"{rule['id']}:{start_abs}:{end_abs}"
+        done = next((r for r in read_log(c.root).values() if r.get("kind") == "skip_block" and r.get("key") == key), None)
+        if done is None:
+            rank = str(functools.reduce(lambda d, k: d.get(k) if isinstance(d, dict) else None, b["rank_path"].split("."), pc))
+            band = (c.universe.rules("economy").get("quest_rewards") or {}).get(rank) or [0, 0]
+            lo = int(band[0] or 0)
+            hi = int(band[1]) if band[1] is not None else lo
+            pay = sum(lo + roll(f"1d{hi - lo + 1}")["total"] - 1 for _ in rows) if hi > lo else lo * len(rows)
+            comp = b["complication"]
+            every = int(comp["every_days"])
+            hits = [min(end_abs, start_abs + i * every + every // 2) for i in range(max(1, math.ceil((end_abs - start_abs) / every)))
+                    if roll(comp["die"])["total"] in comp["on"]]
+            done = append_log(c.root, {"kind": "skip_block", "key": key, "rule": rule["id"], "n": len(rows), "rank": rank,
+                                       "expr": f"{len(rows)}× faixa {rank}; {comp['die']} a cada {every} dias", "total": pay,
+                                       "complications": hits})
+        for x in rows:
+            x["status"], x["skip_block"] = "done", True
+        if done["total"] and pc_id:
+            new = c.load_copy(c.character_path(pc_id))
+            new.setdefault("money", {})["copper"] = int((new.get("money") or {}).get("copper") or 0) + int(done["total"])
+            c.stage(c.character_path(pc_id), new)
+        label = rule.get("label", rule["id"])
+        report.append(f"🗂️ {label} no skip: {done['n']} vezes (dias {rows[0]['day']}–{rows[-1]['day']}), pagamento somado "
+                      f"{done['total']} no dinheiro do PC ({done['n']} × a faixa {done['rank']} de economy.json#quest_rewards, "
+                      f"dice/log), {len(done['complications'])} complicação(ões) ({done['expr'].split('; ')[1]}, "
+                      f"{'/'.join(map(str, b['complication']['on']))} = complicação)")
+        pending.extend(f"🗂️ complicação de {label} no skip, perto do dia {d}: {b['complication']['rule']}" for d in done["complications"])
+        if b.get("fame"):
+            pending.append(f"🗂️ {label}: {b['fame']} ({done['n']} vezes)")
+
+
+def skip_queue_rows(c: Campaign, start_abs: int, end_abs: int) -> list[dict]:
+    """O time.skip agenda a fila do cânone que atravessa (decisão do autor de 2026-12-27: o skip de 900 dias passou pelo
+    Exame e pela invasão com a fila parada no 1º evento): do evento agendado, o próximo da ordem pelo interval dele, com o
+    dado no dice/log, até o primeiro que cai depois do skip. Para no que o World decide: o que depende de um evento que caiu,
+    o sem interval legível e o regime aberto. Devolve as linhas novas de agent_state/world.json#scheduled."""
+    from .dice import append_log, read_log, roll
+    from .validate import pc_took
+
+    if (c.meta.get("config") or {}).get("canon_regime", "sincronizado") != "sincronizado":
+        return []
+    canon = c.universe.canon()
+    queue = sorted((r for r in canon.values() if r.get("type") == "queue_event"), key=lambda r: (r.get("year", 0), r.get("order", 0)))
+    rows = {x.get("canon_queue"): x for x in c.load("agent_state/world.json", {}).get("scheduled", []) or [] if x.get("canon_queue")}
+    log = read_log(c.root).values()
+    pc, took = c.meta.get("player_character"), pc_took(c)
+    out: list[dict] = []
+    for r in queue:
+        if r["id"] in rows:
+            continue
+        iv = r.get("interval") or {}
+        prev = rows.get(iv.get("from")) or {}
+        base = c.meta.get("start_day") if iv.get("from") == "marco" else prev.get("day")
+        m = re.fullmatch(r"\s*(\d+)\s*(?:[–-]\s*(\d+))?\s*", str(iv.get("dias", "")))
+        if not isinstance(base, int) or not m or prev.get("status") == "cancelled" \
+                or any((rows.get(q) or {}).get("status") == "cancelled" for q in r.get("requires") or []):
+            break
+        lo, hi = int(m[1]), int(m[2] or m[1])
+        done = next((x for x in log if x.get("kind") == "skip_queue" and x.get("queue") == r["id"]), None)
+        if done is None and hi > lo:
+            done = append_log(c.root, {"kind": "skip_queue", "queue": r["id"], "expr": f"1d{hi - lo + 1}",
+                                       "total": roll(f"1d{hi - lo + 1}")["total"]})
+        day = int(base) + lo + (int(done["total"]) - 1 if done else 0)
+        if day > end_abs:
+            break
+        mine = r.get("protagonist") in took
+        rows[r["id"]] = row = {
+            "id": f"SCH_{r['id']}", "day": day, "status": "pending", "canon_queue": r["id"],
+            "description": f"{r['name']} (fila do cânone, agendado pelo skip: {iv['from']} + {lo}{f'–{hi}' if hi > lo else ''} dias"
+                           f"{', ' + iv['nota'] if iv.get('nota') else ''})",
+            "event": {"type": "world", "importance": 8, "summary": r.get("summary") or r["name"], **({"actors": [pc]} if mine and pc else {})},
+            **({"waits_pc": True} if mine and pc else {})}
+        out.append(row)
+    return out
+
+
+def skip_stop(c: Campaign, start_abs: int, end_abs: int, new_rows: list[dict]) -> tuple[int, str] | None:
+    """O primeiro dia do skip que é do PC (decisão do autor de 2026-12-27, 'o skip para sozinho'): o agendado com ele em
+    event.actors ou na agenda dele, o evento da fila cujo protagonista ele substitui e o prazo da quest aberta. Devolve
+    (dia, porquê) ou None; o de hoje ainda pendente também conta (o skip recusa: o turno de hoje o joga)."""
+    from .validate import pc_took
+
+    pc, took, canon = c.meta.get("player_character"), pc_took(c), c.universe.canon()
+    found: list[tuple[int, str]] = []
+    for x in [*(c.load("agent_state/world.json", {}).get("scheduled", []) or []), *new_rows]:
+        d = x.get("day")
+        if x.get("status") in ("done", "cancelled") or not isinstance(d, int) or not start_abs <= d <= end_abs:
+            continue
+        if pc in ((x.get("event") or {}).get("actors") or []) or x.get("agenda") \
+                or (canon.get(x.get("canon_queue") or "") or {}).get("protagonist") in took:
+            found.append((d, f"{x.get('id')}: {x.get('description')}"))
+    for qid, q in c.quests().items():
+        d = q.get("deadline_day")
+        if q.get("status") in ("open", "accepted") and isinstance(d, int) and start_abs <= d <= end_abs:
+            found.append((d, f"prazo da quest {qid}"))
+    return min(found) if found else None
 
 
 def _queue_when(c: Campaign, ws: dict, r: dict) -> str:
