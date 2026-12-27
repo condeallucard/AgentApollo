@@ -791,3 +791,25 @@ class NarutoSourceImportTest(unittest.TestCase):
                          "entities/factions/fac_gato.json"} <= set(clocks))
         gato = clocks["entities/factions/fac_gato.json"]  # enche no dia do País das Ondas: marco (D0 = 9) + 30 (fila_02)
         self.assertEqual(gato["next_tick_day"] + gato["cadence_days"] * (gato["segments"] - 1), 9 + 30)
+
+
+class ConductRulesLiftedTest(unittest.TestCase):
+    """Leva 338: as regras de condução que o engine lê com 'or {}' viviam só no MT, e o Naruto e o Solo Leveling rodavam sem
+    elas (o dia longo, o menu na beira, a altitude da cena, o pulo pedido, as muletas); o Naruto recusava todo casamento
+    (customs vazio). Agora vêm do _base, e o Naruto leva os três costumes da lore-cultura §4, polígamos por regra de mesa."""
+
+    def test_every_universe_runs_the_conduct_rules(self):
+        from engine.universe import get_universe
+        for uid in ("mushoku_tensei", "naruto", "solo_leveling"):
+            u = get_universe(uid)
+            for key in ("long_stay", "menu_edge", "scene_altitude", "skip_request", "prose_tics"):
+                self.assertIn(key, u.rules("narration"), f"{uid}: {key}")
+            self.assertEqual(u.rules("social")["marriage_and_family"]["bond_step_per_turn"], 1, uid)
+            self.assertIn("meios_fora", u.rules("laws")["jurisdiction"], uid)
+
+    def test_naruto_marries_by_its_own_customs(self):
+        from engine.universe import get_universe
+        fam = get_universe("naruto").rules("social")["marriage_and_family"]
+        self.assertEqual(set(fam["customs"]), {"cla_grande", "shinobi_comum", "civil"})
+        self.assertEqual(set(fam["polygamy_customs"]), set(fam["customs"]))
+        self.assertNotIn("milis", fam["customs"])  # o costume do MT não vaza

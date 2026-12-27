@@ -4,9 +4,14 @@
     "source": "SM §28",
     "global_exception": "entrar nas Sete Potências (monumentos se atualizam no mundo inteiro)",
     "racial": "raças temidas carregam fama negativa DE NASCENÇA que feito nenhum apaga rápido",
-    "anomaly_reaction": {"source": "L-ORG §3, §6; canon org_igreja_milis#reaction_to_anomaly", "threshold_source": "rpg_adaptation",
-      "reactors": ["org_igreja_milis"],
-      "rule": "culto a pessoa viva (facção com 'venerates') ou renome ≥ limiar numa região: o tick lembra a reação da Igreja (Aceitação corteja e canoniza informalmente; Expulsão investiga e isola — ao mesmo tempo) até existir um fio ativo com o reator em 'related'"}
+    "anomaly_reaction": {
+      "source": "L-ORG §3, §6; canon org_igreja_milis#reaction_to_anomaly",
+      "threshold_source": "rpg_adaptation",
+      "reactors": [
+        "org_igreja_milis"
+      ],
+      "rule": "culto a pessoa viva (facção com 'venerates') ou renome ≥ limiar numa região: o tick lembra a reação da Igreja (Aceitação corteja e canoniza informalmente; Expulsão investiga e isola — ao mesmo tempo) até existir um fio ativo com o reator em 'related'"
+    }
   },
   "nobility": {
     "source": "SM §29 (padrão Asura)",
@@ -77,30 +82,6 @@
     "seats_source": "SM §4 (ordem da pedra do projeto; o nome selado de Laplace é a 7ª, L-NPC §1)"
   },
   "marriage_and_family": {
-    "source": "SM §32, L-CULT §3",
-    "bond_step_per_turn": 1,
-    "bond_step_source": "rpg_adaptation",
-    "bond_step_note": "SM §32: o nível sobe por CENA e a regressão vem com aviso antes da ruptura — ±1 por turno, com a linha em history (porquê) no mesmo turno (BOND_JUMP, BOND_UNSOURCED)",
-    "spouse_edge": "casamento = edges[].conjuge = {costume, desde_turn} nos DOIS lados (MARRIAGE_MUTUAL); costume ∈ customs (MARRIAGE_CUSTOM); só adultos (CONTENT_POLICY), com cerimônia registrada (evento com os dois — MARRIAGE_UNRECORDED); cônjuge que entra numa casa com outros: cada cônjuge NPC reage no turno (HOUSE_REACTION) e cada par de cônjuges tem relação própria registrada (SPOUSE_PAIR)",
-    "polygamy_customs": ["asura_nobreza", "continente_demonio"],
-    "polygamy_note": "SM §32 e L-CULT §3: poligamia aceita e regulada na nobreza de Asura; no Continente Demônio varia por povo (rpg_interpretation: aceita). Quem tem mais de um cônjuge só pode tê-los por costume polígamo (POLYGAMY_CUSTOM) — o voto de Milis é monogâmico",
-    "children": "filho registra profile.parents (personagens existentes; adultos no nascimento — CHILD_PARENTS)",
-    "core": "casar e ter filhos é PARTE DO JOGO, não epílogo",
-    "romance_with_will": "NPCs se apaixonam, ciúmam, recusam, tomam iniciativa, seguem em frente se ignorados e GUARDAM mágoa de anos; o interesse romântico é PERSONAGEM, nunca recompensa",
-    "bond_rules": [
-      "sobe por CENA (tempo junto, promessa cumprida, vulnerabilidade, estar lá no pior dia), nunca por presentes acumulados",
-      "skip mantém, não constrói",
-      "nível 3+: a intimidade EXISTE nas cenas",
-      "regressão é possível e narrada: o GM mostra o esfriamento ANTES da ruptura"
-    ],
-    "bond_sheet": [
-      "físico (1–2 linhas, registro direto)",
-      "nível 0–5",
-      "o que quer da vida",
-      "agenda própria atual",
-      "ferida/limite",
-      "última cena + pendência"
-    ],
     "customs": {
       "asura_nobreza": "poligamia aceita e regulada; segunda esposa e concubina são posições oficiais",
       "plebe_central": "monogamia prática",
@@ -109,14 +90,11 @@
       "begaritt": "vários povos sem casamento formal; crianças criadas pela vila",
       "continente_demonio": "varia por povo; meritocracia"
     },
-    "multi_spouse_house": [
-      "cada par de cônjuges tem relação PRÓPRIA (aliadas, rivais, irmãs de escolha, tensão) — registrar em relationships/",
-      "tempo é o recurso: atenção é a moeda da casa; vínculo negligenciado esfria na frente do jogador",
-      "cada uma é alguém: agenda própria fora do casamento",
-      "entrada de alguém novo nunca é só decisão do PC: a casa reage (aprovação, teste, veto, ciúme)",
-      "filhos herdam a casa inteira: teias de criação, favoritismo, herança"
+    "polygamy_customs": [
+      "asura_nobreza",
+      "continente_demonio"
     ],
-    "generations": "filhos crescem nos skips, herdam talentos e teimosias (nunca a Herança do Reencarnado: rules/origins.json#origins.heritage.descendants) e podem virar personagens jogáveis; pais envelhecem e morrem; a família é a maior recompensa E a maior vulnerabilidade",
-    "jealousy_betrayal": "drama adulto com causa, consequência e (às vezes) reparo"
+    "polygamy_note": "SM §32 e L-CULT §3: poligamia aceita e regulada na nobreza de Asura; no Continente Demônio varia por povo (rpg_interpretation: aceita). Quem tem mais de um cônjuge só pode tê-los por costume polígamo (POLYGAMY_CUSTOM) — o voto de Milis é monogâmico",
+    "customs_source": "SM §32, L-CULT §3"
   }
 }

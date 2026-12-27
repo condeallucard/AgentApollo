@@ -30,5 +30,19 @@
       "race_humano": "incerto"
     },
     "chance_note": "no Naruto toda NPC é humana: a humana rola com 50% (incerto), a frequência de uma rua mista do MT; vale no 💗 do corpo e no dado do gosto do PC (#npc_temperament.pc_likes). Decisão do autor, 2026-11-30 (pop-up: 'aplicar isso no Naruto também. Só o MT fica igual')"
+  },
+  "marriage_and_family": {
+    "source": "NARUTO RPG world/lore-cultura.md §4 (clã, herança e casamento); poligamia: regra de mesa criada, decisão do autor de 2026-12-27 ('Cânone + poligamia'), a obra não fala dela (o 'ato de restauração do clã' é fanfic)",
+    "customs": {
+      "cla_grande": "casamento político: preserva a linhagem, sela aliança, dá herdeiro com kekkei genkai; pede o aval do chefe do clã, e o afeto é bônus, não requisito (lore-cultura §4)",
+      "shinobi_comum": "livre entre shinobi sem linhagem, por escolha dos dois; é aí que o mundo respira (lore-cultura §4)",
+      "civil": "civis e a corte do Daimyō: casa-se pela família e pelo dinheiro, como nos países feudais"
+    },
+    "polygamy_customs": [
+      "cla_grande",
+      "shinobi_comum",
+      "civil"
+    ],
+    "polygamy_note": "criada (regra de mesa do autor): a casa com vários cônjuges é aceita nos três costumes; no clã grande, cada cônjuge novo passa pelo chefe do clã como qualquer casamento de linhagem"
   }
 }

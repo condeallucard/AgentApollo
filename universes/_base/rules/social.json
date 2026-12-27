@@ -46,7 +46,11 @@
     "other_region_days": 45,
     "other_continent_days": 180,
     "routes": "o povoado ligado à origem por rota gravada (routes de qualquer das duas pontas, rules/travel.json#routes) entra com os dias da rota",
-    "weight": {"comum": 1, "notavel": 2, "extraordinario": 4},
+    "weight": {
+      "comum": 1,
+      "notavel": 2,
+      "extraordinario": 4
+    },
     "weight_note": "o prazo de cada nível ÷ o peso, mínimo 1 dia: comum é o boato de feira e de estrada; notável, o feito que a cidade inteira viu; extraordinário, o que corre por correio, pregoeiro e mercador ao mesmo tempo (palácio que sobe, império proclamado, morte de rei). turn add rumor --peso <peso>; mudar o peso de um rumor ativo: set rumors '{\"rumor\": \"R…\", \"reach\": \"refazer\", \"weight\": \"<peso>\"}' --append num meta.retcon",
     "distortion": "sempre distorcido ('ouvi que você matou VINTE' — foram três)"
   },
@@ -74,21 +78,38 @@
   "sheet_change_line": {
     "source": "Demiurgus T-024 (decisões do autor, 2026-11-27: o íntimo descoberto vai à ficha; o caráter anda pela trajetória em período e skip; «isso deve mostrar na narração quando mudar para o player poder ir acompanhando»); de NARUTO RPG dm/MUNDO-VIVO.md 45-C-4 ①-B; régua: Monsterhearts (toda cena de sexo mexe na ficha)",
     "mark": "🌱",
-    "fields": {"personality": "jeito", "wants": "o que quer", "desire_line": "o desejo", "fetish": "o fetiche", "intimate": "no íntimo"},
+    "fields": {
+      "personality": "jeito",
+      "wants": "o que quer",
+      "desire_line": "o desejo",
+      "fetish": "o fetiche",
+      "intimate": "no íntimo"
+    },
     "rule": "Campo da ficha de NPC em fields que muda num turno de jogo, de mundo ou de skip pede na prosa a linha «🌱 <nome> · <o que mudou>: <numa frase>» no ponto em que muda (CONSEQUENCE_LINE), como o 🤝 do vínculo; no turno meta, aviso para o fechamento mostrar. Corpo e peito ficam fora: a edição deles é o retrato ficando preciso (BODY_MISSING), não a pessoa mudando; campo vazio que se preenche também é retrato",
-    "skip_review": ["personality", "wants", "desire_line"],
+    "skip_review": [
+      "personality",
+      "wants",
+      "desire_line"
+    ],
     "skip_note": "O turno que anda 1 dia ou mais (período, skip) lembra, no SKIP_FLOWS, a ficha de quem tem vínculo em cast_rotation.bond_at_least ou cena íntima com o PC: o que o tempo com ele mudou nela (a tímida que deixou a vergonha, o vício que mingua, o gosto que nasce), pela trajetória, ou o que fica, dito na prosa. Nunca em minutos de cena; nada vira cobrança ao PC. Aviso, não recusa (decisão do autor, 2026-11-27)"
   },
   "scene_cast": {
     "source": "rpg_adaptation, recado nº 26 do Designer (2026-11-06, decisão do autor: privacidade do PC e escala, 'imagine quando eu tiver 2000 Quincys'); a câmara privada dos Tudor (Privy Chamber, 1494; Borman, Private Lives of the Tudors): o acesso ao rei em anéis, com guarda em cada porta",
-    "rings": {"em_cena": "scene.present: quem age ou fala, sempre nomeado", "em_volta": "uma linha de gente no texto, sem ficha ('trinta Quincys treinam no pátio'); ganha ficha quando o PC fala com ele ou quando age por motivo próprio", "longe": "a população e o sentimento do domínio, em números (rpg-domain)"},
+    "rings": {
+      "em_cena": "scene.present: quem age ou fala, sempre nomeado",
+      "em_volta": "uma linha de gente no texto, sem ficha ('trinta Quincys treinam no pátio'); ganha ficha quando o PC fala com ele ou quando age por motivo próprio",
+      "longe": "a população e o sentimento do domínio, em números (rpg-domain)"
+    },
     "companion": "estar com o PC não é estar na sala: o NPC de vínculo tem lugar e ritmo próprios (casa, ofício, treino); quando a cena acaba ele vai para onde a intenção dele manda, e a iniciativa seguinte dele roda fora de cena",
     "private": "local com 'private_to' (lista de ids; vazia = só o PC) é privado: o PC está sozinho por padrão, e quem está na lista entra como em casa (o cônjuge no quarto do casal). Os outros precisam de motivo gravado (chamado, agenda ou decisão com --motive ou --uses) e batem na porta; quem abre é o jogador. NPC fora da lista no scene.present do lugar privado sem decisão com motivo no turno: aviso SCENE_PRIVATE no apply",
     "crowd": {
       "source": "decisão do autor de 2026-11-29 (leva do Carisma): reação de admiração em ~15% dos turnos narrados do Don e ~7% do Dante; o autor recusou tirar NPC da multidão (ruído, fichas demais)",
       "attr": "CAR",
       "from_value": 18,
-      "private_kinds": ["quarto", "aposento"],
+      "private_kinds": [
+        "quarto",
+        "aposento"
+      ],
       "line": "a gente em volta reage ao PC em uma ou duas linhas da narração, na medida da régua do CAR: comenta, cochicha, olha de novo, ri baixo (ex.: duas mulheres na barraca, olha que homem bonito). É o anel em_volta: texto de multidão, sem ficha, sem NPC novo e sem ninguém vir até o PC"
     }
   },
@@ -99,11 +120,20 @@
     "note": "Achado dante_silbern T000225 (2026-11-08): na S0004, 52 turnos sem /salvar, nenhum vínculo mudou (Frida em 1 depois do juramento e do banho); o único gatilho era o session review. Medido nas duas mesas, cenas sem revisão por NPC: dante até 11 (Aden), Gerard e Pernida 9, Rolf 7, Frida e Hilda 6; klein até 10 (Apeiron). Recusas que o limiar daria no histórico: 3 cenas = dante 40 e klein 25; 4 = 25 e 10; 5 = 15 e 6 (em ~228 turnos cada). 4 fica no meio: companheiro de todo dia revisa a cada 2 a 3 dias de jogo. Outros jogos revisam por cena e mostram a mudança na hora (Persona: o rank do social link a cada encontro; Monsterhearts e Masks: strings e influência movidas dentro da cena); a revisão periódica do Pendragon (fase de inverno) é o modelo do session review, que falha em sessão longa."
   },
   "intimate_review": {
-    "sheet_fields": ["intimate", "body", "chest", "fetish", "desire_line"],
+    "sheet_fields": [
+      "intimate",
+      "body",
+      "chest",
+      "fetish",
+      "desire_line"
+    ],
     "sheet_note": "Demiurgus T-024 (decisão do autor, 2026-11-27, pop-up; de NARUTO RPG dm/MUNDO-VIVO.md 45-C-4: o íntimo descoberto entra como verdade e faz o relacionamento valer): a linha nova da aresta (não o fica) leva o mesmo fato à ficha dela no mesmo turno, num destes campos do profile, ou o apply recusa (INTIMATE_NOT_ON_SHEET). Medido: na don_asura, 0 de 19 linhas íntimas chegaram à ficha; o profile só mudava quando o jogador pedia (OOC)",
     "source": "decisão do autor, 2026-11-12 (pop-up, leva 150; don_asura T000075–T000077: a Beatriz disse que foi a primeira vez assim, a boca dele e ela olhando o rosto dele, e só o K0421 e o vínculo guardaram; o profile.intimate ficou o de antes e o 🫂 não o mostrava); régua: os sex moves do Monsterhearts (toda cena de sexo mexe na ficha) e as memórias de amante do Crusader Kings",
     "rule": "A cena íntima com o PC (turno de jogo com content_flags em flags e o PC entre actor, alvos e content_participants) deixa marca na aresta da NPC para ele. O turno de jogo que fecha a cena (leva o PC a outro dia ou lugar) recusa (INTIMATE_STALE) até a revisão, e o turn new a avisa enquanto a cena está aberta: a linha do vínculo em history (change 0 = fica, ou ±1 com o inc no bond; don_asura T000093, a Ingrid saiu da cena em 1) e a entrada {turn, line} em edges[to=<pc>].intimate, uma linha concreta do que ela descobriu, passou a pedir ou deixou de gostar com ele, pelo que a cena mostrou e ela sabe; nada mudou é {turn, fica: true}. A revisão pode vir antes, no depois da mesma cena. O 🫂 mostra, de quem já teve cena íntima com o PC, o profile.intimate (como é no íntimo, em geral) e as últimas linhas da aresta (show), para a próxima cena partir do que eles já têm. A lista só cresce: a entrada nova vai com append, a de antes fica (INTIMATE_REWRITE; correção do autor por turno meta.), e a revisão seguinte pede só os beats depois da última. Só NPC com aresta própria para o PC; só adultos",
-    "flags": ["intimidade", "sexual"],
+    "flags": [
+      "intimidade",
+      "sexual"
+    ],
     "show": 3
   },
   "attitude_review": {
@@ -120,11 +150,19 @@
   "pc_desire": {
     "source": "projeto (decisão do autor, 2026-11-02; recado nº 18 do Designer, v4)",
     "rule": "profile.desire {attracted_to: [sexos do profile.sex], taste: as palavras do jogador, likes: o que ele gosta numa NPC (#npc_temperament.pc_likes), draws: os traços dele que atraem a NPC (#npc_interest.draws)} na ficha do PC; mulher trans se grava com o sex dela. Romance, intimidade ou sexo do PC com NPC fora do attracted_to é recusado (DESIRE_ORIENTATION); o NPC deseja quem quiser. Cada NPC nova, romance_eligible e de um sexo do attracted_to, ganha do dado do engine, no turn add que a cria e sem o Mestre chamar, profile.desire_match: a resposta do oráculo na chance da raça, gravada também no dice/log; valor do Mestre diferente do dado é recusado (DESIRE_ROLL_OVERRIDE). Quem já tem ficha não rola. O apply confere a faixa no build e no chest (DESIRE_BODY_MISMATCH): palavra do gosto em todo SIM, nenhuma no NÃO",
-    "chance": {"race_humano": "improvavel", "default": "incerto"},
+    "chance": {
+      "race_humano": "improvavel",
+      "default": "incerto"
+    },
     "chance_note": "regra de mundo do autor, camada projeto: humana rola com 30%, toda outra raça adulta com 50% (elfa, anã, bestial, demônio, mestiça e as demais); o cânone não fala de proporção por raça. Raça de aparência infantil não rola (romance_eligible)",
-    "bands": {"SIM (excepcional)": "extraordinário: o gosto no extremo, mesmo para a raça dela, o corpo que a rua inteira nota vestida; na humana, a rara entre as humanas",
-              "SIM": "tem o gosto", "SIM, mas": "tem, mas algo o encobre na hora (armadura, roupa de trabalho, capa, escuro)",
-              "NÃO, mas": "o traço perto do grau do gosto, sem chegar", "NÃO": "sem o gosto no grau dele: o corpo que ela tiver, pela raça e pela vida dela, e o traço pode estar nele em grau comum; o NÃO não é o contrário do gosto", "NÃO (excepcional)": "longe do gosto"},
+    "bands": {
+      "SIM (excepcional)": "extraordinário: o gosto no extremo, mesmo para a raça dela, o corpo que a rua inteira nota vestida; na humana, a rara entre as humanas",
+      "SIM": "tem o gosto",
+      "SIM, mas": "tem, mas algo o encobre na hora (armadura, roupa de trabalho, capa, escuro)",
+      "NÃO, mas": "o traço perto do grau do gosto, sem chegar",
+      "NÃO": "sem o gosto no grau dele: o corpo que ela tiver, pela raça e pela vida dela, e o traço pode estar nele em grau comum; o NÃO não é o contrário do gosto",
+      "NÃO (excepcional)": "longe do gosto"
+    },
     "line": "o build tem o gosto (profile.desire.taste) no grau da faixa, com forma e um traço só dela (portrait.trait_families); gente da cidade, nunca prêmio nem preço. O dado decide o corpo; o que sente e quer é dela (rpg-npc-act)",
     "author_override": "a troca do autor contra o dado (achado dante T000255): turno meta.retcon com op set no caminho exato (profile.desire_match, profile.pc_interest, profile.temperament, profile.guard), valor da tabela da regra e reason retcon:autor:<motivo>; o dado fica no dice/log e a troca no ledger. Fora disso, DESIRE_, INTEREST_ e TEMPERAMENT_ROLL_OVERRIDE recusam",
     "taste_words": "profile.desire.taste_words: as palavras do gosto (dante: [\"extremamente grande\"]); na ficha de outro, só ao lado da forma (TASTE_WORD_BARE); na prosa, uma vez por pessoa em 3 aparições (TASTE_WORD_REPEAT); o validate as pede quando há taste (TASTE_WORDS_MISSING).",
@@ -133,8 +171,30 @@
   "kinship": {
     "source": "decisão do autor, 2026-11-12 (pop-up da leva 147, a Rainha Isolde da don_asura: «com Don, nada, ela é só mãe»; a sessão zero só mandava perguntar)",
     "field": "profile.kin_of_pc",
-    "close": ["mae", "pai", "irma", "irmao", "meia_irma", "meio_irmao", "filha", "filho", "avo", "neta", "neto", "tia", "tio", "sobrinha", "sobrinho", "prima", "primo"],
-    "far_examples": ["prima_segunda", "prima_terceira", "parente_afim"],
+    "close": [
+      "mae",
+      "pai",
+      "irma",
+      "irmao",
+      "meia_irma",
+      "meio_irmao",
+      "filha",
+      "filho",
+      "avo",
+      "neta",
+      "neto",
+      "tia",
+      "tio",
+      "sobrinha",
+      "sobrinho",
+      "prima",
+      "primo"
+    ],
+    "far_examples": [
+      "prima_segunda",
+      "prima_terceira",
+      "parente_afim"
+    ],
     "rule": "O parente próximo de sangue do PC (profile.kin_of_pc em 'close'; prima e primo são os de 1º grau) não rola gosto, interesse nem temperamento, e conteúdo de desejo dele com o PC recusa CONTENT_KIN. Com o resto do mundo, nada muda (a rainha segue mulher do rei). Prima de 2º grau em diante e parente por casamento (far_examples) rolam como qualquer NPC. O autor libera um caso por meta.retcon com profile.kin_romance: true. O corpo de quem é parente continua na ficha e na primeira aparição, como de qualquer adulta: profile.body e o build vestido, sem as quatro perguntas do profile.chest (o BODY_MISSING não as cobra do parente próximo)"
   },
   "npc_temperament": {
@@ -187,26 +247,92 @@
     "fetishes_note": "decisão do autor, 2026-11-11 (leva 133: 'tem uns fetiches nada a ver também, muito evitativos ou de modelo bonzinho; tem uma que tem fetiche em nó'): o tipo sai do dado do engine (profile.fetish_kind, no dice/log, kind fetish) e o Mestre grava em profile.fetish o detalhe dela dentro do tipo; o PC inteiro não é fetiche, é a pessoa que ela quer, salvo na obcecada; um traço dele pode ser (leva 246, #npc_interest.draws); régua: as práticas mais citadas em Lehmiller, Tell Me What You Want (2018)",
     "forms": {
       "note": "o rótulo na saída pelo gênero gramatical da ficha (profile.sex m|f, ou profile.grammatical_gender): o id fica o mesmo (decisão do autor, 2026-11-09: 'para homens não deveria sair tímida, e sim tímido')",
-      "f": {"carinhosa": "carinhosa", "libido_alta": "libido alta", "fetiche": "fetiche", "exibicionista": "exibicionista", "conduz": "conduz", "entrega": "entrega", "curiosa": "curiosa", "nenhuma": "nenhuma", "timida": "tímida", "reservada": "reservada", "pouco_interesse": "pouco interesse"},
-      "m": {"carinhosa": "carinhoso", "libido_alta": "libido alta", "fetiche": "fetiche", "exibicionista": "exibicionista", "conduz": "conduz", "entrega": "entrega", "curiosa": "curioso", "nenhuma": "nenhuma", "timida": "tímido", "reservada": "reservado", "pouco_interesse": "pouco interesse"},
-      "meaning_m": {"exibicionista": "gosta de ser visto; o olhar dos outros o acende"}
+      "f": {
+        "carinhosa": "carinhosa",
+        "libido_alta": "libido alta",
+        "fetiche": "fetiche",
+        "exibicionista": "exibicionista",
+        "conduz": "conduz",
+        "entrega": "entrega",
+        "curiosa": "curiosa",
+        "nenhuma": "nenhuma",
+        "timida": "tímida",
+        "reservada": "reservada",
+        "pouco_interesse": "pouco interesse"
+      },
+      "m": {
+        "carinhosa": "carinhoso",
+        "libido_alta": "libido alta",
+        "fetiche": "fetiche",
+        "exibicionista": "exibicionista",
+        "conduz": "conduz",
+        "entrega": "entrega",
+        "curiosa": "curioso",
+        "nenhuma": "nenhuma",
+        "timida": "tímido",
+        "reservada": "reservado",
+        "pouco_interesse": "pouco interesse"
+      },
+      "meaning_m": {
+        "exibicionista": "gosta de ser visto; o olhar dos outros o acende"
+      }
     },
     "guards": {
-      "nenhuma": {"weight": 64, "meaning": "sem guarda: o temperamento aparece como é"},
-      "timida": {"weight": 12, "meaning": "tímida: cora, se esconde, custa a dizer"},
-      "reservada": {"weight": 12, "meaning": "reservada: guarda para si o que sente, mostra pouco"},
-      "pouco_interesse": {"weight": 12, "meaning": "pouco interesse: desejo responsivo, não começa, mas responde quando o vínculo é alto"}
+      "nenhuma": {
+        "weight": 64,
+        "meaning": "sem guarda: o temperamento aparece como é"
+      },
+      "timida": {
+        "weight": 12,
+        "meaning": "tímida: cora, se esconde, custa a dizer"
+      },
+      "reservada": {
+        "weight": 12,
+        "meaning": "reservada: guarda para si o que sente, mostra pouco"
+      },
+      "pouco_interesse": {
+        "weight": 12,
+        "meaning": "pouco interesse: desejo responsivo, não começa, mas responde quando o vínculo é alto"
+      }
     },
     "forbidden": [
-      {"guard": "pouco_interesse", "temperament": "libido_alta"},
-      {"guard": "pouco_interesse", "temperament": "exibicionista"},
-      {"guard": "pouco_interesse", "race": "race_bestial", "why": "o desejo é normal para eles"}
+      {
+        "guard": "pouco_interesse",
+        "temperament": "libido_alta"
+      },
+      {
+        "guard": "pouco_interesse",
+        "temperament": "exibicionista"
+      },
+      {
+        "guard": "pouco_interesse",
+        "race": "race_bestial",
+        "why": "o desejo é normal para eles"
+      }
     ],
     "opens": [
-      {"min": 0, "state": "inteira", "state_m": "inteiro", "meaning": "o temperamento aparece só em sinais, nunca em ato"},
-      {"min": 3, "state": "abrindo", "meaning": "com o PC, a sós, mostra; ainda não toma a iniciativa"},
-      {"min": 4, "state": "à vontade", "meaning": "às vezes toma a iniciativa"},
-      {"min": 5, "state": "aberta", "state_m": "aberto", "meaning": "com o PC, o temperamento aparece inteiro; a guarda fica só com os outros"}
+      {
+        "min": 0,
+        "state": "inteira",
+        "state_m": "inteiro",
+        "meaning": "o temperamento aparece só em sinais, nunca em ato"
+      },
+      {
+        "min": 3,
+        "state": "abrindo",
+        "meaning": "com o PC, a sós, mostra; ainda não toma a iniciativa"
+      },
+      {
+        "min": 4,
+        "state": "à vontade",
+        "meaning": "às vezes toma a iniciativa"
+      },
+      {
+        "min": 5,
+        "state": "aberta",
+        "state_m": "aberto",
+        "meaning": "com o PC, o temperamento aparece inteiro; a guarda fica só com os outros"
+      }
     ],
     "opens_note": "pelo vínculo dela com o PC (bond_levels); o vínculo caiu, a guarda fecha de novo"
   },
@@ -214,24 +340,66 @@
     "source": "projeto (decisão do autor, 2026-11-08; recado nº 35 do Designer); régua: Monsterhearts, 'Turn Someone On' (a atração acontece com a personagem, e ela não a escolhe)",
     "rule": "O 'à primeira vista' da NPC pelo PC, pelo dado do engine e sem o Mestre chamar: rola a NPC adulta, romance_eligible e de um sexo do profile.desire.attracted_to do PC (o filtro do pc_desire; PC sem desire não rola ninguém). A nova, no turn add que a cria; a que já existe, no turno em que está no scene.present com o PC, se o desejo por ele não se mostrou (nenhuma aresta com romance, nunca em content_participants). Rola de novo quando o vínculo com o PC passa do que tinha no último dado, até o quer, e a leitura nunca desce: o dado menor deixa a de antes (decisão do autor, 2026-11-11: «não descer sem motivo»; o 💞 diz o dado e o que ficou). Gravado no dice/log (kind interest) e em profile.pc_interest; valor do Mestre diferente do dado é recusado (INTEREST_ROLL_OVERRIDE). Quer: no turno do dado, agent_state.trajectory.procura diz o que ela procura nele e como, pela personalidade (TRAJECTORY_SHAPE); ela entra no ciclo de iniciativa e o procura_pc fica elegível sem o vínculo. Segura: trajectory.evita diz o que a segura (dever, lealdade, medo, timidez, outra pessoa, pelo estado). Quer e segura: o desejo aparece em cena, explícito (gesto, olhar, palavra, corpo), na medida da guarda; o 🫂 diz como, e a decisão que ele move leva --motive desejo (DESIRE_UNSHOWN: desire_unshown_after). Na ficha antiga, o interesse que sai é o que já existia e não se mostrou: revela-se daqui em diante, sem retcon. Interesse não é romance: a aresta romance é o que se diz ou mostra em cena, e o vínculo sobe só por cena (bond_rules). Desejo nunca é preço nem castigo; só adultos. A aversão nunca sai do dado, só da profile.stance",
     "chance": [
-      {"min": 0, "likelihood": "quase_impossivel"},
-      {"min": 8, "likelihood": "improvavel"},
-      {"min": 14, "likelihood": "incerto"},
-      {"min": 18, "likelihood": "provavel"},
-      {"min": 21, "likelihood": "provavel", "exceptional_fraction": 4},
-      {"min": 26, "likelihood": "provavel", "exceptional_fraction": 3},
-      {"min": 30, "likelihood": "provavel", "exceptional_fraction": 2}
+      {
+        "min": 0,
+        "likelihood": "quase_impossivel"
+      },
+      {
+        "min": 8,
+        "likelihood": "improvavel"
+      },
+      {
+        "min": 14,
+        "likelihood": "incerto"
+      },
+      {
+        "min": 18,
+        "likelihood": "provavel"
+      },
+      {
+        "min": 21,
+        "likelihood": "provavel",
+        "exceptional_fraction": 4
+      },
+      {
+        "min": 26,
+        "likelihood": "provavel",
+        "exceptional_fraction": 3
+      },
+      {
+        "min": 30,
+        "likelihood": "provavel",
+        "exceptional_fraction": 2
+      }
     ],
     "chance_note": "pelo CAR efetivo do PC; os min são os de attributes.json#scale_bands (abaixo de 8, sem faixa: quase_impossivel, decisão do Designer, 2026-11-08). A fração do 'age' no topo (4 e 3) é só desta regra e não muda o oráculo. Sandbox do Designer (design/pesquisa/interesse-npc.md, 100 mil rolagens por faixa): age 2%, 6%, 10%, 14%, 17%, 23%. A faixa 30 (fração 2, 35% de quer) é decisão do autor, 2026-11-11 (pop-up: o CAR 34 da don_asura valia o mesmo que 26); fica no 30 que ele escolheu, não no 31 da escala",
-    "obsession": {"source": "decisão do autor, 2026-11-12 (pop-up, leva 148; don_asura T000065: «se os SIM excepcionais fossem mais obcecados»). Medido: no CAR 30+ o 'quer' sai em 35% (10 de 24 NPCs das mesas); na fatia comum, 7 de 10", "rule": "o 'quer' cujo d100 cai no excepcional comum do oráculo (≤ chance/checks.json#oracle.exceptional_fraction) é obsessão; a fatia a mais do CAR alto fica 'quer'. Lido do dado, enquanto a ficha diz 'quer'", "line": "obcecada: pensa nele a toda hora e o procura em toda iniciativa (o lance é sempre procura_pc); a fixação é nele inteiro, não num traço, e a entrega é maior: larga o que for por ele e faz o que ele pedir; o profile.fetish dela pode ser ele inteiro (leva 246)"},
-    "draws": {"source": "decisão do autor, 2026-11-30 (pop-up, leva 246; DEV-20261130-SL-03 da klein_orleans: «a NPC pode gostar do PC, ter fetiche e obsessão por ele por motivos dele»)", "rule": "profile.desire.draws do PC: 2–5 traços dele que atraem, nas palavras do jogador na sessão zero (estrangeiro, mais novo, a pele, o sotaque, o rank). No dado do 💞 que dá quer ou segura, fora a obcecada (fixada nele inteiro, #obsession), o engine sorteia 1dN um deles, grava no dice/log (draw) e o 💞 e o 🫂 o dizem: é o porquê dela, que o Mestre escreve no trajectory.procura pela personalidade dela (o que no traço a acende) e pode ancorar o profile.fetish. O traço sorteado fica nos dados seguintes. Sem draws, o porquê é do Mestre, pela ficha do PC. Desejo nunca é preço nem castigo; só adultos"},
-    "reading": {"SIM (excepcional)": "quer", "SIM, mas": "segura", "SIM": "nota", "NÃO, mas": "nem_nota", "NÃO": "nem_nota", "NÃO (excepcional)": "nem_nota"},
-    "meaning": {"quer": "quer o PC: apaixonada ou quer a noite, e a personalidade decide qual e como; trajectory.procura no turno do dado",
-                "segura": "quer, e algo a segura: trajectory.evita diz o quê, pelo estado",
-                "nota": "nota o PC: colore a conversa, sem lance",
-                "nem_nota": "nem nota: o resto se conquista por cena, e o vínculo que sobe rola de novo (bond_rules)"},
+    "obsession": {
+      "source": "decisão do autor, 2026-11-12 (pop-up, leva 148; don_asura T000065: «se os SIM excepcionais fossem mais obcecados»). Medido: no CAR 30+ o 'quer' sai em 35% (10 de 24 NPCs das mesas); na fatia comum, 7 de 10",
+      "rule": "o 'quer' cujo d100 cai no excepcional comum do oráculo (≤ chance/checks.json#oracle.exceptional_fraction) é obsessão; a fatia a mais do CAR alto fica 'quer'. Lido do dado, enquanto a ficha diz 'quer'",
+      "line": "obcecada: pensa nele a toda hora e o procura em toda iniciativa (o lance é sempre procura_pc); a fixação é nele inteiro, não num traço, e a entrega é maior: larga o que for por ele e faz o que ele pedir; o profile.fetish dela pode ser ele inteiro (leva 246)"
+    },
+    "draws": {
+      "source": "decisão do autor, 2026-11-30 (pop-up, leva 246; DEV-20261130-SL-03 da klein_orleans: «a NPC pode gostar do PC, ter fetiche e obsessão por ele por motivos dele»)",
+      "rule": "profile.desire.draws do PC: 2–5 traços dele que atraem, nas palavras do jogador na sessão zero (estrangeiro, mais novo, a pele, o sotaque, o rank). No dado do 💞 que dá quer ou segura, fora a obcecada (fixada nele inteiro, #obsession), o engine sorteia 1dN um deles, grava no dice/log (draw) e o 💞 e o 🫂 o dizem: é o porquê dela, que o Mestre escreve no trajectory.procura pela personalidade dela (o que no traço a acende) e pode ancorar o profile.fetish. O traço sorteado fica nos dados seguintes. Sem draws, o porquê é do Mestre, pela ficha do PC. Desejo nunca é preço nem castigo; só adultos"
+    },
+    "reading": {
+      "SIM (excepcional)": "quer",
+      "SIM, mas": "segura",
+      "SIM": "nota",
+      "NÃO, mas": "nem_nota",
+      "NÃO": "nem_nota",
+      "NÃO (excepcional)": "nem_nota"
+    },
+    "meaning": {
+      "quer": "quer o PC: apaixonada ou quer a noite, e a personalidade decide qual e como; trajectory.procura no turno do dado",
+      "segura": "quer, e algo a segura: trajectory.evita diz o quê, pelo estado",
+      "nota": "nota o PC: colore a conversa, sem lance",
+      "nem_nota": "nem nota: o resto se conquista por cena, e o vínculo que sobe rola de novo (bond_rules)"
+    },
     "desire_unshown_after": 3,
-    "desire_unshown_by_guard": {"nenhuma": 1},
+    "desire_unshown_by_guard": {
+      "nenhuma": 1
+    },
     "desire_unshown_by_guard_note": "decisão do autor, 2026-11-11 (pop-up, leva 136): pela guarda; a sem guarda avisa já na 1ª decisão em cena com o PC sem o desejo (na don_asura, a Mila: 10 de 11 decisões eram reação, «recebe», «obedece», «mostra a casa»); as outras guardas seguem no desire_unshown_after",
     "desire_note": "decisão do autor, 2026-11-11 (pop-up, leva 133: 'o desejo realmente não aparece, está muito comportado'). Medido na dante, T000113 em diante: das 46 decisões das NPCs com temperamento desde 2026-11-08, 5 traziam o desejo (fetiche 0 de 12, exibicionista 0 de 3). Aviso, não recusa: a NPC que quer o PC (quer, segura) e decide em cena com ele desire_unshown_after vezes seguidas sem --motive desejo",
     "pc_terms": {
@@ -253,15 +421,43 @@
     "unmarked": "evento com public_summary, testemunhas e o PC em actors, de importância ≥ unmarked_min_importance, com o feat em branco: FEAT_UNMARKED no apply e no validate até o Mestre dizer feat true (com feat_rank) ou feat false (achado dante_silbern E000259, 2026-11-08; medido: 3 na dante, 0 na klein)",
     "days": 7,
     "days_source": "rpg_adaptation: era o prazo do rumor à cidade vizinha antes da leva 123 (o rumor agora chega em 2 dias; o prazo do eco ficou em 7)",
-    "positive_kinds": ["premio", "presente", "favor_devido", "oferta", "convite", "desconto", "hospitalidade", "mecenas", "titulo"],
-    "negative_kinds": ["medo", "cobica"],
+    "positive_kinds": [
+      "premio",
+      "presente",
+      "favor_devido",
+      "oferta",
+      "convite",
+      "desconto",
+      "hospitalidade",
+      "mecenas",
+      "titulo"
+    ],
+    "negative_kinds": [
+      "medo",
+      "cobica"
+    ],
     "prefer_positive": "medo e cobiça são eco legítimo quando o feito pede (massacre, poder exibido), mas o feito precisa de pelo menos um eco positivo; só negativo vira aviso ECHO_ONLY_NEGATIVE, que o GM mantém apenas com motivo",
     "by_scale": {
-      "local": {"money_as_quest_rank": "D", "examples": "refeição e pousada por conta da casa, desconto no ofício, favor devido, presente de artesão"},
-      "cidade": {"money_as_quest_rank": "C", "examples": "prêmio em dinheiro, presente de valor, convite a salão ou guilda, oferta de patrocínio"},
-      "regiao": {"money_as_quest_rank": "B", "examples": "contrato exclusivo, mecenas, audiência com nobre, item de família oferecido"},
-      "reino": {"money_as_quest_rank": "A", "examples": "título, terra, posto na corte, pensão da coroa"},
-      "mundo": {"money_as_quest_rank": "S", "examples": "monumento, convite de soberano, aliança de casa grande"}
+      "local": {
+        "money_as_quest_rank": "D",
+        "examples": "refeição e pousada por conta da casa, desconto no ofício, favor devido, presente de artesão"
+      },
+      "cidade": {
+        "money_as_quest_rank": "C",
+        "examples": "prêmio em dinheiro, presente de valor, convite a salão ou guilda, oferta de patrocínio"
+      },
+      "regiao": {
+        "money_as_quest_rank": "B",
+        "examples": "contrato exclusivo, mecenas, audiência com nobre, item de família oferecido"
+      },
+      "reino": {
+        "money_as_quest_rank": "A",
+        "examples": "título, terra, posto na corte, pensão da coroa"
+      },
+      "mundo": {
+        "money_as_quest_rank": "S",
+        "examples": "monumento, convite de soberano, aliança de casa grande"
+      }
     },
     "money": "dinheiro dado como eco fica na faixa de economy.json#quest_rewards do rank da escala (anti-inflação, SM §24)",
     "record": "o eco é um evento com 'echo_of': <id do feito> (ou lista) e 'echo_kind'; aviso ECHO_MISSING no apply, validate e recap quando o feito passa 'days' dias sem eco"
@@ -272,8 +468,17 @@
     "offstage_after_turns": 8,
     "offstage_per_tick": 3,
     "per_tick_note": "rpg_adaptation, decisão do autor (2026-10-24, pop-up): o tick lista até 3 iniciativas fora de cena (plano ou prazo primeiro, depois quem decidiu há mais tempo); as outras seguem vencidas para o tick seguinte. Em cena e com agenda (SCH) vencida, sempre, fora da conta. Dungeon World, 'think offscreen'",
-    "moves": {"avanco": 3, "contato": 2, "descoberta": 2, "dramatica": 2, "procura_pc": 1, "nada": 1},
-    "moves_if_wants_pc": {"procura_pc": 3},
+    "moves": {
+      "avanco": 3,
+      "contato": 2,
+      "descoberta": 2,
+      "dramatica": 2,
+      "procura_pc": 1,
+      "nada": 1
+    },
+    "moves_if_wants_pc": {
+      "procura_pc": 3
+    },
     "moves_if_wants_pc_note": "decisão do autor, 2026-11-11 (pop-up, leva 133): a NPC que quer o PC (profile.pc_interest quer) procura o PC com o peso do avanço do plano",
     "discovery_days": 30,
     "moves_note": "rpg_adaptation, decisão do autor (2026-10-22, pop-up): a iniciativa vencida fora de cena sorteia o lance, pelos pesos, só entre os que o estado do NPC sustenta, e o lance traz o motivo que o GM cita. avanco: o passo ativo do plano; sem plano, o objetivo ativo parado há mais tempo (o último turno em que uma decisão dele o citou em --motive; desempate: priority), e só sem objetivo a 1ª intenção, que é do momento (decisão do autor, 2026-10-26) (só o incerto no mundo, como a estrada, gente de fora ou o prazo, é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si, como a própria gente e a bolsa, é do papel NPC, sem dado: don_asura T000093, o Roland rolou INT para contar os próprios homens); contato: alguém ligado por relação ou facção (o engine nomeia quem agiu por último no mundo); descoberta: o evento mais importante dos últimos discovery_days sobre alguém ligado que ele não viu nem sabe; procura_pc: vínculo com o PC em cast_rotation.bond_at_least, ou npc_interest quer; dramatica: relação hostil ou vínculo negativo com outro NPC, ou com o PC pela reação da stance gravada (npc_stance) ou aresta dela cold/hostile; nada: sempre (a carta vazia do L4D). Sorteio fixo por NPC e data da iniciativa (md5). O lance sorteado que contraria o que o NPC quer (o escondido que tira 'contato') cede ao próximo que o estado sustenta, na ordem da lista, que a linha já traz; o GM diz por quê na decisão (decisão do autor, 2026-10-23; Dungeon World, 'think offscreen'). O engine nunca inventa motivo: Apocalypse World e Dungeon World limitam os lances da ameaça pelo impulso dela, e justificativa escrita depois sai plausível e falsa (Turpin et al., NeurIPS 2023). Iniciativa fora de cena sem motivo (--uses K, --motive objetivo/intenção/plano/evento/facção/ligado) é recusada (NPC_NO_MOTIVE: 50 de 61 no histórico da klein, 0 de 21 no da dante); sem vetor para a notícia chegar ao PC (rumor, testemunha além dele, alguém que fica sabendo, agendado), aviso NPC_NO_VECTOR (23 de 61 e 5 de 21), salvo o lance nada",
@@ -296,7 +501,31 @@
     "rule": "NPC de vínculo nunca some sem razão narrada: o recap lista quem não aparece há mais de 'absent_days' dias de jogo, salvo quem tem local na ficha e intenção no agent_state (a razão da ausência já está no estado)",
     "days_note": "rpg_adaptation, recado nº 26 do Designer (2026-11-06): antes contava turnos (10); no ritmo das mesas (8 a 17 turnos por dia), o companheiro que ia dormir em casa já disparava o aviso e o aviso o puxava de volta à sala (o Dante sozinho em 12% das cenas, a klein em 3,5%). 3 = npc_initiative.default_interval_days"
   },
-  "recruitment_call": {"source": "AD&D 2e DMG, 'Finding the Right People' (responde ~10% da população da área para trabalho comum, ~5% incomum, 1% ou menos especialista; incentivo de pagamento ou status soma 1% a 10%); alcance = faixas de público de fame.gain.by_audience; decisão do autor (2026-11-06, pop-up: 'centenas' = 1000)", "reach": {"poucos": 10, "dezenas": 100, "centenas": 1000, "regiao": "a população da região (rules/domain.json#population_floor)"}, "reach_note": "o teto de cada faixa da fama: um anúncio na guilda, uma praça ou um pregoeiro na cidade é 'centenas' (fame.gain.by_audience); bardo ou decreto é 'regiao'", "response_pct": {"comum": 10, "incomum": 5, "especialista": 1}, "inducement_pct": [1, 10], "adult_share": 0.6, "adult_share_source": "rpg_adaptation: a população pré-industrial tem perto de quatro em cada dez abaixo dos 15 anos (Inglaterra, poll tax de 1377, J. C. Russell); decisão do autor, 2026-11-09 (achado dante T000246)", "car": "o mod de CAR efetivo de quem chama soma em pontos percentuais (Dante, CAR 22: +6%)", "floor_pct": 1, "command": "engine crowd <c> --local <loc> --pede comum|incomum|especialista [--incentivo \"<o que oferece>\"] [--alcance <faixa>] --why \"…\" --turn T…: o alcance é o dos adultos do lugar (population ou cadastro.populacao × adult_share), limitado pela faixa quando o chamado só chega a parte dele; o incentivo rola 1d10%. O roll cujo --why cita um lugar com população e cujo teto fica abaixo de floor_pct% dos adultos dele é recusado (CROWD_SCALE; achado dante T000246, T000251: 1d6 numa praça de 2.100)", "rule": "Chamado do PC (anúncio na guilda, pregão, decreto): respostas = alcance × (response_pct do que se pede + inducement_pct se oferece pagamento ou status + o CAR), ao longo da semana. Elas ficam 'em volta' (scene_cast.rings): ficha só para quem fala com o PC ou age por motivo próprio. O mesmo público não responde duas vezes ao mesmo chamado na semana. O filtro de quem serve é da mesa; o quanto o PC consegue dar ou partilhar é regra da campanha, nunca do chamado"},
+  "recruitment_call": {
+    "source": "AD&D 2e DMG, 'Finding the Right People' (responde ~10% da população da área para trabalho comum, ~5% incomum, 1% ou menos especialista; incentivo de pagamento ou status soma 1% a 10%); alcance = faixas de público de fame.gain.by_audience; decisão do autor (2026-11-06, pop-up: 'centenas' = 1000)",
+    "reach": {
+      "poucos": 10,
+      "dezenas": 100,
+      "centenas": 1000,
+      "regiao": "a população da região (rules/domain.json#population_floor)"
+    },
+    "reach_note": "o teto de cada faixa da fama: um anúncio na guilda, uma praça ou um pregoeiro na cidade é 'centenas' (fame.gain.by_audience); bardo ou decreto é 'regiao'",
+    "response_pct": {
+      "comum": 10,
+      "incomum": 5,
+      "especialista": 1
+    },
+    "inducement_pct": [
+      1,
+      10
+    ],
+    "adult_share": 0.6,
+    "adult_share_source": "rpg_adaptation: a população pré-industrial tem perto de quatro em cada dez abaixo dos 15 anos (Inglaterra, poll tax de 1377, J. C. Russell); decisão do autor, 2026-11-09 (achado dante T000246)",
+    "car": "o mod de CAR efetivo de quem chama soma em pontos percentuais (Dante, CAR 22: +6%)",
+    "floor_pct": 1,
+    "command": "engine crowd <c> --local <loc> --pede comum|incomum|especialista [--incentivo \"<o que oferece>\"] [--alcance <faixa>] --why \"…\" --turn T…: o alcance é o dos adultos do lugar (population ou cadastro.populacao × adult_share), limitado pela faixa quando o chamado só chega a parte dele; o incentivo rola 1d10%. O roll cujo --why cita um lugar com população e cujo teto fica abaixo de floor_pct% dos adultos dele é recusado (CROWD_SCALE; achado dante T000246, T000251: 1d6 numa praça de 2.100)",
+    "rule": "Chamado do PC (anúncio na guilda, pregão, decreto): respostas = alcance × (response_pct do que se pede + inducement_pct se oferece pagamento ou status + o CAR), ao longo da semana. Elas ficam 'em volta' (scene_cast.rings): ficha só para quem fala com o PC ou age por motivo próprio. O mesmo público não responde duas vezes ao mesmo chamado na semana. O filtro de quem serve é da mesa; o quanto o PC consegue dar ou partilhar é regra da campanha, nunca do chamado"
+  },
   "fame": {
     "no_mass_media": true,
     "metrics": {
@@ -314,28 +543,118 @@
     "metrics_note": "SM §28: as duas métricas são 0–100 por região. Reputação 50 = neutra (rpg_interpretation); abaixo, falam mal; acima, falam bem",
     "travel": "feito notável → rumor local em DIAS, regional em MESES, sempre distorcido; dentro dos muros de uma cidade grande, em HORAS (SM §24-A)",
     "sourcing": "renome que sobe ou reputação que muda numa região exige, no mesmo turno, evento ali (o local do evento está na cadeia da região ou ela na dele) ou rumor nascido ou entregue na cadeia da região (FAME_UNSOURCED); exceção global: reason 'sete_potencias:<assento>' (monumentos)",
-    "gain": {"source": "SM §28 (renome = 'quantos ouviram'); faixas e trava = rpg_adaptation: PF2e GM Core, Reputation (favor 1/2/5; o tier alto ignora o favor pequeno) e Blades in the Dark (rep 2 por golpe, −1 por tier abaixo), medidas nas 11 mudanças das mesas klein_caelwyn e dante_silverhawk (+3 a +10); decisão do autor de 2026-10-19",
+    "gain": {
+      "source": "SM §28 (renome = 'quantos ouviram'); faixas e trava = rpg_adaptation: PF2e GM Core, Reputation (favor 1/2/5; o tier alto ignora o favor pequeno) e Blades in the Dark (rep 2 por golpe, −1 por tier abaixo), medidas nas 11 mudanças das mesas klein_caelwyn e dante_silverhawk (+3 a +10); decisão do autor de 2026-10-19",
       "rule": "quando o feito ou a notícia chega à região (evento ali ou rumor entregue), o renome sobe pelo público que a ouviu ali, e o GM escolhe dentro da faixa",
       "by_audience": {
-        "poucos": {"who": "uma casa, até ~10 pessoas (criados, uma mesa)", "renome": [1, 3], "ignored_from": 30},
-        "dezenas": {"who": "uma rua, um salão, uma taverna", "renome": [4, 6], "ignored_from": 60},
-        "centenas": {"who": "uma praça, a corte, uma batalha vista, a cidade", "renome": [8, 12]},
-        "regiao": {"who": "a região inteira (canção de bardo, decreto, guerra)", "renome": [15, 20]}
+        "poucos": {
+          "who": "uma casa, até ~10 pessoas (criados, uma mesa)",
+          "renome": [
+            1,
+            3
+          ],
+          "ignored_from": 30
+        },
+        "dezenas": {
+          "who": "uma rua, um salão, uma taverna",
+          "renome": [
+            4,
+            6
+          ],
+          "ignored_from": 60
+        },
+        "centenas": {
+          "who": "uma praça, a corte, uma batalha vista, a cidade",
+          "renome": [
+            8,
+            12
+          ]
+        },
+        "regiao": {
+          "who": "a região inteira (canção de bardo, decreto, guerra)",
+          "renome": [
+            15,
+            20
+          ]
+        }
       },
-      "lock": "público que já ouviu não sobe o renome de novo: com o renome da região em 'ignored_from' ou acima, esse público não move o número (o feito pequeno de quem já é famoso vira só rumor)"},
-    "names": {"source": "rpg_adaptation: SM §28 (limpar o nome, próprio ou de outro) e SM §29 (party com nome próprio: 'o nome vira marca e fama')",
+      "lock": "público que já ouviu não sobe o renome de novo: com o renome da região em 'ignored_from' ou acima, esse público não move o número (o feito pequeno de quem já é famoso vira só rumor)"
+    },
+    "names": {
+      "source": "rpg_adaptation: SM §28 (limpar o nome, próprio ou de outro) e SM §29 (party com nome próprio: 'o nome vira marca e fama')",
       "rule": "a fama é do nome que a região conhece. Outro nome do PC (profile.aliases, guild.alias) tem a conta dele em world/fame.json#names.<nome>.regions, e o rumor que conhece o PC por ele leva 'as': '<nome>'. Dois casos: o disfarce (o Wyn de Klein), cuja fama não passa ao nome verdadeiro enquanto a região não souber quem ele é, e quando souber um rumor que ligue os dois carrega a fama de um para o outro; e o nome do grupo ou da casa (os Quincy de Dante), que guarda o que o grupo faz sob a marca, enquanto o que o PC faz pelo nome ou pelo título ('o rei dos Quincy') vai para a conta dele (regions; no rumor, 'as' com o nome verdadeiro ou sem 'as'). Rumor sobre o PC que cita outro nome dele diz a conta (RUMOR_NAME). O limiar da reação à anomalia vale para cada nome (achados klein_caelwyn T000104, o Wyn; dante_silbern T000176, os Quincy: decisão do autor de 2026-11-07, uma linhagem com milhares de membros não soma na fama do rei)",
       "title": "rumor que cita o PC pelo título do grupo ('o líder dos Quincy': artigo singular, uma palavra, do(s)/da(s) e o nome) na conta do grupo pede o motivo (as_why, --as-why), senão RUMOR_NAME: sem motivo, a conta é a do PC (achado dante_silbern T000191, o R0003; decisão do autor de 2026-11-07)",
-      "change": "trocar a conta de um rumor já marcado: set rumors '{\"rumor\": \"R…\", \"as\": \"<nome, ou o verdadeiro>\", \"as_why\": \"<motivo>\"}' --append; fica em as_changed. A fama já paga não se move sozinha: mova-a com operação que cite o rumor"},
-    "due": {"source": "rpg_adaptation: achado dante_silbern T000176–T000179 (o R0006 chegou a Ars e o renome entrou três turnos depois, à mão; o aviso só olhava se a região tinha linha); escolha do autor (pop-up, 2026-11-07): o turno seguinte à chegada avisa, o 2º recusa",
-      "refuse_turns": 2, "exempt": ["combat."],
+      "change": "trocar a conta de um rumor já marcado: set rumors '{\"rumor\": \"R…\", \"as\": \"<nome, ou o verdadeiro>\", \"as_why\": \"<motivo>\"}' --append; fica em as_changed. A fama já paga não se move sozinha: mova-a com operação que cite o rumor"
+    },
+    "due": {
+      "source": "rpg_adaptation: achado dante_silbern T000176–T000179 (o R0006 chegou a Ars e o renome entrou três turnos depois, à mão; o aviso só olhava se a região tinha linha); escolha do autor (pop-up, 2026-11-07): o turno seguinte à chegada avisa, o 2º recusa",
+      "refuse_turns": 2,
+      "exempt": [
+        "combat."
+      ],
       "how": "grave a fama desse nome na região (social.json#fame.gain, pelo público que ouviu) (o post público com faixa, K…, se paga citando o id no reason da operação, pela faixa: fame.gain.by_band) ou quite o rumor com motivo (set rumors '{\"rumor\": \"R…\", \"fame_settled\": \"<motivo>\"}' --append: o público já tinha ouvido, a trava do ignored_from)",
       "wrong_name": "Se o rumor conhece o PC por outro nome, marque antes: set rumors '{\"rumor\": \"R…\", \"as\": \"<nome>\"}' --append.",
       "paid_by": "só a operação de fama que cita o id do rumor no reason (\"R0003 chegou a Ars, centenas\") o paga, na conta do 'as' dele e na região onde chegou; a mudança da conta por outro motivo não paga rumor nenhum (achado dante_silbern T000191: o +8 do R0005 dava por pagos o R0003 e o R0004; decisão do autor de 2026-11-07, os antigos inclusive)",
-      "rule": "rumor sobre o PC entregue numa região sem mudança de fama ali, do nome que ele conhece, desde a chegada nem quitação: FAME_NOT_RECORDED no validate; a partir de refuse_turns turnos de cena depois do turno da chegada, o apply recusa (FAME_OVERDUE)"},
-    "draw": {"source": "SM §28 (a fama positiva 'abre portas/descontos/pretendentes'); rpg_adaptation, recado nº 26 do Designer e decisão do autor (2026-11-06, pop-up: janela + curva ×2); AD&D 2e DMG ('Finding the Right People': quem aparece depende de quem ouviu); OSE (Retainers: a reputação muda a resposta)", "renome_from": 20, "every_days": 7, "chance_per_renome": 2, "chance_cap": 90, "who": {"1": "voluntário ou aprendiz", "2": "contratante", "3": "desesperado que pede ajuda", "4": "rival curioso ou desafiante", "5": "pretendente ou proposta de casa (SM §28, §29; só adultos)", "6": "mercador ou oportunista"}, "low_reputation": {"below": 50, "1": "denunciante", "2": "cobrador"}, "rule": "FAME_DRAW no tick: uma vez a cada 'every_days' dias de jogo, em cada região onde um nome do PC tem renome ≥ 'renome_from', se um rumor sobre o PC por esse nome chegou ali nos últimos npc_initiative.discovery_days dias (cada rumor novo reabre a janela). O GM rola oracle --fame <a chave que o FAME_DRAW imprime>: a chance exata (renome × chance_per_renome, teto chance_cap) sai do engine, sem faixa e sem o GM escolher (a faixa mais alta do oráculo é 70, e o renome 98 caía nela); com SIM, 1d6 em 'who'. A linha tem de caber num rumor citado (quem vem pelo duelo não vem pela cura), senão cede à próxima. Ninguém vem pelo que a região não sabe. A pessoa nasce com ficha mínima, cita o R… que ouviu e decide por si; o renome não sobe com a visita. O dia da última tirada fica em agent_state/world.json#fame_draw_last", "note": "Simulação de um ano (arquivo/playtest:dev/playtest/leva91_fama_sim.py): com o PC na região, dante (renome 21) ~22 visitas/ano e klein (60) ~47; com metade do ano longe, ~12 e ~27. 1 em 6 é voluntário: o recrutamento em volume vem da busca dos companheiros (goals[].seeks) e do chamado (recruitment_call)"},
+      "rule": "rumor sobre o PC entregue numa região sem mudança de fama ali, do nome que ele conhece, desde a chegada nem quitação: FAME_NOT_RECORDED no validate; a partir de refuse_turns turnos de cena depois do turno da chegada, o apply recusa (FAME_OVERDUE)"
+    },
+    "draw": {
+      "source": "SM §28 (a fama positiva 'abre portas/descontos/pretendentes'); rpg_adaptation, recado nº 26 do Designer e decisão do autor (2026-11-06, pop-up: janela + curva ×2); AD&D 2e DMG ('Finding the Right People': quem aparece depende de quem ouviu); OSE (Retainers: a reputação muda a resposta)",
+      "renome_from": 20,
+      "every_days": 7,
+      "chance_per_renome": 2,
+      "chance_cap": 90,
+      "who": {
+        "1": "voluntário ou aprendiz",
+        "2": "contratante",
+        "3": "desesperado que pede ajuda",
+        "4": "rival curioso ou desafiante",
+        "5": "pretendente ou proposta de casa (SM §28, §29; só adultos)",
+        "6": "mercador ou oportunista"
+      },
+      "low_reputation": {
+        "below": 50,
+        "1": "denunciante",
+        "2": "cobrador"
+      },
+      "rule": "FAME_DRAW no tick: uma vez a cada 'every_days' dias de jogo, em cada região onde um nome do PC tem renome ≥ 'renome_from', se um rumor sobre o PC por esse nome chegou ali nos últimos npc_initiative.discovery_days dias (cada rumor novo reabre a janela). O GM rola oracle --fame <a chave que o FAME_DRAW imprime>: a chance exata (renome × chance_per_renome, teto chance_cap) sai do engine, sem faixa e sem o GM escolher (a faixa mais alta do oráculo é 70, e o renome 98 caía nela); com SIM, 1d6 em 'who'. A linha tem de caber num rumor citado (quem vem pelo duelo não vem pela cura), senão cede à próxima. Ninguém vem pelo que a região não sabe. A pessoa nasce com ficha mínima, cita o R… que ouviu e decide por si; o renome não sobe com a visita. O dia da última tirada fica em agent_state/world.json#fame_draw_last",
+      "note": "Simulação de um ano (arquivo/playtest:dev/playtest/leva91_fama_sim.py): com o PC na região, dante (renome 21) ~22 visitas/ano e klein (60) ~47; com metade do ano longe, ~12 e ~27. 1 em 6 é voluntário: o recrutamento em volume vem da busca dos companheiros (goals[].seeks) e do chamado (recruitment_call)"
+    },
     "anomaly_reaction": {
       "renome_threshold": 60
     }
+  },
+  "marriage_and_family": {
+    "source": "SM §32, L-CULT §3",
+    "bond_step_per_turn": 1,
+    "bond_step_source": "rpg_adaptation",
+    "bond_step_note": "SM §32: o nível sobe por CENA e a regressão vem com aviso antes da ruptura — ±1 por turno, com a linha em history (porquê) no mesmo turno (BOND_JUMP, BOND_UNSOURCED)",
+    "spouse_edge": "casamento = edges[].conjuge = {costume, desde_turn} nos DOIS lados (MARRIAGE_MUTUAL); costume ∈ customs (MARRIAGE_CUSTOM); só adultos (CONTENT_POLICY), com cerimônia registrada (evento com os dois — MARRIAGE_UNRECORDED); cônjuge que entra numa casa com outros: cada cônjuge NPC reage no turno (HOUSE_REACTION) e cada par de cônjuges tem relação própria registrada (SPOUSE_PAIR)",
+    "children": "filho registra profile.parents (personagens existentes; adultos no nascimento — CHILD_PARENTS)",
+    "core": "casar e ter filhos é PARTE DO JOGO, não epílogo",
+    "romance_with_will": "NPCs se apaixonam, ciúmam, recusam, tomam iniciativa, seguem em frente se ignorados e GUARDAM mágoa de anos; o interesse romântico é PERSONAGEM, nunca recompensa",
+    "bond_rules": [
+      "sobe por CENA (tempo junto, promessa cumprida, vulnerabilidade, estar lá no pior dia), nunca por presentes acumulados",
+      "skip mantém, não constrói",
+      "nível 3+: a intimidade EXISTE nas cenas",
+      "regressão é possível e narrada: o GM mostra o esfriamento ANTES da ruptura"
+    ],
+    "bond_sheet": [
+      "físico (1–2 linhas, registro direto)",
+      "nível 0–5",
+      "o que quer da vida",
+      "agenda própria atual",
+      "ferida/limite",
+      "última cena + pendência"
+    ],
+    "multi_spouse_house": [
+      "cada par de cônjuges tem relação PRÓPRIA (aliadas, rivais, irmãs de escolha, tensão) — registrar em relationships/",
+      "tempo é o recurso: atenção é a moeda da casa; vínculo negligenciado esfria na frente do jogador",
+      "cada uma é alguém: agenda própria fora do casamento",
+      "entrada de alguém novo nunca é só decisão do PC: a casa reage (aprovação, teste, veto, ciúme)",
+      "filhos herdam a casa inteira: teias de criação, favoritismo, herança"
+    ],
+    "generations": "filhos crescem nos skips, herdam talentos e teimosias (nunca a Herança do Reencarnado: rules/origins.json#origins.heritage.descendants) e podem virar personagens jogáveis; pais envelhecem e morrem; a família é a maior recompensa E a maior vulnerabilidade",
+    "jealousy_betrayal": "drama adulto com causa, consequência e (às vezes) reparo",
+    "lifted": "leva 338 (2026-12-27): sobe do MT ao _base, sem mudar o sentido; os outros universos rodavam sem ela (o engine lê com 'or {}' e calava); os costumes e a poligamia são de cada universo"
   }
 }
