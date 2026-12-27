@@ -4178,6 +4178,15 @@
         "medida": "pinta, sinal ou sarda: don 22/67 (33%), giraud 6/14 (43%), dante 14/56 (25%), Klein 3/34 (9%); toda ficha com 2+ marcas pela regra"
       },
       "status": "feito"
+    },
+    {
+      "id": "P-12",
+      "tema": "N3 e a varredura antes da estreia do Naruto",
+      "pedido": "autor, 2026-12-27: 'antes de eu começar a campanha quero deixar tudo certo'",
+      "estado": "feito",
+      "decisao": "2026-12-27, autor (pop-ups): Kage Bunshin em grupo com teto; ferramentas com efeito de uso único; Exame da obra e datas provisórias; a escada da Bijū para todo jinchūriki, pelos dois caminhos; o tempo comprimido (os 2,5 anos em 1,5–2,5 meses); o skip que para no dia do PC e faz o recorrente em bloco; aluguel mensal, obra pelo rank do jutsu, preço por país, investimento do MT em ryō; capangas, tropas, jogo da casa e efeito do crítico; o teto 20 cobrado ('NPC acima de 20 sem dizer o porque é inflar contra o PC')",
+      "feito": "levas 350–354 (dois repos)",
+      "provisorio": "números de rpg_adaptation que o autor pode mudar na mesa: preço e efeito das ferramentas, o teto de ataque dos clones (E1…SS8), os degraus da Bijū (+2 por cauda, +6 a +12 no manto, +10 na fusão), a complicação 1d6 por 30 dias no bloco do skip, as datas 10–16 da fila, os multiplicadores dos países"
     }
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",
