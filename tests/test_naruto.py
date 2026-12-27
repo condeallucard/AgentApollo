@@ -929,3 +929,8 @@ class CanonPersonCardTest(SandboxCase):
             ch["profile"].update(sex="f", sheet="inteira")
             turns_mod._sheet_new(c, "entities/characters/npc_tsunade.json", ch)
             self.assertEqual(ch["profile"].get("body_scale"), body, age)
+        for age, body in ((18, {"seio": "muito_grande", "quadril": "grande", "cintura": "fina"}), (16, None)):  # a idade é a do Mestre
+            ch = character("npc_hinata", canon_ref="char_hyuuga_hinata", birth=(year - age - 1, "primavera", 1))
+            ch["profile"].update(sex="f", sheet="inteira")
+            turns_mod._sheet_new(c, "entities/characters/npc_hinata.json", ch)
+            self.assertEqual(ch["profile"].get("body_scale"), body, age)

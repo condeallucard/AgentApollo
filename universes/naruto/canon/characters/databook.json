@@ -1017,7 +1017,12 @@
           "pele morena, olhos laranja",
           "presilha laranja no cabelo verde-menta"
         ],
-        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/F%C5%AB (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+        "corpo_adulto": {
+          "seio": "medio",
+          "quadril": "medio",
+          "cintura": "fina"
+        },
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/F%C5%AB (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado); corpo: leitura do desenho, aceita pelo autor (27/12, \"grava\")"
       }
     },
     {
@@ -1491,7 +1496,12 @@
           "testa larga (a 'Testuda' da Academia)",
           "o Selo da Força de Cem em losango na testa, só a partir da guerra"
         ],
-        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Sakura_Haruno (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+        "corpo_adulto": {
+          "seio": "pequeno",
+          "quadril": "medio",
+          "cintura": "fina"
+        },
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Sakura_Haruno (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado); corpo: desenho do Shippuden com a idade avançada, aceito pelo autor (27/12, \"grava\")"
       }
     },
     {
@@ -2008,7 +2018,12 @@
         "marcas_da_obra": [
           "o Byakugan: olhos brancos sem pupila nem traço"
         ],
-        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Hinata_Hy%C5%ABga (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+        "corpo_adulto": {
+          "seio": "muito_grande",
+          "quadril": "grande",
+          "cintura": "fina"
+        },
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Hinata_Hy%C5%ABga (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado); corpo: desenho do Shippuden com a idade avançada, aceito pelo autor (27/12, \"grava\")"
       }
     },
     {
@@ -2891,7 +2906,12 @@
           "olhos carmesim",
           "marcas de mordida no peito, no pescoço e nos braços, de quem a morde para se curar, escondidas pela roupa"
         ],
-        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Karin (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+        "corpo_adulto": {
+          "seio": "medio",
+          "quadril": "grande",
+          "cintura": "fina"
+        },
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Karin (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado); corpo: desenho do Shippuden com a idade avançada, aceito pelo autor (27/12, \"grava\")"
       }
     },
     {
@@ -5381,7 +5401,12 @@
         "marcas_da_obra": [
           "olhos cinza; nenhuma marca na obra"
         ],
-        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Tenten (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+        "corpo_adulto": {
+          "seio": "medio",
+          "quadril": "medio",
+          "cintura": "fina"
+        },
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Tenten (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado); corpo: desenho do Shippuden com a idade avançada, aceito pelo autor (27/12, \"grava\")"
       }
     },
     {
@@ -6402,7 +6427,12 @@
         "marcas_da_obra": [
           "olhos verde-claros, a franja sobre o olho direito"
         ],
-        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Ino_Yamanaka (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+        "corpo_adulto": {
+          "seio": "grande",
+          "quadril": "medio",
+          "cintura": "fina"
+        },
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Ino_Yamanaka (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado); corpo: desenho do Shippuden com a idade avançada, aceito pelo autor (27/12, \"grava\")"
       }
     },
     {
@@ -6858,7 +6888,12 @@
           "pele escura, olhos âmbar",
           "dois brincos amarelos simples"
         ],
-        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Karui (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado)"
+        "corpo_adulto": {
+          "seio": "pequeno",
+          "quadril": "medio",
+          "cintura": "fina"
+        },
+        "source": "OBRA: Narutopedia https://naruto.fandom.com/wiki/Karui (pesquisa da P-11, 2026-12-27) ; marcas: seção Appearance da Narutopedia (lida em 2026-12-27; o Selo da Anko pela página do Selo Amaldiçoado); corpo: https://naruto.fandom.com/wiki/Karui (Appearance): reta no Part II, a piada do Omoi; adulta, a obra dá figura mais feminina (a era seguinte; a ficha pode evoluir para lá)"
       }
     },
     {

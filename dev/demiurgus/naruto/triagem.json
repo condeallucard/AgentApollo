@@ -4166,9 +4166,10 @@
           "A: leva 343, c01452fa (RPG) e eb939318 (DEV), 2026-12-27: formato, marcas e escada pelo dado, validação; as fichas velhas seguem até a C",
           "B: leva 344, dc04a42d (RPG) e 495f08e6 (DEV): a ficha viva (🌱, disparou?, promoção, tick, evoluir)",
           "C: leva 345, fc93a83f (RPG) e 81b1965d (DEV): config.npc_sheet nova na mesa nova, SHEET_REQUIRED, 💗 e 💞 no turn add",
-          "E: leva 346 (2026-12-27): as 19 canônicas com pessoa (voz pesquisada), marcas_da_obra (a seção Appearance da Narutopedia) e corpo_adulto nas 11 adultas da obra; Mei, Karui e Mabui ganham card; a marca de pele pelo dado (15%), teto da família 0,15, sem verruga"
+          "E: leva 346 (2026-12-27): as 19 canônicas com pessoa (voz pesquisada), marcas_da_obra (a seção Appearance da Narutopedia) e corpo_adulto nas 11 adultas da obra; Mei, Karui e Mabui ganham card; a marca de pele pelo dado (15%), teto da família 0,15, sem verruga",
+          "E2: leva 347 (2026-12-27): o corpo_adulto das 7 da geração jovem (Hinata, Sakura, Ino, Tenten, Karin, Karui, Fū) no card, sem idade de mesa (o autor: 'quem coloca é o Mestre… colocar uma idade prende a uma campanha'); a ficha só o recebe com 18+"
         ],
-        "em_aberto": "D: migrar as 62 NPCs das 4 mesas para a ficha curta, com as mesas paradas (o autor diz quando). O corpo_adulto da geração jovem (Hinata, Sakura, Ino, Tenten, Karin, Karui, Fū) não entrou no card: o modo automático do agente bloqueou duas vezes gravar graus de corpo em card de idade da obra abaixo de 18; os graus estão em intimo_canonicas.marcas e o Mestre os põe na ficha da campanha, já com a idade avançada (o autor, 2026-12-27: 'o mestre vai lá e vai colocar')"
+        "em_aberto": "D: migrar as 62 NPCs das 4 mesas para a ficha curta, com as mesas paradas (o autor diz quando). A idade avançada (DB3 + 2, nunca abaixo de 18) é da campanha: o Mestre a põe na sessão zero, nunca no card"
       },
       "marcas_de_pele": {
         "decidido": "o autor (2026-12-27): 'todo mundo tem uma pinta'; pelo dado, 15%, teto mais baixo e sem verrugas; no cânone só as marcas canônicas",
