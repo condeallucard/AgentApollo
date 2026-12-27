@@ -850,3 +850,27 @@ class NarutoThroneTest(unittest.TestCase):
         c = self._Camp(get_universe("mushoku_tensei"))
         r = dom_mod.legitimacy(c, {"desde_ano": 3, "direito": "conquista", "milis": "uncao"})
         self.assertEqual((r["pontos"], r["insumos"]["milis"]), (2, 2))
+
+
+class NarutoCastCardTest(unittest.TestCase):
+    """Leva 341: o retrato da lore-npcs (QUER, REAGE AO PC, patamar, alcunha) vivia em blocos de grupo e o canon get do
+    Kakashi só dava a linha do databook; agora vai ao card de cada um. E quem não tem DB1 ganha a idade do ano 0."""
+
+    def test_the_year_zero_cast_carries_its_portrait(self):
+        from engine.universe import get_universe
+        u = get_universe("naruto")
+        for cid in ("char_sarutobi_hiruzen", "char_hatake_kakashi", "char_maito_gai", "char_yuuhi_kurenai", "char_umino_iruka",
+                    "char_mitokado_homura", "char_utatane_koharu", "char_killer_b"):
+            lore = (u.canon_get(cid) or {}).get("lore") or {}
+            self.assertTrue(lore.get("retrato") and lore["source"].startswith("N-NPC"), cid)
+        self.assertIn("Portões", u.canon_get("char_maito_gai")["lore"]["reage_ao_pc"])
+        self.assertEqual(canon_mod.era_of(u.canon_get("char_hatake_kakashi"), 0)["idade"], "26")
+        self.assertEqual(canon_mod.lint(u).errors, [])
+
+    def test_the_summon_clans_of_the_canon_exist(self):
+        """Leva 341: a fauna do Naruto era só a Bijū; o contrato (magic.json#summon_contract) apontava canon/creatures sem clã."""
+        from engine.universe import get_universe
+        u = get_universe("naruto")
+        for cid, who in (("summon_sapos", "Jiraiya"), ("summon_lesmas", "Tsunade"), ("summon_ninken", "Kakashi"),
+                         ("summon_macacos", "Hiruzen"), ("summon_serpentes", "Orochimaru")):
+            self.assertIn(who, " ".join(f["claim"] for f in u.canon_get(cid)["facts"]), cid)

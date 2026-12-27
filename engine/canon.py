@@ -104,6 +104,9 @@ def canon_look(u: Universe, cid: str) -> str | None:
     return " · ".join([rec["appearance"]] + [f"{k} {rec[f]}" for f, k in (("age", "idade"), ("height", "altura")) if rec.get(f)])
 
 
+ERA_BACKFILL_YEARS = 2  # antes da primeira era, até 2 anos: a era seguinte com a idade recuada; mais longe, sem era
+
+
 def era_of(rec: dict, year: int | None) -> dict:
     """O registro na era da data (Demiurgus T-109): ``eras`` = [{from_year, to_year, <campos da era>}], a era vigente
     sobrescreve os campos; sem ``eras`` ou sem data, o registro de sempre. O personagem canônico muda com a história."""
@@ -111,6 +114,14 @@ def era_of(rec: dict, year: int | None) -> dict:
     if year is None or not eras:
         return rec
     hit = [e for e in eras if int(e.get("from_year", -10**9)) <= year <= int(e.get("to_year", 10**9))]
+    first = min(eras, key=lambda e: int(e.get("from_year", -10**9)))
+    gap = int(first.get("from_year", -10**9)) - year
+    if not hit and 0 < gap <= ERA_BACKFILL_YEARS:  # leva 341: o Kakashi sem DB1 sumia no ano 0; a era seguinte, com a idade de então
+        era = dict(first)
+        if str(era.get("idade", "")).isdigit():
+            era["idade"] = str(int(era["idade"]) - gap)
+        return {**rec, **{k: v for k, v in era.items() if k not in ("from_year", "to_year")},
+                "era": {"from_year": year, "to_year": year, "backfill_from": first.get("from_year")}}
     if not hit:
         return {**rec, "era": None}
     era = hit[-1]

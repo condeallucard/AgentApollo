@@ -211,6 +211,10 @@ class CanonEraTest(unittest.TestCase):
         self.assertEqual(canon_mod.era_of(rec, None)["rank"], "genin")
         self.assertIsNone(canon_mod.era_of(rec, 20)["era"])
         self.assertEqual(canon_mod.era_of({"id": "y", "rank": "a"}, 4), {"id": "y", "rank": "a"})
+        # leva 341: antes da primeira era (o Kakashi sem DB1 no ano 0), a era seguinte com a idade recuada; longe, sem era
+        late = {"id": "char_k", "eras": [{"from_year": 1, "to_year": 2, "idade": "27", "posto": "Jounin"}]}
+        self.assertEqual((canon_mod.era_of(late, 0)["idade"], canon_mod.era_of(late, 0)["posto"]), ("26", "Jounin"))
+        self.assertIsNone(canon_mod.era_of(late, -5)["era"])
 
 
 class NamedTermTest(UniverseMechanicsCase):

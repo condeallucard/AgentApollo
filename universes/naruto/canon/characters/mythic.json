@@ -1,6 +1,6 @@
 {
   "category": "characters",
-  "description": "As figuras míticas que o grupo npcs_figuras_miticas citava sem registro próprio (leva 335): o patrono do cânone (rules/origins.json#patron.native_allowed) precisa de quem exista no cânone",
+  "description": "As figuras míticas que o grupo npcs_figuras_miticas citava sem registro próprio (leva 335): o patrono do cânone (rules/origins.json#patron.native_allowed) precisa de quem exista no cânone; leva 341: Ōnoki, Killer B e Mifune, que a lore-npcs descreve e o databook não trazia",
   "defaults": {
     "confidence": "project"
   },
@@ -98,6 +98,68 @@
         "N-NPC §FIGURAS MÍTICAS",
         "NSM §29"
       ]
+    },
+    {
+      "id": "char_oonoki",
+      "type": "character",
+      "name": "Ōnoki",
+      "aliases": [
+        "Ōnoki",
+        "Onoki",
+        "Terceiro Tsuchikage"
+      ],
+      "summary": "velhinho baixo, flutua, dor nas costas, e o Jinton desintegra matéria. Mais perigoso do que aparenta em todas as escalas.",
+      "facts": [],
+      "source": [
+        "N-NPC §OS OUTROS KAGE"
+      ],
+      "confidence": "project",
+      "lore": {
+        "alcunha": "Terceiro Tsuchikage",
+        "patamar": "LENDA",
+        "retrato": "velhinho baixo, flutua, dor nas costas, e o Jinton desintegra matéria. Mais perigoso do que aparenta em todas as escalas.",
+        "source": "N-NPC §OS OUTROS KAGE"
+      }
+    },
+    {
+      "id": "char_killer_b",
+      "type": "character",
+      "name": "Killer B",
+      "aliases": [
+        "Killer Bee",
+        "Kirābī",
+        "B"
+      ],
+      "summary": "jinchūriki do Oito Caudas, rima o tempo todo, sete espadas, e é o exemplo canônico de um jinchūriki que é AMADO pela própria vila. Contraponto direto a Naruto.",
+      "facts": [],
+      "source": [
+        "N-NPC §OS OUTROS KAGE"
+      ],
+      "confidence": "project",
+      "lore": {
+        "patamar": "LENDA",
+        "retrato": "jinchūriki do Oito Caudas, rima o tempo todo, sete espadas, e é o exemplo canônico de um jinchūriki que é AMADO pela própria vila. Contraponto direto a Naruto.",
+        "source": "N-NPC §OS OUTROS KAGE"
+      }
+    },
+    {
+      "id": "char_mifune",
+      "type": "character",
+      "name": "Mifune",
+      "aliases": [
+        "Mifune"
+      ],
+      "summary": "líder samurai do País do Ferro. Árbitro neutro.",
+      "facts": [],
+      "source": [
+        "N-NPC §OS OUTROS KAGE"
+      ],
+      "confidence": "project",
+      "lore": {
+        "patamar": "ELITE",
+        "retrato": "líder samurai do País do Ferro. Árbitro neutro.",
+        "source": "N-NPC §OS OUTROS KAGE"
+      }
     }
   ]
 }

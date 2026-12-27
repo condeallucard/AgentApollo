@@ -462,7 +462,13 @@
       "source": [
         "DB2"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "ELITE",
+        "retrato": "o terceiro do trio Ino-Shika-Chō.",
+        "source": "N-NPC §KONOHA — JONIN E CLÃS",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_akimichi_doutou",
@@ -796,7 +802,13 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "LENDA",
+        "retrato": "argila explosiva, bocas nas mãos, \"a arte é uma explosão\". Detesta Sharingan e detesta Sasori.",
+        "source": "N-NPC §AKATSUKI",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_demon_brothers",
@@ -1072,7 +1084,15 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "alcunha": "Quinto Kazekage",
+        "patamar": "LENDA",
+        "retrato": "ruivo, olheiras, cabaça de areia, kanji \"amor\" na testa. De arma odiada a Kage amado.",
+        "reage_ao_pc": "com uma solidariedade silenciosa a qualquer um que carregue peso parecido. Aliado leal se conquistado. A — Quarto Raikage │ LENDA — enorme, armadura de raio, direto, explosivo, absolutamente leal aos seus. Decide rápido demais. MEI TERUMĪ — Quinta Mizukage │ LENDA — dois kekkei genkai (Futton e Yōton), diplomática, e queixosa sobre não ter se casado, o que ela diz em reuniões oficiais.",
+        "source": "N-NPC §OS OUTROS KAGE",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_gari",
@@ -1320,7 +1340,13 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "LENDA (eras ≤ +0)",
+        "retrato": "veneno, máscara respiratória, governante de Ame. Quem batizou os Sannin.",
+        "source": "N-NPC §OS OUTROS KAGE",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_haruno_sakura",
@@ -1433,7 +1459,12 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "retrato": "controle de chakra perfeito, futura médica de nível Tsunade. Inteligência subestimada por todos, inclusive por ela.",
+        "source": "N-NPC §O TIME 7 E A GERAÇÃO NOVA",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_hatake_kakashi",
@@ -1510,7 +1541,16 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "alcunha": "Ninja Copiador",
+        "patamar": "ELITE (LENDA em reputação)",
+        "retrato": "Cabelo branco espetado, máscara, um Sharingan sob a bandana torta, sempre atrasado, sempre lendo Icha Icha. Mais de mil jutsu copiados. Chega atrasado porque passa a manhã na Pedra Memorial e não conta a ninguém.",
+        "quer": "não perder mais um companheiro. Nunca.",
+        "reage_ao_pc": "observa MUITO antes de agir. Testa. É o melhor mentor possível e o mais difícil de impressionar — mas uma vez que ele te dá as costas em combate, é vínculo definitivo.",
+        "source": "N-NPC §KONOHA — JONIN E CLÃS",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_heki",
@@ -1580,7 +1620,13 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "LENDA",
+        "retrato": "imortal por ritual Jashin, adora dor.",
+        "source": "N-NPC §AKATSUKI",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_hoozuki_mangetsu",
@@ -1699,7 +1745,13 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "LENDA",
+        "retrato": "pele azulada, dentes de tubarão, Samehada que come chakra. Alegre e cruel. Chakra de escala de Bijū sem ser jinchūriki.",
+        "source": "N-NPC §AKATSUKI",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_hyuuga_hanabi",
@@ -1798,7 +1850,13 @@
         "DB1",
         "DB2"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "ELITE",
+        "retrato": "chefe do clã. Rígido, orgulhoso, e carregando a culpa do irmão gêmeo que morreu no lugar dele.",
+        "source": "N-NPC §KONOHA — JONIN E CLÃS",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_hyuuga_hinata",
@@ -2470,7 +2528,16 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "alcunha": "O Sábio dos Sapos",
+        "patamar": "LENDA",
+        "retrato": "Grande, cabelo branco espetado, marcas vermelhas nos olhos, sandálias de madeira. Escreve pornografia, espia banhos femininos, e mantém a maior rede de espionagem individual do mundo. As duas coisas são verdade ao mesmo tempo e ele não vê contradição.",
+        "quer": "encontrar a \"Criança da Profecia\" que quebra o ciclo de ódio. Já apostou nessa carta três vezes e errou duas.",
+        "reage_ao_pc": "se o PC for anômalo, Jiraiya PRESTA ATENÇÃO imediatamente — e disfarça com palhaçada. É o melhor mentor de campanha disponível: ensina, some por meses, volta com informação que ninguém tinha. Morre em Ame se ninguém intervier (Cronologia, +3).",
+        "source": "N-NPC §OS SANNIN",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_jiroubou",
@@ -2627,7 +2694,13 @@
         "DB3",
         "DB4"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "LENDA",
+        "retrato": "cinco corações, fios pretos, ganância pura. Financia a Akatsuki caçando recompensas.",
+        "source": "N-NPC §AKATSUKI",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_kamizuki_izumo",
@@ -3043,7 +3116,13 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "LENDA",
+        "retrato": "papel, calma absoluta, luto permanente.",
+        "source": "N-NPC §AKATSUKI",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_kosuke",
@@ -3254,7 +3333,16 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "alcunha": "A Fera Verde de Konoha",
+        "patamar": "ELITE",
+        "retrato": "Macacão verde, corte de tigela, sobrancelhas, intensidade constante. Domina os Oito Portões — literalmente o único vivo que abre todos. Rival autodeclarado de Kakashi.",
+        "quer": "provar que trabalho duro vence talento. Acredita nisso com uma sinceridade que desarma.",
+        "reage_ao_pc": "com entusiasmo TOTAL e zero ciúme. Treina qualquer um que peça. É a rota de acesso aos Portões, e o único que avisa honestamente do preço antes.",
+        "source": "N-NPC §KONOHA — JONIN E CLÃS",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_matsu",
@@ -3381,7 +3469,16 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "alcunha": "HOMURA MITOKADO e KOHARU UTATANE",
+        "patamar": "ELITE",
+        "retrato": "Ex-companheiros de time de Hiruzen. Velhos, cautelosos, conservadores, e frequentemente aliados de Danzō por medo, não por convicção.",
+        "quer": "estabilidade acima de justiça.",
+        "reage_ao_pc": "com desconfiança institucional. São o obstáculo burocrático que nenhum jutsu resolve — e por isso são úteis.",
+        "source": "N-NPC §KONOHA — O COMANDO",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_mizuki",
@@ -3438,7 +3535,13 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "ELITE",
+        "retrato": "cicatrizes, bandana, especialista em quebrar pessoas sem tocá-las. Chefe de Tortura e Interrogatório. Assustador e absolutamente leal.",
+        "source": "N-NPC §KONOHA — JONIN E CLÃS",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_nagato",
@@ -3467,7 +3570,15 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "LENDA",
+        "retrato": "seis corpos com Rinnegan e piercings, operados à distância por um homem esquelético ligado a uma máquina. Fala como divindade porque acredita que é uma.",
+        "quer": "paz por dor compartilhada. Uma arma que faça o mundo ter medo demais para guerrear.",
+        "reage_ao_pc": "com CONVERSA antes de violência. Nagato quer ser entendido. É o único vilão do cânone convertido por argumento.",
+        "source": "N-NPC §AKATSUKI",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_namiashi_raidou",
@@ -3570,7 +3681,13 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "ELITE",
+        "retrato": "chefe do clã Nara e comissário de estratégia. O melhor cérebro tático do mundo. Preguiçoso e letal. Se o PC precisa de UM aliado que resolva o impossível com informação, é ele.",
+        "source": "N-NPC §KONOHA — JONIN E CLÃS",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_nara_shikamaru",
@@ -3897,7 +4014,14 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "LENDA",
+        "retrato": "pele pálida, olhos de serpente, língua longa, voz que arrasta. Ver ORGANIZAÇÕES.",
+        "reage_ao_pc": "ver \"Protocolo de Reação à Anomalia\". Ele é o mais rápido de todos, e a oferta dele é sempre SINCERA. TSUNADE — ver Comando de Konoha.",
+        "source": "N-NPC §OS SANNIN",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_pain_tendou",
@@ -4105,7 +4229,12 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "retrato": "produto da Raiz. Ver ORGANIZAÇÕES.",
+        "source": "N-NPC §O TIME 7 E A GERAÇÃO NOVA",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_sakon_ukon",
@@ -4254,7 +4383,13 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "ELITE",
+        "retrato": "cigarro, soqueiras de chakra de vento, filho do Terceiro e ex-Guardião do Daimyo. Prático, adulto, cansado. Voz de mentor que fala de vida, não de missão.",
+        "source": "N-NPC §KONOHA — JONIN E CLÃS",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_sarutobi_biwako",
@@ -4368,7 +4503,17 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "alcunha": "O Professor",
+        "patamar": "LENDA",
+        "retrato": "Terceiro Hokage. Velho, de cachimbo, gentil de um jeito que não é fraqueza. Domina as cinco naturezas e mais jutsu que qualquer pessoa viva — daí a alcunha. Invoca Enma, o Rei Macaco, que vira um bastão indestrutível.",
+        "quer": "proteger a vila sem se tornar Danzō. Falha nisso com frequência, e sabe.",
+        "reage_ao_pc": "com CURIOSIDADE PATERNAL genuína e vigilância real ao mesmo tempo. Vai conversar, oferecer chá, e mandar alguém observar. Um PC anômalo que ele julga bemintencionado ganha proteção institucional silenciosa — a coisa mais valiosa que a campanha pode oferecer cedo.",
+        "fraqueza": "adia decisões duras. É por isso que Orochimaru escapou e que os Uchiha chegaram ao golpe.",
+        "source": "N-NPC §KONOHA — O COMANDO",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_sarutobi_konohamaru",
@@ -4442,7 +4587,13 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "LENDA",
+        "retrato": "corpo próprio convertido em marionete. Obcecado por eternidade e por não esperar.",
+        "source": "N-NPC §AKATSUKI",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_senju_butsuma",
@@ -4651,7 +4802,15 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "LENDA",
+        "retrato": "Bandagem no olho direito e no braço direito, bengala, voz baixa. Sob a bandagem: dez Sharingans implantados e uma célula de Hashirama. Ver ORGANIZAÇÕES (Raiz).",
+        "quer": "ser Hokage e sanear Konoha por dentro, custe quem custar.",
+        "reage_ao_pc": "avalia friamente se é ATIVO ou AMEAÇA e age conforme — recrutamento se for isolado, isolamento se for querido. Nunca de frente. Nunca deixa prova.",
+        "source": "N-NPC §KONOHA — O COMANDO",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_shin",
@@ -5188,7 +5347,15 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "LENDA",
+        "retrato": "Quinta Hokage. Loira, aparência de trinta anos por jutsu de aparência, força que estilhaça o chão, e uma resistência patológica a ver sangue. Bebe, aposta e perde.",
+        "quer": "não perder mais ninguém. É a motivação inteira dela.",
+        "reage_ao_pc": "direta, ríspida, e protetora de um jeito que ela disfarça mal. Confia em quem prova, não em quem promete. Aprova coisas absurdas se o PC assumir o risco na frente dela — e cobra se der errado.",
+        "source": "N-NPC §KONOHA — O COMANDO",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_uchiha_fugaku",
@@ -5216,7 +5383,13 @@
       "source": [
         "DB4"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "ELITE (entradas ≤ −5)",
+        "retrato": "chefe do clã Uchiha e capitão da Polícia Militar. Digno, ressentido, encurralado. Não é vilão: é um homem sem saída boa.",
+        "source": "N-NPC §KONOHA — JONIN E CLÃS",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_uchiha_itachi",
@@ -5291,7 +5464,15 @@
         "DB3",
         "DB4"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "LENDA",
+        "retrato": "Cabelo preto amarrado, linhas de cansaço sob os olhos, voz baixíssima. Mangekyō: Tsukuyomi, Amaterasu, Susanoo — e um corpo doente que ele mantém em pé com medicação.",
+        "quer": "proteger Konoha e Sasuke, nessa ordem, sem que nenhum dos dois jamais saiba.",
+        "reage_ao_pc": "avalia se o PC é ameaça a Sasuke ou a Konoha. Se não for, pode ser o aliado mais improvável da campanha — ele passa informação por omissão, por olhar, por poupar. Nunca admite nada.",
+        "source": "N-NPC §AKATSUKI",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_uchiha_izuna",
@@ -5440,7 +5621,14 @@
       "source": [
         "DB2"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "LENDA→MÍTICO",
+        "retrato": "máscara espiral, Kamui (intangibilidade e portal). O motor secreto de quase tudo desde o ano −12.",
+        "quer": "um mundo de sonho onde Rin não morreu.",
+        "source": "N-NPC §AKATSUKI",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_uchiha_sasuke",
@@ -5533,7 +5721,12 @@
         "DB3",
         "DB4"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "retrato": "sobrevivente, gênio, e uma linha reta em direção à vingança. Reage a força com competição.",
+        "source": "N-NPC §O TIME 7 E A GERAÇÃO NOVA",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_umino_iruka",
@@ -5598,7 +5791,13 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "COMUM",
+        "retrato": "professor da Academia. Perdeu os pais na Kyuubi e mesmo assim escolheu Naruto. Narrativamente, o NPC mais importante da vila: é a prova de que o ciclo pode parar.",
+        "source": "N-NPC §KONOHA — JONIN E CLÃS",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_utatane_koharu",
@@ -5626,7 +5825,16 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "alcunha": "HOMURA MITOKADO e KOHARU UTATANE",
+        "patamar": "ELITE",
+        "retrato": "Ex-companheiros de time de Hiruzen. Velhos, cautelosos, conservadores, e frequentemente aliados de Danzō por medo, não por convicção.",
+        "quer": "estabilidade acima de justiça.",
+        "reage_ao_pc": "com desconfiança institucional. São o obstáculo burocrático que nenhum jutsu resolve — e por isso são úteis.",
+        "source": "N-NPC §KONOHA — O COMANDO",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_uzumaki_ashina",
@@ -5744,7 +5952,12 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "retrato": "jinchūriki de Kurama, órfão, alto-falante ambulante, teimosia como arma. Reage a qualquer pessoa solitária com uma intuição desconcertante.",
+        "source": "N-NPC §O TIME 7 E A GERAÇÃO NOVA",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_waraji",
@@ -5873,7 +6086,12 @@
         "DB2",
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "retrato": "espião de todos e de ninguém. Sorriso, óculos, e a maior coleção de informação do mundo depois de Jiraiya.",
+        "source": "N-NPC §O TIME 7 E A GERAÇÃO NOVA",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_yamanaka_ino",
@@ -5981,7 +6199,13 @@
       "source": [
         "DB2"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "ELITE",
+        "retrato": "chefe de inteligência mental. Interrogatório por dentro da mente. Sabe segredos demais.",
+        "source": "N-NPC §KONOHA — JONIN E CLÃS",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_yamashiro_aoba",
@@ -6056,7 +6280,13 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "ELITE",
+        "retrato": "ex-Raiz, único portador vivo de Mokuton por experimento. Pode conter um jinchūriki descontrolado. É por isso que ele existe na trama.",
+        "source": "N-NPC §KONOHA — JONIN E CLÃS",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_yashamaru",
@@ -6174,7 +6404,13 @@
       "source": [
         "DB3"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "ELITE",
+        "retrato": "olhos vermelhos, mestra de genjutsu de Konoha. Firme, discreta, protetora dos alunos.",
+        "source": "N-NPC §KONOHA — JONIN E CLÃS",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_yuura",
@@ -6243,7 +6479,13 @@
         "DB3",
         "DB4"
       ],
-      "confidence": "obra"
+      "confidence": "obra",
+      "lore": {
+        "patamar": "LENDA",
+        "retrato": "metade branca e metade negra. Espião perfeito. O Zetsu Negro é a vontade de Kaguya e engana TODOS, inclusive Obito.",
+        "source": "N-NPC §AKATSUKI",
+        "confidence": "project"
+      }
     },
     {
       "id": "char_zori",

@@ -1,0 +1,174 @@
+{
+  "category": "creatures",
+  "description": "Os clãs de invocação do cânone (NSM §26-9, leva 341): o contrato é rules/magic.json#summon_contract; cada clã com as âncoras que a fonte dá (território, chefe, dom, elenco, signatário). O que a fonte não dá, a mesa monta antes da primeira invocação (NSM §26-3)",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "summon_sapos",
+      "type": "summon_clan",
+      "name": "Os Sapos de Myōboku",
+      "summary": "Os Sapos de Myōboku: território o Monte Myōboku, a um mês a pé de Konoha; chefe Gamabunta (rank S; espada, cachimbo e saquê); dom senjutsu (uma das três regiões, CAN-18)",
+      "facts": [
+        {
+          "claim": "território: o Monte Myōboku, a um mês a pé de Konoha"
+        },
+        {
+          "claim": "chefe: Gamabunta (rank S; espada, cachimbo e saquê)"
+        },
+        {
+          "claim": "dom do clã: senjutsu (uma das três regiões, CAN-18)"
+        },
+        {
+          "claim": "elenco: Fukasaku e Shima (os velhos, mestres do Modo Sábio), Gerotora (guarda a chave do selo do Kyūbi), Gamakichi (filhote que termina chefe)"
+        },
+        {
+          "claim": "signatário no cânone: Jiraiya"
+        },
+        {
+          "claim": "sapo cobra saquê; o clã entrevista o candidato antes do contrato (NSM §26-6)"
+        }
+      ],
+      "source": [
+        "NSM §26",
+        "N-CAN CAN-18",
+        "DB4"
+      ]
+    },
+    {
+      "id": "summon_lesmas",
+      "type": "summon_clan",
+      "name": "As Lesmas de Shikkotsu",
+      "summary": "As Lesmas de Shikkotsu: território a Floresta Shikkotsu; chefe Katsuyu (rank S); dom cura: divide-se em milhares e sustenta um exército inteiro (Katsuyu Daibunretsu)",
+      "facts": [
+        {
+          "claim": "território: a Floresta Shikkotsu"
+        },
+        {
+          "claim": "chefe: Katsuyu (rank S)"
+        },
+        {
+          "claim": "dom do clã: cura: divide-se em milhares e sustenta um exército inteiro (Katsuyu Daibunretsu)"
+        },
+        {
+          "claim": "signatário no cânone: Tsunade"
+        },
+        {
+          "claim": "Shikkotsu é uma das três regiões de senjutsu (CAN-18)"
+        }
+      ],
+      "source": [
+        "NSM §26",
+        "N-CAN CAN-18",
+        "DB2"
+      ]
+    },
+    {
+      "id": "summon_serpentes",
+      "type": "summon_clan",
+      "name": "As Serpentes de Ryūchidō",
+      "summary": "As Serpentes de Ryūchidō: território a Caverna Ryūchi; chefe Manda (rank S; cobra sacrifício a cada invocação); dom senjutsu (a Caverna Ryūchi é a fonte; CAN-18)",
+      "facts": [
+        {
+          "claim": "território: a Caverna Ryūchi"
+        },
+        {
+          "claim": "chefe: Manda (rank S; cobra sacrifício a cada invocação)"
+        },
+        {
+          "claim": "dom do clã: senjutsu (a Caverna Ryūchi é a fonte; CAN-18)"
+        },
+        {
+          "claim": "signatário no cânone: Orochimaru"
+        },
+        {
+          "claim": "serpente cobra sacrifício (NSM §26-2)"
+        }
+      ],
+      "source": [
+        "NSM §26",
+        "N-CAN CAN-18"
+      ]
+    },
+    {
+      "id": "summon_macacos",
+      "type": "summon_clan",
+      "name": "Os Macacos de Enma",
+      "summary": "Os Macacos de Enma: território o território dos macacos; chefe Enma, o Rei Macaco (rank S); dom arma viva: vira Kongōnyoi, o bastão indestrutível",
+      "facts": [
+        {
+          "claim": "território: o território dos macacos"
+        },
+        {
+          "claim": "chefe: Enma, o Rei Macaco (rank S)"
+        },
+        {
+          "claim": "dom do clã: arma viva: vira Kongōnyoi, o bastão indestrutível"
+        },
+        {
+          "claim": "signatário no cânone: Sarutobi Hiruzen (contrato de herança do clã Sarutobi)"
+        }
+      ],
+      "source": [
+        "NSM §26",
+        "N-NPC §KONOHA — O COMANDO"
+      ]
+    },
+    {
+      "id": "summon_ninken",
+      "type": "summon_clan",
+      "name": "Os Ninken de Kakashi",
+      "summary": "Os Ninken de Kakashi: território a matilha (sem território descrito na fonte); chefe Pakkun (o líder da matilha, pequeno e falante); dom rastreio: faro que atravessa país",
+      "facts": [
+        {
+          "claim": "território: a matilha (sem território descrito na fonte)"
+        },
+        {
+          "claim": "chefe: Pakkun (o líder da matilha, pequeno e falante)"
+        },
+        {
+          "claim": "dom do clã: rastreio: faro que atravessa país"
+        },
+        {
+          "claim": "elenco: Pakkun, Bull, Akino, Bisuke, Guruko, Shiba, Uhei, Urushi"
+        },
+        {
+          "claim": "signatário no cânone: Hatake Kakashi"
+        },
+        {
+          "claim": "o ninken parceiro de clã (Akamaru, dos Inuzuka) não é invocação: é char_akamaru"
+        }
+      ],
+      "source": [
+        "NSM §26"
+      ]
+    },
+    {
+      "id": "summon_outros",
+      "type": "summon_clan",
+      "name": "Os outros clãs vistos no cânone",
+      "summary": "Os outros clãs vistos no cânone: território cada um o seu; chefe cada um o seu; dom um por clã",
+      "facts": [
+        {
+          "claim": "território: cada um o seu"
+        },
+        {
+          "claim": "chefe: cada um o seu"
+        },
+        {
+          "claim": "dom do clã: um por clã"
+        },
+        {
+          "claim": "elenco: Corvos (Itachi, Shisui: olho e boca), Falcões (Sasuke), Doninha (Kamatari), Tartaruga (Gai), Coruja (Motoi), Salamandra (Ibuse, de Hanzō: veneno), Tubarão (Kisame), Aranhas, Insetos gigantes (Aburame) e as invocações de Pain"
+        },
+        {
+          "claim": "clã fora desta lista é regra de mesa e obrigado às cinco âncoras (NSM §26-2)"
+        }
+      ],
+      "source": [
+        "NSM §26"
+      ]
+    }
+  ]
+}
