@@ -389,9 +389,11 @@ class SandboxCase(unittest.TestCase):
 
 
 def snapshot(root: Path) -> dict[str, str]:
+    from engine.apply import STANDING_CACHE
+
     out = {}
     for p in sorted(root.rglob("*")):
-        if p.is_file():
+        if p.is_file() and p.name != STANDING_CACHE:  # o atalho do validate não é estado
             out[str(p.relative_to(root))] = hashlib.sha256(p.read_bytes()).hexdigest()
     return out
 

@@ -227,7 +227,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     rep = Report()
     u = c.universe
     perms = load_permissions()
-    standing = {_warning_key(w) for w in validate_campaign(c).warnings}
+    standing = _standing(c)
     expected = f"T{int(meta['counters']['turn']):06d}"
     if turn.get("turn") != expected:
         rep.error("TURN_ID", f"id {turn.get('turn')} ≠ próximo esperado {expected} (use `turn new`)")
@@ -501,6 +501,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
         return ApplyResult(ok=True, dry_run=True, turn=turn["turn"], written=[], warnings=fresh)
     stage_state_seal(c, tuple(turn.get("adopt") or ()))  # o selo do estado (leva 133: STATE_EDITED_OUTSIDE no turn new)
     written = c.commit()
+    _remember_standing(c, post)  # o estado gravado é o que o post validou (o selo o validate não lê)
     return ApplyResult(ok=True, already_applied=False, turn=turn["turn"], revision=new_rev, written=written,
                        assigned=turn["assigned"], world_tick=turn.get("world_tick"), warnings=fresh)
 
@@ -525,6 +526,57 @@ def _check_turn_size(c: Campaign, turn: dict, rep: Report) -> None:
             (", sem o registro de estado): as rolagens já estão neste turno, então enxugue resolution e narrative" if rolled else
              ", sem o registro de estado): enxugue resolution e narrative; duas decisões do jogador num turno se dividem")
             + "; fala longa do jogador mora em player_input, e o evento a resume"))
+
+
+STANDING_CACHE = ".tmp-validate.json"  # os avisos de pé do último estado validado (o .tmp-* o git ignora)
+
+
+def _fingerprint(c: Campaign) -> str:
+    """Tamanho e data de cada arquivo da mesa e dos universos (~5 ms contra ~0,7 s do validate na dante, 27/12). turns/
+    fica de fora: o aplicado não muda (só /retcon), e o proposto o turn add regrava a cada pedaço."""
+    import hashlib
+    import os
+
+    h, skip = hashlib.sha1(), str(c.root / "turns")
+    stack = [str(c.root), str(c.universe.root.parent)]
+    while stack:
+        for e in sorted(os.scandir(stack.pop()), key=lambda e: e.name):
+            if e.name.startswith(".") or e.path == skip:
+                continue
+            if e.is_dir():
+                stack.append(e.path)
+            else:
+                st = e.stat()
+                h.update(f"{e.path}|{st.st_size}|{st.st_mtime_ns}\n".encode())
+    return h.hexdigest()
+
+
+def _standing(c: Campaign) -> set:
+    """Os avisos que o estado já tinha antes do turno, para não repeti-los. Eram um validate inteiro a cada apply e a cada
+    turn add (dois por turno, ~1/3 do custo); agora vêm do último validate do mesmo estado, quando nada mudou."""
+    fp, path = _fingerprint(c), c.root / STANDING_CACHE
+    try:
+        cached = json.loads(path.read_text(encoding="utf-8"))
+        if cached.get("fp") == fp:
+            return {tuple(k) for k in cached["keys"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    keys = {_warning_key(w) for w in validate_campaign(c).warnings}
+    _save_standing(path, fp, keys)
+    return keys
+
+
+def _remember_standing(c: Campaign, post: Report) -> None:
+    _save_standing(c.root / STANDING_CACHE, _fingerprint(c), {_warning_key(w) for w in post.warnings})
+
+
+def _save_standing(path, fp: str, keys: set) -> None:
+    from .jsonio import write_atomic
+
+    try:
+        write_atomic(path, json.dumps({"fp": fp, "keys": sorted(keys, key=str)}, ensure_ascii=False))
+    except OSError:  # o cache é só atalho: sem ele, o próximo apply valida de novo
+        pass
 
 
 def _warning_key(w: dict) -> tuple:
