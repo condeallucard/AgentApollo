@@ -327,5 +327,19 @@
       "arma": 0.9
     },
     "note": "o País do Fogo é a base (×1). As Ondas sob o Gatō não são região: são condição do mundo (world/state.json, a do preset), que sai quando a ponte abre"
+  },
+  "house_games": {
+    "source": "decisão do autor de 2026-12-27 (pop-up da varredura do Naruto: 'Capangas (minions), Tropas na guerra, Jogo de azar, Efeito do crítico'); a regra do engine (o SL, rules/economy.json#house_games: a chance e o pagamento reais no d100, win_pct inteiro, payout líquido por 1 apostado). Conta: o chō-han (par ou ímpar de dois dados), 50% com a comissão de 5% da casa (a tradição do jogo) → 50 a 0,95; os três dados no grande ou pequeno (o sic bo), 48,6% → 49 a 1:1",
+    "cho_han": {
+      "name": "Chō-han (par ou ímpar)",
+      "win_pct": 50,
+      "payout": 0.95
+    },
+    "tres_dados": {
+      "name": "Três dados (grande ou pequeno)",
+      "win_pct": 49,
+      "payout": 1
+    },
+    "note": "onde: as casas de aposta das cidades de passagem (a Cidade Tanzaku, onde a Tsunade deve a meio mundo). O jogo de cartas entre jogadores (hanafuda) não é jogo da casa: é disputa (checks.json#contests). A casa reage a quem ganha demais pelo dono (papel NPC); a sorte de um NPC (a da Tsunade) é traço dele, nunca a tabela"
   }
 }

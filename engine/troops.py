@@ -97,6 +97,9 @@ def strength(c: Campaign, owner: dict, kind: str, patente: str | None) -> tuple[
     dono que escolhe a forma). Semente: a faixa abaixo da do atributo do
     dono (a menor nota dela) e quantas pela faixa dele; sombra: a faixa da patente (rules/system.json#shadows.ranks)."""
     u, spec = c.universe, rule(c)
+    if kind != "sombra" and "seed" not in spec:  # o universo que liga só a horda e o exército (rules/combat.json#troops)
+        raise EngineError("TROOP_SUMMON_OFF", f"o universo {u.id} não chama tropa pela semente: a massa é horda ou exército, "
+                                              f"criada pelo turn add create (rules/combat.json#troops.horde)")
     bands = u.rules("attributes")["scale_bands"]
     if kind == "sombra":
         pat = (((u.rules("system").get("shadows") or {}).get("ranks") or {}).get("bands") or {}).get(patente or "")

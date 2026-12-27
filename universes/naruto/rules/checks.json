@@ -304,5 +304,11 @@
     "rule": "chakra hostil concentrado: quem está na mira rola vontade contra 10 + o maior eixo de quem emite (engine check --actor <alvo> --skill vontade --dc passive:<emissor>:<atributo>:<arte> do maior eixo dele); a falha congela: o alvo não age até vencer o teste de novo na vez seguinte",
     "far_below": "o alvo de rank muito inferior (2+ níveis de domínio abaixo, a mesma régua do combate narrativo da §32) que falha vomita ou desmaia: Zabuza fez isso com o Time 7 inteiro",
     "note": "rpg_interpretation aprovada pelo autor em 2026-12-26 (pop-up da leva 331: 'Fica assim'): a fonte dá 'congela, vomita ou desmaia' sem degrau; o congelar na falha e o resto no rank muito inferior seguem a régua de 2+ níveis da mesma seção"
+  },
+  "crit_effect": {
+    "source": "decisão do autor de 2026-12-27 (pop-up da varredura do Naruto: 'Capangas (minions), Tropas na guerra, Jogo de azar, Efeito do crítico'); a regra do engine (o SL, rules/checks.json#crit_effect, autor 2026-12-16: Dungeon World e Blades in the Dark)",
+    "applies_to": "o teste de perícia com sucesso crítico, de qualquer pessoa, fora do combate (lá o crítico já dobra o dado) e do ciclo da empresa (rules/company.json já paga)",
+    "how": "o crítico deixa UMA coisa que dura e cite 'critico:<r>' no reason da operação, no fato ou no agendado dela: um dom ou defeito da pessoa na ficha, um passo do vínculo, uma porta aberta (quem recebe, quem deve), uma informação a mais, um preço melhor gravado, um contrato maior. Sai do que o teste era, e a narração a mostra (rules/checks.json#crit_effect)",
+    "never": "adjetivo: 'impressionou muito' não é efeito"
   }
 }

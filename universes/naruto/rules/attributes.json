@@ -125,5 +125,12 @@
       "A": 3,
       "S": 4
     }
+  },
+  "ceiling": {
+    "source": "decisão do autor de 2026-12-27 (pop-up da varredura: 'Recusa acima de 20 sem fonte. NPC acima de 20 sem dizer o porque é inflar contra o PC. 20 é o teto humano. Existem poucos sobre-humanos no Naruto.'); o formato do engine (o SL, opt_in.check_levels)",
+    "max": 20,
+    "exception_max": 30,
+    "leveled_max": 30,
+    "rule": "20 é o teto humano, de toda ficha, PC e NPC; acima, só com stats.ceiling {max, why} na ficha, o porquê dito: os Portões, o Senjutsu, a linhagem do Sábio, o corpo da Besta (race_biju, 26–30), o Ōtsutsuki, a bênção do PC; até 30. Os sobre-humanos são poucos na obra (Hashirama, Madara, Gai no 8º Portão). O manto, o modo e o portão aberto são estado (conditions com mechanics), nunca a ficha"
   }
 }

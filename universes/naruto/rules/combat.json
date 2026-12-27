@@ -186,5 +186,28 @@
       "enter": "op append conditions {id: manto_bijuu, step, caudas, path?, mechanics: {FOR, VEL}} pela tabela, no turno em que entra (o vazamento pela emoção, o resto pelo degrau da Besta em conditions.selado.access)",
       "end": "op remove; ao sair do manto completo, a pele descasca (o preço do degrau)"
     }
+  },
+  "minions": {
+    "source": "decisão do autor de 2026-12-27 (pop-up da varredura do Naruto: 'Capangas (minions), Tropas na guerra, Jogo de azar, Efeito do crítico'); a regra do engine (o SL, rules/combat.json#minions, autor 2026-12-01; os Extras do Savage Worlds e os minions do D&D 4e)",
+    "rule": "monstro comum (sem monster.boss) de rank igual ou abaixo do maior rank real do lado de quem golpeia (o lutador ou um aliado vivo do mesmo side no world/encounter.json) é capanga: não apara nem esquiva (MINION_NO_DEFENSE) e cai com o golpe que pousa, sem número de dano (o attack grava o PV a 0, reason capanga:<quem golpeia>). O bandido, o capanga do Gatō, o Zetsu branco do exército e o genin de vila menor numa emboscada são capangas; o nomeado, o chefe e o de rank acima têm a ficha cheia. O capanga ataca como sempre, pela tabela do rank"
+  },
+  "troops": {
+    "source": "decisão do autor de 2026-12-27 (pop-up da varredura do Naruto: 'Capangas (minions), Tropas na guerra, Jogo de azar, Efeito do crítico'); a regra do engine (o SL, rules/combat.json#troops, autor 2026-12-03: a tropa do Pathfinder 2e, o mob do D&D 5e, a grade do D&D)",
+    "rule": "a massa (o exército de Zetsu brancos, os mortos do Edo Tensei, as cobras de uma invocação em bando, uma divisão da Aliança, o esquadrão de chūnin de uma vila) é uma ficha de tropa: monstro do rank da força com troop {owner, head_hp, kind, species}; as cabeças em campo são ⌈PV atual / head_hp⌉ (head_hp = o menor PV do rules/checks.json#threat_dc do rank). Ataca e apanha pelo engine attack --attacker <tropa>. O PC não chama tropa pela semente (TROOP_SUMMON_OFF): a invocação dele tem ficha própria (rules/magic.json#summon_contract) e os clones são rules/combat.json#conditions.clones",
+    "frontage": {
+      "by_size": {
+        "homem": 8,
+        "grande": 12,
+        "enorme": 16,
+        "colossal": 20
+      },
+      "source": "a grade do D&D: os quadrados de 1,5 m em volta do alvo (médio 8, grande 12, enorme 16, colossal 20)",
+      "rule": "quantas cabeças golpeiam um alvo por rodada: --porte do alvo (padrão homem); TROOP_FRONTAGE recusa mais"
+    },
+    "attack": "um d20 por cabeça num registro só, contra a CA, com o ataque e o dano da tabela do rank (#monster_by_rank) e a escala do rank da tropa contra o alvo; 20 natural é crítico (dados em dobro). No capanga, cada acerto derruba um (um alvo só cai uma vez: reparta com --cabecas); no resto, o dano do rank por acerto. A reação do alvo para um acerto (o maior que não é 20 natural); a barreira pesa uma vez pela volta. Cada cabeça golpeia uma vez por rodada (TROOP_HEADS_SPENT)",
+    "damage": "golpe na tropa tira PV; capanga dos dois lados (#minions): se o rank da tropa não passa do maior rank real do lado de quem golpeia, cada golpe que pousa derruba uma cabeça; PV 0 = a tropa se desfaz",
+    "horde": "a massa de um inimigo é tropa: ficha de monstro do rank com troop {owner: <quem a comanda ou invoca>, kind: 'horda', head_hp, species}, criada pelo turn add create (PV = cabeças × head_hp) e reposta com inc stats.hp.current de reason reforco:<dono>. Dono caído, a horda dele some ou foge (#owner_down). Nunca uma ficha por soldado; o exército aliado é a mesma ficha, com o comandante como dono",
+    "owner_down": "dono com PV 0: a tropa some ou debanda; o validate avisa TROOP_OWNER_DOWN; dispense no turno",
+    "distracted": "a condição distraído que a invocação põe nos alvos (rules/combat.json#conditions.distraido) sai quando a tropa se desfaz"
   }
 }

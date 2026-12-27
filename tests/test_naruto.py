@@ -587,6 +587,30 @@ class NarutoEconomyGapsTest(unittest.TestCase):
         self.assertEqual(u.rules("domain")["investment"]["comum"]["return_per_year"], 0.1)
 
 
+class NarutoSweepTest(NarutoSheetCase):
+    """Leva 354 (a varredura refeita; o autor em 27/12: 'Recusa acima de 20 sem fonte. NPC acima de 20 sem dizer o porque é inflar
+    contra o PC'): o Naruto ganha o teto 20 cobrado, o capanga, a horda, o jogo da casa e o efeito do crítico."""
+
+    def test_above_twenty_needs_the_why(self):
+        from engine.errors import Report
+        from engine.opt_in import check_levels
+        ch = self.c.character("pc_shin")
+        ch["stats"]["attributes"]["VEL"] = 22
+        rep = Report()
+        check_levels(self.c, ch, rep, "x")
+        self.assertEqual([e["code"] for e in rep.errors], ["ATTRIBUTE_CEILING"])
+        ch["stats"]["ceiling"] = {"max": 22, "why": "os Portões"}
+        rep = Report()
+        check_levels(self.c, ch, rep, "x")
+        self.assertEqual(rep.errors, [])
+
+    def test_the_engine_mechanics_are_on(self):
+        u = self.c.universe
+        self.assertTrue(u.rules("combat").get("minions") and u.rules("combat").get("troops"))
+        self.assertEqual(u.rules("economy")["house_games"]["cho_han"]["win_pct"], 50)
+        self.assertIn("how", u.rules("checks")["crit_effect"])
+
+
 class NarutoCanonEraTest(NarutoSheetCase):
     def test_the_canon_npc_rises_to_the_next_era_and_only_the_pc_deviates(self):
         """Leva 331 (N2b; decisão do autor de 26/12, 'sobem aos poucos até a era'): o piso_atributos das 203 eras do
@@ -842,7 +866,8 @@ class NarutoCreationSmokeTest(SandboxCase):
         fox["profile"]["race"] = "race_biju"
         fox["profile"].update(sex="m", sheet="curta", person={"quem": "a raposa de nove caudas, presa no PC", "voz": "grave, desprezo"},
                               with_pc={"pensa": "a prisão dele, por enquanto"})  # a mesa nova cria na ficha da pessoa (P-11)
-        fox["stats"]["attributes"] = {"CHAKRA": 30, "INT": 18, "FOR": 30, "VEL": 24, "VONT": 26, "CAR": 14}
+        fox["stats"]["attributes"] = {"CHAKRA": 30, "INT": 18, "FOR": 30, "VEL": 30, "VONT": 26, "CAR": 14}  # 9 caudas (races.json)
+        fox["stats"]["ceiling"] = {"max": 30, "why": "o corpo da Besta (race_biju, rules/attributes.json#ceiling)"}
         fox["stats"]["mana"] = {"current": 7000, "max": 7000, "category": "biju", "control": "bom"}
         fox["stats"]["hp"] = {"current": V.hp_max(c, fox)[0], "max": V.hp_max(c, fox)[0]}
         fox["stats"]["ac"] = V.ac_derived(c.universe, fox)[0]
@@ -878,7 +903,8 @@ class NarutoCreationSmokeTest(SandboxCase):
         fox["profile"]["race"] = "race_biju"
         fox["profile"].update(sex="m", sheet="curta", person={"quem": "a raposa de nove caudas, presa no PC", "voz": "grave, desprezo"},
                               with_pc={"pensa": "a prisão dele, por enquanto"})  # a mesa nova cria na ficha da pessoa (P-11)
-        fox["stats"]["attributes"] = {"CHAKRA": 30, "INT": 18, "FOR": 30, "VEL": 24, "VONT": 26, "CAR": 14}
+        fox["stats"]["attributes"] = {"CHAKRA": 30, "INT": 18, "FOR": 30, "VEL": 30, "VONT": 26, "CAR": 14}  # 9 caudas (races.json)
+        fox["stats"]["ceiling"] = {"max": 30, "why": "o corpo da Besta (race_biju, rules/attributes.json#ceiling)"}
         fox["stats"]["mana"] = {"current": 7000, "max": 7000, "category": "biju", "control": "bom"}
         fox["stats"]["hp"] = {"current": V.hp_max(c, fox)[0], "max": V.hp_max(c, fox)[0]}
         fox["stats"]["ac"] = V.ac_derived(c.universe, fox)[0]

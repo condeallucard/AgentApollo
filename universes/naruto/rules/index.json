@@ -381,6 +381,31 @@
       "see": [
         "rules/economy.json#regional_modifiers"
       ]
+    },
+    {
+      "when": "capanga, bandido, horda, exército, Zetsu, emboscada de muitos, tropa, guerra",
+      "see": [
+        "rules/combat.json#minions",
+        "rules/combat.json#troops"
+      ]
+    },
+    {
+      "when": "aposta, jogo de azar, dados, chō-han, casa de apostas, Tanzaku",
+      "see": [
+        "rules/economy.json#house_games"
+      ]
+    },
+    {
+      "when": "sucesso crítico, 20 natural num teste de perícia",
+      "see": [
+        "rules/checks.json#crit_effect"
+      ]
+    },
+    {
+      "when": "teto de atributo, acima de 20, sobre-humano",
+      "see": [
+        "rules/attributes.json#ceiling"
+      ]
     }
   ]
 }
