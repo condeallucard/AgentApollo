@@ -152,7 +152,7 @@
     "rule": "profile.desire {attracted_to: [sexos do profile.sex], taste: as palavras do jogador, draws: os traços dele que atraem a NPC (#pc_desire.draws)} na ficha do PC; mulher trans se grava com o sex dela. Romance, intimidade ou sexo do PC com NPC fora do attracted_to é recusado (DESIRE_ORIENTATION); o NPC deseja quem quiser. O gosto do PC só se lê: o corpo da NPC são as marcas pelo povo (#npc_sheet.body_scale), nunca um dado do gosto dele (leva 355, decisão do autor de 2026-12-27 (pop-up: 'Apagar e migrar as 4'): a cadeia velha (o 💗 do gosto pela raça, o 💞 pelo CAR, o 🌹 de temperamento, guarda e fetiche) saiu; o que fica lê o degrau da ficha nova (#npc_sheet.ladder))",
     "draws": {
       "source": "decisão do autor, 2026-11-30 (pop-up, leva 246; DEV-20261130-SL-03 da klein_orleans: «a NPC pode gostar do PC, ter fetiche e obsessão por ele por motivos dele»)",
-      "rule": "profile.desire.draws do PC: 2–5 traços dele que atraem, nas palavras do jogador na sessão zero (estrangeiro, mais novo, a pele, o sotaque, o rank). A ficha nova cita em with_pc.bate os que pegam nela (só estes: SHEET_DRAW_UNKNOWN), e o degrau inicial sobe com eles (#npc_sheet.ladder.start); o 🫂 os diz ao lado do degrau"
+      "rule": "profile.desire.draws do PC: 2–5 traços dele que atraem, nas palavras do jogador na sessão zero (estrangeiro, mais novo, a pele, o sotaque, o rank). A ficha nova cita em with_pc.bate os que pegam nela (só estes: SHEET_DRAW_UNKNOWN), e o degrau inicial sobe com eles (#npc_sheet.ladder.start); o 🫂 os diz ao lado do degrau. Sem eles a escada não rola (DRAWS_MISSING recusa a ficha nova; o validate avisa): o rework da leva 355 rolava toda NPC com bate 0 (Naruto-05, 2026-12-28). A NPC rolada antes dos draws rola de novo quando o Mestre grava o with_pc.bate dela, e vale o maior dos dois degraus"
     },
     "taste_words": "profile.desire.taste_words: as palavras do gosto (dante: [\"extremamente grande\"]); na ficha de outro, só ao lado da forma (TASTE_WORD_BARE); na prosa, uma vez por pessoa em 3 aparições (TASTE_WORD_REPEAT); o validate as pede quando há taste (TASTE_WORDS_MISSING)."
   },
@@ -343,7 +343,12 @@
           25
         ],
         "nem_nota_min": 5,
-        "reading": "1d100 baixo é melhor: até quer_ou_mais × quer_muito_share = quer_muito; até quer_ou_mais = quer; mais a curiosa = curiosa; mais a nota (sem passar de 100 − nem_nota_min) = nota; o resto, nem_nota"
+        "floor_by_car": {
+          "min": 31,
+          "step": "nota",
+          "source": "autor, 2026-12-28, pop-up do Naruto-05 ('Ninguém deixa de notar'): com o CAR do PC em 31+ a multidão se orienta por ele como girassol (rules/attributes.json#everyday_impact.CAR), então o pior degrau é nota; pelo valor, porque a faixa 31+ tem outro índice em cada universo"
+        },
+        "reading": "1d100 baixo é melhor: até quer_ou_mais × quer_muito_share = quer_muito; até quer_ou_mais = quer; mais a curiosa = curiosa; mais a nota (sem passar de 100 − nem_nota_min) = nota; o resto, nem_nota; com o CAR do PC no floor_by_car, o resultado sobe até o degrau dele"
       }
     },
     "body_scale": {

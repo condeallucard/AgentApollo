@@ -306,6 +306,10 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
         if draws is not None and not (isinstance(draws, list) and all(isinstance(d, str) and d.strip() for d in draws)):
             rep.error("SCHEMA", "profile.desire.draws é lista dos traços do PC que atraem, nas palavras do jogador "
                                 "([\"estrangeiro\", \"mais novo\"]; rules/social.json#pc_desire.draws)", where)
+        elif isinstance(desire, dict) and desire.get("attracted_to") and len(draws or []) < 2:
+            rep.warn("DRAWS_MISSING", "profile.desire sem draws (2–5 traços do PC que atraem, nas palavras do jogador): a escada do "
+                                      "gosto não rola, e a próxima ficha de NPC é recusada; pergunte ao jogador num OOC e grave-os "
+                                      "(rules/social.json#pc_desire.draws)", where)
         if desire is None and (taste := _taste_words(c)):  # a ficha velha com o rótulo sozinho: o apply recusa só a que o lote toca
             from .portrait import bare_label
 

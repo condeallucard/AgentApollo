@@ -112,12 +112,14 @@ def _validate_ladder(c: Campaign, ch: dict, wpc: dict, rep, where: str, rule: di
     if deg not in steps:
         rep.error("SCHEMA", f"with_pc.degrau {deg!r} é um de {steps} ({RULE}.ladder)", where)
         return
-    start = next((r["step"] for r in dice_mod.read_log(c.root).values() if r.get("kind") == "ladder" and r.get("npc") == ch.get("id")), None)
+    start = ([r["step"] for r in dice_mod.read_log(c.root).values() if r.get("kind") == "ladder" and r.get("npc") == ch.get("id")]
+             or [None])[-1]  # o último dado: o que rolou de novo com os draws (Naruto-05) vale
     ups = wpc.get("subiu") or []
     if not isinstance(ups, list) or not all(isinstance(e, dict) and e.get("para") in steps and _filled(e.get("porque"))
                                             and _filled(e.get("turn") or e.get("day")) for e in ups):
         rep.error("SCHEMA", f"with_pc.subiu é [{{turn, para, porque}}] ({RULE}.ladder)", where)
         return
+    ups = [e for e in ups if not start or steps.index(e["para"]) > steps.index(start)]  # a subida que o dado novo já passou
     seq = ([start] if start else []) + [e["para"] for e in ups]
     idx = [steps.index(s) for s in seq]
     if any(b <= a for a, b in zip(idx, idx[1:])) or (idx and steps.index(deg) < max(idx)):

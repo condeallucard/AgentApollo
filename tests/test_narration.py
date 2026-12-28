@@ -357,7 +357,7 @@ class NarrationAuditTest(SandboxCase):
         degrau e a marca de pele; a cadeia velha saiu), as linhas 💗 e 💞 saem no turn add, e refazer o lote não rola de novo."""
         alone = {"location": "loc_vila", "time_label": "manhã", "present": [PC], "situation": "praça vazia", "last_image": "o poço"}
         self.play(intent={"type": "meta.config"}, resolution="mesa", scene=alone, state_changes=[
-            op("gm", "set", f"entities/characters/{PC}.json", "profile.desire", {"attracted_to": ["f"], "taste": "ruivas"})])
+            op("gm", "set", f"entities/characters/{PC}.json", "profile.desire", {"attracted_to": ["f"], "taste": "ruivas", "draws": ["estrangeiro", "a voz"]})])
         stub = {"id": "npc_sera", "kind": "npc", "stub": True, "status": "alive", "profile": {"name": "Sera"}, "location": "loc_vila"}
         self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[
             {"by": "gm", "op": "create", "file": "entities/characters/npc_sera.json", "value": stub}])
@@ -424,7 +424,7 @@ class NarrationAuditTest(SandboxCase):
 
         self.assertEqual(born("npc_ana2", sheet("npc_ana2")), [])  # sem profile.desire no PC, nada
         self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[
-            op("gm", "set", f"entities/characters/{PC}.json", "profile.desire", {"attracted_to": ["f"], "taste": "ruivas"})])
+            op("gm", "set", f"entities/characters/{PC}.json", "profile.desire", {"attracted_to": ["f"], "taste": "ruivas", "draws": ["estrangeiro", "a voz"]})])
         self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa")))
         self.assertIn("PORTRAIT_MARKS", born("npc_elsa", sheet("npc_elsa", marks=False)))  # a mesma volta corrige as duas
         self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa", marks=False)))

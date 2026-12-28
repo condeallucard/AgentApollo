@@ -84,6 +84,51 @@ class SheetTest(SandboxCase):
             logs = self.born(self.sheet(f"npc_l{n}", with_pc=with_pc(bate=bate)), value)
             self.assertEqual(logs["ladder"]["step"], step, (bate, value, logs["ladder"]))
 
+    def test_the_ladder_needs_the_pc_draws_rolls_again_once_they_exist_and_the_divine_band_always_notices(self):
+        """Naruto-05 (shaka_tenshinkage T000002; autor 2026-12-28): sem os draws do PC a escada rolava toda NPC com bate 0 em
+        silêncio. Agora a ficha nova é recusada (DRAWS_MISSING); a rolada antes dos draws rola de novo quando o Mestre grava o
+        bate dela, e vale o maior degrau; com o CAR 31+ o pior degrau é nota."""
+        from engine.errors import EngineError
+        self.play(intent={"type": "meta.config"}, resolution="mesa", scene={"present": [PC]}, state_changes=[
+            op("gm", "set", PC_FILE, "profile.desire", {"attracted_to": ["f"], "taste": "ruivas"})])
+        with self.assertRaises(EngineError) as err:
+            self.born(self.sheet("npc_sem"), 50)
+        self.assertIn("DRAWS_MISSING", str(err.exception))
+        turns_mod.discard_turn(self.reopen(), next_turn_id(self.reopen()))
+        self.assertIn("DRAWS_MISSING", self.validate_codes())
+        # a NPC que o rework rolou sem os draws (o registro velho, sem a chave draws)
+        dice_mod.append_log(self.reopen().root, {"kind": "ladder", "npc": "npc_velha", "expr": "1d100", "car": 10, "band": 0,
+                                                 "bate": 0, "cuts": [1, 3, 13, 38], "total": 90, "step": "nem_nota"})
+        self.want(31)
+        self.assertNotIn("DRAWS_MISSING", self.validate_codes())
+        self.play(intent={"type": "creation.npc"}, resolution="mesa", state_changes=[
+            {"by": "gm", "op": "create", "file": "entities/characters/npc_velha.json",
+             "value": self.sheet("npc_velha", with_pc=with_pc(degrau="nem_nota", bate=[]))}])
+        self.assertEqual([r["step"] for r in dice_mod.read_log(self.reopen().root).values() if r.get("npc") == "npc_velha"
+                          and r.get("kind") == "ladder"], ["nem_nota"])  # o dado velho fica até o Mestre gravar o bate
+        old = dice_mod.default_rng
+        try:
+            dice_mod.default_rng = lambda sides: min(1, sides)
+            c = self.reopen()
+            turns_mod.new_turn(c, "", "")
+            turns_mod.add_pieces(self.reopen(), [["op", "set", "npc_velha", "profile.with_pc.bate", json.dumps(DRAWS)],
+                                                 ["set", "intent.type", "creation.npc"]])
+        finally:
+            dice_mod.default_rng = old
+        c = self.reopen()
+        redo = [r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "ladder" and r.get("npc") == "npc_velha"][-1]
+        self.assertEqual((redo["redo_of"], redo["bate"], redo["draws"], redo["step"]), ("nem_nota", 2, 2, "quer_muito"))
+        turn = c.load(c.listdir("turns")[-1])
+        self.assertIn(("profile.with_pc.degrau", "quer_muito"), [(o.get("path"), o.get("value")) for o in turn["state_changes"]])
+        turns_mod.discard_turn(self.reopen(), next_turn_id(self.reopen()))
+        # a faixa divina: o d100 100 seria nem_nota, e sobe a nota
+        divine = self.born(self.sheet("npc_girassol", with_pc=with_pc(bate=[])), 100)["ladder"]
+        self.assertEqual((divine["car"], divine["rolled"], divine["step"]), (31, "nem_nota", "nota"))
+
+    def validate_codes(self) -> list:
+        from engine.validate import validate_campaign
+        return validate_campaign(self.reopen()).warning_codes()
+
     def test_the_short_and_the_full_sheet_ask_their_fields(self):
         self.want()
         short = character("npc_c", body=BODY)

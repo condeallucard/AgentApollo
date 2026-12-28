@@ -137,16 +137,24 @@ def skin_mark_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | 
                                         "mark": kind})
 
 
-def ladder_start_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | None = None, draw: bool = True) -> dict | None:
+def ladder_start_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | None = None, draw: bool = True,
+                      redo: bool = False) -> dict | None:
     """O degrau em que ela começa na escada pelo PC (rules/social.json#npc_sheet.ladder.start): a linha é quantos traços do PC
-    o gosto dela pega (profile.with_pc.bate, 0, 1 ou 2+), a coluna é a faixa do CAR dele no universo. None: não rola."""
+    o gosto dela pega (profile.with_pc.bate, 0, 1 ou 2+), a coluna é a faixa do CAR dele no universo. None: não rola.
+    Sem os draws do PC não rola (DRAWS_MISSING; Naruto-05: o rework rolava todas com bate 0). redo: o dado velho, de antes
+    dos draws, rola de novo, e vale o maior dos dois degraus (a escada só sobe)."""
     desire, pc = pc_desire(c), c.meta.get("player_character")
     if not desire or ch.get("kind") != "npc" or ch.get("stub") or ch.get("monster") is not None or ch.get("status") == "dead" \
             or (ch.get("profile") or {}).get("sex") not in (desire.get("attracted_to") or []) or not intimate_allowed(c, ch):
         return None
-    done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "ladder" and r.get("npc") == npc), None)
-    if done or not draw:
+    done = ([r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "ladder" and r.get("npc") == npc] or [None])[-1]
+    if not draw or (done and ("draws" in done or not redo)):
         return done or {}
+    draws = [str(d) for d in desire.get("draws") or [] if str(d).strip()]
+    if len(draws) < 2:
+        raise EngineError("DRAWS_MISSING", f"o PC não tem profile.desire.draws (2–5 traços dele que atraem, nas palavras do "
+                                           f"jogador): pergunte ao jogador e grave-os antes da ficha de {npc}, que rola o degrau "
+                                           f"pelo gosto dela (rules/social.json#pc_desire.draws)")
     start = sheet_rule(c)["ladder"]["start"]
     bate = min(2, len(((ch.get("profile") or {}).get("with_pc") or {}).get("bate") or []))
     car = R.effective_attribute(c.universe, c.character(pc), "CAR")[0]
@@ -158,8 +166,12 @@ def ladder_start_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int]
     value = dice_mod.roll("1d100", rng=rng)["total"]
     step = "quer_muito" if value <= muito else "quer" if value <= top else "curiosa" if value <= cur else \
         "nota" if value <= nota else "nem_nota"
+    steps = sheet_rule(c)["ladder"]["steps"]
+    floor = (start.get("floor_by_car") or {}).get("step") if car >= int((start.get("floor_by_car") or {}).get("min") or 10 ** 9) else None
+    rolled, step = step, max([step] + ([floor] if floor else []) + ([done["step"]] if done else []), key=steps.index)
     return dice_mod.append_log(c.root, {"kind": "ladder", "npc": npc, "expr": "1d100", "car": car, "band": band, "bate": bate,
-                                        "cuts": [muito, top, cur, nota], "total": value, "step": step})
+                                        "draws": len(draws), "cuts": [muito, top, cur, nota], "total": value, "rolled": rolled,
+                                        "step": step, **({"redo_of": done["step"]} if done else {})})
 
 
 def obsessed(c: Campaign, npc: str) -> bool:

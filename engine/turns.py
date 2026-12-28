@@ -587,7 +587,7 @@ def stub_completed(c: Campaign, turn: dict) -> dict:
 def stub_roll_ops(c: Campaign, turn: dict) -> None:
     """O esboço completado no turno rola como a ficha nova (o create do _op), antes da prosa; o dado vira op, e refazer o
     lote devolve o mesmo dado do log."""
-    from .oracle import body_scale_roll, ladder_start_roll, new_sheet, skin_mark_roll  # a ficha nova (rules/social.json#npc_sheet)
+    from .oracle import body_scale_roll, ladder_start_roll, new_sheet, sheet_rule, skin_mark_roll  # a ficha nova (rules/social.json#npc_sheet)
 
     ops = turn.setdefault("state_changes", [])
     for npc, after in stub_completed(c, turn).items():
@@ -602,6 +602,22 @@ def stub_roll_ops(c: Campaign, turn: dict) -> None:
             if not any(o.get("file") == rel and o.get("path") == f"profile.{key}" for o in ops):
                 ops.append({"by": "rules", "op": "set", "file": rel, "path": f"profile.{key}", "value": value,
                             "reason": "dado da ficha que sai do esboço (rules/social.json#npc_sheet)"})
+    for o in list(ops):  # o bate gravado na NPC rolada antes dos draws do PC: a escada rola de novo (Naruto-05)
+        rel = str(o.get("file") or "")
+        ch = c.character(rel.rsplit("/", 1)[-1].removesuffix(".json")) if rel.startswith("entities/characters/") else None
+        if not ch or o.get("op") != "set" or o.get("path") != "profile.with_pc.bate":
+            continue
+        after = ch
+        for p in ops:
+            if p.get("file") == rel and p.get("op") != "create" and p.get("path"):
+                with contextlib.suppress(EngineError):
+                    after = apply_op(after, p)[0]
+        roll = ladder_start_roll(c, ch["id"], after, redo=True)
+        steps, deg = sheet_rule(c)["ladder"]["steps"], ((after.get("profile") or {}).get("with_pc") or {}).get("degrau")
+        if roll and "redo_of" in roll and (deg not in steps or steps.index(roll["step"]) > steps.index(deg)) and \
+                not any(p.get("file") == rel and p.get("path") == "profile.with_pc.degrau" for p in ops):
+            ops.append({"by": "rules", "op": "set", "file": rel, "path": "profile.with_pc.degrau", "value": roll["step"],
+                        "reason": "a escada rolada de novo com os draws do PC (rules/social.json#pc_desire.draws)"})
 
 
 def sheet_roll_lines(c: Campaign, turn: dict) -> list[str]:
@@ -612,7 +628,8 @@ def sheet_roll_lines(c: Campaign, turn: dict) -> list[str]:
     out = []
     for o in turn.get("state_changes") or []:
         rel = str(o.get("file") or "")
-        if not rel.startswith("entities/characters/") or not (o.get("op") == "create" or o.get("path") in ("stub", "profile.with_pc.degrau")):
+        if not rel.startswith("entities/characters/") or not (o.get("op") == "create" or o.get("path") in ("stub", "profile.with_pc.degrau",
+                                                                                                         "profile.with_pc.bate")):
             continue
         npc = rel.rsplit("/", 1)[-1].removesuffix(".json")
         if r := logs.get(("body_scale", npc)):
@@ -620,8 +637,11 @@ def sheet_roll_lines(c: Campaign, turn: dict) -> list[str]:
             out.append(f"💗 {npc}: o corpo pelo povo dela, {marks} (d100 {', '.join(f'{k} {v}' for k, v in r['rolls'].items())}): o "
                        f"retrato (build, chest, body) segue a marca; a que o Mestre já escreveu fica")
         if r := logs.get(("ladder", npc)):
+            again = f"; rolado de novo com os draws, valia {r['redo_of'].replace('_', ' ')}" if "redo_of" in r else ""
+            floor = f"; o d100 deu {r['rolled'].replace('_', ' ')}, vale o maior (o piso da faixa ou o dado de antes)" if r.get("rolled") not in (None, r["step"]) else ""
             out.append(f"💞 {npc}: começa em {r['step'].replace('_', ' ')} pelo PC (o gosto dela pega {r['bate']} traço(s) dele, CAR "
-                       f"{r['car']} na faixa {r['band']}; d100 {r['total']}, cortes {r['cuts']}): só sobe, com o porquê em with_pc.subiu")
+                       f"{r['car']} na faixa {r['band']}; d100 {r['total']}, cortes {r['cuts']}{floor}{again}): só sobe, com o porquê "
+                       f"em with_pc.subiu")
         if r := logs.get(("skin_mark", npc)):
             out.append(f"🔸 {npc}: marca de pele à vista: " + (f"{r['mark']} (d100 {r['total']} ≤ {r['share']}): com tamanho, cor com "
                        f"nome e ponto" if r["mark"] else f"nenhuma (d100 {r['total']} > {r['share']}): as marcas dela vêm de "
