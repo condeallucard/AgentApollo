@@ -112,6 +112,8 @@ narração afirma ("São 17h12.", "Às 18h30," abrindo a frase) cai entre o rel�
 fim do turno, com folga de 10 min, ou o apply recusa (`NARRATED_HOUR`); o 🧭 do `turn new` traz o
 relógio em hh:mm. Quem está em
 `present` tem a ficha no `location` da cena (`SCENE_LOCATION_MISMATCH`; o patrono fica de fora).
+`present` é a cena do **fim** do turno: no turno composto, quem decide e sai no meio (o time a
+buscou, o agendado) fica fora dele, e a decisão dela vale (`SKIP_PAST_DESIRE` lê o `present`).
 
 `pending_menu` = menu servido e ainda não escolhido. Na retomada, o GM o
 serve igual (mesmos números, mesmas opções). Só o turno de cena com `narrative` o

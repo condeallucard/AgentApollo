@@ -128,7 +128,7 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                                  f"evento deste turno; descrição vai na decisão)")
             elif npc not in (ev.get("witnesses") or []) + (ev.get("actors") or []):
                 rep.error("NPC_DID_NOT_PERCEIVE", f"{where}: {npc} não testemunhou {ref}")
-        if d.get("initiative") and present and npc not in present:
+        if d.get("initiative") and present and npc not in present | seen:  # quem estava e saiu no meio decidiu em cena (shaka T000011)
             _check_offstage_initiative(c, turn, rep, where, d, event_ids)
         # decisão do autor, 2026-10-22: aviso (klein 60 de 67 nos últimos 40 turnos; dante 0 de 76); só de quem o 🫂 do turn new
         # mostrou, a cena de antes do turno: quem entra agora o GM vê no turn add (achado da simulação, relacoes_sim.py)

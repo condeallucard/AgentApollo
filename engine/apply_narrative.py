@@ -146,8 +146,9 @@ def _check_skip_past_desire(c: Campaign, turn: dict, rep: Report) -> None:
     if wants:
         rep.warn("SKIP_PAST_DESIRE", f"o turno andou {minutes} min com {', '.join(wants)} em cena querendo o PC (--motive desejo): "
                                      f"pulo de horas para em quem o procura e importa, o íntimo primeiro; se o pedido dela veio "
-                                     f"antes do pulo, corte o turno nele e sirva o menu; se ela fala no fim, o menu já responde "
-                                     f"(rules/narration.json#skip_request)")
+                                     f"antes do pulo, corte o turno nele e sirva o menu; se ela fala no fim, o menu já responde; se ela "
+                                     f"saiu no meio do pulo, o scene.present é a cena do fim do turno: tire-a de lá, a decisão "
+                                     f"dela vale (rules/narration.json#skip_request)")
 
 
 def _check_skip_flows(c: Campaign, turn: dict, rep: Report) -> None:

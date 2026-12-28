@@ -1430,6 +1430,19 @@ class GmArcTest(SandboxCase):
         away = {"present": [PC]}
         self.assertEqual(self.warns(self.play(npc_decisions=wants, scene=away, time={"advance_minutes": 273}), "SKIP_PAST_DESIRE"), [])
 
+    def test_npc_who_leaves_mid_skip_is_out_of_the_closing_scene(self):
+        """Achado shaka_tenshinkage T000011: a Hinata pediu o bentô no Ichiraku, saiu às 14h com o Time 8 e o pulo de 260 min
+        foi até o Kakashi; o GM a deixou no scene.present e o SKIP_PAST_DESIRE avisou. O present é a cena do fim do turno:
+        quem saiu no meio fica fora, a decisão dela vale (quem estava na cena antes) e o aviso cala; o aviso diz isso."""
+        wants = [{"npc": "npc_bruno", "decision": "promete o bentô de amanhã e sai com o time dela", "uses_knowledge": [],
+                  "perceived": [], "initiative": True, "motive": ["desejo"]}]
+        self.play(scene={"present": [PC, "npc_bruno"]})
+        msg = self.warns(self.play(npc_decisions=wants, scene={"present": [PC, "npc_bruno"]}, time={"advance_minutes": 260}),
+                         "SKIP_PAST_DESIRE")
+        self.assertIn("scene.present", msg[0])
+        rep = self.play(npc_decisions=wants, scene={"present": [PC]}, time={"advance_minutes": 260})
+        self.assertEqual(self.warns(rep, "SKIP_PAST_DESIRE"), [])
+
     def test_skip_bounded_by_the_player_is_not_short(self):
         """Achado dante_silbern T000099: 'Pode pular a cena com Vera. Encerrar o restante da hora em elipse' andou 55 min
         e o SKIP_SHORT avisou. O jogador nomeou o fim (a cena, o resto da hora): o pulo parou onde ele disse
