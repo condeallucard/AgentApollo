@@ -18,7 +18,7 @@ def _portrait(c: Campaign) -> dict:
     return c.universe.rules("narration").get("portrait") or {}
 
 
-HEIGHT = re.compile(r"\b\d[,.]\d{1,2}\s?m\b")
+HEIGHT = re.compile(r"\b\d+(?:[,.]\d{1,2})?\s?m\b")  # "1,68 m", "12,5 m" e "70 m" (a Bijū; Naruto-04)
 
 
 def height_of(prof: dict) -> str | None:

@@ -1309,7 +1309,7 @@ def _shown(c: Campaign, text, npc: str, emoji: str) -> bool:
 
 
 AGE_SAID = re.compile(r"\banos\b|aparenta|beirando|na casa dos|\buns? \d{2}\b|\bidade\b")
-HEIGHT_SAID = re.compile(r"\d[,.]\d{1,2}\s?m\b|\bmais alt|\bmais baix|\baltura\b|\bpalmos?\b")
+HEIGHT_SAID = re.compile(r"\b\d+(?:[,.]\d{1,2})?\s?m\b|\bmais alt|\bmais baix|\baltura\b|\bpalmos?\b")
 
 
 def check_first_look(c: Campaign, turn: dict, rep: Report, looks: list[str]) -> None:

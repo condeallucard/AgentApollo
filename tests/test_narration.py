@@ -877,6 +877,19 @@ class NarrationAuditTest(SandboxCase):
                             "— diz, e acena.\n\n" + MENU_TXT, **meet)
         self.play(narrative="Elsa acena de novo.\n\n" + MENU_TXT, **meet)  # só a primeira aparição
 
+    def test_giant_height_counts_on_the_sheet_and_in_the_prose(self):
+        """Naruto-04 (shaka_tenshinkage T000002: a Kurama de 70 m recusada por PORTRAIT_HEIGHT): a altura com mais de um dígito
+        antes da vírgula, ou sem decimal, vale na ficha e na prosa; '10 mil' não é altura."""
+        from engine import portrait
+        from engine.apply_narrative import HEIGHT_SAID
+        self.assertEqual([portrait.height_of({"build": b}) for b in ("70 m em pé", "12,5 m, quatro braços", "1,70 m", "forte, 10 mil ryō")],
+                         ["70 m", "12,5 m", "1,70 m", None])
+        self.assertTrue(HEIGHT_SAID.search("a raposa se ergue, 70 m de pelo"))
+        elsa = character("npc_elsa", name="Elsa", location="loc_vila", birth=(420, "verao", 3))
+        elsa["profile"]["build"] = "70 m em pé, nove caudas"
+        self.play(intent={"type": "meta.ledger"}, state_changes=[create("rules", "entities/characters/npc_elsa.json", elsa)])
+        self.assertIn("(npc_elsa, 29 anos, 70 m)", memory.npc_head(self.reopen(), "npc_elsa"))
+
     def test_skin_mark_needs_size_and_named_color(self):
         """Achado don_asura (2026-11-11): «uma pinta escura no alto do seio esquerdo» virou borrão na IA de imagem; com o
         tamanho e a cor com nome leu como sinal. MARK_VAGUE recusa a marca nova sem eles, não cobra a antiga que o lote não
