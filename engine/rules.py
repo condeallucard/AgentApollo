@@ -180,6 +180,15 @@ def trait_catalog(u: Universe) -> dict[str, dict]:
     return out
 
 
+def cells_tier(u: Universe, ch: dict | None) -> dict | None:
+    """O maior degrau da escada das células (rules/origins.json#cells) que um traço da ficha declara ('cells'); sem a chave, None."""
+    tiers = (u.rules("origins").get("cells") or {}).get("tiers") or {}
+    cat = trait_catalog(u)
+    found = [tiers[k] for t in ((ch or {}).get("abilities") or {}).get("traits") or [] if isinstance(t, dict)
+             if (k := t.get("cells") or (cat.get(t.get("id") or "") or {}).get("cells")) in tiers]
+    return max(found, key=lambda t: int(t["mana_min"]), default=None)
+
+
 ANCHOR_DISCIPLINE = "heranca"
 
 

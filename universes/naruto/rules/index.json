@@ -293,6 +293,14 @@
       ]
     },
     {
+      "when": "células, células de Hashirama, chakra do Sábio, Indra, Ashura, quem cobiça as células, alma divina, divindade encarnada sem patrono, atributo acima de 30",
+      "see": [
+        "rules/origins.json#cells",
+        "rules/origins.json#mundo_pleno_dials.divine_soul",
+        "rules/attributes.json#ceiling"
+      ]
+    },
+    {
       "when": "patrono do cânone, opção B, Ōtsutsuki, a Besta como patrono, o Sábio, Indra, Ashura, Kaguya, Shinigami, espírito do antepassado",
       "see": [
         "rules/origins.json#patron.option_b",

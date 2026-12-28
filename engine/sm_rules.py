@@ -168,6 +168,7 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
     elif patron:
         rep.warn("PATRON_WITHOUT_ORIGIN", "há patrono, mas a origem não é 'reincarnated_with_patron' (SM XI-1)", where)
     _native_patron(c, rep, patron, pc, where)
+    _divine_soul_and_cells(c, rep, cfg, pc, where)
     if cfg.get("heritage") == "on":
         powers = (pc.get("abilities") or {}).get("heritage") or []
         if not powers:
@@ -227,6 +228,29 @@ def _lent_power(c: Campaign, rep: Report, chars: dict, pc: dict) -> None:
     if total and isinstance(mana.get("current"), (int, float)) and isinstance(mana.get("max"), (int, float)) \
             and mana["current"] > mana["max"] - total:
         rep.error("LENT_POWER", f"mana atual {mana['current']} > máximo {mana['max']} − {total} emprestados", where)
+
+
+def _divine_soul_and_cells(c: Campaign, rep: Report, cfg: dict, pc: dict, where: str) -> None:
+    """Naruto-02 e 03 (o autor, 2026-12-27): a alma divina é marca de qualquer origem, só no universo que a declara; a bênção
+    que é a entidade agindo (requires_patron) não existe sem patrono; o traço com 'cells' não deixa a reserva abaixo do degrau."""
+    u = c.universe
+    dials = u.rules("origins").get("mundo_pleno_dials") or {}
+    if "divine_soul" in cfg and (not isinstance(cfg["divine_soul"], bool) or "divine_soul" not in dials):
+        rep.error("DIVINE_SOUL", "config.divine_soul é true ou false, e só no universo que o declara "
+                                 "(rules/origins.json#mundo_pleno_dials.divine_soul)", where)
+    cat = R.trait_catalog(u)
+    rel = c.character_path(pc["id"])
+    if not isinstance(cfg.get("patron"), dict):
+        need = [t.get("name") or t["id"] for t in (pc.get("abilities") or {}).get("traits") or []
+                if isinstance(t, dict) and (cat.get(t.get("id") or "") or {}).get("requires_patron")]
+        if need:
+            rep.error("BLESSING_NEEDS_PATRON", f"{', '.join(need)}: a bênção é a entidade agindo, e o PC não tem patrono "
+                                               f"(config.patron; rules/origins.json#traits.origin_blessings, requires_patron)", rel)
+    tier = R.cells_tier(u, pc)
+    reserve = ((pc.get("stats") or {}).get("mana") or {}).get("max")
+    if tier and not (isinstance(reserve, (int, float)) and reserve >= int(tier["mana_min"])):
+        rep.error("CELLS_BELOW", f"{tier['name']}: reserva {reserve if reserve is not None else '—'} < {tier['mana_min']} "
+                                 f"(stats.mana.max; rules/origins.json#cells: {tier['note']})", rel)
 
 
 def _power_floor(c: Campaign, rep: Report, cfg: dict, pc: dict) -> None:
@@ -1210,7 +1234,7 @@ def _rewards(c: Campaign, rep: Report) -> None:
             if not str(r.get("item") or "").strip() or not str(r.get("uso_hoje") or "").strip():
                 rep.error("REWARD_USE", f"{eid}: recompensa precisa de 'item' e de 'uso_hoje' (o que o PC faz com ela na próxima cena: "
                                         f"teste 2 de rules/rewards.json)", rel)
-            if cat.get("requires_patron") and not isinstance(patron, dict):
+            if cat.get("requires_patron") and not isinstance(patron, dict) and (c.meta.get("config") or {}).get("divine_soul") is not True:
                 rep.error("REWARD_BLESSING", f"{eid}: {cat['name']} vem do patrono, e o PC não tem patrono (config.patron)", rel)
             if cat.get("min_rank") and _rank_pos(c, r["rank"]) < _rank_pos(c, cat["min_rank"]):
                 rep.error("REWARD_BLESSING", f"{eid}: {cat['name']} é recompensa de rank {cat['min_rank']} ou maior, não {r['rank']}", rel)

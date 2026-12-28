@@ -843,10 +843,13 @@ def check_levels(c: Campaign, ch: dict, rep: Report, where: str) -> None:
                    (ch.get("shadow") if isinstance(ch.get("shadow"), dict) else None) or {}).get("owner") or "")
         extension = bool(levels and own.startswith("pc_"))
         # acima do exception_max só a origem divina do PC (Naruto, o autor em 2026-12-27: 'acima de 30 seria para reencarnação divina')
-        divine = ch.get("kind") == "pc" and (c.meta.get("config") or {}).get("origin") in (ceiling.get("divine_origins") or [])
+        cfg = c.meta.get("config") or {}  # ou a alma divina, com qualquer origem e sem patrono (Naruto-02: 'Marca da alma')
+        divine = ch.get("kind") == "pc" and (cfg.get("origin") in (ceiling.get("divine_origins") or []) or cfg.get("divine_soul") is True)
         top = int(ceiling["leveled_max"]) if leveled or extension else \
             int(exc["max"]) if divine and exc.get("why") and isinstance(exc.get("max"), int) else \
             min(int(exc.get("max", 0)), int(ceiling["exception_max"])) if exc.get("why") and exc.get("max") else int(ceiling["max"])
+        tier = R.cells_tier(u, ch) if ch.get("kind") == "pc" else None  # a bênção das células é o porquê (origins.json#cells)
+        top = max(top, int(tier["attr_max"])) if tier else top
         over = [f"{a} {v}" for a, v in attrs.items() if isinstance(v, int) and v > top]
         if leveled:  # o nível sobe o atributo; a base de quem nasce segue o teto humano
             over += [f"{a} base {v}" for a, v in (stats.get("attributes_base") or {}).items()
@@ -882,8 +885,6 @@ def check_levels(c: Campaign, ch: dict, rep: Report, where: str) -> None:
                                       f"guardados (op set titles[...].active false; rules/system.json#titles)", where)
     glow = system.get("glow_up") or {}
     if glow and levels and "level" in stats and ch.get("kind") == "pc":  # o glow up do Jogador (leva 245; duas vias, leva 269)
-        from . import rules as R
-
         names = [b["category"] for b in u.rules("attributes")["scale_bands"]]
         prof = ch.get("profile") or {}
         for via, track in glow["tracks"].items():  # corpo (FOR/VIT/AGI) e rosto (CAR): cada via sobe sozinha

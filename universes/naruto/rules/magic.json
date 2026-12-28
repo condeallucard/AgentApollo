@@ -166,9 +166,10 @@
       "regenerativa": 0.02,
       "biju_senjutsu": 0.05,
       "seis_caminhos": 0.1,
-      "dadiva_de_patrono": 0.15
+      "dadiva_de_patrono": 0.15,
+      "alma_divina": 0.15
     },
-    "rule": "fonte é quanto da reserva máxima volta por troca em combate; o teto é a reserva; fora de combate não muda nada; dádiva de patrono é escopo de personagem, nunca lei do mundo"
+    "rule": "fonte é quanto da reserva máxima volta por troca em combate; o teto é a reserva; fora de combate não muda nada; dádiva de patrono é escopo de personagem, nunca lei do mundo; a alma divina sem patrono (config.divine_soul) tem o refil da própria fonte, igual ao do patrono (Naruto-02)"
   },
   "stock": {
     "source": "NSM §8-3 (source/rules/CHAKRA.md) (T-047)",

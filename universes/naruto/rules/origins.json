@@ -376,7 +376,8 @@
           "effect": "1× por arco, um golpe que mataria o PC é anulado, e o patrono silencia por semanas depois",
           "mode": "passiva",
           "source": "NARUTO RPG rules/PATRONO.md §43-2",
-          "passive": true
+          "passive": true,
+          "requires_patron": "a bênção é o patrono agindo (anula e silencia): sem config.patron ela não existe (Naruto-02, o autor em 2026-12-27: 'Só com patrono')"
         },
         {
           "id": "crescimento_acelerado",
@@ -454,7 +455,8 @@
         {
           "id": "chakra_sem_fundo",
           "name": "Chakra sem Fundo",
-          "effect": "reserva classe Bijū sem Bijū (a da tabela, rules/magic.json#mana_categories.biju, nunca um número copiado aqui) e o refil de patrono a cada troca: o chakra deixa de ser restrição para este PC, em qualquer ritmo; controle e domínio continuam conquistados",
+          "effect": "reserva classe Bijū sem Bijū (a da tabela, rules/magic.json#mana_categories.biju, nunca um número copiado aqui) e o refil de patrono a cada troca (rules/magic.json#source_refill.per_exchange.dadiva_de_patrono): o chakra deixa de ser restrição para este PC, em qualquer ritmo; controle e domínio continuam conquistados",
+          "without_patron": "a alma divina sem patrono (config.divine_soul): o refil vem da própria fonte do PC (rules/magic.json#source_refill.per_exchange.alma_divina, o mesmo do patrono); o resto igual",
           "mode": "passiva",
           "source": "NARUTO RPG campaigns/gojo/save/estado/bencaos.json (a versão revista pelo jogador) (revista em 14/09/2026: 'SEM FUNDO' que entregava um tanque finito era bênção de papel)",
           "passive": true
@@ -463,6 +465,7 @@
           "id": "o_olho_concedido",
           "name": "O Olho Concedido",
           "effect": "um dōjutsu que não vem de sangue, dado pela entidade e desenhado na criação com o jogador: divino, sem custo de uso, não desliga, não é transplantável, hereditário nem roubável; arrancar o olho não transfere nada, e o patrono nota quem tentou",
+          "without_patron": "a alma divina sem patrono (config.divine_soul): o olho nasce da divindade do próprio PC, não é dado; tudo o mais igual, e quem tenta arrancá-lo, o PC sente na hora (o olho é dele, não de uma entidade que o vigia)",
           "mode": "passiva",
           "source": "NARUTO RPG campaigns/gojo/save/estado/bencaos.json (a versão revista pelo jogador) (Os Seis Olhos, revistos em 17/09/2026: sem custo)",
           "passive": true
@@ -478,6 +481,7 @@
           "id": "o_nome_que_nao_se_copia",
           "name": "O Nome que Não se Copia",
           "effect": "poder conceitual tirado do domínio da entidade, que quebra a física do chakra (negar, roubar, adiantar, apagar, guardar, dividir o espaço): o conceito inteiro, sem freio",
+          "without_patron": "a alma divina sem patrono (config.divine_soul): o conceito sai do domínio da própria alma do PC; o mesmo alcance, sem freio",
           "mode": "ativa",
           "source": "NARUTO RPG rules/PATRONO.md §43-2; o Mugen da gojo (ampliado em 16/09/2026: o contorno escondia um nerf)"
         },
@@ -495,12 +499,14 @@
           "effect": "a morte verdadeira do PC pode ser anulada pela entidade, decisão dela na hora, sem contador de usos; impede a morte, nunca ressuscita depois",
           "mode": "passiva",
           "source": "NARUTO RPG rules/PATRONO.md §43-2",
-          "passive": true
+          "passive": true,
+          "requires_patron": "a entidade decide na hora: sem config.patron não há quem decida, e a bênção viraria imortalidade (Naruto-02, o autor em 2026-12-27: 'Só com patrono')"
         },
         {
           "id": "o_chakra_do_sabio",
           "name": "O Chakra do Sábio",
-          "effect": "as células do próprio PC valem o que valiam as do Sábio: força vital que fecha ferida grave em segundos sem selo, energia natural sem virar pedra, afinidade com as cinco naturezas e com Yin e Yang desde o berço (abilities.affinity com as cinco: ×0,75 em todas), juntar duas naturezas num kekkei genkai é treinável sem o sangue, e um dōjutsu próprio, estilizado e desenhado com o jogador, desperta nele. As células são DELE: o Mestre nunca diz que vieram de outro (Hashirama, Hagoromo); o mundo que souber vai cobiçá-las como cobiçou as do Hashirama",
+          "effect": "as células do próprio PC valem o que valiam as do Sábio, acima das de Indra, Ashura e Hashirama em reserva, teto e regeneração (#cells: o degrau sabio, lido pelo engine): força vital que fecha ferida grave em segundos sem selo, energia natural sem virar pedra, afinidade com as cinco naturezas e com Yin e Yang desde o berço (abilities.affinity com as cinco: ×0,75 em todas), juntar duas naturezas num kekkei genkai é treinável sem o sangue, e um dōjutsu próprio, estilizado e desenhado com o jogador, desperta nele. As células são DELE: o Mestre nunca diz que vieram de outro (Hashirama, Hagoromo); o mundo que souber vai cobiçá-las como cobiçou as do Hashirama, e só sabe o que está cobiçando quem conhece o degrau (#cells.who_reads)",
+          "cells": "sabio",
           "mode": "passiva",
           "source": "criada pelo Demiurgus, aprovada pelo autor em 2026-12-26 (pop-ups da N2c) ('misture as Células de Hashirama com o Chakra do Sábio ... e na verdade é a célula do PC')",
           "passive": true
@@ -527,6 +533,45 @@
       "limits": "[{id, means, condition|kills|touch, only?}]: os limites de um poder de outra obra",
       "gift_limits": "{id: texto}: o que a dádiva viva ainda não faz (origins.json#patron.gift)"
     }
+  },
+  "cells": {
+    "source": "a obra: o Sábio (Hagoromo) dividiu o próprio chakra entre os filhos, a energia espiritual e os olhos a Indra, a energia física e a força vital a Ashura; Hashirama é a reencarnação de Ashura (Naruto, o arco de Hagoromo na Quarta Guerra; naruto.fandom.com/wiki/Indra, /wiki/Asura); os números são decisão do autor de 2026-12-27 (Naruto-03, pop-up: 'Indra+Ashura somados')",
+    "rule": "a escada das células, de baixo para cima: hashirama < ashura = indra < sabio. O traço com 'cells' (O Chakra do Sábio) põe o PC no degrau: a reserva dele não fica abaixo de mana_min (o engine recusa: CELLS_BELOW) e o atributo dele vai até attr_max sem stats.ceiling (a própria bênção é o porquê); acima de 30 só a alma divina (rules/attributes.json#ceiling). A regeneração é da prosa: o engine não tem regeneração por número",
+    "tiers": {
+      "hashirama": {
+        "name": "Células de Hashirama",
+        "mana_min": 2500,
+        "mana_category": "descomunal",
+        "attr_max": 25,
+        "regen": "ferida grave fecha sem selo nem jutsu, em minutos; cura os outros ao toque (a vitalidade Senju)",
+        "note": "a força vital de Ashura reencarnada num Senju"
+      },
+      "ashura": {
+        "name": "Chakra de Ashura",
+        "mana_min": 7000,
+        "mana_category": "biju",
+        "attr_max": 30,
+        "regen": "força vital da metade física do Sábio: ferida grave fecha em menos de um minuto",
+        "note": "a metade física do Sábio: corpo e força vital"
+      },
+      "indra": {
+        "name": "Chakra de Indra",
+        "mana_min": 7000,
+        "mana_category": "biju",
+        "attr_max": 30,
+        "regen": "a metade espiritual: os olhos e o chakra, sem a força vital de Ashura (regenera como um humano forte)",
+        "note": "a metade espiritual do Sábio: os olhos"
+      },
+      "sabio": {
+        "name": "Células do Sábio",
+        "mana_min": 14000,
+        "mana_category": "acima da biju: as duas metades somadas",
+        "attr_max": 30,
+        "regen": "ferida grave fecha em segundos, sem selo",
+        "note": "as duas metades juntas, o que nenhum herdeiro teve desde Hagoromo"
+      }
+    },
+    "who_reads": "quem cobiça células só as reconhece pelo degrau que conhece: Orochimaru, Kabuto, Danzō e a Raiz comparam com as de Hashirama (as únicas que estudaram) e veem só que passam delas; Madara e o Zetsu Negro leem Indra e Ashura; reconhecer o Sábio é de quem o conheceu (o Zetsu Negro, as Bestas com Cauda): o NPC cobiça pelo que ele sabe (knowledge/), nunca pelo degrau da ficha"
   },
   "existing_character_paths": {
     "source": "NARUTO RPG dm/CRIACAO.md §42",
@@ -568,6 +613,7 @@
       "reincarnated_no_patron": "Reencarnado sem patrono",
       "heritage": "Personagem adaptado (#existing_character_paths)"
     },
+    "divine_soul": "config.divine_soul: true marca a alma divina do PC, junto de qualquer origem (nativo, reencarnado com ou sem patrono, adaptado): o teto do atributo passa de 30 (rules/attributes.json#ceiling.divine_soul) e as bênçãos que presumem patrono valem pela versão without_patron (as de requires_patron, não); o 'próximo Sábio' sem patrono (Naruto-02, o autor em 2026-12-27: 'Marca da alma')",
     "starting_power": [
       "overpower",
       "forte_escala_rapido",
@@ -699,7 +745,7 @@
       "1. ponto de entrada: os presets do universo (universe.json#presets), com o que cada um abre e fecha",
       "2. poder inicial (#mundo_pleno_dials.starting_power): overpower → forte_escala_rapido → definido_na_criacao → canonico, com o piso de cada (#starting_power_floor); não é o posto",
       "2b. posto inicial (#mundo_pleno_dials.starting_post): academia, genin, chūnin, tokubetsu jōnin, jōnin, ANBU, Kage, sem vila; título, nunca força (#starting_post_rule)",
-      "3. origem (#mundo_pleno_dials.origin): nativo de clã, sem clã, reencarnado, adaptado (os três caminhos: #existing_character_paths)",
+      "3. origem (#mundo_pleno_dials.origin): nativo de clã, sem clã, reencarnado, adaptado (os três caminhos: #existing_character_paths); e a alma divina (#mundo_pleno_dials.divine_soul), sim ou não, com qualquer origem: acima de 30, com patrono ou sem",
       "4. linhagem (#mundo_pleno_dials.lineage): a escada inteira, sempre exibida, com o que cada degrau dá E cobra",
       "5. hiden de clã (#clan): conhecimento de família ou hiden próprio inventado; é saber, não sangue: roubável, extorquível, perdível",
       "6. herança política: chefia de clã, assento no conselho, casa principal × secundária, casamento como peça",

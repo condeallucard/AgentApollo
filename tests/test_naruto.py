@@ -1244,3 +1244,50 @@ class NarutoEntryPointsTest(SandboxCase):
             rep = Report()
             opt_in.check_levels(c, god, rep, "pc")
             self.assertEqual("ATTRIBUTE_CEILING" in rep.codes(), refused, origin)
+
+    def test_the_divine_soul_needs_no_patron_and_the_sage_cells_sit_above_hashirama(self):
+        """Naruto-02 e 03 (o autor, 2026-12-27: 'Marca da alma', 'Só com patrono', 'Indra+Ashura somados'): a alma divina passa de 30
+        com qualquer origem e sem patrono; a bênção que é a entidade agindo não existe sem ela; as células do Sábio ficam acima de
+        Indra, Ashura e Hashirama em número que o engine lê."""
+        from engine import opt_in
+        from engine.errors import Report
+        from engine.validate import validate_campaign
+        cells = Universe("naruto").rules("origins")["cells"]["tiers"]
+        self.assertGreater(cells["sabio"]["mana_min"], cells["ashura"]["mana_min"])
+        self.assertEqual(cells["ashura"]["mana_min"], cells["indra"]["mana_min"])
+        self.assertGreater(cells["indra"]["mana_min"], cells["hashirama"]["mana_min"])
+        self.assertGreaterEqual(cells["sabio"]["attr_max"], cells["indra"]["attr_max"])
+        self.assertGreater(cells["indra"]["attr_max"], cells["hashirama"]["attr_max"])
+        new_campaign("alma", universe="naruto", preset="konoha_formacao_dos_times", pc="pc_x")
+        c = Campaign.open("alma")
+        c.meta["config"].update({"origin": "native", "divine_soul": True})
+        god = {"id": "pc_x", "kind": "pc", "stats": {"attributes": {"CHAKRA": 32}, "ceiling": {"max": 32, "why": "o próximo Sábio"}}}
+        rep = Report()
+        opt_in.check_levels(c, god, rep, "pc")
+        self.assertNotIn("ATTRIBUTE_CEILING", rep.codes())  # nativo, sem patrono, divino
+        sage = {"id": "pc_x", "kind": "pc", "stats": {"attributes": {"CHAKRA": 28}},
+                "abilities": {"traits": [{"id": "o_chakra_do_sabio", "name": "O Chakra do Sábio"}]}}
+        c.meta["config"]["divine_soul"] = False
+        rep = Report()
+        opt_in.check_levels(c, sage, rep, "pc")
+        self.assertNotIn("ATTRIBUTE_CEILING", rep.codes())  # a bênção é o porquê até 30, sem stats.ceiling
+        meta = c.load_copy("campaign.json")
+        meta["config"].update({"origin": "native", "divine_soul": True, "starting_power": "definido_na_criacao"})
+        meta["revision"] = 1
+        c.write_now("campaign.json", meta)
+        self.PC = "pc_x"
+        sheet = NarutoCreationSmokeTest.sheet(self, c)
+        sheet["profile"]["origin"] = "native"
+        sheet["abilities"]["traits"] = [{"id": "o_chakra_do_sabio", "name": "O Chakra do Sábio", "narrative_only": True},
+                                        {"id": "protecao_do_patrono", "name": "Proteção do Patrono", "narrative_only": True}]
+        c.write_now(c.character_path("pc_x"), sheet)  # reserva 7000: a de Indra e Ashura, abaixo do Sábio
+        codes = validate_campaign(Campaign.open("alma")).codes()
+        self.assertIn("CELLS_BELOW", codes)
+        self.assertIn("BLESSING_NEEDS_PATRON", codes)
+        self.assertNotIn("DIVINE_SOUL", codes)
+        sheet["stats"]["mana"].update({"current": 14000, "max": 14000})
+        sheet["abilities"]["traits"] = sheet["abilities"]["traits"][:1]
+        c.write_now(c.character_path("pc_x"), sheet)
+        codes = validate_campaign(Campaign.open("alma")).codes()
+        self.assertNotIn("CELLS_BELOW", codes)
+        self.assertNotIn("BLESSING_NEEDS_PATRON", codes)

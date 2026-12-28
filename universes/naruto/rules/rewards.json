@@ -7,7 +7,7 @@
     "corpo": {"name": "O corpo", "what": "implante, transplante, tratamento, natureza destravada, selo aplicado, enxerto de linhagem (a categoria do Sharingan do Kakashi)"},
     "tutor": {"name": "Tutor", "what": "alguém acima do PC decide ensinar de forma continuada (training.<arte>.tutor); paga por vários arcos, não uma vez"},
     "acesso": {"name": "Acesso que vira poder", "what": "cofre, arquivo proibido, biblioteca de clã, sala selada, dispensa de restrição; só conta se o que sai de lá é técnica ou artefato, entregue no mesmo turno (crachá e direito de entrada que não destravam nada são acompanhamento)"},
-    "bencao_melhoria": {"name": "Bênção que cresce", "what": "o patrono expande um item do pacote por decisão dele", "requires_patron": true},
+    "bencao_melhoria": {"name": "Bênção que cresce", "what": "o patrono expande um item do pacote por decisão dele; a alma divina sem patrono (config.divine_soul) desperta a faceta nova sozinha, no marco", "requires_patron": true},
     "poder_politico": {"name": "Poder político", "what": "voto que vem com o PC em ata, jurisdição própria sobre um assunto, direito de veto, autoridade que ninguém abaixo do Kage revoga (B: uma casa com cadeira vota com ele numa pauta; A: jurisdição sobre um assunto da vila; S: mandato que nem o Conselho revoga); só com o PC já no jogo político, e só dá poder (cargo com obrigação não é recompensa)"}
   },
   "weight": {
