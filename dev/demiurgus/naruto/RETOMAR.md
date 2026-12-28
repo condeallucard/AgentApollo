@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 356 feita e publicada (RPG 662d51d9, DEV bcddf88): as seis entradas jogáveis (Alvorada −13, Véspera −12, Sombra −5, Cânone 0, Retorno 3, Guerra 4; engine new --preset), a fila do cânone antes do ano 0 e canon_queue_from, a idade da obra na data (CANON_UNBORN, CANON_AGE, born_year), canon_age sem padrão (CANON_AGE_UNASKED), o Naruto-01 (starting_power do MT com overpower SS e atributo ≥ 26, starting_post à parte, teto divino acima de 30) e o calendar.year_label. A sessão zero do autor no DEV segue: pergunta idade, poder e posto. Leva 357 (RPG 638b2767, DEV dfe5b9e): o forte_escala_rapido sem piso e com o treino diário sem teto até SS e atributo 30 (progression.json#training_clock.daily.dial_ceiling). Próximo: os achados que a mesa nova trouxer. Pendente fora do Dev: a migração das 4 da dante (T000277) aplicada e sem commit no checkout.
-- **Escrito em:** 2026-12-27 21:35 UTC
+- **Próximo passo:** Leva 358 feita e publicada (RPG 7a6868b3, DEV a8b7f5a): Naruto-02, config.divine_soul (a alma divina com qualquer origem e sem patrono abre o teto acima de 30; O Olho Concedido, Chakra sem Fundo e O Nome que Não se Copia com without_patron, o refil source_refill.per_exchange.alma_divina; Proteção do Patrono e A Intervenção só com patrono, BLESSING_NEEDS_PATRON); Naruto-03, rules/origins.json#cells (Sábio 14000 e até 30 > Indra = Ashura 7000 e até 30 > Hashirama 2500 e até 25; O Chakra do Sábio cells: sabio, CELLS_BELOW; who_reads). O OOC foi ao autor para a sessão zero no DEV. Próximo: os achados que a sessão zero do DEV trouxer. Pendente fora do Dev: a migração das 4 da dante (T000277) aplicada e sem commit no checkout.
+- **Escrito em:** 2026-12-28 02:20 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
