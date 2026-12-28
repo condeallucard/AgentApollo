@@ -618,7 +618,9 @@ def motive_refs(c: Campaign, npc: str) -> set[str]:
     refs |= set(linked) | {f for f in linked.values() if f}
     pc = c.meta.get("player_character")
     prof = (c.character(npc) or {}).get("profile") or {}
-    wants = wants_pc(c.character(npc) or {})
+    from .oracle import pc_minor
+
+    wants = wants_pc(c.character(npc) or {}) and not pc_minor(c)
     refs |= {f"gatilho:{t['id']}" for t in prof.get("triggers") or [] if isinstance(t, dict) and t.get("estado") == "pendente"}
     toward = bond_with_pc(c, npc) is not None or st.get("stance_vs_pc") or wants  # recado nº 35 do Designer
     return refs | ({pc} if toward else set()) | ({"desejo"} if wants else set())  # o desejo dela é motivo (leva 133)

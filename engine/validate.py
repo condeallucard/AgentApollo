@@ -89,6 +89,24 @@ def apparent_age_missing(c: Campaign, ch: dict) -> bool:
     return life != base or (age is not None and age > life)
 
 
+AGE_WRITTEN = re.compile(r"^\W*(\d{1,4}) anos\b")
+
+
+def age_written(c: Campaign, ch: dict) -> str | None:
+    """A idade que o profile.appearance abre ("18 anos, 1,86 m…") e a do profile.birth na data divergem, ou None. A conta é a
+    do nascimento: com o aniversário ainda por vir no ano, o ano-menos-idade dá um a menos (shaka T000007: o PC de "18 anos"
+    tinha 17 e o romance abriu; klein, 26 fichas um ano abaixo do escrito). A profile.apparent_age também vale."""
+    prof = ch.get("profile") or {}
+    m, birth = AGE_WRITTEN.match(str(prof.get("appearance") or "")), prof.get("birth")
+    age = c.age_of(ch) if m and isinstance(birth, dict) else None
+    said = int(m.group(1)) if m else None
+    if age is None or said in (age, prof.get("apparent_age")):
+        return None
+    return (f"o profile.appearance diz {said} anos e o profile.birth ({birth.get('year')}, {birth.get('season')}, "
+            f"{birth.get('day')}) dá {age} na data: corrija um dos dois (para {said}, profile.birth.year "
+            f"{int(birth['year']) + age - said}; policies/content.md conta pelo nascimento)")
+
+
 def _taste_words(c: Campaign) -> list[str]:
     """profile.desire.taste_words do PC, em minúsculas (recado nº 37 D)."""
     from .oracle import pc_desire
@@ -287,6 +305,8 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
         for key in ("name", "appearance") if raceless else ("name", "race", "appearance"):
             if not prof.get(key):
                 rep.error("SCHEMA", f"profile.{key} obrigatório (descrição física: SM §6)", where)
+        if why := age_written(c, ch):
+            rep.warn("AGE_WRITTEN", why, where)
         if monster is not None:
             _validate_monster(c, ch, rep, where)
         desire = prof.get("desire")

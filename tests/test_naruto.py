@@ -709,6 +709,9 @@ class NarutoCanonEraTest(NarutoSheetCase):
         seen = {x for s in u.rules("index")["situations"] for x in s["see"]}
         self.assertTrue({"rules/checks.json#killing_intent", "rules/narration.json#canon_figures"} <= seen)
         self.assertIn("duration", u.rules("guild")["quest_card"])
+        # a missão de dois times (achado shaka T000007): a regra existe e o rules a acha
+        self.assertIn("party", u.rules("guild")["quest_card"]["joint"]["rule"])
+        self.assertIn("rules/guild.json#quest_card.joint", seen)
 
 
 class NarutoPostIsNotPowerTest(NarutoSheetCase):

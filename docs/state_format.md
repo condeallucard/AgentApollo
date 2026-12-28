@@ -901,7 +901,9 @@ qualquer agendado (`check --disputa`). Sem ele, o tick rola a disputa com a fich
 
 Onde o universo traz `rules/guild.json#designated_above` (o Naruto), a quest que quem manda designa
 grava `designated_by` (o id de quem designou, nunca o PC): ela não tem o teto de `accept_above`, que
-vale só para a missão que o próprio PC pede. O posto é título, nunca a força.
+vale só para a missão que o próprio PC pede. O posto é título, nunca a força. A missão conjunta (dois times,
+esquadrão misto) é uma quest só: o PC em `accepted_by`, os outros que vão em `party`, e o pagamento é o
+líquido do PC (`rules/guild.json#quest_card.joint` do Naruto).
 
 Quest de guilda nasce com `briefing`, o papel inteiro (`rules/guild.json#quest_card`), no turno em que
 aparece; sem ele, `QUEST_NO_BRIEFING` (só na criação).

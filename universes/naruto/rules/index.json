@@ -278,6 +278,13 @@
       ]
     },
     {
+      "when": "missão conjunta, dois times juntos, esquadrão misto, missão com outro time",
+      "see": [
+        "rules/guild.json#quest_card.joint",
+        "rules/guild.json#designated_above"
+      ]
+    },
+    {
       "when": "suprimir o chakra, esconder a presença, sensor procurando, jutsu sob supressão",
       "see": [
         "rules/checks.json#contests.sensing",

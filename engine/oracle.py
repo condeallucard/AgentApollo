@@ -58,10 +58,20 @@ def mystery_served(t: dict, serves: str | None) -> str:
                                        "central (checks.json#mystery.rule)")
 
 
+def pc_minor(c: Campaign) -> str | None:
+    """Por que o PC não entra em desejo, romance nem escada do gosto (idade abaixo da adulta, corpo, raça), ou None
+    (policies/content.md; shaka_tenshinkage T000006: o PC de 17 anos teve a Hinata em --motive desejo e o 💗)."""
+    pc = c.character(c.meta.get("player_character") or "")
+    if not pc:
+        return None
+    ok, why = R.romance_eligible(c.universe, pc, c.age_of(pc))
+    return None if ok else why
+
+
 def pc_desire(c: Campaign) -> dict | None:
-    """profile.desire do PC (rules/social.json#pc_desire), ou None."""
+    """profile.desire do PC (rules/social.json#pc_desire), ou None; None também com o PC fora do romance (pc_minor)."""
     d = ((c.character(c.meta.get("player_character") or "") or {}).get("profile") or {}).get("desire")
-    return d if isinstance(d, dict) else None
+    return d if isinstance(d, dict) and not pc_minor(c) else None
 
 
 def taste_cues(c: Campaign) -> tuple:

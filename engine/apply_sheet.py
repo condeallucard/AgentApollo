@@ -864,6 +864,7 @@ def _check_race_and_venue(c: Campaign, rep: Report) -> None:
     adult_venue (CHILDLIKE_IN_ADULT_VENUE, policies/content.md). Roda depois da cena: quem entra nela vai para o lugar dela."""
     from .apply_narrative import _patron_id
     from .jsonio import load_json
+    from .validate import age_written
     from .world import adult_venue
 
     u, patron = c.universe, _patron_id(c)
@@ -890,6 +891,9 @@ def _check_race_and_venue(c: Campaign, rep: Report) -> None:
                                            f". A ficha leva um povo concreto ({', '.join(rules['races'])}); no turn add (op create), "
                                            f"sem raça ou com o filtro ({'+'.join(filters)}) em profile.race, o dado da demografia "
                                            f"escolhe (rules/races.json#demography)", rel)
+        said = age_written(c, after)
+        if said and said != (age_written(c, before) if before else None):  # a ficha que o lote cria ou cuja idade muda
+            rep.error("AGE_WRITTEN", f"{who}: {said}", rel)
         why = childlike_here(after)
         if why and not childlike_here(before):
             rep.error("CHILDLIKE_IN_ADULT_VENUE", f"{who}: {why}, e {after.get('location')} é casa de adultos (adult_venue nele ou num "

@@ -11,6 +11,7 @@ from .campaign import Campaign
 from .errors import Report
 from .knowledge import knowledge_ids, knowledge_of, who_knows
 from .memory import pc_terms, shown_memories
+from .oracle import pc_minor
 from .world import forgotten_offstage, initiative_move, wants_pc, motive_refs, next_initiative_day, review_line, unrecorded_ties, wants_review
 from .apply_memory import _resolve_event
 from .apply_narrative import _patron_id
@@ -151,11 +152,15 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                                              f"--checked na decisão (rules/social.json#npc_in_scene.review_days)")
         if d.get("checked"):
             state["wants_checked"] = end_abs
+        minor = pc_minor(c) if "desejo" in [str(m) for m in d.get("motive") or []] else None
+        if minor:
+            rep.error("CONTENT_POLICY", f"{where}: {npc} decide por --motive desejo, e o PC está fora do romance ({minor}): "
+                                        f"sem desejo por ele, nem como motivo (policies/content.md)")
         prof, ni = ch.get("profile") or {}, c.universe.rules("social").get("npc_interest") or {}
         # o quer_muito avisa já na 1ª decisão sem o desejo (era a sem guarda; leva 355: o degrau no lugar da guarda)
         step = (prof.get("with_pc") or {}).get("degrau")
         after = int((ni.get("desire_unshown_by_step") or {}).get(step, ni.get("desire_unshown_after") or 0))
-        if (after and wants_pc(ch) and c.meta.get("player_character") in present
+        if (after and wants_pc(ch) and not pc_minor(c) and c.meta.get("player_character") in present
                 and npc in present and "desejo" not in [str(m) for m in d.get("motive") or []] and not pc_terms(c, npc)
                 and desire_silence(c, npc, after - 1) >= after - 1):
             line = str(((prof.get("with_pc") or {}).get("por_degrau") or {}).get(step) or prof.get("desire_line") or "").strip() \

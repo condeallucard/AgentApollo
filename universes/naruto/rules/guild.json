@@ -97,6 +97,10 @@
       "source": "decisão do autor 2026-12-26 (N2, pop-ups: '1 a cada 2-3 dias' e 'Pela necessidade da vila')",
       "genin": "rank D: a designação volta a cada 2 a 3 dias (rules/world.json#recurring designacao_genin), com folga dada pelo superior",
       "squad": "chūnin e jōnin: sem ritmo fixo; o esquadrão sai quando a vila precisa, e a necessidade vem do estado (a fila do cânone, um relógio de facção, um fio, o pedido de um cliente, a ameaça na fronteira), nunca de uma contagem por dia"
+    },
+    "joint": {
+      "source": "a obra (o resgate do Sasuke com genin de vários times; as missões de times juntos); achado shaka_tenshinkage T000007 (DEV, 2026-12-28); TM-28",
+      "rule": "a missão designada pode juntar dois times ou montar um esquadrão misto: quem designa (designated_by: o Hokage, ou o jōnin que comanda com a ordem dele) decide a junção pelo que a missão pede, nunca o PC sozinho; a quest é uma só, com o PC em accepted_by e os outros que vão em party (os dois times, os senseis); o rank é o da missão inteira; o pagamento rola na faixa do rank e é o líquido do PC, sem fração por cabeça (TM-28: a vila paga cada um); o laço com o outro time sobe pela cena, nas arestas, como qualquer laço"
     }
   },
   "team": {

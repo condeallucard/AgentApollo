@@ -171,13 +171,44 @@ class DesireShownTest(SandboxCase):
         self.assertIn("--motive desejo", block)
         self.assertIn("no jeito dela, com o passo do degrau", block)
         self.assertIn("o pretexto e o medo saem do que existe", block)  # achado DON-20261117-02: nada de porta que não tranca
-        self.step("quer_muito", por_degrau={"quer_muito": "chama o PC para o celeiro e diz por quê"})
+        self.step("quer_muito", por_degrau={"quer": "deixa pão na porta do PC", "quer_muito": "chama o PC para o celeiro e diz por quê"})
+        first = "\n".join(npc_lines(self.reopen(), [PC, "npc_bruno"]))  # shaka T000006: a 1ª cena de jogo é a do gesto do quer
+        self.assertIn("é a primeira cena de jogo com ele: o gesto do degrau quer", first)
+        self.assertIn("espera cena construída (tempo junto, um gatilho): deixa pão na porta do PC", first)
+        self.assertNotIn("age primeiro", first)
+        self.warns()  # uma cena de jogo com o PC: o ato do degrau vale da próxima em diante
         block = "\n".join(npc_lines(self.reopen(), [PC, "npc_bruno"]))
         self.assertIn("quer muito o PC, obcecada", block)
         self.assertIn("age primeiro, sem esperar o PC", block)
         self.assertIn("chama o PC para o celeiro", block)
+        c = self.reopen()  # o ritmo é o da ficha: o que a governa e o que teme (shaka T000006: a Hinata tímida)
+        b = c.character("npc_bruno")
+        b["profile"]["person"] = dict(b["profile"].get("person") or {}, governa="o medo de não ser suficiente", teme="ser um peso")
+        c.write_now("entities/characters/npc_bruno.json", b)
+        self.assertIn("no ritmo da ficha (o que a governa: o medo de não ser suficiente; o que teme: ser um peso)",
+                      "\n".join(npc_lines(self.reopen(), [PC, "npc_bruno"])))
         self.step("curiosa")
         self.assertNotIn("💗 o desejo", "\n".join(npc_lines(self.reopen(), [PC, "npc_bruno"])))
+
+    def test_a_pc_under_age_has_no_desire_from_anyone(self):
+        """Achado shaka_tenshinkage T000006–07 (DEV, 2026-12-28): o PC de 17 anos teve a Hinata em quer_muito, o 💗 mandando-a
+        agir e a decisão em --motive desejo. Com o PC fora do romance (policies/content.md), o 💗 vira a linha ⛔, o
+        --motive desejo é recusado, o DESIRE_UNSHOWN cala e o desejo do PC (a escada do gosto) não existe."""
+        from engine.memory import npc_lines
+        from engine.oracle import pc_desire
+
+        c = self.reopen()
+        pc = c.character(PC)
+        pc["profile"]["birth"] = {"year": 432, "season": "verao", "day": 1}  # 17 na primavera de 450
+        c.write_now(PC_FILE, pc)
+        c = self.reopen()
+        block = "\n".join(npc_lines(c, [PC, "npc_bruno"]))
+        self.assertNotIn("💗", block)
+        self.assertIn("⛔ o PC está fora do romance (idade 17 < 18)", block)
+        self.assertIsNone(pc_desire(c))
+        self.assertEqual([self.warns().count("DESIRE_UNSHOWN") for _ in range(3)], [0, 0, 0])
+        self.assert_refused("CONTENT_POLICY", npc_decisions=[{"npc": "npc_bruno", "decision": "conversa", "uses_knowledge": [],
+                                                              "perceived": [], "motive": ["desejo"]}])
 
     def test_the_old_sheet_text_reaches_the_card_without_dice(self):
         from engine.memory import npc_lines
@@ -201,6 +232,7 @@ class DesireShownTest(SandboxCase):
         from engine.memory import npc_lines
 
         self.step("quer_muito")
+        self.warns()  # já viveram uma cena de jogo (shaka T000006)
 
         def terms(value):
             c = self.reopen()

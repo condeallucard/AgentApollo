@@ -621,6 +621,28 @@ class ContentPolicyTest(SandboxCase):
         self.add("npc_migurd", race="race_migurd", birth=(380, "outono", 9))
         self.assert_refused("CONTENT_POLICY", intent={"type": "social.intimacy", "targets": ["npc_migurd"]}, content_flags=["sexual"])
 
+    def test_the_written_age_matches_the_birth(self):
+        """Achado shaka_tenshinkage T000007 (DEV, 2026-12-28): o appearance dizia "18 anos" e o birth (ano −18, outono) dava 17
+        na primavera do ano 0; o romance abriu na sessão zero. A ficha nova com as duas divergentes é recusada (AGE_WRITTEN), a
+        velha só avisa no validate (klein: 26 fichas um ano abaixo do escrito)."""
+        from engine.validate import validate_campaign
+
+        sheet = lambda b: dict(character("npc_dezoito", birth=b), profile=dict(  # noqa: E731
+            character("npc_dezoito", birth=b)["profile"], appearance="18 anos, 1,70 m, cabelo castanho"))
+        from engine.validate import age_written
+
+        self.assert_refused("AGE_WRITTEN", intent={"type": "creation.npc"},
+                            state_changes=[create("rules", "entities/characters/npc_dezoito.json", sheet((432, "verao", 1)))])
+        self.assertIn("profile.birth.year 431", age_written(self.reopen(), sheet((432, "verao", 1))))
+        self.play(intent={"type": "creation.npc"},
+                  state_changes=[create("rules", "entities/characters/npc_dezoito.json", sheet((432, "primavera", 1)))])
+        c = self.reopen()
+        ch = c.character("npc_dezoito")
+        ch["profile"]["birth"]["season"] = "verao"
+        c.write_now("entities/characters/npc_dezoito.json", ch)
+        self.assertIn("AGE_WRITTEN", [w["code"] for w in validate_campaign(self.reopen()).warnings])
+        self.play(state_changes=[op("gm", "set", "entities/characters/npc_dezoito.json", "profile.voice", "baixa")])  # a velha passa
+
     @staticmethod
     def yes(npc):
         return {"npc": npc, "decision": "quer, e diz que quer", "consent": True, "uses_knowledge": [], "perceived": []}

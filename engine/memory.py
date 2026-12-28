@@ -193,13 +193,28 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
             if close := intimate_bit(c, cid, prof):
                 line += f"\n      no íntimo: {close}"
             terms = pc_terms(c, cid)  # o limite que o jogador disse (rules/social.json#npc_interest.pc_terms; leva 269)
-            if step in ("quer", "quer_muito") and terms != "nao":  # rules/social.json#npc_interest (leva 133; o degrau desde a 355)
+            from .oracle import pc_minor
+
+            minor = pc_minor(c) if step in ("quer", "quer_muito") else None
+            if minor:  # o degrau gravado não move nada com o PC fora do romance (shaka T000006; policies/content.md)
+                line += (f"\n      ⛔ o PC está fora do romance ({minor}): sem desejo, gesto de desejo, declaração nem --motive "
+                         f"desejo com ele; o degrau espera (policies/content.md)")
+            elif step in ("quer", "quer_muito") and terms != "nao":  # rules/social.json#npc_interest (leva 133; o degrau desde a 355)
                 from .oracle import grammatical_gender
 
                 # linha própria e no imperativo: dentro do «com o PC» virava descrição que o Mestre não aplicava (leva 136)
                 lead = ("age primeiro, sem esperar o PC pedir nem convidar; pensa nele a toda hora" if step == "quer_muito"
                         else "no jeito dela, com o passo do degrau")
-                gesture = str((wpc.get("por_degrau") or {}).get(step) or prof.get("desire_line") or "").strip()
+                by_step = wpc.get("por_degrau") or {}
+                gesture = str(by_step.get(step) or prof.get("desire_line") or "").strip()
+                if step == "quer_muito" and not met_in_play(c, cid):  # shaka T000006: a Hinata se declarou na 1ª cena de jogo
+                    lead = ("é a primeira cena de jogo com ele: o gesto do degrau quer; o ato do quer_muito"
+                            + (f" ({gesture})" if gesture else "") + " espera cena construída (tempo junto, um gatilho)")
+                    gesture = str(by_step.get("quer") or "").strip()
+                person = prof.get("person") if isinstance(prof.get("person"), dict) else {}
+                pace = [f"{w} {person[k]}" for k, w in (("governa", "o que a governa:"), ("teme", "o que teme:"))
+                        if str(person.get(k) or "").strip()]
+                lead += f"; no ritmo da ficha ({'; '.join(pace)})" if pace else ""
                 shows = f"aparece nesta cena, explícito (gesto, olhar, palavra, corpo); {lead}" + (f": {gesture}" if gesture else "")
                 if terms:  # o limite do jogador troca o 'aparece e age' (rules/social.json#npc_interest.pc_terms)
                     shows = f"segue no limite que o jogador disse ({terms}): {c.universe.rules('social')['npc_interest']['pc_terms']['values'][terms]}"
@@ -230,6 +245,22 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
                       + ("em --agent-state; a decisão movida por uma linha da stance leva --stance <chave>; agents/npc.md):"
                          if stanced else "em --agent-state; agents/npc.md):"))
     return out
+
+
+def met_in_play(c: Campaign, npc: str) -> bool:
+    """Já teve cena de jogo com o PC: um turno aplicado fora de meta, criação, mundo e tempo, com os dois na cena ou ela
+    decidindo nele (o degrau que vem da sessão zero não é cena vivida; shaka T000006)."""
+    pc, present = c.meta.get("player_character"), []
+    for rel in c.listdir("turns"):
+        t = c.load(rel)
+        if t.get("status") != "applied":
+            continue
+        present = (t.get("scene") or {}).get("present", present) or []
+        if ((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.", "time.")):
+            continue
+        if pc in present and (npc in present or any(d.get("npc") == npc for d in t.get("npc_decisions") or [])):
+            return True
+    return False
 
 
 def treatment(p: dict) -> str:
