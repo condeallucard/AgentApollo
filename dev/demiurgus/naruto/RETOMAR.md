@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 363 feita (AGENDA_MET falso, achado do DEV shaka T000012): o agendado que o próprio turno acrescenta não avisa nem ganha met; o encontro de turno seguinte antes do prazo avisa como antes. Na mesa do Shaka o SCH0003 segue pending com met do T000012, nada a fazer. Próximo: os achados que a mesa do DEV trouxer.
-- **Escrito em:** 2026-12-29 13:14 UTC
+- **Próximo passo:** Leva 364 feita (CONSEQUENCE falso, achado do DEV shaka T000018): o audit da narração lê a palavra do universo (recurso, unit_label, unit, unit_symbol, 💧, 💰); o SL ganhou unit_symbol ₩ (a klein passava por acaso). Próximo: os achados que a mesa do DEV trouxer.
+- **Escrito em:** 2026-12-29 15:12 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

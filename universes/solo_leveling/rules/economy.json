@@ -1,6 +1,7 @@
 {
   "source": "SL-RASCUNHO S20 (economia em won, autor 29/11) sobre _base/rules/economy.json (funde por chave: só o que o SL muda ou acrescenta)",
   "unit": "won",
+  "unit_symbol": "₩",
   "unit_note": "o dinheiro do estado é inteiro em won (o campo de estado é money.copper em todo universo; só o rótulo muda). O ouro do Sistema é outra carteira (extra_currencies.ouro), sem câmbio",
   "unit_label": "won",
   "orders": {

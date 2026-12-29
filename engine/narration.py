@@ -26,6 +26,15 @@ def soundtrack_line_warning(text: str) -> str | None:
     return None
 
 
+def consequence_words(u) -> re.Pattern:
+    """A linha de PV, recurso ou dinheiro que conta como visível, pelos rótulos do universo (achado shaka T000018: o
+    «💧 chakra 14000 → 13997» que o CONSEQUENCE_LINE pede não passava, a lista era a do MT)."""
+    eco = u.rules("economy")
+    money = [w for w in (eco.get("unit_label"), eco.get("unit"), eco.get("unit_symbol")) if w] if eco.get("unit_label") \
+        else ["cobre", "prata", "ouro"]
+    return re.compile("|".join([r"\bPV\b", "💧", "💰", *map(re.escape, [u.resource["label"], *money])]), re.I)
+
+
 def _prose(narrative: str) -> list[str]:
     paras = []
     for block in re.split(r"\n\s*\n", narrative or ""):
@@ -201,7 +210,7 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     pc_file = f"entities/characters/{c.meta.get('player_character')}.json"
     touched = {o.get("path") for o in turn.get("state_changes", []) or [] if o.get("file") == pc_file}
     if touched & {"stats.hp.current", "stats.mana.current", "money.copper"}:
-        add("CONSEQUENCE", bool(re.search(r"\bPV\b|mana|cobre|prata|ouro", text, re.I)), "mudança de PV/mana/dinheiro do PC sem linha visível")
+        add("CONSEQUENCE", bool(consequence_words(c.universe).search(text)), "mudança de PV/mana/dinheiro do PC sem linha visível")
     for o in turn.get("state_changes", []) or []:
         v = o.get("value") if o.get("op") == "create" and str(o.get("file", "")).startswith("entities/characters/") else None
         if isinstance(v, dict) and v.get("id") in (turn.get("mentions") or []) and not v.get("monster") and v.get("kind") == "npc":

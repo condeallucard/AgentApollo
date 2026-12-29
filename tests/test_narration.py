@@ -179,6 +179,17 @@ class NarrationAuditTest(SandboxCase):
         self.assertFalse(res["ROLLS"])
         self.assertFalse(res["CONSEQUENCE"])
 
+    def test_consequence_line_speaks_the_universe(self):
+        """Achado shaka T000018: o turn add pediu «💧 chakra 14000 → 13997» e o apply seguia sem a ver (a lista era a do MT)."""
+        from engine.universe import get_universe
+
+        seen = lambda u, text: bool(narration.consequence_words(get_universe(u)).search(text))  # noqa: E731
+        self.assertTrue(seen("naruto", "💧 chakra 14000 → 13997"))
+        self.assertTrue(seen("naruto", "Pagou 300 ryō ao Teuchi."))
+        self.assertTrue(seen("mushoku_tensei", "Três pratas e dois cobres."))
+        self.assertTrue(seen("solo_leveling", "Saldo: ₩2.779.103.000"))
+        self.assertFalse(seen("naruto", "Ele sorri e segue."))
+
     def test_simulated_rounds_show_their_rolls(self):
         """DEV-20261201-SL-22 (klein T000068: 11 rodadas, 89 rolagens, 18 linhas 🎲): na luta simulada a pedido, o dado que está
         em rounds[].turns[].rolls já conta como mostrado; a prosa traz só o decisivo. Sem o pedido, cada um pede a linha."""
