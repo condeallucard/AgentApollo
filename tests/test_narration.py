@@ -839,6 +839,12 @@ class NarrationAuditTest(SandboxCase):
                   mentions=[PC, "npc_bruno"], narrative=GOOD)
         self.assert_refused("PC_SPEECH_INDIRECT", player_input="Calma, Bruno, segura a corda comigo", menu=MENU,
                             mentions=[PC, "npc_bruno"], narrative=GOOD)
+        # achado shaka T000022: o nome depois da vírgula, com verbo, é sujeito («ou seja, Kakashi pode me achar»), e na lista também
+        for act in ("Jogo as shuriken escondido, em nível genin, ou seja, Bruno pode me achar",
+                    "Sentar com Ana, Bruno e o ferreiro e ouvir o fim do relato"):
+            self.play(player_input=act, menu=MENU, mentions=[PC, "npc_bruno"], narrative=GOOD)
+        self.assert_refused("PC_SPEECH_INDIRECT", player_input="É uma boa oferta, Bruno Lobo. Aceito", menu=MENU,
+                            mentions=[PC, "npc_bruno"], narrative=GOOD)
 
     def test_speech_verb_is_declared_speech_and_silent_pc_gets_a_line(self):
         """DEV-20261123-03 (o autor, giraud T000039 e T000040: «falar com um mudo é de fuder»): o verbo de fala sem aspas

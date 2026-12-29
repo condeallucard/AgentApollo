@@ -1168,7 +1168,9 @@ NAME_PREP = {"a", "à", "ao", "até", "com", "como", "contra", "da", "de", "do",
 
 
 def _vocative(text: str, name: str) -> bool:
-    if re.search(rf",\s*{re.escape(name)}\b", text):
+    # o nome seguido de minúscula é sujeito ou lista («ou seja, Kakashi pode me achar», «com Gerard, Frida e Pernida»;
+    # achado shaka T000022), não chamado; outro nome depois («, Rei Konrad.») segue vocativo
+    if re.search(rf",\s*{re.escape(name)}\b(?![ \t]+[a-zà-ÿ])", text):
         return True
     for m in re.finditer(rf"\b{re.escape(name)}\s*[,?]", text):
         before = re.findall(r"[^\W\d_]+", text[:m.start()])

@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 364 feita (CONSEQUENCE falso, achado do DEV shaka T000018): o audit da narração lê a palavra do universo (recurso, unit_label, unit, unit_symbol, 💧, 💰); o SL ganhou unit_symbol ₩ (a klein passava por acaso). Próximo: os achados que a mesa do DEV trouxer.
-- **Escrito em:** 2026-12-29 15:12 UTC
+- **Próximo passo:** Leva 365 feita (PC_SPEECH_INDIRECT falso, achado do DEV shaka T000022): o nome depois da vírgula seguido de minúscula é sujeito ou lista, não vocativo. Os turnos T000019–T000023 do Shaka foram trazidos ao main do DEV e a branch confident-clarke apagada. Próximo: os achados que a mesa do DEV trouxer.
+- **Escrito em:** 2026-12-29 15:35 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
