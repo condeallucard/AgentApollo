@@ -866,7 +866,7 @@ no próprio dia ela só vence no começo do período, e o turno que anda horas a
 Agendado com `consequence_of` é criado pelo tick para o relógio cheio, não expira e fecha com `fulfills`.
 Agendado que o PC conhece leva `"agenda": true` e entra no 📅 do cabeçalho do turno (`turn new`/`turn add`);
 sem a marca, é do mundo e só o GM vê. O turno que põe o PC em cena com todos os atores dele antes do prazo avisa uma vez
-(`AGENDA_MET`; o engine carimba `met`): `--fulfills`, cancelar ou deixar é do GM. Agendado com hora leva `at`, um período de `rules/calendar.json#day_periods`: vence quando o relógio
+(`AGENDA_MET`; o engine carimba `met`; o agendado que nasce no próprio turno não conta): `--fulfills`, cancelar ou deixar é do GM. Agendado com hora leva `at`, um período de `rules/calendar.json#day_periods`: vence quando o relógio
 chega ao começo dele (sem `at`, na virada do dia; o texto que cita um período sem `at` dá
 `SCHEDULED_NO_TIME`). Vencido **hoje** onde o PC está (ficha, ou cena com ele presente, ou um local que os contém abaixo
 da povoação: a ala dentro do palácio, nunca a cidade inteira) é cena: o

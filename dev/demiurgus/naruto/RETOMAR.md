@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 362 feita (SKIP_PAST_DESIRE, achado do DEV shaka T000011): o scene.present é a cena do fim do turno; quem estava na cena do turn new e saiu no meio decidiu em cena (sem o _check_offstage_initiative); o aviso, o skip_request e o state_format dizem isso. OOC ao autor: o scene.json do Shaka ainda põe a Hinata no telhado do Kakashi, o Mestre a tira no próximo turno. Próximo: os achados que a mesa do DEV trouxer.
-- **Escrito em:** 2026-12-28 23:37 UTC
+- **Próximo passo:** Leva 363 feita (AGENDA_MET falso, achado do DEV shaka T000012): o agendado que o próprio turno acrescenta não avisa nem ganha met; o encontro de turno seguinte antes do prazo avisa como antes. Na mesa do Shaka o SCH0003 segue pending com met do T000012, nada a fazer. Próximo: os achados que a mesa do DEV trouxer.
+- **Escrito em:** 2026-12-29 13:14 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

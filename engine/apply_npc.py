@@ -467,11 +467,14 @@ def _check_agenda_met(c: Campaign, turn: dict, rep: Report) -> None:
     pc = c.meta.get("player_character")
     seen = [set(e.get("actors") or []) | set(e.get("witnesses") or []) for e in turn.get("events") or []
             if isinstance(e, dict) and not e.get("offscreen")]
+    born = {(o.get("value") or {}).get("id") for o in turn.get("state_changes") or []  # marcado agora com quem está em cena
+            if o.get("file") == "agent_state/world.json" and o.get("op") == "append" and o.get("path") == "scheduled"
+            and isinstance(o.get("value"), dict)}  # (achado shaka T000012: o teste dos guizos de amanhã)
     ws = c.load_copy("agent_state/world.json", {})
     hit = False
     for s in ws.get("scheduled") or []:
         who = set((s.get("event") or {}).get("actors") or [])
-        if s.get("status") != "pending" or not s.get("agenda") or s.get("met") or pc not in who or len(who) < 2                 or not any(who <= w for w in seen):
+        if s.get("status") != "pending" or not s.get("agenda") or s.get("met") or s.get("id") in born or pc not in who or len(who) < 2                 or not any(who <= w for w in seen):
             continue
         s["met"], hit = turn["turn"], True
         rep.warn("AGENDA_MET", f"{s.get('id')} ({(s.get('description') or '')[:80]}): o PC está em cena com "

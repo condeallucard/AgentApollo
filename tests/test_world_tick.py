@@ -1164,6 +1164,18 @@ class ScheduledHourTest(SandboxCase):
         self.assertEqual(self.sched()["status"], "pending")
         self.assertNotIn("AGENDA_MET", warns(self.play(events=meet)))  # uma vez só
 
+    def test_agenda_born_in_the_turn_does_not_warn(self):
+        """Achado shaka T000012: o Kakashi marca o teste dos guizos de amanhã com o time em cena; o agendado que nasce no
+        lote não se cumpriu nele (AGENDA_MET falso)."""
+        bells = {"id": "SCH0009", "day": self.reopen().today() + 1, "status": "pending", "agenda": True, "waits_pc": True,
+                 "description": "teste dos guizos", "event": {"type": "world", "location": "loc_asura", "importance": 5,
+                                                              "actors": [PC, "npc_bruno"]}}
+        meet = [{"type": "social", "summary": "Bruno marca o teste", "location": "loc_asura", "importance": 3,
+                 "actors": [PC], "witnesses": ["npc_bruno"]}]
+        res = self.play(events=meet, state_changes=[op("world", "append", "agent_state/world.json", "scheduled", bells)])
+        self.assertNotIn("AGENDA_MET", [w["code"] for w in res["warnings"]])
+        self.assertNotIn("met", self.sched())
+
     def test_period_in_text_without_at_warns_and_bad_at_is_refused(self):
         self.assert_refused("SCHEMA", state_changes=[op("world", "append", "agent_state/world.json", "scheduled",
                                                         {"id": "SCH0009", "day": START_DAY + 1, "status": "pending",
