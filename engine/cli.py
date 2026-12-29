@@ -43,9 +43,10 @@ def _safe(fn, *a):
 def _out(args, ok: bool, data=None, text: str = "", errors=None, warnings=None) -> int:
     errors = errors or []
     warnings = warnings or []
+    uid = _safe(lambda: Campaign.open(args.campaign).universe.id) if errors and getattr(args, "campaign", None) else None
     for e in errors:  # 📚 o doc que explica a recusa, se a mensagem não aponta
         try:
-            see = lookup.see_for(e)
+            see = lookup.see_for(e, uid or None)
         except Exception:  # a ajuda nunca derruba a mensagem de erro
             see = ""
         if see:
@@ -140,7 +141,7 @@ def cmd_turn_new(args) -> int:
         text += (f"\n🗣️ Fala do PC na entrada («{said.group(0).strip()[:60]}»): ele a diz em travessão, na voz dele, numa frase "
                  f"mínima; o recado contado na prosa recusa (PC_SPEECH_INDIRECT)")
     if ruler:  # a régua chega ao narrador a cada turno, não só no recap (impacto cotidiano, SM §6; narrar no rank, SM §35)
-        text += "\n📏 Régua do PC (piso da prosa; narrar no piso, nunca abaixo):\n" + "\n".join(f"   {r}" for r in ruler)
+        text += "\n📏 Régua do PC (piso da prosa; narrar no piso, nunca abaixo; o teto que o jogador declara vale, TM-20):\n" + "\n".join(f"   {r}" for r in ruler)
         where = c.load("scene.json", {}).get("location")
         if crowd := R.crowd_line(c.universe, pc, c.location(where) if where else None):
             text += "\n" + crowd
@@ -473,14 +474,18 @@ def cmd_check(args) -> int:
             raise EngineError("BAD_ARGS", "diga quem resiste: --vs <id> (= --dc vs:<id>), --dc <forma> (mundo:C, vs:<quem>…) "
                                           "ou --disputa <caso> --vs <id>")
         res = checks.run_contest(c, args.actor, args.disputa, args.vs, attr=args.attr, vs_attr=args.vs_attr, rank_of=args.rank_of,
-                                 vs_rank_of=args.vs_rank_of, mode=mode, purpose=args.purpose or "", turn=args.turn)
+                                 vs_rank_of=args.vs_rank_of, mode=mode, purpose=args.purpose or "", turn=args.turn,
+                                 opening=args.abertura)
         return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("tie"), res.get("effect"), res.get("stun")) if x),
                     warnings=_loose(c, args))
     repeat = _repeat(c, args)
     res = checks.run_check(c, args.actor, args.attr, args.dc, rank_of=args.rank_of, mode=mode, vs=args.vs, vs_rank=args.vs_rank,
                            bonus=args.bonus, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool,
                            skill=args.skill, domain=args.domain, tecnica=args.tecnica, apara=args.apara, tecnica_alvo=args.tecnica_alvo,
-                           why=args.why, listener=args.ouvinte, declared=args.declarou, resist=args.resiste)
+                           why=args.why, listener=args.ouvinte, declared=args.declarou, resist=args.resiste, opening=args.abertura)
+    if res["roll"].get("form") == "disputa":  # a perícia da disputa (skills.*.contest) rolou d20 contra d20
+        return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("tie"), res.get("effect"), res.get("stun"))
+                                               if x), warnings=_loose(c, args) + repeat)
     pc, present = c.meta.get("player_character"), set(c.load("scene.json", {}).get("present") or [])
     share = (args.skill in (c.universe.rules("checks").get("shared_reading") or {}).get("skills", []) and args.actor != pc
              and {args.actor, pc} <= present)
@@ -604,13 +609,13 @@ def cmd_attack(args) -> int:
                               " (a escala dá vantagem pelo rank; ninguém esquiva feitiço, só a Quebra de Feitiço apara: --apara)"
                               if bad else "--cast precisa de --turn (o cast é do turno proposto)")
         res = combat.run_spell_attack(c, args.attacker, args.target, args.cast, turn=args.turn, nonlethal=args.nonlethal,
-                                      apara=args.apara, tecnica_alvo=args.tecnica_alvo, cupula=args.cupula)
+                                      apara=args.apara, tecnica_alvo=args.tecnica_alvo, cupula=args.cupula, opening=args.abertura)
         return _out(args, True, res, res["line"], warnings=_loose(c, args))
     res = combat.run_attack(c, args.attacker, args.target, weapon=args.weapon, attr=args.attr, mode=mode, turn=args.turn,
                            nonlethal=args.nonlethal, discipline=args.discipline, tecnica=args.tecnica, apara=args.apara,
                            esquiva=args.esquiva, tecnica_alvo=args.tecnica_alvo, protetor=args.protetor,
                            defesa_total=args.defesa_total, oportunidade=args.oportunidade, sem_ferir=args.sem_ferir,
-                           cupula=args.cupula, cabecas=args.cabecas, porte=args.porte)
+                           cupula=args.cupula, cabecas=args.cabecas, porte=args.porte, opening=args.abertura)
     return _out(args, True, res, res["line"], warnings=_loose(c, args))
 
 
@@ -1085,8 +1090,11 @@ def cmd_price(args) -> int:
     if table is None and not practiced:
         coins = u.rules("economy").get("coins", {})
         anchor = " · ".join(f"{v['copper']:g} {u.money_label} ≈ {v['feel']}" for v in coins.values() if v.get("copper", 0) >= 1)
+        key = R.fold(args.item).replace(" ", "_")
+        near = [k for k in (u.rules("economy").get("items") or {}) if key in R.fold(k) or R.fold(k) in key][:5]
         raise EngineError("UNKNOWN_ITEM", f"{args.item} sem preço de tabela nem praticado{' nesta campanha' if c else ''}: "
-                                          f"ancore pela régua ({anchor}) e registre em world/prices.json (SM §24)")
+                                          + (f"na tabela há {', '.join(near)}; senão, " if near else "")
+                                          + f"ancore pela régua ({anchor}) e registre em world/prices.json (SM §24)")
     lines = []
     if table is not None:
         why = ([f"região {k}" for k in kinds] + [f"condição {x.get('id')}" for x in conds])
@@ -1211,8 +1219,10 @@ def build_parser() -> argparse.ArgumentParser:
                                  "social:<categoria>[:N] · ac:<id> · passive:<id>:ATR[:arte] · rule:<arq>#<caminho> · 15 (à mão)")
     sp.add_argument("--why", help="mundo:<rank> acima do teto mortal (CD 21+): o que faz este obstáculo ser daquele rank "
                                   "(rules/checks.json#forms.mundo_why_from_band)")
-    sp.add_argument("--disputa", help="teste oposto da lista fechada (rules/checks.json#contests: leitura_duelo, clash, "
-                                      "contramagia, finta, desarme), com --vs <id>; no lugar de --dc")
+    sp.add_argument("--disputa", help="teste oposto da lista fechada (rules/checks.json#contests; a lista sai na recusa), "
+                                      "com --vs <id>; no lugar de --dc")
+    sp.add_argument("--abertura", metavar="<truque>", help="o alvo não sabe do truque: defende sem o domínio e sem a dispensa, "
+                                                           "uma vez por truque e por alvo (rules/checks.json#opening)")
     sp.add_argument("--vs-attr", dest="vs_attr", help="disputa: atributo de quem resiste (dentro do caso; padrão: o maior)")
     sp.add_argument("--vs-rank-of", dest="vs_rank_of", help="disputa: arte de quem resiste (padrão: a maior do caso)")
     sp.add_argument("--rank-of", dest="rank_of", help="disciplina (agua, fogo…), 'espada' ou 'monstro' (bônus da tabela do rank)")
@@ -1301,6 +1311,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--esquiva", action="store_true", help="o alvo esquiva depois do acerto (reação; AGI, sem rank; só golpe físico)")
     sp.add_argument("--tecnica-alvo", help="Estilo de quem defende: técnica dele → vantagem no aparar ou na esquiva")
     sp.add_argument("--protetor", help="aliado no mesmo local que apara pelo alvo (com --apara)")
+    sp.add_argument("--abertura", metavar="<truque>", help="o alvo não sabe do truque: defende sem o domínio nem a escola na CA, "
+                                                           "uma vez por truque e por alvo (rules/checks.json#opening)")
     sp.add_argument("--cupula", metavar="<portador>", help="a barreira do portador (traço com barrier_over_others) cobre o "
                     "alvo no mesmo local: rank e mana dele, sem reação (rules/origins.json#heritage.body_and_barrier.always_on_barrier.over_others)")
     sp.add_argument("--defesa-total", action="store_true", help="quem defende gastou a ação principal em defesa: vantagem")

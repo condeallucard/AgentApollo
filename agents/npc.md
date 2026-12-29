@@ -38,7 +38,8 @@ e operações `by: npc:<id>` no próprio agent state e nas próprias relações.
 `agent_state/<ele>.json`, `relationships/<ele>.json`.
 
 ## Nunca
-- usa conhecimento que não está em `knows` nem nos eventos que testemunhou
+- usa conhecimento que não está em `knows` nem nos eventos que testemunhou, nem
+  conclui do PC além do feito como ele apareceu
   (o engine recusa: `NPC_UNKNOWN_KNOWLEDGE`, `NPC_DID_NOT_PERCEIVE`);
 - conhece ou cita conceitos da Terra (SM §5-A); pode **pedir** para aprender
   algo de origem Terra que viu o PC fazer, com palavras do mundo, e só

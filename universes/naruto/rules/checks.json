@@ -49,7 +49,8 @@
         "ninjutsu"
       ],
       "against": "pessoa",
-      "resists_with": "percepcao"
+      "resists_with": "percepcao",
+      "contest": "sensing"
     },
     "maos_leves": {
       "name": "Mãos leves",
@@ -268,13 +269,43 @@
         "obstruir o vetor",
         "dōjutsu ou mente treinada"
       ],
-      "rule": "a quebra fica visível no menu (genjutsu sem saída é sequestro); a palavra Yin tem data (TM-10)"
+      "rule": "a quebra fica visível no menu (genjutsu sem saída é sequestro); a palavra Yin tem data (TM-10)",
+      "sides": {
+        "actor": {
+          "attributes": [
+            "CHAKRA"
+          ],
+          "art": "genjutsu"
+        },
+        "resister": {
+          "attributes": [
+            "VONT"
+          ],
+          "art": "genjutsu"
+        }
+      },
+      "tie": "o empate favorece quem resiste: a ilusão não pega (NSM §32, o empate a favor do defensor)"
     },
     "sensing": {
       "hide": "d20 + CHAKRA + domínio em ninjutsu",
       "find": "d20 + INT + domínio em sensoriamento",
-      "rule": "esconder o chakra × sentir é disputa; sensoriamento é órgão, quase ninguém tem",
-      "state": "vencida a disputa, a supressão vira a condição suprimido (rules/combat.json#conditions.suprimido, NSM §32-3); esconder sobe com o domínio em ninjutsu (train --art ninjutsu) e o CHAKRA; achar, com o domínio em sensoriamento e a INT: suprimir não é sensoriar (NSM §9-4)"
+      "rule": "esconder o chakra × sentir é disputa; sensoriamento é órgão, quase ninguém tem; roda d20 contra d20 (check --skill suprimir_chakra --dc vs:<quem procura> ou --disputa sensing --vs <quem>; NSM §57-1 ③)",
+      "state": "vencida a disputa, a supressão vira a condição suprimido (rules/combat.json#conditions.suprimido, NSM §32-3); esconder sobe com o domínio em ninjutsu (train --art ninjutsu) e o CHAKRA; achar, com o domínio em sensoriamento e a INT: suprimir não é sensoriar (NSM §9-4)",
+      "sides": {
+        "actor": {
+          "attributes": [
+            "CHAKRA"
+          ],
+          "art": "ninjutsu"
+        },
+        "resister": {
+          "attributes": [
+            "INT"
+          ],
+          "art": "sensoriamento"
+        }
+      },
+      "tie": "o empate favorece quem procura: ele sente que há alguém, não quem (NSM §32, o empate a favor do defensor; §32-3 ③)"
     }
   },
   "passive_resistance": {
@@ -310,5 +341,8 @@
     "applies_to": "o teste de perícia com sucesso crítico, de qualquer pessoa, fora do combate (lá o crítico já dobra o dado) e do ciclo da empresa (rules/company.json já paga)",
     "how": "o crítico deixa UMA coisa que dura e cite 'critico:<r>' no reason da operação, no fato ou no agendado dela: um dom ou defeito da pessoa na ficha, um passo do vínculo, uma porta aberta (quem recebe, quem deve), uma informação a mais, um preço melhor gravado, um contrato maior. Sai do que o teste era, e a narração a mostra (rules/checks.json#crit_effect)",
     "never": "adjetivo: 'impressionou muito' não é efeito"
+  },
+  "opening": {
+    "canon": "na obra: o Zabuza pego pela shuriken transformada no País das Ondas; o Neji pelo Naruto que sai da terra na final do Exame Chūnin; o Kakashi pelo spoiler do Icha Icha no segundo teste dos guizos; o Kabuto infiltrado como genin reprovado (a supressão vencida vale até ser quebrada: rules/combat.json#conditions.suprimido). Combate shinobi é ganho antes do golpe e a emboscada é a norma (NSM §32)"
   }
 }

@@ -326,6 +326,42 @@ class NarutoTravelTest(NarutoSheetCase):
         from engine.world import rumor_reach  # o rumor nascido numa vila lia a mesma tabela como dicionário
         self.assertTrue(rumor_reach(Campaign.open("sonda"), "loc_konoha", Campaign.open("sonda").today()))
 
+    def test_a_walk_inside_the_village_is_hours(self):
+        """Playtest da leva 366: do campo de treino ao Ichiraku o travel pedia --days (sem rota gravada); dentro da mesma vila
+        a ida é a pé, em horas, e não grava rota. Duas vilas do mesmo país seguem pedindo --days (o teste acima)."""
+        from engine import turns as T
+        from engine.errors import EngineError
+        c = self.c
+        for lid, kind, parent in (("loc_konoha", "vila", None), ("loc_campo", "campo_de_treino", "loc_konoha"),
+                                  ("loc_ichiraku", "restaurante", "loc_konoha")):
+            (c.root / "world" / "locations" / f"{lid}.json").write_text(json.dumps(
+                {"id": lid, "name": lid, "kind": kind, "parent": parent, "fauna_band": None}), encoding="utf-8")
+        sheet = json.loads((c.root / "entities" / "characters" / "pc_shin.json").read_text(encoding="utf-8"))
+        sheet["location"] = "loc_campo"
+        (c.root / "entities" / "characters" / "pc_shin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        tid, _ = T.new_turn(Campaign.open("sonda"), "Shin vai almoçar", "social.comercio")
+        with self.assertRaises(EngineError) as ctx:
+            T.add_pieces(Campaign.open("sonda"), ["travel loc_ichiraku"])
+        self.assertIn("--hours", ctx.exception.message)
+        T.add_pieces(Campaign.open("sonda"), ["travel loc_ichiraku --hours 0.25"])
+        t = Campaign.open("sonda").load(f"turns/{tid}.json")
+        self.assertEqual(t["time"]["advance_minutes"], 15)
+        self.assertFalse(any(o.get("path") == "routes" for o in t["state_changes"]))
+
+    def test_a_refusal_points_inside_the_table_universe(self):
+        """Playtest da leva 366: o 📚 do UNKNOWN_ITEM numa mesa do Naruto apontava universes/solo_leveling/…; e o preço sem
+        item não dizia que a tabela tem lamen_barraca."""
+        import subprocess
+        import sys
+        out = subprocess.run([sys.executable, "-m", "engine", "price", "lamen", "--campaign", "sonda", "--json"], capture_output=True,
+                             text=True, cwd=REPO, env={**__import__("os").environ, "RPG_ROOT": str(self.c.root.parent.parent)})
+        err = json.loads(out.stdout)["errors"][0]
+        self.assertIn("lamen_barraca", err["message"])
+        from engine import lookup
+        wrong = {"code": "UNKNOWN_ITEM", "message": "lamen sem preço"}
+        self.assertIn("solo_leveling", lookup.see_for(wrong))  # sem a mesa, qualquer universo (o 📚 de antes)
+        self.assertNotIn("solo_leveling", lookup.see_for(wrong, "naruto"))
+
 
 if __name__ == "__main__":
     unittest.main()
@@ -1294,3 +1330,72 @@ class NarutoEntryPointsTest(SandboxCase):
         codes = validate_campaign(Campaign.open("alma")).codes()
         self.assertNotIn("CELLS_BELOW", codes)
         self.assertNotIn("BLESSING_NEEDS_PATRON", codes)
+
+
+class NarutoWeakerWinsByPlanTest(NarutoSheetCase):
+    """Leva 366 (achado shaka T000013–T000028, reescrito pelo Mestre como erro do sistema: 'o mais fraco nunca vence pelo
+    plano'). O caso de prova é o do cânone: o genin contra o Kakashi. Decisões do autor (pop-ups, 2026-12-29): contra o PC o
+    dado sempre roda (NSM §32-3 ②, §56-2); a abertura, o alvo que não sabe do truque, defende sem o domínio, uma vez por truque
+    e por alvo; a supressão × o sensoriamento é disputa d20 contra d20 (NSM §57-1 ③), com o domínio de cada lado."""
+
+    def setUp(self):
+        super().setUp()
+        sheet = self.c.character("pc_shin")
+        sheet["abilities"]["disciplines"]["ninjutsu"] = "C"
+        self.write("pc_shin", sheet)
+        kakashi = {"id": "npc_kakashi", "kind": "npc", "status": "alive",
+                   "profile": {"name": "Hatake Kakashi", "race": "race_humano", "sex": "m", "appearance": "x"},
+                   "stats": {"attributes": {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16},
+                             "hp": {"current": 400, "max": 400}, "mana": {"current": 300, "max": 300, "category": "alta", "control": "bom"},
+                             "ac": 34},
+                   "abilities": {"disciplines": {"ninjutsu": "S", "sensoriamento": "A", "doton": "A"}, "sword": {"school": None, "rank": "A"},
+                                 "traits": [], "techniques": []},
+                   "inventory": {"carried": [], "equipped": {}}, "location": None, "conditions": [], "injuries": []}
+        self.write("npc_kakashi", kakashi)
+
+    def write(self, cid, sheet):
+        (self.c.root / "entities" / "characters" / f"{cid}.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        self.c = Campaign.open("sonda")
+
+    def test_hiding_the_chakra_is_a_contest_with_both_domains(self):
+        res = checks.run_check(self.c, "pc_shin", None, "vs:npc_kakashi", skill="suprimir_chakra", rng=lambda s: 10)
+        self.assertEqual(res["roll"]["form"], "disputa")  # era a passiva 36: o genin só passava no 20 natural
+        self.assertEqual((res["roll"]["modifier"], res["opponent_roll"]["modifier"]), (16, 26))  # CHAKRA 14 + C +2 × INT 20 + A +6
+
+    def test_the_actor_adds_its_own_domain_like_the_resister(self):
+        res = checks.run_check(self.c, "npc_kakashi", None, "vs:pc_shin", skill="percepcao", rng=lambda s: 10)
+        self.assertEqual(res["roll"]["modifier"], 26)  # INT 20 + sensoriamento A +6 sem --rank-of (o Kabuto rolava sem o ninjutsu A)
+
+    def test_against_the_pc_the_die_always_rolls(self):
+        from engine.combat import run_attack
+        out = run_attack(self.c, "npc_kakashi", "pc_shin", weapon="desarmado", rng=lambda s: 10)
+        self.assertNotEqual(out["degree"], "auto_success")  # A contra D: era o golpe sem dado
+        self.assertIn("contra o PC o dado roda", out["line"])
+        out = run_attack(Campaign.open("sonda"), "pc_shin", "npc_kakashi", weapon="desarmado", rng=lambda s: 10)
+        self.assertNotEqual(out["degree"], "auto_failure")  # D contra A: era 'o golpe não chega'
+        hit = run_attack(Campaign.open("sonda"), "pc_shin", "npc_kakashi", weapon="desarmado", rng=lambda s: s)
+        self.assertEqual((hit["degree"] in ("success", "critical_success"), hit["damage"], hit.get("gap")), (True, 0, True))  # chega, não fere
+
+    def test_the_opening_drops_the_targets_domain_once_per_trick(self):
+        tid = self.propose(self.c, player_input="o clone distrai e o Shin vem por baixo da terra")
+        res = checks.run_check(self.c, "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 10, turn=tid,
+                               opening="clone que cobre o chakra")
+        self.assertEqual(res["roll"]["dc"], 30)  # 10 + INT 20, sem o sensoriamento A +6
+        self.assertIn("abertura", res["provenance"])
+        with self.assertRaises(Exception) as used:
+            checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 10,
+                             turn=tid, opening="Clone que cobre o chakra")
+        self.assertEqual(used.exception.code, "OPENING_USED")
+        (self.c.root / "knowledge").mkdir(exist_ok=True)
+        (self.c.root / "knowledge" / "npc_kakashi.json").write_text(json.dumps({"holder": "npc_kakashi", "kind": "entity", "items": [
+            {"id": "K0001", "belief": "o Shin solta o Doton por baixo da terra", "about": ["pc_shin"], "source": "witnessed"}]},
+            ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(Exception) as known:
+            checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="furtividade", opening="doton por baixo da terra")
+        self.assertEqual(known.exception.code, "OPENING_KNOWN")
+
+    def test_the_opening_strike_meets_the_ac_without_the_defending_domain(self):
+        from engine.combat import run_attack
+        out = run_attack(self.c, "pc_shin", "npc_kakashi", weapon="desarmado", rng=lambda s: 10, opening="o puxão pelos tornozelos")
+        self.assertIn("abertura", out["line"])
+        self.assertEqual(out["rolls"][0]["dc"], 34 - 6)  # sem o taijutsu A +6 (attributes.json#derived.ac.rank_bonus_of)

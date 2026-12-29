@@ -963,7 +963,8 @@ class WhoResistsTest(SandboxCase):
         res = checks.run_contest(self.c, PC, "queda_de_braco", "npc_bruno", rng=scripted(15, 10))
         self.assertEqual((res["roll"]["modifier"], res["opponent_roll"]["modifier"], res["roll"]["mode"]), (-1, 2, "normal"))
         self.play(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "stats.attributes.FOR", 18, reason="marco:teste")])
-        self.assertEqual(checks.run_contest(self.reopen(), "npc_bruno", "queda_de_braco", PC)["roll"]["degree"], "auto_success")
+        # contra o PC o dado roda (leva 366, rules/checks.json#scale_vs_pc): o NPC 2+ faixas acima rola com vantagem
+        self.assertEqual(checks.run_contest(self.reopen(), "npc_bruno", "queda_de_braco", PC, rng=scripted(10, 10, 10))["roll"]["mode"], "adv")
         self.assertEqual(checks.run_contest(self.reopen(), PC, "queda_de_braco", "npc_bruno", rng=scripted(10))["roll"]["mode"], "dis")
         self.play(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "profile.social_category", "elite_mortal")])
         res = checks.run_contest(self.reopen(), PC, "debate", "npc_bruno", rng=scripted(10))

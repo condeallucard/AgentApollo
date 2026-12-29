@@ -516,7 +516,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
                nonlethal: bool = False, discipline: str | None = None, tecnica: str | None = None, apara: bool = False,
                esquiva: bool = False, tecnica_alvo: str | None = None, protetor: str | None = None, defesa_total: bool = False,
                oportunidade: bool = False, sem_ferir: str | None = None, cupula: str | None = None, cabecas: int | None = None,
-               porte: str | None = None) -> dict:
+               porte: str | None = None, opening: str | None = None) -> dict:
     """Ataque físico ou de monstro: acerto vs CA pela ficha e dano pelas tabelas (SM §34; rules/combat.json).
 
     Defesa ativa (rules/combat.json#defense): ``apara`` (rank de espada) ou ``esquiva`` (AGI) depois do acerto, com o Estilo de
@@ -584,6 +584,16 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         if cut:
             ac -= cut
             prov.append(f"ignora a CA da escola {tschool} de {target}: −{cut} (Xeque Sujo, SM §20)")
+    opening_note = None
+    if opening is not None:  # a abertura: o alvo que não sabe do truque defende sem o domínio nem a escola (checks.json#opening)
+        from .checks import opening_unknown
+
+        opening_note = opening_unknown(c, turn, target, opening)
+        from .checks import opening_ac_cut
+
+        cut, cut_note = opening_ac_cut(c, tgt)
+        ac -= cut
+        prov.append(f"{opening_note}: {cut_note} de {target}")
     _check_engagement(c, attacker, target, weapon, oportunidade, turn)
     if oportunidade:
         if (rnd := _reaction_spent(c, turn, attacker)) is not None:
@@ -693,7 +703,15 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     trank = floor_rank(c, tgt, target_rank(c, tgt, "espada", None))
     bid, bdisc, brank = _barrier_of(u, target, tgt, prov)
     scale = R.attack_scale(u, rank, trank)
-    prov.append(f"CA {ac} de {target} (ficha) · escala: {rank or '—'} vs {trank or '—'} → {scale}")
+    if opening is not None:
+        from .checks import _favor_only
+
+        scale = _favor_only(scale)
+    from .checks import pc_always_rolls
+
+    gap = scale == "auto_failure"  # 3+ abaixo: o PC rola, mas o acerto não fere (rules/checks.json#scale_vs_pc, combat.json#gap_ceiling)
+    scale, vs_pc = pc_always_rolls(c, attacker, target, scale)
+    prov.append(f"CA {ac} de {target} (ficha) · escala: {rank or '—'} vs {trank or '—'} → {scale}" + (f" ({vs_pc})" if vs_pc else ""))
     if scale == "auto_failure":  # 3+ ranks abaixo: sem dado (ranks.json#scale_resolution; decisão do autor, 2026-10-19)
         return {"line": f"🗡️ {attacker} → {target}: o golpe não chega, sem dado ({SCALE_PT[scale]})\n⚙️ " + " · ".join(prov),
                 "degree": "auto_failure", "damage": 0, "rolls": []}
@@ -723,6 +741,8 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     if oportunidade:
         hit.update({"round": troops.round_rolls(c, turn)[0], "reaction": True})
     records.append(hit)
+    if opening is not None:
+        hit.update(opening=opening.strip(), target=target)
     lines = [f"🗡️ {attacker} → {target}: " + (f"{hit['formula']} = {hit['total']} vs CA {ac} → {DEGREE_PT[degree]}" if hit["formula"] else DEGREE_PT[degree]),
              "⚙️ " + hit["provenance"]]    # a folga mede a escala no golpe como no check; sem rolagem, a distância de ranks escolhe (rules/checks.json#margin_bands)
     mband = (R.gap_band(u, u.rank_index(rank) - u.rank_index(trank)) if degree == "auto_success"
@@ -762,12 +782,20 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
             for rec in records:
                 attach_roll(c, turn, rec)
         return {"line": "\n".join(lines), "degree": "blocked", "damage": 0, "blocked": True, "rolls": records}
+    if gap and degree in ("success", "critical_success"):
+        lines.append(f"🧱 acertou, e o muito mais fraco não fere quem está 3+ ranks acima: o acerto ganha posição, tempo ou o "
+                     f"objetivo (o guizo, a janela, a fuga), sem PV (rules/checks.json#scale_vs_pc)")
+        if turn:
+            for rec in records:
+                attach_roll(c, turn, rec)
+        return {"line": "\n".join(lines), "degree": degree, "damage": 0, "gap": True, "rolls": records}
     damage = n_dmg = 0  # n_dmg: os últimos registros são os dados de dano, os únicos que o reason do PV cita
     santo = u.rank_index(u.rules("ranks").get("elite_from") or u.ranks[3])  # duelo de elite: o MT a partir de Santo
     elite = rank and trank and scale != "auto_success" and u.rank_index(rank) >= santo and u.rank_index(trank) >= santo \
         and not troops.is_troop(tgt)  # a massa não duela
     if elite:
-        lines.append("⚔️ Santo+ contra Santo+: duelo de elite — fases leitura → abertura → escalada → decisão (rules/combat.json#elite_duel)")
+        top = u.rules("ranks").get("elite_from") or u.ranks[3]  # o nome do rank é do universo (A+ no Naruto, Santo+ no MT)
+        lines.append(f"⚔️ {top}+ contra {top}+: duelo de elite — fases leitura → abertura → escalada → decisão (rules/combat.json#elite_duel)")
     if narrative and degree in ("success", "critical_success", "auto_success"):
         impact = (u.rules("ranks").get("impact_scale") or {}).get(rank, "")
         lines.append(f"🌋 dano narrativo no rank {rank}: o golpe resolve na escala da ficha, sem número — {impact} "
@@ -1029,7 +1057,8 @@ def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, 
 
 
 def run_spell_attack(c: Campaign, attacker: str, target: str, cast: str, *, turn: str, rng: Callable[[int], int] | None = None,
-                     nonlethal: bool = False, apara: bool = False, tecnica_alvo: str | None = None, cupula: str | None = None) -> dict:
+                     nonlethal: bool = False, apara: bool = False, tecnica_alvo: str | None = None, cupula: str | None = None,
+                     opening: str | None = None) -> dict:
     """O feitiço que ataca a CA (achado dante T000185): o acerto é o check de CON + rank da disciplina contra a CA (com a escala
     e a Quebra de Feitiço do alvo, --apara), e o dano sai do cast do turno (rules/ranks.json#spell_damage) com a folga do
     acerto (combat.json#critical), a potência (⌈× potency_multiplier⌉), a barreira, O Progresso e o PV, como no golpe.
@@ -1068,13 +1097,19 @@ def run_spell_attack(c: Campaign, attacker: str, target: str, cast: str, *, turn
     disc = str(rec.get("discipline") or "")
     name = rec.get("forma") or disc
     res = run_check(c, attacker, "CON", f"ac:{target}", rank_of=disc.split("+")[0], vs=target, turn=turn, rng=rng,
-                    purpose=f"{disc} {rec.get('spell_rank')} em {target} {mark}", apara=apara, tecnica_alvo=tecnica_alvo)
+                    purpose=f"{disc} {rec.get('spell_rank')} em {target} {mark}", apara=apara, tecnica_alvo=tecnica_alvo,
+                    opening=opening)
     hit = res["roll"]
     degree = hit["degree"]
     lines = [res["line"], res["provenance"]] + [res[k] for k in ("band", "defense") if res.get(k)]
     out = {"line": "", "degree": degree, "damage": 0, "rolls": [hit]}
     if hit.get("defended") or degree not in ("success", "critical_success", "auto_success"):
         out.update(defended=bool(hit.get("defended")), line="\n".join(lines))
+        return out
+    if hit.get("gap"):
+        lines.append("🧱 acertou, e o muito mais fraco não fere quem está 3+ ranks acima: o acerto ganha posição, tempo ou o objetivo, "
+                     "sem PV (rules/checks.json#scale_vs_pc)")
+        out.update(gap=True, line="\n".join(lines))
         return out
     rank = rec.get("effective_rank")
     if _barriers_hold(c, turn, target, tgt, _barrier_of(u, target, tgt, []), dome, rank, lines):

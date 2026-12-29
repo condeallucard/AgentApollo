@@ -96,7 +96,8 @@ SCALE_PT = {"auto_success": "2+ ranks acima: narrativo, sem combate estruturado 
             "advantage": "1 rank acima: combate estruturado, com vantagem",
             "normal": "mesmo rank: combate pleno",
             "disadvantage": "abaixo: desvantagem; vencer exige plano, terreno, sacrifício ou milagre",
-            "auto_failure": "3+ ranks abaixo: o golpe não chega, narrado e sem dado; vencer só por plano, terreno, sacrifício ou milagre"}
+            "auto_failure": "3+ ranks abaixo: o golpe não chega, narrado e sem dado; vencer pela abertura (--abertura, o alvo que não "
+                            "sabe do truque: rules/checks.json#opening), terreno, sacrifício ou milagre; o PC rola (#scale_vs_pc)"}
 BOSS_ROUNDS = ("2+ ranks acima, chefe ou nomeado: narrativo EM RODADAS, um turno por rodada com menu, sem dado; o alvo não fere "
                "quem está 2+ acima e age a cada rodada com tática própria: na primeira, ela o tira do golpe (nunca aguentá-lo); da "
                "segunda em diante o menu traz o golpe que fecha (rules/ranks.json#scale_resolution.boss_rounds)")
@@ -109,6 +110,61 @@ def is_boss(target: dict | None) -> bool:
         return False
     monster = target.get("monster")
     return bool(monster.get("boss")) if isinstance(monster, dict) else target.get("kind") == "npc"
+
+
+def pc_always_rolls(c: Campaign, actor: str | None, target: str | None, scale: str) -> tuple[str, str]:
+    """Contra o PC o dado sempre roda (NSM §32-3 ② e §56-2, a dispensa é teto do Mestre e não do jogador; autor, 2026-12-29,
+    leva 366): a escala sem dado vale a favor do PC, nunca contra. O PC 3+ abaixo rola com desvantagem; o NPC 2+ acima do PC
+    rola com vantagem (rules/checks.json#scale_vs_pc)."""
+    pc = c.meta.get("player_character")
+    if pc and actor == pc and scale == "auto_failure":
+        return "disadvantage", "contra o PC o dado roda: 3+ abaixo vira desvantagem (rules/checks.json#scale_vs_pc)"
+    if pc and actor != pc and target == pc and scale == "auto_success":
+        return "advantage", "contra o PC o dado roda: 2+ acima vira vantagem (rules/checks.json#scale_vs_pc)"
+    return scale, ""
+
+
+def opening_unknown(c: Campaign, turn: str | None, target: str | None, trick: str | None) -> str:
+    """A abertura (rules/checks.json#opening): o alvo não sabe do truque, e por isso defende só com o atributo. Conhecido = o
+    conhecimento dele cita o truque, ou uma rolagem anterior já o usou contra ele (uma vez por truque e por alvo). Devolve a nota.
+    shortcut: o truque se acha pelo texto no belief; descrito com outra palavra, escapa; troque por id de técnica se morder."""
+    import json
+
+    if not (trick or "").strip() or not target:
+        raise EngineError("BAD_ARGS", "--abertura <o truque, como o jogador o fez> contra um alvo com ficha (--dc vs:<id>, passive:<id>:<ATR>, "
+                                      "--disputa … --vs <id>; rules/checks.json#opening)")
+    key = R.fold(trick)
+    for it in c.load(f"knowledge/{target}.json", {}).get("items") or []:
+        if key in R.fold(str(it.get("belief") or "")):
+            raise EngineError("OPENING_KNOWN", f"{target} já sabe de «{trick}» ({it.get('id')}: {str(it.get('belief'))[:80]}): sem "
+                                               f"abertura, a disputa é cheia, com o domínio dele (rules/checks.json#opening)")
+    for f in sorted((c.root / "turns").glob("T*.json")):
+        t = json.loads(f.read_text(encoding="utf-8"))
+        if t.get("turn") != turn and not t.get("applied"):
+            continue
+        for r in t.get("rolls") or []:
+            if isinstance(r, dict) and r.get("opening") and R.fold(str(r["opening"])) == key \
+                    and target in (r.get("resisted_by"), r.get("vs"), r.get("target")):
+                raise EngineError("OPENING_USED", f"«{trick}» já foi abertura contra {target} ({t.get('turn')}): uma vez por truque e "
+                                                  f"por alvo; depois ele sabe, e a disputa é cheia (rules/checks.json#opening)")
+    return (f"abertura: {target} não sabe de «{trick}»: defende sem o domínio e sem a dispensa, uma vez por truque e por alvo "
+            f"(rules/checks.json#opening)")
+
+
+def opening_ac_cut(c: Campaign, tgt: dict) -> tuple[int, str]:
+    """Na abertura a CA perde o que é treino de defesa: o domínio que defende (attributes.json#derived.ac.rank_bonus_of; o
+    taijutsu no Naruto) e a escola; ficam o atributo, a armadura e os traços."""
+    u = c.universe
+    art = u.rules("attributes")["derived"]["ac"].get("rank_bonus_of")
+    rk = actor_rank(tgt, art, u) if art else None
+    cut = R.attack_bonus(u, rk) if rk else 0
+    cut = (0 if cut == "narrative" else int(cut)) + max(0, int(_school(u, tgt)[1].get("ac", 0) or 0))
+    return cut, f"CA −{cut} (o domínio{' ' + art if art else ''} e a escola)"
+
+
+def _favor_only(scale: str) -> str:
+    """Na abertura a escala de quem defende não pesa: fica só o que favorece quem age."""
+    return scale if scale in ("auto_success", "advantage") else "normal"
 
 
 def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_rank: str | None = None,
@@ -134,6 +190,8 @@ def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_r
     if potency and rank and c.universe.rank_index(potency) > c.universe.rank_index(rank) and scale not in ("advantage", "auto_success"):
         steps = ["auto_failure", "disadvantage", "normal", "advantage"]
         scale, climb = steps[steps.index(scale) + 1], f"; potência {potency} sobe um degrau, no máximo até vantagem"
+    scale, vs_pc = pc_always_rolls(c, actor, vs, scale)
+    climb += f"; {vs_pc}" if vs_pc else ""
     boss = boss or is_boss(target)
     said = SCALE_PT[scale] if scale != "auto_success" else BOSS_ROUNDS if boss else f"{SCALE_PT[scale]}; {BOSS_HINT}"
     line = (f"⚖️ escala: {actor} ({rank_of} {rank or '—'}, rank da ficha{climb}) vs {vs or 'oponente'} ({trank or '—'}{'' if raw or not trank else ', sem arte na ficha: o piso'}) → "
@@ -226,7 +284,8 @@ def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, st
                                 f"ac:<id> · passive:<id>:ATR[:arte] · death · rule:<arquivo>#<caminho> · 15)")
 
 
-def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None, resist: str | None = None) -> tuple[int, str, int | None]:
+def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None, resist: str | None = None,
+           drop_rank: bool = False) -> tuple[int, str, int | None]:
     """Forma pessoa (rules/checks.json#forms): a passiva de quem resiste. Categoria = linha de social_dc no meio da faixa (a
     tabela de mortais do SM §35); ficha = 10 + mod do atributo da perícia de resistência + rank da arte que ela admite (no
     social, o treino do ofício no lugar do rank: forms.social_vs_sheet); grupo = a maior. Com resists_choice, cada um resiste
@@ -280,7 +339,7 @@ def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None, resist:
                 floor = None
                 ranks = [r for a, r in arts.items() if R.skill_admits_art(rentry, a)]
                 rk = max(ranks, key=u.rank_index) if ranks else None
-                rb = R.attack_bonus(u, rk) if rk else 0
+                rb = R.attack_bonus(u, rk) if rk and not drop_rank else 0  # na abertura o alvo defende sem o domínio
                 rb, kind = (0 if rb == "narrative" else int(rb)), "rank"
             v = 10 + R.modifier(u, val) + rb
             band = R.band_index(u, val)
@@ -306,8 +365,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
               turn: str | None = None, rng: Callable[[int], int] | None = None, use_pool: bool = False,
               skill: str | None = None, domain: str | None = None, tecnica: str | None = None, apara: bool = False,
               tecnica_alvo: str | None = None, why: str | None = None, listener: str | None = None,
-              declared: str | None = None, resist: str | None = None) -> dict:
-    """``skill``: perícia de rules/checks.json#skills (dá o atributo e diz que arte soma rank). ``domain``: domínio do
+              declared: str | None = None, resist: str | None = None, opening: str | None = None) -> dict:
+    """``opening`` (--abertura): o truque que o alvo não sabe (rules/checks.json#opening). ``skill``: perícia de rules/checks.json#skills (dá o atributo e diz que arte soma rank). ``domain``: domínio do
     antecedente do PC que cobre a perícia (config.background.domain_skills) → vantagem (SM 5-A item 7). ``apara``: o alvo de
     --dc ac:<id> apara o feitiço com Quebra de Feitiço (rules/combat.json#defense.spells). ``listener``: o contexto de quem ouve a
     mentira (skills.*.listener); ``declared``: o trecho da fala em que o jogador lê a pessoa (skills.*.pc_declares);
@@ -329,6 +388,15 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         if rank_of and rank_of != "none" and not R.skill_admits_art(entry, rank_of):
             raise EngineError("SKILL_ART", f"{rank_of} não soma rank em {entry['name']} (arts: {entry.get('arts') or 'nenhuma'}; rules/checks.json#skills)")
         skill_note = f"{entry['name']} → {attr} (rules/checks.json#skills)"
+        if not rank_of and entry.get("arts") and not entry.get("social"):  # o domínio de quem age entra como o de quem resiste
+            own = {a: actor_rank(ch, a, u) for a in [*((ch.get("abilities") or {}).get("disciplines") or {}), "espada"]
+                   if R.skill_admits_art(entry, a)}  # (_vs_dc); autor, 2026-12-29, leva 366: 'os dois, em todo mundo'
+            own = {a: r for a, r in own.items() if r}
+            rank_of = max(own, key=lambda a: u.rank_index(own[a])) if own else None
+        contest = entry.get("contest")
+        if contest and str(dc_spec).startswith("vs:") and "," not in str(dc_spec):  # a disputa da lista fechada (NSM §57-1 ③)
+            return run_contest(c, actor, contest, str(dc_spec)[3:], attr=attr, rank_of=rank_of, mode=mode, purpose=purpose,
+                               turn=turn, rng=rng, opening=opening)
     if not attr:
         raise EngineError("BAD_ARGS", "informe --attr ou --skill")
     domain_note = None
@@ -402,10 +470,15 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         mode = _with_adv(mode) if effect == "advantage" else _with_dis(mode) if effect == "disadvantage" else mode
         listen_note = f"ouvinte: {listener} → {MODE_RULE.get(effect, effect)} (rules/checks.json#skills.{skill}.listener)"
     task_band = None
+    target_id = spec[1] if spec[0] in ("vs", "passive", "ac") and len(spec) > 1 and "," not in spec[1] else vs
+    opening_note = opening_unknown(c, turn, target_id, opening) if opening is not None else None
     if spec[0] == "vs":
-        (dc, dc_note, task_band), manual_dc = _vs_dc(c, str(dc_spec), entry, turn, resist), False
+        (dc, dc_note, task_band), manual_dc = _vs_dc(c, str(dc_spec), entry, turn, resist, drop_rank=bool(opening)), False
     else:
         dc, dc_note, manual_dc = resolve_dc(c, dc_spec, turn)
+    if opening and spec[0] == "ac" and (de := _who(c, target_id, turn)) is not None:
+        cut, cut_note = opening_ac_cut(c, de)
+        dc, dc_note = dc - cut, f"{dc_note} · abertura: {cut_note}"
     if spec[0] in ("threat", "mundo"):
         dc_note += " · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)"
         top = int(u.rules("checks")["forms"].get("mundo_why_from_band", 99))
@@ -473,6 +546,13 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
             prov.append(f"faixa: {attr} {value} ({names[R.band_index(u, value)]}) vs tarefa '{names[tb]}' → {gap} faixas acima: "
                         f"feito casual, sem dado (SM §6; rules/attributes.json#task_bands)")
 
+    if opening:
+        scale = _favor_only(scale)
+        prov.append(opening_note)
+    gap_hit = scale == "auto_failure" and spec[0] == "ac"  # o golpe de 3+ abaixo: rola, e o acerto não fere (combat.py)
+    scale, vs_pc = pc_always_rolls(c, actor, target_id, scale)
+    if vs_pc:
+        prov.append(vs_pc)
     if is_pc and (spec[0] == "social" or (spec[0] == "vs" and entry.get("social"))):
         ids = [w for w in spec[-1].split(",") if spec[0] == "vs" and c.character(w.strip())]  # quem tem ficha resiste de fato
         _guard_social_check(c, turn, skill, attr, vs or (ids[0] if ids else None), rolls=scale != "auto_success",
@@ -484,6 +564,10 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
               "form": FORMS.get(spec[0], "mao"), "derived": not manual_dc and not (spec[0] == "social" and len(spec) > 2)}
     if skill:
         record["skill"] = skill
+    if gap_hit and vs_pc:
+        record["gap"] = True
+    if opening:
+        record["opening"], record["target"] = opening.strip(), target_id
     if spec[0] == "vs":
         record["resisted_by"] = spec[1]  # uma rolagem por ação: o check confere o par no turno (CHECK_REPEAT)
     if vs:
@@ -614,8 +698,11 @@ def _contest_rank(u, ch: dict, kind: str | None, rank_of: str | None) -> tuple[s
 
 def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None = None, vs_attr: str | None = None,
                 rank_of: str | None = None, vs_rank_of: str | None = None, mode: str = "normal", purpose: str = "",
-                turn: str | None = None, rng: Callable[[int], int] | None = None, seed: str | None = None) -> dict:
-    """Forma disputa (rules/checks.json#forms, #contests): os dois fazem a mesma coisa, d20 contra d20, só nos casos da lista
+                turn: str | None = None, rng: Callable[[int], int] | None = None, seed: str | None = None,
+                opening: str | None = None) -> dict:
+    """``sides`` no caso (NSM §57: esconder o chakra × sentir, aplicar × resistir o genjutsu): cada lado com o próprio atributo e a
+    própria arte. ``opening`` (--abertura): quem resiste não sabe do truque e não soma a arte (rules/checks.json#opening).
+    Forma disputa (rules/checks.json#forms, #contests): os dois fazem a mesma coisa, d20 contra d20, só nos casos da lista
     (os do SM e os de mesa com fonte). Quem age precisa superar o total do outro (CD = total dele + 1); o empate segue o 'tie'
     do caso. A escala vem antes: rank da arte, ou a faixa do atributo no caso sem arte. Com ``seed`` (o id do agendado de
     disputa), o dado sai fixo pela semente e não vai ao log: refazer o apply não rerrola, e quem audita refaz pela semente."""
@@ -629,9 +716,13 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
     if not isinstance(spec, dict):
         raise EngineError("CONTEST_UNKNOWN", f"disputa fora da lista: {case} "
                                              f"({', '.join(k for k, v in table.items() if isinstance(v, dict))}; rules/checks.json#contests)")
-    allowed = [u.attribute(a) for a in spec["attributes"]]
+    per_side = spec.get("sides") or {}
+    opening_note = opening_unknown(c, turn, vs, opening) if opening is not None else None
     sides = []
-    for who, a, r_of in ((actor, attr, rank_of), (vs, vs_attr, vs_rank_of)):
+    for who, a, r_of, role in ((actor, attr, rank_of, "actor"), (vs, vs_attr, vs_rank_of, "resister")):
+        side = per_side.get(role) or {}
+        allowed = [u.attribute(x) for x in side.get("attributes") or spec["attributes"]]
+        r_of = r_of or side.get("art")
         ch = _who(c, who, turn)
         if ch is None:
             raise EngineError("REF", f"inexistente: {who} (dois sem ficha e sem o PC agir: rules/checks.json#contests.extras)")
@@ -639,7 +730,9 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
             raise EngineError("CONTEST_ATTRIBUTE", f"'{case}' usa {'/'.join(allowed)}, não {u.attribute(a)} (rules/checks.json#contests)")
         a = u.attribute(a) if a else max(allowed, key=lambda x: R.effective_attribute(u, ch, x)[0])
         value = R.effective_attribute(u, ch, a)[0]
-        art, rank = _contest_rank(u, ch, spec.get("rank"), r_of)
+        art, rank = _contest_rank(u, ch, "disciplina" if side.get("art") else spec.get("rank"), r_of)
+        if role == "resister" and opening:  # na abertura o alvo resiste só com o atributo
+            art, rank = None, None
         rb = R.attack_bonus(u, rank) if rank else 0
         school, smech = _school(u, ch)
         cb = int((smech.get("contest_bonus") or {}).get(case, 0))  # Deus-Norte: +fintas/desarmes (SM §19)
@@ -652,15 +745,22 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
                       + (f" · ofício {cat} {tb:+d}" if tb else "")})
     me, other = sides
     scale = R.scale_resolution(u, me["rank"], other["rank"]) if me["rank"] and other["rank"] else "normal"
-    if spec.get("rank") is None:  # caso sem arte: a faixa do atributo é a escala (rules/attributes.json#task_bands)
+    if spec.get("rank") is None and not per_side:  # caso sem arte: a faixa do atributo é a escala (rules/attributes.json#task_bands)
         gap = R.band_index(u, me["value"]) - R.band_index(u, other["value"])
         far = int(u.rules("attributes")["task_bands"].get("casual_if_gap_at_least", 2))
         scale = "auto_success" if gap >= far else "disadvantage" if gap <= -far else "normal"
     prov = [f"disputa '{case}' ({spec.get('source')})", me["note"], other["note"]]
+    if opening:
+        scale = _favor_only(scale)
+        prov.append(opening_note)
+    scale, vs_pc = pc_always_rolls(c, actor, vs, scale)
+    if vs_pc:
+        prov.append(vs_pc)
     if scale != "normal":
         prov.append(f"escala: {me['attr']} {me['value']} vs {other['value']} em faixas → {scale} (rules/attributes.json#task_bands)"
-                    if spec.get("rank") is None else f"escala: {me['rank']} vs {other['rank']} → {scale} (rules/ranks.json#scale_resolution)")
-    base = {"purpose": purpose or f"disputa {case}", "form": "disputa", "derived": True, "contest": case}
+                    if spec.get("rank") is None and not per_side else f"escala: {me['rank']} vs {other['rank']} → {scale} (rules/ranks.json#scale_resolution)")
+    base = {"purpose": purpose or f"disputa {case}", "form": "disputa", "derived": True, "contest": case,
+            **({"opening": opening.strip()} if opening else {})}
     if scale == "auto_success":
         record = dict(base, actor=actor, attribute=me["attr"], vs=vs, dc=None, dc_basis=f"disputa '{case}': 2+ ranks acima, sem dado",
                       formula=None, dice=[], kept=None, modifier=me["mod"], total=None, margin=None, degree="auto_success", source="scale")

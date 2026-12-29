@@ -309,12 +309,13 @@ def explained_at(code: str, uid: str | None = None, limit: int = 4) -> list[tupl
     return out[:limit]
 
 
-def see_for(error: dict) -> str:
-    """📚 de uma recusa: o doc que explica o código, se a mensagem ainda não aponta uma regra."""
+def see_for(error: dict, uid: str | None = None) -> str:
+    """📚 de uma recusa: o doc que explica o código, se a mensagem ainda não aponta uma regra; com a mesa, só o universo
+    dela e a base (uma recusa no Naruto não aponta a regra do Solo Leveling)."""
     msg = error.get("message") or ""
     if not error.get("code") or re.search(r"\.json#|\.md\b", msg):  # "SM §34" é fonte, não caminho
         return ""
-    hits = explained_at(error["code"], limit=1)
+    hits = explained_at(error["code"], uid, limit=1)
     return hits[0][0] if hits else ""
 
 

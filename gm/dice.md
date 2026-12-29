@@ -60,14 +60,16 @@ outro lado?** (`rules/checks.json#forms`).
   sai "⚠️ À MÃO" e é recusado em perícia de pessoa.
 - **Escala:** `--vs <id>` contra quem tem ficha; `--vs-rank <rank>` sem ficha
   (rastro, fechadura, tarefa); com `--rank-of`, `mundo:<rank>` já a aplica.
-  2+ ranks acima → sucesso automático, sem dado; 1 acima → vantagem; abaixo
-  → desvantagem. Para só saber a escala, sem tentativa: `engine scale` (não rola).
+  2+ acima → sem dado; 1 acima → vantagem; abaixo → desvantagem. Contra o
+  PC sempre rola (`#scale_vs_pc`). Só ver: `engine scale`.
+- **`--abertura "<truque>"`:** quem não sabe defende sem o domínio,
+  uma vez (`#opening`).
 - **Vantagem:** `--adv`/`--dis` de situação (terreno, guia de monstros);
   técnica com Estilo por `--tecnica <nome>` (no `check` e no `attack`), só
   quando a condição vale na ficção. Vantagens não somam; com desvantagem,
   anulam. `--bonus N` para modificador situacional (sai marcado).
 - **Régua 📏:** o check imprime a faixa do atributo efetivo; o `turn new` e o
-  `recap`, a régua inteira do PC. É o piso da prosa.
+  `recap`, a régua inteira do PC: o piso do Mestre; o teto do jogador vale (TM-20).
 
 **Mostre ao jogador as duas linhas:**
 ```
@@ -103,9 +105,8 @@ narração (`CASUAL_FEAT_MISSING`, `CASUAL_FEAT_UNNARRATED`; SM §6). CD à mão
 
 - Não há resistência real nem custo relevante: sucesso limpo.
 - Escala (2+ ranks acima, pela **arte que age** contra o rank da tarefa;
-  ou 2+ faixas: feito casual). Quest de guilda vale `guild_rank_to_rank` (C = Avançado, então
-  Santo fica só +1: rola com vantagem) e grava a arte em `resolved_by`
-  (`QUEST_SCALE`).
+  ou 2+ faixas: feito casual). Quest de guilda: `guild_rank_to_rank`, a arte em
+  `resolved_by` (`QUEST_SCALE`).
 - "A cena é importante" não é motivo para rolar nem para subir a CD.
 - **Teste social do PC** (CD `social:`) só se o jogador escolheu a etiqueta
   no menu ou se alguém resiste de fato (`--vs`); fora disso o `check`

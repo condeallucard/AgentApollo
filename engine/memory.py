@@ -586,7 +586,7 @@ def recap_text(data: dict) -> str:
         f"   {sc.get('situation') or ''}",
     ]
     if data.get("pc_ruler"):
-        lines.append("📏 Régua do PC (piso da prosa; narrar no piso, nunca abaixo — SM §6, §35):")
+        lines.append("📏 Régua do PC (piso da prosa; narrar no piso, nunca abaixo — SM §6, §35; o teto que o jogador declara vale, TM-20):")
         lines += [f"   {r}" for r in data["pc_ruler"]]
     if data.get("patron_ruler"):
         lines.append(f"🌌 Régua do {data['patron_ruler']}")

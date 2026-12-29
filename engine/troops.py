@@ -367,10 +367,12 @@ def attack(c: Campaign, attacker: str, att: dict, target: str, tgt: dict, *, tur
     dmg = att["monster"].get("damage", table["damage"])
     ac = int(tgt["stats"]["ac"])
     trank = floor_rank(c, tgt, target_rank(c, tgt, "espada", None))
-    scale = R.attack_scale(u, rank, trank)
+    from .checks import pc_always_rolls
+
+    scale, vs_pc = pc_always_rolls(c, attacker, target, R.attack_scale(u, rank, trank))
     prov = [f"tropa {att['monster']['guild_rank']}: {n} de {now} cabeças (sobram {free - n} na rodada), ataque {hit_mod:+d}, dano {dmg} "
             f"por acerto (rules/combat.json#monster_by_rank)", f"cabem {cap} em volta de um alvo {porte} (rules/combat.json#troops.frontage)",
-            f"CA {ac} de {target} (ficha) · escala: {rank} vs {trank or '—'} → {scale}"]
+            f"CA {ac} de {target} (ficha) · escala: {rank} vs {trank or '—'} → {scale}" + (f" ({vs_pc})" if vs_pc else "")]
     head = f"🪖 {attacker} ({n}) → {target}: "
     if scale == "auto_failure":
         return {"line": head + f"não chegam, sem dado ({SCALE_PT[scale]})\n⚙️ " + " · ".join(prov), "degree": "auto_failure",

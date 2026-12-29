@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 365 feita (PC_SPEECH_INDIRECT falso, achado do DEV shaka T000022): o nome depois da vírgula seguido de minúscula é sujeito ou lista, não vocativo. Os turnos T000019–T000023 do Shaka foram trazidos ao main do DEV e a branch confident-clarke apagada. Próximo: os achados que a mesa do DEV trouxer.
-- **Escrito em:** 2026-12-29 15:35 UTC
+- **Próximo passo:** Leva 366 fechada no RPG e no DEV (o mais fraco vence pelo plano: scale_vs_pc, opening, disputas d20×d20, domínio de quem age, TM-20 na régua, travel na vila, 📚 do universo). Próximo: achado novo que o Mestre trouxer no AgentApollo-Dev; todo achado é erro do sistema (dev/demiurgus/README.md).
+- **Escrito em:** 2026-12-29 17:23 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

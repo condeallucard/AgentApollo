@@ -37,6 +37,21 @@ Mundo novo = subpasta nova, com o cursor e a triagem dela.
   abrir, financiar...), implementa o que falta com a recomendação (marcada
   provisional quando sem fonte) e só pergunta ao autor o que muda a física do
   mundo. Sistema raso que o autor acha jogando é falha do Demiurgus.
+- **Todo achado é erro do sistema, nunca do caso** (autor, 29/12: 'Todo achado é erro sistemático do RPG… tudo é um
+  grande sistema. Para não ficar com esse vício de resolver o específico do achado, porque isso gera outro achado').
+  O mundo é uma simulação interligada: a economia tem o daimyō, o ryō e o Hokage; a escala tem o PC, o NPC, a disputa,
+  o golpe e a tropa. O achado é só o sintoma de onde o jogador encostou. Antes de propor:
+  1. **Ache a regra que falhou**, não a cena: que peça do engine, dos dados ou da condução permitiu o erro, e onde
+     mais ela decide (grep de quem chama; os outros universos; os outros comandos que fazem a mesma conta).
+  2. **Siga as ramificações**: o que a mudança mexe em volta (quem paga, quem sabe, quem rola, quem resiste, o
+     relógio, a facção, a lei) e se cada ponta continua fechando. Mudança que deixa uma ponta solta é o próximo achado.
+  3. **Volte ao projeto do autor primeiro** (camada 1: `universes/<id>/source/`, o Sistema Mestre): a regra que o
+     achado pede muitas vezes já está lá e se perdeu na transposição (leva 366: a dispensa nunca contra o PC, a
+     disputa d20×d20, a abertura, o PC que faz menos que o dado — tudo no NSM, nada no engine).
+  4. **Prove com o caso canônico no engine**, numa cópia (leva 366: o Kabuto contra o Kakashi pelas fichas do cânone),
+     e meça nas mesas antes e depois.
+  5. **Dê a medida ao autor** em pop-up só do que muda a física; o resto vira leva.
+  O caso que trouxe o achado é o teste de aceitação, não o escopo.
 - **Aplica como o Dev**: o mesmo fluxo (`dev/fluxo-da-leva.md`), worktree, teste
   que reprova e passa, nos dois repositórios. O que muda regra, número ou física
   de um mundo se mostra antes, com a proposta, e espera o OK.

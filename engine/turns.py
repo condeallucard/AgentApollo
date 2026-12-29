@@ -982,10 +982,20 @@ def _travel(c: Campaign, turn: dict, a) -> tuple:
     if missing:
         raise EngineError("BAD_PIECE", f"travel --party: sem ficha: {', '.join(missing)}")
     route = _route(c, origin, a.to)
-    if a.days is None and route is None:
+    # dentro do mesmo povoado (a primeira cidade ou vila acima das duas pontas é a mesma) a ida é a pé, em horas: sem rota nem
+    # dias (playtest da leva 366: do campo de treino ao Ichiraku); duas vilas do mesmo país seguem pedindo --days
+    from .world import CITY_KINDS
+
+    def burg(lid):
+        return next((x for x in c.location_chain(lid) if (c.location(x) or {}).get("kind") in CITY_KINDS | {"aldeia"}), None)
+
+    town = a.days is None and route is None and burg(origin) is not None and burg(origin) == burg(a.to)
+    if town and not a.hours:
+        raise EngineError("BAD_PIECE", f"travel: {origin} e {a.to} são do mesmo lugar; diga quanto leva a pé: --hours H (0.25 = 15 min)")
+    if a.days is None and route is None and not town:
         raise EngineError("BAD_PIECE", f"travel: sem rota gravada de {origin} a {a.to}; --days N no ritmo do mundo (a distância "
-                                       f"fica gravada para a próxima vez)")
-    days = float(a.days if a.days is not None else route["days"])
+                                       f"fica gravada para a próxima vez); dentro do mesmo povoado, --hours H")
+    days = 0.0 if town else float(a.days if a.days is not None else route["days"])
     # quem anda com coluna, caravana ou exército vai no passo dela (T000123: a coluna do visconde, 4 dias com travel 'reduzido')
     dial = 1.0 if a.world_pace else (c.universe.rules("travel").get("pc_travel_dial") or {}).get(
         (c.meta.get("config") or {}).get("travel") or "canonico", 1.0)
@@ -1005,10 +1015,10 @@ def _travel(c: Campaign, turn: dict, a) -> tuple:
                                                      **({"reason": why} if why and x == pc else {})})
     home = next((x for x in (origin, a.to) if c.exists(f"world/locations/{x}.json")), None)
     leg = {"days": int(days) if days.is_integer() else days, **({"mode": a.mode} if a.mode else {})}
-    if route is None and home:  # shortcut: entre dois locais só do cânone a rota não se grava; o --days volta a ser pedido
+    if route is None and home and not town:  # shortcut: entre dois locais só do cânone a rota não se grava; o --days volta a ser pedido
         turn["state_changes"].append({"by": "world", "op": "set", "file": f"world/locations/{home}.json", "path": "routes",
                                       "value": list(c.location(home).get("routes") or []) + [{"to": a.to if home == origin else origin, **leg}]})
-    elif route is None and isinstance(made.get(f"world/locations/{a.to}.json"), dict):  # origem só do cânone: a rota vai no local novo
+    elif route is None and not town and isinstance(made.get(f"world/locations/{a.to}.json"), dict):  # origem só do cânone: a rota vai no local novo
         dest["routes"] = list(dest.get("routes") or []) + [{"to": origin, **leg}]
     tm = turn.setdefault("time", {})
     # --hours: a hora da chegada (saiu ao meio-dia, chega ao fim da tarde), fora do dial; o set time.advance_minutes trocaria os dias

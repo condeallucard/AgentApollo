@@ -3,6 +3,14 @@
   "note": "as palavras do Mestre numa cena → onde está a regra; só ponteiro",
   "situations": [
     {
+      "when": "truque, emboscada, surpresa, o alvo não sabe, abertura, plano contra quem é mais forte, distração, clone, terreno preparado, contra o PC, NPC muito acima do PC, PC muito abaixo",
+      "see": [
+        "rules/checks.json#opening",
+        "rules/checks.json#scale_vs_pc",
+        "rules/ranks.json#scale_resolution"
+      ]
+    },
+    {
       "when": "custo de jutsu, chakra, reserva, controle, quanto gasta",
       "see": [
         "rules/ranks.json#mana_cost",
