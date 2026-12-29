@@ -38,8 +38,7 @@ outro lado?** (`rules/checks.json#forms`).
 | **Disputa** | os dois fazem a mesma coisa, um contra o outro | `--disputa <caso> --vs <id>`, só os casos de `#contests` (aparar é `attack --apara`) |
 
 - **A tabela de ameaça mede monstro, não quem olha:** perícia de pessoa
-  (Furtividade, Intuição, Persuasão, Intimidação, Enganação) com `mundo:`
-  ou número é recusada (`DC_WRONG_FORM`).
+  com `mundo:` ou número recusa (`DC_WRONG_FORM`).
 - **A categoria do extra se grava** na primeira aparição (esboço ou nota da
   cena) e não muda depois.
 
@@ -58,8 +57,8 @@ outro lado?** (`rules/checks.json#forms`).
   `social:<categoria da tabela | divino>[:N]` · `ac:<id>` ·
   `passive:<id>:<ATR>` · `death` · `rule:<arquivo>#<caminho>`. Número solto
   sai "⚠️ À MÃO" e é recusado em perícia de pessoa.
-- **Escala:** `--vs <id>` contra quem tem ficha; `--vs-rank <rank>` sem ficha
-  (rastro, fechadura, tarefa); com `--rank-of`, `mundo:<rank>` já a aplica.
+- **Escala:** `--vs <id>` contra quem tem ficha; `--vs-rank <rank>` sem ficha;
+  com `--rank-of`, `mundo:<rank>` já a aplica.
   2+ acima → sem dado; 1 acima → vantagem; abaixo → desvantagem. Contra o
   PC sempre rola (`#scale_vs_pc`). Só ver: `engine scale`.
 - **`--abertura "<truque>"`:** quem não sabe defende sem o domínio,
@@ -96,7 +95,7 @@ efeito novo. Vale no `check` e no `attack` (no golpe, também no dano:
 **com sobra**, 3+ = **escala**, nunca limpo ou raspando. Atributo 2+ faixas
 acima da tarefa (`attributes.json#task_bands`) é **feito casual**, na
 mesma régua: 2 faixas = com sobra, 3+ = escala, no tamanho de quem age, pelas
-imagens ✨ de `stats.casual_feats` (da perícia testada), também no social
+imagens ✨ de `stats.casual_feats`, também no social
 sem pedido. Grave-o com `turn add feito r<n> "<o ato>"` e ponha a frase na
 narração (`CASUAL_FEAT_MISSING`, `CASUAL_FEAT_UNNARRATED`; SM §6). CD à mão com atributo 18+:
 `DC_HAND_CASUAL`.
