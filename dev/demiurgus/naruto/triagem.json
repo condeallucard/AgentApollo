@@ -4220,6 +4220,16 @@
       "ideia_do_autor": "hipótese, não decisão (2026-12-30): 'Para um Rpg funcionar bem tem que ter um equivalente a Sabedoria nos atributos ... Chakra vira algo tipo Mana do Mushoku Tensei'; no pop-up inclinou para 'A VONT vira a Sabedoria' e 'Podemos manter [o CHAKRA] como apenas recurso'. Em seguida: 'Coloque para o Demiurgus fazer um levantamento para ver se isso sequer faz sentido' e 'parece que ele já pode implementar. E não.'",
       "levantar": "ver se a hipótese sequer faz sentido: (1) o D&D: a Sabedoria num atributo só (Percepção, Intuição, os salvamentos, o atributo de conjuração do clérigo e do druida) e o que perde quem a divide; (2) a NSM: o que a §9-4 (Percepção = INT), a §32-2 (VONT) e o bloco dos seis atributos (TESTES.md v3.0, CHAKRA como potência; DERIVACOES K-2 a K-5, K-11) dizem e por quê; (3) o cânone (Narutopedia): energia espiritual × física, quem é perceptivo, quem lê gente, se 'chakra' é recurso ou capacidade; (4) o engine: tudo que lê o atributo CHAKRA (rules/*.json, engine/, as fichas das mesas) e o custo de tirá-lo; (5) os outros universos (o MT com a mana recurso e o CON Controle; o SL com a PER como Sabedoria)",
       "saida": "só o levantamento, com tabelas, e uma recomendação fundamentada, que pode ser 'não faz sentido, fica como está'; mostrado ao autor. Nenhum arquivo de regra, engine ou ficha muda nesta pendência. Implementar só se, depois do levantamento, o autor pedir a implementação com todas as letras (dev/demiurgus/README.md, 'Curadoria antes de implementar'; dev/trava_regras.json)"
+    },
+    {
+      "id": "P-15",
+      "titulo": "o Modo Sábio inteiro (NSM §25) e o estado passageiro que não regrava a ficha",
+      "pedido": "o autor, 2026-12-30: 'No fim, não quero além de P-13 da viagem/grade como pendência. Toda e qualquer pendência vamos resolver antes de eu voltar a jogar na mesa quero tudo redondo e correto'",
+      "hoje": "leva 370: +4 só em FOR e AGI (a §25 diz 'todos os físicos', e com a P-14 o VIT é físico); o '+1 rank efetivo nos jutsu' ficou com o Mestre; entrar no modo recusa o turno com AC_DERIVED (sonda no Kakashi da shaka: CA 34 < 38) e pede feitos casuais do efetivo de passagem",
+      "proposta": "levantamento 9030350:dev/demiurgus/naruto/levantamento_modo_sabio_estado.md; a mudança inteira, com o teste que reprova no código antigo, em dev/demiurgus/naruto/leva372.patch (git apply): VIT +4 e mechanics.rank_bonus 1 no modo_sabio; effective_attribute(states=False) mede a ficha (CA, PV, feitos casuais) e R.state_ac soma o estado na CA na hora do golpe",
+      "estado": "PRONTA, esperando o OK do autor (toca rules/combat.json, engine/rules.py, checks.py e combat.py, que a trava de regras cobre; a frase geral do pedido não é o OK desta regra)",
+      "contorno_ate_la": "o Mestre que põe alguém no Modo Sábio grava no mesmo turno o que a recusa diz (stats.ac) e tira ao sair; o +1 rank ele aplica, como na leva 370",
+      "ligado_a": "leva 370, P-14"
     }
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",

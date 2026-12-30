@@ -1,0 +1,212 @@
+diff --git a/engine/checks.py b/engine/checks.py
+index e2870d4..5081080 100644
+--- a/engine/checks.py
++++ b/engine/checks.py
+@@ -284,7 +284,8 @@ def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, st
+         if target is None:
+             raise EngineError("REF", f"alvo inexistente: {parts[1]}")
+         value = int(target["stats"]["ac"])
+-        return value, f"CD {value} = CA de {parts[1]} (ficha)", False
++        delta, note = R.state_ac(u, target)
++        return value + delta, f"CD {value + delta} = CA de {parts[1]} (ficha)" + (f"; {note}" if note else ""), False
+     if head == "passive":
+         target = _who(c, parts[1], turn)
+         if target is None:
+diff --git a/engine/combat.py b/engine/combat.py
+index f4f4c8f..beeab4f 100644
+--- a/engine/combat.py
++++ b/engine/combat.py
+@@ -549,6 +549,9 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None =
+     ac = int(tgt["stats"]["ac"])
+     monster = att.get("monster")
+     prov: list[str] = []
++    delta, note = R.state_ac(u, tgt)  # o estado passageiro (o Modo Sábio) na CA gravada
++    ac += delta
++    prov += [note] if note else []
+     prov += [mask_note(x) for x in (att, tgt) if x.get("_mask")]  # rules/checks.json#mask
+     tmech: dict = {}
+     if apara and esquiva:
+diff --git a/engine/magic.py b/engine/magic.py
+index 7948b5c..f929de4 100644
+--- a/engine/magic.py
++++ b/engine/magic.py
+@@ -343,6 +343,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
+         extra_ranks += 1
+     potency *= float(stage.get("effect_multiplier", 1))
+     extra_ranks += int(stage.get("rank_bonus", 0))
++    state = [(n, int(m.get("rank_bonus") or 0)) for n, m in R.powers(u, ch) if type(m.get("rank_bonus")) is int and m["rank_bonus"] > 0]
++    extra_ranks += sum(n for _, n in state)  # o estado que sobe o jutsu (o Modo Sábio, NSM §25: rules/combat.json#conditions.modo_sabio)
+     order = u.ranks
+     eff_index = min(len(order) - 1, order.index(spell_rank) + extra_ranks)
+     capped = mr.get("effect_ceiling") is not None and eff_index == len(order) - 1 and order.index(disc_rank) < eff_index
+@@ -433,7 +435,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
+             (f" × controle {level} {control['multipliers'][level]:g} → {raw_cost} (rules/magic.json#control)" if control else "") +
+             (f" × {nature_note}" if nature_note else "") +
+             (" → 0: chamar o invocado não custa (rules/magic.json#summon_contract.free)" if summon_free else ""),
+-            f"efeito: sobrecarga efetiva ×{effective_oc} → rank efetivo {effective_rank}, potência ×{round(potency, 2)} (rules/magic.json)" +
++            f"efeito: sobrecarga efetiva ×{effective_oc}" + "".join(f" + {n} rank {k}" for k, n in state)
++            + f" → rank efetivo {effective_rank}, potência ×{round(potency, 2)} (rules/magic.json)" +
+             (f"; escala pelo rank da ficha ({disc_rank}), o efetivo só no choque de potência pura: scale --potencia {effective_rank} "
+              "(rules/ranks.json#scale_resolution.potency)" if effective_rank and effective_rank != disc_rank else "")]
+     if release is not None:
+diff --git a/engine/rules.py b/engine/rules.py
+index 801e6bb..af8d5f6 100644
+--- a/engine/rules.py
++++ b/engine/rules.py
+@@ -294,9 +294,11 @@ def energy_disciplines(u: Universe) -> set[str]:
+     return {d for v in (u.rules("magic").get("disciplines") or {}).values() if isinstance(v, list) for d in v}
+ 
+ 
+-def effective_attribute(u: Universe, ch: dict, attr: str) -> tuple[int, list[str]]:
++def effective_attribute(u: Universe, ch: dict, attr: str, states: bool = True) -> tuple[int, list[str]]:
+     """Valor efetivo = ficha + Touki (FOR/AGI/VIT) + traços com bônus de atributo; devolve também a procedência.
+-    ``attr`` é o atributo ou o papel do engine (Universe.attribute resolve o papel no universo, T-034)."""
++    ``attr`` é o atributo ou o papel do engine (Universe.attribute resolve o papel no universo, T-034).
++    ``states=False`` deixa de fora o estado passageiro (conditions com mechanics): é a ficha que a CA, o PV e os feitos
++    casuais gravados medem; o estado vale na hora do dado (state_ac)."""
+     attr = u.attribute(attr)
+     value = u.sheet_attribute(ch, attr)
+     notes = []
+@@ -306,7 +308,7 @@ def effective_attribute(u: Universe, ch: dict, attr: str) -> tuple[int, list[str
+         if bonus:
+             value += bonus
+             notes.append(f"+{bonus} Touki {touki}")
+-    for name, mech in powers(u, ch):
++    for name, mech in powers(u, ch, states):
+         bonus = int(mech.get(attr, 0) or 0)
+         if bonus:
+             value += bonus
+@@ -318,6 +320,16 @@ def effective_attribute(u: Universe, ch: dict, attr: str) -> tuple[int, list[str
+     return value, notes
+ 
+ 
++def state_ac(u: Universe, ch: dict) -> tuple[int, str | None]:
++    """O que o estado passageiro (o Modo Sábio, o manto) soma na CA gravada, na hora do golpe: a diferença do mod da AGI
++    com e sem o estado (stats.ac é a ficha sem ele; rules/attributes.json#derived.ac)."""
++    if len(powers(u, ch)) == len(powers(u, ch, states=False)):
++        return 0, None  # sem estado com número (e o monstro sem AGI na ficha nem chega à conta)
++    now, sheet = effective_attribute(u, ch, "AGI")[0], effective_attribute(u, ch, "AGI", states=False)[0]
++    delta = modifier(u, now) - modifier(u, sheet)
++    return delta, (f"estado: AGI {sheet} → {now}, CA {delta:+d} (rules/combat.json#conditions)" if delta else None)
++
++
+ MASK_ID = "mascara"
+ 
+ 
+@@ -359,7 +371,7 @@ def techniques(ch: dict) -> list[dict]:
+     return [t for t in (ch.get("abilities") or {}).get("techniques", []) or [] if isinstance(t, dict) and (not t.get("item") or t["item"] in worn)]
+ 
+ 
+-def powers(u: Universe, ch: dict) -> list[tuple[str, dict]]:
++def powers(u: Universe, ch: dict, states: bool = True) -> list[tuple[str, dict]]:
+     """(nome, mechanics) de tudo que dá número à ficha: traços, técnicas, o item equipado (inventory.equipped) e o título
+     ativo (titles[] com active: true; rules/system.json#equipment e #titles do SL)."""
+     ab = ch.get("abilities") or {}
+@@ -372,7 +384,7 @@ def powers(u: Universe, ch: dict) -> list[tuple[str, dict]]:
+     out += set_bonuses(u, ch)
+     cond_rules = u.optional_rules("combat").get("conditions") or {}
+     out += [(x.get("id"), x["mechanics"] if isinstance(x.get("mechanics"), dict) else cond_rules[x.get("id")]["mechanics"])
+-            for x in ch.get("conditions") or []  # o estado que dá número: o da ficha (o manto da Besta) ou o da regra (o Modo Sábio)
++            for x in (ch.get("conditions") or [] if states else [])  # o estado que dá número: o da ficha (o manto da Besta) ou o da regra (o Modo Sábio)
+             if isinstance(x, dict) and (isinstance(x.get("mechanics"), dict)
+                                         or isinstance((cond_rules.get(x.get("id")) or {}).get("mechanics"), dict))]
+     out += [(t.get("name"), t["mechanics"]) for t in ch.get("titles") or []
+diff --git a/engine/validate.py b/engine/validate.py
+index c62fbef..4176fe5 100644
+--- a/engine/validate.py
++++ b/engine/validate.py
+@@ -658,7 +658,7 @@ def hp_max(c: Campaign, ch: dict) -> tuple[int, int, int, int]:
+     """(fórmula, piso do rank, VIT efetiva, índice do maior rank) do PV máximo (SM §6; rules/attributes.json#derived.hp_max)."""
+     u = c.universe
+     stats, ab = ch["stats"], ch.get("abilities") or {}
+-    vit, _ = R.effective_attribute(u, ch, "VIT")
++    vit, _ = R.effective_attribute(u, ch, "VIT", states=False)  # o estado passageiro não regrava o PV
+     calc = u.rules("attributes")["derived"]["hp_max"].get("calc") or {}  # sem calc: a do SM (10 + 2×mod + 2×marcos)
+     reserve = (calc.get("reserve_bonus") or {}).get((stats.get("mana") or {}).get("category"), 0)
+     expected = (int(calc.get("base", 10)) + int(calc.get("per_vit_mod", 2)) * R.modifier(u, vit)
+@@ -672,7 +672,7 @@ def hp_max(c: Campaign, ch: dict) -> tuple[int, int, int, int]:
+ 
+ def ac_derived(u, ch: dict) -> tuple[int, str]:
+     """A CA pela conta de rules/attributes.json#derived.ac (o teto da ficha; com enforced, também o piso) e a conta por extenso."""
+-    agi, _ = R.effective_attribute(u, ch, "AGI")
++    agi, _ = R.effective_attribute(u, ch, "AGI", states=False)  # nem a CA (R.state_ac a soma no golpe)
+     school, smech = R.school_mechanics(u, ch)
+     school_ac = int(smech.get("ac", 0) or 0)
+     equipped = set((ch.get("inventory") or {}).get("equipped", {}).values())
+@@ -736,7 +736,7 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
+     if cf:  # sobre-humano narrado no piso da faixa: a ficha guarda as imagens que o check mostra (SM §6)
+         lo, hi = cf["images"]
+         for attr in [a for a in stats.get("attributes") or {} if a in u.attributes]:  # chave de fora já é SCHEMA
+-            value = R.effective_attribute(u, ch, attr)[0]
++            value = R.effective_attribute(u, ch, attr, states=False)[0]  # o feito casual é da ficha, não do modo
+             raw = (stats.get("casual_feats") or {}).get(attr) or []
+             keys = (cf.get("by_skill") or {}).get(attr)
+             high = R.band_index(u, value) >= int(cf["from_band"])
+diff --git a/tests/test_naruto.py b/tests/test_naruto.py
+index d1837f8..5fe49a3 100644
+--- a/tests/test_naruto.py
++++ b/tests/test_naruto.py
+@@ -1557,13 +1557,15 @@ class _StealthSheets(NarutoSheetCase):
+         self.put("npc_jonin", {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16},
+                  {"furtividade": "A", "sensoriamento": "A", "doton": "A"}, traits=[])
+ 
+-    def put(self, cid, attrs, discs, traits=(), conditions=()):
++    def put(self, cid, attrs, discs, traits=(), conditions=(), affinity=None):
+         sheet = {"id": cid, "kind": "npc", "status": "alive",
+                  "profile": {"name": f"Jōnin {cid}", "race": "race_humano", "sex": "m", "appearance": "x"},
+                  "stats": {"attributes": attrs, "hp": {"current": 400, "max": 400},
+                            "mana": {"current": 300, "max": 300, "category": "alta", "control": "bom"}, "ac": 30},
+                  "abilities": {"disciplines": discs, "sword": {"school": None, "rank": None}, "traits": list(traits), "techniques": []},
+                  "inventory": {"carried": [], "equipped": {}}, "location": None, "conditions": list(conditions), "injuries": []}
++        if affinity:
++            sheet["abilities"]["affinity"] = affinity
+         (self.c.root / "entities" / "characters" / f"{cid}.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+         self.c = Campaign.open("sonda")
+ 
+@@ -1673,6 +1675,27 @@ class NarutoSageKillingIntentGrappleTest(_StealthSheets):
+         from engine import rules as R
+         self.assertEqual(R.effective_attribute(self.c.universe, self.c.character("npc_jonin"), "AGI")[0], 22)  # +4 nos físicos
+ 
++    def test_sage_mode_is_passing_the_sheet_stays_and_the_jutsu_goes_up_a_rank(self):
++        """Leva 372 (NSM §25: '+4 em todos os atributos físicos', 'jutsu ganham +1 rank efetivo'): o VIT entra nos físicos
++        (P-14); o estado não regrava CA, PV nem feitos casuais (a validação mede a ficha sem ele) e a CA sobe na hora do golpe;
++        o cast soma o rank. No código antigo entrar no modo recusava com AC_DERIVED e o rank ficava com o Mestre."""
++        from engine import rules as R
++        from engine.validate import validate_campaign
++        attrs = {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}
++        self.put("npc_jonin", attrs, {"katon": "C", "senjutsu": "S"}, affinity=["katon"])
++        before = checks.run_check(Campaign.open("sonda"), "pc_shin", "FOR", "ac:npc_jonin", rng=lambda s: 10)["roll"]["dc"]
++        plain = magic.plan_cast(Campaign.open("sonda"), "npc_jonin", "katon", "C")["cast"]["effective_rank"]
++        errs = [e for e in validate_campaign(Campaign.open("sonda")).errors if "npc_jonin" in str(e)]
++        self.put("npc_jonin", attrs, {"katon": "C", "senjutsu": "S"}, conditions=[{"id": "modo_sabio"}], affinity=["katon"])
++        c = Campaign.open("sonda")
++        self.assertEqual([R.effective_attribute(c.universe, c.character("npc_jonin"), a)[0] for a in ("FOR", "AGI", "VIT")], [18, 22, 18])
++        self.assertEqual([e for e in validate_campaign(c).errors if "npc_jonin" in str(e)], errs)  # nada a regravar
++        after = checks.run_check(c, "pc_shin", "FOR", "ac:npc_jonin", rng=lambda s: 10)["roll"]["dc"]
++        self.assertEqual(after - before, R.modifier(c.universe, 22) - R.modifier(c.universe, 18))
++        cast = magic.plan_cast(c, "npc_jonin", "katon", "C")
++        self.assertEqual((plain, cast["cast"]["effective_rank"]), ("C", "B"))
++        self.assertIn("+ 1 rank modo_sabio", str(cast))  # a procedência diz de onde veio o rank
++
+     def test_sage_mode_senses_chakra_with_plus_six_even_with_the_eye_closed(self):
+         attrs = {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}
+         eye = [{"id": "sharingan", "kind": "sense", "sense": "sharingan", "name": "Sharingan", "passive": True}]
+diff --git a/universes/naruto/rules/combat.json b/universes/naruto/rules/combat.json
+index b8a4d5c..48805a0 100644
+--- a/universes/naruto/rules/combat.json
++++ b/universes/naruto/rules/combat.json
+@@ -193,10 +193,12 @@
+     },
+     "modo_sabio": {
+       "source": "decisão do autor de 2026-12-30 (pop-up da leva 370): 'Ativa; o preço varia' e '+6 nos dois canais, sem empilhar'; NSM §25 (source/rules/DISCIPLINAS.md: +4 nos físicos, +6 em Percepção); Narutopedia, Sage Mode ('the gatherer must remain absolutely still'; 'Users have at times been shown entering Sage Mode without this preparation'; Kabuto com as células do Jūgo: 'continuously collect the energy even while moving'; 'can sense attacks without the need to see them')",
+-      "effect": "o Modo Sábio aberto: +4 em FOR e AGI (o engine soma, rules/combat.json#conditions.modo_sabio.mechanics); o sentido do sábio (rules/checks.json#senses.list.modo_sabio): +6 em achar o corpo, sem os olhos, e +6 sentindo chakra, que ele sente o tempo todo; o +1 rank efetivo nos jutsu da §25 o Mestre aplica",
++      "effect": "o Modo Sábio aberto: +4 nos três físicos, FOR, AGI e VIT (o engine soma, rules/combat.json#conditions.modo_sabio.mechanics; a CA sobe no golpe pela AGI, R.state_ac, e a CA, o PV e os feitos casuais gravados seguem os da ficha, sem o estado); o sentido do sábio (rules/checks.json#senses.list.modo_sabio): +6 em achar o corpo, sem os olhos, e +6 sentindo chakra, que ele sente o tempo todo; +1 rank efetivo nos jutsu (mechanics.rank_bonus: o cast soma no rank efetivo, como o estágio da herança; a escala segue pelo rank da ficha). Leva 372: a §25 diz \"+4 em todos os atributos físicos\" e, com os seis atributos (P-14), o VIT é físico; o rank efetivo saiu do Mestre para o engine (o autor, 2026-12-30: \"Toda e qualquer pendência vamos resolver antes de eu voltar a jogar na mesa\")",
+       "mechanics": {
+         "FOR": 4,
+-        "AGI": 4
++        "AGI": 4,
++        "VIT": 4,
++        "rank_bonus": 1
+       },
+       "enter": "op append conditions {id: modo_sabio} quando entra; op remove quando a energia acumulada acaba. ENTRAR TEM PREÇO (NSM §25): parar e acumular (turnos imóvel), ou o clone que acumula longe e se desfaz. Quem absorve sem parar entra na hora, como ação: o traço com mechanics.sage_entry = 'instantanea' (Kabuto e Jūgo pelas células do clã, ou o traço de mesa que o diga). Ninguém do cânone fica no modo para sempre"
+     }
