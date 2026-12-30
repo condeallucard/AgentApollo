@@ -71,3 +71,37 @@ a qualquer um com a mesma VEL.
 - A grade (`ficha.py:ACOES`, `dev/DERIVACOES.md`): o eixo e o domínio de `esconder` e de `procurar` (P-13).
 - Se Percepção deve sair de INT (o atento contra o esperto) — mexe em toda passiva do Naruto (P-14).
 - Se os sentidos de clã (faro, Byakugan, Sharingan, insetos) entram como domínio de quem procura, e qual.
+
+## 5. Medição pela escada da §56 (o meio de cada degrau: D 5/+0, C 9/+1, B 13/+3, A 17/+5, S 21/+7)
+
+Chance de esconder; linha = quem esconde, coluna = quem procura.
+
+| hoje (esconde só ATR) | D | C | B | A | S |
+|---|---|---|---|---|---|
+| D | 55% | 30% | 5% | 5% | 5% |
+| C | 75% | 50% | 20% | 5% | 5% |
+| B | 95% | 70% | 40% | 10% | 5% |
+| A | 95% | 90% | 60% | 30% | 5% |
+| S | 95% | 95% | 80% | 50% | 20% |
+
+| simétrico (os dois com ATR + DOM) | D | C | B | A | S |
+|---|---|---|---|---|---|
+| D | 55% | 30% | 5% | 5% | 5% |
+| C | 80% | 55% | 25% | 5% | 5% |
+| B | 95% | 85% | 55% | 25% | 5% |
+| A | 95% | 95% | 85% | 55% | 25% |
+| S | 95% | 95% | 95% | 85% | 55% |
+
+| metade do INT na passiva | D | C | B | A | S |
+|---|---|---|---|---|---|
+| C | 90% | 75% | 55% | 35% | 15% |
+| A | 95% | 95% | 95% | 75% | 55% |
+
+| sem o 10 | D | C | B | A | S |
+|---|---|---|---|---|---|
+| C | 95% | 95% | 70% | 40% | 10% |
+| A | 95% | 95% | 95% | 80% | 50% |
+
+Leitura: hoje um S se esconde de outro S em 20%; em toda outra disputa do jogo, o empate de degrau dá 55%. Mexer no
+10 ou no INT só da passiva deixa a passiva diferente da busca ativa (d20 + INT inteiro) e torna o genin invisível
+para o jōnin; o simétrico é o único que deixa o empate em 55% e a distância de degrau com o peso de hoje.

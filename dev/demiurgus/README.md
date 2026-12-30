@@ -52,6 +52,9 @@ Mundo novo = subpasta nova, com o cursor e a triagem dela.
      e meça nas mesas antes e depois.
   5. **Dê a medida ao autor** em pop-up só do que muda a física; o resto vira leva.
   O caso que trouxe o achado é o teste de aceitação, não o escopo.
+  E isto é trava, não conselho (autor, 2026-12-30, depois do achado shaka T000026: 'você só foca em fechar o achado'):
+  mudar regra ou a conta da resolução sem o levantamento e o OK registrados em `dev/trava_regras.json` reprova a
+  suíte (`dev/fluxo-da-leva.md` §2-A).
 - **Aplica como o Dev**: o mesmo fluxo (`dev/fluxo-da-leva.md`), worktree, teste
   que reprova e passa, nos dois repositórios. O que muda regra, número ou física
   de um mundo se mostra antes, com a proposta, e espera o OK.

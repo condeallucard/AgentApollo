@@ -463,3 +463,57 @@ class BaseLayerTest(SandboxCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RuleGateTest(unittest.TestCase):
+    """A trava das regras (pedido do autor de 2026-12-30, dev/trava_regras.json): regra ou conta da resolução não muda
+    sem o levantamento dos perfis medidos e o OK do autor escritos no diff. O caso que trouxe o achado não basta."""
+
+    GATE = REPO / "dev" / "trava_regras.json"
+
+    def covered(self) -> list[str]:
+        gate = json.loads(self.GATE.read_text(encoding="utf-8"))
+        return sorted({str(p.relative_to(REPO)).replace(os.sep, "/") for pat in gate["cobertos"] for p in REPO.glob(pat)})
+
+    @staticmethod
+    def sha(rel: str) -> str:
+        import hashlib
+        return hashlib.sha256((REPO / rel).read_bytes()).hexdigest()
+
+    def levantamento_ok(self, ref: str) -> bool:
+        if ":" in ref:  # '<commit>:<caminho>' (dev/fluxo-da-leva.md §11: o relatório sai da árvore e fica no git)
+            out = subprocess.run(["git", "-C", str(REPO), "show", ref], capture_output=True, text=True)
+            text = out.stdout if out.returncode == 0 else ""
+        else:
+            path = REPO / ref
+            text = path.read_text(encoding="utf-8") if path.is_file() and ref.startswith("dev/") else ""
+        return any(line.lstrip().startswith("|") for line in text.splitlines())  # a tabela dos perfis medidos
+
+    def test_no_rule_changes_without_survey_and_author_ok(self):
+        gate = json.loads(self.GATE.read_text(encoding="utf-8"))
+        base = gate["linha_de_base"]["sha256"]
+        ok = {}
+        for a in gate["aprovados"]:
+            words, day = (a.get("ok_do_autor") or {}).get("palavras", ""), (a.get("ok_do_autor") or {}).get("data", "")
+            self.assertTrue(words.strip() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", day),
+                            f"aprovado de {a.get('arquivo')}: ok_do_autor pede data AAAA-MM-DD e as palavras do autor")
+            self.assertTrue(self.levantamento_ok(a.get("levantamento") or ""),
+                            f"aprovado de {a.get('arquivo')}: o levantamento '{a.get('levantamento')}' não existe em dev/ "
+                            f"(nem como <commit>:<caminho>) ou não tem a tabela dos perfis medidos")
+            ok.setdefault(a["arquivo"], set()).add(a["sha256"])
+        loose = []
+        for rel in self.covered():
+            h = self.sha(rel)
+            if base.get(rel) != h and h not in ok.get(rel, set()):
+                loose.append(f"{rel} (sha256 {h})")
+        self.assertFalse(loose, "regra mudada sem levantamento nem OK do autor (dev/trava_regras.json): " + "; ".join(loose) +
+                         ". Antes de mudar: levante com os perfis canônicos de cada degrau (não com a ficha da mesa), mostre "
+                         "ao autor e espere o OK; depois, um item em 'aprovados': {arquivo, sha256, levantamento, "
+                         "ok_do_autor: {data, palavras}}")
+
+    def test_the_gate_covers_every_universe_and_the_resolution_math(self):
+        covered = self.covered()
+        for u in ("naruto", "mushoku_tensei", "solo_leveling"):
+            self.assertIn(f"universes/{u}/rules/checks.json", covered)
+        for f in ("rules.py", "checks.py", "combat.py"):
+            self.assertIn(f"engine/{f}", covered)
