@@ -264,6 +264,21 @@ def _validate_clock(c: Campaign, rep: Report) -> None:
         rep.error("CLOCK_MISMATCH", "minuto fora do dia", "world/clock.json")
 
 
+def _attr_migration(u, attrs: dict) -> dict | None:
+    """A ficha com os atributos de antes da troca (rules/attributes.json#migration: novo ← from, take max ou o primeiro):
+    {"old": [chaves velhas], "new": {novo: valor}}; None quando a ficha já tem os do universo."""
+    mig = {k: v for k, v in (u.rules("attributes").get("migration") or {}).items() if isinstance(v, dict)}
+    old = sorted({f for m in mig.values() for f in m.get("from", []) if f in attrs and f not in u.attributes})
+    if not old:
+        return None
+    new = {}
+    for k, m in mig.items():
+        vals = [attrs[f] for f in m.get("from", []) if isinstance(attrs.get(f), int)]
+        if k not in attrs and vals:
+            new[k] = max(vals) if m.get("take") == "max" else vals[0]
+    return {"old": old, "new": new}
+
+
 def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
     u = c.universe
     chars = {}
@@ -368,7 +383,13 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             rep.error("CANON_REF", f"canon_ref inexistente: {ch['canon_ref']}", where)
         stats = ch.get("stats") or {}  # null (esboço completado pela metade) é ficha sem números: SCHEMA, não crash
         attrs = stats.get("attributes") or {}
-        for a in u.attributes:
+        moved = _attr_migration(u, attrs) if isinstance(attrs, dict) else None
+        if moved:
+            rep.error("ATTR_RENAMED", f"ficha com os atributos de antes ({', '.join(moved['old'])}): o universo tem "
+                                      f"{', '.join(u.attributes)} (rules/attributes.json#migration). Num turno meta.retcon: "
+                                      + "; ".join(f"op set {stem} stats.attributes.{k} {v}" for k, v in moved["new"].items())
+                                      + "; " + "; ".join(f"op remove {stem} stats.attributes.{k}" for k in moved["old"]), where)
+        for a in u.attributes if not moved else ():
             if not isinstance(attrs.get(a), int):
                 rep.error("SCHEMA", f"atributo {a} ausente ou não inteiro", where)
         for pool in ("hp", "mana"):
@@ -732,7 +753,7 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
     cf = u.rules("attributes").get("casual_feats")
     if cf:  # sobre-humano narrado no piso da faixa: a ficha guarda as imagens que o check mostra (SM §6)
         lo, hi = cf["images"]
-        for attr in stats.get("attributes") or {}:
+        for attr in [a for a in stats.get("attributes") or {} if a in u.attributes]:  # chave de fora já é SCHEMA
             value = R.effective_attribute(u, ch, attr)[0]
             raw = (stats.get("casual_feats") or {}).get(attr) or []
             keys = (cf.get("by_skill") or {}).get(attr)

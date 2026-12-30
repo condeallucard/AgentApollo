@@ -4214,7 +4214,7 @@
       "titulo": "a Sabedoria do D&D no Naruto",
       "pedido": "o autor, 2026-12-30: 'Vel é Agi e Chakra seria Sabedoria provavelmente; o Mestre nem sabe disso quando é perguntado'",
       "hoje": "rules/attributes.json#dnd_crossing: Percepção e Intuição = INT (NSM §9-4), resistir = VONT, o papel CON do engine = CHAKRA. O Mestre já acha a tabela (engine rules sabedoria)",
-      "estado": "LEVANTADO (dev/demiurgus/naruto/levantamento_seis_atributos.md); esperando o OK do autor no pop-up: nada implementado",
+      "estado": "IMPLEMENTADO na leva 371 (levantamento 2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md; OK do autor no pop-up de 2026-12-30: 'Aprovo', 'Espírito (ESP)', 'Do atributo espiritual', 'Vão para o espiritual'): FOR AGI VIT INT ESP CAR; a ficha v3.0 recusa com ATTR_RENAMED e as ops",
       "direcao_do_autor": "2026-12-30 (/retomar Demiurgus Naruto): 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo. A gente só muda o nome por causa da temática e por causa do mundo'; 'trocar essa velocidade para agilidade'; 'o mestre está confundindo, ele acha que chakra é aquilo'. E as regras de sempre: tudo ligado ao Mestre e aos cursores; regra sistêmica, para qualquer campanha",
       "ligado_a": "leva 368",
       "ideia_do_autor": "hipótese, não decisão (2026-12-30): 'Para um Rpg funcionar bem tem que ter um equivalente a Sabedoria nos atributos ... Chakra vira algo tipo Mana do Mushoku Tensei'; no pop-up inclinou para 'A VONT vira a Sabedoria' e 'Podemos manter [o CHAKRA] como apenas recurso'. Em seguida: 'Coloque para o Demiurgus fazer um levantamento para ver se isso sequer faz sentido' e 'parece que ele já pode implementar. E não.'",

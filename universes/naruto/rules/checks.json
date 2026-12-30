@@ -3,18 +3,27 @@
   "check": {
     "formula": "d20 + o atributo (cru, 1–20) + o bônus do domínio na disciplina + outros (NSM §32)",
     "attribute_aliases": {
-      "PER": "INT",
-      "VONTADE": "VONT",
+      "SAB": "ESP",
+      "SABEDORIA": "ESP",
+      "ESPIRITO": "ESP",
+      "PER": "ESP",
+      "VONT": "ESP",
+      "VONTADE": "ESP",
+      "CHAKRA": "ESP",
+      "VEL": "AGI",
+      "VELOCIDADE": "AGI",
+      "AGILIDADE": "AGI",
+      "DES": "AGI",
+      "VITALIDADE": "VIT",
       "CARISMA": "CAR",
       "FORCA": "FOR",
-      "VELOCIDADE": "VEL",
       "INTELIGENCIA": "INT"
     },
     "advantage": "rolar 2d20 e usar o maior; desvantagem usa o menor; não acumulam (NSM §32-5)",
     "critical": "20 natural é sucesso com algo a mais; 1 natural é falha que custa (posição, tempo, chakra, exposição), nunca mutilação por surpresa; o crítico não burla regra dura (NSM §32)"
   },
   "skills": {
-    "source": "rpg_adaptation: a grade de perícias do engine com os atributos do Naruto; percepção = INT + sensoriamento (NSM §9-4); persuadir e intimidar = CARISMA (NSM §32-2, §57-2)",
+    "source": "rpg_adaptation: a grade de perícias do engine com os seis atributos do Naruto (rules/attributes.json#roles); percepção, intuição e resistir = ESP, a Sabedoria (decisão do autor de 2026-12-30 (P-14, pop-up: 'Vão para o espiritual'): a Sabedoria do D&D é o Espírito (2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md)); persuadir e intimidar = CARISMA (NSM §32-2, §57-2)",
     "atletismo": {
       "name": "Atletismo",
       "attribute": "FOR",
@@ -25,8 +34,8 @@
     },
     "acrobacia": {
       "name": "Acrobacia",
-      "attribute": "VEL",
-      "source": "rules/attributes.json#VEL (esquiva); D&D 5e SRD (a perícia sob o atributo equivalente): Destreza",
+      "attribute": "AGI",
+      "source": "rules/attributes.json#AGI (esquiva); D&D 5e SRD (a perícia sob o atributo equivalente): Destreza",
       "verbs": "equilíbrio, queda, esquiva no terreno",
       "arts": [],
       "resists_with": "acrobacia"
@@ -47,7 +56,7 @@
     },
     "escapar": {
       "name": "Escapar",
-      "attribute": "VEL",
+      "attribute": "AGI",
       "source": "decisão do autor de 2026-12-30 (pop-up da leva 370); D&D 5e SRD (escapar do agarrão: Athletics ou Acrobatics contra quem agarra)",
       "verbs": "escapar do agarrão, se soltar, escorregar da pegada",
       "arts": [
@@ -58,8 +67,8 @@
     },
     "furtividade": {
       "name": "Furtividade",
-      "attribute": "VEL",
-      "source": "decisão do autor de 2026-12-30 (o caminho 2: 'Aprovo o caminho 2'; 'Furtividade é um domínio. Mãos leves seriam do stealth'; 'Sim aos três, pode implementar'), achado do DEV shaka_tenshinkage T000026–T000029; levantamento em dev/trava_regras.json#aprovados; Narutopedia: 'Silent Killing' (técnica de corpo, de som, treinada), 'Hiding with Camouflage Technique' (o jutsu esconde imagem e cheiro; o som revela; dōjutsu vê através); D&D 5e SRD (Stealth): a Destreza, que no Naruto é VEL",
+      "attribute": "AGI",
+      "source": "decisão do autor de 2026-12-30 (o caminho 2: 'Aprovo o caminho 2'; 'Furtividade é um domínio. Mãos leves seriam do stealth'; 'Sim aos três, pode implementar'), achado do DEV shaka_tenshinkage T000026–T000029; levantamento em dev/trava_regras.json#aprovados; Narutopedia: 'Silent Killing' (técnica de corpo, de som, treinada), 'Hiding with Camouflage Technique' (o jutsu esconde imagem e cheiro; o som revela; dōjutsu vê através); D&D 5e SRD (Stealth): a Destreza, que no Naruto é AGI",
       "verbs": "esconder o corpo, andar sem ruído, seguir sem ser visto (o chakra é suprimir_chakra, à parte)",
       "arts": [
         "furtividade"
@@ -70,8 +79,8 @@
     },
     "suprimir_chakra": {
       "name": "Suprimir o chakra",
-      "attribute": "CHAKRA",
-      "source": "NSM §9-4 (rules/checks.json#contests.sensing.hide: d20 + CHAKRA)",
+      "attribute": "ESP",
+      "source": "NSM §9-4 (rules/checks.json#contests.sensing.hide: d20 + ESP)",
       "verbs": "esconder a própria presença de chakra",
       "arts": [
         "ninjutsu"
@@ -82,8 +91,8 @@
     },
     "maos_leves": {
       "name": "Mãos leves",
-      "attribute": "VEL",
-      "source": "decisão do autor de 2026-12-30 (o caminho 2: 'Aprovo o caminho 2'; 'Furtividade é um domínio. Mãos leves seriam do stealth'; 'Sim aos três, pode implementar'), achado do DEV shaka_tenshinkage T000026–T000029; levantamento em dev/trava_regras.json#aprovados; D&D 5e SRD (Sleight of Hand): a Destreza, que no Naruto é VEL; o treino é o da furtividade",
+      "attribute": "AGI",
+      "source": "decisão do autor de 2026-12-30 (o caminho 2: 'Aprovo o caminho 2'; 'Furtividade é um domínio. Mãos leves seriam do stealth'; 'Sim aos três, pode implementar'), achado do DEV shaka_tenshinkage T000026–T000029; levantamento em dev/trava_regras.json#aprovados; D&D 5e SRD (Sleight of Hand): a Destreza, que no Naruto é AGI; o treino é o da furtividade",
       "verbs": "furtar, plantar, trocar o selo na mão",
       "arts": [
         "furtividade"
@@ -92,8 +101,8 @@
     },
     "resistencia": {
       "name": "Resistência",
-      "attribute": "FOR",
-      "source": "NARUTO RPG engine/ficha.py#ACOES.inevitavel (aguentar onda, desabamento e gás é o corpo segurando: 'FORÇA é o atributo de corpo que ficou'); a dor e a tortura são da Vontade (NSM §32-2); decisão P-10, 2026-12-01",
+      "attribute": "VIT",
+      "source": "a Vitalidade, a energia física (NSM §5, source/rules/CHAKRA.md): aguentar onda, desabamento, gás e veneno é o corpo segurando (NARUTO RPG engine/ficha.py#ACOES.inevitavel, que punha na FOR antes da VIT existir); a dor e a tortura são do Espírito (NSM §32-2); decisão do autor de 2026-12-30 (P-14: 'Aprovo'; a VIT nasce com piso sta×4 do databook)",
       "verbs": "aguentar veneno, fome, frio, gás, marcha: o corpo segurando",
       "arts": []
     },
@@ -122,8 +131,8 @@
     },
     "percepcao": {
       "name": "Percepção",
-      "attribute": "INT",
-      "source": "NSM §9-4 (percepção = INT + sensoriamento; rules/attributes.json#INT)",
+      "attribute": "ESP",
+      "source": "NSM §9-4 (percepção + sensoriamento), com o atributo da Sabedoria: decisão do autor de 2026-12-30 (P-14, pop-up: 'Vão para o espiritual'): a Sabedoria do D&D é o Espírito (2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md)",
       "verbs": "ler chakra, notar pelo sensoriamento; achar alguém escondido é percepcao_corpo (o corpo) e a disputa sensing (o chakra)",
       "arts": [
         "sensoriamento"
@@ -132,8 +141,8 @@
     },
     "percepcao_corpo": {
       "name": "Percepção do corpo",
-      "attribute": "INT",
-      "source": "decisão do autor de 2026-12-30 (o caminho 2: 'Aprovo o caminho 2'; 'Furtividade é um domínio. Mãos leves seriam do stealth'; 'Sim aos três, pode implementar'), achado do DEV shaka_tenshinkage T000026–T000029; levantamento em dev/trava_regras.json#aprovados; NSM §9-4 ('PERCEPÇÃO é o que TODO MUNDO tem… SENSORIAMENTO é um ÓRGÃO'): o corpo se acha com os sentidos e o treino de quem sabe se esconder (Narutopedia, Silent Killing: os Espadachins da Névoa 'track and kill opponents through sound alone'; Kakashi chega 'unnoticed, even by other Anbu')",
+      "attribute": "ESP",
+      "source": "decisão do autor de 2026-12-30 (o caminho 2: 'Aprovo o caminho 2'; 'Furtividade é um domínio. Mãos leves seriam do stealth'; 'Sim aos três, pode implementar'), achado do DEV shaka_tenshinkage T000026–T000029; levantamento em dev/trava_regras.json#aprovados; NSM §9-4 ('PERCEPÇÃO é o que TODO MUNDO tem… SENSORIAMENTO é um ÓRGÃO'): o corpo se acha com os sentidos e o treino de quem sabe se esconder (Narutopedia, Silent Killing: os Espadachins da Névoa 'track and kill opponents through sound alone'; Kakashi chega 'unnoticed, even by other Anbu'); o atributo é o ESP desde a P-14 (2026-12-30)",
       "verbs": "achar quem se esconde, ver a mão que furta, vigiar",
       "arts": [
         "furtividade"
@@ -144,8 +153,8 @@
     },
     "intuicao": {
       "name": "Intuição",
-      "attribute": "INT",
-      "source": "segue a Percepção (NSM §9-4: INT + sensoriamento), como o PER no SL e o CON no MT: a Intuição lê com o atributo que percebe; a mentira se resiste pela Intuição (triagem T-022, autor 26/11); decisão P-10, 2026-12-01",
+      "attribute": "ESP",
+      "source": "segue a Percepção (ESP + sensoriamento), como o PER no SL e o CON no MT: a Intuição lê com o atributo que percebe; a mentira se resiste pela Intuição (triagem T-022, autor 26/11); decisão do autor de 2026-12-30 (P-14, pop-up: 'Vão para o espiritual'): a Sabedoria do D&D é o Espírito (2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md)",
       "verbs": "ler a pessoa, achar a mentira",
       "arts": [],
       "against": "pessoa",
@@ -184,8 +193,8 @@
     },
     "vontade": {
       "name": "Vontade",
-      "attribute": "VONT",
-      "source": "NSM (source/rules/GENJUTSU.md: resistir = d20 + Vontade); rules/attributes.json#VONT",
+      "attribute": "ESP",
+      "source": "NSM (source/rules/GENJUTSU.md: resistir = d20 + Vontade); a Vontade do NSM é o ESP (rules/attributes.json#ESP, P-14 de 2026-12-30)",
       "verbs": "resistir a genjutsu, a Killing Intent, à ordem, à dor e à tortura (NSM §32-2)",
       "arts": [
         "genjutsu"
@@ -280,8 +289,8 @@
   "contests": {
     "source": "NSM §20, 21, 9-4 (source/rules/GENJUTSU.md, PROGRESSAO.md)",
     "genjutsu": {
-      "apply": "d20 + CHAKRA + domínio em genjutsu",
-      "resist": "d20 + VONT + domínio em genjutsu",
+      "apply": "d20 + ESP + domínio em genjutsu",
+      "resist": "d20 + ESP + domínio em genjutsu",
       "depth": {
         "raso": [
           1,
@@ -315,13 +324,13 @@
       "sides": {
         "actor": {
           "attributes": [
-            "CHAKRA"
+            "ESP"
           ],
           "art": "genjutsu"
         },
         "resister": {
           "attributes": [
-            "VONT"
+            "ESP"
           ],
           "art": "genjutsu"
         }
@@ -329,20 +338,20 @@
       "tie": "o empate favorece quem resiste: a ilusão não pega (NSM §32, o empate a favor do defensor)"
     },
     "sensing": {
-      "hide": "d20 + CHAKRA + domínio em ninjutsu",
-      "find": "d20 + INT + domínio em sensoriamento",
+      "hide": "d20 + ESP + domínio em ninjutsu",
+      "find": "d20 + ESP + domínio em sensoriamento",
       "rule": "esconder o chakra × sentir é disputa; sensoriamento é órgão, quase ninguém tem; roda d20 contra d20 (check --skill suprimir_chakra --dc vs:<quem procura> ou --disputa sensing --vs <quem>; NSM §57-1 ③)",
-      "state": "vencida a disputa, a supressão vira a condição suprimido (rules/combat.json#conditions.suprimido, NSM §32-3); esconder sobe com o domínio em ninjutsu (train --art ninjutsu) e o CHAKRA; achar, com o domínio em sensoriamento e a INT: suprimir não é sensoriar (NSM §9-4)",
+      "state": "vencida a disputa, a supressão vira a condição suprimido (rules/combat.json#conditions.suprimido, NSM §32-3); esconder sobe com o domínio em ninjutsu (train --art ninjutsu) e o ESP; achar, com o domínio em sensoriamento e o ESP: suprimir não é sensoriar (NSM §9-4)",
       "sides": {
         "actor": {
           "attributes": [
-            "CHAKRA"
+            "ESP"
           ],
           "art": "ninjutsu"
         },
         "resister": {
           "attributes": [
-            "INT"
+            "ESP"
           ],
           "art": "sensoriamento"
         }
@@ -435,7 +444,7 @@
       "maos_leves",
       "percepcao_corpo"
     ],
-    "rule": "na passiva de quem procura o corpo (10 + INT + furtividade) entra o MELHOR sentido que ele tem para aquela ação: a vista é 0 (−5 com --encoberto: névoa, escuridão, fumaça); o sentido da lista vale o bonus (a vantagem na passiva, +5). Na percepcao_corpo ativa, +5 é vantagem e −5 desvantagem. Ficha: abilities.traits[] {id, kind: sense, sense: <id da lista>, name, passive: true}. Sentido de estado (from_condition): vale com a condição na ficha, sem traço. Não empilha: vale o maior. sensing_bonus soma na percepção do chakra (a disputa sensing e a perícia percepcao) enquanto o sentido está aberto",
+    "rule": "na passiva de quem procura o corpo (10 + ESP + furtividade) entra o MELHOR sentido que ele tem para aquela ação: a vista é 0 (−5 com --encoberto: névoa, escuridão, fumaça); o sentido da lista vale o bonus (a vantagem na passiva, +5). Na percepcao_corpo ativa, +5 é vantagem e −5 desvantagem. Ficha: abilities.traits[] {id, kind: sense, sense: <id da lista>, name, passive: true}. Sentido de estado (from_condition): vale com a condição na ficha, sem traço. Não empilha: vale o maior. sensing_bonus soma na percepção do chakra (a disputa sensing e a perícia percepcao) enquanto o sentido está aberto",
     "advantage": 5,
     "obscured": -5,
     "list": {

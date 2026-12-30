@@ -281,6 +281,171 @@
         "data": "2026-12-30",
         "palavras": "E pode retirar o negócio indo pro Dev porque não deveria ir para lá"
       }
+    },
+    {
+      "arquivo": "universes/mushoku_tensei/rules/attributes.json",
+      "sha256": "b53187236c6e32c775bfe73b3c4ec7752255ba87c3daa5a7f3b9642bc27b5001",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
+      }
+    },
+    {
+      "arquivo": "universes/mushoku_tensei/rules/index.json",
+      "sha256": "2a63df2a3a4a3790ff47737637a9eeebae377d6db2371bf3ca7ea7dde5723b8c",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/attributes.json",
+      "sha256": "772b28e5e123b6dacd468be7cfcf57610e47c0cdef92d071d3aed80cf352fef8",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/checks.json",
+      "sha256": "f8ede0b3d04d92bc90c7543fbef776a5e9025cf8d013184ef7d02d8c563c012c",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/combat.json",
+      "sha256": "a9c3fe751252292566f019b1aa4f758e40c2d28a7845f9b5fe0616c99c9adfe4",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/economy.json",
+      "sha256": "9797e9801cb5dfa1ddaed8d517dfa383a494bad0d0f468ff471104684395e9c9",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/guild.json",
+      "sha256": "c6256371b75d46aa27081cb80a42ca37179f84eace4e6a8ce74cecba46d4e6bb",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/index.json",
+      "sha256": "a4cb418f1b687127ee8ff9faa295bf181e1f564e301a20e18b3902b026dd83d4",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/magic.json",
+      "sha256": "c2c9ed98f20e5dfb53b2c8e9dea8ac7f6f7eb573f552822618e08573972e55a2",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/origins.json",
+      "sha256": "f06fd7365d8aed60775b9592abd395007cf2a4b89d9aafcd7c40863dbd0c8e0e",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/progression.json",
+      "sha256": "a8257e43baa7fca75d4c33e66f4bd3a910be6c98172f85b65d623bb7c77ce7af",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/races.json",
+      "sha256": "2bd22272f625148a0e761ad9a303f41f3a8dd840a371683f3b4c3650e19f0edc",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/travel.json",
+      "sha256": "d73aab536edf16a70b0572802cbbbfc2f517fde006e94c281cf404a9d967ddbe",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
+      }
+    },
+    {
+      "arquivo": "universes/solo_leveling/rules/attributes.json",
+      "sha256": "68853c453188fe6c966e06a3ad8de98a94bc9bba9e680d962e12037d972a20b0",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
+      }
+    },
+    {
+      "arquivo": "universes/solo_leveling/rules/index.json",
+      "sha256": "adfb4db79058eb88680a81d9b41cd7e940268a6271a3c12b710d413b9395cce0",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
+      }
     }
   ]
 }

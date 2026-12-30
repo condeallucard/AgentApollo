@@ -54,13 +54,15 @@ class PhysicsTest(unittest.TestCase):
             data = json.loads(f.read_text(encoding="utf-8"))
             self.assertTrue(data.get("source"), f.name)
 
-    def test_body_endures_with_strength_and_will_takes_the_torture(self):
-        """P-10 (01/12): o corpo que aguenta é FOR (NARUTO RPG ficha.py#ACOES.inevitavel), como o PV (alias VIT → FOR); a dor e a
-        tortura são da Vontade (NSM §32-2); a Intuição segue a Percepção (INT, NSM §9-4)."""
+    def test_body_endures_with_vitality_and_the_spirit_takes_the_torture(self):
+        """P-14 (autor, 2026-12-30, os seis atributos base): o corpo que aguenta é a VIT, a energia física (NSM §5), como o
+        PV; a dor e a tortura são do Espírito (a Vontade do NSM §32-2); a Intuição segue a Percepção, os dois no ESP, a
+        Sabedoria do D&D. Antes (P-10) o corpo era a FOR e a Intuição a INT."""
         skills = self.u.rules("checks")["skills"]
-        self.assertEqual((skills["resistencia"]["attribute"], self.u.attribute("VIT")), ("FOR", "FOR"))
+        self.assertEqual((skills["resistencia"]["attribute"], self.u.attribute("VIT")), ("VIT", "VIT"))
         self.assertIn("tortura", skills["vontade"]["verbs"])
-        self.assertEqual(skills["intuicao"]["attribute"], "INT")
+        self.assertEqual({skills[k]["attribute"] for k in ("intuicao", "percepcao", "percepcao_corpo", "vontade")}, {"ESP"})
+        self.assertEqual((self.u.attribute("CHAKRA"), self.u.attribute("VONT"), self.u.attribute("VEL")), ("ESP", "ESP", "AGI"))
         self.assertFalse(any(e.get("provisional") for e in skills.values() if isinstance(e, dict)))
 
     def test_order_lead_tiers_are_in_ryo(self):
@@ -134,7 +136,7 @@ class CanonTest(unittest.TestCase):
 
 
 class NarutoSheetCase(SandboxCase):
-    """A mesa 'sonda' do Naruto com o Shin (CHAKRA 14, FOR 11, VEL 13; katon C, goken D; reserva média)."""
+    """A mesa 'sonda' do Naruto com o Shin (ESP 14, FOR 11, AGI 13; katon C, goken D; reserva média)."""
 
     with_campaign = False
 
@@ -146,7 +148,7 @@ class NarutoSheetCase(SandboxCase):
                  "profile": {"name": "Shin", "race": "race_humano", "sex": "m", "birth": {"year": -18, "season": "primavera", "day": 1},
                              "physically_adult": True, "origin": "native", "appearance": "x", "personality": "", "voice": "",
                              "background": ""},
-                 "stats": {"attributes": {"CHAKRA": 14, "INT": 12, "FOR": 11, "VEL": 13, "VONT": 12, "CAR": 10},
+                 "stats": {"attributes": {"FOR": 11, "AGI": 13, "VIT": 11, "INT": 12, "ESP": 14, "CAR": 10},
                            "hp": {"current": 111, "max": 111}, "mana": {"current": 120, "max": 120, "category": "media", "control": "bom"},
                            "ac": 24, "physical_milestones": 0},
                  "abilities": {"disciplines": {"katon": "C"}, "affinity": ["katon"], "silent_casting": [], "sword": {"school": "goken", "rank": "D"},
@@ -172,8 +174,8 @@ class NarutoTableTest(NarutoSheetCase):
     """Uma mesa do Naruto: atributo cru + domínio, cast com controle, validate sem erro."""
 
     def test_check_cast_validate(self):
-        res = checks.run_check(self.c, "pc_shin", "CHAKRA", "mundo:B", rank_of="katon", purpose="teste")
-        self.assertIn("CHAKRA 1d20+16", res["line"])  # 14 cru + 2 do Proficiente (C)
+        res = checks.run_check(self.c, "pc_shin", "ESP", "mundo:B", rank_of="katon", purpose="teste")
+        self.assertIn("ESP 1d20+16", res["line"])  # 14 cru + 2 do Proficiente (C)
         cast = magic.plan_cast(self.c, "pc_shin", "katon", "C")
         self.assertEqual(cast["cast"]["cost"], 14)  # C 12 × controle bom 1,5 × afinidade 0,75 = 13,5 → 14
         self.assertIn("chakra", cast["line"])
@@ -197,11 +199,11 @@ class NarutoTableTest(NarutoSheetCase):
         self.assertEqual(ctx.exception.code, "AFFINITY_MISSING")
 
     def test_the_ac_follows_speed_and_taijutsu(self):
-        """Leva 287 (autor 05/12, depois do DEV-20261205-SL-52, 'Igual ao SL'): a CA do Naruto é 10 + VEL + o taijutsu + escola,
+        """Leva 287 (autor 05/12, depois do DEV-20261205-SL-52, 'Igual ao SL'): a CA do Naruto é 10 + AGI + o taijutsu + escola,
         e os dois sobem no treino; a CA abaixo da conta recusa (AC_DERIVED), com o valor."""
         path = self.c.root / "entities" / "characters" / "pc_shin.json"
         sheet = json.loads(path.read_text(encoding="utf-8"))
-        sheet["stats"]["attributes"]["VEL"] = 16
+        sheet["stats"]["attributes"]["AGI"] = 16
         path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
         rep = validate_campaign(Campaign.open("sonda"))
         self.assertIn("AC_DERIVED", rep.codes())
@@ -229,7 +231,7 @@ class NarutoTableTest(NarutoSheetCase):
 
 class NarutoScaleTest(NarutoSheetCase):
     """A escala calibrada no bench (P-03 + P-01, decisão do autor de 2026-11-29): ~6 golpes limpos no mesmo rank, PV = FOR +
-    bônus da reserva com piso do rank, dano pela escada do rank sem o atributo cru, CA = 10 + VEL + domínio, ameaça simétrica."""
+    bônus da reserva com piso do rank, dano pela escada do rank sem o atributo cru, CA = 10 + AGI + domínio, ameaça simétrica."""
 
     def foe(self, rank="C"):
         u = self.c.universe
@@ -246,9 +248,11 @@ class NarutoScaleTest(NarutoSheetCase):
     def test_hp_is_for_plus_reserve_with_the_rank_floor(self):
         from engine.validate import hp_max
         sheet = self.c.character("pc_shin")
-        self.assertEqual(max(*hp_max(self.c, sheet)[:2]), 11 + 100)  # FOR 11 + média 100 (attributes.json#derived.hp_max.calc)
+        self.assertEqual(max(*hp_max(self.c, sheet)[:2]), 11 + 100)  # VIT 11 + média 100 (attributes.json#derived.hp_max.calc)
         sheet["stats"]["mana"]["category"], sheet["stats"]["attributes"]["FOR"] = "biju", 20
-        self.assertEqual(hp_max(self.c, sheet)[0], 600)  # o teto: Bijū 580 + FOR 20
+        self.assertEqual(hp_max(self.c, sheet)[0], 591)  # P-14: o PV sai da VIT (11), não da FOR
+        sheet["stats"]["attributes"]["VIT"] = 20
+        self.assertEqual(hp_max(self.c, sheet)[0], 600)  # o teto: Bijū 580 + VIT 20
         sheet["stats"]["mana"]["category"], sheet["abilities"]["disciplines"] = "civil", {"katon": "A"}
         self.assertEqual(hp_max(self.c, sheet)[1], 215)  # Gai, Lee: a reserva modesta não derruba o piso do rank A
 
@@ -256,7 +260,7 @@ class NarutoScaleTest(NarutoSheetCase):
         from engine import rules as R
         sheet = self.c.character("pc_shin")
         _, smech = R.school_mechanics(self.c.universe, sheet)
-        sheet["stats"]["ac"] = 10 + 13 + 1 + int(smech.get("ac", 0) or 0)  # VEL 13 + Competente (D) +1 + escola
+        sheet["stats"]["ac"] = 10 + 13 + 1 + int(smech.get("ac", 0) or 0)  # AGI 13 + Competente (D) +1 + escola
         (self.c.root / "entities" / "characters" / "pc_shin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
         codes = [w["code"] for w in validate_campaign(Campaign.open("sonda")).warnings]
         self.assertNotIn("AC_UNSOURCED", codes)
@@ -445,15 +449,15 @@ class NarutoDailyTrainingTest(NarutoSheetCase):
         self.assertEqual({k: res["clock"][k] for k in ("progress", "marcos", "pendentes", "medios")},
                          {"progress": 2, "marcos": 2, "pendentes": 2, "medios": 1})
         self.c = Campaign.open("sonda")
-        self.play(self.c, **self.spend("stats.attributes.CHAKRA", 1, "treino:katon", "pendentes"))  # 14 → 15
-        self.assert_refused("TRAINING_CEILING", self.c, **self.spend("stats.attributes.CHAKRA", 1, "treino:katon", "pendentes"))
-        self.assert_refused("TRAINING_CEILING", self.c, **self.spend("stats.attributes.CHAKRA", 1, "treino_medio:katon", "medios"))
+        self.play(self.c, **self.spend("stats.attributes.ESP", 1, "treino:katon", "pendentes"))  # 14 → 15
+        self.assert_refused("TRAINING_CEILING", self.c, **self.spend("stats.attributes.ESP", 1, "treino:katon", "pendentes"))
+        self.assert_refused("TRAINING_CEILING", self.c, **self.spend("stats.attributes.ESP", 1, "treino_medio:katon", "medios"))
         self.play(self.c, **self.spend("abilities.disciplines.katon", "C", "treino_medio:katon", "medios", "set"))
         self.train(20, 20)  # dois médios na hora e o 3º sucesso somado fecha outro
         self.c = Campaign.open("sonda")
         self.assert_refused("TRAINING_CEILING", self.c, **self.spend("abilities.disciplines.katon", "B", "treino_medio:katon", "medios", "set"))
-        self.play(self.c, **self.spend("stats.attributes.CHAKRA", 1, "treino_medio:katon:tutor:o jōnin do clã", "medios"))
-        self.assertEqual(Campaign.open("sonda").character("pc_shin")["stats"]["attributes"]["CHAKRA"], 16)
+        self.play(self.c, **self.spend("stats.attributes.ESP", 1, "treino_medio:katon:tutor:o jōnin do clã", "medios"))
+        self.assertEqual(Campaign.open("sonda").character("pc_shin")["stats"]["attributes"]["ESP"], 16)
 
     def test_the_fast_dial_trains_without_ceiling_up_to_ss(self):
         """O autor, 2026-12-27: forte_escala_rapido 'sem piso, de propósito, mas deve chegar ao SS' (pop-up: treino sem teto)."""
@@ -466,11 +470,11 @@ class NarutoDailyTrainingTest(NarutoSheetCase):
         res = self.train(20, 20)
         self.assertIn("sobe um degrau até SS", res["line"])
         self.c = Campaign.open("sonda")
-        self.play(self.c, **self.spend("stats.attributes.CHAKRA", 1, "treino:katon", "pendentes"))  # 14 → 15
-        self.play(Campaign.open("sonda"), **self.spend("stats.attributes.CHAKRA", 1, "treino:katon", "pendentes"))  # 16, sem fonte
+        self.play(self.c, **self.spend("stats.attributes.ESP", 1, "treino:katon", "pendentes"))  # 14 → 15
+        self.play(Campaign.open("sonda"), **self.spend("stats.attributes.ESP", 1, "treino:katon", "pendentes"))  # 16, sem fonte
         self.play(Campaign.open("sonda"), **self.spend("abilities.disciplines.katon", "SS", "treino_medio:katon", "medios", "set"))
         pc = Campaign.open("sonda").character("pc_shin")
-        self.assertEqual((pc["stats"]["attributes"]["CHAKRA"], pc["abilities"]["disciplines"]["katon"]), (16, "SS"))
+        self.assertEqual((pc["stats"]["attributes"]["ESP"], pc["abilities"]["disciplines"]["katon"]), (16, "SS"))
 
 
 class KonohaEntryTest(SandboxCase):
@@ -617,9 +621,9 @@ class NarutoBijuLadderTest(NarutoSheetCase):
     def test_the_cloak_counts_in_the_attribute_and_every_beast_has_its_body(self):
         from engine.rules import effective_attribute
         ch = self.c.character("pc_shin")
-        base = effective_attribute(self.c.universe, ch, "VEL")[0]
-        ch["conditions"] = [{"id": "manto_bijuu", "step": "vazamento", "caudas": 2, "mechanics": {"VEL": 4, "FOR": 4}}]
-        self.assertEqual(effective_attribute(self.c.universe, ch, "VEL")[0], base + 4)
+        base = effective_attribute(self.c.universe, ch, "AGI")[0]
+        ch["conditions"] = [{"id": "manto_bijuu", "step": "vazamento", "caudas": 2, "mechanics": {"AGI": 4, "FOR": 4}}]
+        self.assertEqual(effective_attribute(self.c.universe, ch, "AGI")[0], base + 4)
         steps = self.c.universe.rules("origins")["sealed_power"]["steps"]
         self.assertEqual(set(steps["parceria"]["paths"]), {"modo_de_chakra", "transformacao"})
         body = self.c.universe.rules("races")["races"]["race_biju"]["physicals_by_tails"]["FOR_VEL"]
@@ -648,7 +652,7 @@ class NarutoSweepTest(NarutoSheetCase):
         from engine.errors import Report
         from engine.opt_in import check_levels
         ch = self.c.character("pc_shin")
-        ch["stats"]["attributes"]["VEL"] = 22
+        ch["stats"]["attributes"]["AGI"] = 22
         rep = Report()
         check_levels(self.c, ch, rep, "x")
         self.assertEqual([e["code"] for e in rep.errors], ["ATTRIBUTE_CEILING"])
@@ -662,6 +666,24 @@ class NarutoSweepTest(NarutoSheetCase):
         self.assertTrue(u.rules("combat").get("minions") and u.rules("combat").get("troops"))
         self.assertEqual(u.rules("economy")["house_games"]["cho_han"]["win_pct"], 50)
         self.assertIn("how", u.rules("checks")["crit_effect"])
+
+
+class NarutoSixAttributesMigrationTest(NarutoSheetCase):
+    def test_the_old_sheet_is_refused_with_the_ops_that_migrate_it(self):
+        """P-14 (2026-12-30): a ficha v3.0 (CHAKRA, INT, FOR, VEL, VONT, CAR) recusa com ATTR_RENAMED e as ops exatas:
+        AGI = VEL, VIT = FOR (o PV não muda), ESP = máx(CHAKRA, VONT); depois delas a ficha valida."""
+        path = self.c.root / "entities" / "characters" / "pc_shin.json"
+        sheet = json.loads(path.read_text(encoding="utf-8"))
+        sheet["stats"]["attributes"] = {"CHAKRA": 14, "INT": 12, "FOR": 11, "VEL": 13, "VONT": 16, "CAR": 10}
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        rep = validate_campaign(Campaign.open("sonda"))
+        msg = next(e["message"] for e in rep.errors if e["code"] == "ATTR_RENAMED")
+        for op in ("stats.attributes.AGI 13", "stats.attributes.VIT 11", "stats.attributes.ESP 16", "op remove pc_shin stats.attributes.VONT"):
+            self.assertIn(op, msg)
+        self.assertNotIn("SCHEMA", [e["code"] for e in rep.errors if "atributo" in e["message"]])
+        sheet["stats"]["attributes"] = {"FOR": 11, "AGI": 13, "VIT": 11, "INT": 12, "ESP": 16, "CAR": 10}
+        path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        self.assertNotIn("ATTR_RENAMED", validate_campaign(Campaign.open("sonda")).codes())
 
 
 class NarutoCanonEraTest(NarutoSheetCase):
@@ -682,7 +704,7 @@ class NarutoCanonEraTest(NarutoSheetCase):
             ch = json.loads(json.dumps(base))
             ch.update({"id": cid, "kind": "npc", "canon_ref": "char_uchiha_sasuke", **extra})
             ch["profile"]["name"] = "Uchiha Sasuke"
-            ch["stats"]["attributes"].update({"INT": 8, "FOR": 8, "VEL": 8})
+            ch["stats"]["attributes"].update({"INT": 8, "FOR": 8, "AGI": 8})
             from engine.validate import ac_derived, hp_max
             ch["stats"]["hp"] = {"current": max(hp_max(c, ch)[:2]), "max": max(hp_max(c, ch)[:2])}
             ch["stats"]["ac"] = ac_derived(c.universe, ch)[0]
@@ -696,8 +718,8 @@ class NarutoCanonEraTest(NarutoSheetCase):
         ws.write_text(json.dumps(data), encoding="utf-8")
         turns_mod.advance_time(Campaign.open("konoha"), 1440 * days)
         c = Campaign.open("konoha")
-        self.assertEqual({k: c.character("npc_sasuke")["stats"]["attributes"][k] for k in ("INT", "FOR", "VEL")},
-                         {"INT": 12, "FOR": 13, "VEL": 16})
+        self.assertEqual({k: c.character("npc_sasuke")["stats"]["attributes"][k] for k in ("INT", "FOR", "AGI")},
+                         {"INT": 12, "FOR": 13, "AGI": 16})
         for cid in ("npc_sasuke_desviado", "npc_sasuke_morto"):
             self.assertEqual(c.character(cid)["stats"]["attributes"]["INT"], 8)
 
@@ -887,7 +909,7 @@ class NarutoCreationSmokeTest(SandboxCase):
         sheet["profile"].update({"name": "Kaito", "sex": "m", "birth": {"year": -12, "season": "inverno", "day": 10}, "physically_adult": False,
                                  "origin": "reincarnated", "appearance": "menino magro de 12 anos, cabelo castanho espetado, três riscos em cada bochecha",
                                  "personality": "teimoso", "voice": "fala alto", "wants": "ser reconhecido", "wound": "a vila que o odeia"})
-        sheet["stats"]["attributes"] = {"CHAKRA": 18, "INT": 14, "FOR": 12, "VEL": 14, "VONT": 16, "CAR": 12}
+        sheet["stats"]["attributes"] = {"FOR": 12, "AGI": 14, "VIT": 12, "INT": 14, "ESP": 18, "CAR": 12}
         sheet["stats"]["mana"] = {"current": 7000, "max": 7000, "category": "biju", "control": "ruim"}
         sheet["abilities"].update({"disciplines": {"ninjutsu": "D"}, "affinity": ["futon"],
                                    "traits": [{"id": "chakra_sem_fundo", "name": "Chakra sem Fundo", "source": "patrono"},
@@ -917,7 +939,7 @@ class NarutoCreationSmokeTest(SandboxCase):
         from support import character
         god = character("npc_patrono", location="loc_konoha")
         god["profile"]["race"] = "Deus Exterior"
-        god["stats"]["attributes"] = {"CHAKRA": 10, "INT": 10, "FOR": 10, "VEL": 10, "VONT": 10, "CAR": 10}
+        god["stats"]["attributes"] = {"FOR": 10, "AGI": 10, "VIT": 10, "INT": 10, "ESP": 10, "CAR": 10}
         god["stats"]["mana"] = {"current": 10, "max": 10, "category": "civil"}
         god["stats"]["hp"] = {"current": V.hp_max(c, god)[0], "max": V.hp_max(c, god)[0]}
         god["stats"]["ac"] = V.ac_derived(c.universe, god)[0]
@@ -926,7 +948,7 @@ class NarutoCreationSmokeTest(SandboxCase):
         fox["profile"]["race"] = "race_biju"
         fox["profile"].update(sex="m", sheet="curta", person={"quem": "a raposa de nove caudas, presa no PC", "voz": "grave, desprezo"},
                               with_pc={"pensa": "a prisão dele, por enquanto"})  # a mesa nova cria na ficha da pessoa (P-11)
-        fox["stats"]["attributes"] = {"CHAKRA": 30, "INT": 18, "FOR": 30, "VEL": 30, "VONT": 26, "CAR": 14}  # 9 caudas (races.json)
+        fox["stats"]["attributes"] = {"FOR": 30, "AGI": 30, "VIT": 30, "INT": 18, "ESP": 30, "CAR": 14}  # 9 caudas (races.json)
         fox["stats"]["ceiling"] = {"max": 30, "why": "o corpo da Besta (race_biju, rules/attributes.json#ceiling)"}
         fox["stats"]["mana"] = {"current": 7000, "max": 7000, "category": "biju", "control": "bom"}
         fox["stats"]["hp"] = {"current": V.hp_max(c, fox)[0], "max": V.hp_max(c, fox)[0]}
@@ -963,7 +985,7 @@ class NarutoCreationSmokeTest(SandboxCase):
         fox["profile"]["race"] = "race_biju"
         fox["profile"].update(sex="m", sheet="curta", person={"quem": "a raposa de nove caudas, presa no PC", "voz": "grave, desprezo"},
                               with_pc={"pensa": "a prisão dele, por enquanto"})  # a mesa nova cria na ficha da pessoa (P-11)
-        fox["stats"]["attributes"] = {"CHAKRA": 30, "INT": 18, "FOR": 30, "VEL": 30, "VONT": 26, "CAR": 14}  # 9 caudas (races.json)
+        fox["stats"]["attributes"] = {"FOR": 30, "AGI": 30, "VIT": 30, "INT": 18, "ESP": 30, "CAR": 14}  # 9 caudas (races.json)
         fox["stats"]["ceiling"] = {"max": 30, "why": "o corpo da Besta (race_biju, rules/attributes.json#ceiling)"}
         fox["stats"]["mana"] = {"current": 7000, "max": 7000, "category": "biju", "control": "bom"}
         fox["stats"]["hp"] = {"current": V.hp_max(c, fox)[0], "max": V.hp_max(c, fox)[0]}
@@ -1277,7 +1299,7 @@ class NarutoEntryPointsTest(SandboxCase):
         self.assertIn("CANON_AGE_UNASKED", codes)  # a idade é pergunta da sessão zero, sem padrão
         self.assertIn("POWER_BELOW_DIAL", codes)  # ninjutsu C e atributo humano abaixo do SS
         c = Campaign.open("teto")
-        god = {"id": "pc_x", "kind": "pc", "stats": {"attributes": {"CHAKRA": 32}, "ceiling": {"max": 32, "why": "overpower"}}}
+        god = {"id": "pc_x", "kind": "pc", "stats": {"attributes": {"ESP": 32}, "ceiling": {"max": 32, "why": "overpower"}}}
         for origin, refused in (("native", True), ("reincarnated_with_patron", False)):
             c.meta["config"]["origin"] = origin
             rep = Report()
@@ -1300,11 +1322,11 @@ class NarutoEntryPointsTest(SandboxCase):
         new_campaign("alma", universe="naruto", preset="konoha_formacao_dos_times", pc="pc_x")
         c = Campaign.open("alma")
         c.meta["config"].update({"origin": "native", "divine_soul": True})
-        god = {"id": "pc_x", "kind": "pc", "stats": {"attributes": {"CHAKRA": 32}, "ceiling": {"max": 32, "why": "o próximo Sábio"}}}
+        god = {"id": "pc_x", "kind": "pc", "stats": {"attributes": {"ESP": 32}, "ceiling": {"max": 32, "why": "o próximo Sábio"}}}
         rep = Report()
         opt_in.check_levels(c, god, rep, "pc")
         self.assertNotIn("ATTRIBUTE_CEILING", rep.codes())  # nativo, sem patrono, divino
-        sage = {"id": "pc_x", "kind": "pc", "stats": {"attributes": {"CHAKRA": 28}},
+        sage = {"id": "pc_x", "kind": "pc", "stats": {"attributes": {"ESP": 28}},
                 "abilities": {"traits": [{"id": "o_chakra_do_sabio", "name": "O Chakra do Sábio"}]}}
         c.meta["config"]["divine_soul"] = False
         rep = Report()
@@ -1334,7 +1356,7 @@ class NarutoEntryPointsTest(SandboxCase):
 
 KAKASHI = {"id": "npc_kakashi", "kind": "npc", "status": "alive",
            "profile": {"name": "Hatake Kakashi", "race": "race_humano", "sex": "m", "appearance": "x"},
-           "stats": {"attributes": {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16},
+           "stats": {"attributes": {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16},
                      "hp": {"current": 400, "max": 400}, "mana": {"current": 300, "max": 300, "category": "alta", "control": "bom"},
                      "ac": 34},
            "abilities": {"disciplines": {"ninjutsu": "S", "sensoriamento": "A", "doton": "A", "furtividade": "A"},
@@ -1363,14 +1385,14 @@ class NarutoWeakerWinsByPlanTest(NarutoSheetCase):
     def test_hiding_the_chakra_is_a_contest_with_both_domains(self):
         res = checks.run_check(self.c, "pc_shin", None, "vs:npc_kakashi", skill="suprimir_chakra", rng=lambda s: 10)
         self.assertEqual(res["roll"]["form"], "disputa")  # era a passiva 36: o genin só passava no 20 natural
-        self.assertEqual((res["roll"]["modifier"], res["opponent_roll"]["modifier"]), (16, 26))  # CHAKRA 14 + C +2 × INT 20 + A +6
+        self.assertEqual((res["roll"]["modifier"], res["opponent_roll"]["modifier"]), (16, 24))  # ESP 14 + C +2 × ESP 18 + A +6 (P-14: achar era a INT 20)
 
     def test_the_actor_adds_its_own_domain_like_the_resister(self):
         sheet = self.c.character("npc_kakashi")
         sheet["abilities"]["disciplines"]["furtividade"] = "A"
         self.write("npc_kakashi", sheet)
         res = checks.run_check(self.c, "npc_kakashi", None, "vs:pc_shin", skill="percepcao_corpo", rng=lambda s: 10)
-        self.assertEqual(res["roll"]["modifier"], 26)  # INT 20 + furtividade A +6 sem --rank-of (o Kabuto rolava sem o ninjutsu A)
+        self.assertEqual(res["roll"]["modifier"], 24)  # ESP 18 (P-14; era a INT 20) + furtividade A +6 sem --rank-of (o Kabuto rolava sem o ninjutsu A)
 
     def test_against_the_pc_the_die_always_rolls(self):
         from engine.combat import run_attack
@@ -1386,7 +1408,7 @@ class NarutoWeakerWinsByPlanTest(NarutoSheetCase):
         tid = self.propose(self.c, player_input="o clone distrai e o Shin vem por baixo da terra")
         res = checks.run_check(self.c, "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 10, turn=tid,
                                opening="clone que cobre o chakra")
-        self.assertEqual(res["roll"]["dc"], 30)  # 10 + INT 20, sem a furtividade A +6
+        self.assertEqual(res["roll"]["dc"], 28)  # 10 + ESP 18 (P-14), sem a furtividade A +6
         self.assertIn("abertura", res["provenance"])
         with self.assertRaises(Exception) as used:
             checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 10,
@@ -1406,18 +1428,21 @@ class NarutoWeakerWinsByPlanTest(NarutoSheetCase):
         self.assertIn("abertura", out["line"])
         self.assertEqual(out["rolls"][0]["dc"], 34 - 6)  # sem o taijutsu A +6 (attributes.json#derived.ac.rank_bonus_of)
 
-    # Leva 367 (achado do DEV shaka_tenshinkage T000026–T000029, 'VEL 33 contra CD 36 do Kakashi'): a linha punha o atributo cru
+    # Leva 367 (achado do DEV shaka_tenshinkage T000026–T000029, 'AGI 33 contra CD 36 do Kakashi'): a linha punha o atributo cru
     # contra a CD e dava sucesso automático sem dado. NSM §32 v3.3 (o autor, 29/12): contra alguém, a escala decide o SE e o dado
     # roda o QUANTO; quem está acima não perde, e o dado abaixo da CD é o mínimo, raspando.
     def divine_speed(self):
         sheet = self.c.character("pc_shin")
-        sheet["stats"]["attributes"]["VEL"] = 33  # o Shaka: a alma divina passa de 20
+        sheet["stats"]["attributes"]["AGI"] = 33  # o Shaka: a alma divina passa de 20
         self.write("pc_shin", sheet)
 
     def test_against_someone_the_die_decides_and_below_the_dc_fails(self):
         """O autor, 2026-12-30: 'd20+33, 1 no dado, 34 contra 36: raspando? isso nem sentido faz'. Contra alguém, D&D."""
         self.divine_speed()
-        res = checks.run_check(self.c, "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 1)
+        sharp = json.loads(json.dumps(KAKASHI))
+        sharp["stats"]["attributes"]["ESP"] = 20  # o caso do autor, CD 36 (a percepção é o ESP desde a P-14; era a INT 20)
+        self.write("npc_kakashi", sharp)
+        res = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 1)
         roll = res["roll"]
         self.assertEqual((roll["dc"], roll["modifier"], roll["dice"], roll["total"]), (36, 33, [1], 34))
         self.assertIn(roll["degree"], ("failure", "critical_failure"))  # 34 < 36: falhou (o 1 natural, a falha crítica de sempre)
@@ -1457,7 +1482,7 @@ class NarutoMaskTest(NarutoSheetCase):
         super().setUp()
         self.write("npc_kakashi", {**KAKASHI, "profile": {**KAKASHI["profile"], "name": "Jōnin de teste"}})  # sem o cânone a ligar
         sheet = self.c.character("pc_shin")
-        sheet["stats"]["attributes"] = {"CHAKRA": 30, "INT": 30, "FOR": 30, "VEL": 30, "VONT": 30, "CAR": 30}
+        sheet["stats"]["attributes"] = {"FOR": 30, "AGI": 30, "VIT": 30, "INT": 30, "ESP": 30, "CAR": 30}
         sheet["stats"]["ceiling"] = {"max": 30, "why": "o corpo da Besta (teste da máscara)"}
         sheet["stats"]["hp"] = {"current": 410, "max": 410}
         sheet["abilities"]["disciplines"] = {"ninjutsu": "SS", "katon": "SS"}
@@ -1469,13 +1494,13 @@ class NarutoMaskTest(NarutoSheetCase):
 
     def test_the_mask_caps_attribute_and_domain_and_the_failure_is_real(self):
         res = checks.run_check(self.c, "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 10)
-        self.assertEqual(res["roll"]["modifier"], 10)  # VEL 30 sob a máscara C: até 10
+        self.assertEqual(res["roll"]["modifier"], 10)  # AGI 30 sob a máscara C: até 10
         self.assertEqual(res["roll"]["degree"], "failure")  # 20 contra 36: o genin não passa pelo Kakashi
         self.assertIn("máscara C", res["provenance"])
         from engine.combat import run_attack
         hit = run_attack(Campaign.open("sonda"), "npc_kakashi", "pc_shin", weapon="desarmado", rng=lambda s: 10)["rolls"][0]
-        self.assertEqual(hit["dc"], 10 + 10 + 2)  # a CA do genin: 10 + VEL 10 + C +2, não a 53 da ficha
-        self.assertEqual(self.c.character("pc_shin")["stats"]["attributes"]["VEL"], 30)  # a ficha gravada não muda
+        self.assertEqual(hit["dc"], 10 + 10 + 2)  # a CA do genin: 10 + AGI 10 + C +2, não a 53 da ficha
+        self.assertEqual(self.c.character("pc_shin")["stats"]["attributes"]["AGI"], 30)  # a ficha gravada não muda
 
     def test_a_bigger_jutsu_is_taking_the_mask_off(self):
         from engine import magic
@@ -1492,6 +1517,9 @@ class NarutoMaskTest(NarutoSheetCase):
         with self.assertRaises(Exception) as ctx:
             checks.run_mask_probe(self.c, "npc_kakashi", "pc_shin", "intuicao")
         self.assertEqual(ctx.exception.code, "MASK_NO_MOTIVE")
+        sharp = json.loads(json.dumps(KAKASHI))
+        sharp["stats"]["attributes"]["ESP"] = 20  # o empate de 40 que o teste mede (a Intuição é o ESP desde a P-14; era a INT 20)
+        self.write("npc_kakashi", {**sharp, "profile": {**KAKASHI["profile"], "name": "Jōnin de teste"}})
         tid = self.propose(self.c)
         res = checks.run_mask_probe(Campaign.open("sonda"), "npc_kakashi", "pc_shin", "intuicao", turn=tid, rng=lambda s: 20,
                                     motive="o genin desviou da kunai sem olhar")
@@ -1504,7 +1532,7 @@ class NarutoMaskTest(NarutoSheetCase):
         self.assertEqual(len(checks.mask_suspicions(c, "npc_kakashi", "pc_shin")), 1)  # gravada: agora é estado do Kakashi
         tid2 = self.propose(c)
         sure = checks.run_mask_probe(Campaign.open("sonda"), "npc_kakashi", "pc_shin", "percepcao", turn=tid2, rng=lambda s: 10)
-        self.assertEqual(sure["roll"]["contest"], "sensing")  # a certeza é a disputa: supressão (CHAKRA + ninjutsu) × sensoriamento
+        self.assertEqual(sure["roll"]["contest"], "sensing")  # a certeza é a disputa: supressão (ESP + ninjutsu) × sensoriamento
         self.assertIsNone(sure["mask_item"])  # ninjutsu SS contra sensoriamento A: quem está 2+ acima não perde (NSM §32 v3.3)
 
 
@@ -1513,7 +1541,7 @@ class _StealthSheets(NarutoSheetCase):
 
     def setUp(self):
         super().setUp()
-        self.put("npc_jonin", {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16},
+        self.put("npc_jonin", {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16},
                  {"furtividade": "A", "sensoriamento": "A", "doton": "A"}, traits=[])
 
     def put(self, cid, attrs, discs, traits=(), conditions=()):
@@ -1537,10 +1565,10 @@ class NarutoStealthChannelsTest(_StealthSheets):
     chakra, e o que vem do dōjutsu só com o olho aberto; névoa, escuridão e fumaça tiram 5 da vista, não do faro. Fichas
     genéricas: um jōnin INT 20 e um genin; nada de campanha."""
 
-    def test_the_body_is_found_with_int_and_stealth_never_the_sensing(self):
+    def test_the_body_is_found_with_esp_and_stealth_never_the_sensing(self):
         res = self.hide()
-        self.assertEqual(res["roll"]["dc"], 10 + 20 + 6)  # INT 20 + furtividade A: o sensoriamento A não entra
-        self.assertEqual(res["roll"]["modifier"], 13)  # VEL 13, sem furtividade na ficha
+        self.assertEqual(res["roll"]["dc"], 10 + 18 + 6)  # ESP 18 (P-14; era a INT 20) + furtividade A: o sensoriamento A não entra
+        self.assertEqual(res["roll"]["modifier"], 13)  # AGI 13, sem furtividade na ficha
         sheet = self.c.character("pc_shin")
         sheet["abilities"]["disciplines"]["furtividade"] = "B"
         (self.c.root / "entities" / "characters" / "pc_shin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
@@ -1553,36 +1581,36 @@ class NarutoStealthChannelsTest(_StealthSheets):
         self.assertEqual(ctx.exception.code, "SKILL_CHANNEL")
 
     def test_the_nose_adds_five_and_a_strong_smell_takes_it(self):
-        self.put("npc_jonin", {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}, {"furtividade": "A"},
+        self.put("npc_jonin", {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}, {"furtividade": "A"},
                  traits=[{"id": "faro", "kind": "sense", "sense": "faro", "name": "Faro", "passive": True}])
-        self.assertEqual(self.hide()["roll"]["dc"], 41)
-        self.assertEqual(self.hide(sem_faro="o perfume da gueixa")["roll"]["dc"], 36)
-        self.assertEqual(self.hide(skill="maos_leves")["roll"]["dc"], 36)  # o faro não vê a mão
+        self.assertEqual(self.hide()["roll"]["dc"], 39)  # ESP 18 (P-14)
+        self.assertEqual(self.hide(sem_faro="o perfume da gueixa")["roll"]["dc"], 34)  # ESP 18 (P-14)
+        self.assertEqual(self.hide(skill="maos_leves")["roll"]["dc"], 34)  # ESP 18 (P-14); o faro não vê a mão
 
     def test_mist_takes_five_from_the_eye_not_from_the_nose(self):
-        self.assertEqual(self.hide(encoberto=True)["roll"]["dc"], 31)
-        self.put("npc_jonin", {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}, {"furtividade": "A"},
+        self.assertEqual(self.hide(encoberto=True)["roll"]["dc"], 29)  # ESP 18 (P-14)
+        self.put("npc_jonin", {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}, {"furtividade": "A"},
                  traits=[{"id": "faro", "kind": "sense", "sense": "faro", "name": "Faro", "passive": True}])
-        self.assertEqual(self.hide(encoberto=True)["roll"]["dc"], 41)  # a névoa do Zabuza contra os ninken
+        self.assertEqual(self.hide(encoberto=True)["roll"]["dc"], 39)  # ESP 18 (P-14); a névoa do Zabuza contra os ninken
 
     def test_the_dojutsu_counts_only_open(self):
         eye = [{"id": "sharingan", "kind": "sense", "sense": "sharingan", "name": "Sharingan", "passive": True}]
-        self.put("npc_jonin", {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16},
+        self.put("npc_jonin", {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16},
                  {"furtividade": "A", "sensoriamento": "A"}, traits=eye)
-        self.assertEqual(self.hide(skill="maos_leves")["roll"]["dc"], 36)  # coberto pela bandana
+        self.assertEqual(self.hide(skill="maos_leves")["roll"]["dc"], 34)  # ESP 18 (P-14); coberto pela bandana
         sup = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_jonin", skill="suprimir_chakra", rng=lambda s: 10)
-        self.assertEqual(sup["opponent_roll"]["modifier"], 20)  # o sensoriamento A pelo olho fechado soma 0
+        self.assertEqual(sup["opponent_roll"]["modifier"], 18)  # ESP 18 (P-14); o sensoriamento A pelo olho fechado soma 0
         self.assertIn("dojutsu_ativo", sup["provenance"])
-        self.put("npc_jonin", {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16},
+        self.put("npc_jonin", {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16},
                  {"furtividade": "A", "sensoriamento": "A"}, traits=eye, conditions=[{"id": "dojutsu_ativo"}])
-        self.assertEqual(self.hide(skill="maos_leves")["roll"]["dc"], 41)  # aberto: lê o movimento
-        self.assertEqual(self.hide()["roll"]["dc"], 36)  # mas não vê o corpo escondido
+        self.assertEqual(self.hide(skill="maos_leves")["roll"]["dc"], 39)  # ESP 18 (P-14); aberto: lê o movimento
+        self.assertEqual(self.hide()["roll"]["dc"], 34)  # ESP 18 (P-14); mas não vê o corpo escondido
         sup = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_jonin", skill="suprimir_chakra", rng=lambda s: 10)
-        self.assertEqual(sup["opponent_roll"]["modifier"], 26)
+        self.assertEqual(sup["opponent_roll"]["modifier"], 24)  # ESP 18 + A (P-14)
 
     def test_the_sensor_always_senses_and_old_sheets_keep_it(self):
         sup = checks.run_check(self.c, "pc_shin", None, "vs:npc_jonin", skill="suprimir_chakra", rng=lambda s: 10)
-        self.assertEqual(sup["opponent_roll"]["modifier"], 26)  # ficha sem sentido de porta: sente como antes
+        self.assertEqual(sup["opponent_roll"]["modifier"], 24)  # ESP 18 + A (P-14); ficha sem sentido de porta: sente como antes
 
     def test_the_hiding_jutsu_counts_unless_an_open_eye_sees_through(self):
         sheet = self.c.character("pc_shin")
@@ -1590,7 +1618,7 @@ class NarutoStealthChannelsTest(_StealthSheets):
         (self.c.root / "entities" / "characters" / "pc_shin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
         self.assertEqual(self.hide(hiding="doton:cobertura")["roll"]["modifier"], 13 + 6)
         self.assertEqual(self.hide(hiding="doton:camuflagem")["roll"]["modifier"], 13 + 6)
-        self.put("npc_jonin", {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}, {"furtividade": "A"},
+        self.put("npc_jonin", {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}, {"furtividade": "A"},
                  traits=[{"id": "sharingan", "kind": "sense", "sense": "sharingan", "name": "Sharingan", "passive": True}],
                  conditions=[{"id": "dojutsu_ativo"}])
         res = self.hide(hiding="doton:camuflagem")
@@ -1602,7 +1630,7 @@ class NarutoStealthChannelsTest(_StealthSheets):
         self.assertEqual(ctx.exception.code, "BAD_ARGS")
 
     def test_the_active_search_uses_the_sense_as_advantage(self):
-        self.put("npc_jonin", {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}, {"furtividade": "A"},
+        self.put("npc_jonin", {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}, {"furtividade": "A"},
                  traits=[{"id": "faro", "kind": "sense", "sense": "faro", "name": "Faro", "passive": True}])
         res = checks.run_check(self.c, "npc_jonin", None, "vs:pc_shin", skill="percepcao_corpo", rng=lambda s: 10)
         self.assertEqual((res["roll"]["mode"], res["roll"]["dc"]), ("adv", 10 + 13))  # contra a furtividade passiva dele
@@ -1620,52 +1648,52 @@ class NarutoSageKillingIntentGrappleTest(_StealthSheets):
     somam a arte do corpo dos dois lados. Fichas genéricas."""
 
     def test_sage_mode_is_a_state_and_counts_only_on(self):
-        attrs = {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}
+        attrs = {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}
         self.put("npc_jonin", attrs, {"furtividade": "A", "senjutsu": "S"},
                  traits=[{"id": "faro", "kind": "sense", "sense": "faro", "name": "Faro", "passive": True}])
-        self.assertEqual(self.hide()["roll"]["dc"], 41)  # sem o modo: o faro
+        self.assertEqual(self.hide()["roll"]["dc"], 39)  # sem o modo: o faro (ESP 18, P-14: a percepção era a INT 20)
         self.put("npc_jonin", attrs, {"furtividade": "A", "senjutsu": "S"},
                  traits=[{"id": "faro", "kind": "sense", "sense": "faro", "name": "Faro", "passive": True}],
                  conditions=[{"id": "modo_sabio"}])
-        self.assertEqual(self.hide()["roll"]["dc"], 42)  # o maior, não 47
-        self.assertEqual(self.hide(encoberto=True)["roll"]["dc"], 42)  # sente sem os olhos
+        self.assertEqual(self.hide()["roll"]["dc"], 40)  # o maior, não 45 (ESP 18, P-14)
+        self.assertEqual(self.hide(encoberto=True)["roll"]["dc"], 40)  # ESP 18 (P-14); sente sem os olhos
         from engine import rules as R
-        self.assertEqual(R.effective_attribute(self.c.universe, self.c.character("npc_jonin"), "VEL")[0], 22)  # +4 nos físicos
+        self.assertEqual(R.effective_attribute(self.c.universe, self.c.character("npc_jonin"), "AGI")[0], 22)  # +4 nos físicos
 
     def test_sage_mode_senses_chakra_with_plus_six_even_with_the_eye_closed(self):
-        attrs = {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}
+        attrs = {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}
         eye = [{"id": "sharingan", "kind": "sense", "sense": "sharingan", "name": "Sharingan", "passive": True}]
         self.put("npc_jonin", attrs, {"sensoriamento": "A"}, traits=eye, conditions=[{"id": "modo_sabio"}])
         sup = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_jonin", skill="suprimir_chakra", rng=lambda s: 10)
-        self.assertEqual(sup["opponent_roll"]["modifier"], 20 + 6 + 6)
+        self.assertEqual(sup["opponent_roll"]["modifier"], 18 + 6 + 6)  # ESP 18 (P-14)
         res = checks.run_check(Campaign.open("sonda"), "npc_jonin", None, "mundo:B", skill="percepcao", rng=lambda s: 10)
-        self.assertEqual(res["roll"]["modifier"], 20 + 6 + 6)
+        self.assertEqual(res["roll"]["modifier"], 18 + 6 + 6)  # ESP 18 (P-14)
 
     def test_killing_intent_freezes_only_two_levels_below(self):
-        attrs = {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}
+        attrs = {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}
         self.put("npc_jonin", attrs, {"ninjutsu": "S"})
         self.put("npc_par", attrs, {"ninjutsu": "A"})
         with self.assertRaises(Exception) as ctx:
-            checks.run_check(Campaign.open("sonda"), "npc_par", None, "passive:npc_jonin:CHAKRA:ninjutsu", skill="vontade",
+            checks.run_check(Campaign.open("sonda"), "npc_par", None, "passive:npc_jonin:ESP:ninjutsu", skill="vontade",
                              intent="npc_jonin", rng=lambda s: 10)
         self.assertEqual(ctx.exception.code, "KI_NO_FREEZE")  # A diante de S: sente, não congela
-        res = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "passive:npc_jonin:CHAKRA:ninjutsu", skill="vontade",
+        res = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "passive:npc_jonin:ESP:ninjutsu", skill="vontade",
                                intent="npc_jonin", rng=lambda s: 10)
         self.assertIn("a falha vomita ou desmaia", res["provenance"])  # katon C diante de S: 3 abaixo (Sasuke e o Orochimaru)
         self.put("npc_par", attrs, {"ninjutsu": "B"})
-        res = checks.run_check(Campaign.open("sonda"), "npc_par", None, "passive:npc_jonin:CHAKRA:ninjutsu", skill="vontade",
+        res = checks.run_check(Campaign.open("sonda"), "npc_par", None, "passive:npc_jonin:ESP:ninjutsu", skill="vontade",
                                intent="npc_jonin", rng=lambda s: 10)
         self.assertIn("a falha congela", res["provenance"])  # B diante de S: 2 abaixo
         with self.assertRaises(Exception) as bad:
-            checks.run_check(Campaign.open("sonda"), "pc_shin", None, "passive:npc_par:CHAKRA:ninjutsu", skill="vontade",
+            checks.run_check(Campaign.open("sonda"), "pc_shin", None, "passive:npc_par:ESP:ninjutsu", skill="vontade",
                              intent="npc_jonin", rng=lambda s: 10)
         self.assertEqual(bad.exception.code, "BAD_ARGS")
 
     def test_grapple_adds_the_body_art_on_both_sides(self):
-        attrs = {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}
+        attrs = {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}
         self.put("npc_jonin", attrs, {"ninjutsu": "A"})
         res = self.hide(skill="agarrar")
-        self.assertEqual((res["roll"]["modifier"], res["roll"]["dc"]), (11 + 1, 10 + 18))  # goken D +1; escapa pela VEL, a maior
+        self.assertEqual((res["roll"]["modifier"], res["roll"]["dc"]), (11 + 1, 10 + 18))  # goken D +1; escapa pela AGI, a maior
         sheet = self.c.character("npc_jonin")
         sheet["abilities"]["sword"] = {"school": "goken", "rank": "S"}
         (self.c.root / "entities" / "characters" / "npc_jonin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")

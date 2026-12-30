@@ -112,7 +112,7 @@
   },
   "taijutsu_without_chakra": {
     "source": "NSM §17 (source/rules/TAIJUTSU.md) (T-064)",
-    "rule": "taijutsu não gasta chakra e funciona sob supressão; o rank alto pede atributo físico (FOR, VEL), não domínio de chakra"
+    "rule": "taijutsu não gasta chakra e funciona sob supressão; o rank alto pede atributo físico (FOR, AGI), não domínio de chakra"
   },
   "death": {
     "permanence": "a morte é real e não se desfaz de graça (CAN-24); o corpo reanimado não é o morto de volta (CAN-26); o que devolve vida custa outra (Kishō Tensei, Rinne Tensei: kinjutsu)",
@@ -161,7 +161,7 @@
     "envenenado": {
       "source": "rpg_adaptation (Demiurgus, 2026-12-27, N3): decisão do autor no pop-up das ferramentas, 'Efeito, uso único'; a lista é a da NSM §27 (source/rules/DISCIPLINAS.md); o preço pela régua 1 ryō ≈ 10 ienes (§36-4 ①), perto da kunai de 300; o efeito nunca é dano por si: o dano é da escada (rules/ranks.json#spell_damage) ou da arte; a cura pela NSM §24 (Iryō: Aprendiz trata veneno, Proficiente o grave)",
       "per_turn": "1d6 (forte: 2d6)",
-      "end": "antídoto do mesmo veneno, iryō ninjutsu (Aprendiz o comum, Proficiente o forte) ou o fim da luta com o veneno comum (VONT contra CD mundo:C a cada hora fora dela)"
+      "end": "antídoto do mesmo veneno, iryō ninjutsu (Aprendiz o comum, Proficiente o forte) ou o fim da luta com o veneno comum (ESP contra CD mundo:C a cada hora fora dela)"
     },
     "clones": {
       "source": "decisão do autor de 2026-12-27 (pop-up do N3: 'Grupo com teto'); a técnica pela NSM §17 e §28 (source/rules/NINJUTSU.md e DISCIPLINAS.md): clones sólidos que agem e pensam, o chakra dividido por igual (reserva ÷ nº de corpos), a memória que volta ao desfazer, o desmaio de dezenas desfazendo juntos",
@@ -177,13 +177,13 @@
         "SS": 8
       },
       "hit": "um golpe limpo desfaz um clone (count − 1); o ataque em área desfaz os que estavam nela; o clone nunca tem PV próprio",
-      "dispel": "ao desfazer, a memória e o treino voltam ao conjurador (o treino com clones: engine train --clones); 10 ou mais de uma vez pedem VONT contra CD mundo:C (100 ou mais: mundo:B), e a falha é atordoado e exausto",
+      "dispel": "ao desfazer, a memória e o treino voltam ao conjurador (o treino com clones: engine train --clones); 10 ou mais de uma vez pedem ESP contra CD mundo:C (100 ou mais: mundo:B), e a falha é atordoado e exausto",
       "end": "op remove conditions[id=clones] quando o último se desfaz ou o conjurador os desfaz"
     },
     "manto_bijuu": {
       "source": "decisão do autor de 2026-12-27 (pop-up do N3: a escada por cauda para todo jinchūriki e os dois caminhos da parceria)",
       "effect": "o estado da Besta no jinchūriki: os números e o preço de cada degrau em rules/origins.json#sealed_power.steps; o engine soma mechanics no atributo",
-      "enter": "op append conditions {id: manto_bijuu, step, caudas, path?, mechanics: {FOR, VEL}} pela tabela, no turno em que entra (o vazamento pela emoção, o resto pelo degrau da Besta em conditions.selado.access)",
+      "enter": "op append conditions {id: manto_bijuu, step, caudas, path?, mechanics: {FOR, AGI}} pela tabela, no turno em que entra (o vazamento pela emoção, o resto pelo degrau da Besta em conditions.selado.access)",
       "end": "op remove; ao sair do manto completo, a pele descasca (o preço do degrau)"
     },
     "dojutsu_ativo": {
@@ -193,10 +193,10 @@
     },
     "modo_sabio": {
       "source": "decisão do autor de 2026-12-30 (pop-up da leva 370): 'Ativa; o preço varia' e '+6 nos dois canais, sem empilhar'; NSM §25 (source/rules/DISCIPLINAS.md: +4 nos físicos, +6 em Percepção); Narutopedia, Sage Mode ('the gatherer must remain absolutely still'; 'Users have at times been shown entering Sage Mode without this preparation'; Kabuto com as células do Jūgo: 'continuously collect the energy even while moving'; 'can sense attacks without the need to see them')",
-      "effect": "o Modo Sábio aberto: +4 em FOR e VEL (o engine soma, rules/combat.json#conditions.modo_sabio.mechanics); o sentido do sábio (rules/checks.json#senses.list.modo_sabio): +6 em achar o corpo, sem os olhos, e +6 sentindo chakra, que ele sente o tempo todo; o +1 rank efetivo nos jutsu da §25 o Mestre aplica",
+      "effect": "o Modo Sábio aberto: +4 em FOR e AGI (o engine soma, rules/combat.json#conditions.modo_sabio.mechanics); o sentido do sábio (rules/checks.json#senses.list.modo_sabio): +6 em achar o corpo, sem os olhos, e +6 sentindo chakra, que ele sente o tempo todo; o +1 rank efetivo nos jutsu da §25 o Mestre aplica",
       "mechanics": {
         "FOR": 4,
-        "VEL": 4
+        "AGI": 4
       },
       "enter": "op append conditions {id: modo_sabio} quando entra; op remove quando a energia acumulada acaba. ENTRAR TEM PREÇO (NSM §25): parar e acumular (turnos imóvel), ou o clone que acumula longe e se desfaz. Quem absorve sem parar entra na hora, como ação: o traço com mechanics.sage_entry = 'instantanea' (Kabuto e Jūgo pelas células do clã, ou o traço de mesa que o diga). Ninguém do cânone fica no modo para sempre"
     }

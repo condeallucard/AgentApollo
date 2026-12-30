@@ -128,8 +128,9 @@ class Universe:
         return list(self.manifest["attributes"])
 
     def role(self, name: str) -> str | None:
-        """O atributo do universo que cumpre o papel do engine (FOR, AGI, VIT, INT, CON, CAR), ou None se ele não tem
-        esse papel (Demiurgus T-034: o manifesto mapeia o papel em ``attribute_aliases``)."""
+        """O atributo do universo que cumpre o papel do engine (FOR, AGI, VIT, INT, SAB, CAR; CON é o da conjuração), ou None
+        se ele não tem esse papel (Demiurgus T-034: o manifesto mapeia o papel em ``attribute_aliases``; a tabela que o
+        Mestre lê é ``rules/attributes.json#roles``, P-14)."""
         name = self.manifest.get("attribute_aliases", {}).get(name.upper(), name.upper())
         return name if name in self.attributes else None
 

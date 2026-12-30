@@ -11,9 +11,9 @@
       ]
     },
     {
-      "when": "D&D, Destreza, Sabedoria, Constituição, Força, Inteligência, Carisma, qual atributo é qual, atributo equivalente, cruzamento",
+      "when": "D&D, Destreza, Sabedoria, Constituição, Força, Inteligência, Carisma, qual atributo é qual, atributo equivalente, cruzamento, atributos base, os seis atributos",
       "see": [
-        "rules/attributes.json#dnd_crossing",
+        "rules/attributes.json#roles",
         "rules/checks.json#skills"
       ]
     },

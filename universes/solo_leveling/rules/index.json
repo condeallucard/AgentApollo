@@ -3,6 +3,13 @@
   "note": "as palavras do Mestre numa cena → onde está a regra; só ponteiro",
   "situations": [
     {
+      "when": "D&D, Destreza, Sabedoria, Constituição, Força, Inteligência, Carisma, qual atributo é qual, atributo equivalente, cruzamento, atributos base, os seis atributos",
+      "see": [
+        "rules/attributes.json#roles",
+        "rules/checks.json#skills"
+      ]
+    },
+    {
       "when": "truque, emboscada, surpresa, o alvo não sabe, abertura, plano contra quem é mais forte, distração, clone, terreno preparado, contra o PC, NPC muito acima do PC, PC muito abaixo",
       "see": [
         "rules/checks.json#opening",

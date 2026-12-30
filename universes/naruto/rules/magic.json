@@ -124,7 +124,7 @@
         "below": 0.25,
         "name": "trêmulo",
         "penalty": -3,
-        "body": "visão embaça, mãos tremem; jutsu A pede Vontade CD 13 para não falhar"
+        "body": "visão embaça, mãos tremem; jutsu A pede ESP (a vontade) CD 13 para não falhar"
       },
       {
         "below": 0.1,
@@ -241,7 +241,7 @@
   },
   "false_seal": {
     "source": "NSM §7 (source/rules/CHAKRA.md) (T-053)",
-    "rule": "selo inverso ou falso: começar sequência conhecida e trocar no último selo; INT contra a Percepção do alvo (INT + sensoriamento); sucesso engana a reação dele"
+    "rule": "selo inverso ou falso: começar sequência conhecida e trocar no último selo; INT contra a Percepção do alvo (ESP + sensoriamento); sucesso engana a reação dele"
   },
   "nature_wheel": {
     "source": "NSM §12 (source/rules/NINJUTSU.md) (T-054, T-055); CAN-03",
@@ -495,7 +495,7 @@
   },
   "sensing": {
     "source": "NSM §9-4 (source/rules/PROGRESSAO.md) (T-096)",
-    "rule": "percepção = INT + domínio em sensoriamento (derivada, não atributo); sensoriamento é disciplina sem teto de rank; esconder o próprio chakra rola NINJUTSU contra a Percepção de quem procura"
+    "rule": "percepção = ESP + domínio em sensoriamento (derivada, não atributo; o ESP desde a P-14, 2026-12-30); sensoriamento é disciplina sem teto de rank; esconder o próprio chakra rola NINJUTSU contra a Percepção de quem procura"
   },
   "casting": {
     "source": "NSM §7 (source/rules/CHAKRA.md)",

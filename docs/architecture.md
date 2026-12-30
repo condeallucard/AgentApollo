@@ -450,8 +450,11 @@ nenhum, pergunta-se.
   Cada chave de topo vive numa camada só.
 - **O que só um universo liga** (Demiurgus leva B): o engine lê e, sem a chave,
   não faz nada. `universe.json#resource.label` (o nome do recurso; o campo é
-  `stats.mana`) e `#attribute_aliases` (o papel do engine FOR/AGI/VIT/INT/CON/CAR
-  → o atributo do universo); `rules/magic.json#control`, `#depletion_bands`,
+  `stats.mana`) e `#attribute_aliases` (o papel do engine FOR/AGI/VIT/INT/SAB/CAR,
+  mais CON, o da conjuração → o atributo do universo; todo universo declara os seis
+  com o nome do mundo e o do D&D em `rules/attributes.json#roles`, que o Mestre acha
+  por `engine rules sabedoria`, e o teste `SixRolesTest` cobra; P-14, 2026-12-30);
+  `rules/magic.json#control`, `#depletion_bands`,
   `#stock`, `#transfer`, `#nature_wheel`, `#summon_contract`;
   `rules/combat.json#body_price`; `rules/origins.json#patron.native_allowed` e
   `#native_ceiling`; no cânone, `eras` (`canon get --year`) e `named_from`

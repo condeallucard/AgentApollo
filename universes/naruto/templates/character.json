@@ -20,7 +20,7 @@
     "wound": "o que não perdoa / o arrependimento"
   },
   "stats": {
-    "attributes": {"CHAKRA": 10, "INT": 10, "FOR": 10, "VEL": 10, "VONT": 10, "CAR": 10},
+    "attributes": {"FOR": 10, "AGI": 10, "VIT": 10, "INT": 10, "ESP": 10, "CAR": 10},
     "hp": {"current": 10, "max": 10},
     "mana": {"current": 60, "max": 60, "category": "baixa", "control": "ruim"},
     "ac": 10,

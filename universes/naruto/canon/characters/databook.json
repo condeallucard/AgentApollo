@@ -1,6 +1,6 @@
 {
   "category": "characters",
-  "description": "Pessoas do cânone pela fotografia do databook, uma era por databook (DB1 ano 0, DB2 ano 1–2, DB3 Shippuden ano 3, DB4 fim da série, ano 4+). canon get <id> --year <ano> devolve a da era (T-109). Os números 1–5 ×4 são o PISO do canônico em INT, FOR e VEL; a idade da era decide o que a política de conteúdo permite.",
+  "description": "Pessoas do cânone pela fotografia do databook, uma era por databook (DB1 ano 0, DB2 ano 1–2, DB3 Shippuden ano 3, DB4 fim da série, ano 4+). canon get <id> --year <ano> devolve a da era (T-109). Os números 1–5 ×4 são o PISO do canônico: int → INT, for → FOR, vel → AGI, sta → VIT e gen → ESP (o gen é o único número espiritual do databook: provisional; P-14, decisão do autor de 2026-12-30); a idade da era decide o que a política de conteúdo permite.",
   "defaults": {
     "confidence": "obra"
   },
@@ -91,7 +91,9 @@
           "piso_atributos": {
             "INT": 4,
             "FOR": 4,
-            "VEL": 10
+            "AGI": 10,
+            "VIT": 4,
+            "ESP": 8
           }
         }
       ],
@@ -189,7 +191,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 6,
-            "VEL": 8
+            "AGI": 8,
+            "VIT": 10,
+            "ESP": 8
           }
         },
         {
@@ -218,7 +222,9 @@
           "piso_atributos": {
             "INT": 16,
             "FOR": 6,
-            "VEL": 12
+            "AGI": 12,
+            "VIT": 12,
+            "ESP": 8
           }
         }
       ],
@@ -358,7 +364,9 @@
           "piso_atributos": {
             "INT": 2,
             "FOR": 12,
-            "VEL": 4
+            "AGI": 4,
+            "VIT": 8,
+            "ESP": 2
           }
         },
         {
@@ -386,7 +394,9 @@
           "piso_atributos": {
             "INT": 4,
             "FOR": 14,
-            "VEL": 4
+            "AGI": 4,
+            "VIT": 10,
+            "ESP": 2
           }
         },
         {
@@ -415,7 +425,9 @@
           "piso_atributos": {
             "INT": 8,
             "FOR": 18,
-            "VEL": 8
+            "AGI": 8,
+            "VIT": 14,
+            "ESP": 4
           }
         }
       ],
@@ -577,7 +589,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 16,
-            "VEL": 18
+            "AGI": 18,
+            "VIT": 10,
+            "ESP": 14
           }
         },
         {
@@ -717,7 +731,9 @@
           "piso_atributos": {
             "INT": 20,
             "FOR": 14,
-            "VEL": 16
+            "AGI": 16,
+            "VIT": 8,
+            "ESP": 14
           }
         }
       ],
@@ -790,7 +806,9 @@
           "piso_atributos": {
             "INT": 18,
             "FOR": 14,
-            "VEL": 18
+            "AGI": 18,
+            "VIT": 16,
+            "ESP": 14
           }
         }
       ],
@@ -897,7 +915,9 @@
           "piso_atributos": {
             "INT": 18,
             "FOR": 4,
-            "VEL": 8
+            "AGI": 8,
+            "VIT": 8,
+            "ESP": 14
           }
         },
         {
@@ -1057,7 +1077,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 8,
-            "VEL": 12
+            "AGI": 12,
+            "VIT": 20,
+            "ESP": 10
           }
         },
         {
@@ -1086,7 +1108,9 @@
           "piso_atributos": {
             "INT": 16,
             "FOR": 10,
-            "VEL": 12
+            "AGI": 12,
+            "VIT": 20,
+            "ESP": 14
           }
         }
       ],
@@ -1171,7 +1195,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 8,
-            "VEL": 12
+            "AGI": 12,
+            "VIT": 8,
+            "ESP": 14
           }
         }
       ],
@@ -1318,7 +1344,9 @@
           "piso_atributos": {
             "INT": 16,
             "FOR": 6,
-            "VEL": 16
+            "AGI": 16,
+            "VIT": 8,
+            "ESP": 4
           }
         }
       ],
@@ -1399,7 +1427,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 4,
-            "VEL": 4
+            "AGI": 4,
+            "VIT": 4,
+            "ESP": 12
           }
         },
         {
@@ -1428,7 +1458,9 @@
           "piso_atributos": {
             "INT": 16,
             "FOR": 4,
-            "VEL": 4
+            "AGI": 4,
+            "VIT": 6,
+            "ESP": 14
           }
         },
         {
@@ -1457,7 +1489,9 @@
           "piso_atributos": {
             "INT": 16,
             "FOR": 12,
-            "VEL": 12
+            "AGI": 12,
+            "VIT": 10,
+            "ESP": 14
           }
         }
       ],
@@ -1534,7 +1568,9 @@
           "piso_atributos": {
             "INT": 20,
             "FOR": 14,
-            "VEL": 18
+            "AGI": 18,
+            "VIT": 12,
+            "ESP": 16
           }
         },
         {
@@ -1563,7 +1599,9 @@
           "piso_atributos": {
             "INT": 20,
             "FOR": 14,
-            "VEL": 18
+            "AGI": 18,
+            "VIT": 12,
+            "ESP": 16
           }
         }
       ],
@@ -1646,7 +1684,9 @@
           "piso_atributos": {
             "INT": 16,
             "FOR": 12,
-            "VEL": 12
+            "AGI": 12,
+            "VIT": 10,
+            "ESP": 14
           }
         }
       ],
@@ -1767,7 +1807,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 20,
-            "VEL": 16
+            "AGI": 16,
+            "VIT": 20,
+            "ESP": 10
           }
         }
       ],
@@ -1845,7 +1887,9 @@
           "piso_atributos": {
             "INT": 12,
             "FOR": 14,
-            "VEL": 16
+            "AGI": 16,
+            "VIT": 16,
+            "ESP": 8
           }
         },
         {
@@ -1872,7 +1916,9 @@
           "piso_atributos": {
             "INT": 12,
             "FOR": 14,
-            "VEL": 16
+            "AGI": 16,
+            "VIT": 16,
+            "ESP": 8
           }
         }
       ],
@@ -1927,7 +1973,9 @@
           "piso_atributos": {
             "INT": 10,
             "FOR": 4,
-            "VEL": 8
+            "AGI": 8,
+            "VIT": 6,
+            "ESP": 4
           }
         },
         {
@@ -1956,7 +2004,9 @@
           "piso_atributos": {
             "INT": 12,
             "FOR": 4,
-            "VEL": 8
+            "AGI": 8,
+            "VIT": 6,
+            "ESP": 4
           }
         },
         {
@@ -1985,7 +2035,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 6,
-            "VEL": 10
+            "AGI": 10,
+            "VIT": 8,
+            "ESP": 10
           }
         }
       ],
@@ -2054,7 +2106,9 @@
           "piso_atributos": {
             "INT": 12,
             "FOR": 16,
-            "VEL": 16
+            "AGI": 16,
+            "VIT": 16,
+            "ESP": 8
           }
         }
       ],
@@ -2177,7 +2231,9 @@
           "piso_atributos": {
             "INT": 12,
             "FOR": 10,
-            "VEL": 16
+            "AGI": 16,
+            "VIT": 10,
+            "ESP": 8
           }
         },
         {
@@ -2206,7 +2262,9 @@
           "piso_atributos": {
             "INT": 12,
             "FOR": 10,
-            "VEL": 18
+            "AGI": 18,
+            "VIT": 14,
+            "ESP": 8
           }
         }
       ],
@@ -2370,7 +2428,9 @@
           "piso_atributos": {
             "INT": 4,
             "FOR": 10,
-            "VEL": 14
+            "AGI": 14,
+            "VIT": 6,
+            "ESP": 2
           }
         },
         {
@@ -2396,7 +2456,9 @@
           "piso_atributos": {
             "INT": 6,
             "FOR": 12,
-            "VEL": 16
+            "AGI": 16,
+            "VIT": 8,
+            "ESP": 2
           }
         },
         {
@@ -2425,7 +2487,9 @@
           "piso_atributos": {
             "INT": 8,
             "FOR": 12,
-            "VEL": 18
+            "AGI": 18,
+            "VIT": 10,
+            "ESP": 8
           }
         }
       ],
@@ -2543,7 +2607,9 @@
           "piso_atributos": {
             "INT": 18,
             "FOR": 18,
-            "VEL": 18
+            "AGI": 18,
+            "VIT": 20,
+            "ESP": 12
           }
         },
         {
@@ -2571,7 +2637,9 @@
           "piso_atributos": {
             "INT": 18,
             "FOR": 18,
-            "VEL": 18
+            "AGI": 18,
+            "VIT": 20,
+            "ESP": 12
           }
         }
       ],
@@ -2626,7 +2694,9 @@
           "piso_atributos": {
             "INT": 10,
             "FOR": 20,
-            "VEL": 8
+            "AGI": 8,
+            "VIT": 16,
+            "ESP": 4
           }
         }
       ],
@@ -2727,7 +2797,9 @@
           "piso_atributos": {
             "INT": 18,
             "FOR": 16,
-            "VEL": 16
+            "AGI": 16,
+            "VIT": 18,
+            "ESP": 12
           }
         },
         {
@@ -2820,7 +2892,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 12,
-            "VEL": 8
+            "AGI": 8,
+            "VIT": 14,
+            "ESP": 8
           }
         },
         {
@@ -2849,7 +2923,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 14,
-            "VEL": 10
+            "AGI": 10,
+            "VIT": 16,
+            "ESP": 8
           }
         }
       ],
@@ -2947,7 +3023,9 @@
           "piso_atributos": {
             "INT": 18,
             "FOR": 14,
-            "VEL": 16
+            "AGI": 16,
+            "VIT": 16,
+            "ESP": 14
           }
         }
       ],
@@ -2992,7 +3070,9 @@
           "piso_atributos": {
             "INT": 16,
             "FOR": 8,
-            "VEL": 12
+            "AGI": 12,
+            "VIT": 16,
+            "ESP": 6
           }
         }
       ],
@@ -3059,7 +3139,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 12,
-            "VEL": 18
+            "AGI": 18,
+            "VIT": 18,
+            "ESP": 12
           }
         },
         {
@@ -3407,7 +3489,9 @@
           "piso_atributos": {
             "INT": 12,
             "FOR": 20,
-            "VEL": 20
+            "AGI": 20,
+            "VIT": 20,
+            "ESP": 12
           }
         },
         {
@@ -3436,7 +3520,9 @@
           "piso_atributos": {
             "INT": 12,
             "FOR": 20,
-            "VEL": 20
+            "AGI": 20,
+            "VIT": 20,
+            "ESP": 12
           }
         }
       ],
@@ -3548,7 +3634,9 @@
           "piso_atributos": {
             "INT": 8,
             "FOR": 12,
-            "VEL": 12
+            "AGI": 12,
+            "VIT": 16,
+            "ESP": 16
           }
         }
       ],
@@ -3863,7 +3951,9 @@
           "piso_atributos": {
             "INT": 20,
             "FOR": 8,
-            "VEL": 10
+            "AGI": 10,
+            "VIT": 8,
+            "ESP": 12
           }
         },
         {
@@ -3892,7 +3982,9 @@
           "piso_atributos": {
             "INT": 20,
             "FOR": 8,
-            "VEL": 10
+            "AGI": 10,
+            "VIT": 12,
+            "ESP": 12
           }
         },
         {
@@ -4060,7 +4152,9 @@
           "piso_atributos": {
             "INT": 16,
             "FOR": 4,
-            "VEL": 8
+            "AGI": 8,
+            "VIT": 10,
+            "ESP": 10
           }
         }
       ],
@@ -4155,7 +4249,9 @@
           "piso_atributos": {
             "INT": 20,
             "FOR": 14,
-            "VEL": 18
+            "AGI": 18,
+            "VIT": 14,
+            "ESP": 20
           }
         }
       ],
@@ -4273,7 +4369,9 @@
           "piso_atributos": {
             "INT": 6,
             "FOR": 14,
-            "VEL": 16
+            "AGI": 16,
+            "VIT": 12,
+            "ESP": 2
           }
         },
         {
@@ -4302,7 +4400,9 @@
           "piso_atributos": {
             "INT": 8,
             "FOR": 18,
-            "VEL": 18
+            "AGI": 18,
+            "VIT": 14,
+            "ESP": 4
           }
         }
       ],
@@ -4378,7 +4478,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 12,
-            "VEL": 14
+            "AGI": 14,
+            "VIT": 12,
+            "ESP": 12
           }
         }
       ],
@@ -4427,7 +4529,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 12,
-            "VEL": 12
+            "AGI": 12,
+            "VIT": 8,
+            "ESP": 4
           }
         }
       ],
@@ -4516,7 +4620,9 @@
           "piso_atributos": {
             "INT": 18,
             "FOR": 16,
-            "VEL": 18
+            "AGI": 18,
+            "VIT": 14,
+            "ESP": 14
           }
         },
         {
@@ -4545,7 +4651,9 @@
           "piso_atributos": {
             "INT": 18,
             "FOR": 16,
-            "VEL": 18
+            "AGI": 18,
+            "VIT": 14,
+            "ESP": 14
           }
         }
       ],
@@ -4625,7 +4733,9 @@
           "piso_atributos": {
             "INT": 20,
             "FOR": 12,
-            "VEL": 12
+            "AGI": 12,
+            "VIT": 12,
+            "ESP": 20
           }
         },
         {
@@ -4650,7 +4760,9 @@
           "piso_atributos": {
             "INT": 20,
             "FOR": 12,
-            "VEL": 12
+            "AGI": 12,
+            "VIT": 12,
+            "ESP": 20
           }
         },
         {
@@ -4753,7 +4865,9 @@
           "piso_atributos": {
             "INT": 20,
             "FOR": 12,
-            "VEL": 18
+            "AGI": 18,
+            "VIT": 20,
+            "ESP": 16
           }
         }
       ],
@@ -5049,7 +5163,9 @@
           "piso_atributos": {
             "INT": 12,
             "FOR": 12,
-            "VEL": 14
+            "AGI": 14,
+            "VIT": 12,
+            "ESP": 12
           }
         }
       ],
@@ -5091,7 +5207,9 @@
           "piso_atributos": {
             "INT": 18,
             "FOR": 10,
-            "VEL": 16
+            "AGI": 16,
+            "VIT": 12,
+            "ESP": 16
           }
         },
         {
@@ -5195,7 +5313,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 4,
-            "VEL": 12
+            "AGI": 12,
+            "VIT": 12,
+            "ESP": 20
           }
         }
       ],
@@ -5241,7 +5361,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 14,
-            "VEL": 10
+            "AGI": 10,
+            "VIT": 10,
+            "ESP": 6
           }
         },
         {
@@ -5270,7 +5392,9 @@
           "piso_atributos": {
             "INT": 16,
             "FOR": 14,
-            "VEL": 12
+            "AGI": 12,
+            "VIT": 12,
+            "ESP": 6
           }
         }
       ],
@@ -5339,7 +5463,9 @@
           "piso_atributos": {
             "INT": 10,
             "FOR": 4,
-            "VEL": 14
+            "AGI": 14,
+            "VIT": 6,
+            "ESP": 6
           }
         },
         {
@@ -5368,7 +5494,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 6,
-            "VEL": 14
+            "AGI": 14,
+            "VIT": 8,
+            "ESP": 6
           }
         },
         {
@@ -5536,7 +5664,9 @@
           "piso_atributos": {
             "INT": 20,
             "FOR": 20,
-            "VEL": 14
+            "AGI": 14,
+            "VIT": 16,
+            "ESP": 14
           }
         },
         {
@@ -5565,7 +5695,9 @@
           "piso_atributos": {
             "INT": 20,
             "FOR": 20,
-            "VEL": 14
+            "AGI": 14,
+            "VIT": 16,
+            "ESP": 14
           }
         }
       ],
@@ -5687,7 +5819,9 @@
           "piso_atributos": {
             "INT": 20,
             "FOR": 14,
-            "VEL": 20
+            "AGI": 20,
+            "VIT": 10,
+            "ESP": 20
           }
         },
         {
@@ -5918,7 +6052,9 @@
           "piso_atributos": {
             "INT": 10,
             "FOR": 12,
-            "VEL": 14
+            "AGI": 14,
+            "VIT": 12,
+            "ESP": 6
           }
         },
         {
@@ -5946,7 +6082,9 @@
           "piso_atributos": {
             "INT": 14,
             "FOR": 14,
-            "VEL": 18
+            "AGI": 18,
+            "VIT": 14,
+            "ESP": 16
           }
         },
         {
@@ -6031,7 +6169,9 @@
           "piso_atributos": {
             "INT": 18,
             "FOR": 10,
-            "VEL": 10
+            "AGI": 10,
+            "VIT": 12,
+            "ESP": 10
           }
         }
       ],
@@ -6194,7 +6334,9 @@
           "piso_atributos": {
             "INT": 12,
             "FOR": 14,
-            "VEL": 14
+            "AGI": 14,
+            "VIT": 20,
+            "ESP": 8
           }
         }
       ],
@@ -6302,7 +6444,9 @@
           "piso_atributos": {
             "INT": 20,
             "FOR": 12,
-            "VEL": 14
+            "AGI": 14,
+            "VIT": 12,
+            "ESP": 18
           }
         },
         {
@@ -6330,7 +6474,9 @@
           "piso_atributos": {
             "INT": 20,
             "FOR": 12,
-            "VEL": 14
+            "AGI": 14,
+            "VIT": 12,
+            "ESP": 18
           }
         }
       ],
@@ -6385,7 +6531,9 @@
           "piso_atributos": {
             "INT": 10,
             "FOR": 6,
-            "VEL": 10
+            "AGI": 10,
+            "VIT": 8,
+            "ESP": 6
           }
         },
         {
@@ -6414,7 +6562,9 @@
           "piso_atributos": {
             "INT": 12,
             "FOR": 10,
-            "VEL": 10
+            "AGI": 10,
+            "VIT": 10,
+            "ESP": 12
           }
         }
       ],
@@ -6547,7 +6697,9 @@
           "piso_atributos": {
             "INT": 18,
             "FOR": 14,
-            "VEL": 16
+            "AGI": 16,
+            "VIT": 14,
+            "ESP": 14
           }
         }
       ],
@@ -6598,7 +6750,9 @@
           "piso_atributos": {
             "INT": 16,
             "FOR": 12,
-            "VEL": 10
+            "AGI": 10,
+            "VIT": 10,
+            "ESP": 10
           }
         }
       ],
@@ -6671,7 +6825,9 @@
           "piso_atributos": {
             "INT": 16,
             "FOR": 8,
-            "VEL": 16
+            "AGI": 16,
+            "VIT": 8,
+            "ESP": 20
           }
         }
       ],

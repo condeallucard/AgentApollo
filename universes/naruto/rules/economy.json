@@ -245,7 +245,7 @@
         800
       ],
       "base": 800,
-      "effect": "clarão: quem olha testa VONT contra CD mundo:D ou fica atordoado (rules/combat.json#conditions.atordoado); quem fecha os olhos antes, não; uso único",
+      "effect": "clarão: quem olha testa ESP contra CD mundo:D ou fica atordoado (rules/combat.json#conditions.atordoado); quem fecha os olhos antes, não; uso único",
       "effect_source": "rpg_adaptation (Demiurgus, 2026-12-27, N3): decisão do autor no pop-up das ferramentas, 'Efeito, uso único'; a lista é a da NSM §27 (source/rules/DISCIPLINAS.md); o preço pela régua 1 ryō ≈ 10 ienes (§36-4 ①), perto da kunai de 300; o efeito nunca é dano por si: o dano é da escada (rules/ranks.json#spell_damage) ou da arte"
     },
     "fio_de_aco_10m": {

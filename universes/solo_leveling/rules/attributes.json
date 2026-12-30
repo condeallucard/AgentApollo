@@ -42,6 +42,44 @@
       "source": "SL-RASCUNHO S16, P10 (Sorte criada, opcional, ofertada pelo Mestre); T-027"
     }
   },
+  "roles": {
+    "source": "os seis papéis do engine (engine/universe.py#role) com o atributo deste mundo e o nome do D&D; decisão do autor de 2026-12-30 (P-14 do Demiurgus, pop-up: 'Aprovo'; 2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md)",
+    "FOR": {
+      "attribute": "FOR",
+      "dnd": "Força"
+    },
+    "AGI": {
+      "attribute": "AGI",
+      "dnd": "Destreza"
+    },
+    "VIT": {
+      "attribute": "VIT",
+      "dnd": "Constituição"
+    },
+    "INT": {
+      "attribute": "INT",
+      "dnd": "Inteligência"
+    },
+    "SAB": {
+      "attribute": "PER",
+      "dnd": "Sabedoria"
+    },
+    "CAR": {
+      "attribute": "CAR",
+      "dnd": "Carisma"
+    },
+    "casting": {
+      "attribute": "INT",
+      "note": "o acerto do feitiço (o --attr CON do engine): a magia do caçador sai da Inteligência (universe.json#attribute_aliases)"
+    },
+    "extra": [
+      {
+        "attribute": "SOR",
+        "note": "o 7º, só do PC (SL-RASCUNHO P10): nenhum papel do engine"
+      }
+    ],
+    "skills": "rules/checks.json#skills: cada perícia diz o atributo"
+  },
   "scale_bands": [
     {
       "min": 8,

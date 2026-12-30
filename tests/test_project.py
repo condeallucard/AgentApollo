@@ -347,6 +347,30 @@ class OtherUniverseTest(SandboxCase):
         self.assertTrue(rep.ok, rep.errors)
 
 
+class SixRolesTest(unittest.TestCase):
+    """P-14 (autor, 2026-12-30: 'geralmente são 6 atributos ... A gente só muda o nome por causa da temática'): todo
+    universo tem os seis atributos base, cada papel com um atributo próprio, e a tabela que o Mestre lê
+    (rules/attributes.json#roles) bate com o que o engine resolve (universe.json#attribute_aliases)."""
+
+    SIX = ("FOR", "AGI", "VIT", "INT", "SAB", "CAR")
+
+    def test_every_universe_names_the_six_roles_and_the_engine_agrees(self):
+        from engine.universe import get_universe
+        for manifest in sorted((REPO / "universes").glob("*/universe.json")):
+            u = get_universe(manifest.parent.name)
+            with self.subTest(universe=u.id):
+                roles = u.rules("attributes").get("roles") or {}
+                mapped = [(roles.get(r) or {}).get("attribute") for r in self.SIX]
+                self.assertEqual(len(set(mapped)), 6, f"{u.id}: os seis papéis com seis atributos próprios ({mapped})")
+                for r, a in zip(self.SIX, mapped):
+                    self.assertEqual(u.role(r), a, f"{u.id}: o papel {r} da tabela é {a}, o engine resolve {u.role(r)}")
+                self.assertEqual(u.attribute("CON"), (roles.get("casting") or {}).get("attribute"),
+                                 f"{u.id}: o atributo da conjuração (o --attr CON) da tabela e do engine")
+                extra = {e["attribute"] for e in roles.get("extra") or []}
+                self.assertEqual(set(u.attributes), set(mapped) | extra, f"{u.id}: atributo da ficha fora dos papéis")
+                self.assertIn("rules/attributes.json#roles", json.dumps(u.rules("index")), f"{u.id}: o Mestre acha a tabela")
+
+
 class EngineWorldWordsTest(unittest.TestCase):
     """Demiurgus T-034: o engine roda dois mundos; o nome de mundo (o recurso, a instituição, gente e lugar do MT) vem do
     universo (universe.json#resource, rules/…), nunca do código. A lista guarda o que já estava (compatibilidade): ela só

@@ -265,7 +265,7 @@ def _power_floor(c: Campaign, rep: Report, cfg: dict, pc: dict) -> None:
     low = [] if arts and max(map(u.rank_index, arts.values())) >= u.rank_index(floor["top_rank"]) else [f"maior rank < {floor['top_rank']}"]
     low += [f"{k}={r} < {floor['every_rank']}" for k, r in arts.items() if u.rank_index(r) < u.rank_index(floor["every_rank"])]
     attrs = (pc.get("stats") or {}).get("attributes") or {}
-    mental = [a for a in (u.role("INT"), u.role("CON"), u.role("CAR")) if a]
+    mental = [a for a in (u.role("INT"), u.role("SAB"), u.role("CAR")) if a]
     if "mental_base" in floor:
         low += [f"{a} {attrs.get(a)} < {floor['mental_base']}" for a in mental if int(attrs.get(a) or 0) < floor["mental_base"]]
     if "attr_base" in floor:  # todo atributo do universo (Naruto-01: o overpower é atributo SS)
