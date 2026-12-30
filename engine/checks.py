@@ -208,6 +208,21 @@ def unmasked_in(c: Campaign, cid: str, turn: str | None, staged: list | None = N
                and R.MASK_ID in str(o.get("path") or "") for o in ops)
 
 
+def masked_in(c: Campaign, cid: str, turn: str | None) -> dict | None:
+    """A máscara posta pelo turno proposto (op add conditions {id: mascara}): o teste do mesmo turno já rola com ela."""
+    from .apply import turn_rel
+
+    ops = c.load(turn_rel(c, turn), {}).get("state_changes") or [] if turn else []
+    return next((o["value"] for o in ops if isinstance(o, dict) and o.get("op") == "add"
+                 and o.get("file") == f"entities/characters/{cid}.json" and str(o.get("path") or "").startswith("conditions")
+                 and isinstance(o.get("value"), dict) and o["value"].get("id") == R.MASK_ID), None)
+
+
+# o teto que o jogador declara dito no teste (TM-20, "no nível de genin"): sem a condição gravada, o teste rolaria com a ficha
+DECLARED_CEILING = re.compile(r"\b(?:teto|n[íi]vel)\s+d[eo]\s+(?:um\s+)?(?:genin|ch[ūu]nin|j[ōo]nin|civil|degrau)|"
+                              r"\bcomo\s+(?:um\s+)?genin\b|\bcontid[oa]\b|\bse\s+segurando\b", re.IGNORECASE)
+
+
 def mask_note(ch: dict) -> str:
     m = ch["_mask"]
     return (f"máscara {m['rank']} de {ch.get('id')}: atributo até {m['attribute']}, domínio até {m['domain']}; a falha é real, e tirá-la "
@@ -225,6 +240,9 @@ def _who(c: Campaign, cid: str, turn: str | None = None, probe: bool = False) ->
                                         f"antes de usá-lo em teste, ataque ou feitiço (docs/state_format.md)")
     if ch is not None and R.mask_of(ch) and not probe and not unmasked_in(c, cid, turn):
         return R.masked_sheet(c.universe, ch)
+    added = masked_in(c, cid, turn) if ch is not None and not probe else None
+    if added:
+        return R.masked_sheet(c.universe, {**ch, "conditions": [*(ch.get("conditions") or []), added]})
     if ch is not None or not turn:
         return ch
     from .apply import turn_rel
@@ -518,6 +536,14 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     ch = _who(c, actor, turn)
     if ch is None:
         raise EngineError("REF", f"ator inexistente: {actor}")
+    said = DECLARED_CEILING.search(purpose or "")
+    if (said and actor == c.meta.get("player_character") and not ch.get("_mask") and not probe
+            and (u.rules("checks").get("mask") or {}).get("ladder")):
+        raise EngineError("MASK_UNRECORDED", f"o teste diz '{said.group(0)}', mas {actor} não está de máscara: a ficha rolaria com os "
+                                             f"números verdadeiros. Grave o teto declarado no turno (turn add: op add {{file: "
+                                             f"entities/characters/{actor}.json, path: conditions, value: {{id: mascara, rank: "
+                                             f"<{'|'.join(u.rules('checks')['mask']['ladder'])}>, source: 'declarada pelo jogador'}}}}) "
+                                             f"e rode o check com --turn; sem teto declarado, tire a frase do --purpose (rules/checks.json#mask)")
     if apara and str(dc_spec).startswith("ac:") and (de := _who(c, str(dc_spec)[3:], turn)) is not None:
         refuse_spent_reaction(c, turn, str(dc_spec)[3:], de, tecnica_alvo)  # antes do dado do feitiço
     skill_note, entry, hiding_note = None, None, None

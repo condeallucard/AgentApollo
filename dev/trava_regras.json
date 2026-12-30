@@ -523,6 +523,17 @@
         "data": "2026-12-30",
         "palavras": "Pode fazer o Vit e o rank (P-15: o Modo Sábio com VIT +4 nos físicos e mechanics.rank_bonus 1 no cast); e antes, 'Pode resolver isso da CA'"
       }
+    },
+    {
+      "arquivo": "engine/checks.py",
+      "sha256": "e06eb1239bc8201c6383e1b98a53f7e48bc6df1f2e754ca1637e856724264716",
+      "levantamento": [
+        "77f11de:dev/demiurgus/naruto/levantamento_mascara_declarada.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Recusar sem a máscara (Recomendado) (o teto declarado no teste sem a condição mascara recusa: MASK_UNRECORDED)"
+      }
     }
   ]
 }
