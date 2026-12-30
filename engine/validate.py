@@ -658,7 +658,7 @@ def hp_max(c: Campaign, ch: dict) -> tuple[int, int, int, int]:
     """(fórmula, piso do rank, VIT efetiva, índice do maior rank) do PV máximo (SM §6; rules/attributes.json#derived.hp_max)."""
     u = c.universe
     stats, ab = ch["stats"], ch.get("abilities") or {}
-    vit, _ = R.effective_attribute(u, ch, "VIT")
+    vit, _ = R.effective_attribute(u, ch, "VIT", states=False)  # o estado passageiro não regrava o PV (não cura)
     calc = u.rules("attributes")["derived"]["hp_max"].get("calc") or {}  # sem calc: a do SM (10 + 2×mod + 2×marcos)
     reserve = (calc.get("reserve_bonus") or {}).get((stats.get("mana") or {}).get("category"), 0)
     expected = (int(calc.get("base", 10)) + int(calc.get("per_vit_mod", 2)) * R.modifier(u, vit)
@@ -736,7 +736,7 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
     if cf:  # sobre-humano narrado no piso da faixa: a ficha guarda as imagens que o check mostra (SM §6)
         lo, hi = cf["images"]
         for attr in [a for a in stats.get("attributes") or {} if a in u.attributes]:  # chave de fora já é SCHEMA
-            value = R.effective_attribute(u, ch, attr)[0]
+            value = R.effective_attribute(u, ch, attr, states=False)[0]  # o feito casual é da ficha, não do modo
             raw = (stats.get("casual_feats") or {}).get(attr) or []
             keys = (cf.get("by_skill") or {}).get(attr)
             high = R.band_index(u, value) >= int(cf["from_band"])

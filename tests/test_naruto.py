@@ -1557,13 +1557,15 @@ class _StealthSheets(NarutoSheetCase):
         self.put("npc_jonin", {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16},
                  {"furtividade": "A", "sensoriamento": "A", "doton": "A"}, traits=[])
 
-    def put(self, cid, attrs, discs, traits=(), conditions=()):
+    def put(self, cid, attrs, discs, traits=(), conditions=(), affinity=None):
         sheet = {"id": cid, "kind": "npc", "status": "alive",
                  "profile": {"name": f"Jōnin {cid}", "race": "race_humano", "sex": "m", "appearance": "x"},
                  "stats": {"attributes": attrs, "hp": {"current": 400, "max": 400},
                            "mana": {"current": 300, "max": 300, "category": "alta", "control": "bom"}, "ac": 30},
                  "abilities": {"disciplines": discs, "sword": {"school": None, "rank": None}, "traits": list(traits), "techniques": []},
                  "inventory": {"carried": [], "equipped": {}}, "location": None, "conditions": list(conditions), "injuries": []}
+        if affinity:
+            sheet["abilities"]["affinity"] = affinity
         (self.c.root / "entities" / "characters" / f"{cid}.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
         self.c = Campaign.open("sonda")
 
@@ -1689,6 +1691,24 @@ class NarutoSageKillingIntentGrappleTest(_StealthSheets):
         res = checks.run_check(c, "pc_shin", "FOR", "ac:npc_jonin", rng=lambda s: 10)
         self.assertEqual(res["roll"]["dc"] - before, R.modifier(c.universe, 22) - R.modifier(c.universe, 18))
         self.assertIn("estado: AGI 18 → 22", res["provenance"])
+
+    def test_sage_mode_raises_the_vitality_and_the_jutsu_rank(self):
+        """P-15 (o autor, 2026-12-30: 'Pode fazer o Vit e o rank'; NSM §25: '+4 em todos os atributos físicos', 'jutsu
+        ganham +1 rank efetivo'): o VIT entra nos físicos (P-14) sem regravar o PV, e o cast sobe um rank."""
+        from engine import rules as R
+        from engine.validate import validate_campaign
+        attrs = {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}
+        self.put("npc_jonin", attrs, {"katon": "C", "senjutsu": "S"}, affinity=["katon"])
+        plain = magic.plan_cast(Campaign.open("sonda"), "npc_jonin", "katon", "C")["cast"]["effective_rank"]
+        codes = lambda c: sorted(e.code for e in validate_campaign(c).errors if "npc_jonin" in str(e))
+        before = codes(Campaign.open("sonda"))
+        self.put("npc_jonin", attrs, {"katon": "C", "senjutsu": "S"}, conditions=[{"id": "modo_sabio"}], affinity=["katon"])
+        c = Campaign.open("sonda")
+        self.assertEqual([R.effective_attribute(c.universe, c.character("npc_jonin"), a)[0] for a in ("FOR", "AGI", "VIT")], [18, 22, 18])
+        self.assertEqual(codes(c), before)  # nada de HP_DERIVED
+        cast = magic.plan_cast(c, "npc_jonin", "katon", "C")
+        self.assertEqual((plain, cast["cast"]["effective_rank"]), ("C", "B"))
+        self.assertIn("+ 1 rank modo_sabio", str(cast))  # a procedência diz de onde veio o rank
 
     def test_sage_mode_senses_chakra_with_plus_six_even_with_the_eye_closed(self):
         attrs = {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}

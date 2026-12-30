@@ -512,6 +512,17 @@
         "data": "2026-12-30",
         "palavras": "Pode resolver isso da CA (P-15, a parte da CA: o estado passageiro não regrava stats.ac e soma na CA na hora do golpe, R.state_ac)"
       }
+    },
+    {
+      "arquivo": "universes/naruto/rules/combat.json",
+      "sha256": "bd2ed7f346b49fb63c570499170385b7f74a1354a37f75274ac27cf455722f33",
+      "levantamento": [
+        "9030350:dev/demiurgus/naruto/levantamento_modo_sabio_estado.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Pode fazer o Vit e o rank (P-15: o Modo Sábio com VIT +4 nos físicos e mechanics.rank_bonus 1 no cast); e antes, 'Pode resolver isso da CA'"
+      }
     }
   ]
 }

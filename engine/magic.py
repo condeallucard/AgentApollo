@@ -343,6 +343,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         extra_ranks += 1
     potency *= float(stage.get("effect_multiplier", 1))
     extra_ranks += int(stage.get("rank_bonus", 0))
+    state = [(n, int(m.get("rank_bonus") or 0)) for n, m in R.powers(u, ch) if type(m.get("rank_bonus")) is int and m["rank_bonus"] > 0]
+    extra_ranks += sum(n for _, n in state)  # o estado que sobe o jutsu (o Modo Sábio, NSM §25: rules/combat.json#conditions.modo_sabio)
     order = u.ranks
     eff_index = min(len(order) - 1, order.index(spell_rank) + extra_ranks)
     capped = mr.get("effect_ceiling") is not None and eff_index == len(order) - 1 and order.index(disc_rank) < eff_index
@@ -433,7 +435,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
             (f" × controle {level} {control['multipliers'][level]:g} → {raw_cost} (rules/magic.json#control)" if control else "") +
             (f" × {nature_note}" if nature_note else "") +
             (" → 0: chamar o invocado não custa (rules/magic.json#summon_contract.free)" if summon_free else ""),
-            f"efeito: sobrecarga efetiva ×{effective_oc} → rank efetivo {effective_rank}, potência ×{round(potency, 2)} (rules/magic.json)" +
+            f"efeito: sobrecarga efetiva ×{effective_oc}" + "".join(f" + {n} rank {k}" for k, n in state)
+            + f" → rank efetivo {effective_rank}, potência ×{round(potency, 2)} (rules/magic.json)" +
             (f"; escala pelo rank da ficha ({disc_rank}), o efetivo só no choque de potência pura: scale --potencia {effective_rank} "
              "(rules/ranks.json#scale_resolution.potency)" if effective_rank and effective_rank != disc_rank else "")]
     if release is not None:
