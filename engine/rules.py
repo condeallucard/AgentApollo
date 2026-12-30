@@ -294,9 +294,11 @@ def energy_disciplines(u: Universe) -> set[str]:
     return {d for v in (u.rules("magic").get("disciplines") or {}).values() if isinstance(v, list) for d in v}
 
 
-def effective_attribute(u: Universe, ch: dict, attr: str) -> tuple[int, list[str]]:
+def effective_attribute(u: Universe, ch: dict, attr: str, states: bool = True) -> tuple[int, list[str]]:
     """Valor efetivo = ficha + Touki (FOR/AGI/VIT) + traços com bônus de atributo; devolve também a procedência.
-    ``attr`` é o atributo ou o papel do engine (Universe.attribute resolve o papel no universo, T-034)."""
+    ``attr`` é o atributo ou o papel do engine (Universe.attribute resolve o papel no universo, T-034).
+    ``states=False`` deixa de fora o estado passageiro (conditions com mechanics): é a ficha que a CA gravada mede; o estado
+    vale na CA na hora do golpe (state_ac)."""
     attr = u.attribute(attr)
     value = u.sheet_attribute(ch, attr)
     notes = []
@@ -306,7 +308,7 @@ def effective_attribute(u: Universe, ch: dict, attr: str) -> tuple[int, list[str
         if bonus:
             value += bonus
             notes.append(f"+{bonus} Touki {touki}")
-    for name, mech in powers(u, ch):
+    for name, mech in powers(u, ch, states):
         bonus = int(mech.get(attr, 0) or 0)
         if bonus:
             value += bonus
@@ -316,6 +318,16 @@ def effective_attribute(u: Universe, ch: dict, attr: str) -> tuple[int, list[str
         notes.append(f"máscara {mask['rank']}: até {mask['attribute']}")
         value = int(mask["attribute"])
     return value, notes
+
+
+def state_ac(u: Universe, ch: dict) -> tuple[int, str | None]:
+    """O que o estado passageiro (o Modo Sábio, o manto) soma na CA gravada, na hora do golpe: a diferença do mod da AGI
+    com e sem o estado (stats.ac é a ficha sem ele; rules/attributes.json#derived.ac)."""
+    if len(powers(u, ch)) == len(powers(u, ch, states=False)):
+        return 0, None  # sem estado com número (e o monstro sem AGI na ficha nem chega à conta)
+    now, sheet = effective_attribute(u, ch, "AGI")[0], effective_attribute(u, ch, "AGI", states=False)[0]
+    delta = modifier(u, now) - modifier(u, sheet)
+    return delta, (f"estado: AGI {sheet} → {now}, CA {delta:+d} (rules/combat.json#conditions)" if delta else None)
 
 
 MASK_ID = "mascara"
@@ -359,7 +371,7 @@ def techniques(ch: dict) -> list[dict]:
     return [t for t in (ch.get("abilities") or {}).get("techniques", []) or [] if isinstance(t, dict) and (not t.get("item") or t["item"] in worn)]
 
 
-def powers(u: Universe, ch: dict) -> list[tuple[str, dict]]:
+def powers(u: Universe, ch: dict, states: bool = True) -> list[tuple[str, dict]]:
     """(nome, mechanics) de tudo que dá número à ficha: traços, técnicas, o item equipado (inventory.equipped) e o título
     ativo (titles[] com active: true; rules/system.json#equipment e #titles do SL)."""
     ab = ch.get("abilities") or {}
@@ -372,7 +384,7 @@ def powers(u: Universe, ch: dict) -> list[tuple[str, dict]]:
     out += set_bonuses(u, ch)
     cond_rules = u.optional_rules("combat").get("conditions") or {}
     out += [(x.get("id"), x["mechanics"] if isinstance(x.get("mechanics"), dict) else cond_rules[x.get("id")]["mechanics"])
-            for x in ch.get("conditions") or []  # o estado que dá número: o da ficha (o manto da Besta) ou o da regra (o Modo Sábio)
+            for x in (ch.get("conditions") or [] if states else [])  # o estado que dá número: o da ficha (o manto da Besta) ou o da regra (o Modo Sábio)
             if isinstance(x, dict) and (isinstance(x.get("mechanics"), dict)
                                         or isinstance((cond_rules.get(x.get("id")) or {}).get("mechanics"), dict))]
     out += [(t.get("name"), t["mechanics"]) for t in ch.get("titles") or []

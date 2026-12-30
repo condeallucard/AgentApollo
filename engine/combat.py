@@ -549,6 +549,9 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
     ac = int(tgt["stats"]["ac"])
     monster = att.get("monster")
     prov: list[str] = []
+    delta, note = R.state_ac(u, tgt)  # o estado passageiro (o Modo Sábio) na CA gravada
+    ac += delta
+    prov += [note] if note else []
     prov += [mask_note(x) for x in (att, tgt) if x.get("_mask")]  # rules/checks.json#mask
     tmech: dict = {}
     if apara and esquiva:

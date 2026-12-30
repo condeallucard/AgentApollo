@@ -479,6 +479,39 @@
         "data": "2026-12-30",
         "palavras": "Amigo faça recursar a ficha velha (a recusa ATTR_RENAMED no lugar do KeyError; a conta não muda)"
       }
+    },
+    {
+      "arquivo": "engine/rules.py",
+      "sha256": "4328a1a39c6a4a6d193e17bc9c659a8b18861ff3265639956a2dd405a766e9b0",
+      "levantamento": [
+        "9030350:dev/demiurgus/naruto/levantamento_modo_sabio_estado.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Pode resolver isso da CA (P-15, a parte da CA: o estado passageiro não regrava stats.ac e soma na CA na hora do golpe, R.state_ac)"
+      }
+    },
+    {
+      "arquivo": "engine/checks.py",
+      "sha256": "d02ed224008881c3ebe7d82680df61620cda67207ccee319dcc42f8f7fb40d52",
+      "levantamento": [
+        "9030350:dev/demiurgus/naruto/levantamento_modo_sabio_estado.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Pode resolver isso da CA (P-15, a parte da CA: o estado passageiro não regrava stats.ac e soma na CA na hora do golpe, R.state_ac)"
+      }
+    },
+    {
+      "arquivo": "engine/combat.py",
+      "sha256": "93d5ff75290ba58095e8b8002bfbdd0c64df04fb157c95115bf41b4dbfb7a4fa",
+      "levantamento": [
+        "9030350:dev/demiurgus/naruto/levantamento_modo_sabio_estado.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Pode resolver isso da CA (P-15, a parte da CA: o estado passageiro não regrava stats.ac e soma na CA na hora do golpe, R.state_ac)"
+      }
     }
   ]
 }

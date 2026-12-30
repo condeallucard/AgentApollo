@@ -672,7 +672,7 @@ def hp_max(c: Campaign, ch: dict) -> tuple[int, int, int, int]:
 
 def ac_derived(u, ch: dict) -> tuple[int, str]:
     """A CA pela conta de rules/attributes.json#derived.ac (o teto da ficha; com enforced, também o piso) e a conta por extenso."""
-    agi, _ = R.effective_attribute(u, ch, "AGI")
+    agi, _ = R.effective_attribute(u, ch, "AGI", states=False)  # o estado passageiro não regrava a CA (R.state_ac a soma no golpe)
     school, smech = R.school_mechanics(u, ch)
     school_ac = int(smech.get("ac", 0) or 0)
     equipped = set((ch.get("inventory") or {}).get("equipped", {}).values())

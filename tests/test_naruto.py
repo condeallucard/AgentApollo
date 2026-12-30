@@ -1673,6 +1673,23 @@ class NarutoSageKillingIntentGrappleTest(_StealthSheets):
         from engine import rules as R
         self.assertEqual(R.effective_attribute(self.c.universe, self.c.character("npc_jonin"), "AGI")[0], 22)  # +4 nos físicos
 
+    def test_entering_sage_mode_keeps_the_sheet_ac_and_the_blow_sees_it(self):
+        """P-15, a parte da CA (o autor, 2026-12-30: 'Pode resolver isso da CA'): o +4 da AGI do estado passageiro não
+        regrava stats.ac (no código antigo entrar no modo recusava com AC_DERIVED) e a CA sobe na hora do golpe."""
+        from engine import rules as R
+        from engine.validate import validate_campaign
+        attrs = {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}
+        self.put("npc_jonin", attrs, {"senjutsu": "S"})
+        before = checks.run_check(Campaign.open("sonda"), "pc_shin", "FOR", "ac:npc_jonin", rng=lambda s: 10)["roll"]["dc"]
+        codes = lambda c: sorted(e.code for e in validate_campaign(c).errors if "npc_jonin" in str(e))
+        plain = codes(Campaign.open("sonda"))
+        self.put("npc_jonin", attrs, {"senjutsu": "S"}, conditions=[{"id": "modo_sabio"}])
+        c = Campaign.open("sonda")
+        self.assertEqual(codes(c), plain)  # nada de AC_DERIVED
+        res = checks.run_check(c, "pc_shin", "FOR", "ac:npc_jonin", rng=lambda s: 10)
+        self.assertEqual(res["roll"]["dc"] - before, R.modifier(c.universe, 22) - R.modifier(c.universe, 18))
+        self.assertIn("estado: AGI 18 → 22", res["provenance"])
+
     def test_sage_mode_senses_chakra_with_plus_six_even_with_the_eye_closed(self):
         attrs = {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}
         eye = [{"id": "sharingan", "kind": "sense", "sense": "sharingan", "name": "Sharingan", "passive": True}]

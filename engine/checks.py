@@ -284,7 +284,8 @@ def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, st
         if target is None:
             raise EngineError("REF", f"alvo inexistente: {parts[1]}")
         value = int(target["stats"]["ac"])
-        return value, f"CD {value} = CA de {parts[1]} (ficha)", False
+        delta, note = R.state_ac(u, target)
+        return value + delta, f"CD {value + delta} = CA de {parts[1]} (ficha)" + (f"; {note}" if note else ""), False
     if head == "passive":
         target = _who(c, parts[1], turn)
         if target is None:
