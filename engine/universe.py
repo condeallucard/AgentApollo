@@ -147,6 +147,37 @@ class Universe:
             raise EngineError("BAD_ATTRIBUTE", f"atributo desconhecido: {name}")
         return name
 
+    def attr_migration(self, attrs: dict) -> dict | None:
+        """A ficha com os atributos de antes da troca (rules/attributes.json#migration: novo ← from, take max ou o primeiro):
+        {"old": [chaves velhas], "new": {novo: valor}}; None quando a ficha já tem os do universo (P-14)."""
+        mig = {k: v for k, v in (self.rules("attributes").get("migration") or {}).items() if isinstance(v, dict)}
+        old = sorted({f for m in mig.values() for f in m.get("from", []) if f in attrs and f not in self.attributes})
+        if not old:
+            return None
+        new = {}
+        for k, m in mig.items():
+            vals = [attrs[f] for f in m.get("from", []) if isinstance(attrs.get(f), int)]
+            if k not in attrs and vals:
+                new[k] = max(vals) if m.get("take") == "max" else vals[0]
+        return {"old": old, "new": new}
+
+    def attr_migration_message(self, cid: str, moved: dict) -> str:
+        return (f"{cid}: ficha com os atributos de antes ({', '.join(moved['old'])}); o universo tem {', '.join(self.attributes)} "
+                f"(rules/attributes.json#migration). Num turno meta.retcon, com a mesa parada: "
+                + "; ".join(f"op set {cid} stats.attributes.{k} {v}" for k, v in moved["new"].items()) + "; "
+                + "; ".join(f"op remove {cid} stats.attributes.{k}" for k in moved["old"]))
+
+    def sheet_attribute(self, ch: dict, attr: str) -> int:
+        """O atributo cru da ficha; a ficha velha (sem o atributo, com os de antes da troca) recusa com ATTR_RENAMED e as ops,
+        nunca KeyError (pedido do autor de 2026-12-30: 'faça recusar a ficha velha')."""
+        attrs = (ch.get("stats") or {}).get("attributes") or {}
+        if attr not in attrs:
+            moved = self.attr_migration(attrs)
+            if moved:
+                raise EngineError("ATTR_RENAMED", self.attr_migration_message(str(ch.get("id") or "?"), moved))
+            raise EngineError("SCHEMA", f"{ch.get('id') or '?'}: a ficha não tem o atributo {attr}")
+        return int(attrs[attr])
+
     def calendar(self) -> dict:
         return self.rules("calendar")
 

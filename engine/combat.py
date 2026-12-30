@@ -258,7 +258,7 @@ def _defend(c: Campaign, turn: str | None, rng, *, how: str, attacker: str, att:
 def _effective_attr(u, ch: dict, attr: str) -> tuple[int, int]:
     """(valor da ficha, bônus efetivo) — Touki em FOR/AGI/VIT e traços com mecânica (rules.effective_attribute)."""
     attr = u.attribute(attr)
-    base = int(ch["stats"]["attributes"][attr])
+    base = u.sheet_attribute(ch, attr)
     value, _ = R.effective_attribute(u, ch, attr)
     return base, value - base
 

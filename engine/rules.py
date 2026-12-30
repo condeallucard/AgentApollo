@@ -298,7 +298,7 @@ def effective_attribute(u: Universe, ch: dict, attr: str) -> tuple[int, list[str
     """Valor efetivo = ficha + Touki (FOR/AGI/VIT) + traços com bônus de atributo; devolve também a procedência.
     ``attr`` é o atributo ou o papel do engine (Universe.attribute resolve o papel no universo, T-034)."""
     attr = u.attribute(attr)
-    value = int(ch["stats"]["attributes"][attr])
+    value = u.sheet_attribute(ch, attr)
     notes = []
     touki = (ch.get("abilities") or {}).get("touki")
     if touki and attr in ("FOR", "AGI", "VIT"):

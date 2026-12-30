@@ -290,7 +290,7 @@ def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, st
         if target is None:
             raise EngineError("REF", f"alvo inexistente: {parts[1]}")
         attr = u.attribute(parts[2])
-        value = 10 + R.modifier(u, target["stats"]["attributes"][attr])
+        value = 10 + R.modifier(u, u.sheet_attribute(target, attr))
         if len(parts) > 3:  # passive:<id>:ATR:<arte>: a CD do poder de quem controla (combat.json#conditions.controlado)
             rank = actor_rank(target, parts[3], u)
             if not rank:
@@ -573,7 +573,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         style_note, smech = _style(u, ch, actor, tecnica)
         mode = _with_adv(mode, smech)
     attr = u.attribute(attr)
-    base_value = int(ch["stats"]["attributes"][attr])
+    base_value = u.sheet_attribute(ch, attr)
     value, notes = R.effective_attribute(u, ch, attr)
     touki_bonus = value - base_value
     mod = R.modifier(u, value)

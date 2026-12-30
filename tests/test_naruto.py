@@ -19,6 +19,7 @@ from support import REPO, SandboxCase, create
 
 from engine import canon as canon_mod
 from engine import checks, lookup, magic
+from engine.errors import EngineError
 from engine.campaign import Campaign
 from engine.newcamp import new_campaign
 from engine.universe import Universe
@@ -681,6 +682,12 @@ class NarutoSixAttributesMigrationTest(NarutoSheetCase):
         for op in ("stats.attributes.AGI 13", "stats.attributes.VIT 11", "stats.attributes.ESP 16", "op remove pc_shin stats.attributes.VONT"):
             self.assertIn(op, msg)
         self.assertNotIn("SCHEMA", [e["code"] for e in rep.errors if "atributo" in e["message"]])
+        for run in (lambda: checks.run_check(Campaign.open("sonda"), "pc_shin", "AGI", "mundo:C", purpose="teste"),
+                    lambda: checks.run_check(Campaign.open("sonda"), "pc_shin", None, "mundo:C", skill="percepcao", purpose="teste")):
+            with self.assertRaises(EngineError) as ctx:  # o check recusa com as ops, nunca KeyError ('faça recusar a ficha velha')
+                run()
+            self.assertEqual(ctx.exception.code, "ATTR_RENAMED")
+            self.assertIn("op set pc_shin stats.attributes.ESP 16", str(ctx.exception))
         sheet["stats"]["attributes"] = {"FOR": 11, "AGI": 13, "VIT": 11, "INT": 12, "ESP": 16, "CAR": 10}
         path.write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
         self.assertNotIn("ATTR_RENAMED", validate_campaign(Campaign.open("sonda")).codes())

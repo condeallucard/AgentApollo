@@ -446,6 +446,39 @@
         "data": "2026-12-30",
         "palavras": "Aprovo (o papel SAB e os seis atributos base em todo universo) · Espírito (ESP) · Do atributo espiritual (a potência do jutsu) · Vão para o espiritual (Percepção e Intuição); antes, no pedido: 'geralmente são 6 atributos: Força, agilidade, vitalidade, inteligência, sabedoria e carisma. É isso que tem que ter de atributo'"
       }
+    },
+    {
+      "arquivo": "engine/rules.py",
+      "sha256": "564eac26ab0ec3e6ab8af3f198365b995095e09e47144d19c95decbfb6b8eb4c",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Amigo faça recursar a ficha velha (a recusa ATTR_RENAMED no lugar do KeyError; a conta não muda)"
+      }
+    },
+    {
+      "arquivo": "engine/checks.py",
+      "sha256": "ff775f1d6a9740c8c4dec3af227717318d205eb7f250f5aa7d48ab0f5edc38bd",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Amigo faça recursar a ficha velha (a recusa ATTR_RENAMED no lugar do KeyError; a conta não muda)"
+      }
+    },
+    {
+      "arquivo": "engine/combat.py",
+      "sha256": "ca427b8d6820ad0f41b07db6c225bbd531a3632ddab9649202dba0e1e8e964e0",
+      "levantamento": [
+        "2069e64:dev/demiurgus/naruto/levantamento_seis_atributos.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Amigo faça recursar a ficha velha (a recusa ATTR_RENAMED no lugar do KeyError; a conta não muda)"
+      }
     }
   ]
 }
