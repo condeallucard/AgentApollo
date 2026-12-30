@@ -137,5 +137,55 @@
     ],
     "divine_note": "o autor, 2026-12-27 (Naruto-01): atributo SS é acima de 25; até 30 é monstro (Ōtsutsuki, Bijū); acima de 30 só a reencarnação divina: o PC com config.origin em divine_origins e stats.ceiling {max, why} passa do exception_max; ou com a alma divina (config.divine_soul), sem patrono (Naruto-02)",
     "divine_soul": "config.divine_soul: true (rules/origins.json#mundo_pleno_dials.divine_soul) abre o mesmo teto da origem divina, com qualquer origem e sem patrono (Naruto-02, o autor em 2026-12-27)"
+  },
+  "dnd_crossing": {
+    "source": "o que as perícias (rules/checks.json#skills, cada uma com a fonte) e o manifesto (universe.json#attribute_aliases) já dizem; pedido do autor de 2026-12-30 ('Vel é Agi e Chakra seria Sabedoria provavelmente; o Mestre nem sabe disso quando é perguntado'). Só a leitura: muda nada",
+    "Força": {
+      "naruto": "FOR",
+      "skills": [
+        "atletismo"
+      ]
+    },
+    "Destreza": {
+      "naruto": "VEL",
+      "skills": [
+        "acrobacia",
+        "furtividade",
+        "maos_leves"
+      ],
+      "note": "o papel AGI do engine é VEL"
+    },
+    "Constituição": {
+      "naruto": "FOR",
+      "skills": [
+        "resistencia"
+      ],
+      "note": "o papel VIT do engine é FOR (decisão P-10, 2026-12-01: 'FORÇA é o atributo de corpo que ficou')"
+    },
+    "Inteligência": {
+      "naruto": "INT",
+      "skills": [
+        "investigacao",
+        "conhecimento",
+        "medicina"
+      ]
+    },
+    "Sabedoria": {
+      "naruto": "EM ABERTO (dividida hoje)",
+      "skills": [
+        "percepcao",
+        "intuicao",
+        "vontade"
+      ],
+      "note": "hoje a Sabedoria do D&D está em três lugares: Percepção e Intuição leem INT (NSM §9-4: percepção = INT + sensoriamento); resistir (o salvamento de Sabedoria) lê VONT (GENJUTSU.md); e o papel CON do engine (o Controle do Mushoku, que lá faz a Sabedoria) é CHAKRA. O autor acha que CHAKRA é a Sabedoria (2026-12-30): mudar Percepção e Intuição para CHAKRA muda toda passiva e toda CD de quem resiste, e espera a decisão dele (dev/demiurgus/naruto/triagem.json P-14)"
+    },
+    "Carisma": {
+      "naruto": "CAR",
+      "skills": [
+        "persuasao",
+        "intimidacao",
+        "enganacao"
+      ]
+    }
   }
 }

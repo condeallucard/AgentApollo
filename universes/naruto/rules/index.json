@@ -11,16 +11,23 @@
       ]
     },
     {
-      "when": "máscara, fingir ser mais fraco, como genin, como chūnin, esconder o poder, se fazer de fraco, desconfiar, suspeita, ver através, o PC esconde o nível",
+      "when": "D&D, Destreza, Sabedoria, Constituição, Força, Inteligência, Carisma, qual atributo é qual, atributo equivalente, cruzamento",
       "see": [
-        "rules/checks.json#mask",
-        "rules/checks.json#scale_rolls"
+        "rules/attributes.json#dnd_crossing",
+        "rules/checks.json#skills"
       ]
     },
     {
-      "when": "sucesso automático, sem dado, feito casual contra alguém, escala decide, quanto passou, raspando",
+      "when": "máscara, fingir ser mais fraco, como genin, como chūnin, esconder o poder, se fazer de fraco, desconfiar, suspeita, ver através, o PC esconde o nível",
       "see": [
-        "rules/checks.json#scale_rolls",
+        "rules/checks.json#mask",
+        "rules/checks.json#person_rolls"
+      ]
+    },
+    {
+      "when": "sucesso automático, sem dado, feito casual contra alguém, escala contra pessoa, 1 no dado, falhar mesmo sendo mais forte",
+      "see": [
+        "rules/checks.json#person_rolls",
         "rules/ranks.json#scale_resolution"
       ]
     },

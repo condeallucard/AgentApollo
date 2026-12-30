@@ -608,18 +608,19 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     if str(dc_spec).split(":")[0] == "death":
         record["death_save"] = True
     label = (u.rules("attributes")["attributes"].get(attr) or {}).get("label", attr)  # CON (Controle): a sigla não é a Constituição
-    # NSM §32 v3.3 (o Naruto): contra alguém, a escala decide o SE e o dado roda o QUANTO (rules/checks.json#scale_rolls)
-    floor = scale == "auto_success" and R.scale_rolls(u) is not None and not world and (spec[0] in PERSON_FORMS or bool(vs))
-    if floor:  # contra alguém o dado roda: a faixa diz o se, não "sem dado" (rules/checks.json#scale_rolls)
-        prov = [p.replace("feito casual, sem dado", "a escala garante o se, o dado roda o quanto") for p in prov]
-    if scale == "auto_success" and not floor and why == "faixas acima":  # o tamanho de quem age, e a faixa da distância (task_bands.narrate)
+    # contra alguém o dado decide, como no D&D: abaixo da CD é falha (rules/checks.json#person_rolls; o autor, 2026-12-30)
+    if scale == "auto_success" and R.person_rolls(u) is not None and not world and (spec[0] in PERSON_FORMS or bool(vs)):
+        scale = "normal"
+        prov = [p.replace("feito casual, sem dado", "contra alguém não há feito casual: o dado decide") for p in prov]
+        prov.append(f"contra alguém o dado decide: d20 + modificador contra a CD, abaixo é falha (rules/checks.json#person_rolls)")
+    if scale == "auto_success" and why == "faixas acima":  # o tamanho de quem age, e a faixa da distância (task_bands.narrate)
         mband = R.gap_band(u, gap)  # 2 faixas = com sobra, 3+ = escala, como o dado (decisão do autor de 2026-11-29)
         record.update({"formula": None, "dice": [], "kept": None, "modifier": total_mod, "total": None, "margin": None,
                        "degree": "auto_success", "source": "scale", "band": mband["name"],
                        "casual": {"gap": gap, "actor_band": names[R.band_index(u, value)], "task_band": names[tb]}})
         line = (f"🎲 {label}: sem rolagem — {DEGREE_PT['auto_success']} · {attr} {value} '{names[R.band_index(u, value)]}' contra "
                 f"'{names[tb]}' ({gap} {why}) · {mband['name']} · {_dc_reading(dc, total_mod)}")
-    elif scale == "auto_success" and not floor:
+    elif scale == "auto_success":
         mband = R.gap_band(u, gap)
         record.update({"formula": None, "dice": [], "kept": None, "modifier": total_mod, "total": None, "margin": None,
                        "degree": "auto_success", "source": "scale", "band": mband["name"]})
@@ -643,8 +644,6 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         cf = crit_from(c, ch if is_pc else None)
         degree = R.degree(u, res["total"], dc, res["natural"], cf)
         margin = res["total"] - dc
-        if floor:  # quem está acima não perde, nem no 1 natural: o dado ruim é o mínimo (NSM §32 v3.3)
-            degree = "auto_success"
         record.update({"formula": expr, "mode": mode, "dice": res["dice"], "kept": res["kept"], "modifier": total_mod,
                        "total": res["total"], "margin": margin, "degree": degree, "source": source})
         if cf != 20:
@@ -652,18 +651,10 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         dice_txt = f"[{', '.join(map(str, res['dice']))}]" + (f"→{res['kept']}" if mode != "normal" else "")
         adv = MODE_PT.get(mode, "")
         line = f"🎲 {label} {expr}{adv} = {dice_txt}{total_mod:+d} = {res['total']} vs CD {dc} → {DEGREE_PT[degree]} (margem {margin:+d})"
-        mband = R.margin_band(u, max(margin, 0)) if margin >= 0 or floor else None
+        mband = R.margin_band(u, margin) if margin >= 0 else None
         if mband:
             record["band"] = mband["name"]
             line += f" · {mband['name']}"
-        if floor:
-            record["scale_floor"] = {"gap": gap, "why": why}
-            if why == "faixas acima":
-                record["casual"] = {"gap": gap, "actor_band": names[R.band_index(u, value)], "task_band": names[tb]}
-            line += (f" · a escala garante ({gap} {why}" + (f": {attr} {value} '{names[R.band_index(u, value)]}' contra '{names[tb]}'"
-                                                             if why == "faixas acima" else "") + "), o dado diz o quanto")
-            prov.append(f"a escala decide o se, o dado o quanto: quem está acima não perde, e o dado abaixo da CD é o mínimo, "
-                        f"raspando ({R.scale_rolls(u).get('source')}; rules/checks.json#scale_rolls)")
         if source == "engine":
             log = dice_mod.append_log(c.root, {"expr": expr, "mode": mode, "dice": res["dice"], "kept": res["kept"],
                                                "modifier": total_mod, "total": res["total"], "source": "engine",
@@ -696,7 +687,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         tbr = u.rules("attributes")["task_bands"]
         from .apply import turn_rel
         rid = f"r{len((c.load(turn_rel(c, turn)).get('rolls') or [])) + 1}" if turn else "r<n>"  # o id que o attach_roll dá
-        out["band"] = (f"📐 {mband['name']} ({'pelo dado' if floor else 'feito casual'}, {gap} faixas acima): {mband['means']} · {record['casual']['actor_band']} — "
+        out["band"] = (f"📐 {mband['name']} (feito casual, {gap} faixas acima): {mband['means']} · {record['casual']['actor_band']} — "
                        f"{tbr['narrate']} · {tbr['feat_piece'].replace('r<n>', rid)}")
         medium = u.rules("checks")["margin_bands"].get("medium") or {}
         if medium.get("rule"):  # por onde sai o ato: a pessoa, o corpo ou o poder (achado T000205)
@@ -808,8 +799,10 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
                     if spec.get("rank") is None and not per_side else f"escala: {me['rank']} vs {other['rank']} → {scale} (rules/ranks.json#scale_resolution)")
     base = {"purpose": purpose or f"disputa {case}", "form": "disputa", "derived": True, "contest": case,
             **({"opening": opening.strip()} if opening else {})}
-    floor = scale == "auto_success" and R.scale_rolls(u) is not None  # NSM §32 v3.3: o dado roda o quanto (rules/checks.json#scale_rolls)
-    if scale == "auto_success" and not floor:
+    if scale == "auto_success" and R.person_rolls(u) is not None:  # contra alguém o dado decide (rules/checks.json#person_rolls)
+        scale = "normal"
+        prov.append("contra alguém o dado decide: d20 contra d20 (rules/checks.json#person_rolls)")
+    if scale == "auto_success":
         record = dict(base, actor=actor, attribute=me["attr"], vs=vs, dc=None, dc_basis=f"disputa '{case}': 2+ ranks acima, sem dado",
                       formula=None, dice=[], kept=None, modifier=me["mod"], total=None, margin=None, degree="auto_success", source="scale")
         out = {"line": f"🎲 disputa {case}: sem rolagem — {DEGREE_PT['auto_success']}", "provenance": "⚙️ " + " · ".join(prov), "roll": record}
@@ -833,8 +826,6 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
 
     cf = crit_from(c, _who(c, actor, turn) if actor == c.meta.get("player_character") else None)
     degree = R.degree(u, mine["total"], dc, mine.pop("natural"), cf)
-    if floor:  # quem está acima não perde: o dado ruim é o mínimo, raspando (NSM §32 v3.3)
-        degree = "auto_success"
     if cf != 20:
         mine["crit_from"] = cf
     theirs.pop("natural")
@@ -843,11 +834,6 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
                  "degree": degree, "margin": margin})
     line = (f"🎲 disputa {case}: {actor} {mine['formula']} = [{', '.join(map(str, mine['dice']))}] = {mine['total']} × {vs} "
             f"{theirs['formula']} = [{', '.join(map(str, theirs['dice']))}] = {theirs['total']} → {DEGREE_PT[degree]} (margem {margin:+d})")
-    if floor:
-        mband = R.margin_band(u, max(margin - 1, 0))  # superar por 1 é bater a CD: folga 0
-        mine["band"], mine["scale_floor"] = mband["name"], True
-        line += f" · {mband['name']} · a escala garante, o dado diz o quanto (rules/checks.json#scale_rolls)"
-        prov.append(f"a escala decide o se, o dado o quanto: quem está acima não perde ({R.scale_rolls(u).get('source')})")
     out = {"line": line, "provenance": "⚙️ " + " · ".join(prov), "roll": mine, "opponent_roll": theirs}
     if spec.get("effect") and degree in ("success", "critical_success", "auto_success"):
         out["effect"] = f"🎯 {spec['effect']}"

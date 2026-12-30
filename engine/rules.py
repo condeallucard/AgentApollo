@@ -123,9 +123,9 @@ def gap_band(u: Universe, gap: int) -> dict:
     return next(b for b in mb["bands"] if b["name"] == name)
 
 
-def scale_rolls(u: Universe) -> dict | None:
-    """O universo em que a escala decide o SE e o dado roda o QUANTO (rules/checks.json#scale_rolls; o Naruto, NSM §32 v3.3)."""
-    rule = u.rules("checks").get("scale_rolls")
+def person_rolls(u: Universe) -> dict | None:
+    """O universo em que contra alguém o dado sempre decide, sem feito casual nem dispensa (rules/checks.json#person_rolls)."""
+    rule = u.rules("checks").get("person_rolls")
     return rule if isinstance(rule, dict) else None
 
 

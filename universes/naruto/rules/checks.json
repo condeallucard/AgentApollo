@@ -345,11 +345,6 @@
   "opening": {
     "canon": "na obra: o Zabuza pego pela shuriken transformada no País das Ondas; o Neji pelo Naruto que sai da terra na final do Exame Chūnin; o Kakashi pelo spoiler do Icha Icha no segundo teste dos guizos; o Kabuto infiltrado como genin reprovado (a supressão vencida vale até ser quebrada: rules/combat.json#conditions.suprimido). Combate shinobi é ganho antes do golpe e a emboscada é a norma (NSM §32)"
   },
-  "scale_rolls": {
-    "source": "NSM §32 v3.3 (source/rules/TESTES.md, 'O SE NÃO SE ROLA; O QUANTO SIM', pedido do jogador de 23/09/2026); §57-3 ('nada é automático em lugar nenhum da escala'); confirmado pelo autor em 2026-12-29 (achado do DEV shaka_tenshinkage T000026–T000029)",
-    "rule": "contra alguém (vs, social, passive, ac, disputa e golpe), a dispensa por 2+ níveis de domínio e o feito casual por faixa decidem o SE: quem está acima não perde. O dado roda mesmo assim e a folga dele escolhe o QUANTO (rules/checks.json#margin_bands); abaixo da CD, ou no 1 natural, é o mínimo, raspando. Contra o mundo (mundo, threat, fixed) o feito casual segue sem dado (NSM §32 TM-15: 'no caminho da cena'). Contra o PC vale antes o #scale_vs_pc (vantagem, nunca o automático)",
-    "line": "a linha 🎲 compara o d20 somado com a CD, nunca o atributo cru com ela: 'VEL 33 contra CD 36' lia como derrota"
-  },
   "mask": {
     "source": "decisão do autor de 2026-12-29 (achado do DEV shaka_tenshinkage T000027/T000029: 'declarar que estou como genin e fazer como Deus é um erro'): o teto é o do nível declarado, atributo E domínio ('se eu fizer um jutsu maior é ação minha'); os números da escada de oponente do NSM §56 (source/rules/TESTES.md: ATR e DOM de cada degrau, o teto de cada faixa)",
     "record": "a máscara é condição na ficha do PC: conditions[] {id: mascara, rank: <degrau da escada>, source: 'declarada pelo jogador'} (op add); sai por op remove conditions[id=mascara], e o turno que a tira já rola sem ela (o engine lê o op do próprio turno proposto)",
@@ -380,8 +375,13 @@
         "faces": "quem redesenha o campo"
       }
     },
-    "rule": "com a máscara, todo teste, golpe, disputa, passiva e CA do PC usa no máximo o atributo e o domínio do degrau (a CA: 10 + o atributo + o domínio do degrau, se a da ficha passa); a falha é real. A escala vê o degrau, não a ficha: o automático a favor do PC some, e o NPC acima dele ganha a vantagem do #scale_vs_pc. O jutsu acima do domínio do degrau é a ação de tirar a máscara (MASK_ABOVE): op remove no mesmo turno, e quem vê aprende",
+    "rule": "com a máscara, todo teste, golpe, disputa, passiva e CA do PC usa no máximo o atributo e o domínio do degrau (a CA: 10 + o atributo + o domínio do degrau, se a da ficha passa); a falha é real. A escala vê o degrau, não a ficha: o NPC acima dele ganha a vantagem do #scale_vs_pc. O jutsu acima do domínio do degrau é a ação de tirar a máscara (MASK_ABOVE): op remove no mesmo turno, e quem vê aprende",
     "probe": "quem desconfia vê através dela com --ve-mascara (o PC resiste com a ficha verdadeira): a Intuição contra a Enganação dá só a SUSPEITA (knowledge com mask: true, confidence low; o crítico, medium); a CERTEZA vem só da Percepção contra a Supressão (a disputa sensing), e pede motivo: uma suspeita gravada desse observador ou --motivo com o que ele viu (MASK_NO_MOTIVE)",
     "not_capped": "PV, reserva e controle do chakra seguem da ficha: a máscara esconde o quanto o PC mostra, não o quanto ele aguenta (rpg_interpretation, provisional)"
+  },
+  "person_rolls": {
+    "source": "decisão do autor de 2026-12-30 ('d20+33, 1 no dado, 34 contra 36: raspando? isso nem sentido faz'; 'somos fundamentados em D&D'), achado do DEV shaka_tenshinkage T000026–T000029; revê a leva 367, que leu o NSM §32 v3.3 (2+ níveis de DOMÍNIO em combate) como se valesse para a faixa de ATRIBUTO num teste contra pessoa",
+    "rule": "contra alguém (vs, social, passive, ac, disputa) não há feito casual nem sucesso automático pela escala: rola d20 + modificador contra a CD e abaixo dela é falha, como no D&D (o teste se pede quando há chance de falhar, e há sempre que a CD passa do modificador + 1). Contra o mundo (mundo:<rank>), o feito casual sem dado segue (TM-15). O golpe (engine attack) segue a rules/ranks.json#scale_resolution, à espera do autor (dev/demiurgus/naruto/triagem.json)",
+    "line": "a linha 🎲 compara o d20 somado com a CD, nunca o atributo cru com ela"
   }
 }

@@ -717,8 +717,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         return {"line": f"🗡️ {attacker} → {target}: o golpe não chega, sem dado ({SCALE_PT[scale]})\n⚙️ " + " · ".join(prov),
                 "degree": "auto_failure", "damage": 0, "rolls": []}
     records = []
-    floor = scale == "auto_success" and R.scale_rolls(u) is not None  # NSM §32 v3.3: o se é da escala, o quanto é do dado
-    if scale == "auto_success" and not floor:
+    if scale == "auto_success":
         hit = {"actor": attacker, "purpose": f"ataque em {target}", "dc": ac, "dc_basis": f"CA de {target} (ficha)", "formula": None,
                "dice": [], "kept": None, "modifier": hit_mod, "total": None, "margin": None, "degree": "auto_success", "source": "scale"}
         degree = "auto_success"
@@ -735,14 +734,10 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         from .opt_in import crit_from  # a Sorte do PC alarga o crítico (rules/checks.json#critical_by_attribute; sem ela, 20)
 
         cf = crit_from(c, att if attacker == c.meta.get("player_character") else None)
-        degree = "auto_success" if floor else R.degree(u, hit["total"], ac, natural, cf)  # acima não erra; o 1 é o mínimo
+        degree = R.degree(u, hit["total"], ac, natural, cf)
         if cf != 20:
             hit["crit_from"] = cf
         hit.update({"dc": ac, "dc_basis": f"CA de {target} (ficha)", "margin": hit["total"] - ac, "degree": degree})
-        if floor:
-            hit["scale_floor"] = True
-            prov.append(f"a escala decide o se, o dado o quanto: o golpe 2+ acima não erra, e o dado abaixo da CA é o mínimo, "
-                        f"raspando ({R.scale_rolls(u).get('source')}; rules/checks.json#scale_rolls)")
     hit.update({"attack": True, "provenance": " · ".join(prov)})
     if oportunidade:
         hit.update({"round": troops.round_rolls(c, turn)[0], "reaction": True})
@@ -751,8 +746,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         hit.update(opening=opening.strip(), target=target)
     lines = [f"🗡️ {attacker} → {target}: " + (f"{hit['formula']} = {hit['total']} vs CA {ac} → {DEGREE_PT[degree]}" if hit["formula"] else DEGREE_PT[degree]),
              "⚙️ " + hit["provenance"]]    # a folga mede a escala no golpe como no check; sem rolagem, a distância de ranks escolhe (rules/checks.json#margin_bands)
-    mband = (R.margin_band(u, max(hit["margin"], 0)) if floor
-             else R.gap_band(u, u.rank_index(rank) - u.rank_index(trank)) if degree == "auto_success"
+    mband = (R.gap_band(u, u.rank_index(rank) - u.rank_index(trank)) if degree == "auto_success"
              else R.margin_band(u, hit["margin"]) if hit["margin"] >= 0 else None)
     if mband:
         hit["band"] = mband["name"]

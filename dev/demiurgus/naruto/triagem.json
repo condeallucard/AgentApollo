@@ -4208,6 +4208,15 @@
       ],
       "estado": "esperando o autor voltar ao computador (viajando, 29/12)",
       "ligado_a": "leva 367 (o que não depende da grade: a v3.3, a linha que compara igual com igual, a máscara e a suspeita)"
+    },
+    {
+      "id": "P-14",
+      "titulo": "a Sabedoria do D&D no Naruto",
+      "pedido": "o autor, 2026-12-30: 'Vel é Agi e Chakra seria Sabedoria provavelmente; o Mestre nem sabe disso quando é perguntado'",
+      "hoje": "rules/attributes.json#dnd_crossing: Percepção e Intuição = INT (NSM §9-4), resistir = VONT, o papel CON do engine = CHAKRA. O Mestre já acha a tabela (engine rules sabedoria)",
+      "fazer": "o autor decide se Percepção e Intuição passam a ler CHAKRA; mexe em toda passiva e CD de quem resiste, junto da P-13 (a grade)",
+      "estado": "esperando o autor",
+      "ligado_a": "leva 368"
     }
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",

@@ -1410,17 +1410,20 @@ class NarutoWeakerWinsByPlanTest(NarutoSheetCase):
         sheet["stats"]["attributes"]["VEL"] = 33  # o Shaka: a alma divina passa de 20
         self.write("pc_shin", sheet)
 
-    def test_the_die_rolls_under_the_scale_and_the_line_compares_like_with_like(self):
+    def test_against_someone_the_die_decides_and_below_the_dc_fails(self):
+        """O autor, 2026-12-30: 'd20+33, 1 no dado, 34 contra 36: raspando? isso nem sentido faz'. Contra alguém, D&D."""
         self.divine_speed()
         res = checks.run_check(self.c, "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 1)
         roll = res["roll"]
-        self.assertEqual((roll["dc"], roll["modifier"], roll["dice"]), (36, 33, [1]))  # o dado existe
-        self.assertEqual((roll["degree"], roll["band"]), ("auto_success", "raspando"))  # o 1 natural não perde: é o mínimo
+        self.assertEqual((roll["dc"], roll["modifier"], roll["dice"], roll["total"]), (36, 33, [1], 34))
+        self.assertIn(roll["degree"], ("failure", "critical_failure"))  # 34 < 36: falhou (o 1 natural, a falha crítica de sempre)
+        two = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 2)
+        self.assertEqual((two["roll"]["total"], two["roll"]["degree"]), (35, "failure"))  # 35 < 36
         self.assertNotIn("vs CD 36 · 33", res["line"])  # a linha de antes: o atributo cru contra a CD
         self.assertIn("1d20+33", res["line"])
-        self.assertIn("a escala garante", res["line"])
-        top = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 20)
-        self.assertEqual(top["roll"]["band"], "com sobra")  # 53 contra 36: a folga escolhe o quanto
+        self.assertNotIn("raspando", res["line"])
+        ok = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 3)
+        self.assertEqual(ok["roll"]["degree"], "success")  # 36 contra 36: passa, sem dispensa nenhuma
 
     def test_against_the_world_the_casual_feat_stays_without_a_die(self):
         self.divine_speed()
@@ -1428,18 +1431,14 @@ class NarutoWeakerWinsByPlanTest(NarutoSheetCase):
         self.assertEqual(res["roll"]["dice"], [])  # NSM §32 TM-15: o feito casual no caminho da cena não se rola
         self.assertIn("se compara com d20+33", res["line"])  # e a CD lê contra o d20 somado, não contra o 33
 
-    def test_the_strike_and_the_contest_also_roll_under_the_scale(self):
-        from engine.combat import run_attack
+    def test_the_contest_rolls_and_can_be_lost(self):
         sheet = self.c.character("pc_shin")
-        sheet["abilities"]["sword"]["rank"] = "SS"
         sheet["abilities"]["disciplines"]["ninjutsu"] = "SS"
         self.write("pc_shin", sheet)
-        out = run_attack(self.c, "pc_shin", "npc_kakashi", weapon="desarmado", rng=lambda s: 1)
-        hit = out["rolls"][0]
-        self.assertEqual((hit["degree"], hit["dice"], hit["band"]), ("auto_success", [1], "raspando"))  # SS contra A: não erra, o 1 é o mínimo
-        res = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="suprimir_chakra", rng=lambda s: 1)
-        self.assertEqual((res["roll"]["degree"], res["roll"]["dice"], res["roll"]["band"]), ("auto_success", [1], "raspando"))
-        self.assertIn("a escala garante", res["line"])
+        rolls = iter([20, 1])  # o Kakashi rola primeiro (quem resiste), o PC depois
+        res = checks.run_check(self.c, "pc_shin", None, "vs:npc_kakashi", skill="suprimir_chakra", rng=lambda s: next(rolls))
+        self.assertEqual(len(res["roll"]["dice"]), 1)  # o dado rodou
+        self.assertIn(res["roll"]["degree"], ("failure", "critical_failure"))  # SS contra A ainda perde num 1 contra um 20
 
 
 class NarutoMaskTest(NarutoSheetCase):
