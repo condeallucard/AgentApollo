@@ -166,6 +166,16 @@
       ]
     },
     {
+      "when": "esconder-se, furtividade, se esgueirar, seguir sem ser visto, mãos leves, furtar, achar quem se esconde, vigiar, faro, Byakugan, Sharingan aberto, névoa, escuridão, fumaça, jutsu de ocultação, camuflagem, por baixo da terra",
+      "see": [
+        "rules/checks.json#senses",
+        "rules/checks.json#skills.furtividade",
+        "rules/checks.json#skills.percepcao_corpo",
+        "rules/combat.json#conditions.dojutsu_ativo",
+        "rules/checks.json#senses.canon_ranks"
+      ]
+    },
+    {
       "when": "sentir chakra, sensor, esconder chakra, percepção",
       "see": [
         "rules/checks.json#contests.sensing",

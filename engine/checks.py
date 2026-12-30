@@ -303,14 +303,93 @@ def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, st
                                 f"ac:<id> · passive:<id>:ATR[:arte] · death · rule:<arquivo>#<caminho> · 15)")
 
 
+def active_senses(u, ch: dict | None) -> list[tuple[str, dict]]:
+    """Os sentidos da ficha (abilities.traits[] com ``sense``) que valem agora (rules/checks.json#senses): o dōjutsu só aberto."""
+    table = ((u.rules("checks").get("senses") or {}).get("list") or {})
+    conds = {x.get("id") for x in (ch or {}).get("conditions") or [] if isinstance(x, dict)}
+    out = []
+    for t in ((ch or {}).get("abilities") or {}).get("traits") or []:
+        sid = t.get("sense") if isinstance(t, dict) else None
+        if sid is None:
+            continue
+        if sid not in table:
+            raise EngineError("SENSE_UNKNOWN", f"{(ch or {}).get('id')}: sentido '{sid}' fora de rules/checks.json#senses.list ({', '.join(table)})")
+        if not table[sid].get("needs") or table[sid]["needs"] in conds:
+            out.append((sid, table[sid]))
+    return out
+
+
+def sense_bonus(u, ch: dict | None, skill: str | None, encoberto: bool = False, sem_faro: str | None = None) -> tuple[int, str | None]:
+    """O melhor sentido de quem procura o corpo para esta ação (rules/checks.json#senses): a vista 0 (−5 encoberta), o sentido +5."""
+    rule = u.rules("checks").get("senses") or {}
+    if not rule or skill not in (rule.get("skills") or []):
+        return 0, None
+    best = (int(rule["obscured"]), "a vista encoberta") if encoberto else (0, None)
+    for sid, s in active_senses(u, ch):
+        if skill not in (s.get("for") or []) or (sid == "faro" and sem_faro) or (encoberto and not s.get("obscured_ok")):
+            continue
+        if int(s.get("bonus", 0)) > best[0]:
+            best = (int(s["bonus"]), s["name"])
+    if best[1] is None:
+        return 0, None
+    return best[0], f"{best[1]} {best[0]:+d}" + (f" (o faro não: {sem_faro})" if sem_faro else "") + " (rules/checks.json#senses)"
+
+
+def senses_through(u, ch: dict | None, how: str) -> str | None:
+    """O sentido aberto de quem procura que vê através do jeito de esconder (rules/checks.json#senses.list.*.sees_through)."""
+    return next((s["name"] for _, s in active_senses(u, ch) if how in (s.get("sees_through") or [])), None)
+
+
+def sensing_on(u, ch: dict | None) -> tuple[bool, str | None]:
+    """O sensoriamento sente agora? (rules/checks.json#senses.sensing_gate): o dōjutsu de porta só aberto; o sensor, sempre."""
+    rule = u.rules("checks").get("senses") or {}
+    if not rule:
+        return True, None
+    table = rule.get("list") or {}
+    own = [t.get("sense") for t in ((ch or {}).get("abilities") or {}).get("traits") or [] if isinstance(t, dict) and t.get("sense") in table]
+    doors = [sid for sid in own if table[sid].get("sensing_door")]
+    if not doors or any(table[sid].get("always_sensing") for sid in own):
+        return True, None
+    if any(sid in doors for sid, _ in active_senses(u, ch)):
+        return True, None
+    names = "/".join(table[d]["name"] for d in doors)
+    return False, (f"o sensoriamento de {(ch or {}).get('id')} tem o {names} por porta, e ele está fechado: soma 0 "
+                   f"(conditions[id=dojutsu_ativo] o abre; rules/checks.json#senses.sensing_gate)")
+
+
+def _hiding_art(c: Campaign, u, ch: dict, entry: dict, hiding: str, dc_spec, turn: str | None, rank_of: str | None,
+                encoberto: bool) -> tuple[str | None, str, bool]:
+    """O jutsu de ocultação (--ocultacao <disciplina>:<como>; rules/checks.json#skills.furtividade.hiding_jutsu): soma o domínio
+    do jutsu ou a furtividade, o maior; o sentido aberto de quem procura que vê através do 'como' tira o jutsu (senses.hiding)."""
+    kinds = (u.rules("checks").get("senses") or {}).get("hiding") or {}
+    disc, _, how = str(hiding).partition(":")
+    if not entry.get("hiding_jutsu") or how not in kinds or rank_of:
+        raise EngineError("BAD_ARGS", f"--ocultacao <disciplina>:<como> é da furtividade, sem --rank-of; o como: {', '.join(kinds)} "
+                                      f"(rules/checks.json#senses.hiding)")
+    jr, fr = actor_rank(ch, disc, u), actor_rank(ch, "furtividade", u)
+    if not jr:
+        raise EngineError("BAD_ARGS", f"{ch.get('id')} não tem {disc} na ficha: o jutsu de ocultação sai de um domínio dele")
+    who = str(dc_spec)[3:] if str(dc_spec).startswith("vs:") and "," not in str(dc_spec) else None
+    seen = senses_through(u, _who(c, who, turn), how) if who and c.character(who) else None
+    encoberto = encoberto or how == "nevoa"
+    if seen:
+        return ("furtividade" if fr else None), (f"ocultação pelo {disc} ({how}): o {seen} de {who} vê através; fica a furtividade "
+                                                 f"{fr or '—'} (rules/checks.json#senses)"), encoberto
+    art = disc if not fr or u.rank_index(jr) > u.rank_index(fr) else "furtividade"
+    return art, (f"ocultação pelo {disc} {jr} ({how}: {kinds[how]}); vale o maior com a furtividade {fr or '—'}: {art} "
+                 f"(rules/checks.json#skills.furtividade.hiding_jutsu)"), encoberto
+
+
 def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None, resist: str | None = None,
-           drop_rank: bool = False, probe: bool = False) -> tuple[int, str, int | None]:
+           drop_rank: bool = False, probe: bool = False, scene: dict | None = None) -> tuple[int, str, int | None]:
     """Forma pessoa (rules/checks.json#forms): a passiva de quem resiste. Categoria = linha de social_dc no meio da faixa (a
     tabela de mortais do SM §35); ficha = 10 + mod do atributo da perícia de resistência + rank da arte que ela admite (no
     social, o treino do ofício no lugar do rank: forms.social_vs_sheet); grupo = a maior. Com resists_choice, cada um resiste
     pela maior das perícias, ou pela de ``resist`` (o alvo escolhe, 5e). Devolve (cd, procedência, faixa da tarefa) —
     achado klein_caelwyn T000146."""
     u = c.universe
+    if entry and entry.get("vs_instead"):
+        raise EngineError("SKILL_CHANNEL", f"{entry['name']}: {entry['vs_instead']}")
     if not entry or not entry.get("resists_with"):
         raise EngineError("BAD_DC", "vs:<quem> pede --skill com 'resists_with' (rules/checks.json#skills); atributo cru: passive:<id>:<ATR>")
     choices = [entry["resists_with"], *(entry.get("resists_choice") or [])]
@@ -361,9 +440,12 @@ def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None, resist:
                 rb = R.attack_bonus(u, rk) if rk and not drop_rank else 0  # na abertura o alvo defende sem o domínio
                 rb, kind = (0 if rb == "narrative" else int(rb)), "rank"
             v = 10 + R.modifier(u, val) + rb
+            sb, snote = sense_bonus(u, ch, (scene or {}).get("skill"), (scene or {}).get("encoberto", False), (scene or {}).get("sem_faro"))
+            v += sb  # o sentido de quem procura o corpo (rules/checks.json#senses)
             band = R.band_index(u, val)
             pick = (" (a maior; o alvo escolhe: --resiste)" if len(rentries) > 1 else "")
-            cand = (v, f"{who} {rentry['name']} {v} ({rentry['attribute']} {val}" + (f", {kind} {rk} {rb:+d})" if rb else ")") + pick,
+            cand = (v, f"{who} {rentry['name']} {v} ({rentry['attribute']} {val}" + (f", {kind} {rk} {rb:+d}" if rb else "")
+                    + (f", {snote}" if snote else "") + ")" + pick,
                     max(band, floor) if band is not None and floor is not None else band)
             best = cand if best is None or cand[0] > best[0] else best
         found.append(best)
@@ -396,7 +478,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
               turn: str | None = None, rng: Callable[[int], int] | None = None, use_pool: bool = False,
               skill: str | None = None, domain: str | None = None, tecnica: str | None = None, apara: bool = False,
               tecnica_alvo: str | None = None, why: str | None = None, listener: str | None = None,
-              declared: str | None = None, resist: str | None = None, opening: str | None = None, probe: bool = False) -> dict:
+              declared: str | None = None, resist: str | None = None, opening: str | None = None, probe: bool = False,
+              hiding: str | None = None, encoberto: bool = False, sem_faro: str | None = None) -> dict:
     """``opening`` (--abertura): o truque que o alvo não sabe (rules/checks.json#opening). ``skill``: perícia de rules/checks.json#skills (dá o atributo e diz que arte soma rank). ``domain``: domínio do
     antecedente do PC que cobre a perícia (config.background.domain_skills) → vantagem (SM 5-A item 7). ``apara``: o alvo de
     --dc ac:<id> apara o feitiço com Quebra de Feitiço (rules/combat.json#defense.spells). ``listener``: o contexto de quem ouve a
@@ -410,7 +493,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         raise EngineError("REF", f"ator inexistente: {actor}")
     if apara and str(dc_spec).startswith("ac:") and (de := _who(c, str(dc_spec)[3:], turn)) is not None:
         refuse_spent_reaction(c, turn, str(dc_spec)[3:], de, tecnica_alvo)  # antes do dado do feitiço
-    skill_note, entry = None, None
+    skill_note, entry, hiding_note = None, None, None
     if skill:
         skill, entry = R.skill(u, skill)
         if attr and u.attribute(attr) != entry["attribute"]:
@@ -419,11 +502,21 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         if rank_of and rank_of != "none" and not R.skill_admits_art(entry, rank_of):
             raise EngineError("SKILL_ART", f"{rank_of} não soma rank em {entry['name']} (arts: {entry.get('arts') or 'nenhuma'}; rules/checks.json#skills)")
         skill_note = f"{entry['name']} → {attr} (rules/checks.json#skills)"
+        if hiding or encoberto or sem_faro:
+            if skill not in ((u.rules("checks").get("senses") or {}).get("skills") or []):
+                raise EngineError("BAD_ARGS", "--ocultacao, --encoberto e --sem-faro são de furtividade, mãos leves e percepção do corpo "
+                                              "(rules/checks.json#senses)")
+        if hiding:
+            rank_of, hiding_note, encoberto = _hiding_art(c, u, ch, entry, hiding, dc_spec, turn, rank_of, encoberto)
         if not rank_of and entry.get("arts") and not entry.get("social"):  # o domínio de quem age entra como o de quem resiste
             own = {a: actor_rank(ch, a, u) for a in [*((ch.get("abilities") or {}).get("disciplines") or {}), "espada"]
                    if R.skill_admits_art(entry, a)}  # (_vs_dc); autor, 2026-12-29, leva 366: 'os dois, em todo mundo'
             own = {a: r for a, r in own.items() if r}
             rank_of = max(own, key=lambda a: u.rank_index(own[a])) if own else None
+        if entry.get("senses"):  # quem procura o corpo ativamente: o melhor sentido é vantagem, a vista encoberta desvantagem
+            sb, snote = sense_bonus(u, ch, skill, encoberto, sem_faro)
+            mode = _with_adv(mode) if sb > 0 else _with_dis(mode) if sb < 0 else mode
+            hiding_note = f"{snote} → {'vantagem' if sb > 0 else 'desvantagem'}" if snote else None
         contest = entry.get("contest")
         if contest and str(dc_spec).startswith("vs:") and "," not in str(dc_spec):  # a disputa da lista fechada (NSM §57-1 ③)
             return run_contest(c, actor, contest, str(dc_spec)[3:], attr=attr, rank_of=rank_of, mode=mode, purpose=purpose,
@@ -504,7 +597,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     target_id = spec[1] if spec[0] in ("vs", "passive", "ac") and len(spec) > 1 and "," not in spec[1] else vs
     opening_note = opening_unknown(c, turn, target_id, opening) if opening is not None else None
     if spec[0] == "vs":
-        (dc, dc_note, task_band), manual_dc = _vs_dc(c, str(dc_spec), entry, turn, resist, drop_rank=bool(opening), probe=probe), False
+        (dc, dc_note, task_band), manual_dc = _vs_dc(c, str(dc_spec), entry, turn, resist, drop_rank=bool(opening), probe=probe,
+                                                      scene={"skill": skill, "encoberto": encoberto, "sem_faro": sem_faro}), False
     else:
         dc, dc_note, manual_dc = resolve_dc(c, dc_spec, turn)
     if opening and spec[0] == "ac" and (de := _who(c, target_id, turn)) is not None:
@@ -528,6 +622,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     prov = ([skill_note] if skill_note else []) + [f"{attr} {base_value}{(' ' + ' '.join(notes)) if notes else ''} → mod {mod:+d} (ficha {actor})"]
     if ch.get("_mask"):
         prov.append(mask_note(ch))
+    if hiding_note:
+        prov.append(hiding_note)
     if domain_note:
         prov.append(domain_note)
     if style_note:
@@ -756,7 +852,7 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
                                              f"({', '.join(k for k, v in table.items() if isinstance(v, dict))}; rules/checks.json#contests)")
     per_side = spec.get("sides") or {}
     opening_note = opening_unknown(c, turn, vs, opening) if opening is not None else None
-    sides = []
+    sides, gate_notes = [], []
     for who, a, r_of, role in ((actor, attr, rank_of, "actor"), (vs, vs_attr, vs_rank_of, "resister")):
         side = per_side.get(role) or {}
         allowed = [u.attribute(x) for x in side.get("attributes") or spec["attributes"]]
@@ -771,6 +867,10 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
         art, rank = _contest_rank(u, ch, "disciplina" if side.get("art") else spec.get("rank"), r_of)
         if role == "resister" and opening:  # na abertura o alvo resiste só com o atributo
             art, rank = None, None
+        gate = sensing_on(u, ch) if art == "sensoriamento" else (True, None)
+        if not gate[0]:  # o sensoriamento pelo dōjutsu fechado (rules/checks.json#senses.sensing_gate)
+            art, rank = None, None
+            gate_notes.append(gate[1])
         rb = R.attack_bonus(u, rank) if rank else 0
         school, smech = _school(u, ch)
         cb = int((smech.get("contest_bonus") or {}).get(case, 0))  # Deus-Norte: +fintas/desarmes (SM §19)
@@ -787,7 +887,7 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
         gap = R.band_index(u, me["value"]) - R.band_index(u, other["value"])
         far = int(u.rules("attributes")["task_bands"].get("casual_if_gap_at_least", 2))
         scale = "auto_success" if gap >= far else "disadvantage" if gap <= -far else "normal"
-    prov = [f"disputa '{case}' ({spec.get('source')})", me["note"], other["note"]]
+    prov = [f"disputa '{case}' ({spec.get('source')})", me["note"], other["note"], *gate_notes]
     if opening:
         scale = _favor_only(scale)
         prov.append(opening_note)

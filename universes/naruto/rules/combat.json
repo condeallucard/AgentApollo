@@ -185,6 +185,11 @@
       "effect": "o estado da Besta no jinchūriki: os números e o preço de cada degrau em rules/origins.json#sealed_power.steps; o engine soma mechanics no atributo",
       "enter": "op append conditions {id: manto_bijuu, step, caudas, path?, mechanics: {FOR, VEL}} pela tabela, no turno em que entra (o vazamento pela emoção, o resto pelo degrau da Besta em conditions.selado.access)",
       "end": "op remove; ao sair do manto completo, a pele descasca (o preço do degrau)"
+    },
+    "dojutsu_ativo": {
+      "source": "decisão do autor de 2026-12-30 (o caminho 2: 'Aprovo o caminho 2'; 'Furtividade é um domínio. Mãos leves seriam do stealth'; 'Sim aos três, pode implementar'), achado do DEV shaka_tenshinkage T000026–T000029; levantamento em dev/trava_regras.json#aprovados; Narutopedia (Kakashi cobre o Sharingan com a bandana; o Byakugan e o Sharingan se ativam); rules/origins.json#dojutsu.sharingan.cost ('não-Uchiha não desliga')",
+      "effect": "o dōjutsu aberto: o sentido dele vale (rules/checks.json#senses) e o sensoriamento que tem o dōjutsu como porta sente o chakra; fechado ou coberto, nada disso",
+      "enter": "op append conditions {id: dojutsu_ativo} quando abre ou descobre o olho; op remove quando fecha ou cobre. O Sharingan do não-Uchiha gasta chakra enquanto descoberto (#dojutsu.sharingan.cost)"
     }
   },
   "minions": {

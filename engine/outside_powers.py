@@ -378,7 +378,11 @@ def trait_issues(u, trait: dict) -> tuple[list[str], list[str]]:
     ev = (trait.get("mechanics") or {}).get("evolves")
     if ev is not None and not (isinstance(ev, dict) and isinstance(ev.get("into"), str) and ev.get("at") in ("festival", "peca", "nome")):
         bad.append("evolves (= {into, at: festival|peca|nome, needs?, mechanics?, stage?, drops_limits?, consumes?})")
-    missing = [] if mech or trait.get("narrative_only") is True else ["sem mechanics do vocabulário nem narrative_only: true"]
+    senses = ((u.rules("checks").get("senses") or {}).get("list") or {})
+    if trait.get("sense") is not None and trait["sense"] not in senses:  # o sentido (rules/checks.json#senses) é o número que o engine lê
+        bad.append(f"sense '{trait['sense']}' (rules/checks.json#senses.list: {', '.join(senses) or 'este universo não tem'})")
+    missing = [] if mech or trait.get("narrative_only") is True or trait.get("sense") in senses else \
+        ["sem mechanics do vocabulário nem narrative_only: true"]
     return bad, missing
 
 

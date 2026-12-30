@@ -1337,7 +1337,8 @@ KAKASHI = {"id": "npc_kakashi", "kind": "npc", "status": "alive",
            "stats": {"attributes": {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16},
                      "hp": {"current": 400, "max": 400}, "mana": {"current": 300, "max": 300, "category": "alta", "control": "bom"},
                      "ac": 34},
-           "abilities": {"disciplines": {"ninjutsu": "S", "sensoriamento": "A", "doton": "A"}, "sword": {"school": None, "rank": "A"},
+           "abilities": {"disciplines": {"ninjutsu": "S", "sensoriamento": "A", "doton": "A", "furtividade": "A"},
+                         "sword": {"school": None, "rank": "A"},
                          "traits": [], "techniques": []},
            "inventory": {"carried": [], "equipped": {}}, "location": None, "conditions": [], "injuries": []}
 
@@ -1365,8 +1366,11 @@ class NarutoWeakerWinsByPlanTest(NarutoSheetCase):
         self.assertEqual((res["roll"]["modifier"], res["opponent_roll"]["modifier"]), (16, 26))  # CHAKRA 14 + C +2 × INT 20 + A +6
 
     def test_the_actor_adds_its_own_domain_like_the_resister(self):
-        res = checks.run_check(self.c, "npc_kakashi", None, "vs:pc_shin", skill="percepcao", rng=lambda s: 10)
-        self.assertEqual(res["roll"]["modifier"], 26)  # INT 20 + sensoriamento A +6 sem --rank-of (o Kabuto rolava sem o ninjutsu A)
+        sheet = self.c.character("npc_kakashi")
+        sheet["abilities"]["disciplines"]["furtividade"] = "A"
+        self.write("npc_kakashi", sheet)
+        res = checks.run_check(self.c, "npc_kakashi", None, "vs:pc_shin", skill="percepcao_corpo", rng=lambda s: 10)
+        self.assertEqual(res["roll"]["modifier"], 26)  # INT 20 + furtividade A +6 sem --rank-of (o Kabuto rolava sem o ninjutsu A)
 
     def test_against_the_pc_the_die_always_rolls(self):
         from engine.combat import run_attack
@@ -1382,7 +1386,7 @@ class NarutoWeakerWinsByPlanTest(NarutoSheetCase):
         tid = self.propose(self.c, player_input="o clone distrai e o Shin vem por baixo da terra")
         res = checks.run_check(self.c, "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 10, turn=tid,
                                opening="clone que cobre o chakra")
-        self.assertEqual(res["roll"]["dc"], 30)  # 10 + INT 20, sem o sensoriamento A +6
+        self.assertEqual(res["roll"]["dc"], 30)  # 10 + INT 20, sem a furtividade A +6
         self.assertIn("abertura", res["provenance"])
         with self.assertRaises(Exception) as used:
             checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 10,
@@ -1502,3 +1506,105 @@ class NarutoMaskTest(NarutoSheetCase):
         sure = checks.run_mask_probe(Campaign.open("sonda"), "npc_kakashi", "pc_shin", "percepcao", turn=tid2, rng=lambda s: 10)
         self.assertEqual(sure["roll"]["contest"], "sensing")  # a certeza é a disputa: supressão (CHAKRA + ninjutsu) × sensoriamento
         self.assertIsNone(sure["mask_item"])  # ninjutsu SS contra sensoriamento A: quem está 2+ acima não perde (NSM §32 v3.3)
+
+
+class NarutoStealthChannelsTest(NarutoSheetCase):
+    """Achado DEV shaka T000026–T000029, o caminho 2 do autor (2026-12-30): a furtividade é domínio (mãos leves é dela); quem
+    procura o corpo soma 10 + INT + a própria furtividade; o sentido de clã é +5 no canal dele; o sensoriamento fica só no
+    chakra, e o que vem do dōjutsu só com o olho aberto; névoa, escuridão e fumaça tiram 5 da vista, não do faro. Fichas
+    genéricas: um jōnin INT 20 e um genin; nada de campanha."""
+
+    def setUp(self):
+        super().setUp()
+        self.put("npc_jonin", {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16},
+                 {"furtividade": "A", "sensoriamento": "A", "doton": "A"}, traits=[])
+
+    def put(self, cid, attrs, discs, traits=(), conditions=()):
+        sheet = {"id": cid, "kind": "npc", "status": "alive",
+                 "profile": {"name": f"Jōnin {cid}", "race": "race_humano", "sex": "m", "appearance": "x"},
+                 "stats": {"attributes": attrs, "hp": {"current": 400, "max": 400},
+                           "mana": {"current": 300, "max": 300, "category": "alta", "control": "bom"}, "ac": 30},
+                 "abilities": {"disciplines": discs, "sword": {"school": None, "rank": None}, "traits": list(traits), "techniques": []},
+                 "inventory": {"carried": [], "equipped": {}}, "location": None, "conditions": list(conditions), "injuries": []}
+        (self.c.root / "entities" / "characters" / f"{cid}.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        self.c = Campaign.open("sonda")
+
+    def hide(self, **kw):
+        return checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_jonin", skill=kw.pop("skill", "furtividade"),
+                                rng=lambda s: 10, **kw)
+
+    def test_the_body_is_found_with_int_and_stealth_never_the_sensing(self):
+        res = self.hide()
+        self.assertEqual(res["roll"]["dc"], 10 + 20 + 6)  # INT 20 + furtividade A: o sensoriamento A não entra
+        self.assertEqual(res["roll"]["modifier"], 13)  # VEL 13, sem furtividade na ficha
+        sheet = self.c.character("pc_shin")
+        sheet["abilities"]["disciplines"]["furtividade"] = "B"
+        (self.c.root / "entities" / "characters" / "pc_shin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(self.hide()["roll"]["modifier"], 13 + 4)  # a furtividade se treina
+        self.assertEqual(self.hide(skill="maos_leves")["roll"]["modifier"], 13 + 4)  # mãos leves é da furtividade
+
+    def test_the_sensing_skill_does_not_find_the_body(self):
+        with self.assertRaises(Exception) as ctx:
+            checks.run_check(self.c, "npc_jonin", None, "vs:pc_shin", skill="percepcao", rng=lambda s: 10)
+        self.assertEqual(ctx.exception.code, "SKILL_CHANNEL")
+
+    def test_the_nose_adds_five_and_a_strong_smell_takes_it(self):
+        self.put("npc_jonin", {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}, {"furtividade": "A"},
+                 traits=[{"id": "faro", "kind": "sense", "sense": "faro", "name": "Faro", "passive": True}])
+        self.assertEqual(self.hide()["roll"]["dc"], 41)
+        self.assertEqual(self.hide(sem_faro="o perfume da gueixa")["roll"]["dc"], 36)
+        self.assertEqual(self.hide(skill="maos_leves")["roll"]["dc"], 36)  # o faro não vê a mão
+
+    def test_mist_takes_five_from_the_eye_not_from_the_nose(self):
+        self.assertEqual(self.hide(encoberto=True)["roll"]["dc"], 31)
+        self.put("npc_jonin", {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}, {"furtividade": "A"},
+                 traits=[{"id": "faro", "kind": "sense", "sense": "faro", "name": "Faro", "passive": True}])
+        self.assertEqual(self.hide(encoberto=True)["roll"]["dc"], 41)  # a névoa do Zabuza contra os ninken
+
+    def test_the_dojutsu_counts_only_open(self):
+        eye = [{"id": "sharingan", "kind": "sense", "sense": "sharingan", "name": "Sharingan", "passive": True}]
+        self.put("npc_jonin", {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16},
+                 {"furtividade": "A", "sensoriamento": "A"}, traits=eye)
+        self.assertEqual(self.hide(skill="maos_leves")["roll"]["dc"], 36)  # coberto pela bandana
+        sup = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_jonin", skill="suprimir_chakra", rng=lambda s: 10)
+        self.assertEqual(sup["opponent_roll"]["modifier"], 20)  # o sensoriamento A pelo olho fechado soma 0
+        self.assertIn("dojutsu_ativo", sup["provenance"])
+        self.put("npc_jonin", {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16},
+                 {"furtividade": "A", "sensoriamento": "A"}, traits=eye, conditions=[{"id": "dojutsu_ativo"}])
+        self.assertEqual(self.hide(skill="maos_leves")["roll"]["dc"], 41)  # aberto: lê o movimento
+        self.assertEqual(self.hide()["roll"]["dc"], 36)  # mas não vê o corpo escondido
+        sup = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_jonin", skill="suprimir_chakra", rng=lambda s: 10)
+        self.assertEqual(sup["opponent_roll"]["modifier"], 26)
+
+    def test_the_sensor_always_senses_and_old_sheets_keep_it(self):
+        sup = checks.run_check(self.c, "pc_shin", None, "vs:npc_jonin", skill="suprimir_chakra", rng=lambda s: 10)
+        self.assertEqual(sup["opponent_roll"]["modifier"], 26)  # ficha sem sentido de porta: sente como antes
+
+    def test_the_hiding_jutsu_counts_unless_an_open_eye_sees_through(self):
+        sheet = self.c.character("pc_shin")
+        sheet["abilities"]["disciplines"]["doton"] = "A"
+        (self.c.root / "entities" / "characters" / "pc_shin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(self.hide(hiding="doton:cobertura")["roll"]["modifier"], 13 + 6)
+        self.assertEqual(self.hide(hiding="doton:camuflagem")["roll"]["modifier"], 13 + 6)
+        self.put("npc_jonin", {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}, {"furtividade": "A"},
+                 traits=[{"id": "sharingan", "kind": "sense", "sense": "sharingan", "name": "Sharingan", "passive": True}],
+                 conditions=[{"id": "dojutsu_ativo"}])
+        res = self.hide(hiding="doton:camuflagem")
+        self.assertEqual(res["roll"]["modifier"], 13)  # o Sharingan vê a camuflagem de chakra
+        self.assertIn("vê através", res["provenance"])
+        self.assertEqual(self.hide(hiding="doton:cobertura")["roll"]["modifier"], 13 + 6)  # e não vê através da terra
+        with self.assertRaises(Exception) as ctx:
+            self.hide(hiding="raiton:cobertura")  # o Shin não tem raiton
+        self.assertEqual(ctx.exception.code, "BAD_ARGS")
+
+    def test_the_active_search_uses_the_sense_as_advantage(self):
+        self.put("npc_jonin", {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}, {"furtividade": "A"},
+                 traits=[{"id": "faro", "kind": "sense", "sense": "faro", "name": "Faro", "passive": True}])
+        res = checks.run_check(self.c, "npc_jonin", None, "vs:pc_shin", skill="percepcao_corpo", rng=lambda s: 10)
+        self.assertEqual((res["roll"]["mode"], res["roll"]["dc"]), ("adv", 10 + 13))  # contra a furtividade passiva dele
+
+    def test_an_unknown_sense_is_refused(self):
+        from engine.outside_powers import trait_issues
+        bad, _ = trait_issues(self.c.universe, {"id": "x", "name": "X", "sense": "olfato"})
+        self.assertTrue(bad)  # fora da lista: recusado no apply (TRAIT_MECHANICS)
+        self.assertEqual(trait_issues(self.c.universe, {"id": "f", "name": "F", "sense": "faro"}), ([], []))

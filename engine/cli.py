@@ -488,7 +488,8 @@ def cmd_check(args) -> int:
     res = checks.run_check(c, args.actor, args.attr, args.dc, rank_of=args.rank_of, mode=mode, vs=args.vs, vs_rank=args.vs_rank,
                            bonus=args.bonus, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool,
                            skill=args.skill, domain=args.domain, tecnica=args.tecnica, apara=args.apara, tecnica_alvo=args.tecnica_alvo,
-                           why=args.why, listener=args.ouvinte, declared=args.declarou, resist=args.resiste, opening=args.abertura)
+                           why=args.why, listener=args.ouvinte, declared=args.declarou, resist=args.resiste, opening=args.abertura,
+                           hiding=args.ocultacao, encoberto=args.encoberto, sem_faro=args.sem_faro)
     if res["roll"].get("form") == "disputa":  # a perícia da disputa (skills.*.contest) rolou d20 contra d20
         return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("tie"), res.get("effect"), res.get("stun"))
                                                if x), warnings=_loose(c, args) + repeat)
@@ -1233,6 +1234,12 @@ def build_parser() -> argparse.ArgumentParser:
                     "intuicao (a suspeita) ou percepcao (a certeza, contra a Supressão); o PC resiste com a ficha verdadeira "
                     "(rules/checks.json#mask.probe)")
     sp.add_argument("--motivo", help="--ve-mascara: o que o observador viu que não bate (sem suspeita gravada, é obrigatório)")
+    sp.add_argument("--ocultacao", metavar="<disciplina>:<como>", help="furtividade por jutsu de ocultação: o domínio do jutsu ou a "
+                    "furtividade, o maior; como = camuflagem|cobertura|nevoa; o dōjutsu aberto que vê através tira o jutsu (rules/checks.json#senses)")
+    sp.add_argument("--encoberto", action="store_true", help="névoa, escuridão, fumaça: quem procura pela vista tem −5 na passiva "
+                    "(desvantagem na ativa); o faro e o Byakugan não (rules/checks.json#senses)")
+    sp.add_argument("--sem-faro", dest="sem_faro", metavar="<porquê>", help="o faro de quem procura não alcança: cheiro forte, perfume, "
+                    "vento contra, debaixo d'água (rules/checks.json#senses.list.faro)")
     sp.add_argument("--vs-attr", dest="vs_attr", help="disputa: atributo de quem resiste (dentro do caso; padrão: o maior)")
     sp.add_argument("--vs-rank-of", dest="vs_rank_of", help="disputa: arte de quem resiste (padrão: a maior do caso)")
     sp.add_argument("--rank-of", dest="rank_of", help="disciplina (agua, fogo…), 'espada' ou 'monstro' (bônus da tabela do rank)")

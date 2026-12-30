@@ -101,5 +101,60 @@
       "engine/rules.py": "8078055bcec7bc6421fd94cbcd56b7fb0a3dbe268b5d89f6e6d76756835b17f3"
     }
   },
-  "aprovados": []
+  "aprovados": [
+    {
+      "arquivo": "engine/checks.py",
+      "sha256": "d96dcaf8ada1b1ef086124c393c0da2dbe73fb4d2f5e8f9a554ca8115603b8ff",
+      "levantamento": "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo o caminho 2, pode levantar os ranks e sentidos · Ótimo · Sim aos três, pode implementar"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/checks.json",
+      "sha256": "ed66a3f5d087bf275617e4156fe31847b299b1b981495bc2d14b8761d62f84f2",
+      "levantamento": "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo o caminho 2, pode levantar os ranks e sentidos · Ótimo · Sim aos três, pode implementar"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/combat.json",
+      "sha256": "b820f130fc9366a34722b11308cb5450e8a0492ea4369f0a1322d0f25798d992",
+      "levantamento": "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo o caminho 2, pode levantar os ranks e sentidos · Ótimo · Sim aos três, pode implementar"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/magic.json",
+      "sha256": "db53bdb133b5f1152a42c98303207004ddd4d9c3ce38d97ae7aa0bd06aac71b2",
+      "levantamento": "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo o caminho 2, pode levantar os ranks e sentidos · Ótimo · Sim aos três, pode implementar"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/index.json",
+      "sha256": "5be390254b927c2d717cd141a8bcbb281123dc15f791083fd185b62b16d1b798",
+      "levantamento": "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo o caminho 2, pode levantar os ranks e sentidos · Ótimo · Sim aos três, pode implementar"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/attributes.json",
+      "sha256": "7bb3256151f3d2e73a5bbbd40ef56c2aab4c7bf663fec6f0a364462ccbd650dc",
+      "levantamento": "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "Aprovo o caminho 2, pode levantar os ranks e sentidos · Ótimo · Sim aos três, pode implementar"
+      }
+    }
+  ]
 }

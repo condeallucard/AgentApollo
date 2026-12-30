@@ -153,7 +153,7 @@
         "furtividade",
         "maos_leves"
       ],
-      "note": "o papel AGI do engine é VEL"
+      "note": "o papel AGI do engine é VEL; furtividade e mãos leves somam o domínio furtividade (rules/checks.json#senses, decisão do autor de 2026-12-30)"
     },
     "Constituição": {
       "naruto": "FOR",
@@ -173,11 +173,12 @@
     "Sabedoria": {
       "naruto": "EM ABERTO (dividida hoje)",
       "skills": [
+        "percepcao_corpo",
         "percepcao",
         "intuicao",
         "vontade"
       ],
-      "note": "hoje a Sabedoria do D&D está em três lugares: Percepção e Intuição leem INT (NSM §9-4: percepção = INT + sensoriamento); resistir (o salvamento de Sabedoria) lê VONT (GENJUTSU.md); e o papel CON do engine (o Controle do Mushoku, que lá faz a Sabedoria) é CHAKRA. O autor acha que CHAKRA é a Sabedoria (2026-12-30): mudar Percepção e Intuição para CHAKRA muda toda passiva e toda CD de quem resiste, e espera a decisão dele (dev/demiurgus/naruto/triagem.json P-14)"
+      "note": "hoje a Sabedoria do D&D está em três lugares: a Percepção do corpo (INT + furtividade, achar quem se esconde), a Percepção (INT + sensoriamento, NSM §9-4) e a Intuição leem INT; resistir (o salvamento de Sabedoria) lê VONT (GENJUTSU.md); e o papel CON do engine (o Controle do Mushoku, que lá faz a Sabedoria) é CHAKRA. O autor acha que CHAKRA é a Sabedoria (2026-12-30): mudar Percepção e Intuição para CHAKRA muda toda passiva e toda CD de quem resiste, e espera a decisão dele (dev/demiurgus/naruto/triagem.json P-14)"
     },
     "Carisma": {
       "naruto": "CAR",

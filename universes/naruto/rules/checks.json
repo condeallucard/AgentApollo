@@ -34,11 +34,14 @@
     "furtividade": {
       "name": "Furtividade",
       "attribute": "VEL",
-      "source": "D&D 5e SRD (a perícia sob o atributo equivalente): Destreza, que no Naruto é VEL",
-      "verbs": "esconder-se, andar sem ruído, seguir sem ser visto",
-      "arts": [],
+      "source": "decisão do autor de 2026-12-30 (o caminho 2: 'Aprovo o caminho 2'; 'Furtividade é um domínio. Mãos leves seriam do stealth'; 'Sim aos três, pode implementar'), achado do DEV shaka_tenshinkage T000026–T000029; levantamento em dev/trava_regras.json#aprovados; Narutopedia: 'Silent Killing' (técnica de corpo, de som, treinada), 'Hiding with Camouflage Technique' (o jutsu esconde imagem e cheiro; o som revela; dōjutsu vê através); D&D 5e SRD (Stealth): a Destreza, que no Naruto é VEL",
+      "verbs": "esconder o corpo, andar sem ruído, seguir sem ser visto (o chakra é suprimir_chakra, à parte)",
+      "arts": [
+        "furtividade"
+      ],
       "against": "pessoa",
-      "resists_with": "percepcao"
+      "resists_with": "percepcao_corpo",
+      "hiding_jutsu": "o jutsu de ocultação (--ocultacao <disciplina>:<como>): soma o domínio do jutsu no lugar da furtividade, o maior dos dois; o 'como' (rules/checks.json#senses.hiding) diz que sentido o vê através"
     },
     "suprimir_chakra": {
       "name": "Suprimir o chakra",
@@ -55,10 +58,12 @@
     "maos_leves": {
       "name": "Mãos leves",
       "attribute": "VEL",
-      "source": "D&D 5e SRD (a perícia sob o atributo equivalente): Destreza, que no Naruto é VEL",
+      "source": "decisão do autor de 2026-12-30 (o caminho 2: 'Aprovo o caminho 2'; 'Furtividade é um domínio. Mãos leves seriam do stealth'; 'Sim aos três, pode implementar'), achado do DEV shaka_tenshinkage T000026–T000029; levantamento em dev/trava_regras.json#aprovados; D&D 5e SRD (Sleight of Hand): a Destreza, que no Naruto é VEL; o treino é o da furtividade",
       "verbs": "furtar, plantar, trocar o selo na mão",
-      "arts": [],
-      "resists_with": "percepcao"
+      "arts": [
+        "furtividade"
+      ],
+      "resists_with": "percepcao_corpo"
     },
     "resistencia": {
       "name": "Resistência",
@@ -94,11 +99,23 @@
       "name": "Percepção",
       "attribute": "INT",
       "source": "NSM §9-4 (percepção = INT + sensoriamento; rules/attributes.json#INT)",
-      "verbs": "notar, ouvir, ver o escondido",
+      "verbs": "ler chakra, notar pelo sensoriamento; achar alguém escondido é percepcao_corpo (o corpo) e a disputa sensing (o chakra)",
       "arts": [
         "sensoriamento"
       ],
-      "resists_with": "furtividade"
+      "vs_instead": "contra alguém escondido são duas fechaduras: o corpo é --skill furtividade de quem se esconde contra a percepcao_corpo (ou percepcao_corpo ativa contra a furtividade dele); o chakra é a disputa sensing (--skill suprimir_chakra ou --disputa sensing). A percepção do sensoriamento não acha o corpo (rules/checks.json#senses)"
+    },
+    "percepcao_corpo": {
+      "name": "Percepção do corpo",
+      "attribute": "INT",
+      "source": "decisão do autor de 2026-12-30 (o caminho 2: 'Aprovo o caminho 2'; 'Furtividade é um domínio. Mãos leves seriam do stealth'; 'Sim aos três, pode implementar'), achado do DEV shaka_tenshinkage T000026–T000029; levantamento em dev/trava_regras.json#aprovados; NSM §9-4 ('PERCEPÇÃO é o que TODO MUNDO tem… SENSORIAMENTO é um ÓRGÃO'): o corpo se acha com os sentidos e o treino de quem sabe se esconder (Narutopedia, Silent Killing: os Espadachins da Névoa 'track and kill opponents through sound alone'; Kakashi chega 'unnoticed, even by other Anbu')",
+      "verbs": "achar quem se esconde, ver a mão que furta, vigiar",
+      "arts": [
+        "furtividade"
+      ],
+      "against": "pessoa",
+      "resists_with": "furtividade",
+      "senses": true
     },
     "intuicao": {
       "name": "Intuição",
@@ -383,5 +400,113 @@
     "source": "decisão do autor de 2026-12-30 ('d20+33, 1 no dado, 34 contra 36: raspando? isso nem sentido faz'; 'somos fundamentados em D&D'), achado do DEV shaka_tenshinkage T000026–T000029; revê a leva 367, que leu o NSM §32 v3.3 (2+ níveis de DOMÍNIO em combate) como se valesse para a faixa de ATRIBUTO num teste contra pessoa",
     "rule": "contra alguém (vs, social, passive, ac, disputa) não há feito casual nem sucesso automático pela escala: rola d20 + modificador contra a CD e abaixo dela é falha, como no D&D (o teste se pede quando há chance de falhar, e há sempre que a CD passa do modificador + 1). Contra o mundo (mundo:<rank>), o feito casual sem dado segue (TM-15). O golpe (engine attack) segue a rules/ranks.json#scale_resolution, à espera do autor (dev/demiurgus/naruto/triagem.json)",
     "line": "a linha 🎲 compara o d20 somado com a CD, nunca o atributo cru com ela"
+  },
+  "senses": {
+    "source": "decisão do autor de 2026-12-30 (o caminho 2: 'Aprovo o caminho 2'; 'Furtividade é um domínio. Mãos leves seriam do stealth'; 'Sim aos três, pode implementar'), achado do DEV shaka_tenshinkage T000026–T000029; levantamento em dev/trava_regras.json#aprovados; D&D 5e SRD (Keen Hearing and Smell: vantagem na Percepção que usa o faro ou a audição; Heavily Obscured: a visão falha); Narutopedia (Kiba, Byakugan, Sharingan, Hiding with Camouflage, Sensor Type); NSM §9-4 (o dōjutsu é a porta do sensoriamento; 'um Hyūga com o Byakugan aberto')",
+    "skills": [
+      "furtividade",
+      "maos_leves",
+      "percepcao_corpo"
+    ],
+    "rule": "na passiva de quem procura o corpo (10 + INT + furtividade) entra o MELHOR sentido que ele tem para aquela ação: a vista é 0 (−5 com --encoberto: névoa, escuridão, fumaça); o sentido da lista vale o bonus (a vantagem na passiva, +5). Na percepcao_corpo ativa, +5 é vantagem e −5 desvantagem. Ficha: abilities.traits[] {id, kind: sense, sense: <id da lista>, name, passive: true}",
+    "advantage": 5,
+    "obscured": -5,
+    "list": {
+      "faro": {
+        "name": "Faro",
+        "bonus": 5,
+        "for": [
+          "furtividade",
+          "percepcao_corpo"
+        ],
+        "obscured_ok": true,
+        "off_with": "--sem-faro \"<o porquê>\": cheiro forte, perfume, vento contra, debaixo d'água",
+        "source": "Narutopedia: Kiba ('his sense of smell, surpassing that of a ninja hound'; 'the only genin to notice an Anbu'; 'exposed to strong odours can incapacitate him'); Kakashi ('a better sense of smell than Kiba'); os ninken",
+        "canon": [
+          "Inuzuka",
+          "ninken",
+          "Hatake Kakashi"
+        ]
+      },
+      "byakugan": {
+        "name": "Byakugan",
+        "bonus": 5,
+        "for": [
+          "furtividade",
+          "maos_leves",
+          "percepcao_corpo"
+        ],
+        "needs": "dojutsu_ativo",
+        "obscured_ok": true,
+        "sees_through": [
+          "camuflagem",
+          "cobertura",
+          "nevoa"
+        ],
+        "sensing_door": true,
+        "source": "rules/origins.json#dojutsu.byakugan ('quase 360°, quilômetros, através da matéria'); Narutopedia (Hiding with Camouflage: 'Dōjutsu such as the Sharingan or Byakugan can also see through it')",
+        "canon": [
+          "Hyūga"
+        ]
+      },
+      "sharingan": {
+        "name": "Sharingan",
+        "bonus": 5,
+        "for": [
+          "maos_leves"
+        ],
+        "needs": "dojutsu_ativo",
+        "sees_through": [
+          "camuflagem"
+        ],
+        "sensing_door": true,
+        "source": "rules/origins.json#dojutsu.sharingan (estágio 2: 'leitura preditiva'; 'chakra visível'); Narutopedia (Hiding with Camouflage); não vê através da matéria",
+        "canon": [
+          "Uchiha",
+          "Hatake Kakashi (olho transplantado, coberto pela bandana)"
+        ]
+      },
+      "sensor": {
+        "name": "Tipo sensor",
+        "bonus": 0,
+        "for": [],
+        "always_sensing": true,
+        "source": "Narutopedia, Sensor Type ('only sensor type shinobi have the ability to sense chakra at their own discretion'); NSM §9-4 (Karin, Ao, os Yamanaka, o Aburame com os kikaichū)",
+        "canon": [
+          "Karin",
+          "Ao",
+          "Yamanaka (Fū, Ino)",
+          "Aburame (kikaichū)"
+        ]
+      }
+    },
+    "hiding": {
+      "camuflagem": "a luz e o cheiro escondidos pelo chakra (Meisaigakure)",
+      "cobertura": "atrás ou dentro da matéria (o subsolo pelo Doton, a parede, dentro da Samehada)",
+      "nevoa": "a área encoberta pelo jutsu (Kirigakure): vale --encoberto"
+    },
+    "sensing_gate": "a disputa sensing usa o sensoriamento de quem procura só se ele sente chakra agora: ficha sem sentido de porta (o sensor de sempre e as fichas de antes) sente; com um dōjutsu de porta (sensing_door) e sem o tipo sensor, só com conditions[id=dojutsu_ativo]; fechado, o sensoriamento dele soma 0 (qualquer um ainda sente o chakra forte demais: Narutopedia, Sensor Type)",
+    "canon_ranks": {
+      "source": "levantamento do Demiurgus de 2026-12-30 pela régua da §56 (D o básico da Academia; C o chūnin comum; B a especialidade; A o mestre com assinatura; S 'o melhor de todos'); rpg_interpretation, provisional: a ficha da mesa pode ter outro, com o porquê",
+      "S": [
+        "Momochi Zabuza ('a master of stealth and assassination'; Silent Killing 'second to none')"
+      ],
+      "A": [
+        "Hatake Kakashi ('approach enemies from behind unnoticed, even by other Anbu')",
+        "Uchiha Itachi ('proficient in stealth, infiltration, and assassination')",
+        "os Sete Espadachins da Névoa, Hoshigaki Kisame entre eles ('masters of this technique… through sound alone')"
+      ],
+      "B": [
+        "Sai, Yamanaka Fū, Aburame Torune (Raiz/ANBU: 'sneaks behind', 'sneak attack from behind')",
+        "Yamato (ANBU; a evidência de furtividade é fraca)"
+      ],
+      "C": [
+        "o chūnin comum; Nara Shikamaru (o Time 10 'hiding whenever they come across another team')"
+      ],
+      "D": [
+        "o genin: o básico da Academia (o teste dos guizos)"
+      ],
+      "nao_e_furtividade": "Kabuto Yakushi: espião por disfarce, é Enganação; os truques dele contra sensor são do canal do chakra"
+    }
   }
 }

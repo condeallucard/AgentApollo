@@ -771,6 +771,10 @@ adultos no nascimento (`CHILD_PARENTS`).
 }
 ```
 
+Sentido (o Naruto, rules/checks.json#senses): `abilities.traits[]` `{id, kind: "sense", sense: "<faro|byakugan|sharingan|sensor>", name,
+passive: true}`; o `sense` fora da lista é recusado (`TRAIT_MECHANICS`). O dōjutsu só vale com `conditions[id=dojutsu_ativo]`
+(rules/combat.json#conditions.dojutsu_ativo), e o sensoriamento que tem o dōjutsu por porta também.
+
 `mask: true` no item (leva 367, o Naruto: rules/checks.json#mask.probe): o que o observador vê através da máscara do PC
 (`check --ve-mascara`); `confidence` low é a suspeita, medium a suspeita forte (o crítico ou a segunda), high a certeza (só pela
 disputa sensing). A suspeita é o motivo que abre a próxima tentativa; com a certeza, não se rola de novo (`MASK_KNOWN`). A máscara
