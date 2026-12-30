@@ -307,7 +307,7 @@ def active_senses(u, ch: dict | None) -> list[tuple[str, dict]]:
     """Os sentidos da ficha (abilities.traits[] com ``sense``) que valem agora (rules/checks.json#senses): o dōjutsu só aberto."""
     table = ((u.rules("checks").get("senses") or {}).get("list") or {})
     conds = {x.get("id") for x in (ch or {}).get("conditions") or [] if isinstance(x, dict)}
-    out = []
+    out = [(sid, s) for sid, s in table.items() if s.get("from_condition") in conds]  # o sentido de estado (o Modo Sábio)
     for t in ((ch or {}).get("abilities") or {}).get("traits") or []:
         sid = t.get("sense") if isinstance(t, dict) else None
         if sid is None:
@@ -335,6 +335,32 @@ def sense_bonus(u, ch: dict | None, skill: str | None, encoberto: bool = False, 
     return best[0], f"{best[1]} {best[0]:+d}" + (f" (o faro não: {sem_faro})" if sem_faro else "") + " (rules/checks.json#senses)"
 
 
+def sensing_bonus(u, ch: dict | None) -> tuple[int, str | None]:
+    """O melhor sensing_bonus dos sentidos abertos (rules/checks.json#senses: o Modo Sábio +6 na percepção do chakra)."""
+    best = max(((int(s.get("sensing_bonus", 0)), s["name"]) for _, s in active_senses(u, ch)), default=(0, None))
+    return (best[0], f"{best[1]} {best[0]:+d} sentindo chakra (rules/checks.json#senses)") if best[0] else (0, None)
+
+
+def killing_intent_gate(u, target: dict, emitter: dict, emitter_id: str, dc_spec) -> str:
+    """Só rola quem está 2+ níveis de domínio abaixo de quem emite (rules/checks.json#killing_intent); devolve a nota."""
+    ki = u.rules("checks").get("killing_intent") or {}
+    if not str(dc_spec).startswith(f"passive:{emitter_id}:"):
+        raise EngineError("BAD_ARGS", f"--intencao {emitter_id} pede --dc passive:{emitter_id}:<atributo>:<arte> do maior eixo dele "
+                                      f"(rules/checks.json#killing_intent)")
+
+    def top(ch):
+        ab = ch.get("abilities") or {}
+        rs = [r for r in [actor_rank(ch, d, u) for d in (ab.get("disciplines") or {})] + [actor_rank(ch, "espada", u)] if r]
+        return max(rs, key=u.rank_index) if rs else None
+    me, them = top(target), top(emitter)
+    gap = (u.rank_index(them) if them else 0) - (u.rank_index(me) if me else 0)
+    line = f"{target.get('id')} {me or 'sem domínio'} × {emitter_id} {them or 'sem domínio'}: {gap} nível(is) abaixo"
+    if gap < int(ki.get("gap", 2)):
+        raise EngineError("KI_NO_FREEZE", f"{line}: sente a pressão e não congela; sem dado (rules/checks.json#killing_intent)")
+    return line + (": a falha vomita ou desmaia" if gap >= int(ki.get("far_gap", 3)) else ": a falha congela") \
+        + " (rules/checks.json#killing_intent)"
+
+
 def senses_through(u, ch: dict | None, how: str) -> str | None:
     """O sentido aberto de quem procura que vê através do jeito de esconder (rules/checks.json#senses.list.*.sees_through)."""
     return next((s["name"] for _, s in active_senses(u, ch) if how in (s.get("sees_through") or [])), None)
@@ -348,9 +374,9 @@ def sensing_on(u, ch: dict | None) -> tuple[bool, str | None]:
     table = rule.get("list") or {}
     own = [t.get("sense") for t in ((ch or {}).get("abilities") or {}).get("traits") or [] if isinstance(t, dict) and t.get("sense") in table]
     doors = [sid for sid in own if table[sid].get("sensing_door")]
-    if not doors or any(table[sid].get("always_sensing") for sid in own):
-        return True, None
-    if any(sid in doors for sid, _ in active_senses(u, ch)):
+    on = active_senses(u, ch)
+    if not doors or any(table[sid].get("always_sensing") and not table[sid].get("from_condition") for sid in own) \
+            or any(s.get("always_sensing") or sid in doors for sid, s in on):
         return True, None
     names = "/".join(table[d]["name"] for d in doors)
     return False, (f"o sensoriamento de {(ch or {}).get('id')} tem o {names} por porta, e ele está fechado: soma 0 "
@@ -479,7 +505,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
               skill: str | None = None, domain: str | None = None, tecnica: str | None = None, apara: bool = False,
               tecnica_alvo: str | None = None, why: str | None = None, listener: str | None = None,
               declared: str | None = None, resist: str | None = None, opening: str | None = None, probe: bool = False,
-              hiding: str | None = None, encoberto: bool = False, sem_faro: str | None = None) -> dict:
+              hiding: str | None = None, encoberto: bool = False, sem_faro: str | None = None, intent: str | None = None) -> dict:
     """``opening`` (--abertura): o truque que o alvo não sabe (rules/checks.json#opening). ``skill``: perícia de rules/checks.json#skills (dá o atributo e diz que arte soma rank). ``domain``: domínio do
     antecedente do PC que cobre a perícia (config.background.domain_skills) → vantagem (SM 5-A item 7). ``apara``: o alvo de
     --dc ac:<id> apara o feitiço com Quebra de Feitiço (rules/combat.json#defense.spells). ``listener``: o contexto de quem ouve a
@@ -513,6 +539,14 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
                    if R.skill_admits_art(entry, a)}  # (_vs_dc); autor, 2026-12-29, leva 366: 'os dois, em todo mundo'
             own = {a: r for a, r in own.items() if r}
             rank_of = max(own, key=lambda a: u.rank_index(own[a])) if own else None
+        if "sensoriamento" in (entry.get("arts") or []):  # o Modo Sábio na percepção do chakra (rules/checks.json#senses)
+            sb, snote = sensing_bonus(u, ch)
+            bonus, hiding_note = bonus + sb, snote
+        if intent:
+            if skill != "vontade" or c.character(intent) is None:
+                raise EngineError("BAD_ARGS", "--intencao <emissor com ficha> é da vontade contra a Intenção de Matar "
+                                              "(rules/checks.json#killing_intent)")
+            hiding_note = killing_intent_gate(u, ch, _who(c, intent, turn), intent, dc_spec)
         if entry.get("senses"):  # quem procura o corpo ativamente: o melhor sentido é vantagem, a vista encoberta desvantagem
             sb, snote = sense_bonus(u, ch, skill, encoberto, sem_faro)
             mode = _with_adv(mode) if sb > 0 else _with_dis(mode) if sb < 0 else mode
@@ -872,6 +906,9 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
             art, rank = None, None
             gate_notes.append(gate[1])
         rb = R.attack_bonus(u, rank) if rank else 0
+        sgb, sgn = sensing_bonus(u, ch) if side.get("art") == "sensoriamento" else (0, None)
+        if sgb:  # o Modo Sábio sentindo chakra (rules/checks.json#senses)
+            rb, _ = (int(rb) if rb != "narrative" else 0) + sgb, gate_notes.append(sgn)
         school, smech = _school(u, ch)
         cb = int((smech.get("contest_bonus") or {}).get(case, 0))  # Deus-Norte: +fintas/desarmes (SM §19)
         cat = (ch.get("profile") or {}).get("social_category") or "comum"

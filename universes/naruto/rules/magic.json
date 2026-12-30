@@ -418,7 +418,7 @@
       "failure": "petrificação parcial; falha crítica, permanente",
       "clone": "o clone que absorve passa a energia ao desfazer"
     },
-    "mode": "Modo Sábio: +4 nos físicos, +6 em Percepção, +1 rank efetivo nos jutsu; dura o que se acumulou",
+    "mode": "Modo Sábio: +4 nos físicos, +6 em Percepção (no corpo e no chakra, rules/checks.json#senses.list.modo_sabio), +1 rank efetivo nos jutsu; dura o que se acumulou; o estado é rules/combat.json#conditions.modo_sabio",
     "rule": "absorver energia natural exige imobilidade perfeita; aprender pede fonte (uma das três escolas ou o sangue); nenhum outro clã ensina Modo Sábio; imobilidade não é senjutsu"
   },
   "summon_contract": {

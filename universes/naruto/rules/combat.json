@@ -190,6 +190,15 @@
       "source": "decisão do autor de 2026-12-30 (o caminho 2: 'Aprovo o caminho 2'; 'Furtividade é um domínio. Mãos leves seriam do stealth'; 'Sim aos três, pode implementar'), achado do DEV shaka_tenshinkage T000026–T000029; levantamento em dev/trava_regras.json#aprovados; Narutopedia (Kakashi cobre o Sharingan com a bandana; o Byakugan e o Sharingan se ativam); rules/origins.json#dojutsu.sharingan.cost ('não-Uchiha não desliga')",
       "effect": "o dōjutsu aberto: o sentido dele vale (rules/checks.json#senses) e o sensoriamento que tem o dōjutsu como porta sente o chakra; fechado ou coberto, nada disso",
       "enter": "op append conditions {id: dojutsu_ativo} quando abre ou descobre o olho; op remove quando fecha ou cobre. O Sharingan do não-Uchiha gasta chakra enquanto descoberto (#dojutsu.sharingan.cost)"
+    },
+    "modo_sabio": {
+      "source": "decisão do autor de 2026-12-30 (pop-up da leva 370): 'Ativa; o preço varia' e '+6 nos dois canais, sem empilhar'; NSM §25 (source/rules/DISCIPLINAS.md: +4 nos físicos, +6 em Percepção); Narutopedia, Sage Mode ('the gatherer must remain absolutely still'; 'Users have at times been shown entering Sage Mode without this preparation'; Kabuto com as células do Jūgo: 'continuously collect the energy even while moving'; 'can sense attacks without the need to see them')",
+      "effect": "o Modo Sábio aberto: +4 em FOR e VEL (o engine soma, rules/combat.json#conditions.modo_sabio.mechanics); o sentido do sábio (rules/checks.json#senses.list.modo_sabio): +6 em achar o corpo, sem os olhos, e +6 sentindo chakra, que ele sente o tempo todo; o +1 rank efetivo nos jutsu da §25 o Mestre aplica",
+      "mechanics": {
+        "FOR": 4,
+        "VEL": 4
+      },
+      "enter": "op append conditions {id: modo_sabio} quando entra; op remove quando a energia acumulada acaba. ENTRAR TEM PREÇO (NSM §25): parar e acumular (turnos imóvel), ou o clone que acumula longe e se desfaz. Quem absorve sem parar entra na hora, como ação: o traço com mechanics.sage_entry = 'instantanea' (Kabuto e Jūgo pelas células do clã, ou o traço de mesa que o diga). Ninguém do cânone fica no modo para sempre"
     }
   },
   "minions": {

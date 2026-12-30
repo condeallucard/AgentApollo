@@ -1508,11 +1508,8 @@ class NarutoMaskTest(NarutoSheetCase):
         self.assertIsNone(sure["mask_item"])  # ninjutsu SS contra sensoriamento A: quem está 2+ acima não perde (NSM §32 v3.3)
 
 
-class NarutoStealthChannelsTest(NarutoSheetCase):
-    """Achado DEV shaka T000026–T000029, o caminho 2 do autor (2026-12-30): a furtividade é domínio (mãos leves é dela); quem
-    procura o corpo soma 10 + INT + a própria furtividade; o sentido de clã é +5 no canal dele; o sensoriamento fica só no
-    chakra, e o que vem do dōjutsu só com o olho aberto; névoa, escuridão e fumaça tiram 5 da vista, não do faro. Fichas
-    genéricas: um jōnin INT 20 e um genin; nada de campanha."""
+class _StealthSheets(NarutoSheetCase):
+    """O jōnin genérico INT 20 e o Shin, com os atalhos de ficha e de teste (sem testes próprios)."""
 
     def setUp(self):
         super().setUp()
@@ -1532,6 +1529,13 @@ class NarutoStealthChannelsTest(NarutoSheetCase):
     def hide(self, **kw):
         return checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_jonin", skill=kw.pop("skill", "furtividade"),
                                 rng=lambda s: 10, **kw)
+
+
+class NarutoStealthChannelsTest(_StealthSheets):
+    """Achado DEV shaka T000026–T000029, o caminho 2 do autor (2026-12-30): a furtividade é domínio (mãos leves é dela); quem
+    procura o corpo soma 10 + INT + a própria furtividade; o sentido de clã é +5 no canal dele; o sensoriamento fica só no
+    chakra, e o que vem do dōjutsu só com o olho aberto; névoa, escuridão e fumaça tiram 5 da vista, não do faro. Fichas
+    genéricas: um jōnin INT 20 e um genin; nada de campanha."""
 
     def test_the_body_is_found_with_int_and_stealth_never_the_sensing(self):
         res = self.hide()
@@ -1608,3 +1612,62 @@ class NarutoStealthChannelsTest(NarutoSheetCase):
         bad, _ = trait_issues(self.c.universe, {"id": "x", "name": "X", "sense": "olfato"})
         self.assertTrue(bad)  # fora da lista: recusado no apply (TRAIT_MECHANICS)
         self.assertEqual(trait_issues(self.c.universe, {"id": "f", "name": "F", "sense": "faro"}), ([], []))
+
+
+class NarutoSageKillingIntentGrappleTest(_StealthSheets):
+    """Pop-up da leva 370 (autor, 2026-12-30): o Modo Sábio é estado (ativa; o preço varia) e dá +6 nos dois canais sem
+    empilhar; a Intenção de Matar só faz rolar quem está 2+ níveis de domínio abaixo (o engine trava); agarrar e escapar
+    somam a arte do corpo dos dois lados. Fichas genéricas."""
+
+    def test_sage_mode_is_a_state_and_counts_only_on(self):
+        attrs = {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}
+        self.put("npc_jonin", attrs, {"furtividade": "A", "senjutsu": "S"},
+                 traits=[{"id": "faro", "kind": "sense", "sense": "faro", "name": "Faro", "passive": True}])
+        self.assertEqual(self.hide()["roll"]["dc"], 41)  # sem o modo: o faro
+        self.put("npc_jonin", attrs, {"furtividade": "A", "senjutsu": "S"},
+                 traits=[{"id": "faro", "kind": "sense", "sense": "faro", "name": "Faro", "passive": True}],
+                 conditions=[{"id": "modo_sabio"}])
+        self.assertEqual(self.hide()["roll"]["dc"], 42)  # o maior, não 47
+        self.assertEqual(self.hide(encoberto=True)["roll"]["dc"], 42)  # sente sem os olhos
+        from engine import rules as R
+        self.assertEqual(R.effective_attribute(self.c.universe, self.c.character("npc_jonin"), "VEL")[0], 22)  # +4 nos físicos
+
+    def test_sage_mode_senses_chakra_with_plus_six_even_with_the_eye_closed(self):
+        attrs = {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}
+        eye = [{"id": "sharingan", "kind": "sense", "sense": "sharingan", "name": "Sharingan", "passive": True}]
+        self.put("npc_jonin", attrs, {"sensoriamento": "A"}, traits=eye, conditions=[{"id": "modo_sabio"}])
+        sup = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_jonin", skill="suprimir_chakra", rng=lambda s: 10)
+        self.assertEqual(sup["opponent_roll"]["modifier"], 20 + 6 + 6)
+        res = checks.run_check(Campaign.open("sonda"), "npc_jonin", None, "mundo:B", skill="percepcao", rng=lambda s: 10)
+        self.assertEqual(res["roll"]["modifier"], 20 + 6 + 6)
+
+    def test_killing_intent_freezes_only_two_levels_below(self):
+        attrs = {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}
+        self.put("npc_jonin", attrs, {"ninjutsu": "S"})
+        self.put("npc_par", attrs, {"ninjutsu": "A"})
+        with self.assertRaises(Exception) as ctx:
+            checks.run_check(Campaign.open("sonda"), "npc_par", None, "passive:npc_jonin:CHAKRA:ninjutsu", skill="vontade",
+                             intent="npc_jonin", rng=lambda s: 10)
+        self.assertEqual(ctx.exception.code, "KI_NO_FREEZE")  # A diante de S: sente, não congela
+        res = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "passive:npc_jonin:CHAKRA:ninjutsu", skill="vontade",
+                               intent="npc_jonin", rng=lambda s: 10)
+        self.assertIn("a falha vomita ou desmaia", res["provenance"])  # katon C diante de S: 3 abaixo (Sasuke e o Orochimaru)
+        self.put("npc_par", attrs, {"ninjutsu": "B"})
+        res = checks.run_check(Campaign.open("sonda"), "npc_par", None, "passive:npc_jonin:CHAKRA:ninjutsu", skill="vontade",
+                               intent="npc_jonin", rng=lambda s: 10)
+        self.assertIn("a falha congela", res["provenance"])  # B diante de S: 2 abaixo
+        with self.assertRaises(Exception) as bad:
+            checks.run_check(Campaign.open("sonda"), "pc_shin", None, "passive:npc_par:CHAKRA:ninjutsu", skill="vontade",
+                             intent="npc_jonin", rng=lambda s: 10)
+        self.assertEqual(bad.exception.code, "BAD_ARGS")
+
+    def test_grapple_adds_the_body_art_on_both_sides(self):
+        attrs = {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16}
+        self.put("npc_jonin", attrs, {"ninjutsu": "A"})
+        res = self.hide(skill="agarrar")
+        self.assertEqual((res["roll"]["modifier"], res["roll"]["dc"]), (11 + 1, 10 + 18))  # goken D +1; escapa pela VEL, a maior
+        sheet = self.c.character("npc_jonin")
+        sheet["abilities"]["sword"] = {"school": "goken", "rank": "S"}
+        (self.c.root / "entities" / "characters" / "npc_jonin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(self.hide(skill="agarrar")["roll"]["dc"], 10 + 18 + 8)
+        self.assertEqual(self.hide(skill="agarrar", resist="agarrar")["roll"]["dc"], 10 + 14 + 8)

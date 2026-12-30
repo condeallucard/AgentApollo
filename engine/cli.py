@@ -489,7 +489,8 @@ def cmd_check(args) -> int:
                            bonus=args.bonus, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool,
                            skill=args.skill, domain=args.domain, tecnica=args.tecnica, apara=args.apara, tecnica_alvo=args.tecnica_alvo,
                            why=args.why, listener=args.ouvinte, declared=args.declarou, resist=args.resiste, opening=args.abertura,
-                           hiding=args.ocultacao, encoberto=args.encoberto, sem_faro=args.sem_faro)
+                           hiding=args.ocultacao, encoberto=args.encoberto, sem_faro=args.sem_faro,
+                           intent=args.intencao)
     if res["roll"].get("form") == "disputa":  # a perícia da disputa (skills.*.contest) rolou d20 contra d20
         return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("tie"), res.get("effect"), res.get("stun"))
                                                if x), warnings=_loose(c, args) + repeat)
@@ -1238,6 +1239,8 @@ def build_parser() -> argparse.ArgumentParser:
                     "furtividade, o maior; como = camuflagem|cobertura|nevoa; o dōjutsu aberto que vê através tira o jutsu (rules/checks.json#senses)")
     sp.add_argument("--encoberto", action="store_true", help="névoa, escuridão, fumaça: quem procura pela vista tem −5 na passiva "
                     "(desvantagem na ativa); o faro e o Byakugan não (rules/checks.json#senses)")
+    sp.add_argument("--intencao", metavar="<emissor>", help="vontade contra a Intenção de Matar: o engine compara o maior domínio; "
+                    "menos de 2 níveis abaixo não rola (rules/checks.json#killing_intent)")
     sp.add_argument("--sem-faro", dest="sem_faro", metavar="<porquê>", help="o faro de quem procura não alcança: cheiro forte, perfume, "
                     "vento contra, debaixo d'água (rules/checks.json#senses.list.faro)")
     sp.add_argument("--vs-attr", dest="vs_attr", help="disputa: atributo de quem resiste (dentro do caso; padrão: o maior)")

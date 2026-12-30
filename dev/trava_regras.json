@@ -155,6 +155,69 @@
         "data": "2026-12-30",
         "palavras": "Aprovo o caminho 2, pode levantar os ranks e sentidos · Ótimo · Sim aos três, pode implementar"
       }
+    },
+    {
+      "arquivo": "engine/checks.py",
+      "sha256": "2150e44536c60b66e7a71fe8b75813c1aa9993d3eed784e2c6550f871464639c",
+      "levantamento": "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "1- Pode fazer a recomendação 2- pode fazer a recomendação · pop-up: Ativa; o preço varia · Nos dois canais, sem empilhar · O engine trava · A arte do corpo da ficha"
+      }
+    },
+    {
+      "arquivo": "engine/rules.py",
+      "sha256": "806625e08f7e82a34e3538d2ad3acfc7b36122b1de905b2b9d88add9ae28e3ba",
+      "levantamento": "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "1- Pode fazer a recomendação 2- pode fazer a recomendação · pop-up: Ativa; o preço varia · Nos dois canais, sem empilhar · O engine trava · A arte do corpo da ficha"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/checks.json",
+      "sha256": "34a0025be087d22e9e346b16131b2dace4af4c407f26205244c2c8c80bf665bb",
+      "levantamento": "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "1- Pode fazer a recomendação 2- pode fazer a recomendação · pop-up: Ativa; o preço varia · Nos dois canais, sem empilhar · O engine trava · A arte do corpo da ficha"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/combat.json",
+      "sha256": "db8e8f4b6d7faae40d9f72516e45f99c2e131722bac70bacada5bd7aa7fdd24b",
+      "levantamento": "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "1- Pode fazer a recomendação 2- pode fazer a recomendação · pop-up: Ativa; o preço varia · Nos dois canais, sem empilhar · O engine trava · A arte do corpo da ficha"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/magic.json",
+      "sha256": "13e81080fb790649734ac921e648e2a640e12c0e3406abdbc37269100ca25d47",
+      "levantamento": "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "1- Pode fazer a recomendação 2- pode fazer a recomendação · pop-up: Ativa; o preço varia · Nos dois canais, sem empilhar · O engine trava · A arte do corpo da ficha"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/index.json",
+      "sha256": "ac2c7566e7dffb61c278bbfb995c7a296bf9921ca7447b1d9855fee1a0c24896",
+      "levantamento": "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "1- Pode fazer a recomendação 2- pode fazer a recomendação · pop-up: Ativa; o preço varia · Nos dois canais, sem empilhar · O engine trava · A arte do corpo da ficha"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/origins.json",
+      "sha256": "90a6aafdd0097a156393465f847056a3f2d4f62552d071a6a40d3dab01f969bc",
+      "levantamento": "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "1- Pode fazer a recomendação 2- pode fazer a recomendação · pop-up: Ativa; o preço varia · Nos dois canais, sem empilhar · O engine trava · A arte do corpo da ficha"
+      }
     }
   ]
 }

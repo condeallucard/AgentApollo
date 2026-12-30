@@ -19,7 +19,7 @@
       "name": "Atletismo",
       "attribute": "FOR",
       "source": "rules/attributes.json#FOR (golpe, carga); D&D 5e SRD (a perícia sob o atributo equivalente): Força",
-      "verbs": "escalar, nadar, saltar, carregar",
+      "verbs": "escalar, nadar, saltar, carregar (agarrar e empurrar alguém é a perícia agarrar)",
       "arts": [],
       "resists_with": "atletismo"
     },
@@ -30,6 +30,31 @@
       "verbs": "equilíbrio, queda, esquiva no terreno",
       "arts": [],
       "resists_with": "acrobacia"
+    },
+    "agarrar": {
+      "name": "Agarrar",
+      "attribute": "FOR",
+      "source": "decisão do autor de 2026-12-30 (pop-up da leva 370) ('Agarrar: a arte do corpo da ficha'); NSM §57-1 ② ('agarrar' é contra alguém: defesa = 10 + o eixo do alvo); D&D 5e SRD (Grapple: Athletics contra Athletics ou Acrobatics, à escolha do alvo); o molde de mushoku_tensei e solo_leveling (arts espada)",
+      "verbs": "agarrar, segurar, imobilizar, empurrar, derrubar uma pessoa",
+      "arts": [
+        "espada"
+      ],
+      "against": "pessoa",
+      "resists_with": "agarrar",
+      "resists_choice": [
+        "escapar"
+      ]
+    },
+    "escapar": {
+      "name": "Escapar",
+      "attribute": "VEL",
+      "source": "decisão do autor de 2026-12-30 (pop-up da leva 370); D&D 5e SRD (escapar do agarrão: Athletics ou Acrobatics contra quem agarra)",
+      "verbs": "escapar do agarrão, se soltar, escorregar da pegada",
+      "arts": [
+        "espada"
+      ],
+      "against": "pessoa",
+      "resists_with": "agarrar"
     },
     "furtividade": {
       "name": "Furtividade",
@@ -348,10 +373,12 @@
     ]
   },
   "killing_intent": {
-    "source": "NARUTO RPG rules/TESTES.md §32 (PRESSÃO DE INTENÇÃO DE MATAR) e §57-2 (a CD é 10 + o patamar de quem emite, pela 56)",
-    "rule": "chakra hostil concentrado: quem está na mira rola vontade contra 10 + o maior eixo de quem emite (engine check --actor <alvo> --skill vontade --dc passive:<emissor>:<atributo>:<arte> do maior eixo dele); a falha congela: o alvo não age até vencer o teste de novo na vez seguinte",
-    "far_below": "o alvo de rank muito inferior (2+ níveis de domínio abaixo, a mesma régua do combate narrativo da §32) que falha vomita ou desmaia: Zabuza fez isso com o Time 7 inteiro",
-    "note": "rpg_interpretation aprovada pelo autor em 2026-12-26 (pop-up da leva 331: 'Fica assim'): a fonte dá 'congela, vomita ou desmaia' sem degrau; o congelar na falha e o resto no rank muito inferior seguem a régua de 2+ níveis da mesma seção"
+    "source": "NARUTO RPG rules/TESTES.md §32 (PRESSÃO DE INTENÇÃO DE MATAR) e §57-2 (a CD é 10 + o patamar de quem emite, pela 56); decisão do autor de 2026-12-30 (pop-up da leva 370): 'O engine trava' (só rola quem está 2+ níveis de domínio abaixo; o texto da §32: 'Alvo de rank muito inferior congela, vomita ou desmaia')",
+    "rule": "chakra hostil concentrado: SÓ ROLA QUEM ESTÁ 2+ NÍVEIS DE DOMÍNIO ABAIXO de quem emite (o maior domínio de cada ficha); de rank igual ou um abaixo, sente a pressão e não congela, sem dado. Quem rola: vontade contra 10 + o maior eixo de quem emite (engine check --actor <alvo> --skill vontade --intencao <emissor> --dc passive:<emissor>:<atributo>:<arte> do maior eixo dele); a falha congela: o alvo não age até vencer o teste de novo na vez seguinte",
+    "far_below": "3+ níveis abaixo, a falha vomita ou desmaia: Sasuke diante do Orochimaru (Narutopedia, Killing Intent: 'up to the point of paralysing them with fear'; 'visions of their own gruesome death')",
+    "note": "rpg_interpretation aprovada pelo autor em 2026-12-26 (pop-up da leva 331: 'Fica assim'): a fonte dá 'congela, vomita ou desmaia' sem degrau; o congelar na falha e o resto no rank muito inferior seguem a régua de 2+ níveis da mesma seção",
+    "gap": 2,
+    "far_gap": 3
   },
   "crit_effect": {
     "source": "decisão do autor de 2026-12-27 (pop-up da varredura do Naruto: 'Capangas (minions), Tropas na guerra, Jogo de azar, Efeito do crítico'); a regra do engine (o SL, rules/checks.json#crit_effect, autor 2026-12-16: Dungeon World e Blades in the Dark)",
@@ -408,7 +435,7 @@
       "maos_leves",
       "percepcao_corpo"
     ],
-    "rule": "na passiva de quem procura o corpo (10 + INT + furtividade) entra o MELHOR sentido que ele tem para aquela ação: a vista é 0 (−5 com --encoberto: névoa, escuridão, fumaça); o sentido da lista vale o bonus (a vantagem na passiva, +5). Na percepcao_corpo ativa, +5 é vantagem e −5 desvantagem. Ficha: abilities.traits[] {id, kind: sense, sense: <id da lista>, name, passive: true}",
+    "rule": "na passiva de quem procura o corpo (10 + INT + furtividade) entra o MELHOR sentido que ele tem para aquela ação: a vista é 0 (−5 com --encoberto: névoa, escuridão, fumaça); o sentido da lista vale o bonus (a vantagem na passiva, +5). Na percepcao_corpo ativa, +5 é vantagem e −5 desvantagem. Ficha: abilities.traits[] {id, kind: sense, sense: <id da lista>, name, passive: true}. Sentido de estado (from_condition): vale com a condição na ficha, sem traço. Não empilha: vale o maior. sensing_bonus soma na percepção do chakra (a disputa sensing e a perícia percepcao) enquanto o sentido está aberto",
     "advantage": 5,
     "obscured": -5,
     "list": {
@@ -477,6 +504,27 @@
           "Ao",
           "Yamanaka (Fū, Ino)",
           "Aburame (kikaichū)"
+        ]
+      },
+      "modo_sabio": {
+        "name": "Modo Sábio",
+        "bonus": 6,
+        "for": [
+          "furtividade",
+          "maos_leves",
+          "percepcao_corpo"
+        ],
+        "from_condition": "modo_sabio",
+        "obscured_ok": true,
+        "always_sensing": true,
+        "sensing_bonus": 6,
+        "source": "decisão do autor de 2026-12-30 (pop-up da leva 370); NSM §25 ('um sensor natural que enxerga o mundo inteiro em volta sem olhos'; '+6 em Percepção'); Narutopedia, Sage Mode ('can sense chakra around them and can sense attacks without the need to see them')",
+        "canon": [
+          "Jiraiya",
+          "Uzumaki Naruto",
+          "Kabuto Yakushi",
+          "Senju Hashirama",
+          "Jūgo"
         ]
       }
     },

@@ -460,6 +460,21 @@
       "see": [
         "rules/attributes.json#ceiling"
       ]
+    },
+    {
+      "when": "agarrar, segurar, imobilizar, empurrar, derrubar alguém, escapar do agarrão, se soltar",
+      "see": [
+        "rules/checks.json#skills.agarrar",
+        "rules/checks.json#skills.escapar"
+      ]
+    },
+    {
+      "when": "Modo Sábio, entrar no modo, energia natural, sábio, senjutsu ativo",
+      "see": [
+        "rules/combat.json#conditions.modo_sabio",
+        "rules/checks.json#senses.list.modo_sabio",
+        "rules/magic.json#senjutsu"
+      ]
     }
   ]
 }

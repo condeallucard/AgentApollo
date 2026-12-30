@@ -531,7 +531,8 @@
       "dimensional_storage": "true: contêiner dimensional (o Bolso Selado)",
       "learn_source": "texto: o traço é fonte de aprender jutsu (train --jutsu --fonte <texto>; rules/progression.json#training_clock.daily.learn)",
       "limits": "[{id, means, condition|kills|touch, only?}]: os limites de um poder de outra obra",
-      "gift_limits": "{id: texto}: o que a dádiva viva ainda não faz (origins.json#patron.gift)"
+      "gift_limits": "{id: texto}: o que a dádiva viva ainda não faz (origins.json#patron.gift)",
+      "sage_entry": "'instantanea': entra no Modo Sábio na hora, como ação, sem parar para acumular (rules/combat.json#conditions.modo_sabio.enter); decisão do autor de 2026-12-30 (pop-up da leva 370)"
     }
   },
   "cells": {
