@@ -3708,7 +3708,7 @@
         "(8) escopo do rework (autor, 27/12: 'o se quer, guarda, temperamento… fetiche e outros'): a cadeia inteira de rules/social.json: pc_desire (💗 e taste_words), npc_interest (💞 quer/segura/nota, obsession, draws, desire_unshown, pc_terms), npc_temperament (🌹 temperaments, guards, opens, fetishes, pc_likes, evolves, only_pc, own_line), intimate_review, sheet_change_line (🌱 e skip_review), npc_stance, npc_initiative.moves_if_wants_pc, attitude_review e bond_review; mais narration.json#portrait (corpo pelo gosto)"
       ],
       "limite": "inviolável (AGENTS.md §13; races.json#content_minors): a geração do cânone tem 12 anos no ano 0 e 16–17 em Shippuden; voz e personalidade valem em toda idade, mas a parte íntima da ficha só existe para quem tem 18+ na data da campanha",
-      "estado": "aberta",
+      "estado": "VOZ FEITA (leva 346: as 18 canônicas e o Killer B com o bloco pessoa no card, pela pesquisa_voz; o 🎭 do turno mostra ao Mestre). O rework da ficha viva (em_aberto, leva B) fica para depois, pelo autor em 2026-12-30: 'O rework da ficha do P-11 podemos passar mas as vozes do personagens podemos ver porque pra mim já tinha sido feito' (conferido: feito; o estado 'aberta' estava velho)",
       "quando": "depois das levas 337–340 (Konoha viva e o elenco do ano 0), com o autor",
       "material": [
         "NARUTO RPG campaigns/gojo/save/mundo/14-LISTAS-DE-MESA.md (a recalibragem etária da mesa gojo: a geração em 18-19 no início de Shippuden, corpo adulto sempre; o elenco adulto livre, sem o DM fabricar romance)",
@@ -4226,9 +4226,8 @@
       "titulo": "o Modo Sábio inteiro (NSM §25) e o estado passageiro que não regrava a ficha",
       "pedido": "o autor, 2026-12-30: 'No fim, não quero além de P-13 da viagem/grade como pendência. Toda e qualquer pendência vamos resolver antes de eu voltar a jogar na mesa quero tudo redondo e correto'",
       "hoje": "leva 370: +4 só em FOR e AGI (a §25 diz 'todos os físicos', e com a P-14 o VIT é físico); o '+1 rank efetivo nos jutsu' ficou com o Mestre; entrar no modo recusa o turno com AC_DERIVED (sonda no Kakashi da shaka: CA 34 < 38) e pede feitos casuais do efetivo de passagem",
-      "proposta": "levantamento 9030350:dev/demiurgus/naruto/levantamento_modo_sabio_estado.md; a mudança inteira, com o teste que reprova no código antigo, em dev/demiurgus/naruto/leva372.patch (git apply): VIT +4 e mechanics.rank_bonus 1 no modo_sabio; effective_attribute(states=False) mede a ficha (CA, PV, feitos casuais) e R.state_ac soma o estado na CA na hora do golpe",
-      "estado": "PRONTA, esperando o OK do autor (toca rules/combat.json, engine/rules.py, checks.py e combat.py, que a trava de regras cobre; a frase geral do pedido não é o OK desta regra)",
-      "contorno_ate_la": "o Mestre que põe alguém no Modo Sábio grava no mesmo turno o que a recusa diz (stats.ac) e tira ao sair; o +1 rank ele aplica, como na leva 370",
+      "proposta": "aplicada nos commits 61a62b2 (a CA) e a9808bc (o VIT e o rank); o patch saiu da árvore",
+      "estado": "IMPLEMENTADO na leva 372 (levantamento 9030350:dev/demiurgus/naruto/levantamento_modo_sabio_estado.md; o autor, 2026-12-30: 'Pode resolver isso da CA' e 'Pode fazer o Vit e o rank'): VIT +4 e rank_bonus 1 no modo_sabio; o estado passageiro não regrava CA, PV nem feitos casuais, e a CA sobe no golpe (R.state_ac)",
       "ligado_a": "leva 370, P-14"
     }
   ],
