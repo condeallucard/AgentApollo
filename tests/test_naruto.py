@@ -1332,6 +1332,16 @@ class NarutoEntryPointsTest(SandboxCase):
         self.assertNotIn("BLESSING_NEEDS_PATRON", codes)
 
 
+KAKASHI = {"id": "npc_kakashi", "kind": "npc", "status": "alive",
+           "profile": {"name": "Hatake Kakashi", "race": "race_humano", "sex": "m", "appearance": "x"},
+           "stats": {"attributes": {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16},
+                     "hp": {"current": 400, "max": 400}, "mana": {"current": 300, "max": 300, "category": "alta", "control": "bom"},
+                     "ac": 34},
+           "abilities": {"disciplines": {"ninjutsu": "S", "sensoriamento": "A", "doton": "A"}, "sword": {"school": None, "rank": "A"},
+                         "traits": [], "techniques": []},
+           "inventory": {"carried": [], "equipped": {}}, "location": None, "conditions": [], "injuries": []}
+
+
 class NarutoWeakerWinsByPlanTest(NarutoSheetCase):
     """Leva 366 (achado shaka T000013–T000028, reescrito pelo Mestre como erro do sistema: 'o mais fraco nunca vence pelo
     plano'). O caso de prova é o do cânone: o genin contra o Kakashi. Decisões do autor (pop-ups, 2026-12-29): contra o PC o
@@ -1343,15 +1353,7 @@ class NarutoWeakerWinsByPlanTest(NarutoSheetCase):
         sheet = self.c.character("pc_shin")
         sheet["abilities"]["disciplines"]["ninjutsu"] = "C"
         self.write("pc_shin", sheet)
-        kakashi = {"id": "npc_kakashi", "kind": "npc", "status": "alive",
-                   "profile": {"name": "Hatake Kakashi", "race": "race_humano", "sex": "m", "appearance": "x"},
-                   "stats": {"attributes": {"CHAKRA": 16, "INT": 20, "FOR": 14, "VEL": 18, "VONT": 18, "CAR": 16},
-                             "hp": {"current": 400, "max": 400}, "mana": {"current": 300, "max": 300, "category": "alta", "control": "bom"},
-                             "ac": 34},
-                   "abilities": {"disciplines": {"ninjutsu": "S", "sensoriamento": "A", "doton": "A"}, "sword": {"school": None, "rank": "A"},
-                                 "traits": [], "techniques": []},
-                   "inventory": {"carried": [], "equipped": {}}, "location": None, "conditions": [], "injuries": []}
-        self.write("npc_kakashi", kakashi)
+        self.write("npc_kakashi", KAKASHI)
 
     def write(self, cid, sheet):
         (self.c.root / "entities" / "characters" / f"{cid}.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
@@ -1399,3 +1401,105 @@ class NarutoWeakerWinsByPlanTest(NarutoSheetCase):
         out = run_attack(self.c, "pc_shin", "npc_kakashi", weapon="desarmado", rng=lambda s: 10, opening="o puxão pelos tornozelos")
         self.assertIn("abertura", out["line"])
         self.assertEqual(out["rolls"][0]["dc"], 34 - 6)  # sem o taijutsu A +6 (attributes.json#derived.ac.rank_bonus_of)
+
+    # Leva 367 (achado do DEV shaka_tenshinkage T000026–T000029, 'VEL 33 contra CD 36 do Kakashi'): a linha punha o atributo cru
+    # contra a CD e dava sucesso automático sem dado. NSM §32 v3.3 (o autor, 29/12): contra alguém, a escala decide o SE e o dado
+    # roda o QUANTO; quem está acima não perde, e o dado abaixo da CD é o mínimo, raspando.
+    def divine_speed(self):
+        sheet = self.c.character("pc_shin")
+        sheet["stats"]["attributes"]["VEL"] = 33  # o Shaka: a alma divina passa de 20
+        self.write("pc_shin", sheet)
+
+    def test_the_die_rolls_under_the_scale_and_the_line_compares_like_with_like(self):
+        self.divine_speed()
+        res = checks.run_check(self.c, "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 1)
+        roll = res["roll"]
+        self.assertEqual((roll["dc"], roll["modifier"], roll["dice"]), (36, 33, [1]))  # o dado existe
+        self.assertEqual((roll["degree"], roll["band"]), ("auto_success", "raspando"))  # o 1 natural não perde: é o mínimo
+        self.assertNotIn("vs CD 36 · 33", res["line"])  # a linha de antes: o atributo cru contra a CD
+        self.assertIn("1d20+33", res["line"])
+        self.assertIn("a escala garante", res["line"])
+        top = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 20)
+        self.assertEqual(top["roll"]["band"], "com sobra")  # 53 contra 36: a folga escolhe o quanto
+
+    def test_against_the_world_the_casual_feat_stays_without_a_die(self):
+        self.divine_speed()
+        res = checks.run_check(self.c, "pc_shin", None, "mundo:D", skill="acrobacia")
+        self.assertEqual(res["roll"]["dice"], [])  # NSM §32 TM-15: o feito casual no caminho da cena não se rola
+        self.assertIn("se compara com d20+33", res["line"])  # e a CD lê contra o d20 somado, não contra o 33
+
+    def test_the_strike_and_the_contest_also_roll_under_the_scale(self):
+        from engine.combat import run_attack
+        sheet = self.c.character("pc_shin")
+        sheet["abilities"]["sword"]["rank"] = "SS"
+        sheet["abilities"]["disciplines"]["ninjutsu"] = "SS"
+        self.write("pc_shin", sheet)
+        out = run_attack(self.c, "pc_shin", "npc_kakashi", weapon="desarmado", rng=lambda s: 1)
+        hit = out["rolls"][0]
+        self.assertEqual((hit["degree"], hit["dice"], hit["band"]), ("auto_success", [1], "raspando"))  # SS contra A: não erra, o 1 é o mínimo
+        res = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="suprimir_chakra", rng=lambda s: 1)
+        self.assertEqual((res["roll"]["degree"], res["roll"]["dice"], res["roll"]["band"]), ("auto_success", [1], "raspando"))
+        self.assertIn("a escala garante", res["line"])
+
+
+class NarutoMaskTest(NarutoSheetCase):
+    """Leva 367 (achado do DEV shaka_tenshinkage T000027/T000029: o jogador declarava 'como genin' e o teste somava a ficha de
+    deus; o autor, 29/12): a máscara é condição do PC, e todo teste, golpe, disputa, passiva e CA usam o teto do degrau da escada
+    (NSM §56), atributo e domínio. Quem tiver motivo vê através dela contra a ficha verdadeira: a Intuição contra a Enganação dá a
+    suspeita; a certeza vem só da Percepção contra a Supressão."""
+
+    write = NarutoWeakerWinsByPlanTest.write
+
+    def setUp(self):
+        super().setUp()
+        self.write("npc_kakashi", {**KAKASHI, "profile": {**KAKASHI["profile"], "name": "Jōnin de teste"}})  # sem o cânone a ligar
+        sheet = self.c.character("pc_shin")
+        sheet["stats"]["attributes"] = {"CHAKRA": 30, "INT": 30, "FOR": 30, "VEL": 30, "VONT": 30, "CAR": 30}
+        sheet["stats"]["ceiling"] = {"max": 30, "why": "o corpo da Besta (teste da máscara)"}
+        sheet["stats"]["hp"] = {"current": 410, "max": 410}
+        sheet["abilities"]["disciplines"] = {"ninjutsu": "SS", "katon": "SS"}
+        sheet["abilities"]["sword"]["rank"] = "SS"
+        sheet["stats"]["ac"] = 53
+        sheet["stats"]["mana"] = {"current": 5000, "max": 5000, "category": "vasta", "control": "bom"}
+        sheet["conditions"] = [{"id": "mascara", "rank": "C", "source": "declarada pelo jogador"}]
+        self.write("pc_shin", sheet)
+
+    def test_the_mask_caps_attribute_and_domain_and_the_failure_is_real(self):
+        res = checks.run_check(self.c, "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 10)
+        self.assertEqual(res["roll"]["modifier"], 10)  # VEL 30 sob a máscara C: até 10
+        self.assertEqual(res["roll"]["degree"], "failure")  # 20 contra 36: o genin não passa pelo Kakashi
+        self.assertIn("máscara C", res["provenance"])
+        from engine.combat import run_attack
+        hit = run_attack(Campaign.open("sonda"), "npc_kakashi", "pc_shin", weapon="desarmado", rng=lambda s: 10)["rolls"][0]
+        self.assertEqual(hit["dc"], 10 + 10 + 2)  # a CA do genin: 10 + VEL 10 + C +2, não a 53 da ficha
+        self.assertEqual(self.c.character("pc_shin")["stats"]["attributes"]["VEL"], 30)  # a ficha gravada não muda
+
+    def test_a_bigger_jutsu_is_taking_the_mask_off(self):
+        from engine import magic
+        with self.assertRaises(Exception) as ctx:
+            magic.plan_cast(self.c, "pc_shin", "katon", "S", staged=[])
+        self.assertEqual(ctx.exception.code, "MASK_ABOVE")
+        off = [{"op": "remove", "file": "entities/characters/pc_shin.json", "path": "conditions[id=mascara]", "reason": "o Katon S"}]
+        magic.plan_cast(self.c, "pc_shin", "katon", "S", staged=off)  # tirada no turno: passa
+        tid = self.propose(self.c, state_changes=off)
+        res = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 10, turn=tid)
+        self.assertEqual(res["roll"]["modifier"], 30)  # o turno que a tira já rola com a ficha
+
+    def test_suspicion_is_state_and_opens_the_certainty(self):
+        with self.assertRaises(Exception) as ctx:
+            checks.run_mask_probe(self.c, "npc_kakashi", "pc_shin", "intuicao")
+        self.assertEqual(ctx.exception.code, "MASK_NO_MOTIVE")
+        tid = self.propose(self.c)
+        res = checks.run_mask_probe(Campaign.open("sonda"), "npc_kakashi", "pc_shin", "intuicao", turn=tid, rng=lambda s: 20,
+                                    motive="o genin desviou da kunai sem olhar")
+        self.assertEqual(res["roll"]["dc"], 10 + 30)  # a Enganação da ficha verdadeira (CAR 30), não a da máscara
+        item = res["mask_item"]
+        self.assertEqual((item["confidence"], item["source"], item["mask"]), ("medium", "deduced", True))  # 40 contra 40 no 20 natural: o crítico é mais que a suspeita
+        from engine.apply import apply_turn
+        self.assertTrue(apply_turn(Campaign.open("sonda"), tid)["ok"])
+        c = Campaign.open("sonda")
+        self.assertEqual(len(checks.mask_suspicions(c, "npc_kakashi", "pc_shin")), 1)  # gravada: agora é estado do Kakashi
+        tid2 = self.propose(c)
+        sure = checks.run_mask_probe(Campaign.open("sonda"), "npc_kakashi", "pc_shin", "percepcao", turn=tid2, rng=lambda s: 10)
+        self.assertEqual(sure["roll"]["contest"], "sensing")  # a certeza é a disputa: supressão (CHAKRA + ninjutsu) × sensoriamento
+        self.assertIsNone(sure["mask_item"])  # ninjutsu SS contra sensoriamento A: quem está 2+ acima não perde (NSM §32 v3.3)

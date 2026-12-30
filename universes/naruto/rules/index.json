@@ -11,6 +11,20 @@
       ]
     },
     {
+      "when": "máscara, fingir ser mais fraco, como genin, como chūnin, esconder o poder, se fazer de fraco, desconfiar, suspeita, ver através, o PC esconde o nível",
+      "see": [
+        "rules/checks.json#mask",
+        "rules/checks.json#scale_rolls"
+      ]
+    },
+    {
+      "when": "sucesso automático, sem dado, feito casual contra alguém, escala decide, quanto passou, raspando",
+      "see": [
+        "rules/checks.json#scale_rolls",
+        "rules/ranks.json#scale_resolution"
+      ]
+    },
+    {
       "when": "custo de jutsu, chakra, reserva, controle, quanto gasta",
       "see": [
         "rules/ranks.json#mana_cost",

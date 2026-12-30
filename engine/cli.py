@@ -467,6 +467,12 @@ def _loose(c: Campaign, args) -> list[dict]:
 def cmd_check(args) -> int:
     c = Campaign.open(args.campaign)
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
+    if args.ve_mascara:  # ver através da máscara do PC (rules/checks.json#mask.probe)
+        if not args.skill or args.disputa or args.dc and not str(args.dc).startswith("vs:"):
+            raise EngineError("BAD_ARGS", "--ve-mascara <id do PC> --skill intuicao|percepcao [--motivo \"<o que viu>\"], sem --dc nem --disputa")
+        res = checks.run_mask_probe(c, args.actor, args.ve_mascara, args.skill, turn=args.turn, motive=args.motivo)
+        return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("tie"), res["mask"]) if x),
+                    warnings=_loose(c, args))
     if args.vs and not args.dc and not args.disputa:
         args.dc = f"vs:{args.vs}"  # --vs sozinho já diz quem resiste
     if args.disputa or not args.dc:
@@ -1223,6 +1229,10 @@ def build_parser() -> argparse.ArgumentParser:
                                       "com --vs <id>; no lugar de --dc")
     sp.add_argument("--abertura", metavar="<truque>", help="o alvo não sabe do truque: defende sem o domínio e sem a dispensa, "
                                                            "uma vez por truque e por alvo (rules/checks.json#opening)")
+    sp.add_argument("--ve-mascara", dest="ve_mascara", metavar="<pc>", help="quem age tenta ver através da máscara do PC, com --skill "
+                    "intuicao (a suspeita) ou percepcao (a certeza, contra a Supressão); o PC resiste com a ficha verdadeira "
+                    "(rules/checks.json#mask.probe)")
+    sp.add_argument("--motivo", help="--ve-mascara: o que o observador viu que não bate (sem suspeita gravada, é obrigatório)")
     sp.add_argument("--vs-attr", dest="vs_attr", help="disputa: atributo de quem resiste (dentro do caso; padrão: o maior)")
     sp.add_argument("--vs-rank-of", dest="vs_rank_of", help="disputa: arte de quem resiste (padrão: a maior do caso)")
     sp.add_argument("--rank-of", dest="rank_of", help="disciplina (agua, fogo…), 'espada' ou 'monstro' (bônus da tabela do rank)")

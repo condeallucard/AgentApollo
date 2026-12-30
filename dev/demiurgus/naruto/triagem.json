@@ -4188,6 +4188,26 @@
       "decisao": "2026-12-27, autor (pop-ups): Kage Bunshin em grupo com teto; ferramentas com efeito de uso único; Exame da obra e datas provisórias; a escada da Bijū para todo jinchūriki, pelos dois caminhos; o tempo comprimido (os 2,5 anos em 1,5–2,5 meses); o skip que para no dia do PC e faz o recorrente em bloco; aluguel mensal, obra pelo rank do jutsu, preço por país, investimento do MT em ryō; capangas, tropas, jogo da casa e efeito do crítico; o teto 20 cobrado ('NPC acima de 20 sem dizer o porque é inflar contra o PC')",
       "feito": "levas 350–354 (dois repos)",
       "provisorio": "números de rpg_adaptation que o autor pode mudar na mesa: preço e efeito das ferramentas, o teto de ataque dos clones (E1…SS8), os degraus da Bijū (+2 por cauda, +6 a +12 no manto, +10 na fusão), a complicação 1d6 por 30 dias no bloco do skip, as datas 10–16 da fila, os multiplicadores dos países"
+    },
+    {
+      "id": "P-13",
+      "tema": "a grade de ações do NSM (57-2) que a absorção não trouxe: esconder, procurar e furtar",
+      "pedido": "autor, 2026-12-29 (achado do DEV shaka_tenshinkage T000026–T000029, branch claude/confident-clarke-u4jtt0 c243482: 'VEL 33 contra CD 36 do Kakashi'); 'pedi para a IA trazer tudo para o RPG e o cacete não trouxe'",
+      "hoje": "a 57-2 diz que a grade saiu do kernel para engine/ficha.py:ACOES e dev/DERIVACOES.md (K-1 a K-19) do NARUTO RPG; nenhum dos dois veio para universes/naruto/source/ (falha da absorção do Demiurgus). No lugar, rules/checks.json#skills.furtividade e #maos_leves vieram do D&D 5e (VEL, arts []) e resistem pela percepcao (INT + sensoriamento, NSM §9-4): é o único par do engine em que só um lado soma domínio (varrido em todos os universos, 29/12). O que o source/ diz sem a grade: o eixo de 'esconder' é o CHAKRA (TESTES §32, linha 244); esconder o chakra rola com NINJUTSU contra a Percepção, teste oposto (PROGRESSAO §33; TESTES §32); a Percepção é INT + sensoriamento; o dōjutsu é a porta canônica do sensoriamento (PROGRESSAO). Furtividade do corpo (VEL) e furtar não aparecem no source/.",
+      "falta_sem_a_grade": [
+        "o eixo de quem esconde o CORPO (passo, sombra, terra) e se ele soma domínio, e qual: hoje VEL cru",
+        "o eixo de 'procurar' contra o corpo escondido (a Percepção inteira com o sensoriamento, ou só a INT, já que o sensoriamento acha CHAKRA)",
+        "se existe ação de furtar (mãos leves) na lista fechada, e com que eixos",
+        "os outros 13 itens da lista fechada da 57-2 conferidos contra rules/checks.json#skills e contests (golpe, arma, jutsu-alcanca, jutsu-prende, inevitavel, perseguir, selo-em-alguem, killing-intent, genjutsu, invadir-mente, social, intimidar, curar, invocar): a transposição pode ter perdido outros eixos",
+        "as derivações K-1 a K-19 do DERIVACOES.md, que o TESTES.md cita como o porquê de cada número (CD, defesa, dano, escada)"
+      ],
+      "fazer": [
+        "(1) o autor traz do computador engine/ficha.py (o bloco ACOES) e dev/DERIVACOES.md para universes/naruto/source/ (camada 1), em commit próprio",
+        "(2) o Demiurgus confere cada ação da lista fechada contra o engine, eixo por eixo, e lista as diferenças com a medida nas mesas",
+        "(3) só então furtividade, mãos leves e percepção mudam (leva própria, teste que reprova e passa); sem a grade, nada disso muda: inventar o eixo seria repetir o defeito"
+      ],
+      "estado": "esperando o autor voltar ao computador (viajando, 29/12)",
+      "ligado_a": "leva 367 (o que não depende da grade: a v3.3, a linha que compara igual com igual, a máscara e a suspeita)"
     }
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",

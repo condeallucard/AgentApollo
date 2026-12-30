@@ -123,6 +123,12 @@ def gap_band(u: Universe, gap: int) -> dict:
     return next(b for b in mb["bands"] if b["name"] == name)
 
 
+def scale_rolls(u: Universe) -> dict | None:
+    """O universo em que a escala decide o SE e o dado roda o QUANTO (rules/checks.json#scale_rolls; o Naruto, NSM §32 v3.3)."""
+    rule = u.rules("checks").get("scale_rolls")
+    return rule if isinstance(rule, dict) else None
+
+
 def band_index(u: Universe, value: int) -> int:
     """Índice da faixa de rules/attributes.json#scale_bands (0 = gente comum)."""
     bands = u.rules("attributes")["scale_bands"]
@@ -305,7 +311,46 @@ def effective_attribute(u: Universe, ch: dict, attr: str) -> tuple[int, list[str
         if bonus:
             value += bonus
             notes.append(f"{bonus:+d} {name}")
+    mask = ch.get("_mask")  # a máscara para o efetivo no teto do degrau (masked_sheet; rules/checks.json#mask)
+    if mask and value > int(mask["attribute"]):
+        notes.append(f"máscara {mask['rank']}: até {mask['attribute']}")
+        value = int(mask["attribute"])
     return value, notes
+
+
+MASK_ID = "mascara"
+
+
+def mask_of(ch: dict | None) -> dict | None:
+    """A máscara declarada do PC (rules/checks.json#mask): a condição {id: mascara, rank: <degrau da escada>}."""
+    return next((x for x in (ch or {}).get("conditions") or [] if isinstance(x, dict) and x.get("id") == MASK_ID), None)
+
+
+def masked_sheet(u: Universe, ch: dict) -> dict:
+    """A ficha como a máscara a mostra: atributo, domínio, espada e CA no teto do degrau (rules/checks.json#mask.ladder). Cópia:
+    a ficha gravada não muda; o atributo efetivo (traço, modo, manto) também para no teto (effective_attribute)."""
+    import copy
+
+    mask, rule = mask_of(ch), (u.rules("checks").get("mask") or {})
+    step = (rule.get("ladder") or {}).get(str((mask or {}).get("rank")))
+    if not step:
+        raise EngineError("MASK_RULE", f"{ch.get('id')}: conditions[id=mascara] pede rank de rules/checks.json#mask.ladder "
+                                       f"({', '.join(rule.get('ladder') or {}) or 'este universo não tem máscara'})")
+    out = copy.deepcopy(ch)
+    top, dom = int(step["attribute"]), step["domain"]
+    stats = out.setdefault("stats", {})
+    stats["attributes"] = {k: min(int(v), top) if isinstance(v, int) else v for k, v in (stats.get("attributes") or {}).items()}
+    ab = out.setdefault("abilities", {})
+    ab["disciplines"] = {k: (dom if r in u.ranks and u.rank_index(r) > u.rank_index(dom) else r)
+                         for k, r in (ab.get("disciplines") or {}).items()}
+    sword = ab.get("sword") or {}
+    if sword.get("rank") in u.ranks and u.rank_index(sword["rank"]) > u.rank_index(dom):
+        ab["sword"] = {**sword, "rank": dom}
+    bonus = attack_bonus(u, dom)
+    if isinstance(stats.get("ac"), int):
+        stats["ac"] = min(stats["ac"], 10 + top + (bonus if isinstance(bonus, int) else 0))
+    out["_mask"] = {"rank": mask["rank"], "attribute": top, "domain": dom}
+    return out
 
 
 def techniques(ch: dict) -> list[dict]:

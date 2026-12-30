@@ -199,13 +199,32 @@ def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_r
     return {"line": line, "scale": scale, "actor_rank": rank, "target_rank": trank, "boss": boss and scale == "auto_success"}
 
 
-def _who(c: Campaign, cid: str, turn: str | None = None) -> dict | None:
+def unmasked_in(c: Campaign, cid: str, turn: str | None, staged: list | None = None) -> bool:
+    """O turno proposto tira a máscara (op remove conditions[id=mascara] na ficha): ele já rola sem ela (rules/checks.json#mask)."""
+    from .apply import turn_rel
+
+    ops = staged if staged is not None else (c.load(turn_rel(c, turn), {}).get("state_changes") or [] if turn else [])
+    return any(isinstance(o, dict) and o.get("op") == "remove" and o.get("file") == f"entities/characters/{cid}.json"
+               and R.MASK_ID in str(o.get("path") or "") for o in ops)
+
+
+def mask_note(ch: dict) -> str:
+    m = ch["_mask"]
+    return (f"máscara {m['rank']} de {ch.get('id')}: atributo até {m['attribute']}, domínio até {m['domain']}; a falha é real, e tirá-la "
+            f"é op remove conditions[id=mascara] no turno (rules/checks.json#mask)")
+
+
+def _who(c: Campaign, cid: str, turn: str | None = None, probe: bool = False) -> dict | None:
     """Ficha aplicada ou, com --turn, a criada por aquele turno proposto (combat.start cria o monstro e rola na mesma hora).
-    Esboço (``stub``: nome citado, nunca visto) não tem números: não rola nem é alvo até ser completado."""
+    Esboço (``stub``: nome citado, nunca visto) não tem números: não rola nem é alvo até ser completado. Com a máscara
+    (rules/checks.json#mask), a ficha que rola é a do degrau, salvo no turno que a tira e no ``probe`` (quem vê através dela
+    enfrenta a ficha verdadeira)."""
     ch = c.character(cid)
     if ch is not None and ch.get("stub"):
         raise EngineError("STUB_SHEET", f"{cid} é esboço (nome citado, nunca visto em cena): complete aparência e atributos "
                                         f"antes de usá-lo em teste, ataque ou feitiço (docs/state_format.md)")
+    if ch is not None and R.mask_of(ch) and not probe and not unmasked_in(c, cid, turn):
+        return R.masked_sheet(c.universe, ch)
     if ch is not None or not turn:
         return ch
     from .apply import turn_rel
@@ -285,7 +304,7 @@ def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, st
 
 
 def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None, resist: str | None = None,
-           drop_rank: bool = False) -> tuple[int, str, int | None]:
+           drop_rank: bool = False, probe: bool = False) -> tuple[int, str, int | None]:
     """Forma pessoa (rules/checks.json#forms): a passiva de quem resiste. Categoria = linha de social_dc no meio da faixa (a
     tabela de mortais do SM §35); ficha = 10 + mod do atributo da perícia de resistência + rank da arte que ela admite (no
     social, o treino do ofício no lugar do rank: forms.social_vs_sheet); grupo = a maior. Com resists_choice, cada um resiste
@@ -317,7 +336,7 @@ def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None, resist:
             raise EngineError("GIFT_NOT_PERSON", f"{patron.get('name') or who} é dádiva viva, não pessoa: {entry['name']} contra ele "
                                                  f"não existe, sem dado; o que ele faz segue rules/origins.json#patron.gift "
                                                  f"(rules/checks.json#forms.social_vs_sheet)")
-        ch = _who(c, who, turn)
+        ch = _who(c, who, turn, probe=probe)
         if ch is None:
             raise EngineError("REF", f"quem resiste não tem ficha nem é categoria: {who} (categorias: {', '.join(sorted(cats))})" +
                               ("; grupo sem ficha resiste pela categoria: --dc vs:<categoria> --vs " + who if who.startswith("_group_")
@@ -356,6 +375,18 @@ def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None, resist:
     return dc, note, max((f[2] for f in found if f[2] is not None), default=None)
 
 
+PERSON_FORMS = ("vs", "social", "passive", "ac")  # há alguém do outro lado (NSM §57-1 ②)
+
+
+def _dc_reading(dc: int | None, mod: int) -> str:
+    """A CD se compara com o d20 somado, nunca com o atributo cru (achado do DEV shaka_tenshinkage T000026: 'VEL 33 contra CD 36')."""
+    if dc is None:
+        return "sem CD"
+    need = int(dc) - int(mod)
+    return (f"a CD {dc} se compara com d20{mod:+d}: " + ("passaria em qualquer dado" if need <= 1 else
+            f"passaria no {need}+" if need <= 20 else "nem o 20 a alcança; é a escala que leva"))
+
+
 FORMS = {"threat": "mundo", "mundo": "mundo", "vs": "pessoa", "social": "pessoa", "passive": "pessoa", "ac": "pessoa",
          "death": "regra", "rule": "regra"}
 
@@ -365,7 +396,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
               turn: str | None = None, rng: Callable[[int], int] | None = None, use_pool: bool = False,
               skill: str | None = None, domain: str | None = None, tecnica: str | None = None, apara: bool = False,
               tecnica_alvo: str | None = None, why: str | None = None, listener: str | None = None,
-              declared: str | None = None, resist: str | None = None, opening: str | None = None) -> dict:
+              declared: str | None = None, resist: str | None = None, opening: str | None = None, probe: bool = False) -> dict:
     """``opening`` (--abertura): o truque que o alvo não sabe (rules/checks.json#opening). ``skill``: perícia de rules/checks.json#skills (dá o atributo e diz que arte soma rank). ``domain``: domínio do
     antecedente do PC que cobre a perícia (config.background.domain_skills) → vantagem (SM 5-A item 7). ``apara``: o alvo de
     --dc ac:<id> apara o feitiço com Quebra de Feitiço (rules/combat.json#defense.spells). ``listener``: o contexto de quem ouve a
@@ -473,7 +504,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     target_id = spec[1] if spec[0] in ("vs", "passive", "ac") and len(spec) > 1 and "," not in spec[1] else vs
     opening_note = opening_unknown(c, turn, target_id, opening) if opening is not None else None
     if spec[0] == "vs":
-        (dc, dc_note, task_band), manual_dc = _vs_dc(c, str(dc_spec), entry, turn, resist, drop_rank=bool(opening)), False
+        (dc, dc_note, task_band), manual_dc = _vs_dc(c, str(dc_spec), entry, turn, resist, drop_rank=bool(opening), probe=probe), False
     else:
         dc, dc_note, manual_dc = resolve_dc(c, dc_spec, turn)
     if opening and spec[0] == "ac" and (de := _who(c, target_id, turn)) is not None:
@@ -495,6 +526,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     is_pc = actor == c.meta.get("player_character")
 
     prov = ([skill_note] if skill_note else []) + [f"{attr} {base_value}{(' ' + ' '.join(notes)) if notes else ''} → mod {mod:+d} (ficha {actor})"]
+    if ch.get("_mask"):
+        prov.append(mask_note(ch))
     if domain_note:
         prov.append(domain_note)
     if style_note:
@@ -520,7 +553,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         vs_rank = spec[1]  # a CD de ameaça já diz o rank da tarefa: faixa inferior é narrativa (gm_conduct §9, SM §34)
     if vs or vs_rank:  # sem alvo com ficha (rastro, fechadura, tarefa), --vs-rank sozinho também resolve por escala
         # grupo de extras sem ficha resiste pela categoria do --dc vs:
-        target = {} if vs and _group_known(c, vs, turn) else _who(c, vs, turn) if vs else {}
+        target = {} if vs and _group_known(c, vs, turn) else _who(c, vs, turn, probe=probe) if vs else {}
         if target is None:
             raise EngineError("REF", f"alvo inexistente: {vs}" + ("" if not vs.startswith("_group_") else
                                                                  " (grupo sem saber gravado: know _group_<nome> … --group)"))
@@ -575,18 +608,22 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     if str(dc_spec).split(":")[0] == "death":
         record["death_save"] = True
     label = (u.rules("attributes")["attributes"].get(attr) or {}).get("label", attr)  # CON (Controle): a sigla não é a Constituição
-    if scale == "auto_success" and why == "faixas acima":  # o tamanho de quem age, e a faixa da distância (task_bands.narrate)
+    # NSM §32 v3.3 (o Naruto): contra alguém, a escala decide o SE e o dado roda o QUANTO (rules/checks.json#scale_rolls)
+    floor = scale == "auto_success" and R.scale_rolls(u) is not None and not world and (spec[0] in PERSON_FORMS or bool(vs))
+    if floor:  # contra alguém o dado roda: a faixa diz o se, não "sem dado" (rules/checks.json#scale_rolls)
+        prov = [p.replace("feito casual, sem dado", "a escala garante o se, o dado roda o quanto") for p in prov]
+    if scale == "auto_success" and not floor and why == "faixas acima":  # o tamanho de quem age, e a faixa da distância (task_bands.narrate)
         mband = R.gap_band(u, gap)  # 2 faixas = com sobra, 3+ = escala, como o dado (decisão do autor de 2026-11-29)
         record.update({"formula": None, "dice": [], "kept": None, "modifier": total_mod, "total": None, "margin": None,
                        "degree": "auto_success", "source": "scale", "band": mband["name"],
                        "casual": {"gap": gap, "actor_band": names[R.band_index(u, value)], "task_band": names[tb]}})
-        line = (f"🎲 {label}: sem rolagem — {DEGREE_PT['auto_success']} vs CD {dc} · {value} é '{names[R.band_index(u, value)]}' "
-                f"contra tarefa de '{names[tb]}' ({gap} {why}) · {mband['name']}")
-    elif scale == "auto_success":
+        line = (f"🎲 {label}: sem rolagem — {DEGREE_PT['auto_success']} · {attr} {value} '{names[R.band_index(u, value)]}' contra "
+                f"'{names[tb]}' ({gap} {why}) · {mband['name']} · {_dc_reading(dc, total_mod)}")
+    elif scale == "auto_success" and not floor:
         mband = R.gap_band(u, gap)
         record.update({"formula": None, "dice": [], "kept": None, "modifier": total_mod, "total": None, "margin": None,
                        "degree": "auto_success", "source": "scale", "band": mband["name"]})
-        line = f"🎲 {label}: sem rolagem — {DEGREE_PT['auto_success']} vs CD {dc} · {mband['name']} ({gap} {why})"
+        line = f"🎲 {label}: sem rolagem — {DEGREE_PT['auto_success']} · {mband['name']} ({gap} {why}) · {_dc_reading(dc, total_mod)}"
     else:
         if scale == "advantage":
             mode = _with_adv(mode)
@@ -606,6 +643,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         cf = crit_from(c, ch if is_pc else None)
         degree = R.degree(u, res["total"], dc, res["natural"], cf)
         margin = res["total"] - dc
+        if floor:  # quem está acima não perde, nem no 1 natural: o dado ruim é o mínimo (NSM §32 v3.3)
+            degree = "auto_success"
         record.update({"formula": expr, "mode": mode, "dice": res["dice"], "kept": res["kept"], "modifier": total_mod,
                        "total": res["total"], "margin": margin, "degree": degree, "source": source})
         if cf != 20:
@@ -613,10 +652,18 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         dice_txt = f"[{', '.join(map(str, res['dice']))}]" + (f"→{res['kept']}" if mode != "normal" else "")
         adv = MODE_PT.get(mode, "")
         line = f"🎲 {label} {expr}{adv} = {dice_txt}{total_mod:+d} = {res['total']} vs CD {dc} → {DEGREE_PT[degree]} (margem {margin:+d})"
-        mband = R.margin_band(u, margin) if margin >= 0 else None
+        mband = R.margin_band(u, max(margin, 0)) if margin >= 0 or floor else None
         if mband:
             record["band"] = mband["name"]
             line += f" · {mband['name']}"
+        if floor:
+            record["scale_floor"] = {"gap": gap, "why": why}
+            if why == "faixas acima":
+                record["casual"] = {"gap": gap, "actor_band": names[R.band_index(u, value)], "task_band": names[tb]}
+            line += (f" · a escala garante ({gap} {why}" + (f": {attr} {value} '{names[R.band_index(u, value)]}' contra '{names[tb]}'"
+                                                             if why == "faixas acima" else "") + "), o dado diz o quanto")
+            prov.append(f"a escala decide o se, o dado o quanto: quem está acima não perde, e o dado abaixo da CD é o mínimo, "
+                        f"raspando ({R.scale_rolls(u).get('source')}; rules/checks.json#scale_rolls)")
         if source == "engine":
             log = dice_mod.append_log(c.root, {"expr": expr, "mode": mode, "dice": res["dice"], "kept": res["kept"],
                                                "modifier": total_mod, "total": res["total"], "source": "engine",
@@ -649,7 +696,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         tbr = u.rules("attributes")["task_bands"]
         from .apply import turn_rel
         rid = f"r{len((c.load(turn_rel(c, turn)).get('rolls') or [])) + 1}" if turn else "r<n>"  # o id que o attach_roll dá
-        out["band"] = (f"📐 {mband['name']} (feito casual, {gap} faixas acima): {mband['means']} · {record['casual']['actor_band']} — "
+        out["band"] = (f"📐 {mband['name']} ({'pelo dado' if floor else 'feito casual'}, {gap} faixas acima): {mband['means']} · {record['casual']['actor_band']} — "
                        f"{tbr['narrate']} · {tbr['feat_piece'].replace('r<n>', rid)}")
         medium = u.rules("checks")["margin_bands"].get("medium") or {}
         if medium.get("rule"):  # por onde sai o ato: a pessoa, o corpo ou o poder (achado T000205)
@@ -699,8 +746,8 @@ def _contest_rank(u, ch: dict, kind: str | None, rank_of: str | None) -> tuple[s
 def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None = None, vs_attr: str | None = None,
                 rank_of: str | None = None, vs_rank_of: str | None = None, mode: str = "normal", purpose: str = "",
                 turn: str | None = None, rng: Callable[[int], int] | None = None, seed: str | None = None,
-                opening: str | None = None) -> dict:
-    """``sides`` no caso (NSM §57: esconder o chakra × sentir, aplicar × resistir o genjutsu): cada lado com o próprio atributo e a
+                opening: str | None = None, probe: str | None = None) -> dict:
+    """``probe``: o id do lado que enfrenta a ficha verdadeira de quem está de máscara (run_mask_probe). ``sides`` no caso (NSM §57: esconder o chakra × sentir, aplicar × resistir o genjutsu): cada lado com o próprio atributo e a
     própria arte. ``opening`` (--abertura): quem resiste não sabe do truque e não soma a arte (rules/checks.json#opening).
     Forma disputa (rules/checks.json#forms, #contests): os dois fazem a mesma coisa, d20 contra d20, só nos casos da lista
     (os do SM e os de mesa com fonte). Quem age precisa superar o total do outro (CD = total dele + 1); o empate segue o 'tie'
@@ -723,7 +770,7 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
         side = per_side.get(role) or {}
         allowed = [u.attribute(x) for x in side.get("attributes") or spec["attributes"]]
         r_of = r_of or side.get("art")
-        ch = _who(c, who, turn)
+        ch = _who(c, who, turn, probe=probe is not None and who != probe)
         if ch is None:
             raise EngineError("REF", f"inexistente: {who} (dois sem ficha e sem o PC agir: rules/checks.json#contests.extras)")
         if a and u.attribute(a) not in allowed:
@@ -761,7 +808,8 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
                     if spec.get("rank") is None and not per_side else f"escala: {me['rank']} vs {other['rank']} → {scale} (rules/ranks.json#scale_resolution)")
     base = {"purpose": purpose or f"disputa {case}", "form": "disputa", "derived": True, "contest": case,
             **({"opening": opening.strip()} if opening else {})}
-    if scale == "auto_success":
+    floor = scale == "auto_success" and R.scale_rolls(u) is not None  # NSM §32 v3.3: o dado roda o quanto (rules/checks.json#scale_rolls)
+    if scale == "auto_success" and not floor:
         record = dict(base, actor=actor, attribute=me["attr"], vs=vs, dc=None, dc_basis=f"disputa '{case}': 2+ ranks acima, sem dado",
                       formula=None, dice=[], kept=None, modifier=me["mod"], total=None, margin=None, degree="auto_success", source="scale")
         out = {"line": f"🎲 disputa {case}: sem rolagem — {DEGREE_PT['auto_success']}", "provenance": "⚙️ " + " · ".join(prov), "roll": record}
@@ -785,6 +833,8 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
 
     cf = crit_from(c, _who(c, actor, turn) if actor == c.meta.get("player_character") else None)
     degree = R.degree(u, mine["total"], dc, mine.pop("natural"), cf)
+    if floor:  # quem está acima não perde: o dado ruim é o mínimo, raspando (NSM §32 v3.3)
+        degree = "auto_success"
     if cf != 20:
         mine["crit_from"] = cf
     theirs.pop("natural")
@@ -793,8 +843,13 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
                  "degree": degree, "margin": margin})
     line = (f"🎲 disputa {case}: {actor} {mine['formula']} = [{', '.join(map(str, mine['dice']))}] = {mine['total']} × {vs} "
             f"{theirs['formula']} = [{', '.join(map(str, theirs['dice']))}] = {theirs['total']} → {DEGREE_PT[degree]} (margem {margin:+d})")
+    if floor:
+        mband = R.margin_band(u, max(margin - 1, 0))  # superar por 1 é bater a CD: folga 0
+        mine["band"], mine["scale_floor"] = mband["name"], True
+        line += f" · {mband['name']} · a escala garante, o dado diz o quanto (rules/checks.json#scale_rolls)"
+        prov.append(f"a escala decide o se, o dado o quanto: quem está acima não perde ({R.scale_rolls(u).get('source')})")
     out = {"line": line, "provenance": "⚙️ " + " · ".join(prov), "roll": mine, "opponent_roll": theirs}
-    if spec.get("effect") and degree in ("success", "critical_success"):
+    if spec.get("effect") and degree in ("success", "critical_success", "auto_success"):
         out["effect"] = f"🎯 {spec['effect']}"
     if margin == 0:
         out["tie"] = f"⚖️ empate: {spec['tie']}"
@@ -807,6 +862,71 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
     if spec.get("stun_margin") is not None and degree in ("success", "critical_success") and margin >= int(spec["stun_margin"]):
         out["stun"] = _stun(c, turn, actor, case, vs, margin, int(spec["stun_margin"]))
     return out
+
+
+def mask_suspicions(c: Campaign, observer: str, pc: str) -> list[dict]:
+    """O que o observador já desconfia da máscara do PC (knowledge com mask: true, sem retcon), a mais forte por último."""
+    order = {"low": 0, "medium": 1, "high": 2}
+    items = [it for it in c.load(f"knowledge/{observer}.json", {}).get("items") or []
+             if isinstance(it, dict) and it.get("mask") and pc in (it.get("about") or []) and not it.get("retracted")]
+    return sorted(items, key=lambda it: order.get(it.get("confidence", "high"), 2))
+
+
+def run_mask_probe(c: Campaign, observer: str, pc: str, skill: str, *, turn: str | None = None, motive: str | None = None,
+                   rng: Callable[[int], int] | None = None) -> dict:
+    """Ver através da máscara (rules/checks.json#mask.probe; o autor, 2026-12-29): o PC resiste com a ficha verdadeira.
+    A Intuição contra a Enganação é atributo puro e dá só a SUSPEITA (confidence low; o crítico ou a segunda suspeita, medium);
+    a CERTEZA vem só da Percepção ativa contra a Supressão, a disputa sensing com os domínios dos dois lados (NSM §57-1 ③).
+    As duas pedem motivo: uma suspeita gravada desse observador ou ``motive`` (o que ele viu). Com ``turn``, o que o observador
+    passa a saber entra no turno proposto (knowledge_changes), e o apply grava."""
+    rule = c.universe.rules("checks").get("mask") or {}
+    real = c.character(pc)
+    if not rule or not R.mask_of(real):
+        raise EngineError("MASK_NONE", f"{pc} não está de máscara (conditions[id=mascara]; rules/checks.json#mask): sem nada a ver através, "
+                                       f"é teste comum")
+    if skill not in ("intuicao", "percepcao"):
+        raise EngineError("BAD_ARGS", "--ve-mascara com --skill intuicao (contra a Enganação: a suspeita) ou percepcao (contra a "
+                                      "Supressão: a certeza) (rules/checks.json#mask.probe)")
+    had = mask_suspicions(c, observer, pc)
+    if any(it.get("confidence") == "high" for it in had):
+        raise EngineError("MASK_KNOWN", f"{observer} já sabe ({had[-1].get('id')}): não há o que ver através; ele age com o que sabe")
+    if not had and not (motive or "").strip():
+        raise EngineError("MASK_NO_MOTIVE", f"{observer} precisa de motivo para olhar através da máscara de {pc}: uma suspeita gravada "
+                                            f"dele (a Intuição que passou) ou --motivo \"<o que ele viu que não bate>\" (rules/checks.json#mask.probe)")
+    why = (motive or "").strip() or f"desconfia ({had[-1].get('id')})"
+    name = ((real.get("profile") or {}).get("name")) or pc
+    if skill == "intuicao":
+        res = run_check(c, observer, None, f"vs:{pc}", skill="intuicao", turn=turn, rng=rng, probe=True,
+                        purpose=f"ver através da máscara de {pc}: {why}")
+        won = res["roll"]["degree"] in ("success", "critical_success", "auto_success")
+        level = "medium" if won and (res["roll"]["degree"] == "critical_success" or had) else "low"
+        item = {"belief": f"{name} parece mais do que mostra: algo nele não bate" if level == "low" else
+                f"{name} esconde o que é: o que ele mostra é pouco perto do que tem", "about": [pc], "source": "deduced",
+                "confidence": level, "mask": True}
+    else:
+        res = run_contest(c, pc, "sensing", observer, turn=turn, rng=rng, probe=observer,
+                          purpose=f"ver através da máscara de {pc}: {why}")
+        won = res["roll"]["degree"] in ("failure", "critical_failure")  # quem esconde perdeu: o observador sentiu
+        item = {"belief": f"{name} esconde um chakra muito acima do que mostra", "about": [pc], "source": "witnessed",
+                "confidence": "high", "mask": True}
+    res["mask"] = (f"🎭 {observer} {'vê' if won else 'não vê'} através da máscara de {pc}: " +
+                   (f"{'a suspeita' if item['confidence'] != 'high' else 'a certeza'} ({item['confidence']}): «{item['belief']}»"
+                    if won else "nada que ele saiba dizer; o motivo fica, a máscara também") + " (rules/checks.json#mask.probe)")
+    if won and turn:
+        from .apply import turn_rel
+
+        rel = turn_rel(c, turn)
+        data = c.load_copy(rel)
+        rid = (data.get("rolls") or [{}])[-1 if skill == "intuicao" else -2].get("id")  # a do observador (na disputa, a de antes)
+        crit = skill == "intuicao" and res["roll"].get("degree") == "critical_success"  # o crítico deixa isto (rules/checks.json#crit_effect)
+        data.setdefault("knowledge_changes", []).append({"holder": observer, "item": item,
+                                                         "reason": f"{'critico:' if crit else 'roll:'}{rid} (rules/checks.json#mask.probe)"})
+        c.write_now(rel, data)
+        res["mask"] += " · gravado no turno (knowledge_changes); o apply grava, e o NPC age com isso (agents/npc.md)"
+    elif won:
+        res["mask"] += f" · sem --turn: know {observer} \"{item['belief']}\" --about {pc} --source {item['source']} --confidence {item['confidence']}"
+    res["mask_item"] = item if won else None
+    return res
 
 
 def prev_applied_turn(c: Campaign, turn: str) -> list[str]:

@@ -771,6 +771,11 @@ adultos no nascimento (`CHILD_PARENTS`).
 }
 ```
 
+`mask: true` no item (leva 367, o Naruto: rules/checks.json#mask.probe): o que o observador vê através da máscara do PC
+(`check --ve-mascara`); `confidence` low é a suspeita, medium a suspeita forte (o crítico ou a segunda), high a certeza (só pela
+disputa sensing). A suspeita é o motivo que abre a próxima tentativa; com a certeza, não se rola de novo (`MASK_KNOWN`). A máscara
+mesma é a condição `{id: mascara, rank: <degrau de rules/checks.json#mask.ladder>}` na ficha do PC.
+
 `sealed: true` no item (Demiurgus T-074): o portador não conta o assunto; `told` com `via` dele e o mesmo `fact` ou
 `about` é recusado (`SEALED_KNOWLEDGE`).
 

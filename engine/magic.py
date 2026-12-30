@@ -233,6 +233,16 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     if chant is not None and chant not in CHANTS:
         raise EngineError("BAD_CHANT", f"canto válido: {', '.join(CHANTS)} (SM §17)")
     u.rank_index(spell_rank)
+    mask = R.mask_of(ch)
+    if mask:  # o jutsu acima do degrau é a ação de tirar a máscara (rules/checks.json#mask)
+        from .checks import unmasked_in
+
+        step = ((u.rules("checks").get("mask") or {}).get("ladder") or {}).get(str(mask.get("rank"))) or {}
+        if step and u.rank_index(spell_rank) > u.rank_index(step["domain"]) and not unmasked_in(c, caster, None, staged or []):
+            raise EngineError("MASK_ABOVE", f"{caster} está de máscara {mask['rank']} (domínio até {step['domain']}): o jutsu {spell_rank} "
+                                            f"passa dela, e fazê-lo é tirá-la. No mesmo turno: op remove entities/characters/{caster}.json "
+                                            f"conditions[id=mascara] --reason \"<o que ele mostrou>\", e quem vê aprende "
+                                            f"(rules/checks.json#mask); ou um jutsu até {step['domain']}")
     discs = (ch.get("abilities") or {}).get("disciplines") or {}
     parts = discipline.split("+")
     mixed = mr.get("mixed_magic") if len(parts) > 1 else None
