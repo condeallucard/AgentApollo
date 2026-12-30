@@ -682,6 +682,12 @@ class NarutoSixAttributesMigrationTest(NarutoSheetCase):
         for op in ("stats.attributes.AGI 13", "stats.attributes.VIT 11", "stats.attributes.ESP 16", "op remove pc_shin stats.attributes.VONT"):
             self.assertIn(op, msg)
         self.assertNotIn("SCHEMA", [e["code"] for e in rep.errors if "atributo" in e["message"]])
+        stats = {"attributes": {"CHAKRA": 30, "VEL": 22, "VONT": 26, "FOR": 11, "INT": 12, "CAR": 10},
+                 "casual_feats": {"CHAKRA": ["c1", "c2", "c3"], "VEL": ["v1", "v2"], "VONT": ["w1", "w2"]},
+                 "casual_feats_band": {"CHAKRA": "faixa c", "VEL": "faixa v", "VONT": "faixa w"}}
+        moved = Campaign.open("sonda").universe.attr_migration(stats["attributes"], stats)  # os feitos casuais vão junto
+        self.assertEqual((moved["feats"], moved["bands"]), ({"AGI": ["v1", "v2"], "ESP": ["c1", "c2", "w1"]},
+                                                            {"AGI": "faixa v", "ESP": "faixa c"}))
         for run in (lambda: checks.run_check(Campaign.open("sonda"), "pc_shin", "AGI", "mundo:C", purpose="teste"),
                     lambda: checks.run_check(Campaign.open("sonda"), "pc_shin", None, "mundo:C", skill="percepcao", purpose="teste")):
             with self.assertRaises(EngineError) as ctx:  # o check recusa com as ops, nunca KeyError ('faça recusar a ficha velha')

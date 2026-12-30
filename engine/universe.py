@@ -147,32 +147,55 @@ class Universe:
             raise EngineError("BAD_ATTRIBUTE", f"atributo desconhecido: {name}")
         return name
 
-    def attr_migration(self, attrs: dict) -> dict | None:
+    def attr_migration(self, attrs: dict, stats: dict | None = None) -> dict | None:
         """A ficha com os atributos de antes da troca (rules/attributes.json#migration: novo ← from, take max ou o primeiro):
-        {"old": [chaves velhas], "new": {novo: valor}}; None quando a ficha já tem os do universo (P-14)."""
+        {"old": [chaves velhas], "new": {novo: valor}, "feats": {novo: imagens}, "bands": {novo: faixa}}; None quando a
+        ficha já tem os do universo (P-14). Os feitos casuais da chave velha vão junto (stats.casual_feats e
+        casual_feats_band): o que juntou dois atributos fica com as imagens do que deu o valor e ao menos uma de cada outro,
+        até o máximo de imagens (rules/attributes.json#casual_feats.images)."""
         mig = {k: v for k, v in (self.rules("attributes").get("migration") or {}).items() if isinstance(v, dict)}
         old = sorted({f for m in mig.values() for f in m.get("from", []) if f in attrs and f not in self.attributes})
         if not old:
             return None
-        new = {}
+        stats = stats or {}
+        feats_in, bands_in = stats.get("casual_feats") or {}, stats.get("casual_feats_band") or {}
+        cap = int(((self.rules("attributes").get("casual_feats") or {}).get("images") or [2, 3])[-1])
+        new, feats, bands = {}, {}, {}
         for k, m in mig.items():
-            vals = [attrs[f] for f in m.get("from", []) if isinstance(attrs.get(f), int)]
-            if k not in attrs and vals:
-                new[k] = max(vals) if m.get("take") == "max" else vals[0]
-        return {"old": old, "new": new}
+            src = [f for f in m.get("from", []) if isinstance(attrs.get(f), int)]
+            if k not in attrs and src:
+                win = max(src, key=lambda f: attrs[f]) if m.get("take") == "max" else src[0]
+                new[k] = attrs[win]
+            else:
+                win = None
+            moving = [f for f in m.get("from", []) if f in old and isinstance(feats_in.get(f), list) and feats_in[f]]
+            if k in (stats.get("casual_feats") or {}) or not moving:
+                continue
+            first = win if win in moving else moving[0]
+            others = [f for f in moving if f != first]
+            imgs = list(feats_in[first][:max(1, cap - len(others))])
+            for f in others:
+                imgs += [x for x in feats_in[f] if x not in imgs][:1]
+            feats[k] = imgs[:cap]
+            if bands_in.get(first):
+                bands[k] = bands_in[first]
+        return {"old": old, "new": new, "feats": feats, "bands": bands}
 
     def attr_migration_message(self, cid: str, moved: dict) -> str:
+        feats = [f"stats.casual_feats.{k} ({len(v)} imagens das chaves velhas)" for k, v in moved.get("feats", {}).items()]
         return (f"{cid}: ficha com os atributos de antes ({', '.join(moved['old'])}); o universo tem {', '.join(self.attributes)} "
                 f"(rules/attributes.json#migration). Num turno meta.retcon, com a mesa parada: "
                 + "; ".join(f"op set {cid} stats.attributes.{k} {v}" for k, v in moved["new"].items()) + "; "
-                + "; ".join(f"op remove {cid} stats.attributes.{k}" for k in moved["old"]))
+                + "; ".join(f"op remove {cid} stats.attributes.{k}" for k in moved["old"])
+                + (f"; os feitos casuais vão junto: {', '.join(feats)}, a faixa em casual_feats_band, e saem as chaves velhas de "
+                   f"casual_feats e casual_feats_band (engine.universe.Universe.attr_migration diz as imagens)" if feats else ""))
 
     def sheet_attribute(self, ch: dict, attr: str) -> int:
         """O atributo cru da ficha; a ficha velha (sem o atributo, com os de antes da troca) recusa com ATTR_RENAMED e as ops,
         nunca KeyError (pedido do autor de 2026-12-30: 'faça recusar a ficha velha')."""
         attrs = (ch.get("stats") or {}).get("attributes") or {}
         if attr not in attrs:
-            moved = self.attr_migration(attrs)
+            moved = self.attr_migration(attrs, ch.get("stats"))
             if moved:
                 raise EngineError("ATTR_RENAMED", self.attr_migration_message(str(ch.get("id") or "?"), moved))
             raise EngineError("SCHEMA", f"{ch.get('id') or '?'}: a ficha não tem o atributo {attr}")

@@ -368,7 +368,7 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             rep.error("CANON_REF", f"canon_ref inexistente: {ch['canon_ref']}", where)
         stats = ch.get("stats") or {}  # null (esboço completado pela metade) é ficha sem números: SCHEMA, não crash
         attrs = stats.get("attributes") or {}
-        moved = u.attr_migration(attrs) if isinstance(attrs, dict) else None
+        moved = u.attr_migration(attrs, stats) if isinstance(attrs, dict) else None
         if moved:
             rep.error("ATTR_RENAMED", u.attr_migration_message(stem, moved), where)
         for a in u.attributes if not moved else ():
