@@ -425,7 +425,7 @@
   },
   "person_rolls": {
     "source": "decisão do autor de 2026-12-30 ('d20+33, 1 no dado, 34 contra 36: raspando? isso nem sentido faz'; 'somos fundamentados em D&D'), achado do DEV shaka_tenshinkage T000026–T000029; revê a leva 367, que leu o NSM §32 v3.3 (2+ níveis de DOMÍNIO em combate) como se valesse para a faixa de ATRIBUTO num teste contra pessoa",
-    "rule": "contra alguém (vs, social, passive, ac, disputa) não há feito casual nem sucesso automático pela escala: rola d20 + modificador contra a CD e abaixo dela é falha, como no D&D (o teste se pede quando há chance de falhar, e há sempre que a CD passa do modificador + 1). Contra o mundo (mundo:<rank>), o feito casual sem dado segue (TM-15). O golpe (engine attack) segue a rules/ranks.json#scale_resolution, à espera do autor (dev/demiurgus/naruto/triagem.json)",
+    "rule": "contra alguém (vs, social, passive, ac, disputa) não há feito casual nem sucesso automático pela escala: rola d20 + modificador contra a CD e abaixo dela é falha, como no D&D (o teste se pede quando há chance de falhar, e há sempre que a CD passa do modificador + 1). Contra o mundo (mundo:<rank>), o feito casual sem dado segue (TM-15). O golpe (engine attack) segue a rules/ranks.json#scale_resolution, à espera do autor (pendência P-13 do Demiurgus)",
     "line": "a linha 🎲 compara o d20 somado com a CD, nunca o atributo cru com ela"
   },
   "senses": {

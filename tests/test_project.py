@@ -52,14 +52,14 @@ RULE_BUDGET = {
     "universes/mushoku_tensei/policies/erros_canonicos.md": 8700,
     "universes/mushoku_tensei/policies/gm_conduct.md": 9260,
     "universes/mushoku_tensei/policies/npc_conduct.md": 3900,
-    "universes/mushoku_tensei/policies/narration.md": 15040, "engine/README.md": 30200,
+    "universes/mushoku_tensei/policies/narration.md": 15140, "engine/README.md": 30200,
 }
 # leva 45 (2026-10-27): reação com estímulo, patrono por gatilho e ponytail fora do jogo; o autor aceita subir o teto
 # quando cortar arrisca perder regra viva (narration.md já estava a 86 bytes do dele). Leva 53 (2026-11-01): a quebra de
 # governance.md (+ domain.md) e gm_conduct.md (+ npc_conduct.md) sobe o que os títulos e ponteiros pedem (+310, OK do autor)
 # 2026-11-10 (don_asura T000008–T000009): o autor pede a regra inteira, sem enxugar («não precisa enxugar se for resolver
 # de vez»): content.md 8400 (o mamilo de verdade) e narration.md 15100 (o PC que conversa)
-RULE_TOTAL = 209_550  # leva 130: +2 KB para gm/limite_do_modelo.md (saiu na leva 183: a folga fica para regra nova); leva 132: +50 para "nem lê engine/" (AGENTS §2, autor)
+RULE_TOTAL = 209_550  # 2026-11-23: o bloco do autor saiu do AGENTS.md para agents/author_profile.json; leva 130: +2 KB para gm/limite_do_modelo.md (saiu na leva 183: a folga fica para regra nova); leva 132: +50 para "nem lê engine/" (AGENTS §2, autor)
 # Caminho quente: o que entra em toda conversa de jogo (AGENTS.md §3, skill rpg-turn). Leva 73: 43,3 -> 38,1 KB com o
 # protocolo do turno numa versão só (era AGENTS §6 + rpg-turn + gm/turn.md); sobe só com o OK do autor.
 HOT_PATH = ("AGENTS.md", ".agents/skills/rpg-turn/SKILL.md", "gm/turn.md",

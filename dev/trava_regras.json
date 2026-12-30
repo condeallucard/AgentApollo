@@ -257,6 +257,30 @@
         "data": "2026-12-30",
         "palavras": "1- Pode fazer a recomendação 2- pode fazer a recomendação · pop-up: Ativa; o preço varia · Nos dois canais, sem empilhar · O engine trava · A arte do corpo da ficha"
       }
+    },
+    {
+      "arquivo": "universes/naruto/rules/attributes.json",
+      "sha256": "7edea48ee75eacb49bf50df8080b9073976d8554be64a58f6a2d298bbefdf11a",
+      "levantamento": [
+        "c7907cb:dev/demiurgus/naruto/levantamento_ponteiro_dev.md",
+        "fc64cd2:dev/demiurgus/naruto/levantamento_ponteiro_dev.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "E pode retirar o negócio indo pro Dev porque não deveria ir para lá"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/checks.json",
+      "sha256": "9e7823001fd8989dae812da7d4d284a3fceeea69dbc99dbc0c852be2a1e30cc5",
+      "levantamento": [
+        "c7907cb:dev/demiurgus/naruto/levantamento_ponteiro_dev.md",
+        "fc64cd2:dev/demiurgus/naruto/levantamento_ponteiro_dev.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-30",
+        "palavras": "E pode retirar o negócio indo pro Dev porque não deveria ir para lá"
+      }
     }
   ]
 }

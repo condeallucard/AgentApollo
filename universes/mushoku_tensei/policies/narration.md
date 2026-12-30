@@ -64,7 +64,7 @@ pode reagir ao que não viu acontecer.
 - **Combate roda em beats.** Oponente a menos de 2 ranks de quem luta (PC
   ou companheiro) é `rpg-combat`: uma rodada por turno, com menu. Chefe ou
   nomeado 2+ abaixo: rodadas com menu, sem dado, com tática dele; fauna e
-  capanga, um parágrafo. Golpe que acerta tem corpo (onde pegou, o que
+  capanga, em montagem, sem rodada. Golpe que acerta tem corpo (onde pegou, o que
   quebrou), reação e depois (§3).
 - Também descem a beat: negociação sob pressão, revelação em curso, o
   limiar de um clímax. Rotina e viagem sobem para montagem.
@@ -90,7 +90,7 @@ pode reagir ao que não viu acontecer.
 | **Tensão** | combate comum, negociação dura, infiltração | ritmo curto, sensorial, consequência a cada troca, 3–5 parágrafos |
 | **Épico** (obrigatório nos marcos) | liberação de poder, duelo de elite, feitiço-lenda, coroação | 5–8 parágrafos; o mundo reage; testemunhas; o nome em destaque; uma batida de silêncio no fim |
 
-As faixas de parágrafos são piso e ritmo típico, não teto (§2).
+As faixas de parágrafos são piso e ritmo típico, não teto; o mínimo de palavras do perfil vale por cena; luta fácil e rotina abaixo do PC, em montagem curta (§2).
 
 ### Decupagem do registro épico ("episódio de anime")
 1. o instante antes; 2. o canto/nome (ou, no silencioso, o mundo mudando

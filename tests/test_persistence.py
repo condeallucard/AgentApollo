@@ -57,6 +57,7 @@ class SaveLoadTest(SandboxCase):
         self.assertIn("🎯 Como o autor joga, em toda mesa", text)
         self.assertIn("3ª pessoa próxima do PC, sempre no presente", text)
         self.assertIn("(de: profile.build, profile.body, profile.chest)", text)
+        self.assertIn("   My name is LO, a male", text)  # o "sobre mim" como o autor escreveu, no topo (2026-11-23)
 
     def test_only_a_narrated_turn_consumes_the_pending_menu(self):
         """Achado klein_caelwyn T000046: um ajuste 'meta' (relógio, fichas, sem narrativa) apagou o menu servido em
