@@ -9,7 +9,7 @@
   ],
   "linha_de_base": {
     "data": "2026-12-30",
-    "nota": "o estado do branch claude/gracious-mayer-8g5kk9 quando a trava nasceu, leva 367 e 368 incluídas (a máscara, a suspeita e o person_rolls entraram sem levantamento; o de esconder × procurar veio depois: dev/demiurgus/naruto/levantamento_esconder_procurar.md)",
+    "nota": "o estado do branch claude/gracious-mayer-8g5kk9 quando a trava nasceu, leva 367 e 368 incluídas (a máscara, a suspeita e o person_rolls entraram sem levantamento; o de esconder × procurar veio depois: 6b1d824:dev/demiurgus/naruto/levantamento_esconder_procurar.md)",
     "sha256": {
       "universes/_base/rules/attributes.json": "ae3fb0acdd0c0e93429992412a07f9ddc02efd73297bd9cac85d8b29fe696de8",
       "universes/_base/rules/checks.json": "0aef589bd8ecf50263588947e47d9c57a111dba8e48fc365724d7831941b077a",
