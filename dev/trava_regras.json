@@ -1,6 +1,6 @@
 {
   "source": "pedido do autor de 2026-12-30 ('Sim, cria a trava nos testes'), depois do achado DEV shaka T000026–T000029: o Demiurgus mudou regra testando só com a ficha da campanha e antes de mostrar o levantamento (dev/demiurgus/README.md, 'Todo achado é erro do sistema', passos 4 e 5)",
-  "regra": "tests/test_project.py#RuleGateTest: todo arquivo coberto tem de bater com a linha de base ou com um aprovado. Mudou regra (rules/*.json de qualquer universo) ou a conta da resolução (engine/rules.py, checks.py, combat.py): entra em 'aprovados' com o sha256 novo, o levantamento (arquivo em dev/ ou '<commit>:<caminho>', com a tabela dos perfis medidos) e o OK do autor (data e as palavras dele). A trava não confere se o autor disse mesmo: ela obriga o levantamento e o OK a ficarem escritos no diff, onde ele os lê",
+  "regra": "tests/test_project.py#RuleGateTest: todo arquivo coberto tem de bater com a linha de base ou com um aprovado. Mudou regra (rules/*.json de qualquer universo) ou a conta da resolução (engine/rules.py, checks.py, combat.py): entra em 'aprovados' com o sha256 novo, o levantamento (arquivo em dev/ ou '<commit>:<caminho>', com a tabela dos perfis medidos) e o OK do autor (data e as palavras dele). A trava não confere se o autor disse mesmo: ela obriga o levantamento e o OK a ficarem escritos no diff, onde ele os lê. O levantamento pode ser uma lista, um '<commit>:<caminho>' por repositório (AgentApollo e AgentApollo-Dev têm os mesmos arquivos e commits diferentes); basta um existir com a tabela",
   "cobertos": [
     "universes/*/rules/*.json",
     "engine/rules.py",
@@ -105,7 +105,10 @@
     {
       "arquivo": "engine/checks.py",
       "sha256": "d96dcaf8ada1b1ef086124c393c0da2dbe73fb4d2f5e8f9a554ca8115603b8ff",
-      "levantamento": "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+      "levantamento": [
+        "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+        "59de0be:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md"
+      ],
       "ok_do_autor": {
         "data": "2026-12-30",
         "palavras": "Aprovo o caminho 2, pode levantar os ranks e sentidos · Ótimo · Sim aos três, pode implementar"
@@ -114,7 +117,10 @@
     {
       "arquivo": "universes/naruto/rules/checks.json",
       "sha256": "ed66a3f5d087bf275617e4156fe31847b299b1b981495bc2d14b8761d62f84f2",
-      "levantamento": "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+      "levantamento": [
+        "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+        "59de0be:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md"
+      ],
       "ok_do_autor": {
         "data": "2026-12-30",
         "palavras": "Aprovo o caminho 2, pode levantar os ranks e sentidos · Ótimo · Sim aos três, pode implementar"
@@ -123,7 +129,10 @@
     {
       "arquivo": "universes/naruto/rules/combat.json",
       "sha256": "b820f130fc9366a34722b11308cb5450e8a0492ea4369f0a1322d0f25798d992",
-      "levantamento": "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+      "levantamento": [
+        "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+        "59de0be:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md"
+      ],
       "ok_do_autor": {
         "data": "2026-12-30",
         "palavras": "Aprovo o caminho 2, pode levantar os ranks e sentidos · Ótimo · Sim aos três, pode implementar"
@@ -132,7 +141,10 @@
     {
       "arquivo": "universes/naruto/rules/magic.json",
       "sha256": "db53bdb133b5f1152a42c98303207004ddd4d9c3ce38d97ae7aa0bd06aac71b2",
-      "levantamento": "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+      "levantamento": [
+        "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+        "59de0be:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md"
+      ],
       "ok_do_autor": {
         "data": "2026-12-30",
         "palavras": "Aprovo o caminho 2, pode levantar os ranks e sentidos · Ótimo · Sim aos três, pode implementar"
@@ -141,7 +153,10 @@
     {
       "arquivo": "universes/naruto/rules/index.json",
       "sha256": "5be390254b927c2d717cd141a8bcbb281123dc15f791083fd185b62b16d1b798",
-      "levantamento": "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+      "levantamento": [
+        "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+        "59de0be:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md"
+      ],
       "ok_do_autor": {
         "data": "2026-12-30",
         "palavras": "Aprovo o caminho 2, pode levantar os ranks e sentidos · Ótimo · Sim aos três, pode implementar"
@@ -150,7 +165,10 @@
     {
       "arquivo": "universes/naruto/rules/attributes.json",
       "sha256": "7bb3256151f3d2e73a5bbbd40ef56c2aab4c7bf663fec6f0a364462ccbd650dc",
-      "levantamento": "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+      "levantamento": [
+        "664ee00:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md",
+        "59de0be:dev/demiurgus/naruto/levantamento_furtividade_sentidos.md"
+      ],
       "ok_do_autor": {
         "data": "2026-12-30",
         "palavras": "Aprovo o caminho 2, pode levantar os ranks e sentidos · Ótimo · Sim aos três, pode implementar"
@@ -159,7 +177,10 @@
     {
       "arquivo": "engine/checks.py",
       "sha256": "2150e44536c60b66e7a71fe8b75813c1aa9993d3eed784e2c6550f871464639c",
-      "levantamento": "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+      "levantamento": [
+        "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+        "59de0be:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md"
+      ],
       "ok_do_autor": {
         "data": "2026-12-30",
         "palavras": "1- Pode fazer a recomendação 2- pode fazer a recomendação · pop-up: Ativa; o preço varia · Nos dois canais, sem empilhar · O engine trava · A arte do corpo da ficha"
@@ -168,7 +189,10 @@
     {
       "arquivo": "engine/rules.py",
       "sha256": "806625e08f7e82a34e3538d2ad3acfc7b36122b1de905b2b9d88add9ae28e3ba",
-      "levantamento": "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+      "levantamento": [
+        "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+        "59de0be:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md"
+      ],
       "ok_do_autor": {
         "data": "2026-12-30",
         "palavras": "1- Pode fazer a recomendação 2- pode fazer a recomendação · pop-up: Ativa; o preço varia · Nos dois canais, sem empilhar · O engine trava · A arte do corpo da ficha"
@@ -177,7 +201,10 @@
     {
       "arquivo": "universes/naruto/rules/checks.json",
       "sha256": "34a0025be087d22e9e346b16131b2dace4af4c407f26205244c2c8c80bf665bb",
-      "levantamento": "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+      "levantamento": [
+        "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+        "59de0be:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md"
+      ],
       "ok_do_autor": {
         "data": "2026-12-30",
         "palavras": "1- Pode fazer a recomendação 2- pode fazer a recomendação · pop-up: Ativa; o preço varia · Nos dois canais, sem empilhar · O engine trava · A arte do corpo da ficha"
@@ -186,7 +213,10 @@
     {
       "arquivo": "universes/naruto/rules/combat.json",
       "sha256": "db8e8f4b6d7faae40d9f72516e45f99c2e131722bac70bacada5bd7aa7fdd24b",
-      "levantamento": "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+      "levantamento": [
+        "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+        "59de0be:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md"
+      ],
       "ok_do_autor": {
         "data": "2026-12-30",
         "palavras": "1- Pode fazer a recomendação 2- pode fazer a recomendação · pop-up: Ativa; o preço varia · Nos dois canais, sem empilhar · O engine trava · A arte do corpo da ficha"
@@ -195,7 +225,10 @@
     {
       "arquivo": "universes/naruto/rules/magic.json",
       "sha256": "13e81080fb790649734ac921e648e2a640e12c0e3406abdbc37269100ca25d47",
-      "levantamento": "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+      "levantamento": [
+        "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+        "59de0be:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md"
+      ],
       "ok_do_autor": {
         "data": "2026-12-30",
         "palavras": "1- Pode fazer a recomendação 2- pode fazer a recomendação · pop-up: Ativa; o preço varia · Nos dois canais, sem empilhar · O engine trava · A arte do corpo da ficha"
@@ -204,7 +237,10 @@
     {
       "arquivo": "universes/naruto/rules/index.json",
       "sha256": "ac2c7566e7dffb61c278bbfb995c7a296bf9921ca7447b1d9855fee1a0c24896",
-      "levantamento": "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+      "levantamento": [
+        "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+        "59de0be:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md"
+      ],
       "ok_do_autor": {
         "data": "2026-12-30",
         "palavras": "1- Pode fazer a recomendação 2- pode fazer a recomendação · pop-up: Ativa; o preço varia · Nos dois canais, sem empilhar · O engine trava · A arte do corpo da ficha"
@@ -213,7 +249,10 @@
     {
       "arquivo": "universes/naruto/rules/origins.json",
       "sha256": "90a6aafdd0097a156393465f847056a3f2d4f62552d071a6a40d3dab01f969bc",
-      "levantamento": "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+      "levantamento": [
+        "23f4af3:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md",
+        "59de0be:dev/demiurgus/naruto/levantamento_sabio_intencao_agarrar.md"
+      ],
       "ok_do_autor": {
         "data": "2026-12-30",
         "palavras": "1- Pode fazer a recomendação 2- pode fazer a recomendação · pop-up: Ativa; o preço varia · Nos dois canais, sem empilhar · O engine trava · A arte do corpo da ficha"

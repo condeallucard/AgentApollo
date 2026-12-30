@@ -480,7 +480,9 @@ class RuleGateTest(unittest.TestCase):
         import hashlib
         return hashlib.sha256((REPO / rel).read_bytes()).hexdigest()
 
-    def levantamento_ok(self, ref: str) -> bool:
+    def levantamento_ok(self, ref) -> bool:
+        if isinstance(ref, list):  # um '<commit>:<caminho>' por repositório: AgentApollo e AgentApollo-Dev são iguais, os commits não
+            return bool(ref) and any(self.levantamento_ok(r) for r in ref)
         if ":" in ref:  # '<commit>:<caminho>' (dev/fluxo-da-leva.md §11: o relatório sai da árvore e fica no git)
             out = subprocess.run(["git", "-C", str(REPO), "show", ref], capture_output=True, text=True)
             text = out.stdout if out.returncode == 0 else ""
