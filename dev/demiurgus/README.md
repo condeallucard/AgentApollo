@@ -37,6 +37,10 @@ Mundo novo = subpasta nova, com o cursor e a triagem dela.
   abrir, financiar...), implementa o que falta com a recomendação (marcada
   provisional quando sem fonte) e só pergunta ao autor o que muda a física do
   mundo. Sistema raso que o autor acha jogando é falha do Demiurgus.
+- **Tudo é rede, e a regra é do sistema** (autor, 2026-12-30: 'tudo é conectado e é uma rede ou cadeia, tudo deve estar
+  conectado com o mestre, como também os cursores'; 'as regras não devem ser feitas baseadas na campanha, tem que ser
+  feita de forma sistêmica e que possa servir para qualquer tipo de campanha. Isso é sempre'): regra nova chega ao
+  Mestre (`engine rules`, o 📇, a linha ⚙️) e ao cursor, e vale para todo universo ou diz por que não.
 - **Todo achado é erro do sistema, nunca do caso** (autor, 29/12: 'Todo achado é erro sistemático do RPG… tudo é um
   grande sistema. Para não ficar com esse vício de resolver o específico do achado, porque isso gera outro achado').
   O mundo é uma simulação interligada: a economia tem o daimyō, o ryō e o Hokage; a escala tem o PC, o NPC, a disputa,
