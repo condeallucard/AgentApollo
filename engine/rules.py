@@ -454,6 +454,22 @@ def skill(u: Universe, name: str) -> tuple[str, dict]:
     raise EngineError("BAD_SKILL", f"perícia desconhecida: {name} (rules/checks.json#skills: {', '.join(table)})")
 
 
+def art_name(u: Universe | None, art: str | None, ch: dict | None = None) -> str | None:
+    """O nome da arte ao jogador (rules/ranks.json#art_names): a chave interna 'espada' (abilities.sword) é a arte do corpo
+    do universo, e o nome dela vem da escola da ficha (by_school) ou do padrão; sem art_names, a chave. Só exibição."""
+    names = (u.rules("ranks").get("art_names") or {}) if u is not None else {}
+    if art not in ("espada", "sword") or not names:
+        return art
+    school = (((ch or {}).get("abilities") or {}).get("sword") or {}).get("school")
+    return (names.get("by_school") or {}).get(school) or names.get("espada") or art
+
+
+def art_key(u: Universe | None, name: str | None) -> str | None:
+    """A entrada pelo nome do universo (--rank-of taijutsu, train --art kenjutsu) volta à chave interna 'espada'."""
+    names = (u.rules("ranks").get("art_names") or {}) if u is not None and name else {}
+    return "espada" if names and name in {names.get("espada"), *(names.get("by_school") or {}).values()} else name
+
+
 def skill_admits_art(entry: dict, art: str) -> bool:
     """A arte (--rank-of) soma rank nesta perícia? 'espada', 'disciplina' (qualquer disciplina) ou o id da disciplina."""
     arts = entry.get("arts") or []
@@ -605,7 +621,7 @@ def training_mod(u: Universe, ch: dict, art: str) -> tuple[int, str]:
     rank = (ab.get("sword") or {}).get("rank") if art == "espada" else (ab.get("disciplines") or {}).get(art)
     rb = attack_bonus(u, rank) if rank else 0
     rb = 0 if rb == "narrative" else int(rb)
-    return modifier(u, value) + rb, f"{attr} {value} → {modifier(u, value):+d} · {art}={rank or '—'} → {rb:+d}"
+    return modifier(u, value) + rb, f"{attr} {value} → {modifier(u, value):+d} · {art_name(u, art, ch)}={rank or '—'} → {rb:+d}"
 
 
 def training_unit(u: Universe) -> tuple[int, int]:
@@ -761,13 +777,13 @@ def scale_ruler(u: Universe, ch: dict) -> list[str]:
         rank = real_rank(u, ch, rank, "disciplines" if art != "espada" else "attributes")  # o rank que o attack e o cast usam: a régua dizia E com a espada NAC (ensaio da leva 281)
         if rank in scale:
             by_rank.setdefault(rank, []).append(art)
-    serious = [f"{rank} ({', '.join(names)}) → {scale[rank]}" for rank, names in sorted(by_rank.items(), key=lambda kv: -order.index(kv[0]) if kv[0] in order else 0)[:2]]
+    serious = [f"{rank} ({', '.join(art_name(u, n, ch) for n in names)}) → {scale[rank]}" for rank, names in sorted(by_rank.items(), key=lambda kv: -order.index(kv[0]) if kv[0] in order else 0)[:2]]
     if serious:
         lines.append("a sério: " + " · ".join(serious))
     school = (ab.get("sword") or {}).get("school")
     mech = ((u.rules("swordsmanship").get("schools") or {}).get(school) or {}).get("mechanics", {}) if school else {}
     if mech.get("unarmed_as_weapon") and arts.get("espada"):
-        lines.append(f"o corpo é arma (escola {school}): golpe desarmado a sério na escala da espada {arts['espada']}, não na do atributo")
+        lines.append(f"o corpo é arma (escola {school}): golpe desarmado a sério na escala da {art_name(u, 'espada', ch)} {arts['espada']}, não na do atributo")
     # o menu nasce olhando a régua: sem estas linhas o GM tratou a barreira como trava e pôs arma na mão de quem luta sem (achado klein_caelwyn T000190–T000192)
     style = (ch.get("profile") or {}).get("combat_style")
     if style:

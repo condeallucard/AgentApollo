@@ -582,6 +582,54 @@
         "data": "2026-12-31",
         "palavras": "Sim, os quatro (Recomendado)"
       }
+    },
+    {
+      "arquivo": "engine/rules.py",
+      "sha256": "c04356fd7a6968bcf0f6628211a8117b4069672621b237ed4d0d21ee58caad81",
+      "levantamento": [
+        "57de224:dev/levantamento_nome_da_arte.md",
+        "5ccf778:dev/levantamento_nome_da_arte.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Pela escola (Recomendado); no Solo Leveling: 'Isso no Solo Leveling deveria nem entrar na conta' (o SL fica sem art_names)"
+      }
+    },
+    {
+      "arquivo": "engine/checks.py",
+      "sha256": "0a5b53c32d5c6ce91505d041c882a17f4f5255d2ee69e4c8d5cdc06a17bcafef",
+      "levantamento": [
+        "57de224:dev/levantamento_nome_da_arte.md",
+        "5ccf778:dev/levantamento_nome_da_arte.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Pela escola (Recomendado); no Solo Leveling: 'Isso no Solo Leveling deveria nem entrar na conta' (o SL fica sem art_names)"
+      }
+    },
+    {
+      "arquivo": "engine/combat.py",
+      "sha256": "f45a7a01fa372dde41af8258268584c79d3b6363a295dfb9c570e1eb4412acaf",
+      "levantamento": [
+        "57de224:dev/levantamento_nome_da_arte.md",
+        "5ccf778:dev/levantamento_nome_da_arte.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Pela escola (Recomendado); no Solo Leveling: 'Isso no Solo Leveling deveria nem entrar na conta' (o SL fica sem art_names)"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/ranks.json",
+      "sha256": "45543ccf32c2ee38823663e11d8e3aa2ce5522f76fe70f88eac75ac70b179944",
+      "levantamento": [
+        "57de224:dev/levantamento_nome_da_arte.md",
+        "5ccf778:dev/levantamento_nome_da_arte.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Pela escola (Recomendado); no Solo Leveling: 'Isso no Solo Leveling deveria nem entrar na conta' (o SL fica sem art_names)"
+      }
     }
   ]
 }

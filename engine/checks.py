@@ -27,6 +27,7 @@ def actor_rank(ch: dict, rank_of: str | None, u=None) -> str | None:
     if not rank_of or rank_of == "none":
         return None
     ab = ch.get("abilities") or {}
+    rank_of = R.art_key(u, rank_of)
     if rank_of in ("espada", "sword"):  # a arte do corpo sobe com o atributo onde o universo liga (ranks.json#rank_by_attribute)
         own = (ab.get("sword") or {}).get("rank")
         return R.real_rank(u, ch, own) if u is not None and own else own  # sem classe não apara; a escala vê o atributo no target_rank
@@ -180,6 +181,7 @@ def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_r
     if ch is None or target is None:
         raise EngineError("REF", f"personagem inexistente: {actor if ch is None else vs}")
     guild = (ch.get("monster") or {}).get("guild_rank")  # monstro age pelo rank de guilda, como no attack
+    rank_of = R.art_key(c.universe, rank_of)
     rank = R.guild_rank_as_rank(c.universe, guild) if guild else actor_rank(ch, rank_of, c.universe)
     raw = target_rank(c, target, rank_of, vs_rank)
     trank = floor_rank(c, target, raw)
@@ -194,7 +196,7 @@ def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_r
     climb += f"; {vs_pc}" if vs_pc else ""
     boss = boss or is_boss(target)
     said = SCALE_PT[scale] if scale != "auto_success" else BOSS_ROUNDS if boss else f"{SCALE_PT[scale]}; {BOSS_HINT}"
-    line = (f"⚖️ escala: {actor} ({rank_of} {rank or '—'}, rank da ficha{climb}) vs {vs or 'oponente'} ({trank or '—'}{'' if raw or not trank else ', sem arte na ficha: o piso'}) → "
+    line = (f"⚖️ escala: {actor} ({R.art_name(c.universe, R.art_key(c.universe, rank_of), ch)} {rank or '—'}, rank da ficha{climb}) vs {vs or 'oponente'} ({trank or '—'}{'' if raw or not trank else ', sem arte na ficha: o piso'}) → "
             f"{said} (rules/ranks.json#scale_resolution; sem dado)")
     return {"line": line, "scale": scale, "actor_rank": rank, "target_rank": trank, "boss": boss and scale == "auto_success"}
 
@@ -316,7 +318,7 @@ def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, st
                 raise EngineError("BAD_DC", f"{parts[1]} não tem rank em '{parts[3]}' (disciplina, espada ou heranca da ficha)")
             bonus = R.attack_bonus(u, rank)
             value += bonus if isinstance(bonus, int) else 0
-            return value, f"CD {value} = 10 + mod {attr} + rank {parts[3]}={rank} de {parts[1]} (ficha; rules/ranks.json#attack_bonus)", False
+            return value, f"CD {value} = 10 + mod {attr} + rank {R.art_name(u, R.art_key(u, parts[3]), target)}={rank} de {parts[1]} (ficha; rules/ranks.json#attack_bonus)", False
         return value, f"CD {value} = 10 + mod {attr} de {parts[1]} (ficha)", False
     raise EngineError("BAD_DC", f"especificação de CD desconhecida: {spec} (mundo:C · vs:<id|categoria>[,…] · social:profissional · "
                                 f"ac:<id> · passive:<id>:ATR[:arte] · death · rule:<arquivo>#<caminho> · 15)")
@@ -533,6 +535,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     from .combat import _defend, refuse_spent_reaction  # local: o combate importa checks no topo
 
     u = c.universe
+    rank_of = R.art_key(u, rank_of)  # o nome do universo (--rank-of taijutsu) é a chave espada
     ch = _who(c, actor, turn)
     if ch is None:
         raise EngineError("REF", f"ator inexistente: {actor}")
@@ -695,7 +698,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         prov.append(f"monstro {monster['guild_rank']}: bônus {mod + int(rank_bonus):+d} no lugar de atributo e rank "
                     f"(rules/combat.json#monster_by_rank)")
     elif rank:
-        prov.append(f"rank {rank_of}={rank} → {int(rank_bonus):+d} (ficha; rules/ranks.json#attack_bonus)")
+        prov.append(f"rank {R.art_name(u, rank_of, ch)}={rank} → {int(rank_bonus):+d} (ficha; rules/ranks.json#attack_bonus)")
     if trade_bonus:
         prov.append(f"ofício {trade} {trade_bonus:+d} (ficha {actor}; rules/checks.json#forms.social_vs_sheet)")
     if bonus:
@@ -917,7 +920,7 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
     for who, a, r_of, role in ((actor, attr, rank_of, "actor"), (vs, vs_attr, vs_rank_of, "resister")):
         side = per_side.get(role) or {}
         allowed = [u.attribute(x) for x in side.get("attributes") or spec["attributes"]]
-        r_of = r_of or side.get("art")
+        r_of = R.art_key(u, r_of or side.get("art"))
         ch = _who(c, who, turn, probe=probe is not None and who != probe)
         if ch is None:
             raise EngineError("REF", f"inexistente: {who} (dois sem ficha e sem o PC agir: rules/checks.json#contests.extras)")
@@ -942,7 +945,7 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
         tb = int((social.get(cat) or {}).get("training", 0)) if spec.get("training") else 0  # debate: o ofício soma
         sides.append({"who": who, "attr": a, "value": value, "mod": R.modifier(u, value) + (0 if rb == "narrative" else int(rb)) + cb + tb,
                       "art": art, "rank": rank, "note": f"{who}: {a} {value} → {R.modifier(u, value):+d}"
-                      + (f" · {art} {rank} → {int(rb):+d}" if rank and rb != "narrative" else "")
+                      + (f" · {R.art_name(u, art, ch)} {rank} → {int(rb):+d}" if rank and rb != "narrative" else "")
                       + (f" · escola {school} {cb:+d} (rules/swordsmanship.json#schools)" if cb else "")
                       + (f" · ofício {cat} {tb:+d}" if tb else "")})
     me, other = sides
@@ -1279,6 +1282,7 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
         raise EngineError("BAD_ARGS", "train exige --turn: o relógio muda a ficha, e rolar fora do turno seria escolher o dado")
     if int(weeks) < 1:
         raise EngineError("BAD_ARGS", "--weeks deve ser positivo")
+    art = R.art_key(u, art)
     known = {d for g in u.rules("magic")["disciplines"].values() if isinstance(g, list) for d in g}
     steps = (u.rules("magic").get("control") or {}).get("steps") or []
     if art != "espada" and art not in known and not (art == "controle" and steps):
@@ -1293,7 +1297,7 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
         rank_in = [((x.get("abilities") or {}).get("sword") or {}).get("rank") if art == "espada"
                    else ((x.get("abilities") or {}).get("disciplines") or {}).get(art) for x in (t, ch)]
         if u.rank_index(rank_in[0]) <= u.rank_index(rank_in[1]):
-            raise EngineError("TUTOR_RANK", f"{tutor} não tem {art} acima de {rank_in[1] or 'nenhum rank'} de {actor} — "
+            raise EngineError("TUTOR_RANK", f"{tutor} não tem {R.art_name(u, art, t)} acima de {rank_in[1] or 'nenhum rank'} de {actor} — "
                                             f"tutor ensina o rank que já tem")
     file, path = f"entities/characters/{actor}.json", f"training.{art}.clock"
     doc = ch
@@ -1334,10 +1338,10 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
     gained = new["marcos"] - int(clock.get("marcos", 0))
     # a linha 🎲 leva o total do registro, como a auditoria pede; o 🏋️ é prosa e vai com o nome
     span = "dia" if unit == 1 else "semana"
-    rolled = "\n".join(f"🎲 treino {art}: {r['formula']} = {r['total']} {r['dice']}, cada {span} {mod:+d} vs CD {dc} → "
+    rolled = "\n".join(f"🎲 treino {R.art_name(u, art, ch)}: {r['formula']} = {r['total']} {r['dice']}, cada {span} {mod:+d} vs CD {dc} → "
                        + ", ".join(str(d + mod) for d in r["dice"]) for r in records)
     medios = f", médios {new['medios']}" if "medios" in new else ""
-    line = (f"{rolled}\n🏋️ {(ch.get('profile') or {}).get('name') or actor} treina {art} por {weeks} {span}(s) → progresso {new['progress']}, "
+    line = (f"{rolled}\n🏋️ {(ch.get('profile') or {}).get('name') or actor} treina {R.art_name(u, art, ch)} por {weeks} {span}(s) → progresso {new['progress']}, "
             f"marcos {new['marcos']} ({gained:+d}), pendentes {new['pendentes']}{medios}\n⚙️ {prov} (ficha {actor}; rules/progression.json#training_clock)")
     daily = R.training_daily(u, c.meta.get("config") or {}, doc)
     if daily and new.get("medios") and art == "controle":

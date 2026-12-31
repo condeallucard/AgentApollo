@@ -114,5 +114,13 @@
       "vale para o jutsu de obra (Mokuton, Doton): o rank do jutsu, nunca o do posto",
       "o chakra é o do rank (rules/magic.json); sem ele, a obra para no meio"
     ]
+  },
+  "art_names": {
+    "source": "NSM §17 (source/rules/TAIJUTSU.md; rules/swordsmanship.json#source): a arte do corpo é o taijutsu e a lâmina, o kenjutsu, no mesmo campo abilities.sword; decisão do autor de 2026-12-31 (achado shaka T000047, pop-up da leva 377: 'Pela escola')",
+    "rule": "só o nome que o jogador lê: a chave interna continua espada (abilities.sword, --rank-of espada); o nome entra também como sinônimo na entrada (--rank-of taijutsu, train --art kenjutsu)",
+    "espada": "taijutsu",
+    "by_school": {
+      "kenjutsu": "kenjutsu"
+    }
   }
 }

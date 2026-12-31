@@ -1514,6 +1514,41 @@ class NarutoWeakerWinsByPlanTest(NarutoSheetCase):
         self.assertIn(res["roll"]["degree"], ("failure", "critical_failure"))  # SS contra A ainda perde num 1 contra um 20
 
 
+class NarutoArtNameTest(NarutoSheetCase):
+    """Leva 377 (achado do DEV shaka_tenshinkage T000047; o autor, 2026-12-31: 'Pela escola'): a arte do corpo do Naruto mora na
+    chave genérica espada (abilities.sword), mas o jogador lê o nome do universo (rules/ranks.json#art_names): taijutsu, e
+    kenjutsu na escola da lâmina. O nome entra como sinônimo, e o Hachimon desconta pelo taijutsu da ficha."""
+
+    write = NarutoWeakerWinsByPlanTest.write
+
+    def setUp(self):
+        super().setUp()
+        self.write("npc_kakashi", {**KAKASHI, "profile": {**KAKASHI["profile"], "name": "Jōnin de teste"}})
+        sheet = self.c.character("pc_shin")
+        sheet["abilities"]["sword"] = {"school": None, "rank": "A"}
+        sheet["conditions"] = []
+        self.write("pc_shin", sheet)
+
+    def test_the_player_reads_taijutsu_and_kenjutsu_by_school(self):
+        res = checks.run_check(self.c, "pc_shin", None, "vs:npc_kakashi", skill="agarrar", rng=lambda s: 10)
+        self.assertIn("rank taijutsu=A", res["provenance"])
+        self.assertNotIn("espada", res["provenance"])
+        same = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="agarrar", rank_of="taijutsu",
+                                rng=lambda s: 10)
+        self.assertEqual(same["roll"]["modifier"], res["roll"]["modifier"])  # o nome lido é aceito na entrada: a conta é a mesma
+        sheet = self.c.character("pc_shin")
+        sheet["abilities"]["sword"]["school"] = "kenjutsu"
+        self.write("pc_shin", sheet)
+        blade = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="agarrar", rng=lambda s: 10)
+        self.assertIn("rank kenjutsu=A", blade["provenance"])
+
+    def test_the_gates_discount_reads_the_body_art(self):
+        from engine import resource
+        res = resource.body_price(self.c, "pc_shin", "hachimon", 3)
+        self.assertIn("domínio A: −2", res["line"])  # taijutsu A: 2 portões de desconto (NSM §18), antes lia uma disciplina que não existe
+        self.assertEqual(res["record"]["paid_at"], 1)
+
+
 class NarutoMaskTest(NarutoSheetCase):
     """Leva 367 (achado do DEV shaka_tenshinkage T000027/T000029: o jogador declarava 'como genin' e o teste somava a ficha de
     deus; o autor, 29/12): a máscara é condição do PC, e todo teste, golpe, disputa, passiva e CA usam o teto do degrau da escada

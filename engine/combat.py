@@ -397,6 +397,7 @@ def _weapon_damage(u, combat: dict, weapon: str, mod: int, sdmg: int, rank: str 
                    improvised: bool, discipline: str | None) -> tuple[list, int, bool, list[str]]:
     """O dano da arma: dados, fixo (desarmado), narrativo, e a procedência. O attack rola; o ☠️ lê o máximo sem dado."""
     prov: list[str] = []
+    art = R.art_name(u, art, {"abilities": {"sword": {"school": school}}})  # só o nome na procedência (rules/ranks.json#art_names)
     fixed, narrative = 0, False
     die = combat["weapon_damage"][weapon]
     mod = mod if combat.get("attribute_in_damage", True) else 0  # o Naruto não soma o atributo cru (a escada do rank é o dano)
@@ -651,12 +652,12 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         improvised = weapon == "improvisada" and not discipline and not mech.get("improvised_keeps_rank")
         if improvised and rank:  # sem a proficiência do rank (5e); o Deus-Norte não perde (SM §19)
             rbonus = 0
-            prov.append(f"arma improvisada: sem o bônus nem o extra de espada {rank} (rules/combat.json#weapon_damage.improvised_note)")
+            prov.append(f"arma improvisada: sem o bônus nem o extra de {R.art_name(u, 'espada', att)} {rank} (rules/combat.json#weapon_damage.improvised_note)")
         sdmg = int(mech.get("damage", 0))
         hit_mod = mod + rbonus
         prov.append(f"{attr} {base}{f' {touki:+d} efetivo' if touki else ''} → mod {mod:+d} (ficha {attacker})")
         if rank:
-            prov.append(f"{art}={rank} → {rbonus:+d} (rules/ranks.json#attack_bonus)")
+            prov.append(f"{R.art_name(u, art, att)}={rank} → {rbonus:+d} (rules/ranks.json#attack_bonus)")
         per, by = R.mechanic_total(u, att, "bonus_per_10pct_hp_lost")
         hp_max = int(((att.get("stats") or {}).get("hp") or {}).get("max") or 0)
         if per and hp_max:  # Quem Superou a Adversidade: quanto menos PV, mais forte (rules/system.json#titles)
@@ -680,9 +681,9 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         if near and R.attack_scale(u, rank, floor_rank(c, tgt, target_rank(c, tgt, "espada", None))) != "auto_success":
             # o rank de topo a menos de 2 ranks do alvo tem dado; o narrativo é só a 2+ (rules/ranks.json#scale_resolution)
             narrative = False
-            dmg_parts.append((near, f"extra {art} {rank} a menos de 2 ranks"))
+            dmg_parts.append((near, f"extra {R.art_name(u, art, att)} {rank} a menos de 2 ranks"))
             prov[:] = [x for x in prov if "dano narrativo" not in x]
-            prov.append(f"{art}={rank} a menos de 2 ranks do alvo: +{near} (rules/combat.json#sword_rank_extra_damage.near_rank)")
+            prov.append(f"{R.art_name(u, art, att)}={rank} a menos de 2 ranks do alvo: +{near} (rules/combat.json#sword_rank_extra_damage.near_rank)")
         ix = None if narrative or improvised or discipline else _item_extra(u, att, weapon)
         if ix:
             dmg_parts.append(ix)

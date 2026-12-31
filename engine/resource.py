@@ -185,7 +185,10 @@ def body_price(c: Campaign, who: str, power: str, stage: int, *, turn: str | Non
     stages = spec["stages"]
     if not 1 <= stage <= len(stages):
         raise EngineError("BAD_ARGS", f"{power}: degrau de 1 a {len(stages)}")
-    rank = ((ch.get("abilities") or {}).get("disciplines") or {}).get(spec["discipline"])
+    from . import rules as R
+
+    art = R.art_key(c.universe, spec["discipline"])  # no Naruto o taijutsu é a arte do corpo (abilities.sword; rules/ranks.json#art_names)
+    rank = ((ch.get("abilities") or {}).get("sword") or {}).get("rank") if art == "espada" else ((ch.get("abilities") or {}).get("disciplines") or {}).get(art)
     discount = int((spec.get("discount_by_rank") or {}).get(rank, 0)) if rank else 0
     last = stage == len(stages)
     paid_at = stage if last else max(1, stage - discount)  # piso: o primeiro; o último nunca desconta
