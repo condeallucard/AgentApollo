@@ -1548,6 +1548,7 @@ class NarutoMaskTest(NarutoSheetCase):
 
     def test_the_declared_ceiling_needs_the_mask_recorded(self):
         """O achado do d20 (shaka T000029/T000033): 'no teto de genin que o jogador declara' só no texto rolou AGI 33."""
+        from engine import magic
         sheet = self.c.character("pc_shin")
         sheet["conditions"] = []
         self.write("pc_shin", sheet)
@@ -1555,7 +1556,7 @@ class NarutoMaskTest(NarutoSheetCase):
             checks.run_check(self.c, "pc_shin", None, "vs:npc_kakashi", skill="maos_leves", rng=lambda s: 10,
                              purpose="soltar os guizos, no teto de genin que o jogador declara")
         self.assertEqual(ctx.exception.code, "MASK_UNRECORDED")
-        on = [{"op": "add", "file": "entities/characters/pc_shin.json", "path": "conditions",
+        on = [{"op": "append", "file": "entities/characters/pc_shin.json", "path": "conditions",
                "value": {"id": "mascara", "rank": "C", "source": "declarada pelo jogador"}, "reason": "o teto de genin"}]
         tid = self.propose(self.c, state_changes=on)
         res = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="maos_leves", rng=lambda s: 10,
@@ -1564,6 +1565,9 @@ class NarutoMaskTest(NarutoSheetCase):
         free = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="maos_leves", rng=lambda s: 10,
                                 purpose="soltar os guizos")
         self.assertEqual(free["roll"]["modifier"], 30)  # sem teto dito, a ficha verdadeira
+        with self.assertRaises(Exception) as ctx:  # o jutsu acima do degrau no turno que põe a máscara (shaka T000046)
+            magic.plan_cast(Campaign.open("sonda"), "pc_shin", "katon", "S", staged=on)
+        self.assertEqual(ctx.exception.code, "MASK_ABOVE")
 
     def test_a_bigger_jutsu_is_taking_the_mask_off(self):
         from engine import magic

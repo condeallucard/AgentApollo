@@ -400,7 +400,7 @@
   },
   "mask": {
     "source": "decisão do autor de 2026-12-29 (achado do DEV shaka_tenshinkage T000027/T000029: 'declarar que estou como genin e fazer como Deus é um erro'): o teto é o do nível declarado, atributo E domínio ('se eu fizer um jutsu maior é ação minha'); os números da escada de oponente do NSM §56 (source/rules/TESTES.md: ATR e DOM de cada degrau, o teto de cada faixa)",
-    "record": "a máscara é condição na ficha do PC: conditions[] {id: mascara, rank: <degrau da escada>, source: 'declarada pelo jogador'} (op add); sai por op remove conditions[id=mascara], e o turno que a tira já rola sem ela (o engine lê o op do próprio turno proposto)",
+    "record": "a máscara é condição na ficha do PC: conditions[] {id: mascara, rank: <degrau da escada>, source: 'declarada pelo jogador'} (op append); sai por op remove conditions[id=mascara], e o turno que a tira já rola sem ela (o engine lê o op do próprio turno proposto)",
     "ladder": {
       "D": {
         "attribute": 6,

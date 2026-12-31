@@ -208,12 +208,12 @@ def unmasked_in(c: Campaign, cid: str, turn: str | None, staged: list | None = N
                and R.MASK_ID in str(o.get("path") or "") for o in ops)
 
 
-def masked_in(c: Campaign, cid: str, turn: str | None) -> dict | None:
-    """A máscara posta pelo turno proposto (op add conditions {id: mascara}): o teste do mesmo turno já rola com ela."""
+def masked_in(c: Campaign, cid: str, turn: str | None, staged: list | None = None) -> dict | None:
+    """A máscara posta pelo turno proposto (op append conditions {id: mascara}): o teste do mesmo turno já rola com ela."""
     from .apply import turn_rel
 
-    ops = c.load(turn_rel(c, turn), {}).get("state_changes") or [] if turn else []
-    return next((o["value"] for o in ops if isinstance(o, dict) and o.get("op") == "add"
+    ops = staged if staged is not None else (c.load(turn_rel(c, turn), {}).get("state_changes") or [] if turn else [])
+    return next((o["value"] for o in ops if isinstance(o, dict) and o.get("op") == "append"
                  and o.get("file") == f"entities/characters/{cid}.json" and str(o.get("path") or "").startswith("conditions")
                  and isinstance(o.get("value"), dict) and o["value"].get("id") == R.MASK_ID), None)
 
@@ -540,7 +540,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     if (said and actor == c.meta.get("player_character") and not ch.get("_mask") and not probe
             and (u.rules("checks").get("mask") or {}).get("ladder")):
         raise EngineError("MASK_UNRECORDED", f"o teste diz '{said.group(0)}', mas {actor} não está de máscara: a ficha rolaria com os "
-                                             f"números verdadeiros. Grave o teto declarado no turno (turn add: op add {{file: "
+                                             f"números verdadeiros. Grave o teto declarado no turno (turn add: op append {{file: "
                                              f"entities/characters/{actor}.json, path: conditions, value: {{id: mascara, rank: "
                                              f"<{'|'.join(u.rules('checks')['mask']['ladder'])}>, source: 'declarada pelo jogador'}}}}) "
                                              f"e rode o check com --turn; sem teto declarado, tire a frase do --purpose (rules/checks.json#mask)")

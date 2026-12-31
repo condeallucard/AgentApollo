@@ -558,6 +558,30 @@
         "data": "2026-12-31",
         "palavras": "Sim, os três (Recommended)"
       }
+    },
+    {
+      "arquivo": "engine/checks.py",
+      "sha256": "1668528007ff6fc7cc26abc0bf29cd08742164b45e99d05c1baf15d5f4007df4",
+      "levantamento": [
+        "03ebf5f:dev/levantamento_mascara_append.md",
+        "c36f82c:dev/levantamento_mascara_append.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Sim, os quatro (Recomendado)"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/checks.json",
+      "sha256": "cb9336c29d10d6970c09426db7fefcfbd810a5b88f120fe46dceed8645dcb760",
+      "levantamento": [
+        "03ebf5f:dev/levantamento_mascara_append.md",
+        "c36f82c:dev/levantamento_mascara_append.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Sim, os quatro (Recomendado)"
+      }
     }
   ]
 }
