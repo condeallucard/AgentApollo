@@ -435,7 +435,7 @@
     },
     "rule": "com a máscara, todo teste, golpe, disputa, passiva e CA do PC usa no máximo o atributo e o domínio do degrau (a CA: 10 + o atributo + o domínio do degrau, se a da ficha passa); a falha é real. A escala vê o degrau, não a ficha: o NPC acima dele ganha a vantagem do #scale_vs_pc. O jutsu acima do domínio do degrau é a ação de tirar a máscara (MASK_ABOVE): op remove no mesmo turno, e quem vê aprende",
     "probe": "quem desconfia vê através dela com --ve-mascara (o PC resiste com a ficha verdadeira): a Intuição contra a Enganação dá só a SUSPEITA (knowledge com mask: true, confidence low; o crítico, medium); a CERTEZA vem só da Percepção contra a Supressão (a disputa sensing), e pede motivo: uma suspeita gravada desse observador ou --motivo com o que ele viu (MASK_NO_MOTIVE)",
-    "not_capped": "PV, reserva e controle do chakra seguem da ficha: a máscara esconde o quanto o PC mostra, não o quanto ele aguenta (rpg_interpretation, provisional)"
+    "not_capped": "PV, reserva e controle do chakra seguem da ficha: a máscara esconde o quanto o PC mostra, não o quanto ele aguenta (rpg_interpretation, provisional); o treino também (engine train e o aprendizado de jutsu rolam pela ficha verdadeira; decisão do autor de 2026-12-31, leva 380: o que o tutor vê segue pela máscara)"
   },
   "person_rolls": {
     "source": "decisão do autor de 2026-12-30 ('d20+33, 1 no dado, 34 contra 36: raspando? isso nem sentido faz'; 'somos fundamentados em D&D'), achado do DEV shaka_tenshinkage T000026–T000029; revê a leva 367, que leu o NSM §32 v3.3 (2+ níveis de DOMÍNIO em combate) como se valesse para a faixa de ATRIBUTO num teste contra pessoa",

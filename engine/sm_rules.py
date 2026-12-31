@@ -47,7 +47,9 @@ def validate_sm(c: Campaign, rep: Report, chars: dict) -> None:
     due = [f"{cid} {art} {left} h → engine train --actor {cid} --art {art} --weeks {weeks}"
            for cid, ch in chars.items() for art, weeks, left in R.training_weeks_due(c.universe, ch)]
     if due:
-        rep.warn("TRAINING_WEEK_DUE", f"treino (cena, --training ou rotina) que já soma semana desde o último engine train: "
+        days, per = R.training_unit(c.universe)
+        rep.warn("TRAINING_WEEK_DUE", f"treino (cena, --training ou rotina) que já soma {per} h, 1 {'dia' if days == 1 else 'semana'} do "
+                                      f"relógio (o --weeks conta {'dias' if days == 1 else 'semanas'}), desde o último engine train: "
                                       f"{'; '.join(due)} (rules/progression.json#training_clock)")
 
 

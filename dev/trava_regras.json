@@ -654,6 +654,30 @@
         "data": "2026-12-31",
         "palavras": "Sobre o SL é porque classe de combate muda de acordo com a classe do caçador"
       }
+    },
+    {
+      "arquivo": "engine/checks.py",
+      "sha256": "e456574bb146152fc0ab3ae5fce51b9a8b8ba72c6e0d31cf63238172b2610cd6",
+      "levantamento": [
+        "51be11f:dev/levantamento_treino_mascara.md",
+        "08c1f16:dev/levantamento_treino_mascara.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Ficha verdadeira (Recomendado)"
+      }
+    },
+    {
+      "arquivo": "universes/naruto/rules/checks.json",
+      "sha256": "bf186de87a7179c6353421712309cc01d627f0ece919966d9b23653df8ef1f12",
+      "levantamento": [
+        "51be11f:dev/levantamento_treino_mascara.md",
+        "08c1f16:dev/levantamento_treino_mascara.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Ficha verdadeira (Recomendado)"
+      }
     }
   ]
 }

@@ -418,6 +418,17 @@ class NarutoDailyTrainingTest(NarutoSheetCase):
         apply_turn(Campaign.open("sonda"), tid)
         return res
 
+    def test_the_week_due_speaks_the_day_of_the_universe(self):
+        """Leva 380 (shaka T000060): o TRAINING_WEEK_DUE dizia 'já soma semana' com 9 h, e o Mestre leu a semana de 20 h do MT;
+        no Naruto 6 h de cena são 1 dia do relógio (#training_clock.hours_per_unit)."""
+        from engine.validate import validate_campaign
+        sheet = json.loads((self.c.root / self.PCF).read_text(encoding="utf-8"))
+        sheet["training"] = {"katon": {"hours": 9}}
+        (self.c.root / self.PCF).write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        due = [w["message"] for w in validate_campaign(Campaign.open("sonda")).warnings if w["code"] == "TRAINING_WEEK_DUE"]
+        self.assertEqual(len(due), 1)
+        self.assertIn("6 h, 1 dia do relógio (o --weeks conta dias)", due[0])
+
     def spend(self, path, value, reason, counter, op_name="inc", art="katon"):
         from support import op
         return {"state_changes": [op("rules", op_name, self.PCF, path, value, reason=reason),
@@ -1603,6 +1614,17 @@ class NarutoMaskTest(NarutoSheetCase):
         with self.assertRaises(Exception) as ctx:  # o jutsu acima do degrau no turno que põe a máscara (shaka T000046)
             magic.plan_cast(Campaign.open("sonda"), "pc_shin", "katon", "S", staged=on)
         self.assertEqual(ctx.exception.code, "MASK_ABOVE")
+
+    def test_training_is_the_true_sheet_under_the_mask(self):
+        """Leva 380 (achado do DEV shaka_tenshinkage T000060; o autor, 2026-12-31: 'Ficha verdadeira'): o train rolava com a
+        máscara (+12) e o validador do relógio conferia pela ficha (+43), e o turno caía em TRAINING_CLOCK. O treino é da ficha
+        verdadeira; o que o tutor vê segue pela máscara."""
+        from engine.apply import apply_turn
+        tid = self.propose(self.c, intent={"type": "training.art"})
+        res = checks.run_train(Campaign.open("sonda"), "pc_shin", "espada", 1, turn=tid, rng=lambda s: 5)
+        self.assertIn("+40", res["line"])  # AGI 30 + taijutsu SS +10, não o C da máscara (AGI 10 + 2)
+        self.assertNotIn("máscara", res["line"])
+        self.assertTrue(apply_turn(Campaign.open("sonda"), tid)["ok"])
 
     def test_a_bigger_jutsu_is_taking_the_mask_off(self):
         from engine import magic

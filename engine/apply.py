@@ -1049,8 +1049,10 @@ def _check_scene_training(c: Campaign, turn: dict, rep: Report) -> None:
     if any(writes_training(o.get("path")) for o in turn.get("state_changes") or []) or any(
             isinstance(r.get("training"), dict) for r in turn.get("rolls") or []):
         return
+    days, per = R.training_unit(c.universe)
     rep.warn("TRAINING_SCENE_UNRECORDED", "o resumo diz treino com duração e nenhuma hora foi gravada: op inc <aluno> "
-                                          "training.<arte>.hours <h> --reason treino:<arte> (20 h de cena = 1 semana do relógio) e, "
+                                          f"training.<arte>.hours <h> --reason treino:<arte> ({per} h de cena = 1 {'dia' if days == 1 else 'semana'} "
+                                          "do relógio) e, "
                                           "para quem ensina, metade corrigindo ou inteiro praticando junto, --reason ensino:<aluno> "
                                           "(rules/progression.json#training_clock.hours_rule, #tutor.teaching_hours)")
 

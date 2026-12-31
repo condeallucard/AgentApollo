@@ -1203,7 +1203,7 @@ def run_learn(c: Campaign, actor: str, art: str, days: int, jutsu: str, *, turn:
     need = learn_need(u, rank, mode)
     if need is None:
         raise EngineError("NOT_TRAINABLE", f"{rec['name']} é rank {rank}: {learn['unranked']}")
-    ch = _who(c, actor, turn)
+    ch = _who(c, actor, turn, probe=True)  # o treino é da ficha verdadeira, sem a máscara (rules/checks.json#mask.not_capped)
     if ch is None:
         raise EngineError("REF", f"ator inexistente: {actor}")
     ab = ch.get("abilities") or {}
@@ -1287,7 +1287,7 @@ def run_train(c: Campaign, actor: str, art: str, weeks: int, *, turn: str | None
     steps = (u.rules("magic").get("control") or {}).get("steps") or []
     if art != "espada" and art not in known and not (art == "controle" and steps):
         raise EngineError("BAD_ART", f"arte de treino: espada{', controle' if steps else ''} ou disciplina de rules/magic.json#disciplines, não '{art}'")
-    ch = _who(c, actor, turn)
+    ch = _who(c, actor, turn, probe=True)  # o treino é da ficha verdadeira, sem a máscara (rules/checks.json#mask.not_capped)
     if ch is None:
         raise EngineError("REF", f"ator inexistente: {actor}")
     if tutor:  # tutor ensina o rank que já tem (rules/progression.json#multipliers.tutor, #tutor.tutor_rank)
