@@ -183,13 +183,18 @@
     "enganacao": {
       "name": "Enganação",
       "attribute": "CAR",
-      "source": "rules/attributes.json#CAR; D&D 5e SRD (a perícia sob o atributo equivalente): Carisma",
+      "source": "rules/attributes.json#CAR; D&D 5e SRD (a perícia sob o atributo equivalente): Carisma; listener: a tabela de quem ouve a mentira, a do MT e do SL (decisão do autor de 2026-12-31, pop-up da leva 378: 'Sim, os três'; o 'listener': true da P-11 quebrava o check)",
       "verbs": "mentir, disfarçar a intenção",
       "arts": [],
       "against": "pessoa",
       "resists_with": "intuicao",
       "social": true,
-      "listener": true
+      "listener": {
+        "confia": "advantage",
+        "neutro": "normal",
+        "contradiz": "disadvantage",
+        "sabe": "falls"
+      }
     },
     "vontade": {
       "name": "Vontade",

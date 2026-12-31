@@ -489,6 +489,72 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class EverySkillRunsTest(SandboxCase):
+    """Leva 378 (achado do DEV shaka_tenshinkage T000054: a Enganação do Naruto tinha "listener": true e o check quebrava com
+    AttributeError desde a P-11): toda perícia de todo universo roda no check com uma ficha neutra. Recusa do engine (EngineError)
+    é resposta; erro de Python reprova. O listener é a tabela contexto → efeito, nunca bool."""
+
+    with_campaign = False
+    EFFECTS = {"advantage", "normal", "disadvantage", "falls"}
+
+    def test_every_skill_of_every_universe_runs_the_check(self):
+        from engine import checks
+        from engine.errors import EngineError
+        from engine.universe import get_universe
+        broken, ran = [], {}
+        for root in sorted(p for p in (REPO / "universes").iterdir() if (p / "universe.json").exists()):
+            uid = root.name
+            u = get_universe(uid)
+            new_campaign(f"pericias_{uid}", universe=uid, preset=None, pc="pc_teste")
+            c = Campaign.open(f"pericias_{uid}")
+            sheet = {"id": "pc_teste", "kind": "pc", "status": "alive",
+                     "profile": {"name": "Teste", "race": next(iter(u.rules("races").get("races") or {"race_humano": 0})), "sex": "m",
+                                 "birth": {"year": -20, "season": "primavera", "day": 1}, "physically_adult": True, "origin": "native",
+                                 "appearance": "x", "personality": "", "voice": "", "background": ""},
+                     "stats": {"attributes": {a: 10 for a in u.attributes}, "hp": {"current": 50, "max": 50},
+                               "mana": {"current": 50, "max": 50, "category": "media", "control": "bom"}, "ac": 20},
+                     "abilities": {"disciplines": {}, "sword": {"school": None, "rank": None}, "techniques": [], "traits": []},
+                     "inventory": {"carried": [], "equipped": {}}, "money": {"copper": 0}, "location": None, "conditions": []}
+            (c.root / "entities" / "characters").mkdir(parents=True, exist_ok=True)
+            (c.root / "entities" / "characters" / "pc_teste.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+            for sid, entry in u.rules("checks")["skills"].items():
+                if not isinstance(entry, dict) or "attribute" not in entry:
+                    continue
+                table = entry.get("listener")
+                if "listener" in entry and not (isinstance(table, dict) and table and set(table.values()) <= self.EFFECTS):
+                    broken.append(f"{uid}.{sid}: listener {table!r} não é a tabela contexto → efeito ({sorted(self.EFFECTS)})")
+                    continue
+                dc = "vs:comum" if entry.get("against") == "pessoa" else "mundo:C"
+                for heard in [None, *(table or {})]:
+                    try:
+                        checks.run_check(Campaign.open(f"pericias_{uid}"), "pc_teste", None, dc, skill=sid, listener=heard,
+                                         rng=lambda s: 10)
+                        ran[uid] = ran.get(uid, 0) + 1
+                    except EngineError:
+                        pass
+                    except Exception as exc:  # o defeito do engine, que a mesa não tem como contornar
+                        broken.append(f"{uid}.{sid} (ouvinte {heard}): {type(exc).__name__}: {exc}")
+        self.assertEqual(broken, [])
+        self.assertEqual(sorted(ran), sorted(p.name for p in (REPO / "universes").iterdir() if (p / "universe.json").exists()))
+
+
+    def test_the_engine_defect_gives_the_verifiable_roll(self):
+        """O check que quebra diz que é defeito do engine e dá o engine roll --turn (o T000054 foi ao tools/roll)."""
+        import contextlib
+        import io
+        from unittest import mock
+        from engine import cli
+        new_campaign("defeito", universe="naruto", preset=None, pc="pc_teste")
+        out = io.StringIO()
+        with mock.patch.object(cli.checks, "run_check", side_effect=AttributeError("'bool' object has no attribute 'items'")), \
+                contextlib.redirect_stdout(out):
+            code = cli.main(["check", "defeito", "--actor", "pc_teste", "--skill", "enganacao", "--dc", "vs:comum", "--turn", "T000003",
+                             "--json"])
+        err = json.loads(out.getvalue())["errors"][0]
+        self.assertEqual((code, err["code"]), (1, "BAD_INPUT"))
+        self.assertIn("python3 -m engine roll <expressão> --campaign defeito --turn T000003", err["message"])
+        self.assertIn("dev/achados.md", err["message"])
+
 class RuleGateTest(unittest.TestCase):
     """A trava das regras (pedido do autor de 2026-12-30, dev/trava_regras.json): regra ou conta da resolução não muda
     sem o levantamento dos perfis medidos e o OK do autor escritos no diff. O caso que trouxe o achado não basta."""

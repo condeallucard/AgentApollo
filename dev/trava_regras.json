@@ -630,6 +630,18 @@
         "data": "2026-12-31",
         "palavras": "Pela escola (Recomendado); no Solo Leveling: 'Isso no Solo Leveling deveria nem entrar na conta' (o SL fica sem art_names)"
       }
+    },
+    {
+      "arquivo": "universes/naruto/rules/checks.json",
+      "sha256": "aa5edeb44a2d838a54654c1573bce4adeb4a2d7495b4f055d8bec65d347e7d93",
+      "levantamento": [
+        "2307745:dev/levantamento_ouvinte_naruto.md",
+        "051be9e:dev/levantamento_ouvinte_naruto.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Sim, os três (Recomendado)"
+      }
     }
   ]
 }

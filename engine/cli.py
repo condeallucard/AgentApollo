@@ -1603,6 +1603,9 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
+ROLLING_COMMANDS = {"check", "attack", "cast", "area", "clash", "initiative", "train", "tropa"}  # os que rolam o dado da cena
+
+
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdin, sys.stdout, sys.stderr):  # console do Windows (cp1252) quebrava nos emojis 🎲 ⚙️ e no acento do turn add
         if hasattr(stream, "reconfigure"):
@@ -1620,4 +1623,10 @@ def main(argv: list[str] | None = None) -> int:
         return _out(args, False, None, "", [{"code": exc.code, "message": exc.message, "where": None}])
     except (ValueError, TypeError, KeyError, AttributeError) as exc:
         # registro de turno escrito à mão com tipo errado: erro legível, nada gravado
-        return _out(args, False, None, "", [{"code": "BAD_INPUT", "message": f"{type(exc).__name__}: {exc}", "where": None}])
+        msg = f"{type(exc).__name__}: {exc}"
+        if args.cmd in ROLLING_COMMANDS:  # o dado não espera o conserto (achado shaka T000054: o Mestre foi ao tools/roll e editou o rascunho)
+            c = getattr(args, "campaign", None) or "<c>"
+            msg += (f" · com a entrada certa é defeito do engine, não da ação: anote em dev/achados.md (comando, erro) e, para a mesa "
+                    f"não parar, role a mesma conta por `python3 -m engine roll <expressão> --campaign {c} --turn "
+                    f"{getattr(args, 'turn', None) or '<T>'} --purpose \"<o teste>\"` (verificável; gm/dice.md). tools/roll é só sem Python")
+        return _out(args, False, None, "", [{"code": "BAD_INPUT", "message": msg, "where": None}])
