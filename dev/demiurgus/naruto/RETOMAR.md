@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 378 (2026-12-31) nos dois repositórios: a Enganação do Naruto ganhou a tabela do ouvinte (o 'listener': true da P-11 quebrava o check; shaka T000054, sem retcon), o EverySkillRunsTest roda toda perícia de todo universo e o BAD_INPUT dos comandos que rolam dá o engine roll --turn. Os achados T000047 e T000054 estão só no branch da mesa (claude/confident-clarke-u4jtt0): ao juntar a mesa na main, as linhas saem de dev/achados.md (fechados em achados_feitos, levas 377 e 378). Pendente do autor: o 'Isso no Solo Leveling deveria nem entrar na conta' (leva 377) é deixar o SL fora do nome ou é a classe de combate não somar no teste do SL? A segunda muda a física e pede levantamento. Segue a P-13 (a grade de ações: esconder, procurar, furtar) do Naruto.
-- **Escrito em:** 2026-12-31 18:04 UTC
+- **Próximo passo:** Leva 379 (2026-12-31) nos dois repositórios: o TRAINING_SCENE_UNRECORDED e o fechamento da rotina contam o set no campo training inteiro (writes_training) e o PATH_NOT_FOUND do inc diz o set no mesmo caminho (shaka T000055); o SL lê a classe de combate pela classe do caçador (rules/ranks.json#art_names: lutador, tanque, assassino, atirador). Os achados T000047, T000054 e T000055 estão só no branch da mesa (claude/confident-clarke-u4jtt0): ao juntar a mesa na main, as linhas saem de dev/achados.md (fechados em achados_feitos, levas 377 a 379). Achados de 2026-12 abertos: nenhum. Segue a P-13 (a grade de ações: esconder, procurar, furtar) do Naruto.
+- **Escrito em:** 2026-12-31 18:14 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
