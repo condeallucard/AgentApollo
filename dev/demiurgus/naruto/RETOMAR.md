@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 376 (2026-12-31) nos dois repositórios: o check lê a máscara posta por op append no próprio turno e o cast do mesmo turno acima do degrau recusa MASK_ABOVE (a 373 lia o op add, que não existe; shaka T000046, sem retcon: sucesso nas duas fichas). A recusa MASK_UNRECORDED e o rules/checks.json#mask.record do Naruto dizem op append. O test_dev_git do DEV falha no container (override de config do git por ambiente), também sem a leva. Achados de 2026-12 abertos: nenhum. Segue a P-13 (a grade de ações: esconder, procurar, furtar) do Naruto.
-- **Escrito em:** 2026-12-31 15:49 UTC
+- **Próximo passo:** Leva 377 (2026-12-31) nos dois repositórios: rules/ranks.json#art_names dá o nome da arte do corpo ao jogador por universo (o Naruto: taijutsu, kenjutsu na escola kenjutsu; MT e SL sem mudança), o nome entra como sinônimo (--rank-of taijutsu) e o desconto do Hachimon lê o taijutsu da ficha (antes, uma disciplina que não existe). O achado da shaka T000047 está só no branch da mesa (claude/confident-clarke-u4jtt0): ao juntar a mesa na main, a linha dele sai de dev/achados.md (fechado em achados_feitos, leva 377). Pendente do autor: o 'Isso no Solo Leveling deveria nem entrar na conta' é deixar o SL fora do nome ou é a classe de combate não somar no teste do SL? A segunda muda a física e pede levantamento. Segue a P-13 (a grade de ações: esconder, procurar, furtar) do Naruto.
+- **Escrito em:** 2026-12-31 17:16 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
