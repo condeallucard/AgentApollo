@@ -164,7 +164,7 @@
       "end": "antídoto do mesmo veneno, iryō ninjutsu (Aprendiz o comum, Proficiente o forte) ou o fim da luta com o veneno comum (ESP contra CD mundo:C a cada hora fora dela)"
     },
     "clones": {
-      "source": "decisão do autor de 2026-12-27 (pop-up do N3: 'Grupo com teto'); a técnica pela NSM §17 e §28 (source/rules/NINJUTSU.md e DISCIPLINAS.md): clones sólidos que agem e pensam, o chakra dividido por igual (reserva ÷ nº de corpos), a memória que volta ao desfazer, o desmaio de dezenas desfazendo juntos",
+      "source": "decisão do autor de 2026-12-27 (pop-up do N3: 'Grupo com teto'); a técnica pela NSM §17 e §28 (source/rules/NINJUTSU.md e DISCIPLINAS.md): clones sólidos que agem e pensam, o chakra dividido por igual (reserva ÷ nº de corpos), a memória que volta ao desfazer, o desmaio de dezenas desfazendo juntos; a sobra do chakra que volta ao desfazer: a obra (Naruto cap. 433, 'remaining chakra are transferred back'), decisão do autor 2026-12-31 (leva 375, 'Sim, os três')",
       "enter": "o cast do Kage Bunshin (ou do Tajū) grava no conjurador {id: clones, count: N, chakra_each: <a reserva atual ÷ (N + 1)>, source: <a técnica>}; a mana dele fica com a parte dele (stats.mana.current = chakra_each)",
       "round": "por rodada atacam com a ficha do conjurador (o mesmo attack, ele mesmo como atacante) até attack_cap pelo domínio de ninjutsu dele; os outros cercam, distraem ou carregam: um alvo cercado fica distraido (conditions.distraido, source: clones)",
       "attack_cap": {
@@ -177,8 +177,17 @@
         "SS": 8
       },
       "hit": "um golpe limpo desfaz um clone (count − 1); o ataque em área desfaz os que estavam nela; o clone nunca tem PV próprio",
-      "dispel": "ao desfazer, a memória e o treino voltam ao conjurador (o treino com clones: engine train --clones); 10 ou mais de uma vez pedem ESP contra CD mundo:C (100 ou mais: mundo:B), e a falha é atordoado e exausto",
-      "end": "op remove conditions[id=clones] quando o último se desfaz ou o conjurador os desfaz"
+      "dispel": "ao desfazer (por ele ou por golpe), a memória, o treino e a sobra do chakra voltam ao conjurador (a sobra: o chakra_each de cada clone desfeito, até o teto da reserva; o clone longe devolve quando se desfaz) (o treino com clones: engine train --clones); 10 ou mais de uma vez pedem ESP contra CD mundo:C (100 ou mais: mundo:B), e a falha é atordoado e exausto",
+      "end": "op remove conditions[id=clones] quando o último se desfaz ou o conjurador os desfaz (ou baixe o count): o apply devolve a sobra sozinho (share) e avisa o desfazer só narrado (ends_on, CONDITION_NARRATED_END); o que o clone gasta sai do chakra_each dele (op inc conditions[id=clones].chakra_each -X), não da reserva do conjurador",
+      "share": {
+        "field": "chakra_each",
+        "pool": "mana"
+      },
+      "ends_on": [
+        "desfa\\w*\\s+(?:\\w+\\s+){0,2}clones?",
+        "clones?\\s+(?:se\\s+)?(?:desfa\\w*|dispers\\w*|some\\b|somem\\b)",
+        "\\bkai\\b.*clone"
+      ]
     },
     "manto_bijuu": {
       "source": "decisão do autor de 2026-12-27 (pop-up do N3: a escada por cauda para todo jinchūriki e os dois caminhos da parceria)",

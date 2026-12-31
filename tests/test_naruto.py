@@ -210,6 +210,37 @@ class NarutoTableTest(NarutoSheetCase):
         self.assertIn("AC_DERIVED", rep.codes())
         self.assertIn(f"CA {sheet['stats']['ac']} < {sheet['stats']['ac'] + 3}", str(rep.errors))
 
+    def test_the_dispelled_clone_gives_back_its_chakra_and_the_narrated_dispel_is_warned(self):
+        """Leva 375 (autor, 2026-12-31, 'Sim, os três'; shaka T000035): o Kage Bunshin desfeito só na prosa ficava na ficha e os
+        6987 de chakra dele não voltavam. Pela obra a sobra volta (cap. 433): a condição com share devolve chakra_each × os
+        desfeitos, até o teto, sem o Mestre fazer a conta; desfazer na ação sem tirar a condição avisa CONDITION_NARRATED_END."""
+        from engine.apply import apply_turn
+        rel = self.c.character_path("pc_shin")
+        sheet = self.c.load_copy(rel)
+        sheet["stats"]["mana"]["current"] = 40
+        sheet["conditions"] = [{"id": "clones", "count": 2, "chakra_each": 40, "source": "jutsu_kage_bunshin_no_jutsu"}]
+        self.c.write_now(rel, sheet)
+        scene = {"location": None, "time_label": "manhã", "present": ["pc_shin"], "situation": "campo"}
+        menu = lambda n: {"options": [f"a{n}", f"b{n}", f"c{n}"], "free": "4. Outra ação (descreva)"}  # noqa: E731
+        tid = self.propose(Campaign.open("sonda"), player_input="Shin desfaz um clone", scene=scene, mentions=["pc_shin"], menu=menu(1),
+                           narrative="Pof. O clone vira fumaça.\n\n💧 chakra 40 → 80",
+                           state_changes=[{"by": "gm", "op": "inc", "file": rel, "path": "conditions[id=clones].count", "value": -1}])
+        res = apply_turn(Campaign.open("sonda"), tid)
+        shin = Campaign.open("sonda").character("pc_shin")
+        self.assertEqual(shin["stats"]["mana"]["current"], 80)
+        self.assertIn("SHARE_RETURNED", [w["code"] for w in res["warnings"]])
+        tid = self.propose(Campaign.open("sonda"), player_input="Desfazer o clone e voltar ao campo", scene=scene, mentions=["pc_shin"],
+                           menu=menu(2), narrative="Shin fala com a Sakura.\n\n1. Desfazer o clone e deitar")
+        res = apply_turn(Campaign.open("sonda"), tid)
+        self.assertIn("CONDITION_NARRATED_END", [w["code"] for w in res["warnings"]])
+        tid = self.propose(Campaign.open("sonda"), player_input="Shin desfaz o último clone", scene=scene, mentions=["pc_shin"], menu=menu(3),
+                           narrative="Pof.\n\n💧 chakra 80 → 120",
+                           state_changes=[{"by": "gm", "op": "remove", "file": rel, "path": "conditions[id=clones]"}])
+        res = apply_turn(Campaign.open("sonda"), tid)
+        shin = Campaign.open("sonda").character("pc_shin")
+        self.assertEqual((shin["stats"]["mana"]["current"], shin["conditions"]), (120, []))  # 80 + 40, no teto 120
+        self.assertNotIn("CONDITION_NARRATED_END", [w["code"] for w in res["warnings"]])
+
     def test_a_cast_turn_applies(self):
         """A sandbox achou quatro acessos do engine a máquinas que só o MT tem (herança, dádiva do patrono, poderes de fora) e a
         mensagem da linha 💧 dizendo mana: o turno de jutsu numa mesa do Naruto aplica, e a linha é do chakra."""

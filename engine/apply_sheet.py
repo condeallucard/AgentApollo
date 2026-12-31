@@ -85,6 +85,55 @@ def _check_pool_gain(c: Campaign, turn: dict, rep: Report, originals: dict) -> N
                                            f"(rules/attributes.json#pool_gain)")
 
 
+def _condition_share(c: Campaign, turn: dict, rep: Report) -> None:
+    """A condição que guarda parte de um recurso (rules/combat.json#conditions.<id>.share: o campo da parte e a reserva) devolve
+    a sobra ao dono quando o turno baixa o count ou a remove, até o teto: o engine põe o inc (by rules) antes de aplicar. E a
+    condição com ends_on que a ação ou a narração desfaz e fica na ficha ganha CONDITION_NARRATED_END (decisão do autor,
+    2026-12-31, leva 375; shaka T000035: o Kage Bunshin desfeito só na prosa, a condição clones na ficha até o T000043 e os 6987
+    de chakra do clone sem voltar; cânone: a sobra volta, Naruto cap. 433)."""
+    from .ops import apply_op
+
+    conds = c.universe.rules("combat").get("conditions") or {}
+    shared = {k: v for k, v in conds.items() if isinstance(v, dict) and (v.get("share") or v.get("ends_on"))}
+    if not shared:
+        return
+    ops = turn.setdefault("state_changes", [])
+    said = "\n".join([str(turn.get("player_input") or "")] + [ln for ln in str(turn.get("narrative") or "").splitlines()
+                                                               if not re.match(r"\s*\d+\.\s", ln)])  # o menu não desfaz
+    for cid, ch in c.characters().items():
+        held = {x.get("id"): x for x in ch.get("conditions") or [] if isinstance(x, dict) and x.get("id") in shared}
+        if not held:
+            continue
+        rel = c.character_path(cid)
+        after = ch
+        for o in (o for o in list(ops) if o.get("file") == rel):
+            try:
+                after = apply_op(after, o)[0]
+            except Exception:  # noqa: BLE001 — o op ruim o _apply_ops recusa com a mensagem dele
+                pass
+        now = {x.get("id"): x for x in after.get("conditions") or [] if isinstance(x, dict)}
+        for k, x in held.items():
+            rule, left = shared[k], now.get(k)
+            gone = int(x.get("count", 1) or 0) - (int(left.get("count", 1) or 0) if left else 0)
+            ends = [p for p in rule.get("ends_on") or [] if re.search(p, said, re.I)]
+            if ends and gone <= 0:
+                rep.warn("CONDITION_NARRATED_END", f"{cid}: a ação ou a narração desfaz {k} e a condição fica na ficha: "
+                                                   f"op remove {cid} conditions[id={k}] (ou baixe o count) no mesmo turno "
+                                                   f"(rules/combat.json#conditions.{k}.end)")
+            share = rule.get("share") or {}
+            if gone <= 0 or not share:
+                continue
+            pool = share["pool"]  # a reserva que a regra declara
+            st = (after.get("stats") or {}).get(pool) or {}
+            back = min(int(x.get(share["field"]) or 0) * gone, max(0, int(st.get("max") or 0) - int(st.get("current") or 0)))
+            if back > 0 and not any(o.get("file") == rel and o.get("path") == f"stats.{pool}.current"  # a volta já gravada
+                                    and (o.get("op") == "set" or int(o.get("value") or 0) > 0) for o in ops):
+                ops.append({"by": "rules", "op": "inc", "file": rel, "path": f"stats.{pool}.current", "value": back,
+                            "reason": f"rules/combat.json#conditions.{k}.share: a sobra de {gone} volta ao desfazer"})
+                rep.warn("SHARE_RETURNED", f"💧 {cid}: {k} desfeito ({gone}) devolve {back} a stats.{pool}.current, até o teto "
+                                           f"(rules/combat.json#conditions.{k}.share)")
+
+
 def _check_asleep(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     """Quem dorme não age, não vê nem decide: o turno que o põe em ação o acorda (rules/combat.json#conditions.dormindo).
     Achado dante_silbern T000089: Gerard e Pernida dormiam desde o T000045 e agiram em 6 turnos; a klein nunca usou a condição."""

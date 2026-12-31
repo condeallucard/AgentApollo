@@ -546,6 +546,18 @@
         "data": "2026-12-31",
         "palavras": "Sim, como aviso (Recommended)"
       }
+    },
+    {
+      "arquivo": "universes/naruto/rules/combat.json",
+      "sha256": "01a99cb2c6d09661829e97e3914578da42eaa14af5e31b20a580d3dc7bf43e70",
+      "levantamento": [
+        "e5ba2d9:dev/levantamento_clone_chakra.md",
+        "7af7f98:dev/levantamento_clone_chakra.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Sim, os três (Recommended)"
+      }
     }
   ]
 }
