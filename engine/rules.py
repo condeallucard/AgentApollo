@@ -454,10 +454,12 @@ def skill(u: Universe, name: str) -> tuple[str, dict]:
     raise EngineError("BAD_SKILL", f"perícia desconhecida: {name} (rules/checks.json#skills: {', '.join(table)})")
 
 
-def staged_abilities(rel: str, ch: dict | None, staged: list | None) -> dict | None:
+def staged_sheet(rel: str, ch: dict | None, staged: list | None) -> dict | None:
     """A ficha com o que o turno aberto grava em abilities.* (o que o personagem sabe fazer: afinidade, disciplinas, técnicas,
-    arte): o comando do mesmo turno já vê (shaka T000064: a afinidade posta no rascunho e o cast recusando). Os recursos (PV,
-    reserva) ficam de fora: o cast e o attack descontam o gasto do turno por conta própria. O op que não aplica fica para o apply."""
+    arte) e na máscara (rules/checks.json#mask.record: append, remove, o set do degrau): o comando do mesmo turno já vê (shaka
+    T000064, a afinidade; T000065-67, a máscara de C para B). Os recursos (PV, reserva) e as outras condições ficam de fora: o
+    gasto do turno o cast e o attack descontam por conta própria, e a condição que o resultado causa não pesa no dado que a
+    causou. O op que não aplica fica para o apply."""
     from .ops import apply_op
 
     if ch is None or not staged:
@@ -466,8 +468,11 @@ def staged_abilities(rel: str, ch: dict | None, staged: list | None) -> dict | N
     for op in staged:
         if not isinstance(op, dict) or op.get("file") != rel:
             continue
-        path = str(op.get("path") or "")
-        if path != "abilities" and not path.startswith("abilities."):
+        path, value = str(op.get("path") or ""), op.get("value")
+        mask = path.startswith(f"conditions[id={MASK_ID}]") or path == "conditions" and (
+            op.get("op") == "append" and isinstance(value, dict) and value.get("id") == MASK_ID
+            or op.get("op") == "remove" and (op.get("match") or {}).get("id") == MASK_ID)
+        if path != "abilities" and not path.startswith("abilities.") and not mask:
             continue
         try:
             out = apply_op(out, op)[0]

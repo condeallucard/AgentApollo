@@ -702,6 +702,30 @@
         "data": "2026-12-31",
         "palavras": "Sim, os três (Recomendado)"
       }
+    },
+    {
+      "arquivo": "engine/rules.py",
+      "sha256": "feadc792ba65937bc6e0b3c32029085aca25505ec9fef9562a8c5cf043ae46e5",
+      "levantamento": [
+        "b47eafa:dev/levantamento_mascara_e_selado.md",
+        "cc3c1ca:dev/levantamento_mascara_e_selado.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Sim, os dois (Recomendado)"
+      }
+    },
+    {
+      "arquivo": "engine/checks.py",
+      "sha256": "4494374f1fee1a57ee85aa06a71320764d23f0d0c49b8c1ee1ff6ec619d24452",
+      "levantamento": [
+        "b47eafa:dev/levantamento_mascara_e_selado.md",
+        "cc3c1ca:dev/levantamento_mascara_e_selado.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Sim, os dois (Recomendado)"
+      }
     }
   ]
 }

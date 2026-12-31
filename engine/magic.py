@@ -188,10 +188,10 @@ def heritage_cost_multiplier(c: Campaign, ch: dict) -> tuple[float, str | None]:
     return best, source
 
 
-def with_staged_abilities(c: Campaign, caster: str, ch: dict | None, staged: list | None) -> dict | None:
+def with_staged_sheet(c: Campaign, caster: str, ch: dict | None, staged: list | None) -> dict | None:
     """A ficha com o abilities.* que o turno aberto grava (o Job Change dá a classe e o Jogador diz o feitiço no mesmo turno,
-    ensaio da leva 281; a afinidade posta no rascunho, shaka T000064): rules.py#staged_abilities."""
-    return R.staged_abilities(c.character_path(caster), ch, staged)
+    ensaio da leva 281; a afinidade e a máscara postas no rascunho, shaka T000064-67): rules.py#staged_sheet."""
+    return R.staged_sheet(c.character_path(caster), ch, staged)
 
 
 def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, overcharge: int = 1,
@@ -205,7 +205,7 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     lança (cast_on_turn), para o antes e o depois de cada um saírem em cadeia (DON-20261118-03)."""
     u = c.universe
     mr = u.rules("magic")
-    ch = with_staged_abilities(c, caster, c.character(caster), staged)
+    ch = with_staged_sheet(c, caster, c.character(caster), staged)
     if ch is None:
         raise EngineError("REF", f"conjurador inexistente: {caster}")
     if ch.get("stub"):
@@ -216,13 +216,11 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     if chant is not None and chant not in CHANTS:
         raise EngineError("BAD_CHANT", f"canto válido: {', '.join(CHANTS)} (SM §17)")
     u.rank_index(spell_rank)
-    from .checks import masked_in, unmasked_in
-
-    mask = R.mask_of(ch) or masked_in(c, caster, None, staged or [])  # a posta no mesmo turno já vale
+    mask = R.mask_of(ch)  # a ficha já tem a máscara do rascunho (rules.py#staged_sheet): a posta, a trocada e a tirada
     if mask:  # o jutsu acima do degrau é a ação de tirar a máscara (rules/checks.json#mask)
 
         step = ((u.rules("checks").get("mask") or {}).get("ladder") or {}).get(str(mask.get("rank"))) or {}
-        if step and u.rank_index(spell_rank) > u.rank_index(step["domain"]) and not unmasked_in(c, caster, None, staged or []):
+        if step and u.rank_index(spell_rank) > u.rank_index(step["domain"]) :
             raise EngineError("MASK_ABOVE", f"{caster} está de máscara {mask['rank']} (domínio até {step['domain']}): o jutsu {spell_rank} "
                                             f"passa dela, e fazê-lo é tirá-la. No mesmo turno: op remove entities/characters/{caster}.json "
                                             f"conditions[id=mascara] --reason \"<o que ele mostrou>\", e quem vê aprende "

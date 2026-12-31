@@ -741,6 +741,21 @@ class SealedBeingTest(SandboxCase):
         self.assert_refused("SEALED_ACTS", events=self.event())
         self.assert_refused("SEALED_ACTS", events=[{**seen[0], "actors": ["npc_outro"]}])
 
+    def test_the_sealed_name_does_not_ride_the_summary(self):
+        """Leva 382 (achado do DEV shaka_tenshinkage T000068; o autor, 2026-12-31: 'Sim, os dois'): 'o Shaka deixou a raiva da
+        Kurama vazar' virou saber do Sasuke, que não sabe da Kurama. Quem não sabe do selado aprende só o public_summary; quem
+        já sabe (o portador, um saber com ele) ou fica sabendo no turno (know) aprende o summary."""
+        ev = {"type": "social", "summary": "Ana deixa a fúria do Dragão vazar diante de Bruno", "actors": [PC],
+              "witnesses": ["npc_bruno"], "location": "loc_vila", "importance": 3}
+        codes = self.assert_refused("SEALED_NAME_LEAK", events=[ev])
+        self.assertEqual(codes.count("SEALED_NAME_LEAK"), 1)
+        self.play(events=[dict(ev, public_summary="um fio de chakra vermelho na pele de Ana, por um instante")])
+        self.play(events=[dict(ev, witnesses=[])])  # só o portador: ele sabe
+        told = {"holder": "npc_bruno", "item": {"belief": "Ana carrega um dragão selado", "about": [self.DRAGON, PC],
+                                                "source": "told", "via": PC, "confidence": "high"}}
+        self.play(events=[ev], knowledge_changes=[told])
+        self.play(events=[ev])  # e no turno seguinte ele já sabe
+
     def test_voice_only_the_host_hears_does_not_ride_the_summary(self):
         """Achado don_asura T000197–T000296 (decisão do autor 22/11, pelo cânone de Tensura): o Raphael (profile.visible_to:
         só o Don) falava no summary e o Erik, o Konrad, a Berta e as cinco do quarto aprendiam a fala como 'witnessed'. Quem

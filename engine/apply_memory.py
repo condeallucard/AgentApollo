@@ -11,7 +11,7 @@ from . import calendar as cal_mod
 from .campaign import Campaign
 from .errors import Report
 from .domain import group_title, names_in_text, pc_names, pc_true_names
-from .knowledge import SOURCES, group_ok, holder_kind, holder_path, holder_valid
+from .knowledge import SOURCES, group_ok, holder_kind, holder_path, holder_valid, own_items
 from .validate import EVENT_TYPES, MEMORY_KINDS, turn_seal
 from .world import deliver_rumor, rumor_reach
 from .apply_base import DEFAULT_SCENE, LEAK_OVERLAP, WORD4, _words, turn_rel
@@ -121,6 +121,30 @@ def _voice_overheard(c: Campaign, summary: str, present: list[str]) -> list[tupl
     return hits
 
 
+def _sealed_named(c: Campaign, summary: str, present: list[str], turn: dict) -> list[tuple[str, list[str]]]:
+    """Quem aprenderia pelo summary o nome de um selado de que não sabe (shaka T000068: a Kurama no Shaka e o Sasuke). Sabe
+    quem o carrega, o próprio selado e quem tem saber com ele no about ou o nome no texto (vigente ou deste turno)."""
+    hits = []
+    for sid, ch in c.characters().items():
+        held = [x for x in ch.get("conditions") or [] if isinstance(x, dict) and x.get("id") == "selado"]
+        p = ch.get("profile") or {}
+        names = [n for n in [p.get("name"), *(p.get("aliases") or [])] if n]
+        if not held or not any(re.search(rf"\b{re.escape(n)}\b", summary, re.I) for n in names):
+            continue
+        hosts = {sid, held[0].get("inside"), held[0].get("shares_senses_with")}
+        staged: dict[str, list] = {}
+        for k in turn.get("knowledge_changes") or []:
+            if isinstance(k.get("item"), dict):
+                staged.setdefault(k.get("holder"), []).append(k["item"])
+
+        def knows(w: str) -> bool:
+            return any(sid in (i.get("about") or []) or any(re.search(rf"\b{re.escape(n)}\b", str(i.get("belief") or ""), re.I)
+                                                            for n in names) for i in [*own_items(c, w), *staged.get(w, [])])
+        if out := [w for w in present if w not in hosts and not knows(w)]:
+            hits.append((sid, out))
+    return hits
+
+
 def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end_abs: int, clock: dict) -> list[str]:
     ids = []
     rel = f"events/{turn['session']}.json"
@@ -202,6 +226,10 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
                                              f"ouve, e vira saber de {', '.join(out)}: grave 'public_summary' só com o que se "
                                              f"viu e ouviu (no montador: event … --public \"…\"); quem soube por outro caminho "
                                              f"vai num know (rules/origins.json#patron.gift.voice.heard)")
+            for sid, out in [] if ev.get("public_summary") else _sealed_named(c, ev["summary"], present, turn):
+                rep.error("SEALED_NAME_LEAK", f"evento {i}: o summary cita {sid}, selado, e vira saber de {', '.join(out)}, que não "
+                                              f"sabem dele: grave 'public_summary' só com o que se viu e ouviu (no montador: event … "
+                                              f"--public \"…\"); quem soube por outro caminho vai num know (rules/combat.json#conditions.selado)")
             for who in present:
                 turn.setdefault("_auto_knowledge", []).append({
                     "holder": who,

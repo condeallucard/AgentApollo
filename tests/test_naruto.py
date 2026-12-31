@@ -1652,6 +1652,28 @@ class NarutoMaskTest(NarutoSheetCase):
             magic.plan_cast(Campaign.open("sonda"), "pc_shin", "katon", "S", staged=on)
         self.assertEqual(ctx.exception.code, "MASK_ABOVE")
 
+    def test_the_step_changed_in_the_turn_counts_in_the_same_turn(self):
+        """Leva 382 (achado do DEV shaka_tenshinkage T000065-67; o autor, 2026-12-31: 'Sim, os dois'): a máscara subiu de C para
+        B no rascunho e o attack rolou na C, pelo set do degrau e pelo remove+append; só aplicando num turno à parte."""
+        from engine import magic
+        from engine.combat import run_attack
+        rel = "entities/characters/pc_shin.json"
+        ways = {"set": [{"op": "set", "file": rel, "path": "conditions[id=mascara].rank", "value": "B", "reason": "o golpe"}],
+                "remove+append": [{"op": "remove", "file": rel, "path": "conditions[id=mascara]", "reason": "o golpe"},
+                                  {"op": "append", "file": rel, "path": "conditions", "value": {"id": "mascara", "rank": "B"},
+                                   "reason": "o golpe"}]}
+        for way, ops in ways.items():
+            with self.subTest(way):
+                tid = self.propose(self.c, state_changes=ops)
+                c = Campaign.open("sonda")
+                res = checks.run_check(c, "pc_shin", None, "vs:npc_kakashi", skill="furtividade", rng=lambda s: 10, turn=tid)
+                self.assertEqual(res["roll"]["modifier"], 14)  # AGI 30 sob a máscara B: até 14 (C daria 10)
+                self.assertIn("máscara B", res["provenance"])
+                hit = run_attack(c, "npc_kakashi", "pc_shin", weapon="desarmado", rng=lambda s: 10, turn=tid)["rolls"][0]
+                self.assertEqual(hit["dc"], 10 + 14 + 4)  # a CA sob a B: 10 + AGI 14 + B +4
+                magic.plan_cast(c, "pc_shin", "katon", "B", staged=ops)  # o jutsu B cabe na B
+                (c.root / "turns" / f"{tid}.json").unlink()
+
     def test_training_is_the_true_sheet_under_the_mask(self):
         """Leva 380 (achado do DEV shaka_tenshinkage T000060; o autor, 2026-12-31: 'Ficha verdadeira'): o train rolava com a
         máscara (+12) e o validador do relógio conferia pela ficha (+43), e o turno caía em TRAINING_CLOCK. O treino é da ficha

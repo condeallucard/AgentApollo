@@ -201,25 +201,6 @@ def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_r
     return {"line": line, "scale": scale, "actor_rank": rank, "target_rank": trank, "boss": boss and scale == "auto_success"}
 
 
-def unmasked_in(c: Campaign, cid: str, turn: str | None, staged: list | None = None) -> bool:
-    """O turno proposto tira a máscara (op remove conditions[id=mascara] na ficha): ele já rola sem ela (rules/checks.json#mask)."""
-    from .apply import turn_rel
-
-    ops = staged if staged is not None else (c.load(turn_rel(c, turn), {}).get("state_changes") or [] if turn else [])
-    return any(isinstance(o, dict) and o.get("op") == "remove" and o.get("file") == f"entities/characters/{cid}.json"
-               and R.MASK_ID in str(o.get("path") or "") for o in ops)
-
-
-def masked_in(c: Campaign, cid: str, turn: str | None, staged: list | None = None) -> dict | None:
-    """A máscara posta pelo turno proposto (op append conditions {id: mascara}): o teste do mesmo turno já rola com ela."""
-    from .apply import turn_rel
-
-    ops = staged if staged is not None else (c.load(turn_rel(c, turn), {}).get("state_changes") or [] if turn else [])
-    return next((o["value"] for o in ops if isinstance(o, dict) and o.get("op") == "append"
-                 and o.get("file") == f"entities/characters/{cid}.json" and str(o.get("path") or "").startswith("conditions")
-                 and isinstance(o.get("value"), dict) and o["value"].get("id") == R.MASK_ID), None)
-
-
 # o teto que o jogador declara dito no teste (TM-20, "no nível de genin"): sem a condição gravada, o teste rolaria com a ficha
 DECLARED_CEILING = re.compile(r"\b(?:teto|n[íi]vel)\s+d[eo]\s+(?:um\s+)?(?:genin|ch[ūu]nin|j[ōo]nin|civil|degrau)|"
                               r"\bcomo\s+(?:um\s+)?genin\b|\bcontid[oa]\b|\bse\s+segurando\b", re.IGNORECASE)
@@ -240,15 +221,12 @@ def _who(c: Campaign, cid: str, turn: str | None = None, probe: bool = False) ->
     if ch is not None and ch.get("stub"):
         raise EngineError("STUB_SHEET", f"{cid} é esboço (nome citado, nunca visto em cena): complete aparência e atributos "
                                         f"antes de usá-lo em teste, ataque ou feitiço (docs/state_format.md)")
-    if ch is not None and turn:  # o abilities.* do rascunho já vale no comando do mesmo turno (shaka T000064)
+    if ch is not None and turn:  # o abilities.* e a máscara do rascunho já valem no comando do mesmo turno (shaka T000064, T000065)
         from .apply import turn_rel
 
-        ch = R.staged_abilities(c.character_path(cid), ch, c.load(turn_rel(c, turn), {}).get("state_changes"))
-    if ch is not None and R.mask_of(ch) and not probe and not unmasked_in(c, cid, turn):
+        ch = R.staged_sheet(c.character_path(cid), ch, c.load(turn_rel(c, turn), {}).get("state_changes"))
+    if ch is not None and R.mask_of(ch) and not probe:
         return R.masked_sheet(c.universe, ch)
-    added = masked_in(c, cid, turn) if ch is not None and not probe else None
-    if added:
-        return R.masked_sheet(c.universe, {**ch, "conditions": [*(ch.get("conditions") or []), added]})
     if ch is not None or not turn:
         return ch
     from .apply import turn_rel

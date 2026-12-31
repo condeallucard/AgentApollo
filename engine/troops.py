@@ -169,9 +169,9 @@ def call(c: Campaign, owner_id: str, troop_id: str, n: int, *, turn: str, trait:
     patente = patente or (tr or {}).get("troop", {}).get("patente")
     convert = None
     from .apply import turn_rel as _tr
-    from .magic import with_staged_abilities
+    from .magic import with_staged_sheet
     staged = c.load(_tr(c, turn), {}).get("state_changes") or [] if turn else []
-    if kind == "semente" and _has_shadow_class(u, with_staged_abilities(c, owner_id, owner, staged)):  # o Job Change das sombras: a legião vira o exército (shadows.seed_to_army)
+    if kind == "semente" and _has_shadow_class(u, with_staged_sheet(c, owner_id, owner, staged)):  # o Job Change das sombras: a legião vira o exército (shadows.seed_to_army)
         trait = trait or (tr or {}).get("troop", {}).get("trait")
         s_rank, s_limit, _, s_value, _ = strength(c, owner, "semente", None)
         kind, patente = "sombra", patente_for(u, owner, s_value)
@@ -673,7 +673,7 @@ def extract(c: Campaign, owner_id: str, specs: list[str], *, turn: str, rng=None
     """Extrai sombras de mortos num registro só: 3 tentativas por morto (um d20 cada; a escala vale), o prazo desde a morte, a
     patente inicial; a massa vai à tropa de sombra da espécie e da patente (troop.reserve) e o nomeado ganha ficha."""
     from .apply import turn_rel
-    from .magic import with_staged_abilities
+    from .magic import with_staged_sheet
 
     u, names = c.universe, names or {}
     rule(c)
@@ -682,7 +682,7 @@ def extract(c: Campaign, owner_id: str, specs: list[str], *, turn: str, rng=None
     ext = _shadows(u).get("extraction") or {}
     if not ext:
         raise EngineError("EXTRACT_OFF", f"o universo {u.id} não tem extração (rules/system.json#shadows.extraction)")
-    owner = with_staged_abilities(c, owner_id, _who(c, owner_id, turn), _turn_ops(c, turn))
+    owner = with_staged_sheet(c, owner_id, _who(c, owner_id, turn), _turn_ops(c, turn))
     if owner is None:
         raise EngineError("REF", f"dono inexistente: {owner_id}")
     if not _has_shadow_class(u, owner):
