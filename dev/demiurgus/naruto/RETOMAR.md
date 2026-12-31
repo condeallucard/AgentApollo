@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 380 (2026-12-31) nos dois repositórios: o engine train e o aprendizado de jutsu rolam pela ficha verdadeira de quem está de máscara, como o validador do relógio (o autor: 'Ficha verdadeira'; shaka T000060); o tutor abaixo do rank verdadeiro recusa (TUTOR_RANK: o Kakashi A não ensina o Shaka SS); os avisos de treino dizem a unidade do universo (Naruto: 6 h = 1 dia). Os achados T000047, T000054, T000055 e T000060 estão só no branch da mesa (claude/confident-clarke-u4jtt0): ao juntar a mesa na main, as linhas saem de dev/achados.md (fechados em achados_feitos, levas 377 a 380). Achados de 2026-12 abertos: nenhum. Segue a P-13 (a grade de ações: esconder, procurar, furtar) do Naruto.
-- **Escrito em:** 2026-12-31 20:45 UTC
+- **Próximo passo:** Leva 381 (2026-12-31) nos dois repositórios: o cast, o check, o attack e a tropa leem o abilities.* do rascunho no mesmo turno (rules.py#staged_abilities; shaka T000064), e o AFFINITY_UNSET avisa a ficha com jutsu de natureza e sem afinidade (na shaka: Danzō, Hiruzen, Kakashi, Kurama). Abertos no branch da mesa: T000065-67 (a troca de degrau da máscara no rascunho) e T000068 (o resumo do evento cita a Kurama selada e vira saber do Sasuke). Os achados T000047 a T000064 estão fechados em achados_feitos (levas 377 a 381): ao juntar a mesa na main, as linhas saem de dev/achados.md. Segue a P-13 (a grade de ações: esconder, procurar, furtar) do Naruto.
+- **Escrito em:** 2026-12-31 21:22 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
