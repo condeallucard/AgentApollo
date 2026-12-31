@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 381 (2026-12-31) nos dois repositórios: o cast, o check, o attack e a tropa leem o abilities.* do rascunho no mesmo turno (rules.py#staged_abilities; shaka T000064), e o AFFINITY_UNSET avisa a ficha com jutsu de natureza e sem afinidade (na shaka: Danzō, Hiruzen, Kakashi, Kurama). Abertos no branch da mesa: T000065-67 (a troca de degrau da máscara no rascunho) e T000068 (o resumo do evento cita a Kurama selada e vira saber do Sasuke). Os achados T000047 a T000064 estão fechados em achados_feitos (levas 377 a 381): ao juntar a mesa na main, as linhas saem de dev/achados.md. Segue a P-13 (a grade de ações: esconder, procurar, furtar) do Naruto.
-- **Escrito em:** 2026-12-31 21:22 UTC
+- **Próximo passo:** Leva 382 (2026-12-31) nos dois repositórios: a troca de degrau da máscara no rascunho vale no check, attack e cast do mesmo turno (rules.py#staged_sheet; shaka T000065-67) e o SEALED_NAME_LEAK recusa o resumo que cita um selado para quem não sabe dele (shaka T000068). Pendente na mesa: o K0112 da Hinata (cita a Kurama; /retcon se o jogador quiser) e o AFFINITY_UNSET (Danzō, Hiruzen, Kakashi, Kurama). Os achados T000047 a T000068 estão fechados em achados_feitos (levas 377 a 382): ao juntar a mesa na main, as linhas saem de dev/achados.md. Segue a P-13 (a grade de ações: esconder, procurar, furtar) do Naruto.
+- **Escrito em:** 2026-12-31 22:23 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
