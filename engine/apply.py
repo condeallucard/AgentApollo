@@ -1035,13 +1035,18 @@ def _shadows_follow(c: Campaign, turn: dict, pc: str | None, before: str | None,
                                        f"grava o posto; sem ele, volta à sombra do dono quando o lugar fechar")
 
 
+def writes_training(path) -> bool:
+    """O op grava treino: um caminho em training.<arte> ou o campo training inteiro (o set da primeira hora; shaka T000055)."""
+    return str(path or "") == "training" or str(path or "").startswith("training.")
+
+
 def _check_scene_training(c: Campaign, turn: dict, rep: Report) -> None:
     """Treino jogado em cena sem as horas gravadas (rules/progression.json#training_clock.scene_unrecorded)."""
     rule = c.universe.rules("progression")["training_clock"].get("scene_unrecorded") or {}
     summary = str((turn.get("intent") or {}).get("summary") or "")
     if not rule or not (re.search(rule["verb"], summary, re.I) and re.search(rule["span"], summary, re.I)):
         return
-    if any(str(o.get("path") or "").startswith("training.") for o in turn.get("state_changes") or []) or any(
+    if any(writes_training(o.get("path")) for o in turn.get("state_changes") or []) or any(
             isinstance(r.get("training"), dict) for r in turn.get("rolls") or []):
         return
     rep.warn("TRAINING_SCENE_UNRECORDED", "o resumo diz treino com duração e nenhuma hora foi gravada: op inc <aluno> "
@@ -1086,7 +1091,7 @@ def _routine_training(c: Campaign, turn: dict, rep: Report) -> None:
 
     end = int(cal_mod.advance(c.universe.calendar(), clock, world_minutes(c, minutes))["absolute_day"]) if minutes else start
     explicit = {(o.get("file"), o.get("path")) for o in ops}
-    if end == start and not any(str(path).startswith("training.") for _, path in explicit):
+    if end == start and not any(writes_training(path) for _, path in explicit):
         return
     added: dict[str, list[str]] = {}
     daily = bool(c.universe.rules("progression")["training_clock"].get("daily"))

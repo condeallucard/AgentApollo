@@ -127,5 +127,16 @@
     "NAC": "o topo do S, força de exército: uma cidade em risco, uma nação que muda de lado; narrar pela escala. Cinco deles mal sobreviveram ao Kamish",
     "rule": "narrar no rank real (#rank_by_attribute), nunca abaixo"
   },
-  "elite_from": "A"
+  "elite_from": "A",
+  "art_names": {
+    "source": "rules/swordsmanship.json#source (as classes de corpo do caçador da obra: lutador, tanque, assassino, atirador, em abilities.sword); decisão do autor de 2026-12-31 (leva 379: 'classe de combate muda de acordo com a classe do caçador')",
+    "rule": "só o nome que o jogador lê: a chave interna continua espada (abilities.sword, --rank-of espada); o nome entra também como sinônimo na entrada (--rank-of assassino)",
+    "espada": "classe de combate",
+    "by_school": {
+      "lutador": "lutador",
+      "tanque": "tanque",
+      "assassino": "assassino",
+      "atirador": "atirador"
+    }
+  }
 }

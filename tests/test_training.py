@@ -218,6 +218,17 @@ class TrainingRoutineTest(SandboxCase):
         self.assertNotIn("TRAINING_SCENE_UNRECORDED", codes(self.play(intent=intent, state_changes=[
             op("rules", "inc", PCF, "training.agua.hours", 1, reason="treino:agua")])))
         self.assertNotIn("TRAINING_SCENE_UNRECORDED", codes(self.play(intent={"summary": "Ana marca o treino com o Bruno"})))
+        self.assertNotIn("TRAINING_SCENE_UNRECORDED", codes(self.play(intent=intent, state_changes=[  # shaka T000055: o set da 1ª hora
+            op("rules", "set", PCF, "training", {**self.c.character(PC)["training"], "espada": {"hours": 5}}, reason="treino:espada")])))
+
+    def test_the_first_hours_of_an_art_say_the_set(self):
+        """shaka T000055: o inc em training.<arte>.hours sem a arte recusava sem dizer que o set cria o caminho."""
+        with self.assertRaises(ValidationFailed) as ctx:
+            self.play(state_changes=[op("rules", "inc", PCF, "training.espada.hours", 5, reason="treino:espada")])
+        err = next(e for e in ctx.exception.report.errors if e["code"] == "PATH_NOT_FOUND")
+        self.assertIn("op set no mesmo caminho", err["message"])
+        self.play(state_changes=[op("rules", "set", PCF, "training.espada.hours", 5, reason="treino:espada")])
+        self.assertEqual(self.c.character(PC)["training"]["espada"]["hours"], 5)
 
     def test_routine_above_the_offscreen_cap_is_refused(self):
         self.assert_refused("TRAINING_ROUTINE", state_changes=[op("rules", "set", PCF, "training.agua.routine", 5)])

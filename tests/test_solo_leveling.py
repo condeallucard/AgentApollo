@@ -212,6 +212,22 @@ class SlTableTest(SandboxCase):
         res = run_check(self.c, "pc_jin", None, "passive:pc_jin:INT", skill="vontade", purpose="controle", rng=lambda n: 10)
         self.assertIn("PER 12", res["provenance"])
 
+    def test_the_combat_class_is_named_by_the_hunter_class(self):
+        """Leva 379 (o autor, 2026-12-31: 'classe de combate muda de acordo com a classe do caçador'): a arte do corpo do SL
+        (abilities.sword) se lê pela classe da ficha (rules/ranks.json#art_names), e a classe entra como sinônimo."""
+        from engine.checks import run_check
+        sheet = self.c.character("pc_jin")
+        sheet["abilities"]["sword"] = {"school": "assassino", "rank": "C"}
+        (self.c.root / "entities" / "characters" / "pc_jin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        res = run_check(Campaign.open("sonda"), "pc_jin", None, "mundo:C", skill="acrobacia", rank_of="espada", rng=lambda n: 10)
+        self.assertIn("rank assassino=", res["provenance"])
+        same = run_check(Campaign.open("sonda"), "pc_jin", None, "mundo:C", skill="acrobacia", rank_of="assassino", rng=lambda n: 10)
+        self.assertEqual(same["roll"]["modifier"], res["roll"]["modifier"])
+        sheet["abilities"]["sword"]["school"] = None
+        (self.c.root / "entities" / "characters" / "pc_jin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        bare = run_check(Campaign.open("sonda"), "pc_jin", None, "mundo:C", skill="acrobacia", rank_of="espada", rng=lambda n: 10)
+        self.assertIn("rank classe de combate=", bare["provenance"])
+
     def test_the_sheet_validates_with_level_and_gold(self):
         codes = validate_campaign(self.c).codes()
         for code in ("MONEY_KEY", "LEVEL_UNDECLARED", "LEVEL_POINTS", "ATTRIBUTE_CEILING"):
@@ -1421,7 +1437,7 @@ class SlTableTest(SandboxCase):
         self.assertEqual(ctx.exception.code, "MINION_NO_DEFENSE")
         out = combat.run_attack(c, "pc_jin", "npc_goblin", weapon="adaga", rng=lambda n: 15)
         self.assertEqual(out["taken"], 40)  # cai com o golpe que pousa
-        self.assertIn("espada=D → +2", out["line"])  # o acerto do rank real
+        self.assertIn("assassino=D → +2", out["line"])  # o acerto do rank real
         self.assertNotIn("capanga", combat.run_attack(c, "pc_jin", "npc_rei", weapon="adaga", rng=lambda n: 15)["line"])
         self.assertNotIn("capanga", combat.run_attack(c, "pc_jin", "npc_orc", weapon="adaga", rng=lambda n: 15)["line"])
         ally = {**json.loads(path.read_text(encoding="utf-8")), "id": "npc_aliada", "kind": "npc"}

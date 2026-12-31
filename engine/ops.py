@@ -13,6 +13,9 @@ from typing import Any
 from .errors import EngineError
 
 OPS = ("set", "inc", "merge", "append", "remove", "create")
+# o inc não cria caminho (o erro de digitação não vira campo); a primeira vez é o set no caminho inteiro (shaka T000055)
+INC_FIRST = ("; a primeira vez é op set no mesmo caminho (o set cria o que falta, ex.: op set <id> training.<arte>.hours <h>), "
+             "nunca o set no campo pai, que troca o que já estava nele")
 _SEG = re.compile(r"^([A-Za-z0-9_\-]+)?((?:\[[^\]]+\])*)$")
 _SEL = re.compile(r"\[([^\]]+)\]")
 
@@ -84,7 +87,12 @@ def apply_op(doc: Any, op: dict) -> Any:
         raise EngineError("BAD_OP", f"operação inválida aqui: {kind}")
     path = op.get("path")
     new = copy.deepcopy(doc)
-    parent, (lkind, larg) = _parent_and_last(new, path, create=(kind == "set"))
+    try:
+        parent, (lkind, larg) = _parent_and_last(new, path, create=(kind == "set"))
+    except EngineError as exc:
+        if kind == "inc" and exc.code == "PATH_NOT_FOUND":
+            raise EngineError(exc.code, exc.message + INC_FIRST) from None
+        raise
     if lkind == "match":
         target = _step(parent, (lkind, larg), False, path)
         before = copy.deepcopy(target)
@@ -128,7 +136,7 @@ def apply_op(doc: Any, op: dict) -> Any:
             raise EngineError("BAD_OP", "inc exige número")
         if cur is None:
             if not container_is_list and key not in parent:
-                raise EngineError("PATH_NOT_FOUND", f"{path}: campo inexistente para inc")
+                raise EngineError("PATH_NOT_FOUND", f"{path}: campo inexistente para inc{INC_FIRST}")
             cur = 0
         if not isinstance(cur, (int, float)) or isinstance(cur, bool):
             raise EngineError("BAD_OP", f"{path}: inc em campo não numérico")

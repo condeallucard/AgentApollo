@@ -642,6 +642,18 @@
         "data": "2026-12-31",
         "palavras": "Sim, os três (Recomendado)"
       }
+    },
+    {
+      "arquivo": "universes/solo_leveling/rules/ranks.json",
+      "sha256": "3f88298f72fa794e5d9d5eca70964507affddbd794b528934357e2829c0cbaa8",
+      "levantamento": [
+        "0ab1b30:dev/levantamento_treino_e_classe_sl.md",
+        "7409400:dev/levantamento_treino_e_classe_sl.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Sobre o SL é porque classe de combate muda de acordo com a classe do caçador"
+      }
     }
   ]
 }
