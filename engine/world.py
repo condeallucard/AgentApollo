@@ -905,8 +905,11 @@ def initiative_moves(c: Campaign, npc: str, away: bool = False) -> list[tuple[st
     if not any(m == "dramatica" for m, _ in eligible) and (against or mine.get("attitude") in ("cold", "hostile")):
         # o PC não está em linked_npcs: o atrito com ele entra à parte, só com causa gravada (recado nº 35 do Designer)
         why = f"a stance ({against['line']}: {against.get('text')}, {against.get('turn')})" if against else f"a aresta {mine['attitude']}"
+        wants = f" ({mine['wants']})" if mine.get("wants") else ""
         eligible.append(("dramatica", f"situação dramática com o PC ({pc}) por {why}: confronto, súplica, rivalidade ou recusa "
-                                      f"aberta, pelo que ele quer (motivo: {pc})"))
+                                      f"aberta, pelo que ele quer do PC{wants}, no ritmo do fio dele; a vida íntima do PC (quem "
+                                      f"ele ama, a casa, o desejo) não é informação nem alavanca sem causa gravada "
+                                      f"(rules/social.json#private_life) (motivo: {pc})"))
     pend = [t for t in ((c.character(npc) or {}).get("profile") or {}).get("triggers") or [] if isinstance(t, dict) and t.get("estado") == "pendente"]
     if pend and ((c.character(npc) or {}).get("profile") or {}).get("sheet") == "inteira":  # a ficha viva (rules/social.json#npc_sheet)
         from .npc_sheet import trigger_text

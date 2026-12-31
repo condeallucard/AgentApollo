@@ -296,6 +296,30 @@ class KnowledgeTest(SandboxCase):
         self.assertIn("npc_rosa cita npc_bruno", msg[0])
         self.assertIn("op create relationships/npc_rosa", msg[0])
 
+    def test_hostile_offstage_citing_pc_private_life_without_cause_is_warned(self):
+        """Autor, 2026-12-31 (shaka T000041, o Danzō com o relatório da visita da Hinata): a vida íntima do PC não vira
+        informação, alavanca nem gancho do NPC hostil sem causa de antes do turno; o aviso PC_PRIVATE_LIFE_UNCAUSED troca o
+        NPC_TIE_UNRECORDED desse par (que mandava gravar o laço de alavanca). Laço, facção, fio ou evento anterior é causa."""
+        codes = lambda res: [w["code"] for w in res["warnings"]]  # noqa: E731
+        msgs = lambda res, k: [w["message"] for w in res["warnings"] if w["code"] == k]  # noqa: E731
+        self.play(state_changes=[
+            create("rules", "entities/characters/npc_vilao.json", character("npc_vilao", name="Vorn", location="loc_vila")),
+            create("rules", "entities/characters/npc_lia.json", character("npc_lia", name="Lia", location="loc_vila")),
+            create("rules", "relationships/npc_vilao.json", {"from": "npc_vilao", "edges": [
+                {"to": PC, "bond": 0, "attitude": "hostile", "romance": False, "wants": "o selo do PC"}]}),
+            op("rules", "append", f"relationships/{PC}.json", "edges",
+               {"to": "npc_lia", "bond": 3, "attitude": "friendly", "romance": True, "wants": ""})])
+        dec = {"npc": "npc_vilao", "decision": "recebe do espião que Lia dormiu na casa do PC", "uses_knowledge": [],
+               "perceived": [], "agent_state": {"intentions": ["saber o que Lia é para o PC"]}}
+        res = self.play(npc_decisions=[dec])
+        self.assertIn("npc_vilao é hostil ao PC e, fora de cena, cita npc_lia", msgs(res, "PC_PRIVATE_LIFE_UNCAUSED")[0])
+        self.assertFalse([m for m in msgs(res, "NPC_TIE_UNRECORDED") if "npc_lia" in m])  # não manda gravar a alavanca
+        dec2 = dict(dec, decision="manda reforçar a guarda do portão", agent_state={"intentions": ["pegar o selo"]})
+        self.assertNotIn("PC_PRIVATE_LIFE_UNCAUSED", codes(self.play(npc_decisions=[dec2])))  # pelo que ele quer do PC
+        self.play(state_changes=[op("rules", "append", "relationships/npc_vilao.json", "edges",
+                                    {"to": "npc_lia", "bond": 2, "attitude": "cold", "romance": False, "wants": "a dívida da família"})])
+        self.assertNotIn("PC_PRIVATE_LIFE_UNCAUSED", codes(self.play(npc_decisions=[dec])))  # o laço de antes é causa
+
     def test_turn_new_shows_who_lives_at_the_place(self):
         """Direção (d) da pesquisa, decisão do autor (2026-10-22): o turn new mostra quem vive ou trabalha no lugar da cena e
         não está nela, com o que quer; sem vontade gravada, 'sem vida própria'. O Jardim Âmbar tinha 7 fichas e 2 com vontade

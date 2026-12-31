@@ -729,6 +729,9 @@ Membro (`faction_ids`) na cena fora da lei dela: linha 🏛️ no `turn new`.
 Vale também entre NPCs (pai e filha, rivais, mestre e aprendiz), do ponto de vista de quem é o arquivo: o NPC que
 decide ou nasce citando outro na ficha ou no que quer sem a aresta ganha `NPC_TIE_UNRECORDED`; a aresta alimenta o
 contato e a situação dramática da iniciativa e a linha "entre eles" do bloco 🫂 (`rules/social.json#npc_in_scene`).
+O laço do NPC hostil ao PC com alguém da vida íntima do PC não se grava sem causa de antes do turno: fora de cena, a
+citação sem laço, facção, fio ou evento com os dois ganha `PC_PRIVATE_LIFE_UNCAUSED` no lugar do `NPC_TIE_UNRECORDED`
+(`rules/social.json#private_life`).
 
 `bond` 0–5 (`rules/social.json#bond_levels`); só sobe em turno de cena
 (nunca com `intent.type` começando por `time.`), ±1 por turno

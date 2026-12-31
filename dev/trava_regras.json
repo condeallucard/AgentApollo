@@ -534,6 +534,18 @@
         "data": "2026-12-30",
         "palavras": "Recusar sem a máscara (Recomendado) (o teto declarado no teste sem a condição mascara recusa: MASK_UNRECORDED)"
       }
+    },
+    {
+      "arquivo": "universes/_base/rules/social.json",
+      "sha256": "55c1139d002cb38b8294874c30f996ce63018a22916f025f4214596513082c76",
+      "levantamento": [
+        "a96c542:dev/levantamento_vida_privada.md",
+        "78c7017:dev/levantamento_vida_privada.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Sim, como aviso (Recommended)"
+      }
     }
   ]
 }

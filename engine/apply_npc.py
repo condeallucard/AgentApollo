@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import json
 import math
 import re
 
@@ -12,6 +13,7 @@ from .errors import Report
 from .knowledge import knowledge_ids, knowledge_of, who_knows
 from .memory import pc_terms, shown_memories
 from .oracle import pc_minor
+from .world import bond_with_pc, cited_in, name_owners
 from .world import forgotten_offstage, initiative_move, wants_pc, motive_refs, next_initiative_day, review_line, unrecorded_ties, wants_review
 from .apply_memory import _resolve_event
 from .apply_narrative import _patron_id
@@ -284,11 +286,59 @@ def check_npc_shape(c: Campaign, turn: dict, rep: Report) -> None:
                                        f"antes da conversa (policies/npc_conduct.md, 'Assunto próprio')")
 
 
+def _private_uncaused(c: Campaign, turn: dict, originals: dict) -> dict[str, list[str]]:
+    """Quem é da vida íntima do PC (romance, o quer da escada, vínculo ≥ cast_rotation.bond_at_least) e virou assunto da
+    decisão fora de cena de um NPC hostil ou frio ao PC sem causa de antes do turno: laço dele, a mesma facção, um fio com os
+    dois ou um evento com os dois (rules/social.json#private_life; autor, 2026-12-31, shaka T000041: o Danzō com o relatório
+    da visita da Hinata). Medido: 94 decisões de hostil em 7 mesas, 1 acerto e 0 falso (a família Redbat tem a facção)."""
+    pc = c.meta.get("player_character")
+    present = set((turn.get("scene") or {}).get("present") or []) | set(c.load("scene.json", {}).get("present") or [])
+    least = int((c.universe.rules("social").get("cast_rotation") or {}).get("bond_at_least", 2))
+    chars, owners, out = c.characters(), None, {}
+    rel = lambda n: (c.load(f"relationships/{n}.json", {}) or {}).get("edges", []) or []  # noqa: E731
+    mine = {d.get("to") for d in rel(pc) if d.get("romance")}
+    for d in turn.get("npc_decisions") or []:
+        npc = d.get("npc")
+        if not npc or npc in present or not any(e.get("to") == pc and e.get("attitude") in ("hostile", "cold") for e in rel(npc)):
+            continue
+        owners = owners or name_owners(c)
+        text = json.dumps([d.get("decision"), d.get("agent_state"),
+                           [s.get("value") for s in turn.get("state_changes") or [] if s.get("file") == f"relationships/{npc}.json"],
+                           [e.get("summary") for e in turn.get("events") or [] if npc in e.get("actors") or []]], ensure_ascii=False)
+        cited = {m for m in cited_in(owners, text, chars) - {npc, pc} if (chars.get(m) or {}).get("kind") == "npc"}
+        intimate = {m for m in cited if m in mine or wants_pc(chars[m]) or (bond_with_pc(c, m) or 0) >= least
+                    or any(e.get("to") == pc and e.get("romance") for e in rel(m))}
+        if not intimate:
+            continue
+        before = originals.get(f"relationships/{npc}.json", c.load(f"relationships/{npc}.json", {}))
+        cause = {e.get("to") for e in (before or {}).get("edges", []) or []}
+        for f in c.factions().values():
+            if npc in (f.get("members") or []):
+                cause |= set(f["members"])
+        for t in c.load("threads.json", {"threads": []}).get("threads", []) or []:
+            if npc in (t.get("related") or []):
+                cause |= set(t["related"])
+        for e in (e for r in c.listdir("events") for e in c.load(r).get("events", []) if e.get("turn") != turn.get("id")):
+            if npc in (e.get("actors") or []) + (e.get("witnesses") or []):
+                cause |= set((e.get("actors") or []) + (e.get("witnesses") or []))
+        if left := sorted(intimate - cause):
+            out[npc] = left
+    return out
+
+
 def _check_ties(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     """Laço citado sem relação gravada, de quem decide no turno ou nasce nele: aviso (decisão do autor, 2026-10-22)."""
+    private = _private_uncaused(c, turn, originals)
+    for npc, who in private.items():
+        rep.warn("PC_PRIVATE_LIFE_UNCAUSED", f"{npc} é hostil ao PC e, fora de cena, cita {', '.join(who)}, da vida íntima do PC, "
+                                             f"sem causa de antes do turno (laço, facção, fio ou evento com os dois): o vilão age "
+                                             f"pelo que quer do PC (a aresta wants, os objetivos), no ritmo do fio dele; a vida "
+                                             f"íntima do PC não é informação, alavanca nem gancho sem causa. Tire a citação ou "
+                                             f"grave antes a causa que já existe (rules/social.json#private_life)")
     born = [rel.rsplit("/", 1)[-1][:-5] for rel, doc in originals.items() if doc is None and rel.startswith("entities/characters/npc_")]
     for npc in dict.fromkeys([d.get("npc") for d in turn.get("npc_decisions") or []] + born):
         ties = unrecorded_ties(c, npc) if npc and c.character(npc) else []
+        ties = [t for t in ties if t not in private.get(npc, [])]  # o laço de alavanca sem causa não se grava
         if ties:
             edge = f'{{"to": "{ties[0]}", "bond": 0-5, "attitude": "…", "wants": "…"}}'
             how = (f"op append relationships/{npc} edges '{edge}'" if c.exists(f"relationships/{npc}.json")
