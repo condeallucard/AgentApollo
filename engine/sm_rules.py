@@ -42,6 +42,14 @@ def validate_sm(c: Campaign, rep: Report, chars: dict) -> None:
         if bad:
             rep.error("TRAINING_ROUTINE", f"{cid}: training.<arte>.routine de 0 a {cap} h/dia em {', '.join(bad)} "
                                           f"(rules/progression.json#training_clock.routine)", c.character_path(cid))
+    aff = c.universe.rules("magic").get("affinity") or {}
+    natures = set((aff.get("paper") or {}).values())
+    unset = [f"{cid} ({', '.join(sorted(set((ch.get('abilities') or {}).get('disciplines') or {}) & natures))})" for cid, ch in chars.items()
+             if natures and not ch.get("stub") and set((ch.get("abilities") or {}).get("disciplines") or {}) & natures
+             and not (ch.get("abilities") or {}).get("affinity")]
+    if unset:  # o cast de natureza recusa AFFINITY_MISSING no meio da cena (shaka T000064): grave antes da luta
+        rep.warn("AFFINITY_UNSET", f"ficha com jutsu de natureza e sem abilities.affinity (a natureza de nascença, pela obra ou "
+                                   f"pela criação): {'; '.join(unset)}; o cast de natureza recusa até lá (rules/magic.json#affinity)")
     # treino que já soma uma semana (rules/progression.json#training_clock.hours_rule); uma linha só: com a rotina, várias
     # artes vencem juntas (leva 47: 7 linhas por apply na simulação da dante)
     due = [f"{cid} {art} {left} h → engine train --actor {cid} --art {art} --weeks {weeks}"

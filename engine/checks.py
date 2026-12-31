@@ -240,6 +240,10 @@ def _who(c: Campaign, cid: str, turn: str | None = None, probe: bool = False) ->
     if ch is not None and ch.get("stub"):
         raise EngineError("STUB_SHEET", f"{cid} é esboço (nome citado, nunca visto em cena): complete aparência e atributos "
                                         f"antes de usá-lo em teste, ataque ou feitiço (docs/state_format.md)")
+    if ch is not None and turn:  # o abilities.* do rascunho já vale no comando do mesmo turno (shaka T000064)
+        from .apply import turn_rel
+
+        ch = R.staged_abilities(c.character_path(cid), ch, c.load(turn_rel(c, turn), {}).get("state_changes"))
     if ch is not None and R.mask_of(ch) and not probe and not unmasked_in(c, cid, turn):
         return R.masked_sheet(c.universe, ch)
     added = masked_in(c, cid, turn) if ch is not None and not probe else None

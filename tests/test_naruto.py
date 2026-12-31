@@ -1560,6 +1560,43 @@ class NarutoArtNameTest(NarutoSheetCase):
         self.assertEqual(res["record"]["paid_at"], 1)
 
 
+class NarutoStagedAbilitiesTest(NarutoSheetCase):
+    """Leva 381 (achado do DEV shaka_tenshinkage T000064; o autor, 2026-12-31: 'Sim, os três'): o que o turno aberto grava em
+    abilities.* (a afinidade, a arte) vale no cast, no check e no attack do mesmo turno; a ficha com jutsu de natureza e sem
+    afinidade avisa AFFINITY_UNSET antes da luta."""
+
+    write = NarutoWeakerWinsByPlanTest.write
+
+    def setUp(self):
+        super().setUp()
+        self.write("npc_kakashi", {**KAKASHI, "profile": {**KAKASHI["profile"], "name": "Jōnin de teste"}})
+        sheet = self.c.character("pc_shin")
+        sheet["abilities"]["affinity"] = []
+        self.write("pc_shin", sheet)
+
+    def test_the_affinity_set_in_the_turn_counts_in_the_cast(self):
+        from engine import magic
+        with self.assertRaises(Exception) as ctx:
+            magic.plan_cast(self.c, "pc_shin", "katon", "C", staged=[])
+        self.assertEqual(ctx.exception.code, "AFFINITY_MISSING")
+        born = [{"op": "set", "file": "entities/characters/pc_shin.json", "path": "abilities.affinity", "value": ["katon"],
+                 "reason": "a natureza de nascença"}]
+        magic.plan_cast(Campaign.open("sonda"), "pc_shin", "katon", "C", staged=born)  # posta no rascunho: o cast do turno já vê
+
+    def test_the_art_set_in_the_turn_counts_in_the_check(self):
+        up = [{"op": "set", "file": "entities/characters/pc_shin.json", "path": "abilities.sword.rank", "value": "A", "reason": "x"},
+              {"op": "inc", "file": "entities/characters/pc_shin.json", "path": "stats.hp.current", "value": -5, "reason": "x"}]
+        tid = self.propose(self.c, state_changes=up)
+        res = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "vs:npc_kakashi", skill="agarrar", rng=lambda s: 10, turn=tid)
+        self.assertIn("rank taijutsu=A", res["provenance"])  # a ficha gravada diz D (goken D)
+        self.assertEqual(Campaign.open("sonda").character("pc_shin")["stats"]["hp"]["current"], 111)  # o rascunho não grava
+
+    def test_a_nature_jutsu_without_affinity_warns_before_the_fight(self):
+        warns = [w["message"] for w in validate_campaign(self.c).warnings if w["code"] == "AFFINITY_UNSET"]
+        self.assertEqual(len(warns), 1)
+        self.assertIn("pc_shin (katon)", warns[0])
+
+
 class NarutoMaskTest(NarutoSheetCase):
     """Leva 367 (achado do DEV shaka_tenshinkage T000027/T000029: o jogador declarava 'como genin' e o teste somava a ficha de
     deus; o autor, 29/12): a máscara é condição do PC, e todo teste, golpe, disputa, passiva e CA usam o teto do degrau da escada

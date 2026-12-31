@@ -188,27 +188,10 @@ def heritage_cost_multiplier(c: Campaign, ch: dict) -> tuple[float, str | None]:
     return best, source
 
 
-def with_staged_disciplines(c: Campaign, caster: str, ch: dict | None, staged: list | None) -> dict | None:
-    """A ficha com a disciplina que o turno aberto grava (o Job Change dá a classe e o Jogador diz o feitiço no mesmo turno;
-    o cast lia só a ficha aplicada e recusava RANK_TOO_LOW — ensaio da leva 281, como o SL-13 no attack)."""
-    if ch is None or not staged:
-        return ch
-    rel = c.character_path(caster)
-    discs = dict((ch.get("abilities") or {}).get("disciplines") or {})
-    changed = False
-    for op in staged:
-        if not isinstance(op, dict) or op.get("file") != rel or op.get("op") not in ("set", "merge"):
-            continue
-        path = str(op.get("path") or "")
-        if path == "abilities.disciplines" and isinstance(op.get("value"), dict):
-            discs = dict(op["value"]) if op["op"] == "set" else {**discs, **op["value"]}
-            changed = True
-        elif path.startswith("abilities.disciplines.") and op["op"] == "set":
-            discs[path.split(".", 2)[2]] = op.get("value")
-            changed = True
-    if not changed:
-        return ch
-    return {**ch, "abilities": {**(ch.get("abilities") or {}), "disciplines": discs}}
+def with_staged_abilities(c: Campaign, caster: str, ch: dict | None, staged: list | None) -> dict | None:
+    """A ficha com o abilities.* que o turno aberto grava (o Job Change dá a classe e o Jogador diz o feitiço no mesmo turno,
+    ensaio da leva 281; a afinidade posta no rascunho, shaka T000064): rules.py#staged_abilities."""
+    return R.staged_abilities(c.character_path(caster), ch, staged)
 
 
 def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, overcharge: int = 1,
@@ -222,7 +205,7 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     lança (cast_on_turn), para o antes e o depois de cada um saírem em cadeia (DON-20261118-03)."""
     u = c.universe
     mr = u.rules("magic")
-    ch = with_staged_disciplines(c, caster, c.character(caster), staged)
+    ch = with_staged_abilities(c, caster, c.character(caster), staged)
     if ch is None:
         raise EngineError("REF", f"conjurador inexistente: {caster}")
     if ch.get("stub"):

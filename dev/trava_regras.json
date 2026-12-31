@@ -678,6 +678,30 @@
         "data": "2026-12-31",
         "palavras": "Ficha verdadeira (Recomendado)"
       }
+    },
+    {
+      "arquivo": "engine/rules.py",
+      "sha256": "b8d71b11d704fc6d43b821d99eb08597a09e34e61739acefc8553a4dcb7fda59",
+      "levantamento": [
+        "e79bb46:dev/levantamento_rascunho_abilities.md",
+        "e965719:dev/levantamento_rascunho_abilities.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Sim, os três (Recomendado)"
+      }
+    },
+    {
+      "arquivo": "engine/checks.py",
+      "sha256": "b3076050069f973a1f68e691d89d3192003d082df22a377a1fd83d3fa3fd3f6e",
+      "levantamento": [
+        "e79bb46:dev/levantamento_rascunho_abilities.md",
+        "e965719:dev/levantamento_rascunho_abilities.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Sim, os três (Recomendado)"
+      }
     }
   ]
 }

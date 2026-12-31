@@ -454,6 +454,28 @@ def skill(u: Universe, name: str) -> tuple[str, dict]:
     raise EngineError("BAD_SKILL", f"perícia desconhecida: {name} (rules/checks.json#skills: {', '.join(table)})")
 
 
+def staged_abilities(rel: str, ch: dict | None, staged: list | None) -> dict | None:
+    """A ficha com o que o turno aberto grava em abilities.* (o que o personagem sabe fazer: afinidade, disciplinas, técnicas,
+    arte): o comando do mesmo turno já vê (shaka T000064: a afinidade posta no rascunho e o cast recusando). Os recursos (PV,
+    reserva) ficam de fora: o cast e o attack descontam o gasto do turno por conta própria. O op que não aplica fica para o apply."""
+    from .ops import apply_op
+
+    if ch is None or not staged:
+        return ch
+    out = ch
+    for op in staged:
+        if not isinstance(op, dict) or op.get("file") != rel:
+            continue
+        path = str(op.get("path") or "")
+        if path != "abilities" and not path.startswith("abilities."):
+            continue
+        try:
+            out = apply_op(out, op)[0]
+        except EngineError:
+            continue
+    return out
+
+
 def art_name(u: Universe | None, art: str | None, ch: dict | None = None) -> str | None:
     """O nome da arte ao jogador (rules/ranks.json#art_names): a chave interna 'espada' (abilities.sword) é a arte do corpo
     do universo, e o nome dela vem da escola da ficha (by_school) ou do padrão; sem art_names, a chave. Só exibição."""
