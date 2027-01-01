@@ -523,7 +523,7 @@ def race_lines(c: Campaign, turn: dict) -> list[str]:
 def canon_look_lines(c: Campaign, turn: dict) -> list[str]:
     """O retrato do card da obra para cada ficha que o turno cria com canon_ref (DEV-20261203-SL-38): a ficha o copia."""
     from .canon import canon_look, canon_mind, table_age, work_age
-    from .world import canon_year
+    from .world import canon_year, date_floor
 
     cy = math.floor(canon_year(c))  # o ano da obra na mesa (rules/world.json#canon_time), não o do calendário
     out = []
@@ -536,10 +536,15 @@ def canon_look_lines(c: Campaign, turn: dict) -> list[str]:
                 out.append(f"🪞 {who}: o retrato sai do card {v['canon_ref']}: {look}")
             if age := table_age(c.universe, c.meta.get("config"), v["canon_ref"], cy):
                 out.append(f"🎂 {who}: nesta mesa tem {age} anos (config.canon_age={c.meta['config']['canon_age']}: a idade da obra "
-                           f"avançada, corpo adulto); o profile.birth segue, e o card fica como está")
+                           f"avançada, corpo adulto; o poder segue a era, 📊); o profile.birth segue, e o card fica como está")
             elif (age := work_age(c.universe, v["canon_ref"], cy)) is not None and age < 18:
                 out.append(f"🎂 {who}: no ano {cy} tem {age} anos (a idade da obra na data): menor, fora de romance, sensualidade e "
                            f"íntimo (policies/content.md); o profile.birth segue esta idade")
+            floor, db = date_floor(c, c.universe.canon_get(v["canon_ref"]) or {}, c.today())
+            if floor:
+                out.append(f"📊 {who}: o poder é o da era na data ({db}, ano {cy}): piso " + " · ".join(f"{k} {n}" for k, n in floor.items())
+                           + ", e as disciplinas da obra nessa era; a ficha não fica abaixo dele, o que passa dele é do jogador, e a "
+                             "idade da mesa não traz o poder de outra era (CANON_ERA_AHEAD)")
             if mind := canon_mind(c.universe, v["canon_ref"], cy):
                 out.append(f"🎭 {who}: a pessoa do card {v['canon_ref']}, que a ficha copia (profile; o quer e o reage ao PC no "
                            f"agent_state: goals e trajectory), porque o papel NPC só lê a ficha: {mind}")

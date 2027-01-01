@@ -1281,6 +1281,29 @@ class CanonAgeDialTest(SandboxCase):
         for world in ("mushoku_tensei", "naruto", "solo_leveling"):
             self.assertIn(world, err.exception.message)
 
+    def test_the_advanced_age_does_not_bring_the_power_of_another_era(self):
+        """Achado do DEV shaka T000070 (o autor, 2026-12-31: 'Não: poder da era'): com a idade avançada, o Sasuke do ano 0
+        nasceu com o DB3 inteiro. O 📊 da ficha criada diz o piso da data, e o CANON_ERA_AHEAD acusa o poder de era futura."""
+        from support import character
+        from engine import turns
+        new_campaign("poder", universe="naruto", preset="konoha_formacao_dos_times", pc="pc_x")
+        c = Campaign.open("poder")
+        meta = c.load_copy("campaign.json")
+        meta["config"]["canon_age"] = "avancada"
+        c.write_now("campaign.json", meta)
+        c = Campaign.open("poder")
+        year = int(c.clock.get("year") or 0)
+        db3 = {"INT": 14, "FOR": 14, "AGI": 18, "VIT": 14, "ESP": 16}
+        lines = turns.canon_look_lines(c, {"state_changes": [{"op": "create", "file": "entities/characters/npc_sasuke.json",
+                                                              "value": {"id": "npc_sasuke", "kind": "npc", "canon_ref": "char_uchiha_sasuke"}}]})
+        self.assertTrue(any(x.startswith("📊 npc_sasuke") and "DB2" in x and "AGI 14" in x for x in lines), lines)
+        sasuke = character("npc_sasuke", canon_ref="char_uchiha_sasuke", location=None, birth=(year - 19, "primavera", 1), attrs=db3)
+        c.write_now("entities/characters/npc_sasuke.json", sasuke)
+        self.assertIn("CANON_ERA_AHEAD", validate_campaign(Campaign.open("poder")).warning_codes())
+        sasuke["stats"]["attributes"].update({"INT": 10, "FOR": 12, "AGI": 14, "VIT": 12, "ESP": 6})  # o piso do DB2, recuado ao ano 0
+        c.write_now("entities/characters/npc_sasuke.json", sasuke)
+        self.assertNotIn("CANON_ERA_AHEAD", validate_campaign(Campaign.open("poder")).warning_codes())
+
 
 class NarutoEntryPointsTest(SandboxCase):
     """Leva 356 (o autor, 2026-12-27: 'as coisas do Naruto RPG não foram trazidas ... Mal tem os pontos de entrada. Só tem 1'):

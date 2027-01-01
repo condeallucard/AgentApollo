@@ -183,13 +183,19 @@ def validate_campaign(c: Campaign) -> Report:
                                                f"a figura não existe no mundo; o que ela faria na obra é do PC ou de quem a "
                                                f"história puser", f"entities/characters/{ch.get('id')}.json")
     from .canon import table_age, work_age
-    from .world import canon_year
+    from .world import canon_year, era_ahead
 
     cy = math.floor(canon_year(c))
     for ch in chars.values():  # a idade avançada da mesa (config.canon_age) vale na ficha da canônica
         if not ch.get("canon_ref") or ch.get("id") == meta["player_character"]:
             continue
         where = f"entities/characters/{ch.get('id')}.json"
+        if ch.get("canon_era") is not False and (ahead := era_ahead(c, u.canon_get(ch["canon_ref"]) or {},
+                                                                    (ch.get("stats") or {}).get("attributes") or {}, c.today())):
+            rep.warn("CANON_ERA_AHEAD", f"{ch.get('id')} ({ch['canon_ref']}) já tem o poder de uma era futura no ano {cy}: "
+                     + ", ".join(f"{k} {h} (piso do {db}: {f})" for k, (h, f, db) in ahead.items())
+                     + "; o poder é o da era na data, a idade da mesa não o traz, e o que passa do piso é do jogador (o /retcon "
+                       "acerta; canon_era false se o PC o desviou; rules/origins.json#mundo_pleno_dials.canon_age_rule.power)", where)
         if (age := table_age(u, meta.get("config"), ch["canon_ref"], cy)) and (have := c.age_of(ch)) is not None and have < age:
             rep.error("CANON_AGE", f"{ch.get('id')} ({ch['canon_ref']}) tem {have} anos na ficha; nesta mesa a canônica tem {age} "
                                    f"(config.canon_age={meta['config'].get('canon_age')}): o profile.birth segue a idade da mesa", where)

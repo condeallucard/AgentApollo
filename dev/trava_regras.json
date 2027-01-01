@@ -726,6 +726,18 @@
         "data": "2026-12-31",
         "palavras": "Sim, os dois (Recomendado)"
       }
+    },
+    {
+      "arquivo": "universes/naruto/rules/origins.json",
+      "sha256": "df4c2a43c49c9e7364a91190870070645191dbc677766425b673d5b8eca77b11",
+      "levantamento": [
+        "d478531:dev/levantamento_idade_avancada_poder.md",
+        "f87e443:dev/levantamento_idade_avancada_poder.md"
+      ],
+      "ok_do_autor": {
+        "data": "2026-12-31",
+        "palavras": "Não: poder da era (Recomendado)"
+      }
     }
   ]
 }

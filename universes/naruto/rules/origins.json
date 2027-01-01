@@ -691,7 +691,7 @@
       "obra"
     ],
     "canon_age_labels": {
-      "avancada": "a geração jovem com a idade avançada: quem está abaixo de 18 na data vai à idade do DB3 + 2, nunca abaixo de 18, com o corpo adulto do Shippuden (o romance e o íntimo abrem, como em toda adulta)",
+      "avancada": "a geração jovem com a idade avançada: quem está abaixo de 18 na data vai à idade do DB3 + 2, nunca abaixo de 18, com o corpo adulto do Shippuden (o romance e o íntimo abrem, como em toda adulta); o poder segue a era da data, nunca o do DB3 (#canon_age_rule.power)",
       "obra": "a idade da obra na data do início: quem é menor fica menor, fora de romance, sensualidade e íntimo (policies/content.md)"
     },
     "canon_age_rule": {
@@ -701,7 +701,8 @@
         "databook": "DB3",
         "plus": 2,
         "floor": 18
-      }
+      },
+      "power": "a idade avançada muda a idade e o corpo, não o poder: os atributos e as disciplinas são os da fotografia da era na data (o piso, engine world.era_floor; o 📊 da ficha criada), e o que fica acima dele é decisão do jogador (source/world/PERSONAGENS-DATABOOK.md ① e ②; decisão do autor de 2026-12-31, achado do DEV shaka_tenshinkage T000070: 'Não: poder da era'); a ficha que chega ao piso de uma era futura avisa CANON_ERA_AHEAD"
     },
     "canon_regime": [
       "sincronizado",

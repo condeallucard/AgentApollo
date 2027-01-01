@@ -1364,6 +1364,34 @@ def era_floor(c: Campaign, rec: dict, absday: int) -> dict[str, int]:
     return out
 
 
+def date_floor(c: Campaign, rec: dict, absday: int) -> tuple[dict[str, int], str | None]:
+    """O piso da data e o databook dele: o era_floor ou, antes da primeira era com piso, a era recuada do era_of (leva 341)."""
+    from .canon import era_of
+
+    era = era_of(rec, math.floor(canon_year(c, absday)))
+    return era_floor(c, rec, absday) or dict(era.get("piso_atributos") or {}), era.get("databook")
+
+
+def era_ahead(c: Campaign, rec: dict, attrs: dict, absday: int) -> dict[str, tuple[int, int, str]]:
+    """Os atributos que já chegam ao piso de uma era futura acima do piso da data, {atributo: (ficha, piso, databook)}
+    (achado do DEV shaka T000070, decisão do autor de 2026-12-31: a idade da mesa não traz o poder de outra era)."""
+    from .canon import era_of
+
+    era = era_of(rec, math.floor(canon_year(c, absday)))
+    start = int((era.get("era") or {}).get("backfill_from") or (era.get("era") or {}).get("from_year") or -10**9)
+    cur, out = date_floor(c, rec, absday)[0], {}
+    if not cur:  # sem fotografia na data (o Iruka só tem o DB3): não há poder da data para comparar
+        return out
+    for e in sorted(rec.get("eras") or [], key=lambda e: int(e.get("from_year", 0))):
+        if int(e.get("from_year", 0)) <= start or not e.get("piso_atributos"):
+            continue
+        for k, v in e["piso_atributos"].items():
+            have = attrs.get(k)
+            if k not in out and isinstance(have, int) and have >= v > int(cur.get(k, 0)):
+                out[k] = (have, int(v), str(e.get("databook") or e.get("from_year")))
+    return out
+
+
 def era_rise(c: Campaign, end_abs: int, report: list[str]) -> None:
     """O NPC canônico vivo sobe sozinho até o piso da era (o PC é o único que desvia: canon_era false na ficha, posto pelo
     World quando o PC muda a trajetória, tira a ficha da reta). Só sobe, nunca desce."""
