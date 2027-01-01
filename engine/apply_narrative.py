@@ -1260,12 +1260,16 @@ def _sheet_words(c: Campaign, cid: str) -> set[str]:
 
 
 SPEAKS_LAST = 3  # um NPC fala nos 3 últimos parágrafos de cena: a vez é do PC
+# a fala dirigida ao grupo («Time 7. Aceitam?», «vocês»); shortcut: vocativo de grupo fora da lista escapa, acrescente se morder
+GROUP_ADDRESS = re.compile(r"\bvoc[eê]s\b|\bv[oó]s\b|\b(?:time|equipe|grupo|esquadr[aã]o|turma|pessoal|senhores|senhoras|rapazes"
+                           r"|garotos|garotas|meninos|meninas|crian[cç]as|todos|todas)\b", re.I)
 
 
 def check_pc_silent_menu(c: Campaign, turn: dict, rep: Report) -> None:
     """Falar com um mudo (o autor, giraud T000040; DEV-20261123-03): o NPC fala com o PC no fim do turno, o jogador não deu
     fala e o menu não traz nenhuma com a fala escrita. A prosa não inventa a fala (§1); o menu a oferece. Aviso: medido em
-    2026-11-23, 62 de 431 turnos de jogo (14%)."""
+    2026-11-23, 62 de 431 turnos de jogo (14%). A fala ao grupo é do PC só se ele lidera um (facção com leader = PC); senão a
+    pergunta é de quem fala pelo grupo (GROUP_QUESTION; shaka T000085: 9 de 71 disparos eram ao grupo, 2027-01-01)."""
     t = str((turn.get("intent") or {}).get("type") or "")
     options = [str(o) for o in ((turn.get("menu") or {}).get("options") or [])]
     if not _play_turn(turn) or t.startswith(("combat.", "creation.", "world.")) or not options:
@@ -1275,7 +1279,15 @@ def check_pc_silent_menu(c: Campaign, turn: dict, rep: Report) -> None:
         return
     blocks = [b.strip() for b in re.split(r"\n\s*\n", str(turn.get("narrative") or "")) if b.strip()]
     scene = [b for b in blocks if not b.startswith("*") and not PROCEDURE.match(b)]
-    if any(b.startswith("—") for b in scene[-SPEAKS_LAST:]) and not any(re.search(r"—|[«“\"]", o) for o in options):
+    speech = [b for b in scene[-SPEAKS_LAST:] if b.startswith("—")]
+    pc = c.meta.get("player_character")
+    if speech and GROUP_ADDRESS.search(speech[-1]) and not any(f.get("leader") == pc for f in c.factions().values()):
+        if "?" in speech[-1]:  # a pergunta ao grupo é de quem fala por ele, não do PC (shaka T000085)
+            rep.warn("GROUP_QUESTION", "a cena para numa pergunta ao grupo e o PC não lidera nenhum (facção com leader = PC): "
+                                       "quem fala pelo grupo em cena (o sensei, o capitão, o chefe) responde e a cena segue até "
+                                       "o ponto que seja do PC; o menu não põe o PC respondendo pelo grupo (policies/narration.md §1)")
+        return
+    if speech and not any(re.search(r"—|[«“\"]", o) for o in options):
         rep.warn("PC_SILENT_MENU", "um NPC fala com o PC no fim do turno e o menu não traz fala dele: uma opção com a fala "
                                    "escrita, na voz dele (policies/narration.md §1), para o jogador escolher ou trocar")
 

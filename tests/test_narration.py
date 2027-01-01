@@ -874,6 +874,21 @@ class NarrationAuditTest(SandboxCase):
         res = self.play(player_input="Sigo o rastro até a cerca", menu=menu, mentions=[PC, "npc_bruno"], narrative=quiet)
         self.assertNotIn("PC_SILENT_MENU", [w["code"] for w in res["warnings"]])
 
+    def test_group_question_is_answered_by_who_leads_the_group(self):
+        """shaka T000085 (o jogador, recorrente): «Time 7. Aceitam a missão?» é do sensei; o PC_SILENT_MENU empurrava o PC
+        a responder pelo time. Pergunta ao grupo sem o PC líder (facção com leader = PC) → GROUP_QUESTION, menu sem fala;
+        com o PC líder, a vez é dele (PC_SILENT_MENU)."""
+        asked = "Bruno para na cerca.\n\n— Vocês vão seguir ou voltar? A chuva vem.\n\n" + MENU_TXT
+        kw = dict(player_input="Sigo o rastro até a cerca", menu=MENU, mentions=[PC, "npc_bruno"], narrative=asked)
+        codes = [w["code"] for w in self.play(**kw)["warnings"]]
+        self.assertIn("GROUP_QUESTION", codes)
+        self.assertNotIn("PC_SILENT_MENU", codes)
+        self.play(intent={"type": "meta.config"},
+                  state_changes=[op("world", "set", "entities/factions/fac_guarda.json", "leader", PC)])
+        codes = [w["code"] for w in self.play(**kw)["warnings"]]
+        self.assertIn("PC_SILENT_MENU", codes)
+        self.assertNotIn("GROUP_QUESTION", codes)
+
     def test_height_on_the_sheet_and_age_and_height_on_the_first_look(self):
         """Recado nº 39 A (o autor: falta muitas vezes a altura e, principalmente, a idade; na dante, a idade saía em 9 de 30
         primeiras aparições e a altura em 8; 16 de 43 fichas adultas sem altura): o build abre com a altura em metro
