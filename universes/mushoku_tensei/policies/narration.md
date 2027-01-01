@@ -19,9 +19,9 @@
   gesto do PC). NPCs também conversam entre si.
   É conversa de livro: o leitor vê o PC falar, em terceira pessoa, e
   não lê «ele dita», «ele faz a piada» (o autor, don_asura T000008). Fala da entrada
-  sem travessão do PC ou em resumo: recusa (`PC_SPEECH_INDIRECT`);
+  sem travessão ou em resumo: recusa (`PC_SPEECH_INDIRECT`);
   NPC que fala com o PC calado pede no menu a fala dele (`PC_SILENT_MENU`);
-  a pergunta ao grupo é de quem o lidera (`GROUP_QUESTION`).
+  pergunta ao grupo é de quem o lidera (`GROUP_QUESTION`).
 - **Corpo e roupa do PC são ação do jogador** (NARUTO RPG 53-5): item que
   o PC usa por escolha (faixa, óculos, capa, arma à vista) só sai, abre ou
   muda pela ação declarada dele. Um NPC pode tirar por iniciativa própria,
