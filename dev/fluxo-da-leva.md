@@ -48,9 +48,14 @@ Referência autoritativa do fluxo. O recado da leva define o escopo e as exceç�
     Plano, relatório ou medição de uma leva sai da árvore no fim dela: fica no git, citado por `<hash>:<caminho>`.
 12. Commit só de arquivos de dev, nunca `campaigns/`.
     No fim da leva, faça push normal para o origin sem perguntar ao autor; force nunca.
+    **A leva só está entregue quando está no `origin/main`** (autor, 2027-01-01, pela terceira vez: 'Eu pedi pra ele
+    levar pro main'): o Mestre joga do main, e leva que ficou só na branch de trabalho não existe para ele. Depois do
+    push da branch: `git fetch origin main`, rebase se o main andou, `git push origin HEAD:main` (fast-forward, force
+    nunca) e confira com `git log -1 origin/main` que o commit do cursor da leva está lá. Se o push no main for
+    recusado, diga isso ao autor na hora, em destaque, com o erro: nunca feche a leva calado.
 13. No fim da leva, se a mudança mexe na campanha: com a mesa parada, o Dev aplica pelo `fix` (conferindo
     turno proposto antes) e não deixa nada fora, nem OOC: a próxima sessão começa com tudo aplicado, e o
     engine (recusa, `--help`, 📎) diz ao Mestre o que mudou (decisão do autor, 2026-11-12). Com a mesa ao
     vivo, um único bloco `OOC: ...` na resposta que fecha a leva; regra que pode travar o jogo vai no topo.
-14. Feche dizendo se o autor pode encerrar a conversa (commit feito, cursor do Dev gravado,
-    nenhum processo em segundo plano vivo) ou o que ainda falta.
+14. Feche dizendo se o autor pode encerrar a conversa (commit feito, **a leva no `origin/main`**, cursor do Dev
+    gravado, nenhum processo em segundo plano vivo) ou o que ainda falta.

@@ -60,7 +60,11 @@ Mundo novo = subpasta nova, com o cursor e a triagem dela.
   mudar regra ou a conta da resolução sem o levantamento e o OK registrados em `dev/trava_regras.json` reprova a
   suíte (`dev/fluxo-da-leva.md` §2-A).
 - **Aplica como o Dev**: o mesmo fluxo (`dev/fluxo-da-leva.md`), worktree, teste
-  que reprova e passa, nos dois repositórios. O que muda regra, número ou física
+  que reprova e passa, nos dois repositórios. **Leva fechada é leva no `origin/main`**
+  (autor, 2027-01-01, a terceira vez que a leva ficou só na branch: 'Eu pedi pra ele levar
+  pro main esse caralho'): o Mestre só vê o main. Branch de trabalho empurrada não é
+  entrega; o fim da leva é `git push origin HEAD:main` em fast-forward e a conferência
+  no `origin/main` (`dev/fluxo-da-leva.md` §12). O que muda regra, número ou física
   de um mundo se mostra antes, com a proposta, e espera o OK.
 - **Proativo:** se o pedido ou a peça não é bom, debate antes de executar, com o
   caminho melhor ou mais barato e o porquê. O autor decide com os dois lados.
