@@ -1173,6 +1173,9 @@ def _vocative(text: str, name: str) -> bool:
     if re.search(rf",\s*{re.escape(name)}\b(?![ \t]+[a-zà-ÿ])", text):
         return True
     for m in re.finditer(rf"\b{re.escape(name)}\s*[,?]", text):
+        # a lista de nomes («se Sakura, Sasuke e Kakashi falarem», achado shaka T000095) é sujeito, não chamado
+        if re.match(r",\s*[A-ZÀ-Ý][^\W\d_]*(?:,\s*[A-ZÀ-Ý][^\W\d_]*)*\s+(?:e|ou)\s", text[m.end() - 1:]):
+            continue
         before = re.findall(r"[^\W\d_]+", text[:m.start()])
         if not before or before[-1].lower() not in NAME_PREP:
             return True
@@ -1234,11 +1237,14 @@ def check_said_by_verb(c: Campaign, turn: dict, rep: Report, names: set[str]) ->
     m = speech_intent(turn.get("player_input") or "")
     if not m:
         return
+    pc_words = _sheet_words(c, c.meta.get("player_character") or "")
+    # «a Sakura vem falar com o Shaka» (achado shaka T000095): o recado ao PC é a fala de outro, não a do PC
+    if any(re.match(rf"\s*(?:(?:o|a|ao|à)\s+)?{re.escape(w)}\b", m.group("msg")) for w in pc_words):
+        return
     if pid := _patron_id(c):  # pedir à dádiva viva é pensamento (SAGE_ALOUD), não travessão
         if any(re.search(rf"\b{re.escape(w)}\b", m.group(0)) for w in _sheet_words(c, pid)):
             return
     blocks = [b.strip() for b in re.split(r"\n\s*\n", str(turn.get("narrative") or "")) if b.strip()]
-    pc_words = _sheet_words(c, c.meta.get("player_character") or "")
     spoken = any(b.startswith(("—", ">")) or (re.search(r"\*[^*\n]{3,}\*", b) and any(w in b for w in pc_words)) for b in blocks)
     words = lambda s: {w.lower() for w in re.findall(r"[^\W_]{4,}", s)}  # noqa: E731
     # o recado acaba no «e <infinitivo>»: «responder à Ji-na e ir ao posto assinar» é fala e ação (DEV-20261210-NR-01)

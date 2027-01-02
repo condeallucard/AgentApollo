@@ -843,6 +843,9 @@ class NarrationAuditTest(SandboxCase):
         for act in ("Jogo as shuriken escondido, em nível genin, ou seja, Bruno pode me achar",
                     "Sentar com Ana, Bruno e o ferreiro e ouvir o fim do relato"):
             self.play(player_input=act, menu=MENU, mentions=[PC, "npc_bruno"], narrative=GOOD)
+        # achado shaka T000095: a lista de nomes no pedido de ritmo é sujeito, não chamado
+        self.play(player_input="O Mestre pode seguir e me parar se Bruno, Ana e o ferreiro falarem algo de importância",
+                  menu=MENU, mentions=[PC, "npc_bruno"], narrative=GOOD)
         self.assert_refused("PC_SPEECH_INDIRECT", player_input="É uma boa oferta, Bruno Lobo. Aceito", menu=MENU,
                             mentions=[PC, "npc_bruno"], narrative=GOOD)
 
@@ -860,6 +863,11 @@ class NarrationAuditTest(SandboxCase):
         head = "📍 Vila · 🕰️ Dia 1, tarde · 📅 Bruno leva o rastro que segue até o vau velho da cerca (hoje)\n\n"
         self.play(narrative=head + "— Bruno. O rastro segue até o vau velho, depois da cerca.\n\nBruno assente.\n\n" + MENU_TXT, **kw)
         self.play(player_input="Sigo o rastro sem dizer nada a Bruno", menu=MENU, mentions=[PC, "npc_bruno"], narrative=GOOD)
+        # achado shaka T000095: «o Bruno vem falar com a Ana» é a fala dele ao PC, não a do PC; o PC no recado ainda é fala
+        self.play(player_input="Sigo o rastro. Me pare se o Bruno vier falar com a Ana", menu=MENU, mentions=[PC, "npc_bruno"],
+                  narrative=GOOD)
+        self.assert_refused("PC_SPEECH_INDIRECT", player_input="Avisar o Bruno que a Ana volta amanhã cedo para a cerca", menu=MENU,
+                            mentions=[PC, "npc_bruno"], narrative=GOOD)
         # DEV-20261210-NR-01 (klein T000188): «responder … e ir ao posto assinar o relatório» é fala e ação; a cena da ação
         # com as palavras dela não é o recado contado
         self.play(player_input="Responder ao Bruno e ir ao posto da guarda assinar o relatório da cerca", menu=MENU,
