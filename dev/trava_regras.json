@@ -738,6 +738,18 @@
         "data": "2026-12-31",
         "palavras": "Não: poder da era (Recomendado)"
       }
+    },
+    {
+      "arquivo": "engine/checks.py",
+      "sha256": "8dcd7d2fd12dde490f3752d4b368ac23d1eac73f2eee324af78a6b697f754d6e",
+      "levantamento": [
+        "8f4b996:dev/levantamento_leva388.md",
+        "f2a29a7:dev/levantamento_leva388.md"
+      ],
+      "ok_do_autor": {
+        "data": "2027-01-02",
+        "palavras": "Aviso (Recommended)"
+      }
     }
   ]
 }

@@ -1416,3 +1416,65 @@ def check_narrated_pools(c: Campaign, turn: dict, rep: Report, originals: dict) 
         rep.error("POOL_NARRATED", "a narração diz um valor que o turno não grava: " + "; ".join(bad) + ". O número da prosa sai "
                                    "da linha 🧮 do attack (o total dos 🎲 de dano, a sobra junto, e o PV que fica) ou do op; "
                                    "corrija a prosa com set narrative ou o op, antes do apply")
+
+
+MONEY_PAIR = re.compile(r"(\d{1,3}(?:\.\d{3})+|\d+)\W{0,3}(?:→|->)\W{0,3}(\d{1,3}(?:\.\d{3})+|\d+)")
+
+
+def check_narrated_money(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """«💰 … a → b» na prosa é o que o turno grava, como o PV (POOL_NARRATED), com o pagamento do tick (o skip_block) como
+    um inc do PC; e a prosa que conta o dinheiro do PC chega ao que ele fica no fim do turno (achado shaka T000090: o skip
+    pagou 221.668 das designações e a prosa fechou em 100.772, com 322.440 gravados). Roda depois do tick. Medido nos dois
+    repositórios: 12 turnos com o par, 2 divergentes, os dois erros (dante T000093, shaka T000090)."""
+    words = re.compile(rf"(?:\bpv|{re.escape(str(c.universe.resource['label']))})\W*$", re.I)
+    pairs = [(int(a.replace(".", "")), int(b.replace(".", ""))) for line in re.findall(r"💰[^\n]*", turn.get("narrative") or "")
+             for m in MONEY_PAIR.finditer(line) if not words.search(line[max(0, m.start() - 12):m.start()])
+             for a, b in [m.groups()]]
+    if not pairs:
+        return
+    from .ops import get
+
+    def num(doc):
+        try:
+            v = get(doc, "money.copper")
+        except Exception:
+            return None
+        return int(v) if isinstance(v, (int, float)) else None
+
+    per: dict[str, list] = {}
+    blind: set[str] = set()
+    for op in turn.get("state_changes") or []:
+        rel = str(op.get("file") or "")
+        if not str(op.get("path") or "").startswith("money"):
+            continue
+        start = num(originals.get(rel))
+        if op.get("path") != "money.copper" or op.get("op") not in ("inc", "set") or not isinstance(op.get("value"), (int, float)) \
+                or start is None:
+            blind.add(rel)
+            continue
+        per.setdefault(rel, [start]).append(op)
+    pc = c.meta.get("player_character")
+    pc_rel = c.character_path(pc) if pc else None
+    if pc_rel and pc_rel not in originals and (c.root / pc_rel).exists():  # só o tick tocou o PC: o de antes é o do disco
+        from .jsonio import load_json
+        originals = {**originals, pc_rel: load_json(c.root / pc_rel)}
+    start, final = (num(originals.get(pc_rel)), num(c.load(pc_rel, None))) if pc_rel in originals else (None, None)
+    if pc_rel and pc_rel not in blind and start is not None and final is not None:
+        seq = start
+        for op in per.get(pc_rel, [start])[1:]:
+            seq = int(op["value"]) if op["op"] == "set" else seq + int(op["value"])
+        if final != seq:  # o que o tick pôs (o pagamento do skip_block)
+            per.setdefault(pc_rel, [start]).append({"op": "inc", "value": final - seq})
+    if not per:
+        return
+    vals = {rel: _pool_values(ops[0], ops[1:]) for rel, ops in per.items() if rel not in blind}
+    bad = [f"«💰 {a} → {b}»" for a, b in pairs if a != b and not any(a in v and b in v for v in vals.values())]
+    told = [b for a, b in pairs if pc_rel in vals and a in vals[pc_rel] and b in vals[pc_rel]]
+    if told and final is not None and final != start and final not in told:
+        bad.append(f"o dinheiro do PC fecha o turno em {final} e a prosa para em {told[-1]}")
+    if bad:
+        got = "; ".join(f"{PurePosixPath(rel).stem} {ops[0]} → {ops[0] + sum(int(o['value']) for o in ops[1:] if o['op'] == 'inc')}"
+                        if all(o["op"] == "inc" for o in ops[1:]) else PurePosixPath(rel).stem for rel, ops in per.items())
+        rep.error("POOL_NARRATED", "a narração diz um dinheiro que o turno não grava: " + "; ".join(bad) + f" (o turno grava {got}, "
+                                   "o pagamento do tick junto, que o 🌍 do turn add mostra). Corrija a prosa com set narrative "
+                                   "ou o op, antes do apply")

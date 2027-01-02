@@ -792,8 +792,9 @@ ouviram: o primeiro saber leva `"group": {"who", "size", "where"?}`, gravado no 
 NPC sabe = próprio ∪ regiões da cadeia de `parent` da localização dele ∪
 facções de `faction_ids`. `source: told` exige `via`: o id de quem contou, ou
 `"fora:<quem>"` para quem não tem ficha (ex.: `fora:barão Goldhart`), que não
-ganha conhecimento próprio. O `fora:` que conta do PC (o PC no `about`) aponta a origem no estado: `event` (o evento
-com alguém além do PC, ator ou testemunha; `E…` ou `@n`) ou `fact` (fato que não é segredo; `F…` ou `@f<n>` do
+ganha conhecimento próprio. O `fora:` que conta do PC (o PC no `about`) aponta a origem no estado: `event` (`E…` ou `@n`) público
+(`public_summary`), ou o `event` com o `link` (`know … --elo <id>`: quem, ator ou testemunha do evento além do PC, passou
+a notícia ao de fora; achado shaka T000091), ou `fact` (fato que não é segredo; `F…` ou `@f<n>` do
 turno). Sem ela, `KNOWLEDGE_NO_SOURCE`: o que o PC viveu sozinho ninguém conta (DEV-20261203-SL-39); a criação
 (`creation.*`, o passado sem ledger) fica de fora.
 

@@ -30,6 +30,7 @@ from .permissions import check as perm_check, load_permissions
 from . import external
 from .validate import mold_issues, seal_issue, stage_state_seal, technique_issues, turn_seal, validate_campaign
 from . import civic, coalition, company, fame, gifts, group, house, opt_in, portals, shop
+from .checks import check_killing_intent
 from .world import compute_tick, contest_issue, recovery_due, rested, scene_city, scheduled_tick, theme_canon, theme_carriers, theme_fact_echo, theme_holders
 from .apply_base import DEFAULT_SCENE, _reasons_for, turn_rel
 from .apply_domain import (_check_fame_and_devotion, _check_fame_audience, _check_fame_due, _check_feat_marked, _check_laws, _check_population, _check_quest_card, _check_quest_scale,
@@ -37,7 +38,7 @@ from .apply_domain import (_check_fame_and_devotion, _check_fame_audience, _chec
 from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_facts, _apply_knowledge, _apply_memory, _apply_rumors,
                            _check_mystery_means, _fulfill_scheduled, _resolve_truth_refs)
 from .portrait import check_portrait_touched
-from .apply_narrative import (_check_combat_round, check_pc_never, _check_mentions_and_content, _check_menu_day, _check_menu_edge, _check_menu_repeat, _check_menu_tags, check_time_span, _patron_id, check_consequence_lines, check_narrated_pools,
+from .apply_narrative import (_check_combat_round, check_pc_never, _check_mentions_and_content, _check_menu_day, _check_menu_edge, _check_menu_repeat, _check_menu_tags, check_time_span, _patron_id, check_consequence_lines, check_narrated_pools, check_narrated_money,
                                check_desire, check_prose_tics, check_taste_word)
 from .apply_npc import (_appeared_before, _check_agenda_met, _check_arrivals, _check_schedule_reach, _check_event_scene, _check_npc_decisions, _check_private_scene, _check_ties,
                         _last_unmarked_npc, check_npc_shape,
@@ -70,7 +71,7 @@ PIECE_KEYS = {
                       "consent", "stance", "fulfills", "refused"),
     "state_changes": ("by", "op", "file", "path", "value", "reason", "match"),
 }
-KNOWLEDGE_ITEM_KEYS = ("belief", "about", "source", "confidence", "via", "fact", "event", "limit", "secret", "accurate", "domain",
+KNOWLEDGE_ITEM_KEYS = ("belief", "about", "source", "confidence", "via", "fact", "event", "link", "limit", "secret", "accurate", "domain",
                        "sealed", "reach", "as", "mask")
 PIECE_KEY_MEANT = {"facts": {"source": "by"}}  # o nome que o Mestre usou e o que ele quis (klein: o source dos fatos = quem o fixou)
 
@@ -293,6 +294,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     check_casts(c, turn, rep)
     check_seasons(c, turn, rep)
     opt_in.check_crits(c, turn, rep)
+    check_killing_intent(c, turn, rep)  # quem em cena fica sem o teste da intenção de matar (shaka T000098)
     group.check(c, turn, rep)
     house.check(c, turn, rep)  # o caixa, o programa e o convite da casa do PC (rules/company.json#cash)
     coalition.check(c, turn, rep)  # o PC diante da raide do topo (rules/coalition.json)
@@ -449,6 +451,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_menu_repeat(c, turn, rep)
     check_time_span(c, turn, rep)
     _check_combat_round(c, turn, rep)
+    check_narrated_money(c, turn, rep, original_docs)  # «💰 a → b» com o pagamento do tick (shaka T000090)
     _check_turn_size(c, turn, rep)
 
     # a narração que falta não para aqui: o `turn add` a carrega pendente, e o lote ainda passa pela validação do estado;

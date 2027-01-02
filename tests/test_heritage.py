@@ -741,6 +741,15 @@ class SealedBeingTest(SandboxCase):
         self.assert_refused("SEALED_ACTS", events=self.event())
         self.assert_refused("SEALED_ACTS", events=[{**seen[0], "actors": ["npc_outro"]}])
 
+    def test_the_sealed_initiative_only_acts_inside_the_seal(self):
+        """Achado shaka T000098: a iniciativa fora de cena sorteou à Kurama (selada no Shaka) 'situação dramática com o Sasuke';
+        o selado só tem o lance por dentro do selo (falar com o portador, pressionar o selo), e o portador vale como motivo."""
+        from engine.world import initiative_moves, motive_refs
+        moves = initiative_moves(self.reopen(), self.DRAGON)
+        self.assertEqual([m for m, _ in moves], ["por_dentro", "nada"])
+        self.assertIn(PC, moves[0][1])
+        self.assertIn(PC, motive_refs(self.reopen(), self.DRAGON))
+
     def test_the_sealed_name_does_not_ride_the_summary(self):
         """Leva 382 (achado do DEV shaka_tenshinkage T000068; o autor, 2026-12-31: 'Sim, os dois'): 'o Shaka deixou a raiva da
         Kurama vazar' virou saber do Sasuke, que não sabe da Kurama. Quem não sabe do selado aprende só o public_summary; quem

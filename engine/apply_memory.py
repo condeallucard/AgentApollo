@@ -345,9 +345,10 @@ def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, 
                 and holder != pc and pc in (item.get("about") or []) and not _told_source(c, turn, item, event_ids, pc) \
                 and not ((turn.get("intent") or {}).get("type") or "").startswith("creation."):  # o passado da criação não tem ledger
             rep.error("KNOWLEDGE_NO_SOURCE", f"{where}: '{via}' conta do PC sem origem no estado: o 'told' por quem não tem "
-                                             f"ficha aponta de onde veio, o evento com alguém além do PC que viu (know … --event "
-                                             f"E…|@n) ou um fato público (--fact F…|@f<n>); o que só o PC viveu sozinho (o lance "
-                                             f"no app, a janela) ninguém conta (achado DEV-20261203-SL-39)")
+                                             f"ficha aponta de onde veio: o evento público (--event E…|@n com public_summary), o "
+                                             f"evento e o elo, quem o viu além do PC e passou a notícia (--event E… --elo <id>), ou "
+                                             f"um fato público (--fact F…|@f<n>); o que só o PC viveu sozinho (o lance no app, a "
+                                             f"janela) ninguém conta (achados DEV-20261203-SL-39, shaka T000091)")
         if item["source"] == "told" and c.entity_exists(via):  # T-074: quem tem o selo não consegue contar o assunto
             from .knowledge import own_items
             shut = [k.get("id") for k in own_items(c, via) if k.get("sealed") and (
@@ -391,10 +392,13 @@ def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, 
 
 
 def _told_source(c: Campaign, turn: dict, item: dict, event_ids: list[str], pc: str) -> bool:
-    """O 'told' de quem não tem ficha vem de algo no estado: o evento com alguém além do PC (ator ou testemunha) ou um
-    fato que não é segredo (F… gravado ou '@f<n>' do turno)."""
+    """O 'told' de quem não tem ficha vem de algo no estado: o evento que ficou público (public_summary), ou o elo (--elo:
+    quem, ator ou testemunha do evento além do PC, passou a notícia ao de fora), ou um fato que não é segredo (F… gravado ou
+    '@f<n>' do turno). Achado shaka T000091 (o autor, 2027-01-02: 'Recusa, pede o elo'): o Kiba contou à Hinata a
+    designação da Torre, onde ele não estava, e passava porque o evento tinha outras testemunhas."""
     ev = _resolve_event(turn, item["event"], event_ids, c) if item.get("event") else None
-    if ev is not None and any(x != pc for x in (ev.get("actors") or []) + (ev.get("witnesses") or [])):
+    seen = set((ev or {}).get("actors") or []) | set((ev or {}).get("witnesses") or [])
+    if ev is not None and (ev.get("public_summary") or item.get("link") in seen - {pc}):
         return True
     ref = str(item.get("fact") or "")
     if m := re.fullmatch(r"@f(\d+)", ref):

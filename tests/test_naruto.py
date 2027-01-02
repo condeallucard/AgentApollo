@@ -667,6 +667,33 @@ class NarutoSkipTest(NarutoSheetCase):
         self.assertIn(line.strip(), done["world_tick"]["report"])
         self.assertEqual(Campaign.open("konoha").character("pc_shin")["money"]["copper"], money + paid)
 
+    def test_the_narrated_money_counts_what_the_skip_pays(self):
+        """Achado shaka T000090: a prosa do skip fechou o dinheiro em 70772 → 100772 (a escolta) e o turno gravou 322.440, com
+        as designações do tick; o «💰 a → b» confere com os ops e o tick, e a prosa do dinheiro do PC chega ao que ele fica."""
+        from engine import turns as turns_mod
+        from engine.apply import ValidationFailed, apply_turn
+        c = self.konoha()
+        self.played(c, "fila_01_formacao_dos_times_de_genin")
+        money = c.character("pc_shin")["money"]["copper"]
+        turns_mod.new_turn(Campaign.open("konoha"), "skip de dez dias", "time.skip")
+        res = turns_mod.add_pieces(Campaign.open("konoha"), [f"set time.advance_minutes {10 * 1440}",
+                                                             "op inc pc_shin money.copper 30000 --reason escolta"])
+        paid = int(re.search(r"pagamento somado (\d+)", next(ln for ln in res["tick"] if "🗂️ designação" in ln))[1])
+        tid = turns_mod.next_turn_id(Campaign.open("konoha"))
+        for prose, ok in ((f"💰 ryō {money} → {money + 30000} (a escolta)", False),
+                          (f"💰 ryō {money} → {money + 30000 + paid + 1}", False),
+                          (f"💰 ryō {money} → {money + 30000} (a escolta) → e as missões D, {money + 30000} → {money + 30000 + paid}", True)):
+            c = Campaign.open("konoha")
+            turn = c.load_copy(f"turns/{tid}.json")
+            turn["narrative"] = "Dez dias de missões D pela vila. " + prose
+            c.write_now(f"turns/{tid}.json", turn)
+            if ok:
+                self.assertTrue(apply_turn(Campaign.open("konoha"), tid)["ok"])
+                continue
+            with self.assertRaises(ValidationFailed) as e:
+                apply_turn(Campaign.open("konoha"), tid)
+            self.assertIn("POOL_NARRATED", e.exception.report.codes(), prose)
+
     def test_the_queue_event_already_played_says_how_to_close_it(self):
         """Achado shaka T000090: a formação jogada no dia 9 seguia como '📜 ainda não está na agenda' e o agendado passado
         era recusado; a pendência diz o caminho (done com o evento), e o dia de hoje não o diz."""
@@ -1998,6 +2025,26 @@ class NarutoSageKillingIntentGrappleTest(_StealthSheets):
             checks.run_check(Campaign.open("sonda"), "pc_shin", None, "passive:npc_par:ESP:ninjutsu", skill="vontade",
                              intent="npc_jonin", rng=lambda s: 10)
         self.assertEqual(bad.exception.code, "BAD_ARGS")
+
+    def test_killing_intent_names_who_in_the_scene_did_not_roll(self):
+        """Achado shaka T000098: o Zabuza (A) soltou a intenção de matar, o Mestre rolou só o Tazuna e a Sakura (C, 2 abaixo)
+        ficou sem o teste; o apply avisa quem em cena está 2+ níveis abaixo e não rolou, e não pede o dado a quem fica a um."""
+        from engine.checks import check_killing_intent
+        from engine.errors import Report
+        attrs = {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}
+        self.put("npc_jonin", attrs, {"ninjutsu": "S"})
+        self.put("npc_par", attrs, {"ninjutsu": "A"})
+        res = checks.run_check(Campaign.open("sonda"), "pc_shin", None, "passive:npc_jonin:ESP:ninjutsu", skill="vontade",
+                               intent="npc_jonin", rng=lambda s: 10)
+        turn = {"rolls": [{"actor": "pc_shin", "provenance": res["provenance"]}],
+                "scene": {"present": ["pc_shin", "npc_jonin", "npc_par"]}}
+        rep = Report()
+        check_killing_intent(Campaign.open("sonda"), turn, rep)
+        self.assertEqual(rep.warnings, [])  # o A fica a um nível do S: sente, sem dado
+        self.put("npc_par", attrs, {"ninjutsu": "B"})
+        check_killing_intent(Campaign.open("sonda"), turn, rep)
+        self.assertEqual([w["code"] for w in rep.warnings], ["KI_UNROLLED"])
+        self.assertIn("npc_par (B, 2 abaixo de S)", rep.warnings[0]["message"])
 
     def test_grapple_adds_the_body_art_on_both_sides(self):
         attrs = {"FOR": 14, "AGI": 18, "VIT": 14, "INT": 20, "ESP": 18, "CAR": 16}

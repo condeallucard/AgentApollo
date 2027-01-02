@@ -344,6 +344,55 @@ def sensing_bonus(u, ch: dict | None) -> tuple[int, str | None]:
     return (best[0], f"{best[1]} {best[0]:+d} sentindo chakra (rules/checks.json#senses)") if best[0] else (0, None)
 
 
+def ki_gap(u, target: dict, emitter: dict) -> tuple[str | None, str | None, int]:
+    """O maior domínio de cada ficha e quantos níveis o alvo fica abaixo de quem emite (rules/checks.json#killing_intent)."""
+    def top(ch):
+        ab = ch.get("abilities") or {}
+        rs = [r for r in [actor_rank(ch, d, u) for d in (ab.get("disciplines") or {})] + [actor_rank(ch, "espada", u)] if r]
+        return max(rs, key=u.rank_index) if rs else None
+    me, them = top(target), top(emitter)
+    return me, them, (u.rank_index(them) if them else 0) - (u.rank_index(me) if me else 0)
+
+
+KI_ROLL = re.compile(r"× (\S+) [^:]*: \d+ nível\(is\) abaixo[^·]*rules/checks\.json#killing_intent")
+
+
+def check_killing_intent(c: Campaign, turn: dict, rep) -> None:
+    """A intenção de matar cai sobre todos em cena: quem está 2+ níveis abaixo de quem emite e não rolou neste turno (nem nos
+    últimos, contra o mesmo emissor) é lembrado (achado shaka T000098: o Zabuza A, a Sakura C ficou sem o teste). Aviso: o
+    aliado de quem emite e quem está fora do alcance dela seguem sem dado."""
+    u = c.universe
+    ki = u.rules("checks").get("killing_intent") or {}
+    emitters = {m.group(1): set() for r in turn.get("rolls") or [] if (m := KI_ROLL.search(str(r.get("provenance") or "")))}
+    if not ki or not emitters:
+        return
+    for r in turn.get("rolls") or []:
+        if (m := KI_ROLL.search(str(r.get("provenance") or ""))):
+            emitters[m.group(1)].add(r.get("actor"))
+    recent = sorted(c.listdir("turns"))[-12:]
+    for rel in recent:
+        for r in (c.load(rel, {}) or {}).get("rolls") or []:
+            if (m := KI_ROLL.search(str(r.get("provenance") or ""))) and m.group(1) in emitters:
+                emitters[m.group(1)].add(r.get("actor"))
+    present = set(c.load("scene.json", {}).get("present") or []) | set((turn.get("scene") or {}).get("present") or [])
+    for emitter_id, rolled in emitters.items():
+        emitter = c.character(emitter_id)
+        if not emitter:
+            continue
+        miss = []
+        for who in sorted(present - rolled - {emitter_id}):
+            ch = c.character(who)
+            if not ch or ch.get("status") == "dead" or any(isinstance(x, dict) and x.get("id") == "selado" for x in ch.get("conditions") or []):
+                continue
+            me, them, gap = ki_gap(u, ch, emitter)
+            if gap >= int(ki.get("gap", 2)):
+                miss.append(f"{who} ({me or 'sem domínio'}, {gap} abaixo de {them})")
+        if miss:
+            rep.warn("KI_UNROLLED", f"a intenção de matar de {emitter_id} cai sobre a cena e {', '.join(miss)} não rolou: cada um rola "
+                                    f"(check --actor <alvo> --skill vontade --intencao {emitter_id} --dc passive:{emitter_id}:…), "
+                                    f"salvo aliado de quem emite ou fora do alcance (rules/checks.json#killing_intent)")
+
+
 def killing_intent_gate(u, target: dict, emitter: dict, emitter_id: str, dc_spec) -> str:
     """Só rola quem está 2+ níveis de domínio abaixo de quem emite (rules/checks.json#killing_intent); devolve a nota."""
     ki = u.rules("checks").get("killing_intent") or {}
@@ -351,12 +400,7 @@ def killing_intent_gate(u, target: dict, emitter: dict, emitter_id: str, dc_spec
         raise EngineError("BAD_ARGS", f"--intencao {emitter_id} pede --dc passive:{emitter_id}:<atributo>:<arte> do maior eixo dele "
                                       f"(rules/checks.json#killing_intent)")
 
-    def top(ch):
-        ab = ch.get("abilities") or {}
-        rs = [r for r in [actor_rank(ch, d, u) for d in (ab.get("disciplines") or {})] + [actor_rank(ch, "espada", u)] if r]
-        return max(rs, key=u.rank_index) if rs else None
-    me, them = top(target), top(emitter)
-    gap = (u.rank_index(them) if them else 0) - (u.rank_index(me) if me else 0)
+    me, them, gap = ki_gap(u, target, emitter)
     line = f"{target.get('id')} {me or 'sem domínio'} × {emitter_id} {them or 'sem domínio'}: {gap} nível(is) abaixo"
     if gap < int(ki.get("gap", 2)):
         raise EngineError("KI_NO_FREEZE", f"{line}: sente a pressão e não congela; sem dado (rules/checks.json#killing_intent)")

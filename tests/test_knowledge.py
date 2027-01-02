@@ -224,7 +224,7 @@ class KnowledgeTest(SandboxCase):
         self.play(events=[{"type": "social", "summary": "Ana tira do rio o irmão de Davi", "actors": [PC], "witnesses": ["npc_bruno"],
                            "location": "loc_vila", "importance": 3}],
                   knowledge_changes=[{"holder": "npc_davi", "item": {"belief": "Ana salvou o irmão de Davi no rio", "about": [PC],
-                                                                     "source": "told", "via": "fora:o barqueiro", "event": "@0"}}])
+                                                                     "source": "told", "via": "fora:o barqueiro", "event": "@0", "link": "npc_bruno"}}])
         self.play(time={"advance_minutes": 1440})
         tid, _ = turns_mod.new_turn(self.reopen(), "chamo o Davi", "social.talk")
         res = turns_mod.add_pieces(self.reopen(), [f"set scene.present {PC},npc_bruno,npc_carla,npc_davi",
@@ -246,12 +246,16 @@ class KnowledgeTest(SandboxCase):
         self.assert_refused("KNOWLEDGE_NO_SOURCE", events=[alone], knowledge_changes=[told(event="@0")])
         self.assert_refused("KNOWLEDGE_NO_SOURCE", facts=[{"statement": "Ana deu lance no moinho", "about": [PC], "secret": True}],
                             knowledge_changes=[told(fact="@f0")])
-        self.play(events=[dict(alone, witnesses=["npc_bruno"])], knowledge_changes=[told(event="@0")])
+        seen = dict(alone, witnesses=["npc_bruno"])  # shaka T000091: testemunha além do PC não basta, pede o elo ou o público
+        self.assert_refused("KNOWLEDGE_NO_SOURCE", events=[seen], knowledge_changes=[told(event="@0")])
+        self.assert_refused("KNOWLEDGE_NO_SOURCE", events=[seen], knowledge_changes=[told(event="@0", link=PC)])
+        self.play(events=[seen], knowledge_changes=[told(event="@0", link="npc_bruno")])
+        self.play(events=[dict(alone, public_summary="alguém deu lance no moinho")], knowledge_changes=[told(event="@0")])
         self.play(facts=[{"statement": "Ana deu lance no moinho", "about": [PC]}], knowledge_changes=[told(fact="@f0")])
         fid = self.load("world/facts.json")["facts"][-1]["id"]
         self.play(knowledge_changes=[told(fact=fid), {"holder": "npc_davi", "item": {  # sem o PC no about: sem cobrança
             "belief": "O moinho vai a leilão", "source": "told", "via": "fora:o leiloeiro"}}])
-        self.assertEqual(sum("lance no lote" in k["belief"] for k in self.load("knowledge/npc_davi.json")["items"]), 3)
+        self.assertEqual(sum("lance no lote" in k["belief"] for k in self.load("knowledge/npc_davi.json")["items"]), 4)
 
     def test_npc_with_a_plan_entering_and_deciding_in_the_same_batch_is_refused(self):
         """Leva 45 (decisão do autor, 2026-10-27): na simulação, o GM fez o Ulrich esconder o guarda que o plano gravado

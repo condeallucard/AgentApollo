@@ -608,6 +608,12 @@ def unrecorded_ties(c: Campaign, npc: str) -> list[str]:
                   if chars[b].get("kind") == "npc" and chars[b].get("status") != "dead")
 
 
+def seal_host(c: Campaign, npc: str) -> str | None:
+    """Quem guarda o selado (rules/combat.json#conditions.selado: o inside, ou o portador dos sentidos); None se não está selado."""
+    held = next((x for x in (c.character(npc) or {}).get("conditions") or [] if isinstance(x, dict) and x.get("id") == "selado"), None)
+    return None if held is None else str(held.get("inside") or held.get("shares_senses_with") or held.get("source") or "o selo")
+
+
 def motive_refs(c: Campaign, npc: str) -> set[str]:
     """O que vale como motivo citado (--motive) de uma iniciativa fora de cena: objetivo (G…), intenção (i1, i2…), 'plano',
     evento do ledger (E…), facção dele, NPC ligado e o PC se há vínculo; o K vai em --uses (rules/social.json#npc_initiative)."""
@@ -623,6 +629,7 @@ def motive_refs(c: Campaign, npc: str) -> set[str]:
     wants = wants_pc(c.character(npc) or {}) and not pc_minor(c)
     refs |= {f"gatilho:{t['id']}" for t in prof.get("triggers") or [] if isinstance(t, dict) and t.get("estado") == "pendente"}
     toward = bond_with_pc(c, npc) is not None or st.get("stance_vs_pc") or wants  # recado nº 35 do Designer
+    refs |= {seal_host(c, npc)} - {None}  # o selado age por dentro, pelo portador
     return refs | ({pc} if toward else set()) | ({"desejo"} if wants else set())  # o desejo dela é motivo (leva 133)
 
 
@@ -864,6 +871,10 @@ def initiative_moves(c: Campaign, npc: str, away: bool = False) -> list[tuple[st
     st = c.load(f"agent_state/{npc}.json", {})
     pc = c.meta.get("player_character")
     name = lambda n: ((c.character(n) or {}).get("profile") or {}).get("name") or n  # noqa: E731
+    if host := seal_host(c, npc):  # a Kurama no Shaka sorteou 'situação dramática com o Sasuke' (shaka T000098)
+        return [("por_dentro", f"está selado dentro de {name(host)} ({host}): age só por dentro do selo, falando com o portador "
+                               f"ou pressionando o selo pelo que quer; nada fora dele nem com terceiros (rules/combat.json#"
+                               f"conditions.selado) (motivo: {host})"), NOTHING]
     ledger = [e for rel in c.listdir("events") for e in c.load(rel).get("events", [])]
     eligible: list[tuple[str, str]] = []
     adv = advance_text(c, npc, st)

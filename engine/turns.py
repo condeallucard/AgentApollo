@@ -254,7 +254,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
                                    --initiative --consent (sinais, sem valor: escrever 'true' recusa o lote)
                                    --refused "<limite:id|barreira:E…|resposta>|<o que negou>" (repete; negativa da dádiva viva, origins.json#patron.gift)
   know <quem> <crença> --source …  --about --via --confidence --secret --false --fact --label <rótulo> (o npc cita @<rótulo>)
-                                   --event E… (o que viu) --limit <portador>:<traço>:<limite> (o fato de UM limite de poder de outra obra)
+                                   --event E… (o que viu) --elo <id> (no told por fora: do PC, quem do evento passou a notícia) --limit <portador>:<traço>:<limite> (o fato de UM limite de poder de outra obra)
                                    --reach r<n> (no portador _public: a faixa da rolagem do engine reach; rules/social.json#public_reach)
                                    retirar (só meta.retcon): set knowledge_changes '{"holder": "npc_x", "retract": "K…", "reason": "retcon:<motivo>"}' --append
   fact <afirmação>                 --about --tags --by --domain --secret
@@ -323,7 +323,7 @@ def piece_parser() -> argparse.ArgumentParser:
     k.add_argument("holder")
     k.add_argument("belief")
     k.add_argument("--source", required=True)
-    for flag in ("--about", "--via", "--fact", "--event", "--limit", "--reach"):  # --limit <portador>:<traço>:<limite> (combat.json#outside_powers.limits)
+    for flag in ("--about", "--via", "--fact", "--event", "--elo", "--limit", "--reach"):  # --limit <portador>:<traço>:<limite> (combat.json#outside_powers.limits)
         k.add_argument(flag)  # --reach r<n>: o post no portador _public, com a faixa da rolagem do engine reach
     k.add_argument("--confidence", default="high")
     k.add_argument("--label")
@@ -802,7 +802,7 @@ def _npc(c: Campaign, turn: dict, a) -> tuple:
 
 def _know(c: Campaign, turn: dict, a) -> tuple:
     item = {"belief": a.belief, "about": _ids(a.about), "source": a.source, "confidence": a.confidence}
-    for key, value in (("via", a.via), ("fact", a.fact), ("event", a.event), ("limit", a.limit), ("secret", a.secret or None),
+    for key, value in (("via", a.via), ("fact", a.fact), ("event", a.event), ("link", a.elo), ("limit", a.limit), ("secret", a.secret or None),
                        ("accurate", False if a.inaccurate else None), ("reach", {"roll": a.reach} if a.reach else None)):
         if value is not None:
             item[key] = value
