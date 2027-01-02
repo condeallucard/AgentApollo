@@ -167,6 +167,31 @@ class AttackTest(CombatCase):
         res = combat.run_attack(self.reopen(), "npc_norte", "npc_lobo", weapon="espada", nonlethal=True, turn=tid, rng=scripted(10))
         self.assertEqual(res["rolls"][0]["mode"], "dis")
 
+    def test_narrated_hp_is_the_one_the_turn_writes(self):
+        """A prosa diz o PV que o op grava (achado shaka T000094: a sobra numa linha à parte, gravado 114 → 72, narrado 93);
+        e a saída do attack põe o total e o 💥 na primeira linha."""
+        from engine.cli import _damage_head
+
+        tid = self.propose(intent={"type": "combat.attack"})
+        res = combat.run_attack(self.reopen(), "npc_lilia", "npc_lobo", weapon="espada", turn=tid, rng=scripted(15, 3))
+        after = res["hp_after"]
+        self.assertLess(after, 30)
+        head = _damage_head(res).splitlines()[0]
+        self.assertTrue(head.startswith(f"🧮 dano {res['damage']}"), head)
+        self.assertIn(f"npc_lobo: PV 30 → {after}", head)
+        c = self.reopen()
+        turn = c.load_copy(f"turns/{tid}.json")
+        turn["narrative"] = f"O lobo cai de lado. Lobo PV 30 → {after + 1}."
+        c.write_now(f"turns/{tid}.json", turn)
+        self.assertIn("POOL_NARRATED", self.refused(tid))
+        turn["narrative"] = f"O lobo cai de lado. Lobo PV 30 → {after}; a Lilia, PV 12 → 11 ontem, nem sente."
+        c.write_now(f"turns/{tid}.json", turn)
+        self.assertIn("POOL_NARRATED", self.refused(tid))  # o PV que nenhum op do turno grava
+        turn["narrative"] = f"O lobo cai de lado. Lobo PV 30 → {after}. A Lilia o amarra; ele acorda, PV 30 → 1."
+        turn["state_changes"].append(op("rules", "set", "entities/characters/npc_lobo.json", "stats.hp.current", 1, reason="acorda"))
+        c.write_now(f"turns/{tid}.json", turn)
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])  # o set guarda o valor de antes (sono, nocaute, clone)
+
     def test_god_rank_damage_is_narrative_not_a_small_number(self):
         """Anti-nerf (SM §35; combat.json#sword_rank_extra_damage): espada Deus não vira '1d8+mod' — resolve na escala."""
         god = character("npc_espada_deus", name="Espada-Deus", attrs={"FOR": 20, "AGI": 20}, sword_rank="deus", carried=ARMS)

@@ -607,6 +607,17 @@ def cmd_initiative(args) -> int:
     return _out(args, True, res, res["line"], warnings=_loose(c, args))
 
 
+def _damage_head(res: dict) -> str:
+    """O total do dano e o PV que fica na primeira linha: a sobra vem numa linha 🎲 à parte e o 💥 no fim, e a saída cortada
+    (head) escondia a soma (achado shaka T000094: 6d8 = 21 na primeira linha, 3d8 = 21 da sobra abaixo, gravado 114 → 72)."""
+    boom = [ln[2:].strip() for ln in str(res.get("line") or "").splitlines() if ln.startswith("💥 ")]
+    if not boom or not res.get("damage"):
+        return res["line"]
+    taken = res.get("taken")
+    return (f"🧮 dano {res['damage']}" + (f", leva {taken}" if taken is not None and taken != res["damage"] else "")
+            + f" (a soma dos 🎲 de dano, a sobra junto) · {boom[-1]}\n" + res["line"])
+
+
 def cmd_attack(args) -> int:
     c = Campaign.open(args.campaign)
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
@@ -619,13 +630,13 @@ def cmd_attack(args) -> int:
                               if bad else "--cast precisa de --turn (o cast é do turno proposto)")
         res = combat.run_spell_attack(c, args.attacker, args.target, args.cast, turn=args.turn, nonlethal=args.nonlethal,
                                       apara=args.apara, tecnica_alvo=args.tecnica_alvo, cupula=args.cupula, opening=args.abertura)
-        return _out(args, True, res, res["line"], warnings=_loose(c, args))
+        return _out(args, True, res, _damage_head(res), warnings=_loose(c, args))
     res = combat.run_attack(c, args.attacker, args.target, weapon=args.weapon, attr=args.attr, mode=mode, turn=args.turn,
                            nonlethal=args.nonlethal, discipline=args.discipline, tecnica=args.tecnica, apara=args.apara,
                            esquiva=args.esquiva, tecnica_alvo=args.tecnica_alvo, protetor=args.protetor,
                            defesa_total=args.defesa_total, oportunidade=args.oportunidade, sem_ferir=args.sem_ferir,
                            cupula=args.cupula, cabecas=args.cabecas, porte=args.porte, opening=args.abertura)
-    return _out(args, True, res, res["line"], warnings=_loose(c, args))
+    return _out(args, True, res, _damage_head(res), warnings=_loose(c, args))
 
 
 def cmd_area(args) -> int:

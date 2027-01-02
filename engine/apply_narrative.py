@@ -1356,3 +1356,57 @@ def check_first_look(c: Campaign, turn: dict, rep: Report, looks: list[str]) -> 
                                              f"a até 900 caracteres da primeira vez que o nome aparece (rules/narration.json#portrait.slots; recado nº 39 A)")
 
 
+
+
+
+def _pool_values(start: int, ops: list[dict]) -> set[int]:
+    """Os valores que o recurso toma no turno, em qualquer ordem dos inc (a prosa conta os gastos na ordem da cena, não na dos
+    ops): o começo somado a cada subconjunto dos inc; o set recomeça a conta."""
+    seen = front = {start}
+    for op in ops:
+        v = int(op["value"])
+        front = {v} if op["op"] == "set" else front | {x + v for x in front} if len(front) < 4096 else {max(front) + v}
+        seen = seen | front
+    return seen
+
+
+def check_narrated_pools(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """«PV a → b» (e o recurso do universo, universe.json#resource.label) na prosa é o que o turno grava: os dois valores saem
+    do que algum arquivo que o turno muda naquele recurso toma no turno, como o 🎲 sai da rolagem (achado shaka T000094: o dano
+    6d8 + a sobra 3d8 gravou 114 → 72 e a prosa disse 93). Medido nos dois repositórios: 55 turnos com o par e um op no
+    recurso, 2 divergentes, os dois erros (dante T000042, shaka T000094). Turno sem op no recurso não se confere (a prosa pode
+    lembrar o PV de antes), nem o op sem número ou a ficha nova no turno."""
+    paths = {"pv": "stats.hp.current", str(c.universe.resource["label"]).lower(): "stats.mana.current"}
+    pairs = re.findall(rf"\b({'|'.join(map(re.escape, paths))})\s*(\d+)\s*(?:→|->)\s*(\d+)", turn.get("narrative") or "", re.I)
+    if not pairs:
+        return
+    from .ops import get
+
+    per: dict[str, dict[str, list]] = {}
+    blind: set[str] = set()
+    for op in turn.get("state_changes") or []:
+        path, rel = op.get("path"), str(op.get("file") or "")
+        if path not in paths.values():
+            continue
+        try:
+            start = get(originals.get(rel), path)
+        except Exception:
+            start = None
+        if op.get("op") not in ("inc", "set") or not isinstance(op.get("value"), (int, float)) or not isinstance(start, (int, float)):
+            blind.add(path)
+            continue
+        per.setdefault(path, {}).setdefault(rel, [int(start)]).append(op)
+    bad = []
+    for word, a, b in pairs:
+        path, a, b = paths[word.lower()], int(a), int(b)
+        if path not in per or path in blind or a == b:
+            continue
+        vals = {rel: _pool_values(ops[0], ops[1:]) for rel, ops in per[path].items()}
+        if not any(a in v and b in v for v in vals.values()):
+            got = "; ".join(f"{PurePosixPath(rel).stem} {ops[0]} → {c2}" for rel, ops in per[path].items()
+                            for c2 in [sorted(vals[rel] - {ops[0]})])
+            bad.append(f"«{word} {a} → {b}» (o turno grava {got})")
+    if bad:
+        rep.error("POOL_NARRATED", "a narração diz um valor que o turno não grava: " + "; ".join(bad) + ". O número da prosa sai "
+                                   "da linha 🧮 do attack (o total dos 🎲 de dano, a sobra junto, e o PV que fica) ou do op; "
+                                   "corrija a prosa com set narrative ou o op, antes do apply")
