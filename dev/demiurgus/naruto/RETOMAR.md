@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 386 (2027-01-02) nos dois repositórios, achado shaka T000094: a narração com «PV a → b» (e o recurso do universo, resource.label) que nenhum op do turno grava é recusada no apply e no ensaio do turn add (POOL_NARRATED; medido 55 turnos, 2 divergentes, os dois erros: dante T000042 e shaka T000094); o attack (e o --cast) abre com a linha 🧮 dano total (a sobra junto) · PV a → b. Na mesa (ao vivo): o scene.situation do Meizu regravado com 72; a linha T000094 está em achados_feitos e sai de dev/achados.md ao juntar a mesa na main (as do T000047 ao T000068 também já estão feitas, levas 376-382). Medido e não feito: contar o 🎲 por ocorrência (7 de 409 turnos, rolagens em massa da klein). Aberto, para o autor: a janela da obra no fio do topo (o Danzō não age antes do marco da fila; pede física). Segue a P-13 (a grade de ações: esconder, procurar, furtar) do Naruto.
-- **Escrito em:** 2027-01-02 02:03 UTC
+- **Próximo passo:** Levas 386 e 387 (2027-01-02) no main dos dois repositórios. 387, achado shaka T000095: o PC_SPEECH_INDIRECT não lê mais a lista «X, Y e Z» como vocativo nem «falar com o <PC>» como fala do PC (medido: as mesmas 3 recusas do histórico antes e depois). 386, achado shaka T000094: «PV a → b» (e o resource.label) que nenhum op do turno grava recusa no apply e no turn add (POOL_NARRATED; 55 turnos, 2 divergentes, os dois erros); o attack abre com a linha 🧮 (dano total com a sobra · PV a → b). Na mesa (ao vivo, OOC enviado): juntar a main na branch da mesa; tirar de dev/achados.md as linhas T000094 e T000095 (e as do T000047 ao T000068, feitas nas levas 376-382); o scene.situation do Meizu com 72. Medido e não feito: contar o 🎲 por ocorrência (7 de 409 turnos, rolagens em massa da klein). Aberto, para o autor: a janela da obra no fio do topo (o Danzō não age antes do marco da fila; pede física). Segue a P-13 (a grade de ações: esconder, procurar, furtar) do Naruto.
+- **Escrito em:** 2027-01-02 02:10 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
