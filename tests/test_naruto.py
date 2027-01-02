@@ -161,6 +161,38 @@ class NarutoSheetCase(SandboxCase):
         self.c = Campaign.open("sonda")
 
 
+class NarutoClockCanonTest(NarutoSheetCase):
+    """Achado shaka T000003 (visto no T000090): o Mestre criou o fio da Raiz fechando num convite, e o card do cânone diz
+    ameaça para o PC com vínculos; o turn add mostra o 📚 da reação de quem o relógio liga, na hora de escrever o destino."""
+
+    def test_the_clock_destiny_shows_how_the_card_reacts_to_the_pc(self):
+        from engine.turns import clock_canon_lines
+        fdir = self.c.root / "entities" / "factions"
+        fdir.mkdir(parents=True, exist_ok=True)
+        (fdir / "fac_raiz.json").write_text(json.dumps({"id": "fac_raiz", "name": "Raiz", "canon_ref": "org_raiz_ne_a_organizacao_de_danzo",
+                                                        "clocks": []}), encoding="utf-8")
+        (fdir / "fac_sem.json").write_text(json.dumps({"id": "fac_sem", "name": "Sem card", "clocks": []}), encoding="utf-8")
+        c = Campaign.open("sonda")
+        thread = {"id": "thread_olho", "title": "O olho da Raiz", "status": "active", "related": ["fac_raiz", "fac_sem"],
+                  "on_complete": "a Raiz chama o PC para uma conversa"}
+        lines = clock_canon_lines(c, {"state_changes": [{"op": "append", "file": "threads.json", "path": "threads", "value": thread}]})
+        self.assertEqual(len(lines), 1)
+        self.assertIn("AMEAÇA", lines[0])
+        self.assertIn("«a Raiz chama o PC para uma conversa»", lines[0])
+        clock = [{"op": "set", "file": "entities/factions/fac_raiz.json", "path": "clocks[id=clk_x].on_complete", "value": "o dossiê"}]
+        self.assertIn("«o dossiê»", clock_canon_lines(c, {"state_changes": clock})[0])
+        self.assertEqual(clock_canon_lines(c, {"state_changes": [{"op": "set", "file": "threads.json", "path": "threads[id=x].hook",
+                                                                  "value": "y"}]}), [])
+        from engine.world import compute_tick
+        day = c.today()
+        (c.root / "threads.json").write_text(json.dumps({"threads": [dict(thread, clock={"segments": 1, "filled": 0, "cadence_days": 1,
+                                                                                          "next_tick_day": day + 1})]}), encoding="utf-8")
+        c = Campaign.open("sonda")
+        done = [p for p in compute_tick(c, day, day + 1, {"minute": 0})["pending"] if p.startswith("Fio thread_olho completou")]
+        c.discard()
+        self.assertIn("📚 Raiz reage ao PC (org_raiz_ne_a_organizacao_de_danzo): Um PC forte", done[0])
+
+
 class NarutoMoneyLabelTest(NarutoSheetCase):
     def test_money_speaks_ryo_and_the_mt_keeps_cobres(self):
         """DEM-20261129-04 (autor, 29/11): o engine dizia 'cobres' em 16 mensagens e no fato da ordem delegada; no Naruto, que
@@ -613,6 +645,41 @@ class NarutoSkipTest(NarutoSheetCase):
         self.assertGreaterEqual(n, 10)
         self.assertGreater(c.character("pc_shin")["money"]["copper"], money + 5000 * n - 1)
         self.assertEqual(len([ln for ln in tick["report"] if ln.startswith("⏰ Companhia Gatō")]), 1)  # 1→3/3, uma linha
+
+    def test_turn_add_shows_what_the_skip_block_pays_before_the_prose(self):
+        """Achados shaka T000082 e T000090: o skip resolvia as designações e pagava o PC só no apply, com a narração já
+        escrita; o turn add mostra o 🌍 com o total, e o apply grava o mesmo número (o dado do ensaio no dice/log)."""
+        from engine import turns as turns_mod
+        c = self.konoha()
+        self.played(c, "fila_01_formacao_dos_times_de_genin")
+        money = c.character("pc_shin")["money"]["copper"]
+        turns_mod.new_turn(Campaign.open("konoha"), "skip de dez dias", "time.skip")
+        res = turns_mod.add_pieces(Campaign.open("konoha"), [f"set time.advance_minutes {10 * 1440}"])
+        line = next(ln for ln in res["tick"] if "🗂️ designação" in ln)
+        self.assertTrue(res["tick"][0].startswith("🌍 O apply vai gravar"))
+        paid = int(re.search(r"pagamento somado (\d+)", line)[1])
+        self.assertGreater(paid, 0)
+        turns_mod.add_pieces(Campaign.open("konoha"), ["set narrative 'Dez dias de missões D pela vila.'"])
+        c = Campaign.open("konoha")
+        tid = turns_mod.next_turn_id(c)
+        from engine.apply import apply_turn
+        done = apply_turn(c, tid)
+        self.assertIn(line.strip(), done["world_tick"]["report"])
+        self.assertEqual(Campaign.open("konoha").character("pc_shin")["money"]["copper"], money + paid)
+
+    def test_the_queue_event_already_played_says_how_to_close_it(self):
+        """Achado shaka T000090: a formação jogada no dia 9 seguia como '📜 ainda não está na agenda' e o agendado passado
+        era recusado; a pendência diz o caminho (done com o evento), e o dia de hoje não o diz."""
+        from engine.world import canon_queue_due
+        c = self.konoha()
+        self.assertNotIn("já passou", canon_queue_due(c, c.today())[0])
+        root = c.root / "campaign.json"
+        meta = json.loads(root.read_text(encoding="utf-8"))
+        meta["start_day"] = c.today() - 5
+        root.write_text(json.dumps(meta), encoding="utf-8")
+        line = canon_queue_due(Campaign.open("konoha"), c.today())[0]
+        self.assertIn("fila_01_formacao_dos_times_de_genin", line)
+        self.assertIn("status done e fulfilled_by", line)
 
     def test_the_skip_refuses_to_pass_the_pcs_event_of_today(self):
         from engine import turns as turns_mod

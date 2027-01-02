@@ -497,10 +497,11 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     if not rep.ok:  # só a narração faltava
         c.discard()
         rep.warnings = fresh  # o aviso do estado novo chega ao turn add, antes da prosa (DEV-20261202-SL-23: o OVERLOADED de 444 kg)
+        rep.world_tick = turn.get("world_tick")  # o que o tick vai gravar chega ao turn add antes da prosa (shaka T000082, T000090)
         raise _fail(rep)
     if dry_run:
         c.discard()
-        return ApplyResult(ok=True, dry_run=True, turn=turn["turn"], written=[], warnings=fresh)
+        return ApplyResult(ok=True, dry_run=True, turn=turn["turn"], written=[], warnings=fresh, world_tick=turn.get("world_tick"))
     stage_state_seal(c, tuple(turn.get("adopt") or ()))  # o selo do estado (leva 133: STATE_EDITED_OUTSIDE no turn new)
     written = c.commit()
     _remember_standing(c, post)  # o estado gravado é o que o post validou (o selo o validate não lê)
@@ -780,8 +781,11 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                 rep.error("SCHEDULED_DUP_ID", f"{rel}: {', '.join(new)} já existe em scheduled; o agendado novo leva o id do "
                                               f"engine (turn add schedule …), não um escrito à mão")
             old = {s.get("id") for s in (before or {}).get("scheduled") or [] if isinstance(s, dict)}
+            ledger = {e.get("id") for r in c.listdir("events") for e in c.load(r).get("events", [])}
+            # o que já foi jogado entra como registro: done com o evento do ledger que o fez (achado shaka T000090, a fila_01)
             past = [f"{s.get('id')} (day {s.get('day')})" for s in (after or {}).get("scheduled") or [] if isinstance(s, dict)
-                    and s.get("id") not in old and isinstance(s.get("day"), int) and s["day"] < c.today()]
+                    and s.get("id") not in old and isinstance(s.get("day"), int) and s["day"] < c.today()
+                    and not (s.get("status") == "done" and s.get("fulfilled_by") in ledger)]
             pc = c.meta.get("player_character")
             loose = [str(s.get("id")) for s in (after or {}).get("scheduled") or [] if isinstance(s, dict) and s.get("id") not in old
                      and pc in ((s.get("event") or {}).get("actors") or []) and not isinstance(s.get("waits_pc"), bool)]
@@ -790,7 +794,8 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                                                f"PC (cena com ele), false o mundo faz sem ele (turn add schedule … --waits-pc sim|nao)")
             if past:  # o day é absoluto: o 14 escrito à mão venceu no tick seguinte
                 rep.error("SCHEDULED_PAST", f"{rel}: {', '.join(past)} antes de hoje ({c.today()}): o day é o dia absoluto; "
-                                            f"turn add schedule +N|<data> converte")
+                                            f"turn add schedule +N|<data> converte; o que já foi jogado vai com status done e "
+                                            f"fulfilled_by <E… do evento que o fez>")
             for s in (after or {}).get("scheduled") or []:
                 problem = contest_issue(c, s["contest"], (s.get("event") or {}).get("actors"))                     if isinstance(s, dict) and s.get("contest") and s.get("id") not in old else None
                 if problem:

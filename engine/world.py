@@ -1473,6 +1473,23 @@ def routine_close(c: Campaign, start_abs: int, end_abs: int, report: list[str]) 
             report.append(f"🏋️ {(ch.get('profile') or {}).get('name') or cid} treinou fora de cena (rotina, dado semeado): {'; '.join(said)}")
 
 
+def canon_react(c: Campaign, ids: list) -> str:
+    """O card de quem o relógio liga, na consequência que o World decide (achado shaka T000003: o fio da Raiz fechava num
+    convite contra o card do Danzō); vazio sem card com reação."""
+    return "".join(f"; {o}" for o in canon_react_lines(c, ids))
+
+
+def canon_react_lines(c: Campaign, ids: list) -> list[str]:
+    from .canon import canon_reaction
+
+    out = []
+    for x in dict.fromkeys(ids):
+        ent = c.character(str(x)) or c.faction(str(x)) or {}
+        if ent.get("kind") != "pc" and ent.get("canon_ref") and (how := canon_reaction(c.universe, ent["canon_ref"])):
+            out.append(f"📚 {(ent.get('profile') or {}).get('name') or ent.get('name') or x} reage ao PC ({ent['canon_ref']}): {how}")
+    return out
+
+
 def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict, skip: bool = False) -> dict:
     """Prepara (stage) as mudanças do tick e devolve eventos, conhecimento e relatório. ``skip``: o turno time.skip, em que o
     recorrente com skip_block se resolve em bloco (skip_block)."""
@@ -1505,6 +1522,7 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict, ski
                                      "consequence_of": f"{fid}_{clk.get('id')}",
                                      "description": f"Consequência devida — {fac.get('name', fid)}: {clk.get('on_complete', '')}"})
                 pending.append(f"Relógio cheio ({fid}/{clk.get('id')}): decidir o que isso muda na ficção (papel World)"
+                               f"{canon_react(c, [fid])}"
                                f"; fica no recap como {sid} até o evento ou a decisão que a concretiza levar --fulfills {sid} "
                                f"(sem efeito além do que já se vê: um evento world que diga por quê, com --fulfills)")
         if changed:
@@ -1575,6 +1593,7 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict, ski
                                  "consequence_of": t.get("id"),
                                  "description": f"Consequência devida — {t.get('title')}: {t.get('on_complete', '')}"})
             pending.append(f"Fio {t.get('id')} completou: consequência natural, nunca punição (SM §38)"
+                           f"{canon_react(c, t.get('related') or [])}"
                            f"; fica no recap como {sid} até o evento ou a decisão que a concretiza levar --fulfills {sid} "
                            f"(sem efeito além do que já se vê: um evento world que diga por quê, com --fulfills)")
     if tchanged:
@@ -1802,9 +1821,11 @@ def _queue_when(c: Campaign, ws: dict, r: dict) -> str:
     if base is None or not m:
         return "com dia e porquê "
     lo, hi = int(m[1]), int(m[2] or m[1])
+    played = (f"; o dia já passou: se a mesa o jogou, o agendado vai com status done e fulfilled_by <E… do evento> "
+              if int(base) + hi < c.today() else " ")  # achado shaka T000090: a fila_01 jogada no dia 9 não tinha como sair
     if lo == hi:
-        return f"no dia {int(base) + lo} ({iv['from']} + {lo} dias, rules do cânone: interval) "
-    return f"entre os dias {int(base) + lo} e {int(base) + hi} (roll --why 1d{hi - lo + 1}, somar {int(base) + lo - 1}) "
+        return f"no dia {int(base) + lo} ({iv['from']} + {lo} dias, rules do cânone: interval){played}"
+    return f"entre os dias {int(base) + lo} e {int(base) + hi} (roll --why 1d{hi - lo + 1}, somar {int(base) + lo - 1}){played}"
 
 
 def _queue_how(c: Campaign, r: dict) -> str:

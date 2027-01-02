@@ -333,6 +333,7 @@ def cmd_turn_add(args) -> int:
     text += [f"⏳ pendente (já estava no turno, o retrato da ficha que o dado acabou de rolar, ou o menu que a narração traz): [{e['code']}] {e['message']}"
              for e in res["pending"]] or ["   o turno já passa no apply"]
     text.append(f"🧭 Cabeçalho: {res['header']} · {res['clock']}")
+    text += res["tick"]  # o mundo que o apply grava (o skip que paga o PC), antes da prosa
     text += res["signatures"]
     text += res["look"]  # o retrato do card da obra (canon_ref) que a ficha copia
     text += res["race"]  # a raça do NPC novo: o dado da demografia ou a escolha do Mestre (rules/races.json#demography)

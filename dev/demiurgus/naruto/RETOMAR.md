@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 384 (2027-01-01) nos dois repositórios: a pergunta ao grupo é de quem o lidera (GROUP_QUESTION no check_pc_silent_menu; o PC_SILENT_MENU só cobra a fala do PC na fala ao grupo se ele lidera uma facção; policies/narration.md §1; shaka T000085). A mesa já fez os retcons T000071 e T000072 (poder da era do ano 0; K0112; natureza de nascença). Aberto na mesa, achado [DEV] shaka T000082: o skip que atravessa um agendado de missão só o resolve no apply, depois da narração escrita (proposta: o turn add avisa o que o apply vai resolver e pagar). Os achados T000047 a T000070 e o T000085 estão em achados_feitos: ao juntar a mesa na main, as linhas saem de dev/achados.md. Segue a P-13 (a grade de ações: esconder, procurar, furtar) do Naruto.
-- **Escrito em:** 2027-01-01 16:30 UTC
+- **Próximo passo:** Leva 385 (2027-01-02) nos dois repositórios, três achados shaka: o turn add mostra o 🌍 do tick do ensaio antes da prosa (o skip_block com o total que o apply grava; T000082, T000090); o 📚 da reação do card (lore.reage_ao_pc ou 'REAÇÃO A UM PC') ao escrever o on_complete de fio ou relógio de facção e quando ele enche (T000003, o fio da Raiz); o agendado passado entra como registro com status done e fulfilled_by de um evento (a fila_01 do T000090). Na mesa (ao vivo): a fila_01 fecha com o fix do registro (fulfilled_by E000001); o on_complete do fio da Raiz se alinha ao card num turno do World (o T000091 já o fez). Aberto, para o autor: a janela da obra no fio do topo (o Danzō não age antes do marco da fila; pede física). As linhas T000082, T000003 e as duas do T000090 estão em achados_feitos: ao juntar a mesa na main, saem de dev/achados.md. Segue a P-13 (a grade de ações: esconder, procurar, furtar) do Naruto.
+- **Escrito em:** 2027-01-02 00:37 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

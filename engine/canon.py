@@ -104,6 +104,18 @@ def canon_look(u: Universe, cid: str, year: int | None = None) -> str | None:
     return " · ".join([rec["appearance"]] + [f"{k} {rec[f]}" for f, k in (("age", "idade"), ("height", "altura")) if rec.get(f)])
 
 
+def canon_reaction(u: Universe, cid: str) -> str | None:
+    """Como o card reage ao PC: o lore.reage_ao_pc da pessoa, ou o fato 'REAÇÃO A UM PC…' da organização (o formato do
+    cânone transposto; só o Naruto o tem hoje, nos outros universos é None). Achado shaka T000003/T000090: o fio da Raiz
+    fechava num convite, e o cânone do projeto diz ameaça para o PC com vínculos."""
+    rec = u.canon_get(cid) or {}
+    if (rec.get("lore") or {}).get("reage_ao_pc"):
+        return str(rec["lore"]["reage_ao_pc"])
+    claim = next((str(f.get("claim")) for f in rec.get("facts") or [] if isinstance(f, dict)
+                  and str(f.get("claim") or "").upper().startswith("REAÇÃO A UM PC")), None)
+    return re.sub(r"^REAÇÃO A UM PC[^→:]*[→:]?\s*", "", claim) if claim else None
+
+
 def canon_mind(u: Universe, cid: str, year: int | None = None) -> str | None:
     """O que o card diz da pessoa além do corpo (lore: patamar, retrato, quer, reage_ao_pc, fraqueza; a idade e a altura da
     era), para o papel NPC decidir como a obra o escreveu (leva 342: o Kakashi do Naruto chegava à cena sem nada do card).

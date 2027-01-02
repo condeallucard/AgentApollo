@@ -520,6 +520,51 @@ def race_lines(c: Campaign, turn: dict) -> list[str]:
     return out
 
 
+def tick_preview(tick: dict | None) -> list[str]:
+    """O mundo que o apply vai gravar neste turno, do ensaio do turn add, antes da prosa: o skip resolvia as designações e
+    pagava o PC só no apply, com a narração já escrita contra (achados shaka T000082 e T000090, 9 missões D e 221.668 ryō
+    que a prosa não trazia). O dado do skip_block já está no dice/log: o total do ensaio é o do apply."""
+    if not tick or not (tick.get("report") or tick.get("pending")):
+        return []
+    block = [p for p in tick.get("pending") or [] if p.startswith("🗂️")]
+    rest = len(tick.get("pending") or []) - len(block)
+    return ([f"🌍 O apply vai gravar o mundo do dia absoluto {tick.get('from_day')} ao {tick.get('to_day')} (o que muda o PC ou a cena vai "
+             f"à prosa, com o número; a narração não conta o contrário):"]
+            + [f"   {ln}" for ln in tick.get("report") or []] + [f"   ⏳ {ln}" for ln in block]
+            + ([f"   +{rest} pendência(s) do World, que saem no apply e no recap"] if rest else []))
+
+
+def clock_canon_lines(c: Campaign, turn: dict) -> list[str]:
+    """O 📚 de quem está ligado a um relógio cujo destino (on_complete) o turno escreve: fio (related) ou relógio de facção. O
+    Mestre criou o fio da Raiz fechando num convite, e o card diz ameaça para o PC com vínculos (achado shaka T000003, visto no
+    T000090); nada mostrava o card na criação, e os quatro ticks seguintes também não. Só mostra: o fio é projeção do World."""
+    threads = {t.get("id"): t for t in c.load("threads.json", {"threads": []}).get("threads", [])}
+    found: list[tuple[str, str, list]] = []  # (nome do relógio, on_complete, ids ligados)
+    for o in turn.get("state_changes") or []:
+        rel, v, path = str(o.get("file") or ""), o.get("value"), str(o.get("path") or "")
+        items = v if isinstance(v, list) else [v] if isinstance(v, dict) else []
+        if rel == "threads.json":
+            m = re.match(r"threads\[id=([^\]]+)\]", path)
+            if m and path.endswith("on_complete") and isinstance(v, str):
+                t = threads.get(m[1]) or {}
+                found.append((t.get("title") or m[1], v, list(t.get("related") or [])))
+            found += [(t.get("title") or t.get("id"), t["on_complete"], list(t.get("related") or []))
+                      for t in items if isinstance(t, dict) and t.get("on_complete")]
+        elif rel.startswith("entities/factions/"):
+            fid = rel.rsplit("/", 1)[-1].removesuffix(".json")
+            clocks = [k for x in items if isinstance(x, dict) for k in (x.get("clocks") or [x])]
+            if path.endswith("on_complete") and isinstance(v, str):
+                clocks.append({"on_complete": v, "name": path})
+            found += [(k.get("name") or fid, k["on_complete"], [fid]) for k in clocks if isinstance(k, dict) and k.get("on_complete")]
+    from .world import canon_react_lines
+
+    out = []
+    for name, dest, ids in found:
+        out += [f"{r} — o on_complete de '{name}' («{dest}») segue isso pelo que o PC é hoje (vínculos, visibilidade), ou o fio "
+                f"diz por que não" for r in canon_react_lines(c, ids)]
+    return out
+
+
 def canon_look_lines(c: Campaign, turn: dict) -> list[str]:
     """O retrato do card da obra para cada ficha que o turno cria com canon_ref (DEV-20261203-SL-38): a ficha o copia."""
     from .canon import canon_look, canon_mind, table_age, work_age
@@ -1332,16 +1377,19 @@ def _late_defaults(c: Campaign, turn: dict, origin: list[dict]) -> None:
             d.setdefault("perceived", [f"@{i}" for i, e in enumerate(events) if d["npc"] in (e.get("actors") or []) + (e.get("witnesses") or [])])
 
 
-def _dry_run(c: Campaign, rel: str, turn: dict) -> tuple[list[dict], list[dict]]:
+def _dry_run(c: Campaign, rel: str, turn: dict) -> tuple[list[dict], list[dict], dict | None]:
+    """(erros, avisos, world_tick): o tick que o apply vai gravar, calculado no ensaio (o dado do skip_block já fica no
+    dice/log e o apply o relê), ou None quando o ensaio parou antes dele."""
     c.stage(rel, turn)
     try:
-        return [], apply_turn(c, rel, dry_run=True).get("warnings", [])
+        res = apply_turn(c, rel, dry_run=True)
+        return [], res.get("warnings", []), res.get("world_tick")
     except ValidationFailed as exc:
-        return exc.report.errors, exc.report.warnings
+        return exc.report.errors, exc.report.warnings, getattr(exc.report, "world_tick", None)
     except EngineError as exc:
-        return [{"code": exc.code, "message": exc.message, "where": None}], []
+        return [{"code": exc.code, "message": exc.message, "where": None}], [], None
     except (ValueError, TypeError, KeyError, AttributeError) as exc:  # pedaço com tipo errado não derruba o engine
-        return [{"code": "BAD_INPUT", "message": f"{type(exc).__name__}: {exc}", "where": None}], []
+        return [{"code": "BAD_INPUT", "message": f"{type(exc).__name__}: {exc}", "where": None}], [], None
     finally:
         c.discard()
 
@@ -1417,7 +1465,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     stub_roll_ops(c, turn)  # o esboço que o lote completa rola como ficha nova
     _dissolve_clones(c, turn)
     _late_defaults(c, turn, origin)
-    errors, warnings = _dry_run(c, rel, turn)
+    errors, warnings, tick = _dry_run(c, rel, turn)
     # shortcut: erro pendente que para o apply antes do validate final esconde o erro de estado do lote novo
     # (o apply final ainda o pega); se o JSON à mão com erro virar comum, validar o lote também sem os pendentes
     if errors:  # o turno de antes só roda de novo quando há erro: o lote limpo custa um apply sem gravar
@@ -1460,8 +1508,8 @@ def add_pieces(c: Campaign, lines: list) -> dict:
              f"«{words(s['value'].get('description'))}»"
              for s in turn.get("state_changes") or [] if s.get("path") == "scheduled" and isinstance(s.get("value"), dict)]
     return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "summed": summed, "events": events, "refs": refs, "pending": errors, "warnings": warnings,
-            "header": head, "clock": clock_span(c, turn), "npcs_entering": entering_lines(c, turn), "signatures": signatures,
-            "sheet": sheet_roll_lines(c, turn), "race": race_lines(c, turn), "look": canon_look_lines(c, turn),
+            "header": head, "clock": clock_span(c, turn), "tick": tick_preview(tick), "npcs_entering": entering_lines(c, turn), "signatures": signatures,
+            "sheet": sheet_roll_lines(c, turn), "race": race_lines(c, turn), "look": canon_look_lines(c, turn) + clock_canon_lines(c, turn),
             "domain": ([x for x in [domain_first_scene(c, moved)] if x] if (moved := (turn.get("scene") or {}).get("location")) else [])
             + [treasury_line(o["value"]) + " (vai à prosa: recado nº 39 F)" for o in turn.get("state_changes") or []
                if o.get("op") == "create" and str(o.get("file") or "").startswith("world/domains/") and isinstance(o.get("value"), dict)]}

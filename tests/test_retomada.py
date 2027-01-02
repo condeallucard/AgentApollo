@@ -120,6 +120,15 @@ class ScheduledPastTest(SandboxCase):
                                     {"id": "SCH0002", "day": today + 3, "status": "pending", "description": "casacos prontos"})])
 
 
+    def test_what_was_already_played_enters_done_with_its_event(self):
+        """Achado shaka T000090: a fila_01 jogada no dia 9 não saía da pendência, porque o agendado passado com status done
+        era recusado; entra com fulfilled_by de um evento do ledger, e o id inventado segue recusado."""
+        row = {"id": "SCH0003", "day": 1, "status": "done", "description": "a feira que já foi", "fulfilled_by": "E999999"}
+        self.assert_refused("SCHEDULED_PAST", state_changes=[op("world", "append", "agent_state/world.json", "scheduled", row)])
+        eid = next(e["id"] for r in sorted((self.c.root / "events").glob("*.json"))
+                   for e in json.loads(r.read_text(encoding="utf-8")).get("events", []))
+        self.play(state_changes=[op("world", "append", "agent_state/world.json", "scheduled", dict(row, fulfilled_by=eid))])
+
 class StandingWarningsTest(SandboxCase):
     def test_refused_batch_does_not_repeat_the_standing_warnings(self):
         """Cada `turn add` recusado repetia os avisos crônicos da campanha (UNUSED_TRAIT ×8, CASUAL_FEATS_MISSING, FEW_THREADS)."""
