@@ -1390,11 +1390,14 @@ class CanonAgeDialTest(SandboxCase):
         db3 = {"INT": 14, "FOR": 14, "AGI": 18, "VIT": 14, "ESP": 16}
         lines = turns.canon_look_lines(c, {"state_changes": [{"op": "create", "file": "entities/characters/npc_sasuke.json",
                                                               "value": {"id": "npc_sasuke", "kind": "npc", "canon_ref": "char_uchiha_sasuke"}}]})
-        self.assertTrue(any(x.startswith("📊 npc_sasuke") and "DB2" in x and "AGI 14" in x for x in lines), lines)
+        self.assertTrue(any(x.startswith("📊 npc_sasuke") and "DB1" in x and "AGI 12" in x for x in lines), lines)  # leva 389: o DB1
         sasuke = character("npc_sasuke", canon_ref="char_uchiha_sasuke", location=None, birth=(year - 19, "primavera", 1), attrs=db3)
         c.write_now("entities/characters/npc_sasuke.json", sasuke)
         self.assertIn("CANON_ERA_AHEAD", validate_campaign(Campaign.open("poder")).warning_codes())
-        sasuke["stats"]["attributes"].update({"INT": 10, "FOR": 12, "AGI": 14, "VIT": 12, "ESP": 6})  # o piso do DB2, recuado ao ano 0
+        sasuke["stats"]["attributes"].update({"INT": 10, "FOR": 12, "AGI": 14, "VIT": 12, "ESP": 6})  # o piso do DB2: à frente do ano 0
+        c.write_now("entities/characters/npc_sasuke.json", sasuke)
+        self.assertIn("CANON_ERA_AHEAD", validate_campaign(Campaign.open("poder")).warning_codes())
+        sasuke["stats"]["attributes"].update({"INT": 8, "FOR": 8, "AGI": 12, "VIT": 8, "ESP": 6})  # o do DB1 (leva 389, Narutopedia)
         c.write_now("entities/characters/npc_sasuke.json", sasuke)
         self.assertNotIn("CANON_ERA_AHEAD", validate_campaign(Campaign.open("poder")).warning_codes())
 

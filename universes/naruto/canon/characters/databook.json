@@ -1545,6 +1545,34 @@
       "summary": "Hatake Kakashi: vila Konohagakure, posto Jounin",
       "eras": [
         {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "26",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "181 cm",
+          "peso": "67.5 kg",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 4.0,
+            "gen": 4.0,
+            "int": 4.5,
+            "for": 3.5,
+            "vel": 4.0,
+            "sta": 3.0,
+            "selos": 5.0
+          },
+          "piso_atributos": {
+            "INT": 18,
+            "FOR": 14,
+            "AGI": 16,
+            "VIT": 12,
+            "ESP": 16
+          },
+          "nota": "Narutopedia (naruto.fandom.com), o Stats (databook) e o infobox da página, lido em 2027-01-02, leva 389"
+        },
+        {
           "from_year": 1,
           "to_year": 2,
           "databook": "DB2",
@@ -1607,6 +1635,9 @@
       ],
       "facts": [
         {
+          "claim": "DB1: idade 26, posto Jounin (Narutopedia)"
+        },
+        {
           "claim": "DB2: idade 27, posto Jounin, personalidade Easygoing, laidback and calm"
         },
         {
@@ -1614,6 +1645,7 @@
         }
       ],
       "source": [
+        "DB1",
         "DB2",
         "DB3"
       ],
@@ -3734,6 +3766,62 @@
         "DB1"
       ],
       "confidence": "obra"
+    },
+    {
+      "id": "char_momochi_zabuza",
+      "type": "character",
+      "name": "Momochi Zabuza",
+      "summary": "Momochi Zabuza: vila Kirigakure (missing-nin), um dos Sete Espadachins da Névoa, o Demônio da Névoa Oculta",
+      "facts": [
+        {
+          "claim": "DB1: idade 26, posto Anbu na Parte I, missing-nin de Kirigakure e mercenário (Narutopedia); membro de org_os_sete_espadachins_da_nevoa"
+        },
+        {
+          "claim": "tentou o golpe contra o Quarto Mizukage, fugiu com a Kubikiribōchō e os Irmãos Demônio e trabalha para o Gatō para pagar o segundo golpe (Narutopedia, Naruto cap. 30)"
+        },
+        {
+          "claim": "natureza: suiton; jutsu do DB1 no projeto: Kirigakure no Jutsu (D), Mizu Bunshin (C), Suirou (C), Suiryuudan (B), Daibakufu (A) (source/world/JUTSU-DATABOOK.md)"
+        }
+      ],
+      "aliases": [
+        "Zabuza",
+        "o Demônio da Névoa Oculta"
+      ],
+      "source": [
+        "DB1",
+        "OBRA"
+      ],
+      "confidence": "obra",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "26",
+          "vila": "Kirigakure",
+          "posto": "Anbu",
+          "altura": "183 cm",
+          "peso": "72 kg",
+          "databook_numbers": {
+            "nin": 4.5,
+            "tai": 4.5,
+            "gen": 2.5,
+            "int": 3.0,
+            "for": 4.0,
+            "vel": 4.0,
+            "sta": 4.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 12,
+            "FOR": 16,
+            "AGI": 16,
+            "VIT": 16,
+            "ESP": 10
+          },
+          "nota": "Narutopedia (naruto.fandom.com), o Stats (databook) e o infobox da página, lido em 2027-01-02, leva 389"
+        }
+      ]
     },
     {
       "id": "char_morino_ibiki",
@@ -6027,6 +6115,34 @@
       "summary": "Uchiha Sasuke: vila Konohagakure, especialidade Kekkei Genkai, Summoning",
       "eras": [
         {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "12",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "150.8 cm",
+          "peso": "42.2 kg",
+          "databook_numbers": {
+            "nin": 2.5,
+            "tai": 2.5,
+            "gen": 1.5,
+            "int": 2.0,
+            "for": 2.0,
+            "vel": 3.0,
+            "sta": 2.0,
+            "selos": 3.0
+          },
+          "piso_atributos": {
+            "INT": 8,
+            "FOR": 8,
+            "AGI": 12,
+            "VIT": 8,
+            "ESP": 6
+          },
+          "nota": "Narutopedia (naruto.fandom.com), o Stats (databook) e o infobox da página, lido em 2027-01-02, leva 389"
+        },
+        {
           "from_year": 1,
           "to_year": 2,
           "databook": "DB2",
@@ -6101,6 +6217,9 @@
       ],
       "facts": [
         {
+          "claim": "DB1: idade 12, posto Genin (Narutopedia)"
+        },
+        {
           "claim": "DB2: idade 13, posto Genin, personalidade Cool, full of himself"
         },
         {
@@ -6111,6 +6230,7 @@
         }
       ],
       "source": [
+        "DB1",
         "DB2",
         "DB3",
         "DB4"
